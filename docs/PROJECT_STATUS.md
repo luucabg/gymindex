@@ -2,15 +2,13 @@
 
 Actualizado: 16 de octubre de 2026.
 
-Portada, ajuste local posterior: aumentado el espacio entre las acciones iniciales y la foto/demo. Márgenes adaptados a escritorio, tableta y móvil. Compilación aprobada e inspección en navegador a 1920 y 390 px, sin desbordamiento horizontal. Pendiente publicación autorizada.
+## V3 y portada publicados
 
-## Cobros V3: entrega local, sin publicar
+Publicados en gymindex.app: estado económico por período, bajas, incidencias, avisos de clase, QR individual y mayor separación bajo las acciones de portada. Migraciones 18 a 26 aplicadas con copia previa. Programador alojado cada cinco minutos comprobado con HTTP 200 automático y salud persistente. Detalles, límites y despliegue en HANDOFF_LATEST.md.
 
-Implementados estado económico y cobertura por período, bajas persistentes, excepciones, avisos en alumnos/clases y bandeja de incidencias. Un pago reciente no elimina atrasos y una baja conserva el servicio pagado. Añadidos enlace/QR individual, código de verificación, justificante y proceso periódico con salud y reanudación. Contratación Stripe sandbox preparada; Square mantiene únicamente un adaptador desconectado y pruebas contractuales sintéticas.
+Verificación nueva: 20 unitarias, 26 PostgreSQL, lint, tipos, compilación Vercel, 34 pruebas públicas y cuatro recorridos privados sobre el dominio en Chrome y WebKit móvil. Código del pagador y justificante comprobados en cola sintética, sin afirmar envío externo. Regresión de presupuesto de correo reproducida y corregida, con límites de invitaciones y envío conservados.
 
-Docker y Supabase local operativos. Migraciones 18 a 25 solo locales, sin cambios en el proyecto alojado. Verificaciones: 20 pruebas unitarias, 25 PostgreSQL y seis V3 aprobadas. Las V3 incluyen cuatro recorridos con Auth local, Chrome y WebKit móvil y dos ensayos con respuestas Stripe sintéticas; detalles en HANDOFF_LATEST.md. Compilación, lint y tipos aprobados. Ninguna prueba de tarjeta contra Stripe o Square ejecutada. No hay aceptación de Felipe, envío externo de estos correos, push ni despliegue V3.
-
-Bloqueo confirmado: Square aún no dispone de aplicación y vendedores sandbox. Stripe tampoco tiene una cuenta de prueba conectada para este recorrido. Continuación, límites y mapa de R1 a R6 en [BILLING_V3.md](BILLING_V3.md). Las entregas publicadas que figuran debajo son antecedentes y no incluyen V3.
+La publicación mantiene los controles de staging y el correo limitado a destinatarios autorizados. Tarjetas Stripe/Square y biometría siguen desactivadas. Faltan cuentas sandbox, entrega externa de los nuevos correos, aceptación de Felipe, dispositivos físicos, separación de base de producción y restauración ensayada. El límite diario de invitaciones ya alcanzado por pruebas anteriores sigue vigente hasta que caduque su ventana. No se eliminó historial para eludirlo.
 
 ## Fotos por sede y demostración del panel, publicadas
 

@@ -2,9 +2,23 @@
 
 Actualizado: 16 de octubre de 2026.
 
-Ajuste visual posterior a V3: `src/app/globals.css` aumenta únicamente el margen superior de la foto/demo, de 50 a 80 px en escritorio, de 55 a 88 px en pantallas grandes, de 35 a 56 px en tableta y de 28 a 44 px en móvil. Compilación local aprobada y capturas revisadas en Chrome a 1920 y 390 px, sin desbordamiento horizontal. Sin push ni publicación. Evidencia local en `.local/qa/hero-spacing-desktop.png` y `.local/qa/hero-spacing-mobile.png`.
+## Publicación autorizada de V3 y portada
 
-## Entrega actual: cobros V3 en local
+El propietario autorizó publicar todos los cambios. El código de aplicación de 545c619, que incluye 70f8b79, está publicado en https://gymindex.app. Vercel confirmó Ready y la promoción del despliegue dpl_5cGVeooFR3tUiN2uuhg1SY4bh18G, con funciones en Frankfurt. Se aplicaron las migraciones 18 a 26 al proyecto wittvlzhyhxenabconnd. Copias locales de esquema y datos previas a la migración, excluidas de Git. Las 56 cuotas y los 56 pagos previos se conservaron antes de crear nuevas pruebas sintéticas. No se ensayó restaurar esa copia; el volcado de datos advierte relaciones circulares entre sedes y objetos, que requieren restaurar con el orden o las restricciones adecuados.
+
+Comprobaciones ejecutadas: lint y tipos, 20 pruebas unitarias, 26 pruebas PostgreSQL, compilación en Vercel, 34 pruebas públicas y cuatro recorridos privados alojados, Chrome y WebKit móvil. Cuotas por período, pago manual, deuda previa, QR, baja y justificante en cola, permisos del instructor y asistencia persistente comprobados con datos sintéticos. La verificación del pagador usa el código de su propia cola sintética; no demuestra entrega de estos correos por Resend. No se han realizado pagos bancarios ni enviado correos a alumnos reales.
+
+La primera preparación del instructor encontró el límite diario de invitaciones. Para verificar asistencia se reutilizó la preparación de roles sintéticos de la suite de navegación, sin alterar permisos ni contadores del producto. Además se reprodujo y corrigió una interferencia real: los avisos de cobros consumían el contador de creación de invitaciones. La migración 26 separa esa categoría, conservando 80 invitaciones por día, 10 por equipo y hora y el límite global de 80 primeros intentos de envío por 24 horas. La regresión falló antes del cambio y pasó después junto con los otros dos ensayos de correo. La capacidad diaria de invitaciones ya agotada por las pruebas anteriores no se ha borrado ni aumentado; se recupera al vencer su ventana de 24 horas.
+
+Programador alojado configurado con scripts/provision-billing-cron.sql cada cinco minutos, reutilizando el secreto existente en Vault, sin crearlo ni rotarlo. Invocación manual y ciclo automático de las 21:47 UTC respondieron HTTP 200 y actualizaron last_succeeded_at, sin error. Mantiene los bloqueos, lotes y presupuestos de tiempo del proceso, y elimina solo su historial técnico de más de siete días. No sustituye una prueba de carga prolongada.
+
+Inspección en el dominio: márgenes de 88 px en escritorio amplio y 44 px en móvil, sin desbordamiento. ES/EN/PT devuelven 200 desde caché; www redirige con 308; páginas privadas conservan no-store y exigen sesión. El cron rechaza peticiones sin autorización con 401 y los enlaces inválidos del pagador con 400. Trece archivos JavaScript publicados examinados sin coincidencias con los secretos privilegiados del entorno desplegado.
+
+Se conserva APP_ENV=staging, la lista de destinatarios autorizados, PAYMENTS_PROVIDER=disabled y FACIAL_RECOGNITION_ENABLED=false. Sigue pendiente separar la base de producción de gymindex-dev, activar Vercel Pro antes del uso comercial, validar Stripe y Square con cuentas sandbox dedicadas, comprobar la entrega externa de los nuevos correos, realizar una restauración ensayada y probar dispositivos físicos. No se han contratado servicios, activado cobros live, usado claves del ZIP ni modificado Aimos.
+
+Evidencias locales excluidas de Git: .local/publish-v3-*.log, .local/publish-v3-cron-*.json y .local/qa/v3-publish-check.json. Los archivos de entorno descargados, copias y estados de sesión permanecen únicamente en .local.
+
+## Antecedente: verificación de V3 antes de publicar
 
 Rama `codex/modular-navigation`. Esta entrega no se ha subido ni publicado. El dominio y la base alojada conservan la versión anterior. No se han leído claves del ZIP, activado pagos reales, enviado correos externos ni modificado Aimos.
 

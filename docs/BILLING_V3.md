@@ -1,6 +1,6 @@
-# Cobros V3: implementación local y verificación
+# Cobros V3: implementación y verificación
 
-Fecha: 16 de octubre de 2026. Esta entrega no está publicada. Las migraciones 18 a 25 se han aplicado únicamente al Supabase local de Docker. El proyecto alojado conserva su estado anterior.
+Fecha: 16 de octubre de 2026. Publicación autorizada en gymindex.app, con migraciones 18 a 26 y programador alojado cada cinco minutos. Cuatro recorridos privados y 34 públicos aprobados sobre el dominio. Se conservan controles de staging y proveedores de tarjeta desactivados. La nueva migración separa el contador de invitaciones de los avisos de cobros y conserva el presupuesto global de envío. Resultados y límites de publicación en HANDOFF_LATEST.md; el resto documenta también los ensayos locales previos.
 
 ## Resultado por hallazgo
 

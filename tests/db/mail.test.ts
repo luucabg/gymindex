@@ -50,3 +50,27 @@ test('PostgreSQL: uncertain delivery cannot retry beyond provider idempotency wi
   assert.deepEqual(job,{status:'cancelled',payload:{},error_code:'delivery_uncertain'});
  }finally{await db.close();}
 });
+
+test('PostgreSQL: billing notices cannot consume invitation capacity; sending and invitation limits remain enforced',async()=>{
+ const db=await database();try{
+  const owner=await identity(db,'budget-owner@example.test');await asUser(db,owner);
+  const org=await createOrg(db,'Presupuesto sintético'),loc=await location(db,org,'Sede');
+  await db.exec('reset role');
+  await db.query("insert into public.email_outbox(organization_id,recipient,template,payload,dedupe_key) select $1,'budget-owner@example.test','billing_digest','{}', 'digest-test-'||n from generate_series(1,80) n",[org]);
+  await asUser(db,owner);
+  const first=(await db.query<{id:string}>("select public.invite_member($1,'teacher@example.test','instructor',$2) id",[org,[loc]])).rows[0].id;
+  await db.exec('reset role');await db.query("update public.organization_invitations set created_at=now()-interval '2 minutes' where id=$1",[first]);
+  await asUser(db,owner);await db.query('select public.resend_invitation($1)',[first]);
+  for(let i=0;i<8;i++)await db.query("select public.invite_member($1,$2,'instructor',$3)",[org,`teacher-${i}@example.test`,[loc]]);
+  await assert.rejects(db.query("select public.invite_member($1,'extra@example.test','instructor',$2)",[org,[loc]]),/rate_limited/);
+  const otherOrg=await createOrg(db,'Otro equipo'),otherLoc=await location(db,otherOrg,'Sede');
+  // Fill the daily invitation queue with synthetic snapshots; unrelated billing mail stays separate.
+  await db.exec('reset role');
+  await db.query("insert into public.email_outbox(organization_id,recipient,template,payload,dedupe_key) select e.organization_id,e.recipient,e.template,e.payload,'budget-invite-'||n from (select * from public.email_outbox where template='invitation' order by created_at limit 1) e cross join generate_series(1,70) n");
+  await asUser(db,owner);
+  await assert.rejects(db.query("select public.invite_member($1,'other@example.test','instructor',$2)",[otherOrg,[otherLoc]]),/rate_limited/);
+  await db.exec('reset role;set role service_role');
+  for(let i=0;i<80;i++)assert.equal((await db.query('select * from public.claim_email()')).rows.length,1);
+  assert.equal((await db.query('select * from public.claim_email()')).rows.length,0);
+ }finally{await db.close();}
+});

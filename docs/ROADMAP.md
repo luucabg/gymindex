@@ -1,15 +1,15 @@
 # Roadmap vigente V2 y cobros V3
 
-Ajuste local de portada: mayor separación bajo los botones antes de la foto y el panel, comprobada en escritorio y ancho móvil. Compilación aprobada. No publicado.
+V3 y separación de portada publicados en gymindex.app por autorización expresa. Migraciones 18 a 26 aplicadas y programador alojado comprobado. La publicación conserva los controles de staging, el correo restringido y los cobros con tarjeta desactivados. Evidencias y pendientes en HANDOFF_LATEST.md.
 
 ## Cobros V3, 16 de octubre de 2026
 
 | Entrega | Estado | Pendiente |
 | --- | --- | --- |
-| R1 a R4: períodos, bajas, incidencias y clases | Implementados y probados en PostgreSQL y Supabase Auth local. Se conserva asistencia real, deuda previa y cobertura pagada. | Prueba de uso con Felipe y condiciones de cada academia. |
-| R5: pagador individual | QR, enlace revocable, correo local, identidad y baja persistente probados. Checkout y portal Stripe preparados; Square desconectado. | Cuentas sandbox dedicadas, pago alojado y cancelación externa reales. Completar conexión OAuth Square tras validar el proveedor. |
-| R6: proceso periódico | Programador PostgreSQL local operativo, salud, reintentos y avances por factura. Recuperación del proveedor ensayada con respuestas sintéticas. | Programador y alertas alojados, pruebas de proveedor y carga sostenida. |
-| Publicación V3 | No realizada. Migraciones 18 a 25 solo en Docker. | Autorización expresa, copia y ensayo previo en entorno aislado. No hacer push automáticamente. |
+| R1 a R4: períodos, bajas, incidencias y clases | Publicados y probados en PostgreSQL y Supabase Auth, también sobre gymindex.app. Se conserva asistencia real, deuda previa y cobertura pagada. | Prueba de uso con Felipe y condiciones de cada academia. |
+| R5: pagador individual | QR, enlace, verificación y baja persistente comprobados en el dominio. Código y justificante inspeccionados en cola sintética. Checkout y portal Stripe preparados; Square desconectado. | Entrega externa de nuevos correos, cuentas sandbox, pago alojado y cancelación externa. Completar OAuth Square tras validar el proveedor. |
+| R6: proceso periódico | Programador alojado cada cinco minutos con HTTP 200 automático y salud persistente. Recuperación del proveedor ensayada con respuestas sintéticas. | Alertas operativas, pruebas reales de proveedor y carga sostenida. |
+| Publicación V3 | Autorizada y realizada, con copia previa y migraciones 18 a 26. Se conserva la configuración de staging y los proveedores de tarjeta desactivados. | Separación de la base de producción, restauración ensayada y activación humana de Vercel Pro antes de uso comercial. |
 
 Evidencias y reproducción en [HANDOFF_LATEST.md](HANDOFF_LATEST.md) y [BILLING_V3.md](BILLING_V3.md). Las entregas anteriores se conservan a continuación.
 
