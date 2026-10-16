@@ -10,6 +10,8 @@ La navegación móvil tiene accesos inferiores a Resumen, Alumnos, Clases y Más
 
 Cámara y galería usan selectores separados. Hay vista previa y confirmación antes del envío, preparación local de imágenes grandes y alternativa explícita para HEIC no decodificable. Las fotos continúan por R2 privado y la validación de servidor. Una respuesta de confirmación perdida se reintenta con el mismo objeto, sin duplicarlo. No se almacena una foto en caché offline.
 
+La primera revisión alojada pasó siete de nueve pruebas y detectó dos vistas de foto rotas al cortar la conexión durante su carga en Chrome. Se confirmó ERR_INTERNET_DISCONNECTED. La vista ahora ofrece reintento manual y vuelve a pedir la foto al recuperar conexión, pasando de nuevo por autorización. La prueba fuerza ese fallo y comprueba que la imagen vuelve a mostrarse.
+
 El service worker solo guarda una pantalla pública sin conexión y un icono. No guarda respuestas privadas, Auth, API, formularios o fotografías. Las actualizaciones requieren confirmación antes de recargar. Arquitectura, límites, fuentes y lista de comprobación física en PWA.md.
 
 ## Verificación local ejecutada
@@ -21,6 +23,7 @@ El service worker solo guarda una pantalla pública sin conexión y un icono. No
 | npm test | 17 pruebas correctas. Incluye orientación de fotos y eliminación de EXIF. |
 | npm run test:db | 14 pruebas correctas con las quince migraciones. Sin cambios de esquema. |
 | npm run test:pwa | Nueve pruebas correctas. Chrome, Pixel 7 emulado y WebKit con pantalla de iPhone 13. |
+| Repetición en gymindex.app | Nueve pruebas correctas en los tres navegadores. Incluye lectura de fotos recuperada tras un fallo de red real. |
 | Web pública y acceso | 24 pruebas correctas en la ronda final, escritorio y móvil. |
 | Archivos privados y horarios | Dos pruebas de archivos y dos de avisos/lista manual correctas. Los dos recorridos de onboarding/horario pasan tras corregir la interacción móvil y proteger la carga inicial de los formularios. |
 | Inspección visual | Playwright CLI en 320, 390, 768 y 1440 píxeles. Menú, foco, cierre por Escape, instalación y panel. Sin desbordamiento global tras corregir el encabezado de instalación en 320 px. |
@@ -35,7 +38,9 @@ Evidencias locales ignoradas: .local/qa/pwa-cli-install-mobile.png, pwa-cli-menu
 
 ## Publicación
 
-Pendiente de registrar el despliegue de esta entrega y sus pruebas alojadas. La versión anterior comprobada es 24cb699, deployment dpl_FFKBBUoFgCWnwL7BLe1dyitbqAaW.
+Código 38dbfe449076d426699b1e711b7cf8e78433bb07 desplegado en gymindex.app. Vercel confirma READY y el dominio asignado al deployment dpl_6FacvvGRDQT8hwa7yUvPeewk6WVi. Las nueve pruebas PWA alojadas pasan en la ronda final, en 49,5 segundos.
+
+La revisión HTTP alojada confirma ES/EN/PT, cabeceras de protección, noindex, redirección www 308, cron sin autorización 401 y webhook sin firma 400. Once scripts públicos del acceso revisados sin valores privilegiados. La guía alojada se inspeccionó en Playwright CLI: solo iPhone/iPad y Android, sin botón de instalación de escritorio ni desbordamiento. Las vistas de error de fotos se inspeccionaron también en escritorio y móvil.
 
 ## Cómo arrancar y retomar
 
