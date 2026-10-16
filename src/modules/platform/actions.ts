@@ -16,7 +16,7 @@ export async function mfaAction(previous:MfaState,form:FormData):Promise<MfaStat
   for(const factor of factors.data.all.filter(f=>f.factor_type==="totp"&&f.status==="unverified"&&f.friendly_name==="gymindex")){
    const removed=await db.auth.mfa.unenroll({factorId:factor.id});if(removed.error)return{error:t.error};
   }
-  const {data,error}=await db.auth.mfa.enroll({factorType:"totp",friendlyName:"gymindex"});if(error)return{error:t.error};
+  const {data,error}=await db.auth.mfa.enroll({factorType:"totp",friendlyName:"gymindex",issuer:"gymindex"});if(error)return{error:t.error};
   // The SDK returns a raw SVG data URL, including whitespace invalid for next/image.
   const svg=data.totp.qr_code.slice(data.totp.qr_code.indexOf(",")+1);
   return{qr:`data:image/svg+xml;base64,${Buffer.from(svg,"utf8").toString("base64")}`,factorId:data.id};

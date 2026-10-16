@@ -41,8 +41,12 @@ test('platform MFA, pilot invitation, first location and administrator navigatio
   expect((await operator.auth.signInWithPassword({email,password})).error).toBeNull();
   const factors=await operator.auth.mfa.listFactors();
   for(const factor of factors.data!.all)expect((await operator.auth.mfa.unenroll({factorId:factor.id})).error).toBeNull();
-  const enrolled=await operator.auth.mfa.enroll({factorType:'totp',friendlyName:'gymindex'});
+  const enrolled=await operator.auth.mfa.enroll({factorType:'totp',friendlyName:'gymindex',issuer:'gymindex'});
   if(enrolled.error)throw new Error('Synthetic TOTP enrollment failed');
+  // Inspect branding only. Never log the URI, which contains the enrollment secret.
+  const enrollmentUri=new URL(enrolled.data.totp.uri);
+  expect(enrollmentUri.searchParams.get('issuer')).toBe('gymindex');
+  expect(decodeURIComponent(enrollmentUri.pathname).startsWith('/gymindex:')).toBe(true);
   const secret=enrolled.data.totp.secret,factorId=enrolled.data.id;
   expect((await operator.auth.mfa.challengeAndVerify({factorId,code:totp(secret)})).error).toBeNull();
   await login(page,{email,password},'/es/platform');

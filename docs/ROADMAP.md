@@ -15,6 +15,8 @@ Actualizado: 16 de octubre de 2026. Esta tabla sustituye el alcance anterior lim
 
 No se marcan A, B, C o D como terminados. Los bloqueos, pasos concretos y resultados están en `HANDOFF_LATEST.md` y `PROJECT_STATUS.md`.
 
+El alta del autenticador ya fija el emisor `gymindex`. La corrección conserva los factores existentes y evita que las nuevas entradas usen la dirección de desarrollo como nombre.
+
 ## Desglose inicial conservado
 
 # Plan de desarrollo

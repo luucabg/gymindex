@@ -18,6 +18,10 @@ El propietario completó el registro, recibió el correo y confirmó su entrada.
 
 El QR MFA fallaba porque el SVG incluía un salto de línea final rechazado por next/image. Ahora se codifica en base64. Reiniciar el alta elimina únicamente configuraciones incompletas del propio usuario, nunca factores verificados. La prueba real reprodujo el fallo antes del arreglo y pasó después, en escritorio y móvil.
 
+Las nuevas altas TOTP fijan `issuer: "gymindex"` para que el autenticador muestre la marca y no la dirección local. `friendlyName` solo nombraba el factor dentro de Supabase. Las entradas ya guardadas en el teléfono conservan su etiqueta y pueden renombrarse desde la aplicación de autenticación; no se ha modificado el factor verificado del propietario.
+
+Verificación de este ajuste: `npm run lint` y `npm run typecheck` correctos. `E2E_PRIVATE_ENABLED=1 npm run test:private -- tests/integration/platform.spec.ts`: dos pruebas correctas en 1,3 minutos, escritorio y móvil. La prueba comprueba emisor y etiqueta en la respuesta real de Supabase y completa MFA y administración con usuarios sintéticos, sin registrar secretos ni capturar QR.
+
 ## Correcciones de esta revisión
 
 - Un piloto sin sede ya puede abrir cobros sin provocar un error. Los paneles operativos indican cómo añadir la primera sede.
