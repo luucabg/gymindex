@@ -13,6 +13,7 @@ export function ActionForm({ action, children, label, locale, className = "", di
   const [state, submit, pending] = useActionState(async(previous:FormState,form:FormData)=>{
     const result=await action(previous,form);
     preserveValues.current=Boolean(result.error);
+    if(result.success&&["photo","session","schedule","attendance"].includes(String(form.get("operation"))))window.dispatchEvent(new Event("gymindex:class-updated"));
     return result;
   }, {});
   useEffect(()=>{if(state.error&&!pending)feedback.current?.focus();},[state,pending]);

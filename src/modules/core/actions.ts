@@ -19,6 +19,12 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
     case "student": result=await db.rpc("save_student",{p_org:org,p_location:value("location_id"),p_id:value("id"),p_name:value("name"),p_discipline:value("discipline"),p_grade:value("grade"),p_active:value("active")!=="false"}); break;
     case "session": result=await db.rpc("save_session",{p_org:org,p_location:value("location_id"),p_id:value("id"),p_title:value("title"),p_discipline:value("discipline"),p_local_start:value("starts_at"),p_duration:Number(value("duration_minutes")),p_status:value("status")||"scheduled"}); break;
     case "attendance": result=await db.rpc("record_attendance",{p_session:value("session_id"),p_student:value("student_id"),p_present:value("present")==="true"}); break;
+    case "schedule": {
+      const days=form.getAll("weekdays").map(Number),duration=Number(value("duration_minutes")),reminder=Number(value("reminder_minutes"));
+      if(!days.length||days.some(day=>!Number.isInteger(day)||day<1||day>7)||!Number.isInteger(duration)||!Number.isInteger(reminder)||reminder>=duration)return {error:tr(locale,"Marca al menos un día y elige un aviso más corto que la duración de la clase.","Select at least one day and a reminder shorter than the class duration.","Selecione pelo menos um dia e um aviso inferior à duração da aula.")};
+      result=await db.rpc("save_class_schedule",{p_org:org,p_location:value("location_id"),p_id:value("id"),p_title:value("title"),p_discipline:value("discipline"),p_weekdays:days,p_start:value("start_time"),p_duration:duration,p_reminder:reminder,p_active:value("active")!=="false"});break;
+    }
+    case "photo": result=await db.rpc("resolve_session_photo",{p_session:value("session_id"),p_resolution:value("resolution")});break;
     case "revoke": result=await db.rpc("revoke_membership",{p_org:org,p_user:value("user_id")}); break;
     default: return {error:t.accessDenied};
   }

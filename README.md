@@ -62,7 +62,7 @@ Las pruebas de navegador usan Google Chrome instalado. La configuración puede a
 
 La página pública incluye ES/EN/PT, demos de alumnos y clases, revisión fotográfica simulada, calculadora de precios y preguntas frecuentes. Los cambios de las demos se pierden al recargar. El área privada utiliza Supabase y una prueba de siete días autorizada en servidor. No hay reconocimiento facial real habilitado.
 
-Supabase dev tiene doce migraciones y 37 tablas públicas con RLS. Vercel sirve gymindex.app y R2 guarda archivos privados. Resend envía invitaciones y correos de acceso con logo en ES/EN/PT. La publicación y R2 fueron autorizados después del encargo inicial. El entorno sigue siendo staging con datos sintéticos y noindex. Stripe y el reconocimiento real continúan desactivados.
+Supabase dev tiene quince migraciones y 38 tablas públicas con RLS. Vercel sirve gymindex.app y R2 guarda archivos privados. Resend envía invitaciones y correos de acceso con logo en ES/EN/PT. La publicación y R2 fueron autorizados después del encargo inicial. El entorno sigue siendo staging con datos sintéticos y noindex. Stripe y el reconocimiento real continúan desactivados.
 
 Diseño: `DESIGN.md`. Referencias: `docs/PUBLIC_SITE_DESIGN.md`. Evidencia y límites: `docs/PUBLIC_SITE_QA.md`. Activos: `docs/ASSETS.md`.
 

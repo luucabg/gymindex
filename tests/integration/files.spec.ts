@@ -12,6 +12,8 @@ test('private class image uploads, survives reload and rejects other academies, 
  await page.getByRole('button', {name: 'Subir imagen', exact: true}).click();
  const preview = page.getByRole('img', {name: 'Foto privada de la clase', exact: true});
  await expect(preview).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Foto recibida',exact:true})).toBeVisible();
+ expect((await owner.db.from('class_sessions').select('photo_status').eq('id',sessionId).single()).data?.photo_status).toBe('uploaded');
  await expect.poll(() => preview.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(320);
  const path = await preview.getAttribute('src');
  if (!path?.startsWith('/api/files/')) throw new Error('Private image route missing');

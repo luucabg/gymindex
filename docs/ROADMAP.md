@@ -15,6 +15,8 @@ Actualizado: 16 de octubre de 2026. Esta tabla sustituye el alcance anterior lim
 
 La revisión de experiencia añade acceso más claro, recuperación de enlaces, estados localizados y retirada de avisos internos. Se han ejecutado 26 recorridos privados locales con Supabase real y 14 alojados, además de 24 pruebas de web pública/acceso en cada destino. El ajuste final b26d6c0 está publicado y comprobado con diez pruebas de acceso y seis de alta invitada/recuperación alojadas. Evidencias en HANDOFF_LATEST. Los controles de staging se conservan.
 
+El horario semanal está integrado en el alta y en Clases por sede, con sesiones persistentes, avisos internos y resolución por foto o lista manual. Las migraciones 13 a 15 añaden generación automática y protección de cambios individuales. Detalle en SCHEDULES.md.
+
 No se marcan A, B, C o D como terminados. Los bloqueos, pasos concretos y resultados están en `HANDOFF_LATEST.md` y `PROJECT_STATUS.md`.
 
 El alta del autenticador ya fija el emisor `gymindex`. La corrección conserva los factores existentes y evita que las nuevas entradas usen la dirección de desarrollo como nombre.

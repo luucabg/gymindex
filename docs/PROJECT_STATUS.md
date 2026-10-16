@@ -8,6 +8,13 @@ El propietario amplió expresamente el trabajo a la aplicación privada y a recu
 
 El propietario autorizó después la publicación en Vercel y la configuración de gymindex.app. Ha elegido activar Pro más adelante y activó personalmente la suscripción R2. Siguen prohibidos contratar planes desde el agente, Stripe live y datos reales. El entorno publicado es staging con Supabase dev; no se declara lanzamiento comercial.
 
+## Horarios semanales y avisos de clase
+
+- Horario por sede en el cuarto paso del alta y en Clases. Reglas de varios días, hora local, duración y aviso configurable, diez minutos por defecto.
+- Sesiones persistentes generadas para los próximos 35 días, ampliadas por un trabajo privado de Supabase. Cambios individuales, fotos y asistencia protegidos; cancelaciones puntuales conservadas.
+- Avisos dentro de la aplicación, foto recibida, sin foto y cierre manual de lista. Una foto no registra asistencia ni activa reconocimiento real. No hay avisos con la aplicación cerrada.
+- Migraciones 13 a 15 aplicadas en gymindex-dev, 38 tablas públicas con RLS. Costes, límites, permisos y reversión en SCHEDULES.md. Verificación y publicación de esta entrega en HANDOFF_LATEST.
+
 ## Revisión de experiencia del 16 de octubre
 
 - Retirados avisos internos de desarrollo del acceso y los paneles. Los requisitos operativos siguen en documentación y configuración: staging, datos sintéticos, destinatarios limitados, noindex, Stripe y biometría desactivados.
