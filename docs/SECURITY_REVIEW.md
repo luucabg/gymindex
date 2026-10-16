@@ -1,6 +1,15 @@
 # Revisión de seguridad de desarrollo
 
-Fecha: 16 de octubre de 2026. Revisión del código y pruebas locales; no es una certificación ni una auditoría del servicio desplegado.
+Fecha: 16 de octubre de 2026. Revisión del código, pruebas locales y pruebas contra Supabase dev. No es una certificación ni una auditoría de producción.
+
+## Comprobación contra Supabase dev
+
+- Identidad CLI, referencia y esquema vacío comprobados antes de las once migraciones. RLS activado en las 35 tablas públicas.
+- Sesiones y JWT reales: aislamiento entre dos academias, escritura cruzada denegada, DML directo denegado, profesor revocado sin acceso y token de sesión cerrada sin filas visibles.
+- Correo sin confirmar rechazado por Supabase Auth. Contraseña mínima de diez caracteres, confirmación obligatoria y callbacks locales configurados.
+- Bootstrap humano por UUID autorizado expresamente. Los administradores sintéticos de las pruebas reciben y pierden su rol mediante mantenimiento acotado; no se concede INSERT sobre platform_roles a service_role.
+- Alta TOTP probada en escritorio y móvil. Se corrigió el SVG del QR y se comprobó el reinicio después de recargar. Solo se eliminan factores propios, sin verificar y con el nombre gymindex. La verificación del segundo factor humano sigue pendiente.
+- Las rutas de confirmación e invitación no se registran en el log de peticiones de desarrollo. No se capturan QR, contraseñas ni sesiones en la evidencia visual; las claves y artefactos locales permanecen fuera de Git.
 
 ## Controles comprobados
 

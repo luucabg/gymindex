@@ -12,17 +12,21 @@ Antes del envío se revisaron los 113 archivos preparados, las exclusiones y los
 
 Hay código de aplicación privada y once migraciones: Auth SSR, onboarding guardado por pasos, invitaciones, roles, panel de plataforma con MFA, sedes, alumnos, clases, asistencia, archivos privados, cuotas y pagos manuales, preparación Stripe sandbox, revisión de reconocimiento, inventario e informes. Los datos de estos módulos se leen y escriben en Supabase; no existe un modo de aplicación privada que finja persistencia.
 
-La aplicación privada todavía no está operativa contra el proyecto alojado. Supabase `gymindex-dev` está creado, pero faltan claves locales y aplicar las migraciones. Docker Desktop falla al arrancar por `sailor-ingest.sock`, por lo que tampoco se ha levantado Supabase local. No se ha restablecido Docker ni eliminado su configuración.
+La aplicación privada está conectada a `gymindex-dev`. Se verificaron la identidad luucabg de la CLI, la referencia del proyecto, el esquema público vacío y el dry-run. Se aplicaron las once migraciones y las 35 tablas públicas tienen RLS. El fallo previo de Docker por `sailor-ingest.sock` ya no bloquea las pruebas contra el proyecto alojado; no se ha restablecido Docker.
+
+El propietario completó el registro, recibió el correo y confirmó su entrada. Autorizó su usuario verificado como administrador y se aplicó el bootstrap de mantenimiento a ese UUID. Falta completar su segundo factor. Los datos de la identidad permanecen solo en documentación local.
+
+El QR MFA fallaba porque el SVG incluía un salto de línea final rechazado por next/image. Ahora se codifica en base64. Reiniciar el alta elimina únicamente configuraciones incompletas del propio usuario, nunca factores verificados. La prueba real reprodujo el fallo antes del arreglo y pasó después, en escritorio y móvil.
 
 ## Arranque
 
 1. `npm ci` con Node.js 24.
 2. `npm run dev`. Página pública: `http://127.0.0.1:3000/es`, también `/en` y `/pt`. Acceso: `/es/login`. Sin configuración, el formulario explica que no está disponible.
-3. Guardar en `.env.services.local`, sin compartirlos por chat, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` y `SUPABASE_DB_PASSWORD` exclusivamente de `gymindex-dev`. Su URL y referencia ya están anotadas en ese archivo local. La clave secret solo la necesitan archivos y trabajos privilegiados, nunca operaciones normales.
+3. Las claves Supabase ya están en `.env.services.local` y `.env.local`, excluidos de Git. Nunca mostrarlas. La clave secret se reserva para fixtures y procesos privilegiados; las operaciones normales usan la sesión del usuario y RLS.
 4. `npm run setup:env` genera o actualiza `.env.local`, conservando valores existentes. Solo exige URL y clave publicable para habilitar el acceso básico. Archivos y trabajos permanecen bloqueados si falta la clave secret. Nunca muestra claves. Reiniciar el servidor de desarrollo después de configurar.
-5. Aplicar las migraciones en orden mediante Supabase CLI, después de autenticarla y vincular exclusivamente el proyecto dev indicado en `docs/RESOURCE_MAP.local.md`. Revisar primero `npx supabase db push --dry-run`; después `npx supabase db push --skip-vault`. No ejecutar `db reset` contra el proyecto alojado.
-6. Configurar Auth: URL local, redirects de confirmación y recuperación, confirmación obligatoria, contraseña mínima de diez caracteres y TOTP. `supabase/config.toml` contiene la configuración local; no se ha enviado automáticamente al servicio alojado.
-7. Crear y verificar la identidad del propietario desde el registro. Elegir explícitamente su UUID Auth. `scripts/bootstrap-platform.sql` explica la asignación por mantenimiento. Completar MFA al entrar en `/es/platform`. No se ha designado un administrador humano ni enviado contraseñas.
+5. Las once migraciones ya están aplicadas. Para cambios posteriores, verificar identidad y referencia y revisar `npx supabase db push --linked --dry-run --skip-vault`. No ejecutar `db reset` contra el proyecto alojado. Cargar la contraseña de DB desde el entorno, nunca como argumento visible.
+6. Auth alojado ya tiene URL `http://127.0.0.1:3000`, callbacks ES/EN/PT con parámetro `next`, contraseña mínima de diez caracteres, confirmación obligatoria y TOTP. Se usó `.local/hosted-config/supabase/config.toml` con `config diff` y `config push --workdir .local/hosted-config`, apuntando a la referencia verificada. Solo cambiaron URL, callbacks y longitud mínima; el resto de las opciones declaradas ya coincidía. SMTP y propiedades no declaradas se conservaron.
+7. El usuario humano ya está verificado y designado administrador. Completar MFA en `http://127.0.0.1:3000/es/platform`: recargar, configurar autenticador, escanear el nuevo QR e introducir el código en la página. No compartir QR, códigos ni contraseñas.
 
 Si Docker vuelve a funcionar, `npm run supabase:start` permite usar el stack local y su correo de prueba. La salida de esa herramienta contiene claves: utilizarla en el terminal propio, no pegarla en informes o chat. El inicio local no se ha completado en esta ejecución.
 
@@ -38,12 +42,12 @@ Stripe permite preparar alta Connect, checkout SaaS, checkout de cuotas, cancela
 
 | Módulo | Implementado | Evidencia local | Proveedor y pendiente |
 | --- | --- | --- | --- |
-| Acceso y onboarding | SSR, confirmación, recuperación, guardado por pasos, invitaciones y selector de academia. | Redirecciones, errores de envío, RLS e invitaciones; páginas de acceso en móvil y escritorio. | Auth y correo reales sin verificar. Suite privada bloqueada antes de arrancar. |
-| Academias y plataforma | Roles, sedes, alumnos, grados, clases, asistencia y plataforma con MFA. | Persistencia SQL, aislamiento, revocación, prueba caducada, AAL2 lógico. | Migraciones remotas, usuario administrador y revisión de paneles autenticados pendientes. |
+| Acceso y onboarding | SSR, confirmación, recuperación, guardado por pasos, invitaciones y selector de academia. | Registro humano confirmado. Guardar, salir y reanudar comprobados en Supabase, escritorio y móvil. | Recuperación por correo y SMTP propio pendientes. |
+| Academias y plataforma | Roles, sedes, alumnos, grados, clases, asistencia y plataforma con MFA. | Persistencia tras recargar, aislamiento entre academias, profesor revocado, JWT cerrado y correo sin verificar. QR MFA carga y reinicia. | Usuario humano designado; falta verificar su segundo factor y revisar su panel después. |
 | Archivos y correo | Validación de imagen, almacenamiento privado local/R2 y outbox. | Decodificación, límites, inmutabilidad, acceso y correo local idempotente. | R2 bloqueado por facturación; Resend y SMTP sin entrega comprobada. |
-| Cobros | Registros manuales, devoluciones, Stripe sandbox, Connect, checkout y conciliación. | Saldos, firmas, duplicados, intentos caducados y dos cuentas sintéticas aisladas en SQL. | Cuenta gymindex independiente y dos Connect reales de sandbox pendientes. |
+| Cobros | Registros manuales, devoluciones, Stripe sandbox, Connect, checkout y conciliación. | Interfaz y Supabase: cuota y pago de 50 EUR, devolución de 10 EUR y saldo pendiente de 10 EUR. Firmas e integridad en pruebas locales. | Cuenta gymindex independiente y dos Connect reales de sandbox pendientes. |
 | Reconocimiento | Permisos, cola, candidatos y revisión de asistencia. | Coincidencias sintéticas declaradas; ninguna cara procesada. | Motor real y evaluación pendientes. Desactivado. |
-| Inventario e informes | Reserva, pago, entrega, devolución, traslado, totales y CSV. | Integridad SQL, idempotencia, última unidad secuencial y conservación. | Concurrencia multiconexión y recorridos autenticados pendientes. |
+| Inventario e informes | Reserva, pago, entrega, devolución, traslado, totales y CSV. | Integridad SQL; paneles autenticados y CSV de pagos comprobados en Supabase. | Operaciones completas de inventario por interfaz y concurrencia multiconexión pendientes. |
 
 ## Comandos de comprobación
 
@@ -51,25 +55,25 @@ Stripe permite preparar alta Connect, checkout SaaS, checkout de cuotas, cancela
 | --- | --- |
 | `npm run lint` | PASS. Sin errores. |
 | `npm run typecheck` | PASS. TypeScript y rutas Next.js. |
-| `npm test` | PASS. 9 pruebas de precios, traducciones, redirecciones, dinero, correo, archivos y firma Stripe. |
+| `npm test` | PASS. 10 pruebas de precios, traducciones, redirecciones, dinero, correo, archivos y firma Stripe. |
 | `npm run test:db` | PASS. 10 pruebas PostgreSQL/PGlite de migraciones, RLS e integridad. |
-| `npm run test:e2e` | PASS. 20 pruebas públicas y de acceso sin sesión en escritorio y móvil, 35,7 segundos. |
-| `npm run test:private` | BLOCKED en la comprobación previa. Sin credenciales y habilitación dev; cero recorridos ejecutados. |
+| `npm run test:e2e` | PASS. 20 pruebas públicas y de acceso sin sesión en escritorio y móvil, 38 segundos. |
+| `npm run test:private` con `E2E_PRIVATE_ENABLED=1` | PASS. Seis pruebas reales en escritorio y móvil, 1,4 minutos. |
 | `npm run build` | PASS. Compilación de producción, sin despliegue. |
 | `npm audit --omit=dev` | PASS. Cero vulnerabilidades de ejecución. |
 | `npm audit` | WARN. Cinco avisos altos en herramientas de desarrollo. Sin corrección compatible ofrecida por la auditoría. |
 | `npm run db:types` | PASS. Tipos generados desde once migraciones. |
 
-Resultados finales y correcciones se registran en `PROJECT_STATUS.md` y `SECURITY_REVIEW.md`. Las cabeceras HTTP se comprobaron contra el servidor local. No se han ejecutado pruebas de pago real, reconocimiento real, R2, entrega de correo ni sesiones de usuario contra Supabase alojado.
+Resultados y correcciones se registran en `PROJECT_STATUS.md` y `SECURITY_REVIEW.md`. Las cabeceras HTTP se comprobaron contra el servidor local. El correo de registro se entregó y el propietario confirmó su entrada. No se han ejecutado pruebas contra Stripe, R2 ni reconocimiento real. Los logs de desarrollo omiten las rutas de confirmación e invitación para no registrar credenciales de un solo uso.
 
-Para las pruebas privadas con Supabase real: configurar `E2E_PRIVATE_ENABLED=1` y ejecutar `npx playwright test --config playwright.private.config.ts`. La configuración exige un entorno de desarrollo identificado; no usa mocks de red. Crea usuarios `@example.test` confirmados por la API de administración para el fixture, conserva los registros sintéticos para inspección y no restablece la base. Esta suite no prueba el correo de confirmación y sigue sin ejecutarse por el bloqueo de credenciales. Se desactivan trazas y vídeos para no registrar tokens ni contraseñas del fixture.
+Para repetir las pruebas privadas en PowerShell: `$env:E2E_PRIVATE_ENABLED='1'` y después `npm run test:private`. Requieren Supabase dev y la CLI autenticada para conceder y retirar el rol del administrador sintético por mantenimiento. No se amplían los permisos de service_role. Los usuarios `@example.test` y sus registros permanecen para inspección; no se restablece la base ni se envían correos. Las trazas, vídeos y capturas automáticas están desactivados. Solo se guardan imágenes explícitas de paneles sintéticos en `.local/qa`. La entrega del correo de registro se comprobó aparte con el propietario.
 
 ## Integraciones y pasos humanos pendientes
 
 | Servicio | Comprobado | Pendiente |
 | --- | --- | --- |
 | GitHub | Identidad `luucabg`, repositorio privado y aplicación subida en `93d3a21`. | Sin bloqueo. Consultar `git log` para el commit posterior de cierre. |
-| Supabase | Organización Free gymindex y proyecto gymindex-dev en Frankfurt, estado Healthy. | Claves locales, migraciones, configuración Auth y suite con sesiones reales. |
+| Supabase | Free, Frankfurt, Healthy. Claves locales, once migraciones, Auth y seis pruebas privadas correctas. Registro humano confirmado. | MFA humano y recuperación de contraseña por correo. |
 | Cloudflare R2 | Cuenta correcta; alta solicita activar una suscripción de facturación. | Bloqueado por la prohibición de activar facturación. No hay bucket ni claves R2. |
 | Resend | Cuenta correcta; formulario de clave dedicada con permiso de envío preparado. | Creación de clave por el titular, guardado local y ensayo solo al destinatario autorizado. No hay dominio, SMTP ni envío comprobado. |
 | Stripe | Sesión identificada. | El titular debe abrir la cuenta independiente gymindex y su sandbox. No se han utilizado recursos de Aimos. Después, guardar claves exclusivas de ese sandbox y su ID. |
@@ -83,6 +87,6 @@ Procesos manuales acotados: `npm run worker:email`, `npm run worker:stripe` y `n
 
 ## Límites antes de un piloto
 
-Faltan el ensayo de Auth y permisos con el proveedor, dos cuentas Connect sintéticas, eventos fuera de orden y fallos de red reales, concurrencia entre conexiones PostgreSQL independientes, revisión visual de los paneles autenticados, rebotes de correo, recuperación de copias y la validación del motor facial. También quedan la ampliación de sedes contratadas, la caducidad automática de reservas, la revisión legal del tratamiento de datos y la operación de trabajos en un entorno autorizado. No marcar los hitos A a D como completos por compilar o superar PGlite.
+Faltan completar MFA humano, recuperación por correo, dos cuentas Connect de sandbox, eventos fuera de orden y fallos de red reales, concurrencia entre conexiones PostgreSQL independientes, operaciones completas de inventario por interfaz, rebotes, recuperación de copias y validación facial. También quedan ampliar sedes contratadas, caducar reservas automáticamente, revisar el tratamiento de datos y operar trabajos en un entorno autorizado. Los hitos A a D siguen abiertos.
 
 Las decisiones y sus motivos están en `PRIVATE_APP_DECISIONS.md`; los permisos en `PERMISSIONS.md`. Ninguna acción de esta entrega publica el SaaS, activa facturación, procesa fotos reales ni mueve dinero real.

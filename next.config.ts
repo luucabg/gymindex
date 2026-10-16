@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   agentRules: false,
   devIndicators: false,
   poweredByHeader: false,
+  // Auth URLs can carry one-time credentials, including an encoded invitation in next.
+  logging: { incomingRequests: { ignore: [/^\/(?:es|en|pt)\/(?:auth|invite|login|register|forgot-password|set-password)(?:\/|\?|$)/] } },
   async headers() {
     return [{source:"/:path*",headers:[
       {key:"X-Content-Type-Options",value:"nosniff"},

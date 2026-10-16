@@ -18,27 +18,29 @@ No hay autorización de publicación, facturación, Stripe live, gasto ni datos 
 - Preparación facial con permisos, cola y revisión humana. Las pruebas usan candidatos sintéticos y no procesan caras. Motor real desactivado y todavía sin validar.
 - La web pública mantiene su demo ilustrativa. Se añade acceso a login y registro desde la oferta de prueba.
 
-Estos módulos usan consultas y escrituras reales de Supabase en el código. No están conectados a una base de datos de ejecución en esta entrega. Las pruebas PostgreSQL/PGlite ejecutan las migraciones con un esquema Auth de fixtures y no sustituyen el recorrido integrado.
+La aplicación está conectada a gymindex-dev. Se aplicaron las once migraciones después de comprobar que el esquema público estaba vacío y revisar el dry-run. Las 35 tablas públicas tienen RLS. Las pruebas privadas utilizan Supabase Auth y PostgREST reales, sin sustituir llamadas de red. PGlite sigue siendo una comprobación independiente del esquema.
+
+El propietario completó el registro y la confirmación por correo y comunicó que había entrado. Autorizó expresamente el correo de prueba y la designación de su usuario verificado como administrador. Se ejecutó el bootstrap de mantenimiento contra ese UUID. La verificación de su segundo factor sigue pendiente; no se ha omitido MFA.
 
 ## Recursos y bloqueos observados
 
 | Recurso | Estado |
 | --- | --- |
 | GitHub | Privado, creado y con código de aplicación enviado. Los commits se registran en Git y HANDOFF. |
-| Supabase | Organización Free gymindex y gymindex-dev creados, Frankfurt y Healthy. No se han aplicado migraciones ni configurado claves locales. |
+| Supabase | CLI verificada como luucabg, proyecto gymindex-dev Healthy en Frankfurt. Once migraciones, RLS y Auth configurados; claves locales y seis pruebas privadas correctas. |
 | Docker | Instalado, sin daemon operativo. Fallo de socket sailor-ingest.sock; no se ha borrado configuración ni restablecido el entorno. |
 | R2 | La activación pide una suscripción de facturación. No se activó ni se creó bucket. |
 | Resend | Identidad comprobada, formulario de clave de envío preparado. Falta intervención del titular y prueba de entrega. |
 | Stripe | Falta crear la cuenta independiente gymindex y sandbox por el titular. No se han utilizado claves, productos ni configuraciones de Aimos. |
 | Vercel | Cuenta y plan Hobby comprobados. Sin importación ni despliegue. |
 
-Las identidades exactas y referencias de recursos permanecen en docs/RESOURCE_MAP.local.md, fuera de Git. `.env.services.local` contiene campos pendientes; nunca se muestran valores secretos.
+Las identidades exactas y referencias de recursos permanecen en docs/RESOURCE_MAP.local.md, fuera de Git. `.env.services.local` contiene las claves Supabase; `npm run setup:env` generó `.env.local`. No se muestran ni versionan valores secretos. Stripe, R2 y Resend siguen pendientes.
 
 ## Verificación ejecutada
 
 - `npm run lint`: PASS, sin errores tras la revisión final.
 - `npm run typecheck`: correcto con todos los módulos privados y la suite de integración preparada.
-- `npm test`: PASS, 9 pruebas correctas, incluido el tratamiento de errores de envío de Auth sin revelar cuentas existentes.
+- `npm test`: PASS, 10 pruebas correctas, incluido el tratamiento de errores de envío de Auth sin revelar cuentas existentes.
 - `npm run test:db`: PASS, 10 pruebas correctas en PostgreSQL/PGlite. Aislamiento, roles, sesión, prueba caducada, invitaciones, MFA lógico, archivos, saldos, devoluciones, inventario, cola facial y eventos Stripe. Dos cuentas conectadas sintéticas prueban aislamiento de facturas y devoluciones, duplicados y rechazo de intentos caducados; no son cuentas creadas en Stripe.
 - `npm run test:e2e`: 20 pruebas correctas en escritorio y móvil. Incluye 14 de la web pública y seis de acceso sin sesión, enlace caducado, idioma y APIs cerradas.
 - `npm run build`: PASS tras las correcciones finales, incluida la comprobación TypeScript.
@@ -46,7 +48,12 @@ Las identidades exactas y referencias de recursos permanecen en docs/RESOURCE_MA
 - HTTP local `/es/login`: 200 con CSP, DENY, nosniff y no-referrer comprobados.
 - Inspección visual real del acceso en escritorio y del registro portugués en 390 px. Sin desbordamiento observado.
 - Corrección y regresión: añadir login produjo un desbordamiento a 320 px. Se trasladó el acceso al menú compacto y se repitió la suite completa, con resultado correcto.
-- `npm run test:private`: BLOCKED. El comando se ejecutó y la comprobación previa lo detuvo por ausencia de configuración y habilitación explícita de desarrollo. Ningún recorrido de esa suite llegó a ejecutarse.
+- `E2E_PRIVATE_ENABLED=1 npm run test:private`: PASS, seis pruebas reales en escritorio y móvil, 1,4 minutos. Incluyen onboarding guardado y reanudado, alumnos y asistencia persistentes, pagos manuales y devolución parcial, CSV, paneles, ES/EN/PT, revocación del profesor, aislamiento entre academias, rechazo de correo sin verificar y JWT tras cerrar sesión, y reinicio de alta MFA. El fixture de plataforma se concede y retira por mantenimiento; no se amplían permisos de service_role.
+- Registro humano: entrega del correo y entrada confirmadas por el propietario. No se ha probado todavía recuperación de contraseña por correo.
+- Fallo corregido: el SVG del QR MFA acababa en un salto de línea rechazado por next/image. Se codifica en base64. Reproducción fallida antes del cambio y prueba correcta después, incluida recarga y nuevo alta sin eliminar factores verificados.
+- Etiquetas accesibles de contraseña y hora de clase separadas de su ayuda. Se corrigieron también los selectores y las esperas de la suite que todavía no se había ejecutado.
+- Inspección visual del resumen y cobros privados en escritorio y del resumen móvil. Evidencias sintéticas en `.local/qa`, excluidas de Git. No se capturan QR ni contraseñas.
+- Los logs de peticiones de desarrollo omiten las rutas de confirmación e invitación para no registrar credenciales de un solo uso en sus consultas.
 
 `npm audit --omit=dev`: PASS, cero vulnerabilidades. `npm audit`: WARN, cinco avisos altos en la cadena de herramientas ESLint de Next.js, originados por braces. La corrección automática ofrecida retrocede eslint-config-next a 14.2.35; no se ha aplicado a Next.js 16.4.2. No se afirma que el árbol completo esté libre de avisos.
 
@@ -54,6 +61,6 @@ Las identidades exactas y referencias de recursos permanecen en docs/RESOURCE_MA
 
 `PRIVATE_APP_DECISIONS.md` recoge las decisiones reversibles y su motivo. `PERMISSIONS.md` describe el reparto de permisos. `HANDOFF_LATEST.md` contiene comandos y pasos humanos mínimos.
 
-El siguiente paso bloqueado es guardar las claves del proyecto gymindex-dev y disponer de un entorno Supabase operativo para migrar y ejecutar la suite privada. Después deben verificarse Auth, correo, archivos, dos cuentas Connect de prueba y los paneles con sesiones reales. La creación del administrador humano requiere elegir su UUID verificado y completar MFA.
+Supabase y el recorrido básico ya están desbloqueados. El paso humano inmediato es completar MFA en `/es/platform`. Quedan recuperación de contraseña por correo, archivos contra el proveedor, dos cuentas Connect de prueba y recorridos de inventario con concurrencia. Los paneles de esos módulos cargan, pero esa navegación no acredita sus operaciones externas.
 
 Los hitos A, B, C y D no están cerrados. No hay piloto con clientes, reconocimiento real, pagos externos comprobados, concurrencia multiconexión ni recuperación de copias ensayada. No se ha desplegado la aplicación.

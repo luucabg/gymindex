@@ -9,8 +9,17 @@ export async function mfaAction(previous:MfaState,form:FormData):Promise<MfaStat
  const value=String(form.get("locale"));const locale=isLocale(value)?value:"es";const t=privateCopy[locale];const {db,user}=await requireUser(locale);
  const {data:role}=await db.from("platform_roles").select("user_id").eq("user_id",user.id).maybeSingle();if(!role)return{error:t.accessDenied};
  if(form.get("operation")==="enroll"){
+  const factors=await db.auth.mfa.listFactors();if(factors.error)return{error:t.error};
+  const verified=factors.data.totp.find(f=>f.status==="verified");
+  if(verified)return{factorId:verified.id};
+  // Restart only this user's unfinished gymindex setup. Verified factors remain intact.
+  for(const factor of factors.data.all.filter(f=>f.factor_type==="totp"&&f.status==="unverified"&&f.friendly_name==="gymindex")){
+   const removed=await db.auth.mfa.unenroll({factorId:factor.id});if(removed.error)return{error:t.error};
+  }
   const {data,error}=await db.auth.mfa.enroll({factorType:"totp",friendlyName:"gymindex"});if(error)return{error:t.error};
-  return{qr:data.totp.qr_code,factorId:data.id};
+  // The SDK returns a raw SVG data URL, including whitespace invalid for next/image.
+  const svg=data.totp.qr_code.slice(data.totp.qr_code.indexOf(",")+1);
+  return{qr:`data:image/svg+xml;base64,${Buffer.from(svg,"utf8").toString("base64")}`,factorId:data.id};
  }
  const factorId=String(form.get("factor_id")||previous.factorId||"");const code=String(form.get("code")||"");
  if(!/^\d{6}$/.test(code))return{...previous,error:t.authError};

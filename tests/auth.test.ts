@@ -1,6 +1,19 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {authEmailAccepted} from '../src/lib/auth/email-result.ts';
+import nextConfig from '../next.config.ts';
+
+test('development logs omit credentials in auth callbacks and encoded invitation destinations',()=>{
+ const logging=nextConfig.logging;
+ assert.ok(logging&&typeof logging==='object');
+ const incoming=logging.incomingRequests;
+ assert.ok(incoming&&typeof incoming==='object');
+ const ignored=(url:string)=>incoming.ignore?.some(pattern=>pattern.test(url));
+ for(const locale of ['es','en','pt']){
+  for(const path of ['auth/confirm?code=synthetic','invite?token=synthetic','login?next=%2Fes%2Finvite%3Ftoken%3Dsynthetic','register?next=%2Fes%2Finvite%3Ftoken%3Dsynthetic','forgot-password','set-password'])assert.equal(ignored(`/${locale}/${path}`),true);
+  assert.equal(ignored(`/${locale}/app/o/synthetic/students`),false);
+ }
+});
 
 test('Auth email responses hide account existence without hiding delivery failures',()=>{
  assert.equal(authEmailAccepted(null),true);
