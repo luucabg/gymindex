@@ -3,14 +3,14 @@ import Stripe from 'stripe';
 export function stripeConfigured(env:NodeJS.ProcessEnv=process.env){
  return env.APP_ENV==='development'&&env.PAYMENTS_PROVIDER==='stripe_sandbox'&&/^sk_test_/.test(env.STRIPE_SECRET_KEY||'')&&/^acct_[A-Za-z0-9]+$/.test(env.STRIPE_EXPECTED_ACCOUNT_ID||'');
 }
-export async function sandboxStripe(env:NodeJS.ProcessEnv=process.env){
+export async function sandboxStripe(env:NodeJS.ProcessEnv=process.env,requests={maxNetworkRetries:2,timeout:20000}){
  if(!stripeConfigured(env))throw new Error('stripe_not_configured');
- const stripe=new Stripe(env.STRIPE_SECRET_KEY!,{apiVersion:'2026-09-30.endive',maxNetworkRetries:2,timeout:20000});
+ const stripe=new Stripe(env.STRIPE_SECRET_KEY!,{apiVersion:'2026-09-30.endive',...requests});
  const account=await stripe.accounts.retrieve(null);
  if(account.id!==env.STRIPE_EXPECTED_ACCOUNT_ID)throw new Error('stripe_account_mismatch');
  return{stripe,platform:account.id};
 }
-export const handledEvents=new Set(['account.updated','customer.subscription.created','customer.subscription.updated','customer.subscription.deleted','invoice.paid','invoice.payment_failed','invoice.finalized','refund.created','refund.updated']);
+export const handledEvents=new Set(['account.updated','customer.subscription.created','customer.subscription.updated','customer.subscription.deleted','invoice.paid','invoice.payment_failed','invoice.finalized','refund.created','refund.updated','charge.dispute.created','charge.dispute.updated','charge.dispute.closed','checkout.session.completed','checkout.session.expired']);
 export function verifyStripeEvent(raw:Buffer,signature:string,secret:string){
  if(!secret.startsWith('whsec_'))throw new Error('webhook_not_configured');
  const event=Stripe.webhooks.constructEvent(raw,signature,secret);

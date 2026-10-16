@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   agentRules: false,
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   devIndicators: false,
   poweredByHeader: false,
   // Auth URLs can carry one-time credentials, including an encoded invitation in next.

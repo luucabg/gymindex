@@ -1,4 +1,15 @@
-# Roadmap vigente V2
+# Roadmap vigente V2 y cobros V3
+
+## Cobros V3, 16 de octubre de 2026
+
+| Entrega | Estado | Pendiente |
+| --- | --- | --- |
+| R1 a R4: períodos, bajas, incidencias y clases | Implementados y probados en PostgreSQL y Supabase Auth local. Se conserva asistencia real, deuda previa y cobertura pagada. | Prueba de uso con Felipe y condiciones de cada academia. |
+| R5: pagador individual | QR, enlace revocable, correo local, identidad y baja persistente probados. Checkout y portal Stripe preparados; Square desconectado. | Cuentas sandbox dedicadas, pago alojado y cancelación externa reales. Completar conexión OAuth Square tras validar el proveedor. |
+| R6: proceso periódico | Programador PostgreSQL local operativo, salud, reintentos y avances por factura. Recuperación del proveedor ensayada con respuestas sintéticas. | Programador y alertas alojados, pruebas de proveedor y carga sostenida. |
+| Publicación V3 | No realizada. Migraciones 18 a 25 solo en Docker. | Autorización expresa, copia y ensayo previo en entorno aislado. No hacer push automáticamente. |
+
+Evidencias y reproducción en [HANDOFF_LATEST.md](HANDOFF_LATEST.md) y [BILLING_V3.md](BILLING_V3.md). Las entregas anteriores se conservan a continuación.
 
 Entrega del 16 de octubre: fotos de perfil por sede y actualización de la portada y demo, publicadas en gymindex.app desde b987c77. Implementadas y comprobadas sustitución, retirada, aislamiento entre sedes, compresión y almacenamiento R2 real con datos sintéticos. Migración 17 aplicada a gymindex-dev. Sobre el dominio han pasado 34 pruebas públicas y seis de fotos de perfil, también en WebKit; pendiente dispositivo físico. La demo comparte navegación con el panel y muestra funciones existentes. No amplía cobros V3 ni activa biometría. Resultados completos en HANDOFF_LATEST.md.
 

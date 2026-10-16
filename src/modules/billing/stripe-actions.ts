@@ -18,6 +18,7 @@ export async function stripeAction(_:FormState,form:FormData):Promise<FormState>
   if(kind==='tuition_checkout'&&!target){const contract=checked(await db.rpc('prepare_contract',{p_id:v('id'),p_plan:v('plan_id'),p_student:v('student_id'),p_payer_name:v('payer_name'),p_payer_email:v('payer_email')}));target=contract.id;}
   const op=checked(await db.rpc('prepare_billing_operation',{p_org:org,p_kind:kind,p_target:target||org,p_interval:v('interval')||'month',p_amount:kind==='refund'?parseAmount(v('amount')):null,p_reason:v('reason')||null,p_request_id:v('request_id')||null}));
   if(op.status==='completed'&&['refund','tuition_cancel'].includes(kind))return{success:t.saved};
+  if(kind==='tuition_cancel')completed(await db.rpc('communicate_cancellation',{p_contract:target,p_id:op.id,p_kind:'end_of_period',p_reason:''}));
   const system=systemClient(),{stripe,platform}=await sandboxStripe();
   const organization=checked(await db.from('organizations').select('slug').eq('id',org).single());
   const returnUrl=`${appOrigin()}/${locale}/app/o/${organization.slug}/${kind==='saas_checkout'?'settings':'payments'}`;

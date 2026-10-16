@@ -1,0 +1,1 @@
+Añade estos archivos a la raíz del proyecto existente. No reemplazan código ni archivos de configuración. Lee la revisión y pega PROMPT_COBROS_V3.txt en Codex. Solo contienen una revisión y especificación, no una aplicación modificada. Las credenciales del ZIP original NO se incluyen.

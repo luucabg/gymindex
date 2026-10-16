@@ -8,11 +8,12 @@ export function subscriptionStatus(status:string,paid:boolean){
  if(status==='active'&&paid)return 'active';
  return ['canceled','incomplete_expired'].includes(status)?'cancelled':'past_due';
 }
-export async function reconcileEvent(db:SupabaseClient<Database>,stripe:Stripe,platform:string,job:EventJob){
+export async function reconcileEvent(db:SupabaseClient<Database>,stripe:Stripe,platform:string,job:EventJob,deadline=Date.now()+35000){
+ const finishedInvoices=new Set<string>((job.checkpoint as {invoices?:string[]})?.invoices||[]);
  const opts=job.account_id===platform?{}:{stripeAccount:job.account_id};
- const guard=async()=>{const check=await db.from('provider_events').select('status,attempts,locked_at').eq('id',job.id).single();if(check.error||!check.data||check.data.status!=='processing'||check.data.attempts!==job.attempts||Date.parse(check.data.locked_at||'')<Date.now()-240000)throw new Error('stale_job');};
+ const guard=async()=>{if(Date.now()>deadline)throw new Error('slice_exhausted');const check=await db.from('provider_events').select('status,attempts,locked_at').eq('id',job.id).single();if(check.error||!check.data||check.data.status!=='processing'||check.data.attempts!==job.attempts||Date.parse(check.data.locked_at||'')<Date.now()-240000)throw new Error('stale_job');};
  const subscription=async(id:string)=>{
-  const sub=await stripe.subscriptions.retrieve(id,{expand:['latest_invoice']},opts);
+  let sub=await stripe.subscriptions.retrieve(id,{expand:['latest_invoice']},opts);
   if(sub.livemode||!sub.metadata.gymindex_operation)throw new Error('unmapped_subscription');
   const op=await db.from('billing_operations').select('*').eq('id',sub.metadata.gymindex_operation).single();
   if(op.error||!op.data)throw new Error('unmapped_operation');
@@ -31,29 +32,74 @@ export async function reconcileEvent(db:SupabaseClient<Database>,stripe:Stripe,p
   }
   const customer=objectId(sub.customer);if(!customer)throw new Error('missing_customer');
   await guard();done(await db.rpc('apply_subscription',{p_event:job.id,p_attempt:job.attempts,p_operation:op.data.id,p_account:job.account_id,p_platform:platform,p_subscription:sub.id,p_customer:customer,p_status:state,p_period_end:new Date(Math.min(...items.map(i=>i.current_period_end))*1000).toISOString(),p_seats:seats}));
+  if(job.account_id!==platform){
+   const contract=await db.from('student_contracts').select('id,location_id,cancellation_sync_pending').eq('id',op.data.target_id).single();if(contract.error||!contract.data)throw new Error('contract_missing');
+   const location=await db.from('locations').select('timezone').eq('id',contract.data.location_id).single();if(location.error||!location.data)throw new Error('location_missing');
+   const zone=location.data.timezone;
+   if(contract.data.cancellation_sync_pending&&sub.status!=='canceled'){
+    const target=await db.rpc('tuition_cancellation_at',{p_event:job.id,p_attempt:job.attempts,p_contract:contract.data.id,p_account:job.account_id});done(target);
+    if(target.data){const at=Math.floor(Date.parse(target.data)/1000);await guard();
+     sub=at<=Date.now()/1000?await stripe.subscriptions.cancel(sub.id,{invoice_now:false,prorate:false},{...opts,idempotencyKey:'gymindex-cancel-'+contract.data.id}):await stripe.subscriptions.update(sub.id,{cancel_at:at,proration_behavior:'none'},{...opts,idempotencyKey:'gymindex-cancel-'+contract.data.id+'-'+at});
+    }
+   }
+   // Full invoice history, including old unpaid periods. A bounded overflow stays stale for review.
+   const invoices=await stripe.invoices.list({subscription:sub.id,limit:100},opts).autoPagingToArray({limit:201});
+   if(invoices.length>200)throw new Error('history_requires_review');
+   for(const invoice of invoices){
+    if(finishedInvoices.has(invoice.id))continue;
+    if(Date.now()>deadline){done(await db.rpc('checkpoint_provider_event',{p_id:job.id,p_attempt:job.attempts,p_invoices:[...finishedInvoices],p_yield:true}));return false;}
+    await tuitionInvoice(invoice,sub.id,zone);finishedInvoices.add(invoice.id);
+    done(await db.rpc('checkpoint_provider_event',{p_id:job.id,p_attempt:job.attempts,p_invoices:[...finishedInvoices]}));
+   }
+   await guard();
+   const end=Math.min(...sub.items.data.map(i=>i.current_period_end));
+   done(await db.rpc('apply_tuition_sync',{p_event:job.id,p_attempt:job.attempts,p_contract:contract.data.id,p_account:job.account_id,p_status:sub.status,p_end:serviceDate(end,zone),p_cancel:sub.cancel_at?serviceDate(sub.cancel_at,zone):sub.status==='canceled'?serviceDate(sub.ended_at||sub.canceled_at||end,zone):sub.cancel_at_period_end?serviceDate(end,zone):null}));
+  }
   return sub;
  };
+ const tuitionInvoice=async(invoice:Stripe.Invoice,subId:string,zone:string)=>{
+  await guard();
+  if(invoice.status==='draft')return;
+  if(invoice.livemode||invoice.currency!=='eur'||invoice.lines.has_more||invoice.lines.data.length!==1)throw new Error('unsupported_invoice');
+  const line=invoice.lines.data[0];if(line.parent?.subscription_item_details?.proration||line.amount!==invoice.amount_due)throw new Error('invoice_adjustment_requires_review');
+  const payments=await stripe.invoicePayments.list({invoice:invoice.id,status:'paid',limit:100},opts);if(payments.has_more)throw new Error('invoice_requires_reconciliation');
+  const values=payments.data.map(payment=>{
+   const pi=objectId(payment.payment.payment_intent);if(!pi||payment.livemode||payment.currency!=='eur'||!payment.amount_paid)throw new Error('unsupported_invoice_payment');
+   return{payment_intent:pi,amount:payment.amount_paid,paid_at:new Date((payment.status_transitions.paid_at||payment.created)*1000).toISOString()};
+  });
+
+  let state=invoice.status==='paid'?'confirmed':invoice.attempted?'failed':'open';
+  if(invoice.status==='open'){
+   const pending=await stripe.invoicePayments.list({invoice:invoice.id,status:'open',limit:100},opts);if(pending.has_more)throw new Error('invoice_requires_reconciliation');
+   for(const payment of pending.data){const pi=objectId(payment.payment.payment_intent);if(pi){await guard();const intent=await stripe.paymentIntents.retrieve(pi,{},opts);if(intent.status==='processing')state='processing';else if(intent.status==='requires_action')state='action_required';}}
+  }
+  await guard();done(await db.rpc('apply_tuition_invoice_period',{p_event:job.id,p_attempt:job.attempts,p_account:job.account_id,p_subscription:subId,p_invoice:invoice.id,p_amount:invoice.amount_due,p_due:serviceDate(invoice.due_date||invoice.created,zone),p_voided:invoice.status==='void',p_payments:values,p_start:serviceDate(line.period.start,zone),p_end:serviceDate(line.period.end,zone),p_state:state}));
+  for(const payment of values){
+   await guard();
+   const refunds=await stripe.refunds.list({payment_intent:payment.payment_intent,limit:100},opts);if(refunds.has_more)throw new Error('refund_history_requires_review');
+   for(const refund of refunds.data)if(refund.status==='succeeded'){await guard();done(await db.rpc('apply_stripe_refund',{p_event:job.id,p_attempt:job.attempts,p_account:job.account_id,p_payment_intent:payment.payment_intent,p_refund:refund.id,p_amount:refund.amount}));}
+   const disputes=await stripe.disputes.list({payment_intent:payment.payment_intent,limit:100},opts);if(disputes.has_more)throw new Error('dispute_history_requires_review');
+   for(const dispute of disputes.data)await applyDispute(dispute);
+  }
+
+ };
+ const applyDispute=async(dispute:Stripe.Dispute)=>{
+  const pi=objectId(dispute.payment_intent);if(!pi||dispute.currency!=='eur'||dispute.livemode)throw new Error('invalid_dispute');await guard();
+  done(await db.rpc('apply_payment_dispute',{p_event:job.id,p_attempt:job.attempts,p_account:job.account_id,p_payment:pi,p_dispute:dispute.id,p_amount:dispute.amount,p_status:['won','warning_closed'].includes(dispute.status)?'won':dispute.status==='lost'?'lost':'open'}));
+ };
+ try{
+ await guard();
  if(job.event_type==='account.updated'){
   if(job.account_id===platform)throw new Error('invalid_account_event');
   const mapping=await db.from('payment_connections').select('billing_entity_id').eq('account_id',job.account_id).single();if(mapping.error||!mapping.data||job.object_id!==job.account_id)throw new Error('unknown_account');
   const account=await stripe.accounts.retrieve(job.account_id);await guard();
   done(await db.rpc('bind_payment_connection',{p_entity:mapping.data.billing_entity_id,p_account:account.id,p_enabled:account.charges_enabled,p_submitted:account.details_submitted}));
- }else if(job.event_type.startsWith('customer.subscription.')){await subscription(job.object_id);
+ }else if(job.event_type.startsWith('customer.subscription.')){return await subscription(job.object_id)!==false;
  }else if(job.event_type.startsWith('invoice.')){
   const invoice=await stripe.invoices.retrieve(job.object_id,{},opts);
   if(invoice.livemode||invoice.currency!=='eur')throw new Error('invalid_invoice');
   const subId=objectId(invoice.parent?.subscription_details?.subscription);if(!subId)throw new Error('subscription_missing');
-  await subscription(subId);
-  if(job.account_id!==platform&&invoice.status!=='draft'){
-   const payments=await stripe.invoicePayments.list({invoice:invoice.id,status:'paid',limit:50},opts);
-   if(payments.has_more)throw new Error('invoice_requires_reconciliation');
-   const values=payments.data.map(payment=>{
-    const pi=objectId(payment.payment.payment_intent);
-    if(!pi||payment.livemode||payment.currency!=='eur'||!payment.amount_paid)throw new Error('unsupported_invoice_payment');
-    return{payment_intent:pi,amount:payment.amount_paid,paid_at:new Date((payment.status_transitions.paid_at||payment.created)*1000).toISOString()};
-   });
-   await guard();done(await db.rpc('apply_tuition_invoice',{p_event:job.id,p_attempt:job.attempts,p_account:job.account_id,p_subscription:subId,p_invoice:invoice.id,p_amount:invoice.amount_due,p_due:new Date((invoice.due_date||invoice.created)*1000).toISOString().slice(0,10),p_voided:invoice.status==='void',p_payments:values}));
-  }
+  return await subscription(subId)!==false;
  }else if(job.event_type.startsWith('refund.')){
   if(job.account_id===platform)throw new Error('platform_refund_requires_review');
   const refund=await stripe.refunds.retrieve(job.object_id,{},opts),pi=objectId(refund.payment_intent);
@@ -61,5 +107,27 @@ export async function reconcileEvent(db:SupabaseClient<Database>,stripe:Stripe,p
    if(!pi||refund.currency!=='eur')throw new Error('invalid_refund');await guard();
    done(await db.rpc('apply_stripe_refund',{p_event:job.id,p_attempt:job.attempts,p_account:job.account_id,p_payment_intent:pi,p_refund:refund.id,p_amount:refund.amount}));
   }
+ }else if(job.event_type.startsWith('charge.dispute.')){if(job.account_id===platform)throw new Error('platform_dispute_requires_review');await applyDispute(await stripe.disputes.retrieve(job.object_id,{},opts));
+ }else if(job.event_type.startsWith('checkout.session.')){
+  let session=await stripe.checkout.sessions.retrieve(job.object_id,{},opts);if(session.livemode)throw new Error('live_session_rejected');
+  const op=session.metadata?.gymindex_operation;if(!op)throw new Error('unmapped_session');
+  const operation=await db.from('billing_operations').select('request,kind,target_id').eq('id',op).single();if(operation.error||operation.data.kind!=='tuition_checkout'||(operation.data.request as {account_id?:string}).account_id!==job.account_id){if(job.account_id!==platform)throw new Error('checkout_assignment_conflict');}
+  const attempt=await db.from('payer_checkout_attempts').select('id').eq('id',op).maybeSingle();if(attempt.error)throw new Error('checkout_lookup_failed');
+  if(attempt.data&&operation.data){
+   const contract=await db.from('student_contracts').select('cancellation_received_at').eq('id',operation.data.target_id).single();if(contract.error)throw new Error('contract_missing');
+   if(contract.data.cancellation_received_at&&session.status==='open'){await guard();session=await stripe.checkout.sessions.expire(session.id,{},opts);}
+  }
+  if(attempt.data&&session.status!=='open'){await guard();done(await db.rpc('finish_payer_checkout',{p_operation:op,p_external:session.id,p_status:session.status==='complete'?'complete':'expired'}));}
+  if(attempt.data&&session.status==='expired'){await guard();done(await db.rpc('finish_unstarted_cancellation',{p_event:job.id,p_attempt:job.attempts,p_account:job.account_id,p_operation:op}));}
+  const sub=objectId(session.subscription);if(sub)return await subscription(sub)!==false;
  }else throw new Error('unsupported_event');
+ return true;
+ }catch(error){
+  if(error instanceof Error&&error.message==='slice_exhausted'){
+   done(await db.rpc('checkpoint_provider_event',{p_id:job.id,p_attempt:job.attempts,p_invoices:[...finishedInvoices],p_yield:true}));return false;
+  }
+  throw error;
+ }
 }
+
+export function serviceDate(seconds:number,zone:string){if(!Number.isFinite(seconds)||seconds<=0)throw new Error('invalid_service_date');return new Intl.DateTimeFormat('sv-SE',{timeZone:zone}).format(new Date(seconds*1000));}

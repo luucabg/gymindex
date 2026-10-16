@@ -2,6 +2,14 @@
 
 Actualizado: 16 de octubre de 2026.
 
+## Cobros V3: entrega local, sin publicar
+
+Implementados estado económico y cobertura por período, bajas persistentes, excepciones, avisos en alumnos/clases y bandeja de incidencias. Un pago reciente no elimina atrasos y una baja conserva el servicio pagado. Añadidos enlace/QR individual, código de verificación, justificante y proceso periódico con salud y reanudación. Contratación Stripe sandbox preparada; Square mantiene únicamente un adaptador desconectado y pruebas contractuales sintéticas.
+
+Docker y Supabase local operativos. Migraciones 18 a 25 solo locales, sin cambios en el proyecto alojado. Verificaciones: 20 pruebas unitarias, 25 PostgreSQL y seis V3 aprobadas. Las V3 incluyen cuatro recorridos con Auth local, Chrome y WebKit móvil y dos ensayos con respuestas Stripe sintéticas; detalles en HANDOFF_LATEST.md. Compilación, lint y tipos aprobados. Ninguna prueba de tarjeta contra Stripe o Square ejecutada. No hay aceptación de Felipe, envío externo de estos correos, push ni despliegue V3.
+
+Bloqueo confirmado: Square aún no dispone de aplicación y vendedores sandbox. Stripe tampoco tiene una cuenta de prueba conectada para este recorrido. Continuación, límites y mapa de R1 a R6 en [BILLING_V3.md](BILLING_V3.md). Las entregas publicadas que figuran debajo son antecedentes y no incluyen V3.
+
 ## Fotos por sede y demostración del panel, publicadas
 
 El propietario confirmó una foto opcional por sede. Se configura en Sedes y personal, Editar sede, Foto de perfil. Reutiliza el almacenamiento privado y los permisos de propietario/administrador. Preparación local a 256 por 256, validación y eliminación de metadatos en servidor, WebP final de hasta 64 KiB. Una sede no altera la foto de otra. La sustitución y retirada expiran la anterior para el limpiador existente; la imagen activa no vence por la retención de otras fotos. Caché privada del navegador de cinco minutos, sin caché compartida ni optimizador de Vercel. Las fotos de clase mantienen no-store.

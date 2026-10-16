@@ -2,7 +2,41 @@
 
 Actualizado: 16 de octubre de 2026.
 
-## Entrega actual: fotografía pública, demo y perfil por sede
+## Entrega actual: cobros V3 en local
+
+Rama `codex/modular-navigation`. Esta entrega no se ha subido ni publicado. El dominio y la base alojada conservan la versión anterior. No se han leído claves del ZIP, activado pagos reales, enviado correos externos ni modificado Aimos.
+
+### Implementado
+
+- Migraciones 18 a 25: cobertura por período, bajas y términos, incidencias, excepciones, capacidades del pagador, conciliación, mes suelto/matrícula, avances del proceso, fecha local de pagos y cierre de checkout tras baja.
+- `student-billing.tsx`, paneles de academia y acciones de cobros: deuda y cobertura separadas, bandeja prioritaria, avisos sin importes al instructor, presencia incluso sin cobertura y resolución auditada.
+- `payer-link.tsx`, `payer-page.tsx`, acciones y `/api/payer`: QR individual revocable, contratación preparada, código, baja sin acceso administrativo y justificante. ES/EN/PT.
+- `reconcile.ts`, `worker.ts`, `/api/cron/billing` y plantillas de correo: facturas anteriores, devoluciones/disputas, reintentos y salud. Square preparado en `square-sandbox.ts`, sin activación ni conexión OAuth de usuarios.
+- Lanzador aislado `scripts/local-v3.mjs`, programador local y suites V3. Se preservan fotos por sede, navegación, web pública, PWA y precios.
+
+### Qué está comprobado
+
+`npm run lint`, `npm run typecheck`, `npm test` (20 aprobadas), `npm run test:db` (25 aprobadas) y `node scripts/local-v3.mjs build` aprobados. `npm audit --omit=dev` informa cero vulnerabilidades conocidas en dependencias de ejecución. La revisión del árbol de desarrollo detecta cinco avisos en la cadena de herramientas de lint: `@next/eslint-plugin-next`, `eslint-config-next`, `fast-glob`, `micromatch` y `braces`. Pendiente actualización compatible; no se ha aplicado una actualización forzada ni rebajado Next.
+
+La suite `node scripts/local-v3.mjs test` terminó con seis pruebas aprobadas en 52,4 segundos: cuatro recorridos de navegador, Chrome y WebKit con iPhone emulado, y dos pruebas de conciliación con PostgreSQL real y respuestas Stripe sintéticas. Comprueba registro de pago desde UI, atrasos conservados, QR, verificación por correo local, baja y su justificante único, permisos de instructor, asistencia de inactivos y aislamiento entre equipos. También cubre cancelación con checkout abierto, duplicados, eventos antiguos, disputas, recuperación del estado del proveedor y reanudación por límite de tiempo sin consumir un intento fallido. Se corrigió la espera del test móvil para completar la redirección de entrada antes de iniciar otra navegación; no se relajaron las comprobaciones funcionales.
+
+Regresión económica: ocho contratos sintéticos por cuatro períodos de 120 EUR suman 3840 EUR. Probados parciales, devoluciones, fechas, disciplinas, becas, gracia explícita, falta de plan, suspensión del SaaS y reanudación de eventos más allá de cinco tramos. No demuestra deuda real ni prueba bancaria.
+
+Programador local PostgreSQL comprobado con invocaciones automáticas HTTP 200 y fecha de éxito persistente. Cobros y correo trabajan en paralelo con bloqueos independientes para no sumar dos presupuestos de cuarenta segundos. El proceso de cobros limita cada petición Stripe a cinco segundos y deja los reintentos a la cola. A las 21:27 UTC se observó un HTTP 500 durante la iteración local, sin causa identificada; el siguiente ciclo automático y tres comprobaciones directas posteriores devolvieron 200, sin errores. Falta ensayo sostenido antes de alojar el programador. Las cuentas Stripe sintéticas de los tests no están conectadas: si generan trabajo posterior, el proceso avisa `provider_not_configured` y no simula una sincronización correcta.
+
+Inspeccionadas las capturas reales de ficha, incidencias y pagador en escritorio/móvil; corregidos controles pequeños, separación de botones y mensajes tras la baja. Detector Impeccable sin incidencias en los tres componentes nuevos. Falta dispositivo físico y prueba con Felipe.
+
+Logs locales excluidos de Git: `.local/v3-static-final.log`, `.local/v3-final-checks.log`, `.local/v3-db-final.log`, `.local/v3-e2e-final.log`, `.local/v3-build-final.log` y capturas en `.local/qa`. No publicar estos archivos: contienen datos de prueba, enlaces y estado de sesión local.
+
+### Arranque y continuidad
+
+Con Docker y Supabase local activos, ejecutar `node scripts/local-v3.mjs` y abrir `http://127.0.0.1:3001`. El puerto 3000 no es el entorno de esta entrega. El lanzador carga exclusivamente el estado de Supabase local guardado en `.local/supabase.env`. Reproducción completa, programador y comandos de verificación en [BILLING_V3.md](BILLING_V3.md).
+
+No hace falta otra acción humana para continuar las pruebas locales. Para verificar cobros externos se necesitan aplicación y vendedores sandbox exclusivos de gymindex; Square sigue pendiente según el propietario. No compartir claves por chat. Faltan ensayos reales de contratación, tarjeta, fallo, devolución, cancelación externa, webhook y OAuth. Para Square, completar además callback y custodia/renovación de tokens después de validar el flujo.
+
+Antes de cualquier publicación: autorización nueva, copia, migraciones ensayadas y programador alojado verificado. El recorrido de tarjeta sigue cerrado fuera de sandbox. No marcar V3 completo en producción ni usar datos reales. Se conservan a continuación las entregas históricas.
+
+## Entrega anterior: fotografía pública, demo y perfil por sede
 
 Publicado el commit `b987c7726cdbb94b4bb450508a198742441b09e4` en gymindex.app y www.gymindex.app. Vercel confirma el despliegue `dpl_3LmqYGdaxNjo25KeAxUkbvnFpgqy` como Ready, con destino production y funciones en Frankfurt. Repositorio privado luucabg/gymindex y proyecto gymindex de lucabenidze10-6756 verificados antes de publicar.
 

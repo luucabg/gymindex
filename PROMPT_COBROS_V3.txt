@@ -1,0 +1,44 @@
+Continúa el proyecto actual. Lee AGENTS.md, docs/PROJECT_STATUS.md,
+docs/HANDOFF_LATEST.md y estos dos documentos nuevos:
+- docs/REVISION_COBROS_2026-10-16.md
+- docs/COBROS_ASISTENCIAS_Y_BAJAS_V3.md
+
+Nuevo objetivo prioritario: que Felipe detecte cualquier impago,
+cancelación y asistencia sin cobertura, sin depender de revisar Square
+manualmente ni de impedir bajas legítimas. El caso descrito de Cork
+(ocho alumnos a 120 EUR durante varios meses) debe convertirse en una
+prueba de regresión con contratos y obligaciones sintéticas válidas.
+
+Conserva la aplicación, equipo/sedes, ES/EN/PT, diseño, PWA, precios y
+migraciones existentes. No empieces de cero ni vuelvas a una landing.
+
+Primero revisa los hallazgos R1-R6 contra el código actual. Implementa
+estado económico/cobertura por período, bajas comunicadas y programadas,
+bandeja de incidencias y avisos en alumnos y clases, con permisos,
+auditoría y pruebas. Presencia real y autorización de acceso son cosas
+diferentes: no borres asistencias ni marques pagado por una excepción.
+
+Prepara el recorrido alumno → plan → QR/enlace individual → tarjeta
+segura → pago confirmado → cobertura. El pagador no debe entrar en el
+panel administrativo ni necesitar una contraseña para pagar.
+
+Evalúa Square para las cuotas de los alumnos, sin eliminar Stripe ni
+cambiar el proveedor del SaaS. Comprueba los enlaces externos de baja,
+OAuth y las capacidades reales en sandbox. Donde falten credenciales,
+distingue pruebas sintéticas de integración real y continúa con lo demás.
+
+Completa eventos, worker monitorizado y conciliación periódica. No basta
+la última factura pagada ni un script que solo se lanza manualmente.
+Prueba fallos, duplicados, meses anteriores impagados, cancelación externa,
+webhook perdido, datos desactualizados y el primer acceso posterior.
+
+No uses ni publiques los secretos del ZIP. No rotes claves por tu cuenta.
+No toques Aimos, no actives live, no envíes correos a alumnos reales,
+no proceses biometría real y no hagas push ni deploy sin autorización:
+un push puede publicar el proyecto.
+
+Implementa por recorridos completos, corrige lo encontrado y repite las
+pruebas que correspondan. Actualiza PROJECT_STATUS y HANDOFF con archivos
+cambiados, pruebas ejecutadas, resultados, simulaciones y pendientes.
+No afirmes que funciona en producción ni que Felipe lo ha validado si
+no se ha comprobado. Empieza trabajando en local, no solo con un plan.

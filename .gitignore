@@ -1,6 +1,8 @@
 # Dependencias, build y pruebas
 node_modules/
 .next/
+.next-v3/
+.next-build-v3/
 out/
 dist/
 coverage/

@@ -2,6 +2,22 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {database,identity,asUser,createOrg,location} from './harness.ts';
+test('Reconciliation checkpoints resume beyond five slices, keep lease fencing and count only real failures',async()=>{
+ const db=await database();try{
+  await db.exec('set role service_role');const id=(await db.query<{id:string}>("select public.ingest_stripe_event('acct_platform','acct_platform','evt_checkpoint','customer.subscription.updated','sub_checkpoint') id")).rows[0].id;
+  for(let i=1;i<=7;i++){
+   const job=(await db.query<{attempts:number;failure_count:number}>('select * from public.claim_provider_event()')).rows[0];assert.equal(job.attempts,i);assert.equal(job.failure_count,0);
+   await db.query('select public.checkpoint_provider_event($1,$2,$3,true)',[id,i,['in_completed']]);
+   await assert.rejects(db.query('select public.finish_provider_event($1,$2)',[id,i]),/stale_job/);
+   await db.exec('reset role');await db.query('update public.provider_events set available_at=now() where id=$1',[id]);await db.exec('set role service_role');
+  }
+  for(let i=8;i<=12;i++){
+   assert.equal((await db.query('select * from public.claim_provider_event()')).rows.length,1);await db.query("select public.finish_provider_event($1,$2,'provider_unavailable')",[id,i]);
+   await db.exec('reset role');await db.query('update public.provider_events set available_at=now() where id=$1',[id]);await db.exec('set role service_role');
+  }
+  assert.equal((await db.query('select * from public.claim_provider_event()')).rows.length,0);
+ }finally{await db.close();}
+});
 test('PostgreSQL: durable Stripe deduplication, stale lease rejection and owner-only SaaS activation',async()=>{
  const db=await database();try{
  const owner=await identity(db,'stripe@example.test'),other=await identity(db,'stripe+other@example.test');await asUser(db,owner);

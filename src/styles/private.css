@@ -59,3 +59,24 @@
  .app-sidebar .app-menu nav .app-nav-group h2{margin-top:20px;font-size:12px}
  .app-sidebar .mobile-app-nav button[aria-current]{background:#e5eafa;color:var(--blue);font-weight:700}
 }
+.billing-attention { padding-block: 20px; border-block: 1px solid var(--line, #e3e5e1); }
+.billing-issues { padding: 0; margin: 16px 0; list-style: none; }
+.billing-issues > li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: start; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line, #e3e5e1); }
+.billing-issues > li > svg { color: #8a4b13; margin-top: 4px; }
+.billing-issues p { margin: 4px 0; }
+.billing-issues small, .billing-facts small { display: block; color: #59636f; }
+.billing-issues details { max-width: 350px; margin: 0; }
+.billing-facts { display: flex; flex-wrap: wrap; gap: 24px 48px; margin: 20px 0; }
+.billing-facts dt { font-size: 14px; color: #59636f; }
+.billing-facts dd { margin: 6px 0; font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.access-badge { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; white-space: normal; }
+.access-badge small { flex-basis: 100%; color: inherit; }
+.app-table td > .access-badge { display: flex; width: fit-content; margin-block: 4px; }
+.student-billing .section-toolbar { flex-wrap: wrap; gap: 12px; }
+@media (max-width: 600px) {
+ .billing-issues > li { grid-template-columns: 20px minmax(0, 1fr); }
+ .billing-issues details { grid-column: 2; width: 100%; }
+ .billing-facts { gap: 20px; }
+}
+.payer-page{max-width:620px;margin:0 auto;padding:32px 16px 80px;min-height:100dvh}.payer-brand{font-weight:750;font-size:24px;letter-spacing:-1px;margin-bottom:24px}.payer-page .app-section{padding:clamp(20px,5vw,36px)}.payer-page h1{font-size:clamp(30px,6vw,40px);margin:12px 0 24px}.payer-page .payer-price{font-size:32px;font-weight:650;margin:16px 0}.payer-price small{font-size:16px;font-weight:400}.payer-page .app-details{margin:24px 0}.payer-page .button{min-height:44px}.payer-page p{line-height:1.6}.payer-link{display:grid;justify-items:start;gap:12px;margin-top:20px}.payer-link label{width:100%}.payer-link input{width:100%}.payer-link img{max-width:100%;height:auto}.payer-page .app-alert{color:#a32b23;background:#fff1ef;padding:16px;border-radius:8px}
+.payer-link-controls{display:flex;flex-wrap:wrap;gap:12px}.payer-link input{min-height:44px;border:1px solid #d9dfe6;border-radius:8px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;color:#233342}.payer-link label{display:grid;gap:8px}

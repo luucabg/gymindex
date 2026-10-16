@@ -1,0 +1,3 @@
+import {defineConfig,devices} from '@playwright/test';
+if(process.env.NEXT_PUBLIC_SUPABASE_URL!=='http://127.0.0.1:54321'||process.env.APP_ENV!=='development'||process.env.APP_URL!=='http://127.0.0.1:3001')throw new Error('V3 tests require the isolated local-v3 runner.');
+export default defineConfig({testDir:'./tests/integration',testMatch:['billing-v3.spec.ts','billing-provider-v3.spec.ts'],workers:1,fullyParallel:false,timeout:120000,expect:{timeout:15000},reporter:'list',outputDir:'.local/v3-test-results',use:{baseURL:'http://127.0.0.1:3001',trace:'off',video:'off',screenshot:'off'},projects:[{name:'v3-desktop',use:{...devices['Desktop Chrome'],channel:'chrome'}},{name:'v3-mobile',testMatch:'billing-v3.spec.ts',use:{...devices['iPhone 13'],browserName:'webkit'}}]});
