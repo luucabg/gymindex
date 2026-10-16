@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "npm ci",
+  "buildCommand": "node scripts/check-deployment.mjs && npm run build",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':!docs/**' ':!*.md' ':!tests/**'",
+  "regions": ["fra1"],
+  "fluid": true
+}

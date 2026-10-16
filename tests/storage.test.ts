@@ -4,8 +4,19 @@ import {mkdtemp,rm} from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import sharp from "sharp";
-import {objectStore,safeObjectPath} from "../src/lib/storage/store.ts";
+import {objectStore,safeObjectPath,storageConfig} from "../src/lib/storage/store.ts";
 import {validateImage,boundedBody,MAX_FILE_BYTES} from "../src/lib/storage/validation.ts";
+
+test('hosted storage cannot silently fall back to a temporary filesystem',()=>{
+ const local={OBJECT_STORAGE_PROVIDER:'local',APP_ENV:'development',NODE_ENV:'production'} as const;
+ assert.equal(storageConfig(local)?.provider,'local');
+ assert.equal(storageConfig({...local,VERCEL:'1'}),null);
+ assert.equal(storageConfig({...local,APP_ENV:'staging'}),null);
+ const r2={OBJECT_STORAGE_PROVIDER:'r2',R2_ENDPOINT:`https://${'a'.repeat(32)}.eu.r2.cloudflarestorage.com`,R2_BUCKET_NAME:'synthetic',R2_ACCESS_KEY_ID:'synthetic',R2_SECRET_ACCESS_KEY:'synthetic',VERCEL:'1'};
+ assert.equal(storageConfig(r2)?.provider,'r2');
+ assert.equal(storageConfig({...r2,R2_ENDPOINT:r2.R2_ENDPOINT.replace('.eu.','.')}),null);
+ assert.equal(storageConfig({...r2,R2_SECRET_ACCESS_KEY:''}),null);
+});
 
 test("private image validation decodes, strips metadata, rejects fake and oversized inputs",async()=>{
  const image=await sharp({create:{width:48,height:32,channels:3,background:"#2946cf"}}).png().toBuffer();

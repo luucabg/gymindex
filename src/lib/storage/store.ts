@@ -9,6 +9,12 @@ export function safeObjectPath(root:string,key:string){
  const resolved=path.resolve(root,key);if(!resolved.startsWith(path.resolve(root)+path.sep))throw new Error("invalid_object_key");return resolved;
 }
 type StoreConfig={provider:"local";root:string}|{provider:"r2";endpoint:string;bucket:string;accessKeyId:string;secretAccessKey:string};
+const r2Endpoint=/^https:\/\/[a-f0-9]{32}\.eu\.r2\.cloudflarestorage\.com\/?$/;
+export function storageConfig(env:Partial<NodeJS.ProcessEnv>=process.env):StoreConfig|null{
+ if(env.OBJECT_STORAGE_PROVIDER==="local")return !env.VERCEL&&(env.NODE_ENV!=="production"||env.APP_ENV==="development")?{provider:"local",root:env.LOCAL_UPLOAD_DIR||".local-data/uploads"}:null;
+ if(env.OBJECT_STORAGE_PROVIDER!=="r2"||!r2Endpoint.test(env.R2_ENDPOINT||"")||!env.R2_BUCKET_NAME||!env.R2_ACCESS_KEY_ID||!env.R2_SECRET_ACCESS_KEY)return null;
+ return{provider:"r2",endpoint:env.R2_ENDPOINT!,bucket:env.R2_BUCKET_NAME,accessKeyId:env.R2_ACCESS_KEY_ID,secretAccessKey:env.R2_SECRET_ACCESS_KEY};
+}
 export function objectStore(config:StoreConfig){
  if(config.provider==="local")return{
   async put(key:string,bytes:Uint8Array){if(bytes.length>MAX_FILE_BYTES)throw new Error("invalid_size");const file=safeObjectPath(config.root,key);await mkdir(path.dirname(file),{recursive:true});await writeFile(file,bytes,{flag:"wx",mode:0o600});},
@@ -16,7 +22,7 @@ export function objectStore(config:StoreConfig){
   async remove(key:string){await unlink(safeObjectPath(config.root,key)).catch((error:NodeJS.ErrnoException)=>{if(error.code!=="ENOENT")throw error;});},
   async putUrl(){return null;},async getUrl(){return null;},
  };
- if(!/^https:\/\/[a-f0-9]{32}\.eu\.r2\.cloudflarestorage\.com\/?$/.test(config.endpoint)||!config.bucket||!config.accessKeyId||!config.secretAccessKey)throw new Error("r2_eu_configuration_required");
+ if(!r2Endpoint.test(config.endpoint)||!config.bucket||!config.accessKeyId||!config.secretAccessKey)throw new Error("r2_eu_configuration_required");
  const client=new S3Client({region:"auto",endpoint:config.endpoint,credentials:{accessKeyId:config.accessKeyId,secretAccessKey:config.secretAccessKey}});
  const input=(key:string)=>{safeObjectPath("objects",key);return{Bucket:config.bucket,Key:key};};
  return{
