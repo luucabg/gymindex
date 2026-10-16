@@ -27,6 +27,16 @@ test("private image validation decodes, strips metadata, rejects fake and oversi
  const stream=new ReadableStream<Uint8Array>({start(controller){controller.enqueue(Buffer.alloc(9));controller.close();}});
  await assert.rejects(boundedBody(stream,8),/invalid_size/);
 });
+test('R2 upload signatures bind the reserved size and content type',async()=>{
+ const store=objectStore({provider:'r2',endpoint:`https://${'a'.repeat(32)}.eu.r2.cloudflarestorage.com`,bucket:'synthetic',accessKeyId:'synthetic',secretAccessKey:'synthetic'});
+ const key=`staging/${crypto.randomUUID()}/${crypto.randomUUID()}`;
+ const url=await store.putUrl(key,128);assert.ok(url);
+ const signed=new URL(url);
+ assert.equal(signed.searchParams.get('X-Amz-SignedHeaders'),'content-length;content-type;host');
+ assert.equal(signed.searchParams.get('X-Amz-Expires'),'120');
+ await assert.rejects(store.putUrl(key,MAX_FILE_BYTES+1),/invalid_size/);
+ await assert.rejects(store.putUrl(key,0),/invalid_size/);
+});
 test("local private objects cannot overwrite validated bytes or escape the storage root",async()=>{
  const root=await mkdtemp(path.join(os.tmpdir(),"gymindex-storage-"));try{
  const store=objectStore({provider:"local",root});const key=`private/${crypto.randomUUID()}/${crypto.randomUUID()}`;

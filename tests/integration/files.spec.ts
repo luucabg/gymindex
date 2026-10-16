@@ -22,7 +22,7 @@ test('private class image uploads, survives reload and rejects other academies, 
  expect((await sharp(await response.body()).metadata()).format).toBe('webp');
  await page.reload();
  await expect(preview).toBeVisible();
- const origin = 'http://127.0.0.1:3000';
+ const origin = new URL(page.url()).origin;
  expect((await page.request.post(`${path}/finalize`, {headers: {origin}})).status()).toBe(200);
  expect((await page.request.put(path, {headers: {origin}, data: image})).status()).toBe(400);
  expect((await page.request.post(`${path}/finalize`, {headers: {origin: 'https://untrusted.example'}})).status()).toBe(403);
