@@ -10,7 +10,7 @@ No hay autorización de publicación, facturación, Stripe live, gasto ni datos 
 
 ## Implementado y límites
 
-- Repositorio privado luucabg/gymindex creado. Navegador y GitHub CLI verificados como luucabg. Primera base subida: 5b1d8dd. Secretos, archivos locales y artefactos excluidos.
+- Repositorio privado luucabg/gymindex creado. Navegador y GitHub CLI verificados como luucabg. Base 5b1d8dd y aplicación 93d3a21 subidas a main. Secretos, archivos locales y artefactos excluidos. Revisión de 113 archivos preparados y comprobación de diff correctas.
 - Aplicación privada Next.js/TypeScript con Supabase Auth SSR y once migraciones. Onboarding por pasos con guardar y salir, invitaciones ligadas al correo, roles y ámbito por sede, administrador de plataforma con MFA, alumnos, clases y asistencia.
 - Cuotas, pagos manuales, devoluciones y anulación con historial. Agregación de saldos antes de paginar. Inventario con variantes, reservas, pago, entrega, retorno de material y traslados. Informes y CSV acotado.
 - Archivos privados con validación de bytes y copia WebP inmutable. Adaptadores local y R2, limpieza de caducados y outbox de correo con reintentos.
@@ -24,7 +24,7 @@ Estos módulos usan consultas y escrituras reales de Supabase en el código. No 
 
 | Recurso | Estado |
 | --- | --- |
-| GitHub | Privado, creado y con primer push verificado. Los commits de aplicación se registran en Git. |
+| GitHub | Privado, creado y con código de aplicación enviado. Los commits se registran en Git y HANDOFF. |
 | Supabase | Organización Free gymindex y gymindex-dev creados, Frankfurt y Healthy. No se han aplicado migraciones ni configurado claves locales. |
 | Docker | Instalado, sin daemon operativo. Fallo de socket sailor-ingest.sock; no se ha borrado configuración ni restablecido el entorno. |
 | R2 | La activación pide una suscripción de facturación. No se activó ni se creó bucket. |

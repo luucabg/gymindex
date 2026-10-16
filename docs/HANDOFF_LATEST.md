@@ -6,6 +6,10 @@ Fecha: 16 de octubre de 2026.
 
 El repositorio privado `luucabg/gymindex` existe. La primera base está subida y las identidades del navegador y GitHub CLI se comprobaron. La web pública, su imagen de personas ficticias, la marca gymindex, ES/EN/PT y los precios se conservan.
 
+Código principal de esta entrega: commit `93d3a21`, rama `main`, enviado a `https://github.com/luucabg/gymindex`. Base previa: `5b1d8dd`. Los ajustes posteriores de configuración y de este informe quedan en un commit de cierre. Consultar `git log -3 --oneline` para la cabecera definitiva.
+
+Antes del envío se revisaron los 113 archivos preparados, las exclusiones y los patrones de credenciales. `npm run check:staged` y `git diff --cached --check` terminaron correctamente. No se versionaron los archivos locales de cuentas ni configuración. El envío usó el gestor de credenciales de GitHub CLI solo para ese comando; la configuración global de Git no cambió.
+
 Hay código de aplicación privada y once migraciones: Auth SSR, onboarding guardado por pasos, invitaciones, roles, panel de plataforma con MFA, sedes, alumnos, clases, asistencia, archivos privados, cuotas y pagos manuales, preparación Stripe sandbox, revisión de reconocimiento, inventario e informes. Los datos de estos módulos se leen y escriben en Supabase; no existe un modo de aplicación privada que finja persistencia.
 
 La aplicación privada todavía no está operativa contra el proyecto alojado. Supabase `gymindex-dev` está creado, pero faltan claves locales y aplicar las migraciones. Docker Desktop falla al arrancar por `sailor-ingest.sock`, por lo que tampoco se ha levantado Supabase local. No se ha restablecido Docker ni eliminado su configuración.
@@ -15,7 +19,7 @@ La aplicación privada todavía no está operativa contra el proyecto alojado. S
 1. `npm ci` con Node.js 24.
 2. `npm run dev`. Página pública: `http://127.0.0.1:3000/es`, también `/en` y `/pt`. Acceso: `/es/login`. Sin configuración, el formulario explica que no está disponible.
 3. Guardar en `.env.services.local`, sin compartirlos por chat, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` y `SUPABASE_DB_PASSWORD` exclusivamente de `gymindex-dev`. Su URL y referencia ya están anotadas en ese archivo local. La clave secret solo la necesitan archivos y trabajos privilegiados, nunca operaciones normales.
-4. `npm run setup:env` genera o actualiza `.env.local`, conservando valores existentes. Nunca muestra claves. Reiniciar el servidor de desarrollo después de configurar.
+4. `npm run setup:env` genera o actualiza `.env.local`, conservando valores existentes. Solo exige URL y clave publicable para habilitar el acceso básico. Archivos y trabajos permanecen bloqueados si falta la clave secret. Nunca muestra claves. Reiniciar el servidor de desarrollo después de configurar.
 5. Aplicar las migraciones en orden mediante Supabase CLI, después de autenticarla y vincular exclusivamente el proyecto dev indicado en `docs/RESOURCE_MAP.local.md`. Revisar primero `npx supabase db push --dry-run`; después `npx supabase db push --skip-vault`. No ejecutar `db reset` contra el proyecto alojado.
 6. Configurar Auth: URL local, redirects de confirmación y recuperación, confirmación obligatoria, contraseña mínima de diez caracteres y TOTP. `supabase/config.toml` contiene la configuración local; no se ha enviado automáticamente al servicio alojado.
 7. Crear y verificar la identidad del propietario desde el registro. Elegir explícitamente su UUID Auth. `scripts/bootstrap-platform.sql` explica la asignación por mantenimiento. Completar MFA al entrar en `/es/platform`. No se ha designado un administrador humano ni enviado contraseñas.
@@ -64,7 +68,7 @@ Para las pruebas privadas con Supabase real: configurar `E2E_PRIVATE_ENABLED=1` 
 
 | Servicio | Comprobado | Pendiente |
 | --- | --- | --- |
-| GitHub | Identidad `luucabg`, repositorio privado y primer push. | Consultar `git log` para los commits posteriores de aplicación. |
+| GitHub | Identidad `luucabg`, repositorio privado y aplicación subida en `93d3a21`. | Sin bloqueo. Consultar `git log` para el commit posterior de cierre. |
 | Supabase | Organización Free gymindex y proyecto gymindex-dev en Frankfurt, estado Healthy. | Claves locales, migraciones, configuración Auth y suite con sesiones reales. |
 | Cloudflare R2 | Cuenta correcta; alta solicita activar una suscripción de facturación. | Bloqueado por la prohibición de activar facturación. No hay bucket ni claves R2. |
 | Resend | Cuenta correcta; formulario de clave dedicada con permiso de envío preparado. | Creación de clave por el titular, guardado local y ensayo solo al destinatario autorizado. No hay dominio, SMTP ni envío comprobado. |

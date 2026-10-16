@@ -4,7 +4,7 @@ Actualizado: 16 de octubre de 2026. Esta tabla sustituye el alcance anterior lim
 
 | Hito | Estado comprobado | Salida pendiente |
 | --- | --- | --- |
-| 0. GitHub | Repositorio privado creado, identidad verificada y primera base subida. | Commits de desarrollo y verificación final en HANDOFF. |
+| 0. GitHub | Repositorio privado creado, identidad verificada y aplicación subida a main en 93d3a21. Exclusiones y diff revisados. | Sin bloqueo en este paso. Evidencias en HANDOFF. |
 | A. Acceso y academia | Código SSR, onboarding, invitaciones, permisos, MFA, alumnos, clases y asistencia. RLS probado en PGlite. | Conectar Auth y migraciones a Supabase; ejecutar suite privada con sesiones reales. |
 | B. Archivos y correo | Adaptadores local/R2, validación de imagen y outbox con reintentos. Pruebas locales ejecutadas. | R2 requiere facturación no autorizada. Resend, SMTP y entrega pendientes de credencial y comprobación. |
 | C. Cobros | Registros manuales y devoluciones probados en SQL. Código de Stripe sandbox, Connect, checkout, portal y eventos. | Cuenta independiente, claves y dos academias conectadas de prueba. Sin operaciones externas ejecutadas. |

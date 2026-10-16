@@ -1,7 +1,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {parseEnv} from 'node:util';
 const services=parseEnv(await readFile('.env.services.local','utf8'));
-for(const name of ['NEXT_PUBLIC_SUPABASE_URL','NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY','SUPABASE_SECRET_KEY']){
+for(const name of ['NEXT_PUBLIC_SUPABASE_URL','NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY']){
  if(!services[name])throw new Error(`Falta ${name} en el archivo local. No compartas su valor por el chat.`);
 }
 let existing={};try{existing=parseEnv(await readFile('.env.local','utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
