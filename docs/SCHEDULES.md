@@ -26,7 +26,7 @@ La expiración de una imagen no vuelve a abrir su solicitud. Las clases cancelad
 
 ## Operación y reversión
 
-Programadores: gymindex-class-schedules a los siete minutos de cada hora y gymindex-schedule-history-cleanup diariamente a las 03:35 UTC. Configuración comprobada en gymindex-dev. La función de generación también se ha ejecutado directamente en ese proyecto. La primera ejecución programada no se presenta como observada si aún no consta en cron.job_run_details.
+Programadores: gymindex-class-schedules a los siete minutos de cada hora y gymindex-schedule-history-cleanup diariamente a las 03:35 UTC. Configuración comprobada en gymindex-dev. La función de generación se ejecutó directamente y también mediante pg_cron, con resultado succeeded observado en cron.job_run_details. La comprobación adelantó temporalmente el trabajo a cada minuto y restauró después su frecuencia horaria. Evidencia en .local/qa/schedule-cron.json.
 
 Las migraciones son aditivas y mantienen compatibles las funciones anteriores. Para volver al frontend anterior se puede promover su deployment sin eliminar tablas. Si hace falta detener la generación, desactivar únicamente gymindex-class-schedules; no tocar los trabajos de correo o archivos. No borrar sesiones para deshacer un horario: pausar la regla conserva su historial.
 

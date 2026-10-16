@@ -13,7 +13,7 @@ El propietario autorizó después la publicación en Vercel y la configuración 
 - Horario por sede en el cuarto paso del alta y en Clases. Reglas de varios días, hora local, duración y aviso configurable, diez minutos por defecto.
 - Sesiones persistentes generadas para los próximos 35 días, ampliadas por un trabajo privado de Supabase. Cambios individuales, fotos y asistencia protegidos; cancelaciones puntuales conservadas.
 - Avisos dentro de la aplicación, foto recibida, sin foto y cierre manual de lista. Una foto no registra asistencia ni activa reconocimiento real. No hay avisos con la aplicación cerrada.
-- Migraciones 13 a 15 aplicadas en gymindex-dev, 38 tablas públicas con RLS. Costes, límites, permisos y reversión en SCHEDULES.md. Verificación y publicación de esta entrega en HANDOFF_LATEST.
+- Migraciones 13 a 15 aplicadas en gymindex-dev, 38 tablas públicas con RLS. Costes, límites, permisos y reversión en SCHEDULES.md. Publicación 24cb699 READY en gymindex.app; generación por pg_cron observada como succeeded. Diez pruebas de acceso y siete privadas alojadas correctas. La octava se bloquea al invitar por el límite de 80 entradas de correo/24 h; no se ha eludido. Todas las pruebas alojadas de horarios, avisos y fotos pasan. Verificación completa en HANDOFF_LATEST.
 
 ## Revisión de experiencia del 16 de octubre
 
@@ -48,7 +48,7 @@ El propietario autorizó después la publicación en Vercel y la configuración 
 ## Implementado y límites
 
 - Repositorio privado luucabg/gymindex creado. Navegador y GitHub CLI verificados como luucabg. Base 5b1d8dd y aplicación 93d3a21 subidas a main. Secretos, archivos locales y artefactos excluidos. Revisión de 113 archivos preparados y comprobación de diff correctas.
-- Aplicación privada Next.js/TypeScript con Supabase Auth SSR y doce migraciones. Onboarding por pasos con guardar y salir, invitaciones ligadas al correo, roles y ámbito por sede, administrador de plataforma con MFA, alumnos, clases y asistencia.
+- Aplicación privada Next.js/TypeScript con Supabase Auth SSR y quince migraciones. Onboarding por pasos con guardar y salir, invitaciones ligadas al correo, roles y ámbito por sede, administrador de plataforma con MFA, alumnos, clases y asistencia.
 - Cuotas, pagos manuales, devoluciones y anulación con historial. Agregación de saldos antes de paginar. Inventario con variantes, reservas, pago, entrega, retorno de material y traslados. Informes y CSV acotado.
 - Archivos privados con validación de bytes y copia WebP inmutable. Adaptadores local y R2, limpieza de caducados y outbox de correo con reintentos.
 - Código Stripe exclusivamente sandbox: identidad de cuenta, Connect v1, checkout SaaS y de alumnos, portal, cancelación, reembolso, webhook firmado y conciliación duradera. No se ha ejecutado contra Stripe.
@@ -83,7 +83,7 @@ Validación final de esta revisión: 64 pruebas correctas, lint, tipos y compila
 | Recurso | Estado |
 | --- | --- |
 | GitHub | Privado, creado y con código de aplicación enviado. Los commits se registran en Git y HANDOFF. |
-| Supabase | CLI verificada como luucabg, proyecto gymindex-dev Healthy en Frankfurt. Doce migraciones, RLS y Auth configurados; claves locales y veintidós pruebas privadas correctas. |
+| Supabase | CLI verificada como luucabg, proyecto gymindex-dev Healthy en Frankfurt. Quince migraciones, 38 tablas con RLS y Auth configurados. Pruebas de esta entrega en HANDOFF_LATEST. |
 | Docker | Instalado, sin daemon operativo. Fallo de socket sailor-ingest.sock; no se ha borrado configuración ni restablecido el entorno. |
 | R2 | Suscripción activada por el propietario. Bucket privado UE, claves limitadas, integración real y limpieza diaria desplegadas. |
 | Resend | Dominio verificado y SMTP de Supabase conectado. Recuperación entregada. Invitaciones API, reintentos alojados y webhook de entrega comprobados; correos con logo ES/EN/PT. |
