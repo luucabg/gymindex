@@ -6,7 +6,18 @@ Actualizado: 16 de octubre de 2026.
 
 El propietario amplió expresamente el trabajo a la aplicación privada y a recursos de desarrollo. Se conservan web pública, marca gymindex, ES/EN/PT, siete días de prueba y precios: 49 EUR/mes primera sede, 29 adicionales; 490 y 290 EUR/año. El límite es de 500 alumnos activos por sede.
 
-No hay autorización de publicación, facturación, Stripe live, gasto ni datos reales. Los documentos V2 sustituyen la anterior limitación a la landing.
+El propietario autorizó después la publicación en Vercel y la configuración de gymindex.app. Ha elegido activar Pro más adelante y activó personalmente la suscripción R2. Siguen prohibidos contratar planes desde el agente, Stripe live y datos reales. El entorno publicado es staging con Supabase dev; no se declara lanzamiento comercial.
+
+## Despliegue del 16 de octubre
+
+- https://gymindex.app operativo con TLS válido, ES/EN/PT y redirección 308 desde www. Proyecto dedicado en la cuenta Vercel autorizada, conectado al repositorio privado; funciones en Frankfurt y Node.js 24.
+- Landing estática en CDN con HIT comprobado. Paneles privados sin caché compartida. Previews protegidas sin credenciales de servicios. No se cambian marca, idiomas ni precios.
+- Supabase Auth apunta al dominio, conserva callbacks locales y usa SMTP Resend. Dominio verificado, TLS obligatorio y clave de envío limitada a gymindex.app. Un correo real de recuperación fue solicitado desde la web y figura Delivered en Resend, sin abrir el enlace ni cambiar la contraseña del propietario.
+- R2 privado europeo conectado. Subida directa, validación WebP, tamaño exacto firmado y lectura temporal privada. Se comprobó un rechazo 403 por tamaño distinto y una subida válida.
+- Limpieza diaria de archivos caducados con CRON_SECRET, lote máximo de 50 y tiempo acotado. Reintento y conservación de archivos vigentes comprobados. El endpoint publicado rechaza solicitudes no autorizadas y acepta la credencial correcta.
+- Validación nueva: lint, tipos, build y 15 pruebas unitarias correctos. Dos recorridos completos de academia en el dominio y dos pruebas de archivos R2 en escritorio y móvil. Dos pruebas locales de archivos adicionales. Pruebas reales de mantenimiento y lectura/escritura R2 correctas. No se repiten ni se atribuyen aquí las 64 pruebas de la revisión anterior.
+- Commits de aplicación: 746e629, a9707d2 y abdd2a2. Secretos excluidos, staged scan y diff comprobados antes del push. Detalle de operación y pendientes en HANDOFF_LATEST.
+- Cierre sobre abdd2a2: deployment Ready verificado, pruebas alojadas de archivos repetidas en escritorio y móvil, dos correctas en 30 segundos. HTTPS, caché pública, redirección www, sesión privada y cron comprobados otra vez. Cron Enabled verificado en Vercel, con ventana Hobby entre 03:00 y 04:00 UTC.
 
 ## Implementado y límites
 
@@ -48,14 +59,14 @@ Validación final de esta revisión: 64 pruebas correctas, lint, tipos y compila
 | GitHub | Privado, creado y con código de aplicación enviado. Los commits se registran en Git y HANDOFF. |
 | Supabase | CLI verificada como luucabg, proyecto gymindex-dev Healthy en Frankfurt. Once migraciones, RLS y Auth configurados; claves locales y veintidós pruebas privadas correctas. |
 | Docker | Instalado, sin daemon operativo. Fallo de socket sailor-ingest.sock; no se ha borrado configuración ni restablecido el entorno. |
-| R2 | La activación pide una suscripción de facturación. No se activó ni se creó bucket. |
-| Resend | Identidad comprobada, formulario de clave de envío preparado. Falta intervención del titular y prueba de entrega. |
+| R2 | Suscripción activada por el propietario. Bucket privado UE, claves limitadas, integración real y limpieza diaria desplegadas. |
+| Resend | Dominio verificado y SMTP de Supabase conectado. Recuperación entregada. Outbox de invitaciones y avisos aún pendiente de operación alojada. |
 | Stripe | Falta crear la cuenta independiente gymindex y sandbox por el titular. No se han utilizado claves, productos ni configuraciones de Aimos. |
-| Vercel | Cuenta y plan Hobby comprobados. Sin importación ni despliegue. |
+| Vercel | Proyecto GitHub desplegado en gymindex.app con HTTPS. Hobby observado; el propietario activará Pro antes de uso comercial. |
 
-Las identidades exactas y referencias de recursos permanecen en docs/RESOURCE_MAP.local.md, fuera de Git. `.env.services.local` contiene las claves Supabase; `npm run setup:env` generó `.env.local`. No se muestran ni versionan valores secretos. Stripe, R2 y Resend siguen pendientes.
+Las identidades exactas y referencias de recursos permanecen en docs/RESOURCE_MAP.local.md, fuera de Git. Las credenciales están en archivos locales ignorados y almacenes de proveedores. No se muestran ni versionan valores secretos. Stripe sigue pendiente; R2 y SMTP ya están comprobados.
 
-## Verificación ejecutada
+## Verificación histórica anterior al despliegue
 
 - `npm run lint`: PASS, sin errores tras la revisión final.
 - `npm run typecheck`: correcto con todos los módulos privados y la suite de integración preparada.
@@ -81,6 +92,6 @@ Las identidades exactas y referencias de recursos permanecen en docs/RESOURCE_MA
 
 `PRIVATE_APP_DECISIONS.md` recoge las decisiones reversibles y su motivo. `PERMISSIONS.md` describe el reparto de permisos. `HANDOFF_LATEST.md` contiene comandos y pasos humanos mínimos.
 
-Supabase y el recorrido básico ya están desbloqueados. El propietario ya completó MFA y confirmó su entrada en `/es/platform`. Quedan la entrega del correo de recuperación, R2 y dos cuentas Connect de prueba. La recuperación con token real, los archivos locales privados y el inventario completo con solicitudes concurrentes ya se han comprobado. El ensayo de concurrencia es acotado y no acredita carga sostenida.
+Supabase, R2, SMTP y los recorridos alojados están desbloqueados. El propietario ya completó MFA; puede entrar en https://gymindex.app/es/platform con su cuenta. Quedan dos cuentas Connect de prueba y operación del outbox de negocio. El ensayo de concurrencia anterior es acotado y no acredita carga sostenida. La entrega del correo de recuperación está comprobada; no se ha cambiado la contraseña humana.
 
-Los hitos A, B, C y D no están cerrados. No hay piloto con clientes, reconocimiento real, pagos externos comprobados, pruebas de carga sostenida ni recuperación de copias ensayada. No se ha desplegado la aplicación.
+Los hitos A, B, C y D no están cerrados. La aplicación está desplegada para pruebas con datos sintéticos. No hay piloto con clientes, reconocimiento real, pagos externos comprobados, pruebas de carga sostenida ni recuperación de copias ensayada. Antes del uso comercial quedan Pro, entorno de producción separado, alertas de consumo y reconciliación de objetos huérfanos. Noindex se mantiene hasta preparar ese lanzamiento.
