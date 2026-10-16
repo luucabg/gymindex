@@ -10,7 +10,7 @@ export async function POST(request:NextRequest,{params}:{params:Promise<{id:stri
   const trusted=systemClient(),store=storage();
   const {data:object,error}=await db.from("stored_objects").select("*").eq("id",id).single();
   if(error||!object||object.uploaded_by!==user.id)throw new Error("access_denied");
-  if(object.status==="ready")return Response.json({id,status:"ready"});
+  if(object.status==="ready")return Response.json({id,status:"ready"},{headers:{"Cache-Control":"private, no-store"}});
   const claim=await db.rpc("claim_file",{p_id:id});if(claim.error||!claim.data)throw new Error("file_busy");claimed=id;
   const original=await store.get(object.staging_key);if(original.length>object.expected_bytes)throw new Error("invalid_size");
   const validated=await validateImage(original);

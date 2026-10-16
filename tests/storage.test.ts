@@ -21,6 +21,9 @@ test('hosted storage cannot silently fall back to a temporary filesystem',()=>{
 test("private image validation decodes, strips metadata, rejects fake and oversized inputs",async()=>{
  const image=await sharp({create:{width:48,height:32,channels:3,background:"#2946cf"}}).png().toBuffer();
  const validated=await validateImage(image);assert.equal(validated.width,48);assert.equal(validated.mime,"image/webp");
+ const rotated=await validateImage(await sharp(image).jpeg().withMetadata({orientation:6}).toBuffer());
+ assert.equal(rotated.width,32);assert.equal(rotated.height,48);
+ assert.equal((await sharp(rotated.bytes).metadata()).exif,undefined);
  await assert.rejects(validateImage(Buffer.from('<svg onload="alert(1)"></svg>')));
  await assert.rejects(validateImage(Buffer.alloc(MAX_FILE_BYTES+1)),/invalid_size/);
  await assert.rejects(validateImage(image.subarray(0,32)));

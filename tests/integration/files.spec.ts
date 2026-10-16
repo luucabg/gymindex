@@ -38,7 +38,6 @@ test('private class image uploads, survives reload and rejects other academies, 
   expect((await otherPage.request.post(`${path}/finalize`, {headers: {origin}})).status()).toBe(400);
  } finally { await otherContext.close(); await stranger.db.auth.signOut(); }
  await page.getByLabel('Imagen privada', {exact: true}).setInputFiles({name: 'invalid.png', mimeType: 'image/png', buffer: Buffer.from('not an image')});
- await page.getByRole('button', {name: 'Subir imagen', exact: true}).click();
  await expect(page.getByRole('status')).toContainText('No se ha podido guardar');
  await expect(preview).toHaveCount(1);
  const objects = await owner.db.from('stored_objects').select('status').eq('session_id', sessionId);

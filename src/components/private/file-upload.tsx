@@ -1,21 +1,74 @@
 "use client";
-import {useState,useRef} from "react";
+import {useState,useRef,useEffect,useId} from "react";
+import Image from "next/image";
+import {Camera,ImagePlus,X,Check} from "lucide-react";
 import {useRouter} from "next/navigation";
-import {privateCopy,tr} from "@/content/private-app";
+import {tr} from "@/content/private-app";
 import type {Locale} from "@/content/public-site";
+import {preparePhoto} from "@/lib/storage/prepare-photo";
 export function FileUpload({locale,organizationId,locationId,sessionId,purpose}:{locale:Locale;organizationId:string;locationId:string;sessionId?:string;purpose:"logo"|"product"|"class_photo"}){
- const [busy,setBusy]=useState(false),[message,setMessage]=useState("");const router=useRouter();const t=privateCopy[locale];
- const fileInput=useRef<HTMLInputElement>(null);
- return <form className="app-form" onSubmit={async event=>{
-  event.preventDefault();setBusy(true);setMessage("");const form=event.currentTarget;const file=new FormData(form).get("file");
+ const [phase,setPhase]=useState<"idle"|"preparing"|"uploading"|"finalizing">("idle"),[message,setMessage]=useState(""),[failed,setFailed]=useState(false);
+ const [file,setFile]=useState<File|null>(null),[preview,setPreview]=useState("");
+ const router=useRouter(),id=useId(),busy=phase!=="idle";
+ const gallery=useRef<HTMLInputElement>(null),camera=useRef<HTMLInputElement>(null),finalizeId=useRef<string|null>(null),sending=useRef(false);
+ const controller=useRef<AbortController|null>(null),selection=useRef(0);
+ useEffect(()=>()=>{if(preview)URL.revokeObjectURL(preview);},[preview]);
+ useEffect(()=>()=>{selection.current++;controller.current?.abort();},[]);
+ useEffect(()=>{
+  if(!file&&!busy)return;
+  const before=(event:BeforeUnloadEvent)=>{event.preventDefault();};
+  const leave=(event:MouseEvent)=>{
+   const link=(event.target as HTMLElement).closest?.("a[href]");
+   if(!link||event.ctrlKey||event.metaKey||link.getAttribute("target")==="_blank")return;
+   const target=new URL(link.getAttribute("href")!,location.href);
+   if(target.pathname===location.pathname&&target.search===location.search)return;
+   if(!window.confirm(tr(locale,"La foto aún no se ha guardado. ¿Salir de esta página?","The photo has not been saved yet. Leave this page?","A fotografia ainda não foi guardada. Sair desta página?"))){event.preventDefault();event.stopPropagation();}
+  };
+  window.addEventListener("beforeunload",before);document.addEventListener("click",leave,true);
+  return()=>{window.removeEventListener("beforeunload",before);document.removeEventListener("click",leave,true);};
+ },[file,busy,locale]);
+ function clear(){setFile(null);setPreview("");finalizeId.current=null;if(gallery.current)gallery.current.value="";if(camera.current)camera.current.value="";}
+ async function choose(input:HTMLInputElement){
+  const selected=input.files?.[0];input.value="";if(!selected)return;
+  const version=++selection.current;setPhase("preparing");setMessage("");setFailed(false);clear();
+  try{const prepared=await preparePhoto(selected);if(version===selection.current){setFile(prepared);setPreview(URL.createObjectURL(prepared));}}
+  catch(error){if(version===selection.current){setFailed(true);setMessage(error instanceof Error&&error.message==="photo_heic"?tr(locale,"Este navegador no puede abrir esta foto HEIC. Haz una foto con la cámara o selecciona una copia JPEG.","This browser cannot open this HEIC photo. Take a camera photo or select a JPEG copy.","Este navegador não consegue abrir esta fotografia HEIC. Tire uma fotografia com a câmara ou selecione uma cópia JPEG."):tr(locale,"No se ha podido guardar. Selecciona una foto JPEG, PNG o WebP válida de hasta 30 MB.","Could not save the file. Select a valid JPEG, PNG or WebP photo up to 30 MB.","Não foi possível guardar. Selecione uma fotografia JPEG, PNG ou WebP válida até 30 MB."));}}
+  finally{if(version===selection.current)setPhase("idle");}
+ }
+ async function upload(){
+  if(!file||sending.current)return;
+  if(!navigator.onLine){setFailed(true);setMessage(tr(locale,"Sin conexión. La foto sigue seleccionada. Vuelve a intentarlo cuando tengas conexión.","Offline. Your photo is still selected. Try again when connected.","Sem ligação. A fotografia continua selecionada. Tente novamente quando tiver ligação."));return;}
+  sending.current=true;setFailed(false);setMessage("");setPhase(finalizeId.current?"finalizing":"uploading");
+  controller.current=new AbortController();const signal=controller.current.signal;
+  const timeout=window.setTimeout(()=>controller.current?.abort(),90000);
   try{
-   if(!(file instanceof File)||!file.size||file.size>5*1024*1024)throw new Error("size");
-   const reservation=await fetch("/api/files/reserve",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({organization_id:organizationId,location_id:locationId,session_id:sessionId,purpose,size:file.size})});
-   if(!reservation.ok)throw new Error("reserve");const {id,uploadUrl}=await reservation.json();
-   const upload=await fetch(uploadUrl,{method:"PUT",headers:{"Content-Type":"application/octet-stream"},body:file});if(!upload.ok)throw new Error("upload");
-   const finalized=await fetch(`/api/files/${id}/finalize`,{method:"POST"});if(!finalized.ok)throw new Error("finalize");
-   setMessage(t.saved);form.reset();router.refresh();window.dispatchEvent(new Event("gymindex:class-updated"));
-  }catch{setMessage(tr(locale,"No se ha podido guardar. Usa una imagen PNG, JPEG o WebP de menos de 5 MB y comprueba tu conexión antes de volver a intentarlo.","Could not save the file. Use a PNG, JPEG or WebP image under 5 MB and check your connection before trying again.","Não foi possível guardar. Utilize uma imagem PNG, JPEG ou WebP com menos de 5 MB e verifique a sua ligação antes de tentar novamente."));}
-  finally{setBusy(false);}
- }}><fieldset disabled={busy}><label>{tr(locale,"Imagen privada","Private image","Imagem privada")}<input ref={fileInput} onChange={()=>fileInput.current?.removeAttribute("capture")} type="file" name="file" accept="image/png,image/jpeg,image/webp" required/></label>{purpose==="class_photo"&&<button type="button" className="button button-outline" onClick={()=>{fileInput.current?.setAttribute("capture","environment");fileInput.current?.click();}}>{tr(locale,"Usar cámara","Use camera","Usar câmara")}</button>}<small>{tr(locale,"PNG, JPEG o WebP. Máximo 5 MB.","PNG, JPEG or WebP. Maximum 5 MB.","PNG, JPEG ou WebP. Máximo 5 MB.")}</small><button className="button button-outline" disabled={busy}>{busy?t.saving:tr(locale,"Subir imagen","Upload image","Carregar imagem")}</button></fieldset>{message&&<p role="status" className="form-message">{message}</p>}</form>;
+   if(!finalizeId.current){
+    const reservation=await fetch("/api/files/reserve",{method:"POST",signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({organization_id:organizationId,location_id:locationId,session_id:sessionId,purpose,size:file.size})});
+    if(!reservation.ok)throw new Error("reserve");const {id:objectId,uploadUrl}=await reservation.json();
+    const response=await fetch(uploadUrl,{method:"PUT",signal,headers:{"Content-Type":"application/octet-stream"},body:file});if(!response.ok)throw new Error("upload");
+    // A lost finalization response must retry the same object, never duplicate it.
+    finalizeId.current=objectId;
+   }
+   setPhase("finalizing");
+   const finalized=await fetch(`/api/files/${finalizeId.current}/finalize`,{method:"POST",signal});
+   if(!finalized.ok)throw new Error("finalize");
+   clear();setMessage(tr(locale,"Foto guardada","Photo saved","Fotografia guardada"));router.refresh();window.dispatchEvent(new Event("gymindex:class-updated"));
+  }catch{setFailed(true);setMessage(tr(locale,"No se ha podido confirmar el guardado. La foto sigue seleccionada. Comprueba tu conexión y vuelve a intentarlo.","Could not confirm the save. Your photo is still selected. Check your connection and try again.","Não foi possível confirmar que foi guardada. A fotografia continua selecionada. Verifique a ligação e tente novamente."));}
+  finally{window.clearTimeout(timeout);sending.current=false;setPhase("idle");controller.current=null;}
+ }
+ const progress=phase==="preparing"?tr(locale,"Preparando foto…","Preparing photo…","A preparar fotografia…"):phase==="finalizing"?tr(locale,"Guardando foto…","Saving photo…","A guardar fotografia…"):tr(locale,"Enviando foto…","Uploading photo…","A enviar fotografia…");
+ return <form className="app-form photo-upload" aria-busy={busy} onSubmit={event=>{event.preventDefault();void upload();}}>
+  <fieldset disabled={busy}><div className="photo-picker-actions">
+   {purpose==="class_photo"&&<button type="button" className="button button-blue" onClick={()=>camera.current?.click()}><Camera size={19}/>{tr(locale,"Usar cámara","Use camera","Usar câmara")}</button>}
+   <button type="button" className="button button-outline" onClick={()=>gallery.current?.click()}><ImagePlus size={19}/>{tr(locale,"Elegir de la galería","Choose from gallery","Escolher da galeria")}</button>
+  </div>
+  <input ref={gallery} type="file" name="file" hidden aria-label={tr(locale,"Imagen privada","Private image","Imagem privada")} accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={event=>void choose(event.currentTarget)}/>
+  <input ref={camera} type="file" hidden aria-label={tr(locale,"Foto desde la cámara","Photo from camera","Fotografia da câmara")} accept="image/*" capture="environment" onChange={event=>void choose(event.currentTarget)}/>
+  <small>{tr(locale,"Solo se enviará la foto que elijas y confirmes. Las fotos grandes se ajustan antes de subirlas.","Only the photo you select and confirm will be sent. Large photos are resized before uploading.","Só será enviada a fotografia que escolher e confirmar. As fotografias grandes são ajustadas antes do envio.")}</small>
+  {file&&preview&&<figure className="photo-selection"><Image src={preview} alt={tr(locale,"Foto seleccionada, aún sin guardar","Selected photo, not saved yet","Fotografia selecionada, ainda não guardada")} width={640} height={400} unoptimized/><figcaption><span>{tr(locale,"Lista para enviar","Ready to upload","Pronta para enviar")} ({new Intl.NumberFormat(locale,{maximumFractionDigits:1}).format(file.size/1024/1024)} MB)</span><button type="button" onClick={clear} aria-label={tr(locale,"Quitar foto","Remove photo","Remover fotografia")}><X size={20}/></button></figcaption></figure>}
+  {file&&<button type="submit" className="button button-blue" aria-describedby={message?`${id}-message`:undefined}>{busy?progress:tr(locale,"Subir imagen","Upload image","Carregar imagem")}</button>}
+  </fieldset>
+  {busy&&<p role="status" className="photo-progress">{progress}</p>}
+  {!busy&&message&&<p id={`${id}-message`} role="status" className={`form-message ${failed?"error":"success"}`}>{!failed&&<Check size={16}/>} {message}</p>}
+ </form>;
 }

@@ -127,6 +127,7 @@ test('platform MFA, pilot invitation, first location and administrator navigatio
   }
   await page.getByRole('link',{name:'Mis academias',exact:true}).click();
   await expect(page.locator('main h1')).toHaveText('Tu academia, de un vistazo');
+  if(await page.locator('.mobile-app-nav').isVisible())await page.getByRole('button',{name:'Más',exact:true}).click();
   await page.getByRole('link',{name:'Configuración',exact:true}).click();
   await page.getByRole('link',{name:'Administración de gymindex',exact:true}).click();
   await expect(page.locator('main h1')).toHaveText('Administración de gymindex');

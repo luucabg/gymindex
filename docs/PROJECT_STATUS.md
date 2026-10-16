@@ -8,6 +8,14 @@ El propietario amplió expresamente el trabajo a la aplicación privada y a recu
 
 El propietario autorizó después la publicación en Vercel y la configuración de gymindex.app. Ha elegido activar Pro más adelante y activó personalmente la suscripción R2. Siguen prohibidos contratar planes desde el agente, Stripe live y datos reales. El entorno publicado es staging con Supabase dev; no se declara lanzamiento comercial.
 
+## PWA y móvil
+
+- Instalación guiada ES/EN/PT, manifiestos localizados con identidad común, iconos propios, modo independiente y arranque en la academia. Acceso desde login, Configuración y menú móvil.
+- Navegación inferior, menú accesible, áreas seguras, campos táctiles y protección de formularios durante la carga inicial. Cámara y galería separadas, vista previa, preparación local de fotos y reintento idempotente de confirmación.
+- Caché limitada a una pantalla offline pública y un icono. Sin fotos, datos privados, API, Auth o cambios pendientes guardados offline. No se añaden notificaciones externas ni reconocimiento real.
+- Comprobación local: nueve escenarios PWA en Chrome, Android emulado y WebKit; 24 de web pública y acceso; 17 unitarias y 14 de base de datos. Archivos y horarios comprobados con Supabase y almacenamiento reales. Compilación, lint y tipos correctos. Inspección de 320 a 1440 píxeles y secretos ausentes de 24 scripts públicos.
+- Pendientes de esta entrega: publicación y repetición alojada, que se registrarán en HANDOFF_LATEST. La comprobación física de instalación y cámara en iPhone/Android sigue pendiente. Diseño, límites y pasos en PWA.md.
+
 ## Horarios semanales y avisos de clase
 
 - Horario por sede en el cuarto paso del alta y en Clases. Reglas de varios días, hora local, duración y aviso configurable, diez minutos por defecto.
