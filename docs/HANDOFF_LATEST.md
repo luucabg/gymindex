@@ -2,7 +2,60 @@
 
 Actualizado: 16 de octubre de 2026.
 
-## Entrega actual: alta de equipos y sedes
+## Entrega actual: acceso visible desde la web pública
+
+Retirado el botón «Explorar gymindex» de la cabecera. El acceso es ahora un único botón azul, «Iniciar sesión», «Sign in» o «Iniciar sessão», visible sin abrir el menú y también al desplazarse por la página. En móvil, el idioma queda dentro del menú. Se conserva el resto de llamadas a la acción y los precios. No se modifica la autenticación.
+
+Decisión: priorizar un nombre reconocible y un destino directo al formulario existente. La cabecera anterior ocultaba el acceso en móvil y daba más peso visual a explorar el producto. Se reutilizan estilos, enlaces y controles del proyecto, sin dependencias nuevas. Referencias consultadas: [Centered Nav Header en 21st.dev](https://21st.dev/@olewandowski1/components/centered-nav-header) y [navegación pública de Notion](https://www.notion.com/). La CLI de 21st devolvió HTTP 401; se consultaron sus páginas públicas, sin recuperar componentes ni consumir acciones de pago.
+
+Comprobaciones ejecutadas:
+
+- Ocho pruebas de cabecera en Chrome de escritorio y móvil emulado: acceso visible, teclado, pulsación táctil, formulario real en los tres idiomas, menú y cierre con Escape. Registro: .local/header-tests.log.
+- Las 24 pruebas existentes de web pública y acceso sin sesión aprobadas. Incluyen cambio de idioma conservando posición, precios, demostración pública, enlaces caducados y rechazo de API privadas sin sesión. Registro: .local/header-regressions.log.
+- Inspección visual con Playwright CLI y 21 combinaciones de idioma y anchura, entre 320 y 1440 píxeles: sin desbordamiento, acceso íntegro, altura mínima de 44 píxeles y contraste medido de 7,31:1. Menú desplazable comprobado a 640 por 320. Registro: .local/header-layouts.log. Capturas en .local/qa/header-after-desktop.png, header-after-320.png y header-pt-mobile.png.
+- WebKit con iPhone 13 emulado: acceso a los formularios ES/PT y apertura/cierre del menú y de idiomas. No sustituye una prueba en un iPhone físico.
+- npm run lint, npm run typecheck y npm run build correctos. Registros .local/header-lint.log, header-typecheck.log y header-build.log. Diff sin errores de espacios. No se han repetido las suites de base de datos o de operaciones privadas, que no han cambiado en esta entrega.
+- Comprobación final con npm start sobre la compilación: botón móvil abre /es/login y muestra el formulario; consola sin errores ni avisos en ese recorrido.
+
+Para revisar: npm start después de npm run build, en http://127.0.0.1:3000/es. Durante la inspección hubo un aviso de precarga de CSS privado sin uso inmediato, también presente antes del cambio; no hubo errores de ejecución. No se ha medido la facilidad de descubrimiento con usuarios reales: falta que el profesor pruebe el nuevo acceso.
+
+El propietario ha autorizado publicar todos los cambios pendientes en gymindex.app. Se prepara una entrega conjunta de la cabecera y la navegación privada descrita debajo. La verificación del dominio se registrará después del despliegue. No se requieren claves ni cambios de cuenta para esta mejora.
+
+La revisión previa al despliegue se ejecuta sobre npm start, además del modo de desarrollo utilizado antes. Se ajusta la suite de navegación para usar la URL configurada y recorrer enlaces reales de fichas e idiomas. Next.js conserva en producción un contenedor oculto al mostrar un 404: la prueba comprueba ahora que siga oculto y no contenga tablas ni formularios del módulo denegado. Los guardas de servidor se ejecutan antes de consultar esos datos y no se han modificado. El cambio evita exigir una estructura interna específica del modo de desarrollo.
+
+Un ensayo aislado en WebKit registró cero errores al navegar por enlaces y un error al forzar una recarga que canceló peticiones del documento anterior. La navegación real conserva la comprobación de errores sin filtros. Evidencia en .local/prefetch-probe.log y antecedente en [Playwright, cancelación durante sustitución del documento](https://github.com/microsoft/playwright/issues/43120). No se han cambiado cabeceras CORS, CSP ni permisos para adaptar las pruebas.
+
+## Entrega conjunta: navegación por módulos
+
+Implementada en la rama codex/modular-navigation. Publicación autorizada expresamente por el propietario junto con la cabecera pública. GitHub despliega automáticamente al recibir cambios de aplicación en main.
+
+En la entrega anterior, el control automático rechazó un comando combinado de documentación y commit con «blocked by policy», sin motivo más concreto. El trabajo quedó guardado sin publicar. La autorización posterior permite continuar con la entrega, conservando los controles de exclusiones y credenciales.
+
+- Resumen permanece arriba. Academia reúne Alumnos y Clases y asistencias. Gestión reúne Cuotas y cobros, Material y ventas e Informes. Equipo reúne Sedes y personal y Configuración.
+- Se conservan las rutas y recorridos reales. Cuotas y planes comparten Cobros; productos, existencias y pedidos comparten Material. Grados e historial de asistencia se consultan en la ficha de alumno. No se añaden clases particulares, cuentas a pagar ni portal de alumnos sin implementación.
+- El reconocimiento facial sigue desactivado. Su estado y revisiones se abren desde Configuración; las clases conservan su enlace. Configuración queda marcada como módulo de origen al entrar allí.
+- La navegación se filtra en servidor con los mismos permisos que antes. Los instructores no ven Gestión ni Sedes y personal; los encargados no ven Sedes y personal. No quedan grupos vacíos. Las páginas mantienen su control de acceso independiente del menú.
+- El menú móvil presenta los mismos módulos y conserva Resumen, Alumnos, Clases y Más como accesos inferiores. Se cierra al navegar, pulsar fuera, cerrar, usar Escape o pasar a escritorio; restaura el desplazamiento y el foco. La barra lateral se desplaza sin ocultar el cierre de sesión en ventanas bajas.
+- Corregido un desbordamiento previo: las tablas del resumen podían ensanchar las columnas y desplazar la zona pulsable del menú móvil. Las columnas permiten ahora reducir su ancho y la tabla conserva su propio desplazamiento.
+- Se enfoca el botón de apertura antes de mostrar el diálogo para que el cierre devuelva el foco también en WebKit. Motivo contrastado con [MDN, comportamiento del foco al pulsar botones](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#clicking_and_focus).
+
+Sin migraciones, cambios de precios, nuevas dependencias, envíos de correo ni modificaciones de la cuenta del propietario. Se mantienen los bloqueos anteriores de Stripe, reconocimiento real y comprobación física de la PWA.
+
+### Comprobaciones de navegación
+
+- ESLint, TypeScript y compilación de producción correctos. 17 pruebas unitarias aprobadas. Registros locales: navigation-lint.log, navigation-typecheck.log, navigation-build.log y navigation-unit.log dentro de .local/.
+- Nueve escenarios distintos de navegación comprobados con Supabase Auth real: tres en Chrome de escritorio, tres en móvil emulado y tres en WebKit. Cubren todos los destinos, detalles de alumno y clase, ES/EN/PT, permisos de instructor y encargado, foco, Escape, pulsación fuera, cambio de tamaño, sección activa y desplazamiento.
+- La ejecución conjunta final aprobó ocho pruebas y detectó una carrera en la prueba de interacción de WebKit: se volvía a abrir el menú antes de terminar la navegación. Se añadieron comprobaciones de URL y título y se fijó el tamaño inicial antes de entrar. El escenario corregido pasó por separado y en tres repeticiones consecutivas, conservando todos los controles de interacción. Registros: .local/navigation-verified.log, .local/navigation-webkit-interaction.log y .local/navigation-webkit-repeat.log.
+- Cuatro recorridos de regresión del alta aprobados en escritorio y móvil: equipo con dos sedes, guardado, reanudación, edición, idiomas, logo y compatibilidad con el progreso anterior. Evidencia individual en .local/navigation-tests.log; esa ejecución inicial también contiene fallos de navegación corregidos después.
+- La primera revisión descubrió y corrigió dos problemas del producto: el desbordamiento de la tabla del resumen en portugués y el retorno del foco al cerrar el menú en WebKit. Las pruebas iniciales también se corrigieron para aceptar que el propio diálogo nativo recibe foco y para localizar la respuesta 404 real sin asumir una única etiqueta robots.
+- Inspección adicional de la compilación ejecutada con npm start y Playwright CLI: resumen, clases, menú móvil, configuración y cierre de sesión correctos; consola sin errores ni avisos. La vista local queda disponible en http://127.0.0.1:3000/es/app.
+- No se repitieron pruebas de cobros, correo o base de datos: no se modifican sus operaciones, políticas ni esquemas. Las pruebas usan identidades y academias sintéticas, sin enviar invitaciones. El proyecto WebKit añadido a la configuración privada ejecuta exclusivamente navigation.spec.ts.
+
+Para arrancar: npm ci y npm run dev con los archivos locales de entorno configurados. Para repetir la navegación en Chrome de escritorio, móvil emulado y WebKit: en PowerShell, establecer $env:E2E_PRIVATE_ENABLED='1' y ejecutar npm run test:private -- tests/integration/navigation.spec.ts. La regresión del alta usa tests/integration/onboarding.spec.ts.
+
+La revisión visual se realiza con Playwright CLI a 320, 390 y 1280 píxeles y con ventanas de 600 píxeles de alto. Evidencias locales excluidas de Git: .local/qa/navigation-desktop.png, navigation-mobile.png, navigation-320.png, navigation-mobile-scrolled.png y navigation-pt-mobile.png. La emulación y WebKit no sustituyen comprobar un iPhone físico ni una sesión de uso con Felipe.
+
+## Entrega anterior: alta de equipos y sedes
 
 El alta distingue ahora tres pasos: Tu equipo, Tus sedes y Horarios. Muestra un ejemplo de equipo con dos academias, permite añadir y editar sedes numeradas, y elimina la encuesta de tamaño que no hacía falta para empezar. Cada sede conserva su zona horaria; el selector muestra países y ciudades reconocibles.
 

@@ -1,10 +1,16 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+
+async function showLanguageControl(page: Page) {
+  const menu = page.locator(".menu-toggle");
+  if (await menu.isVisible() && await menu.getAttribute("aria-expanded") === "false") await menu.click();
+}
 
 test("Language changes preserve the reading position and Portuguese works throughout", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/es");
   async function changeLanguage(name: string, code: string) {
+    await showLanguageControl(page);
     await page.locator(".language-menu summary").evaluate(element => (element as HTMLElement).focus({ preventScroll: true }));
     await page.keyboard.press("Enter");
     await page.getByRole("link", { name, exact: true }).evaluate(element => (element as HTMLElement).focus({ preventScroll: true }));
@@ -17,6 +23,7 @@ test("Language changes preserve the reading position and Portuguese works throug
     await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
     await expect(page.locator(".hero-trial")).toBeVisible();
   }
+  await showLanguageControl(page);
   await page.locator(".language-menu summary").focus();
   await page.keyboard.press("Enter");
   await page.keyboard.press("Escape");
@@ -84,6 +91,7 @@ test("Public preview, calculator, simulated attendance and language work", async
   await page.getByText("¿Cómo cambia el precio al añadir sedes?", { exact: true }).click();
   await expect(page.locator("details[open]").filter({ hasText: "La primera sede cuesta 49 €" })).toBeVisible();
   await expect(page.locator("body")).toHaveJSProperty("scrollWidth", await page.evaluate(() => document.documentElement.clientWidth));
+  await showLanguageControl(page);
   await page.locator(".language-menu summary").click();
   await page.getByRole("link", { name: "English", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");

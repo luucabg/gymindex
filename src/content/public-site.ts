@@ -4,7 +4,7 @@ export const copy = {
   es: {
     metaTitle: "gymindex | Menos gestión. Más tatami.",
     metaDescription: "Pasa lista con una foto. Sigue la asistencia, los grados, las cuotas y las renovaciones de tu academia desde un solo lugar.",
-    skip: "Saltar al contenido", nav: ["Producto", "Tu academia", "Precios", "Preguntas"], preview: "Explorar gymindex", menu: "Abrir menú", closeMenu: "Cerrar menú", language: "Cambiar idioma",
+    skip: "Saltar al contenido", nav: ["Producto", "Tu academia", "Precios", "Preguntas"], signIn: "Iniciar sesión", preview: "Explorar gymindex", menu: "Abrir menú", closeMenu: "Cerrar menú", language: "Cambiar idioma",
     labels: { navigation: "Navegación principal", footer: "Navegación del pie", inventory: "Ejemplo visual de inventario", academyType: "Tipo de academia", nextWeek: "Tu próxima semana", academy: "Tu academia", weekdays: ["L", "M", "X", "J", "V"], billing: "Periodo de facturación", demo: "Secciones de la demostración" },
     hero: ["Menos gestión.", "Más"], heroWords: ["tatami.", "equipo.", "progreso."], heroAccessible: "Menos gestión. Más tatami.",
     eyebrow: "Reconocimiento facial para tu academia",
@@ -58,7 +58,7 @@ export const copy = {
   en: {
     metaTitle: "gymindex | Less admin. More mat time.",
     metaDescription: "Take attendance with a photo. Track each student's classes, grades, payments and renewals in one place.",
-    skip: "Skip to content", nav: ["Product", "Your academy", "Pricing", "Questions"], preview: "Explore gymindex", menu: "Open menu", closeMenu: "Close menu", language: "Change language",
+    skip: "Skip to content", nav: ["Product", "Your academy", "Pricing", "Questions"], signIn: "Sign in", preview: "Explore gymindex", menu: "Open menu", closeMenu: "Close menu", language: "Change language",
     labels: { navigation: "Main navigation", footer: "Footer navigation", inventory: "Inventory visual example", academyType: "Academy type", nextWeek: "Your next week", academy: "Your academy", weekdays: ["M", "T", "W", "T", "F"], billing: "Billing period", demo: "Demo sections" },
     hero: ["Less admin.", "More"], heroWords: ["mat time.", "progress.", "team time."], heroAccessible: "Less admin. More mat time.",
     eyebrow: "Facial recognition for your academy",
@@ -115,6 +115,7 @@ export const copy = {
       "Preços",
       "Perguntas"
     ],
+    "signIn": "Iniciar sessão",
     "preview": "Explorar gymindex",
     "menu": "Abrir menu",
     "closeMenu": "Fechar menu",

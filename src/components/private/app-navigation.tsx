@@ -1,22 +1,37 @@
 "use client";
-import {Children,useEffect,useRef,useId,type ReactNode} from "react";
+import {useEffect,useRef,useId,useState,type ReactNode} from "react";
 import {usePathname} from "next/navigation";
 import Link from "next/link";
 import {Menu, X, Smartphone} from "lucide-react";
 import {tr} from "@/content/private-app";
 import type {Locale} from "@/content/public-site";
 
-export function AppNavigation({label,children,locale}:{label:string;children:ReactNode;locale:Locale}) {
+export function AppNavigation({label,overview,shortcuts,children,moreActive,locale}:{label:string;overview:ReactNode;shortcuts:ReactNode;children:ReactNode;moreActive:boolean;locale:Locale}) {
  const dialog=useRef<HTMLDialogElement>(null),path=usePathname(),id=useId();
- const items=Children.toArray(children);
- useEffect(()=>{dialog.current?.close();document.body.style.overflow="";},[path]);
- useEffect(()=>()=>{document.body.style.overflow="";},[]);
- const close=()=>{dialog.current?.close();document.body.style.overflow="";};
+ const [open,setOpen]=useState(false);
+ useEffect(()=>{dialog.current?.close();},[path]);
+ useEffect(()=>{
+  const desktop=window.matchMedia("(min-width:721px)");
+  const closeOnDesktop=()=>{if(desktop.matches)dialog.current?.close();};
+  desktop.addEventListener("change",closeOnDesktop);
+  return ()=>desktop.removeEventListener("change",closeOnDesktop);
+ },[]);
+ useEffect(()=>{
+  if(!open)return;
+  const previous=document.body.style.overflow;
+  document.body.style.overflow="hidden";
+  return ()=>{document.body.style.overflow=previous;};
+ },[open]);
+ const close=()=>dialog.current?.close();
  return <>
-  <nav className="desktop-app-nav" aria-label={label}>{children}</nav>
-  <nav className="mobile-app-nav" aria-label={label}>{items.slice(0,3)}<button type="button" aria-haspopup="dialog" aria-controls={id} onClick={()=>{dialog.current?.showModal();document.body.style.overflow="hidden";}}><Menu size={21}/><span>{tr(locale,"Más","More","Mais")}</span></button></nav>
-  <dialog ref={dialog} id={id} className="app-menu" aria-labelledby={`${id}-title`} onClose={()=>{document.body.style.overflow="";}} onClick={event=>{if(event.target===event.currentTarget)close();}}>
-   <div className="app-menu-body"><header><h2 id={`${id}-title`}>{tr(locale,"Tu equipo","Your team","A sua equipa")}</h2><button type="button" autoFocus onClick={close} aria-label={tr(locale,"Cerrar menú","Close menu","Fechar menu")}><X size={22}/></button></header><nav aria-label={tr(locale,"Más opciones","More options","Mais opções")} onClick={event=>{if((event.target as HTMLElement).closest("a"))close();}}>{items.slice(3)}<Link href={`/${locale}/install`}><Smartphone size={19}/><span>{tr(locale,"Instalar gymindex","Install gymindex","Instalar gymindex")}</span></Link></nav></div>
+  <nav className="desktop-app-nav" aria-label={label}>{overview}{children}</nav>
+  <nav className="mobile-app-nav" aria-label={label}>{shortcuts}<button type="button" aria-haspopup="dialog" aria-controls={id} aria-expanded={open} aria-current={moreActive?"true":undefined} onClick={event=>{event.currentTarget.focus({preventScroll:true});dialog.current?.showModal();setOpen(true);}}><Menu size={21} aria-hidden="true"/><span>{tr(locale,"Más","More","Mais")}</span></button></nav>
+  <dialog ref={dialog} id={id} className="app-menu" aria-labelledby={`${id}-title`} onClose={()=>setOpen(false)} onClick={event=>{if(event.target===event.currentTarget)close();}}>
+   <div className="app-menu-body">
+    <header><h2 id={`${id}-title`}>{tr(locale,"Tu equipo","Your team","A sua equipa")}</h2><button type="button" autoFocus onClick={close} aria-label={tr(locale,"Cerrar menú","Close menu","Fechar menu")}><X size={22} aria-hidden="true"/></button></header>
+    <nav aria-label={label} onClick={event=>{if((event.target as HTMLElement).closest("a"))close();}}>{overview}{children}</nav>
+    <Link className="app-menu-install" href={`/${locale}/install`} onClick={close}><Smartphone size={19} aria-hidden="true"/><span>{tr(locale,"Instalar gymindex","Install gymindex","Instalar gymindex")}</span></Link>
+   </div>
   </dialog>
  </>;
 }
