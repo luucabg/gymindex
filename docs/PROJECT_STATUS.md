@@ -2,7 +2,7 @@
 
 Actualizado: 16 de octubre de 2026.
 
-## Fotos por sede y demostración del panel
+## Fotos por sede y demostración del panel, publicadas
 
 El propietario confirmó una foto opcional por sede. Se configura en Sedes y personal, Editar sede, Foto de perfil. Reutiliza el almacenamiento privado y los permisos de propietario/administrador. Preparación local a 256 por 256, validación y eliminación de metadatos en servidor, WebP final de hasta 64 KiB. Una sede no altera la foto de otra. La sustitución y retirada expiran la anterior para el limpiador existente; la imagen activa no vence por la retención de otras fotos. Caché privada del navegador de cinco minutos, sin caché compartida ni optimizador de Vercel. Las fotos de clase mantienen no-store.
 
@@ -10,7 +10,7 @@ Migración 17 aplicada mediante la CLI autenticada solo a gymindex-dev, referenc
 
 Portada sustituida por la fotografía aportada y versiones estáticas de 16 y 57 KB. Demo pública alineada con nombres, grupos y acciones del panel: alumnos y grados, asistencias manuales, horario semanal, cuotas pendientes y sedes. Comparte la definición de navegación con el panel privado. Datos de ejemplo locales, sin consultas a academias ni procesamiento biométrico. ES/EN/PT y precios conservados.
 
-Pruebas y publicación de esta entrega se registran en HANDOFF_LATEST.md. Los documentos de cobros V3 añadidos por el propietario permanecen intactos y fuera de este cambio.
+Publicado b987c77 en gymindex.app y www.gymindex.app, despliegue dpl_3LmqYGdaxNjo25KeAxUkbvnFpgqy confirmado Ready. Sobre el dominio han pasado 34 pruebas públicas y seis de fotos de perfil en Chrome, móvil emulado y WebKit, con Supabase Auth y R2 reales. Comprobadas caché de ambas imágenes públicas, redirecciones y ausencia de valores privilegiados en los trece archivos JavaScript examinados. Falta probar en dispositivos físicos y seleccionar las fotos de las sedes reales; no requiere nuevas credenciales. Evidencias y límites en HANDOFF_LATEST.md. Los documentos de cobros V3 añadidos por el propietario permanecen intactos y fuera de este cambio.
 
 ## Acceso desde la web pública, publicado
 

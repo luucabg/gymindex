@@ -4,6 +4,15 @@ Actualizado: 16 de octubre de 2026.
 
 ## Entrega actual: fotografía pública, demo y perfil por sede
 
+Publicado el commit `b987c7726cdbb94b4bb450508a198742441b09e4` en gymindex.app y www.gymindex.app. Vercel confirma el despliegue `dpl_3LmqYGdaxNjo25KeAxUkbvnFpgqy` como Ready, con destino production y funciones en Frankfurt. Repositorio privado luucabg/gymindex y proyecto gymindex de lucabenidze10-6756 verificados antes de publicar.
+
+Verificación ejecutada sobre https://gymindex.app después de la publicación:
+
+- 34 pruebas públicas y de acceso aprobadas en Chrome de escritorio y móvil emulado. Incluyen idiomas, demo, estabilidad al cambiar pestañas, precios y rutas protegidas. `.local/photo-public-hosted.log`.
+- Seis pruebas de fotos de perfil aprobadas en Chrome de escritorio, móvil emulado y WebKit. Subida real a R2, persistencia, sustitución, retirada, rechazo de otro equipo y origen no autorizado, formato, tamaño y alternativa JPEG cuando el navegador no codifica WebP. Solo usuarios, sedes e imágenes sintéticos; sin correos. `.local/photo-hosted.log`.
+- ES/EN/PT responden 200 desde caché. www redirige con 308. Acceso privado sin sesión redirige al login con private, no-store. Cron sin autorización responde 401. Los trece archivos JavaScript públicos examinados no contienen las credenciales privilegiadas locales comprobadas. `.local/qa/photo-publish-check.json`.
+- Ambas imágenes públicas responden 200 con 16374 y 56724 bytes y Cache-Control público anual immutable. Inspección con Playwright CLI en el dominio: portada, sedes y clases de la demo, sin desbordamiento móvil ni errores de ejecución. Capturas `.local/qa/photo-published-desktop.png`, `photo-published-demo-desktop.png` y `photo-published-demo-mobile.png`. Persiste el aviso previo de precarga de CSS sin uso inmediato; no bloquea la navegación.
+
 La portada muestra la foto aportada por el propietario, en WebP estático de 480 y 960 píxeles. Tamaños de 16374 y 56724 bytes frente a los 3385150 del original. Metadatos eliminados; sin transformaciones de Vercel durante las visitas. Los nombres con versión admiten caché pública anual y deben cambiar si se sustituye el contenido. Procedencia en ASSETS.md.
 
 La demo usa las etiquetas, iconos y grupos de navegación del panel mediante `academyNavigation`. Incluye fichas de alumno, grados, historial, asistencia manual con alumnos activos, horario semanal, saldos de cuotas y dos sedes. Eliminados aforos, nombres de profesores por clase y la columna de renovación que no correspondían al panel actual. Conserva marco fijo, teclado, móvil y ES/EN/PT. Sus ejemplos permanecen en memoria y no consultan ni modifican academias reales. La simulación facial independiente no se convierte en un motor real.
@@ -28,7 +37,7 @@ Arranque: `npm run dev`. Verificación de producción local: `npm run build` y `
 
 Los cuatro documentos V3 no versionados siguen intactos y no forman parte de esta entrega. No se han activado pagos reales, biometría ni servicios de pago nuevos.
 
-## Entrega actual: acceso visible desde la web pública
+## Entrega anterior: acceso visible desde la web pública
 
 Publicado el commit 8cd56252f0f22ad9b3956bd7eea5c24ee9b2782d en gymindex.app y www.gymindex.app. Vercel confirma el despliegue dpl_EjzxqKrUxKFDiBiP6JgtCtYzam7T como Ready, con destino production y funciones en Frankfurt. Esta entrega incluye la cabecera pública y la navegación privada por módulos.
 

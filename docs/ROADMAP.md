@@ -1,6 +1,6 @@
 # Roadmap vigente V2
 
-Entrega del 16 de octubre: fotos de perfil por sede y actualización de la portada y demo. Implementadas y comprobadas sustitución, retirada, aislamiento entre sedes, compresión y almacenamiento R2 real con datos sintéticos. Migración 17 aplicada a gymindex-dev. La demo comparte navegación con el panel y muestra funciones existentes. No amplía cobros V3 ni activa biometría. Resultados completos y estado de publicación en HANDOFF_LATEST.md.
+Entrega del 16 de octubre: fotos de perfil por sede y actualización de la portada y demo, publicadas en gymindex.app desde b987c77. Implementadas y comprobadas sustitución, retirada, aislamiento entre sedes, compresión y almacenamiento R2 real con datos sintéticos. Migración 17 aplicada a gymindex-dev. Sobre el dominio han pasado 34 pruebas públicas y seis de fotos de perfil, también en WebKit; pendiente dispositivo físico. La demo comparte navegación con el panel y muestra funciones existentes. No amplía cobros V3 ni activa biometría. Resultados completos en HANDOFF_LATEST.md.
 
 Actualizado: 16 de octubre de 2026. Esta tabla sustituye el alcance anterior limitado a la landing. El desglose inicial se conserva debajo como referencia; sus fases no se consideran completadas por tener pantallas o pruebas aisladas.
 
