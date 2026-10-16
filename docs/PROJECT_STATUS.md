@@ -15,7 +15,7 @@ El propietario autorizó después la publicación en Vercel y la configuración 
 - Idiomas conservan avisos, contexto de invitación y parámetros válidos. Parámetros repetidos de acceso y pasos no enteros del onboarding ya no rompen la pantalla. Las invitaciones incompletas ofrecen una salida útil.
 - Corregido el retorno de confirmación inválida: conserva la invitación original. La revisión alojada detectó además un 404 genérico ante un enlace de verificación incompleto; ahora ofrece recuperación localizada. Errores inesperados tienen recuperación localizada y reintento que vuelve a consultar el servidor.
 - Formularios Stripe ocultos cuando el proveedor está desactivado; limitación visible y cobros manuales conservados. Estados de suscripción traducidos y modo de consulta distinguido de prueba vencida.
-- Verificación y despliegue: consultar HANDOFF_LATEST para los resultados de esta entrega. No cambia ninguna política RLS, migración, precio, clave ni destinatario autorizado.
+- Versión final b26d6c0 publicada y Ready en gymindex.app. Regresión: 26 pruebas privadas locales con Supabase real y 14 alojadas; tras el último ajuste, diez pruebas de acceso y seis de alta invitada/recuperación alojadas correctas. Resultados completos en HANDOFF_LATEST. No cambia ninguna política RLS, migración, precio, clave ni destinatario autorizado.
 
 ## Correo e invitaciones del 16 de octubre
 

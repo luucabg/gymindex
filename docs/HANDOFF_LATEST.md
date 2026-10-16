@@ -34,8 +34,8 @@ Se han retirado los avisos internos de desarrollo del acceso y los paneles. Esto
 | Segunda comprobación de prueba vencida/cancelación | PASS, dos pruebas finales en escritorio/móvil; bloqueo de escritura conservado. |
 | Revisión visual | Acceso y configuración en escritorio y 390 px. Sin desbordamiento; ayuda accesible por teclado; movimiento reducido desactiva la animación privada. |
 | Revisión del diseño | Detector sin hallazgos obligatorios; advertencias sobre valores ya presentes que no figuran en la guía visual histórica. Se conserva el diseño existente. |
-| Despliegue y regresión alojada | c34cb29 publicado y Ready en gymindex.app. Web pública y acceso: 24 pruebas correctas. Regresión privada y corrección final de enlaces pendientes de registrar al terminar. |
-| Runtime publicado | ES/EN/PT, HTTPS, www 308, noindex, cron sin autorización 401 y webhook sin firma 400. Diez scripts públicos descargados sin secretos; 24 archivos de la compilación local también comprobados. |
+| Despliegue y regresión alojada | c34cb29: 24 pruebas públicas/de acceso y 14 privadas correctas en escritorio/móvil. Versión final b26d6c0 publicada y Ready en gymindex.app: diez pruebas de acceso y seis de alta invitada y recuperación normal/PKCE correctas. |
+| Runtime publicado | ES/EN/PT, HTTPS, www 308, noindex, cron sin autorización 401 y webhook sin firma 400. Once scripts públicos descargados sin secretos; 24 archivos de la compilación local también comprobados. |
 
 Las pruebas privadas usan identidades sintéticas y Supabase Auth/PostgREST reales. Las pruebas de alta y recuperación generan tokens reales sin enviar correo a example.test. SMTP/API y webhook de Resend ya se comprobaron en la entrega anterior; esta revisión no necesita nuevos correos a personas. La prueba optativa mail-delivery no se ha ejecutado de nuevo. No se ha provocado una caída de Supabase para comprobar el nuevo límite de errores inesperados.
 
@@ -45,6 +45,7 @@ Un fallo inicial de la nueva prueba de idioma se debía a leer la URL antes de t
 
 - Node.js 24, npm ci y npm run dev. Local: http://127.0.0.1:3000/es. Credenciales en archivos locales ignorados.
 - Acceso publicado: https://gymindex.app/es/login. Administración: /es/platform con la cuenta y MFA existentes.
+- Versión de aplicación b26d6c0, deployment dpl_J2ppZyckLFGXeqiRDqWDwHqqjSJj. El destino Production de Vercel sirve el dominio; la configuración de la aplicación continúa siendo staging. El cierre documental posterior no cambia esta versión de código.
 - Vercel CLI utiliza .local/vercel-auth y el scope autorizado. La sesión global pertenece a otra cuenta y no se utiliza.
 - R2 privado europeo, doce migraciones y 37 tablas con RLS. Se mantienen claves solo en Production y previews sin acceso a servicios.
 - MAIL_ALLOWED_RECIPIENTS sigue limitando la cola a los dos buzones autorizados. Otras invitaciones quedan pendientes; nunca se afirma que se hayan enviado.
@@ -52,6 +53,8 @@ Un fallo inicial de la nueva prueba de idioma se debía a leer la URL antes de t
 - Reversión: promover el deployment anterior compatible. Esta entrega no cambia esquema, proveedores ni variables de entorno.
 
 Comandos de prueba: npm test; npm run test:db; npx playwright test --workers=1; E2E_PRIVATE_ENABLED=1 con playwright.private.config.ts y los archivos de integración indicados en los logs. Las configuraciones alojadas están en .local/review-hosted.playwright.config.ts y .local/review-public.playwright.config.ts. Evidencias en .local/qa/polish-*.log y capturas auth-polish-* y settings-polish-*.
+
+El cierre alojado está registrado en .local/qa/polish-hosted-access-final.log, .local/qa/polish-hosted-auth-final.log y .local/qa/polish-runtime.json. Estos archivos locales de pruebas no se versionan.
 
 ## Pendientes y pasos humanos
 

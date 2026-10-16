@@ -13,7 +13,7 @@ Actualizado: 16 de octubre de 2026. Esta tabla sustituye el alcance anterior lim
 | Vercel | Publicación autorizada. Proyecto dedicado desde GitHub, gymindex.app con HTTPS, www 308, Frankfurt, CDN pública y sesiones privadas sin caché compartida. | El propietario activará Pro antes de uso comercial. Separar producción del proyecto dev y configurar alertas de consumo. |
 | Revisión final | Revisión histórica: 10 pruebas DB, 20 públicas y 22 privadas. Hosting y R2 comprobados. Correo: lint, tipos, build, 17 unitarias, 12 DB y recorridos reales de invitación/recuperación; entrega SMTP/API y programador comprobados. | Proveedores restantes, carga sostenida y restauración de copias. |
 
-La revisión de experiencia añade acceso más claro, recuperación de enlaces, estados localizados y retirada de avisos internos. La publicación y sus pruebas se registran en HANDOFF_LATEST. Los controles de staging se conservan.
+La revisión de experiencia añade acceso más claro, recuperación de enlaces, estados localizados y retirada de avisos internos. Se han ejecutado 26 recorridos privados locales con Supabase real y 14 alojados, además de 24 pruebas de web pública/acceso en cada destino. El ajuste final b26d6c0 está publicado y comprobado con diez pruebas de acceso y seis de alta invitada/recuperación alojadas. Evidencias en HANDOFF_LATEST. Los controles de staging se conservan.
 
 No se marcan A, B, C o D como terminados. Los bloqueos, pasos concretos y resultados están en `HANDOFF_LATEST.md` y `PROJECT_STATUS.md`.
 
