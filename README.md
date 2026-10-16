@@ -1,8 +1,8 @@
 # gymindex
 
-**Estado:** web pública conservada y aplicación privada conectada a Supabase de desarrollo. Acceso, onboarding, alumnos, clases, asistencia y cobros manuales comprobados con sesiones reales. Servicios externos restantes pendientes.
+**Estado:** web pública conservada y aplicación privada conectada a Supabase de desarrollo. Acceso, onboarding, alumnos, clases, asistencia y cobros manuales comprobados con sesiones reales. Invitaciones y correo de acceso operativos en gymindex.app. Stripe y reconocimiento real pendientes.
 **Fecha:** 16 de octubre de 2026.
-**Marca:** gymindex. Dominio pendiente de confirmar.
+**Marca:** gymindex. **Dominio:** https://gymindex.app.
 
 Consulta [HANDOFF_LATEST](docs/HANDOFF_LATEST.md) para el arranque privado, pruebas, recursos comprobados y bloqueos. El encargo vigente amplía expresamente el alcance a la aplicación real.
 
@@ -55,14 +55,14 @@ Abrir http://127.0.0.1:3000/es, http://127.0.0.1:3000/en o http://127.0.0.1:3000
 | `npm run typecheck` | Generación de tipos de rutas y comprobación TypeScript. |
 | `npm test` | Precios, traducciones, redirecciones, dinero, correo, archivos y firmas. |
 | `npm run test:db` | Migraciones, permisos y transacciones en PostgreSQL/PGlite. |
-| `npm run test:private` | Veintidós pruebas privadas en Supabase dev, en escritorio y móvil. Requiere `E2E_PRIVATE_ENABLED=1` y CLI autenticada para el fixture de administración. |
+| `npm run test:private` | Pruebas privadas en Supabase dev, en escritorio y móvil. Requiere `E2E_PRIVATE_ENABLED=1` y CLI autenticada para el fixture de administración. |
 | `npm run test:e2e` | Recorridos de escritorio y móvil con Playwright. |
 
 Las pruebas de navegador usan Google Chrome instalado. La configuración puede adaptarse al Chromium de Playwright en CI. El servidor de pruebas se inicia automáticamente si no existe uno local.
 
 La página pública incluye ES/EN/PT, demos de alumnos y clases, revisión fotográfica simulada, calculadora de precios y preguntas frecuentes. Los cambios de las demos se pierden al recargar. El área privada utiliza Supabase y una prueba de siete días autorizada en servidor. No hay reconocimiento facial real habilitado.
 
-Supabase dev tiene las once migraciones aplicadas y las 35 tablas públicas protegidas por RLS. Las claves están en archivos locales excluidos de Git. Vercel y R2 son los destinos previstos, sin despliegue ni activación de facturación. La página conserva `noindex` durante el desarrollo. Publicar requiere autorización expresa, dominio y condiciones confirmados.
+Supabase dev tiene doce migraciones y 37 tablas públicas con RLS. Vercel sirve gymindex.app y R2 guarda archivos privados. Resend envía invitaciones y correos de acceso con logo en ES/EN/PT. La publicación y R2 fueron autorizados después del encargo inicial. El entorno sigue siendo staging con datos sintéticos y noindex. Stripe y el reconocimiento real continúan desactivados.
 
 Diseño: `DESIGN.md`. Referencias: `docs/PUBLIC_SITE_DESIGN.md`. Evidencia y límites: `docs/PUBLIC_SITE_QA.md`. Activos: `docs/ASSETS.md`.
 

@@ -4,9 +4,9 @@
 
 El propietario invita desde Sedes y equipo. La transacción guarda la invitación y el correo antes del envío. La persona recibe el nombre de la academia, su rol y un enlace personal con caducidad. Una cuenta existente inicia sesión; una nueva elige su contraseña y confirma su correo. La aceptación exige el mismo correo verificado y no crea otra academia.
 
-El reenvío emite otro enlace e invalida el anterior. Hay un minuto mínimo entre reenvíos, además de los límites por academia. Recuperar la contraseña o reenviar la confirmación conserva la invitación pendiente.
+Administración permite revisar y reenviar la invitación del propietario de un piloto sin crear otra academia. El reenvío emite otro enlace e invalida el anterior. Hay un minuto mínimo entre reenvíos, además de los límites por academia. Recuperar la contraseña o reenviar la confirmación conserva la invitación pendiente.
 
-La confirmación y recuperación de Auth usan una pantalla intermedia. Visitar o previsualizar el enlace no consume el token. Se verifica al pulsar Confirmar y continuar. Los enlaces anteriores de PKCE siguen admitidos por compatibilidad.
+La confirmación y recuperación de Auth usan una pantalla intermedia. Visitar o previsualizar el enlace no consume el token. Se verifica al pulsar Confirmar y continuar. Los enlaces con hash normal y con prefijo pkce_ están admitidos. Los callbacks anteriores con código PKCE siguen admitidos por compatibilidad.
 
 ## Envío y operación
 
@@ -16,7 +16,7 @@ La confirmación y recuperación de Auth usan una pantalla intermedia. Visitar o
 - Una clave de idempotencia estable evita duplicados. No se reintenta una entrega incierta después de 22 horas, dentro de las 24 horas de retención del proveedor.
 - El contenido comercial de la invitación se fija al crearla. Los tokens se borran de la cola después de enviarla, cancelarla o aceptarla.
 - El webhook verifica la firma y antigüedad mediante Standard Webhooks. Se guardan identificadores y estados, sin cuerpos de correo ni tokens. Rechazos y quejas bloquean nuevos envíos de invitación a ese destinatario.
-- El panel distingue enviado de entregado. El estado de entrega requiere el webhook configurado y un evento real del proveedor.
+- El panel distingue enviado de entregado. El webhook está configurado y ya se han guardado eventos reales de envío y entrega.
 - El programador de Supabase comprueba la cola cada cinco minutos y solo llama a Vercel si hay trabajo elegible. Su secreto está en Vault. Se conservan siete días de historial de esas tareas.
 - Máximo de 80 nuevos intentos de entrega por 24 horas para la cola. Auth comparte la cuota de Resend, por lo que se debe vigilar el consumo total antes del piloto.
 
@@ -38,4 +38,4 @@ Stripe permanece desactivado. No se ha comprobado un pago externo ni el correo p
 
 ## Evidencia de esta implementación
 
-Pruebas locales ejecutadas: 17 unitarias, 12 de PostgreSQL y tres recorridos de navegador con Supabase real, todos correctos. Lint, tipos y build correctos. Vista de correo inspeccionada a 390 px, sin desbordamiento y con logo cargado. La verificación alojada y de proveedor se registra al terminar en `HANDOFF_LATEST.md`.
+Pruebas locales ejecutadas: 17 unitarias, 12 de PostgreSQL y tres recorridos de navegador con Supabase real, todos correctos. Lint, tipos y build correctos. Vista de correo inspeccionada a 390 px, sin desbordamiento y con logo cargado. La regresión final alojada pasó diez pruebas en escritorio/móvil y una comprobación adicional del estado Entregado en el panel. La verificación alojada y de proveedor está en `HANDOFF_LATEST.md`: invitaciones API y recuperación SMTP entregadas, avisos firmados guardados y una invitación enviada por el programador real. Auth limita a diez correos por hora y un minuto por usuario. Rebotes y quejas se prueban de forma sintética, no contra buzones humanos.

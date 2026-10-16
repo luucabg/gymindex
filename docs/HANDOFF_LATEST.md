@@ -2,80 +2,79 @@
 
 Actualizado: 16 de octubre de 2026.
 
-## Despliegue autorizado
+## Resultado
 
-La aplicación está publicada en https://gymindex.app. `www.gymindex.app` redirige al dominio principal con HTTP 308. ES, EN y PT responden por HTTPS con certificado válido. El propietario autorizó expresamente la publicación después del encargo V2 y decidió mantener Vercel, indicando que activará Pro más adelante.
+gymindex.app tiene invitaciones reales mediante Resend, confirmación y recuperación de cuenta con correos ES/EN/PT y logo. Cada academia muestra el estado del correo y permite reenviar. Administración permite revisar y reenviar la invitación de un propietario sin crear otra academia.
 
-El entorno sigue siendo APP_ENV=staging, conectado a Supabase gymindex-dev. Solo se permiten datos sintéticos. Se mantiene noindex hasta preparar el lanzamiento comercial. La publicación no autoriza Stripe live, datos reales ni biometría. El agente no ha contratado planes; el propietario activó R2 y creó las credenciales.
+Repositorio privado luucabg/gymindex, rama main. Código de correo en 2f25b27 y correcciones en 1faeac4, enviados a GitHub. Vercel confirmó Ready para 1faeac4. Las plantillas y el programador se aplicaron también a Supabase.
 
-Repositorio privado: luucabg/gymindex, rama main, conectado a Vercel. Commits de aplicación de esta entrega: 746e629, a9707d2 y abdd2a2. El cierre documental se consulta con `git log`.
+La publicación está autorizada. El entorno sigue siendo staging con gymindex-dev, noindex y datos sintéticos. Se conservan marca, idiomas, siete días de prueba y precios. Stripe live, biometría y datos reales de alumnos siguen fuera de alcance. Aimos no se ha utilizado.
 
-## Integraciones comprobadas
+## Recorridos
 
-| Servicio | Resultado |
+- Invitado nuevo: abre su invitación, crea una cuenta con ese correo, elige contraseña, confirma el correo y acepta entrar. Conserva el enlace entre pantallas y no crea otra academia.
+- Invitado con cuenta: inicia sesión y acepta. Una cuenta con otro correo no puede aceptar.
+- Reenvío: espera mínima de un minuto, enlace anterior revocado y academia conservada. Permisos y sede se comprueban en servidor y RLS.
+- Confirmación y recuperación: abrir o previsualizar el enlace no consume el token. Se verifica al pulsar Confirmar y continuar. Se admiten hashes normales y prefijados con pkce_.
+- Recuperación: la persona elige su contraseña y se cierran las sesiones anteriores. Las pruebas cambian solo contraseñas sintéticas. La contraseña y MFA del propietario humano se conservan.
+
+## Integraciones
+
+| Servicio | Evidencia |
 | --- | --- |
-| GitHub | Identidad luucabg verificada. Repositorio privado, exclusiones y secretos revisados antes de cada push. |
-| Vercel | Proyecto gymindex en la cuenta autorizada, Node.js 24, funciones en Frankfurt, variables cifradas solo en Production. Previews protegidas y sin claves de servicios. La CLI usa .local/vercel-auth; la sesión global pertenece a otra cuenta y no debe utilizarse. |
-| Namecheap | DNS propios de Vercel aplicados. Nameservers, privacidad, MX y reenvío de correo anteriores conservados. Propagación verificada también desde el DNS normal del PC. |
-| Supabase | Free en Frankfurt, once migraciones y 35 tablas con RLS. Site URL https://gymindex.app y callbacks precisos ES/EN/PT, conservando los locales. Sin migraciones nuevas en esta entrega. |
-| R2 | Bucket privado gymindex-dev-private, Standard, jurisdicción UE. Sin dominio público ni r2.dev. Credencial limitada a objetos de ese bucket. CORS del dominio principal y origen local. Subida y lectura reales verificadas. |
-| Resend y SMTP | gymindex.app verificado mediante DKIM y dos CNAME, región Irlanda, TLS obligatorio. Clave solo de envío para ese dominio. Supabase usa smtp.resend.com:465, remitente no-reply@gymindex.app y nombre gymindex. Recuperación solicitada desde la web publicada; Resend confirma Delivered al destinatario autorizado. No se abrió el enlace ni cambió su contraseña. |
-| Stripe | Desactivado. Cuenta independiente gymindex y sandbox pendientes. Aimos no se ha utilizado ni modificado. |
-| Reconocimiento | Desactivado. Permisos, cola y revisión preparados; no hay motor facial validado. La demo pública es ilustrativa. |
+| GitHub y Vercel | Repositorio privado, despliegue desde main, HTTPS y www 308. Frankfurt. Variables cifradas solo en Production, sin claves en previews. |
+| Supabase | Free, Frankfurt, doce migraciones y 37 tablas públicas con RLS comprobadas. Auth y MFA reales. |
+| Resend API | Invitación desde la interfaz aceptada y entregada. Otra quedó en cola y salió automáticamente a las 12:10 UTC. Delivered confirmado en ambos casos, solo a direcciones autorizadas. |
+| Resend SMTP | Recuperación solicitada desde gymindex.app con asunto localizado y logo. Delivered confirmado y evento firmado persistido. El enlace humano no se consumió. |
+| Webhook | Siete eventos configurados. Firma y antigüedad verificadas con Standard Webhooks. Eventos reales sent y delivered respondieron 200 y persistieron. Un evento repetido desde Resend obtuvo 200 en su segundo intento y conservó un solo registro. |
+| Programador | pg_cron cada cinco minutos. Ejecución real con respuesta 200, processed=1, accepted=1, failed=0. Trabajo enviado con un intento y payload vacío. No hace HTTP cuando no hay trabajo. |
+| R2 | Conservado: bucket privado europeo, firmas, validación WebP y limpieza diaria. Pruebas reales de la entrega anterior, no repetidas en esta revisión. |
+| Stripe | Desactivado. Cuenta independiente, sandbox y claves de prueba pendientes. Ningún pago ni correo posterior al pago verificado contra Stripe. |
+| Reconocimiento | Desactivado, sin motor facial validado ni fotos reales procesadas. |
 
-Identidades y referencias están en docs/RESOURCE_MAP.local.md, excluido de Git. Los secretos permanecen en archivos locales ignorados y almacenes cifrados de los proveedores. No se subieron archivos locales de cuentas, contraseñas de DB, tokens CLI ni carpetas de autenticación.
+Identidades y secretos permanecen en archivos locales excluidos y proveedores. Vercel CLI debe usar .local/vercel-auth y el scope autorizado. La sesión global pertenece a otra cuenta.
 
-## Optimización y controles
-
-- Landing ES/EN/PT estática y servida por CDN, con HIT observado. Paneles privados sin caché compartida, sesiones verificadas en servidor y RLS. El proxy de autenticación no se ejecuta en la landing.
-- Vercel y Supabase en Frankfurt. Cambios limitados a documentación y pruebas no requieren otra compilación de aplicación.
-- Build de Vercel valida HTTPS, configuración y servicios desactivados. Rechaza almacenamiento local, contraseñas de DB y tokens CLI. No existe fallback a un disco temporal.
-- Archivos directos a R2 con URL de 120 segundos, tipo y tamaño exactos firmados. Máximo 5 MiB, 100 MiB reservados por organización y 20 reservas por hora. El servidor valida bytes y píxeles y crea una copia WebP sin metadatos.
-- Lectura autorizada mediante URL de 60 segundos. La respuesta de R2 también incluye private, no-store.
-- Limpieza diaria entre las 03:00 y 04:00 UTC en Hobby, protegida por CRON_SECRET. Programación Enabled verificada en Vercel. Máximo 50 archivos por ejecución y 45 segundos de trabajo. Solo marca eliminado tras borrar los objetos. Fotos de clase con caducidad de siete días; las asistencias se conservan.
-- Si batchFull es true, revisar y drenar la cola de forma controlada. La limpieza diaria puede retrasar el borrado físico hasta la siguiente ejecución. Objetos huérfanos por interrupción entre escritura y registro necesitan reconciliación adicional antes de un piloto real.
-
-Las franquicias no garantizan coste cero. R2 factura excesos al estar activado. Vercel Hobby no admite el uso comercial previsto; el propietario ha decidido activar Pro después. Supabase Free puede pausar proyectos inactivos. Referencias: [Vercel](https://vercel.com/docs/limits/fair-use-guidelines), [Supabase](https://supabase.com/pricing), [R2](https://developers.cloudflare.com/r2/pricing/).
-
-## Pruebas ejecutadas en esta entrega
+## Pruebas ejecutadas
 
 | Comprobación | Resultado |
 | --- | --- |
-| npm run lint | PASS. |
+| npm run lint | PASS, sin errores. |
 | npm run typecheck | PASS. |
-| npm test | PASS. 15 pruebas, incluidas firma de tamaño y configuración de hosting. |
-| npm run build | PASS. Landing estática y rutas privadas dinámicas. |
-| Suite files local | PASS. Dos pruebas con Supabase real, escritorio y móvil. |
-| Suite academy en gymindex.app | PASS. Dos pruebas en 1,2 minutos: login, onboarding reanudable, alumno, clase, asistencia, cobro manual, devolución, CSV, idiomas, paneles y revocación de permisos. |
-| Suite files en gymindex.app | PASS. Dos pruebas con R2 real repetidas tras desplegar abdd2a2, 30 segundos: subida, recarga, WebP, caché privada, aislamiento, sustitución y contenido inválido. |
-| .local/r2-smoke.mjs | PASS. Tamaño incorrecto rechazado con 403; tamaño correcto aceptado; lectura firmada y acceso sin firma rechazado. Objetos de prueba eliminados. |
-| .local/r2-maintenance-check.mjs | PASS. R2 y Supabase reales: fallo recuperable, borrado solo de caducados, conservación de reserva vigente y reintento. |
-| .local/hosted-check.mjs | PASS. HTTPS ES/EN/PT, www 308, acceso privado enviado a login, cron sin autorización 401 y autorizado 200. Veintiún archivos JS públicos locales sin valores de credenciales privadas. |
-| Supabase config diff | Cero cambios pendientes declarados. Siete propiedades remotas no declaradas conservadas. |
-| Correo de recuperación alojado | Aceptado por Supabase y Delivered en Resend. Sin abrir el enlace del propietario. |
-| Playwright CLI | Landing desplegada y PT a 390 px sin desbordamiento. /es/app sin sesión termina en /es/login. |
+| npm run build | PASS. |
+| npm test | PASS, 17 pruebas, incluidas firmas, destinatarios, idempotencia, escape HTML y configuración cerrada ante errores. |
+| npm run test:db | PASS, 12 pruebas en esta entrega: aislamiento, trabajos concurrentes, caducidad, reintentos, estados fuera de orden, duplicados, supresión y borrado de tokens. |
+| Plataforma local con Supabase real | PASS, dos pruebas, escritorio y móvil: MFA sintético, piloto, límite de reenvío, invalidación del enlace anterior, aceptación y primera sede. |
+| Alta y recuperación local con Supabase real | PASS, tres pruebas finales: alta invitada y recuperación normal/PKCE, revocación de sesiones y reutilización rechazada. |
+| Invitación alojada con Resend | PASS, una prueba con destinatario explícitamente autorizado. API y payload borrado comprobados; Delivered confirmado después en el proveedor. |
+| Regresión final en gymindex.app | PASS, diez pruebas en 3 minutos sobre 1faeac4, escritorio y móvil: alta invitada, recuperación normal/PKCE, MFA, piloto, reenvío, cambio de cuenta y permisos. |
+| Correo programado visible en el panel | PASS, una prueba alojada: Entregado en Sedes y equipo, un solo intento y token borrado. |
+| Endpoints y secretos | PASS: cron sin autorización 401, webhook sin firma 400, cola vacía 200 sin reenvíos, 21 archivos JS públicos sin valores de credenciales privadas. |
+| Revisión visual | Correo con logo a 390 px sin desbordamiento. Invitación de propietario revisada en escritorio y móvil, con el estilo existente. |
+| npm audit --omit=dev | PASS, cero vulnerabilidades en dependencias de ejecución. |
+| Git | Diff y análisis de credenciales correctos. El analizador incluye ahora HTML. |
 
-Evidencias en .local/qa, excluidas de Git: gymindex-hosted-desktop.png, gymindex-hosted-mobile.png, hosted-check.json y paneles sintéticos. No se capturaron QR ni secretos.
+Fallos corregidos: contexto de URL ambiguo en las plantillas Go, límite inicial de dos correos por hora, rechazo del prefijo pkce_ y falta de reenvío de pilotos. El fixture PKCE actualiza conjuntamente auth.users y auth.one_time_tokens de una identidad sintética, sin cambiar controles de Auth.
 
-La entrega anterior pasó 10 pruebas DB, 20 públicas y 22 privadas completas. No se atribuye aquella ejecución a esta revisión de hosting. La auditoría anterior encontró cero vulnerabilidades de ejecución y cinco avisos altos en herramientas de desarrollo sin arreglo compatible; no se ha repetido aquí.
+Las pruebas automáticas de alta y contraseña usan tokens reales sin enviar correos a dominios sintéticos. El SMTP se comprueba por separado con la dirección autorizada del propietario. No equivale a que el propietario haya completado otra recuperación. Rebotes y quejas están comprobados en firma y base, pero no se provocaron contra buzones reales.
 
 ## Arranque y operación
 
-1. Node.js 24, `npm ci`, `npm run dev`. Local: http://127.0.0.1:3000/es.
-2. `npm run setup:env` copia claves conocidas de .env.services.local a .env.local sin mostrarlas. No copiar esos archivos completos a Vercel. .env.hosted.example contiene nombres sin secretos.
-3. Entrada alojada: https://gymindex.app/es/login. Administración: https://gymindex.app/es/platform con la cuenta ya autorizada y su autenticador. Sus factores no cambiaron. Las altas TOTP nuevas usan gymindex; las etiquetas antiguas se renombran en el teléfono.
-4. Pruebas privadas locales: `$env:E2E_PRIVATE_ENABLED='1'` y `npm run test:private`. Para las suites alojadas se conserva .local/hosted.playwright.config.ts, sin servidor local ni trazas de credenciales. Los usuarios sintéticos quedan en dev para inspección; no se restablece la base.
-5. No ejecutar db reset contra el proyecto alojado. Revisar identidad, referencia y dry-run antes de una migración.
-6. Vercel despliega desde GitHub. Para revertir, promover un deployment anterior compatible con la base. No restaurar datos ni revertir migraciones sin revisar el alcance.
+1. Node.js 24, npm ci y npm run dev. Local: http://127.0.0.1:3000/es. Configuración privada en .env.local, nunca en Git.
+2. Acceso: https://gymindex.app/es/login. Administración: https://gymindex.app/es/platform con la cuenta existente y MFA.
+3. MAIL_ALLOWED_RECIPIENTS limita la cola a las dos direcciones autorizadas. Otras invitaciones quedan pendientes. No ampliar destinatarios sin acordar el piloto.
+4. Auth usa SMTP Resend con diez correos por hora y mínimo de un minuto por usuario. La cola permite 80 nuevos intentos por 24 horas, tres trabajos por ejecución y cinco intentos máximos. Ambas vías comparten cuota; estos límites no son una reserva global conjunta ni una garantía de coste cero.
+5. El programador guarda su credencial en Vault. No invoca Vercel con la cola vacía y conserva siete días de historial. Los envíos inciertos dejan de reintentarse a las 22 horas, dentro de la ventana de idempotencia de Resend.
+6. Plantillas: node scripts/build-email-templates.mjs. Aplicar mediante Supabase CLI la configuración revisada de .local/hosted-config. supabase/templates/config.snippet.toml contiene referencias, sin secretos.
+7. Programador: node scripts/provision-mail-cron.mjs https://gymindex.app. Solo proyecto dev autorizado; lee .env.services.local y elimina el SQL temporal.
+8. Pruebas privadas: E2E_PRIVATE_ENABLED=1. Configuración alojada: .local/mail-hosted.playwright.config.ts. mail-delivery requiere además E2E_MAIL_RECIPIENT y envía correo real; no ejecutarlo en bucle.
+9. Reversión: promover un deployment compatible y desactivar el job gymindex-mail-retry y MAIL_PROVIDER si es necesario detener la cola. No hacer db reset ni retirar migraciones. No restaurar la plantilla anterior con el error de compilación.
 
-## Pendientes y acciones humanas
+Detalles: [EMAIL_OPERATIONS.md](EMAIL_OPERATIONS.md). Evidencias excluidas en .local/qa y .local/mail-cron-proof.json. La guía visual histórica y su archivo auxiliar están desactualizados respecto al área privada; esta revisión conserva el diseño y no los regenera.
 
-Para acceso, base de datos, fotos y correo de autenticación ya no falta una credencial del propietario. Puede entrar en el dominio con su cuenta y MFA. El correo de recuperación enviado era una prueba y no exige cambiar la contraseña.
+## Stripe y pasos humanos
 
-- Activar Vercel Pro antes del uso comercial, según su decisión. No se ha contratado desde el agente.
-- Stripe requiere que el propietario cree gymindex independiente y su sandbox y guarde únicamente sus claves de prueba. Nunca Aimos ni claves live.
-- Las invitaciones y avisos de negocio todavía requieren operar el outbox. MAIL_PROVIDER sigue disabled en Vercel; SMTP de Supabase funciona de forma independiente. No se presentan esas notificaciones como entregadas.
-- Antes de un piloto real: separar producción del proyecto dev, ensayar restauración, configurar alertas de consumo, probar rebotes y carga sostenida, caducar reservas de material y reconciliar objetos huérfanos.
-- Motor facial y evaluación técnica pendientes. Tampoco se han probado los circuitos externos de Stripe. No se procesaron datos financieros ni fotografías reales de alumnos.
+Se mantiene cuenta verificada, prueba de siete días y Checkout asociado a la academia. Escribir un correo en Stripe no demuestra el control del buzón. Un pago no concede acceso por coincidencia de email ni cambia contraseñas. No se envían contraseñas temporales.
 
-El despliegue técnico está comprobado. Los hitos completos A a D y el lanzamiento comercial no se declaran terminados.
+Para los correos actuales no falta ninguna clave. Para probar pagos, el propietario debe crear gymindex independiente y su sandbox y guardar exclusivamente sus claves de prueba. Aimos y live quedan excluidos. Un futuro pago antes del registro requeriría una compra pendiente y un enlace personal de activación, con el pago confirmado por webhook antes de conceder acceso.
+
+Antes de un piloto real quedan: destinatarios acordados, producción separada de dev, Vercel Pro según la decisión del propietario, alertas de consumo y cola, ensayo controlado de rebotes, restauración y reconciliación de objetos huérfanos. No se declaran cerrados los hitos A a D ni el lanzamiento comercial.
