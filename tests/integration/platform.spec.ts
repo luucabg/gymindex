@@ -86,7 +86,7 @@ test('platform MFA, pilot invitation, first location and administrator navigatio
    const pilot=await recipientContext.newPage();
    await login(pilot,recipient,`/es/invite?token=${token}`);
    await pilot.getByRole('button',{name:'Aceptar invitación',exact:true}).click();
-   await expect(pilot.locator('main h1')).toHaveText('Tu academia, de un vistazo');
+   await expect(pilot.locator('main h1')).toHaveText('Tu equipo, de un vistazo');
    expect((await recipient.db.from('organizations').select('country,timezone').eq('name',name).single()).data).toMatchObject({country:'IE',timezone:'Europe/Dublin'});
    const base=new URL(pilot.url()).pathname;
    // Newly accepted pilots have no locations. Every operational page must guide the owner.
@@ -126,7 +126,7 @@ test('platform MFA, pilot invitation, first location and administrator navigatio
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
   await page.getByRole('link',{name:'Mis academias',exact:true}).click();
-  await expect(page.locator('main h1')).toHaveText('Tu academia, de un vistazo');
+  await expect(page.locator('main h1')).toHaveText('Tu equipo, de un vistazo');
   if(await page.locator('.mobile-app-nav').isVisible())await page.getByRole('button',{name:'Más',exact:true}).click();
   await page.getByRole('link',{name:'Configuración',exact:true}).click();
   await page.getByRole('link',{name:'Administración de gymindex',exact:true}).click();

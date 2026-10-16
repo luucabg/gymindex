@@ -2,6 +2,27 @@
 
 Actualizado: 16 de octubre de 2026.
 
+## Alta de equipos y sedes
+
+El alta distingue ahora tres pasos: Tu equipo, Tus sedes y Horarios. Muestra un ejemplo de equipo con dos academias, permite añadir y editar sedes numeradas, y elimina la encuesta de tamaño que no hacía falta para empezar. Cada sede conserva su zona horaria; el selector muestra países y ciudades reconocibles.
+
+Se pueden corregir el nombre del equipo desde Configuración y las sedes desde Sedes y personal. El nombre del equipo no cambia su identificador, URL, suscripción ni relaciones. La migración 16 añade la fecha de creación de las sedes para mantener su orden y una operación de cambio de nombre con permisos y auditoría. Aplicada exclusivamente a gymindex-dev, sin reiniciar los datos existentes.
+
+Los avances del alta anterior se adaptan a los tres pasos sin borrar el progreso. Las altas ya completadas siguen entrando al panel. Los logos privados enlazan al resumen del equipo o al inicio del administrador, según el contexto. Corregido el solapamiento entre logo y selector de equipo a 320 píxeles.
+
+### Verificación de esta entrega
+
+- Lint y TypeScript correctos. 17 pruebas unitarias y 15 de base de datos aprobadas.
+- Cuatro pruebas nuevas del alta aprobadas con Supabase Auth real en escritorio y móvil: dos sedes, horas de Cork y Mislata, guardar y salir, reanudación, edición, idiomas, logo, menú móvil y compatibilidad con los pasos anteriores.
+- Cuatro pruebas de horarios y asistencia aprobadas, con recurrencia, excepciones, recordatorio y lista manual persistentes.
+- Las 24 pruebas públicas y de acceso anónimo aprobadas. No se han repetido los envíos de correo de invitación o recuperación en esta entrega.
+- Inspección con Playwright CLI a 1280, 390 y 320 píxeles. Capturas locales en .local/qa/onboarding-*.png y dashboard-small-fixed.png. La revisión visual detectó y corrigió el solapamiento del logo en pantallas pequeñas. No sustituye una prueba de uso con principiantes ni un dispositivo físico.
+- La migración 16 está aplicada; el ensayo posterior indica que la base remota está al día. Datos de prueba sintéticos, sin modificar la cuenta que está usando el propietario.
+
+Para arrancar: npm ci y npm run dev con los archivos locales de entorno ya configurados. Para repetir el recorrido: E2E_PRIVATE_ENABLED=1 y npm run test:private -- tests/integration/onboarding.spec.ts tests/integration/schedules.spec.ts. No enviar credenciales al repositorio.
+
+Si el alta ya está terminada, cambiar el equipo en Configuración, apartado Cambiar el nombre del equipo. Añadir o corregir sus sedes en Sedes y personal. No hace falta volver a registrar la cuenta.
+
 ## Alta administrativa individual posterior
 
 Por solicitud expresa del propietario se creó una cuenta de academia sin enviar correo, mediante la API administrativa de Auth. No se modificó la confirmación obligatoria del registro público. La propiedad del buzón no se ha verificado y queda indicada en los metadatos administrativos. No se asignaron permisos de plataforma ni acceso a academias existentes.

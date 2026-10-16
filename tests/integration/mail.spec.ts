@@ -21,7 +21,7 @@ test('new invitee confirms email in another browser and joins without creating a
  await page.goto(callback);await page.reload();
  await page.getByRole('button',{name:'Confirmar y continuar',exact:true}).click();
  await page.getByRole('button',{name:'Aceptar invitación',exact:true}).click();
- await expect(page.locator('main h1')).toHaveText('Tu academia, de un vistazo');
+ await expect(page.locator('main h1')).toHaveText('Tu equipo, de un vistazo');
  expect(new URL(page.url()).pathname===owner.base).toBe(true);
  const db=client();expect((await db.auth.signInWithPassword({email,password})).error).toBeNull();
  const memberships=await db.from('organization_memberships').select('organization_id,role');

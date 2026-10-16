@@ -30,7 +30,7 @@ export async function organizationContext(locale:Locale,slug:string) {
   const member=optional(await db.from("organization_memberships").select("*").eq("organization_id",org.id).eq("user_id",user.id).eq("status","active").maybeSingle<Membership>());
   if(!member) notFound();
   const [locations,subscription,organizations]=await Promise.all([
-    db.from("locations").select("*").eq("organization_id",org.id).eq("active",true).order("name").returns<Location[]>(),
+    db.from("locations").select("*").eq("organization_id",org.id).eq("active",true).order("created_at").order("id").returns<Location[]>(),
     db.from("saas_accounts").select("status,trial_ends_at,current_period_end,pilot_ends_at").eq("organization_id",org.id).single<SaasAccount>(),
     memberOrganizations(db,user.id),
   ]);

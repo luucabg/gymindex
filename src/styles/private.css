@@ -36,3 +36,5 @@
 }
 @keyframes app-menu-in{from{transform:translateY(18px);opacity:.8}to{transform:translateY(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.app-menu[open]{animation:none}}
+
+@media(max-width:720px){.app-sidebar{flex-direction:row;align-items:center;gap:12px}.app-sidebar>a{flex-shrink:0;align-self:center}.app-sidebar>.org-switch{position:relative;inset:auto;flex:1;min-width:0;max-width:none;margin:0}.org-switch summary{gap:7px}.app-sidebar .org-monogram{display:none}.org-switch>div{left:auto;min-width:200px}}

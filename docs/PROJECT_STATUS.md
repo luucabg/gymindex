@@ -2,13 +2,21 @@
 
 Actualizado: 16 de octubre de 2026.
 
+## Alta de equipos y sedes
+
+El alta distingue ahora tres pasos: Tu equipo, Tus sedes y Horarios. Muestra un ejemplo de equipo con dos academias, permite añadir y editar sedes numeradas, y elimina la encuesta de tamaño que no hacía falta para empezar. Cada sede conserva su zona horaria; el selector muestra países y ciudades reconocibles.
+
+Se pueden corregir el nombre del equipo desde Configuración y las sedes desde Sedes y personal. El nombre del equipo no cambia su identificador, URL, suscripción ni relaciones. La migración 16 añade la fecha de creación de las sedes para mantener su orden y una operación de cambio de nombre con permisos y auditoría. Aplicada exclusivamente a gymindex-dev, sin reiniciar los datos existentes.
+
+Los avances del alta anterior se adaptan a los tres pasos sin borrar el progreso. Las altas ya completadas siguen entrando al panel. Los logos privados enlazan al resumen del equipo o al inicio del administrador, según el contexto. Corregido el solapamiento entre logo y selector de equipo a 320 píxeles.
+
 ## Alcance vigente
 
 El propietario amplió expresamente el trabajo a la aplicación privada y a recursos de desarrollo. Se conservan web pública, marca gymindex, ES/EN/PT, siete días de prueba y precios: 49 EUR/mes primera sede, 29 adicionales; 490 y 290 EUR/año. El límite es de 500 alumnos activos por sede.
 
 El propietario autorizó después la publicación en Vercel y la configuración de gymindex.app. Ha elegido activar Pro más adelante y activó personalmente la suscripción R2. Siguen prohibidos contratar planes desde el agente, Stripe live y datos reales. El entorno publicado es staging con Supabase dev; no se declara lanzamiento comercial.
 
-Excepción posterior expresamente autorizada: alta de una cuenta de academia con la dirección indicada por el propietario, sin enviar correos. Acceso alojado y formulario de cambio de contraseña comprobados. No tiene rol de plataforma ni academias asignadas; queda en el inicio del onboarding. La propiedad del buzón sigue sin verificar. Evidencia local ignorada en .local/barao-account-provisioning.json. Esta autorización no amplía el tratamiento de datos de alumnos.
+Excepción posterior expresamente autorizada: alta de una cuenta de academia con la dirección indicada por el propietario, sin enviar correos. Acceso alojado y formulario de cambio de contraseña comprobados. En el momento de la provisión no tenía rol de plataforma ni academias asignadas y llegaba al inicio del onboarding. El propietario ha continuado el alta posteriormente. La propiedad del buzón sigue sin verificar. Evidencia local ignorada en .local/barao-account-provisioning.json. Esta autorización no amplía el tratamiento de datos de alumnos.
 
 ## PWA y móvil
 

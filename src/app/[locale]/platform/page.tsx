@@ -20,7 +20,7 @@ export const dynamic="force-dynamic";
 export default async function Page({params,searchParams}:{params:Promise<{locale:string}>;searchParams:Promise<{q?:string|string[];invitation?:string|string[]}>}){
  const {locale}=await params;if(!isLocale(locale))notFound();const {db,user}=await requireUser(locale);const t=privateCopy[locale];
  const role=await db.from("platform_roles").select("user_id").eq("user_id",user.id).maybeSingle();if(role.error||!role.data)notFound();
- const navigation=<header className="platform-navigation"><Link href={`/${locale}`} aria-label="gymindex"><Brand/></Link><div><Link className="back-link" href={`/${locale}/app`}>{tr(locale,"Mis academias","My academies","As minhas academias")}</Link><AppLanguages locale={locale}/><form action={signOut}><input type="hidden" name="locale" value={locale}/><button className="button button-outline">{t.signout}</button></form></div></header>;
+ const navigation=<header className="platform-navigation"><Link href={`/${locale}/platform`} aria-label="gymindex"><Brand/></Link><div><Link className="back-link" href={`/${locale}/app`}>{tr(locale,"Mis academias","My academies","As minhas academias")}</Link><AppLanguages locale={locale}/><form action={signOut}><input type="hidden" name="locale" value={locale}/><button className="button button-outline">{t.signout}</button></form></div></header>;
  const {data:assurance}=await db.auth.mfa.getAuthenticatorAssuranceLevel();
  if(assurance?.currentLevel!=="aal2"){
   const factors=await db.auth.mfa.listFactors();return <>{navigation}<main className="organization-picker"><h1>{t.security}</h1><MfaForm locale={locale} factorId={factors.data?.totp.find(f=>f.status==="verified")?.id}/></main></>;

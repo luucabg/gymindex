@@ -7,7 +7,7 @@ import { privateCopy, tr } from "@/content/private-app";
 import { checked, type Location, type Organization } from "@/modules/core/data";
 import { coreAction } from "@/modules/core/actions";
 import { ActionForm } from "./action-form";
-import { ContextFields } from "./fields";
+import { ContextFields, timezoneLabel } from "./fields";
 
 type Props = { locale:Locale; org:Organization; locations:Location[]; db:SupabaseClient<Database>; canManage:boolean; href:string; locationId?:string; editId?:string; onboarding?:boolean };
 export async function WeeklySchedule({locale,org,locations,db,canManage,href,locationId,editId,onboarding=false}:Props) {
@@ -21,7 +21,7 @@ export async function WeeklySchedule({locale,org,locations,db,canManage,href,loc
  return <section className="weekly-schedule" aria-label={tr(locale,"Horario semanal","Weekly timetable","Horário semanal")}>
   <p className="schedule-intro">{tr(locale,"Añade tus clases habituales una vez. Cada semana tendrán su propia lista y un aviso para la foto.","Add your regular classes once. Each week gets its own register and photo reminder.","Adicione as aulas habituais uma vez. Cada semana terá a sua lista de presenças e um aviso para a fotografia.")}</p>
   {locations.length>1&&<nav className="app-tab-links" aria-label={t.location}>{locations.map(l=><Link key={l.id} aria-current={l.id===location.id?"page":undefined} href={`${href}${href.includes("?")?"&":"?"}location=${l.id}`}>{l.name}</Link>)}</nav>}
-  <div className="section-toolbar"><h3>{location.name}</h3><span className="field-hint">{location.timezone}</span></div>
+  <div className="section-toolbar"><h3>{location.name}</h3><span className="field-hint">{timezoneLabel(locale,location.timezone)}</span></div>
   {rules.some(r=>r.active)?<div className="week-grid">{weekdays.map((day,i)=><section className="week-day" key={day}><h4>{day}</h4>{rules.filter(r=>r.active&&r.weekdays.includes(i+1)).map(r=><div className="week-class" key={r.id}>
    <span><Clock3 size={14}/><time>{r.start_time.slice(0,5)} {tr(locale,"a","to","às")} {endTime(r.start_time,r.duration_minutes)}</time></span>
    {canManage?<Link href={url(r.id)}>{r.title}</Link>:<strong>{r.title}</strong>}<small>{r.discipline}</small>

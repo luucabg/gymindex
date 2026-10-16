@@ -30,7 +30,7 @@ for(const prefixed of [false,true])test(`recovery ${prefixed?'PKCE':'legacy'} ch
  const stale = await owner.db.from('organizations').select('id').eq('id', owner.org.id);
  expect(stale.data).toEqual([]);
  await login(page, {...owner, password}, owner.base);
- await expect(page.locator('main h1')).toHaveText('Tu academia, de un vistazo');
+ await expect(page.locator('main h1')).toHaveText('Tu equipo, de un vistazo');
  await page.goto(callback);
  await page.getByRole('button',{name:'Confirmar y continuar',exact:true}).click();
  await expect.poll(() => new URL(page.url()).pathname).toBe('/es/login');

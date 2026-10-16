@@ -1,38 +1,73 @@
 import Link from "next/link";
-import { notFound,redirect } from "next/navigation";
-import { WeeklySchedule } from "@/components/private/weekly-schedule";
-import { AppLanguages } from "@/components/private/app-languages";
+import { notFound, redirect } from "next/navigation";
 import { Check, LogOut } from "lucide-react";
 import { Brand } from "@/components/brand";
+import { WeeklySchedule } from "@/components/private/weekly-schedule";
+import { AppLanguages } from "@/components/private/app-languages";
 import { ActionForm } from "@/components/private/action-form";
-import { ContextFields,TimezoneField } from "@/components/private/fields";
+import { ContextFields, TimezoneField } from "@/components/private/fields";
+import { OrganizationName } from "@/components/private/organization-name";
+import { LocationSetup } from "@/components/private/location-setup";
 import { isLocale } from "@/content/public-site";
-import { privateCopy,tr } from "@/content/private-app";
+import { privateCopy, tr } from "@/content/private-app";
 import { requireUser } from "@/lib/auth/server";
 import { coreAction } from "@/modules/core/actions";
 import { signOut } from "@/modules/auth/actions";
-import { checked,optional,type Onboarding,type Organization,type Location } from "@/modules/core/data";
+import { checked, optional, type Onboarding, type Organization, type Location } from "@/modules/core/data";
 import "@/styles/private.css";
+import "@/styles/location-setup.css";
+import "@/styles/onboarding.css";
 
 export const dynamic="force-dynamic";
-export default async function Page({params,searchParams}:{params:Promise<{locale:string}>;searchParams:Promise<{step?:string|string[];location?:string;schedule?:string}>}) {
-  const {locale}=await params; if(!isLocale(locale)) notFound();
-  const {db,user}=await requireUser(locale); const t=privateCopy[locale];
-  const progress=optional(await db.from("onboarding_progress").select("*").eq("user_id",user.id).maybeSingle<Onboarding>());
-  const org=progress?checked(await db.from("organizations").select("*").eq("id",progress.organization_id).single<Organization>()):null;
-  if(progress?.completed_at) redirect(`/${locale}/app`);
-  const query=await searchParams; const rawStep=query.step;
-  const requested=typeof rawStep==="string"&&/^[1-4]$/.test(rawStep)?Number(rawStep):0;
-  const step=progress?Math.max(2,Math.min(requested||progress.step+1,progress.step+1,4)):1;
-  const labels=[tr(locale,"Tu academia","Your academy","A sua academia"),tr(locale,"Tu equipo","Your team","A sua equipa"),tr(locale,"Primera sede","First location","Primeiro local"),tr(locale,"Tu horario","Your timetable","O seu horário")];
-  const locations=org?checked(await db.from("locations").select("*").eq("organization_id",org.id).returns<Location[]>()):[];
-  return <main className="onboarding-page"><header><Link href={`/${locale}`}><Brand/></Link><AppLanguages locale={locale}/><form action={signOut}><input type="hidden" name="locale" value={locale}/><button className="button button-text"><LogOut size={17}/>{t.signout}</button></form></header>
-    <div className="onboarding-grid"><aside><h1>{tr(locale,"Haz espacio para enseñar.","Make room for teaching.","Abra espaço para ensinar.")}</h1><p>{tr(locale,"Configura lo esencial. Podrás completar el resto desde tu panel.","Set up the essentials. You can finish the rest from your dashboard.","Configure o essencial. Pode completar o resto no seu painel.")}</p><ol className="onboarding-steps">{labels.map((label,i)=><li key={label} aria-current={step===i+1?"step":undefined}><span>{step>i+1?<Check size={16}/>:i+1}</span>{label}</li>)}</ol><p className="saved-note">{tr(locale,"Guardamos cada paso al continuar.","Each step is saved when you continue.","Cada passo é guardado ao continuar.")}</p></aside>
-    <section className="onboarding-panel" key={step}><p className="step-count">{step} / 4</p><h2>{labels[step-1]}</h2>
-    {step===1&&<ActionForm action={coreAction} label={t.next} locale={locale} saveAndExit><ContextFields locale={locale} operation="organization"/><label>{t.name}<input name="name" required minLength={2} maxLength={100} autoComplete="organization"/></label><div className="form-row"><label>{tr(locale,"País","Country","País")}<select name="country" defaultValue="ES">{["ES","IE","PT","BR","GB"].map(country=><option key={country} value={country}>{new Intl.DisplayNames([locale],{type:"region"}).of(country)}</option>)}</select></label><TimezoneField locale={locale}/></div><fieldset className="choice-group"><legend>{tr(locale,"¿Qué enseñáis?","What do you teach?","Que modalidades ensinam?")}</legend>{["BJJ","Judo","Muay Thai","MMA","Grappling","Karate","Taekwondo","Aikido","Boxing","Fitness"].map(d=><label key={d} className="choice"><input type="checkbox" name="disciplines" value={d} defaultChecked={d==="BJJ"}/>{d}</label>)}</fieldset><p className="field-hint">{tr(locale,"Moneda inicial: EUR. La prueba dura 7 días y no exige tarjeta.","Initial currency: EUR. Your 7-day trial requires no card.","Moeda inicial: EUR. O teste de 7 dias não exige cartão.")}</p></ActionForm>}
-    {step===2&&org&&<ActionForm action={coreAction} label={t.next} locale={locale} saveAndExit><ContextFields locale={locale} org={org.id} operation="onboarding"/><input type="hidden" name="step" value="2"/><label>{tr(locale,"Personas en el equipo","People in your team","Pessoas na equipa")}<select name="team_size" defaultValue={progress?.team_size||"1"}>{["1","2-5","6-15","16+"].map(x=><option key={x}>{x}</option>)}</select></label><label>{tr(locale,"Alumnos actuales","Current students","Alunos atuais")}<select name="student_range" defaultValue={progress?.student_range||"0"}>{["0","1-50","51-150","151-500","500+"].map(x=><option key={x}>{x}</option>)}</select></label><p className="field-hint">{tr(locale,"Estas estimaciones no cambian tu precio.","These estimates do not affect your price.","Estas estimativas não alteram o preço.")}</p><fieldset className="choice-group"><legend>{tr(locale,"¿Qué quieres organizar primero?","What would you like to organise first?","O que quer organizar primeiro?")}</legend>{(["students","classes","payments"] as const).map(p=><label key={p} className="choice"><input type="checkbox" name="priorities" value={p} defaultChecked={progress?.priorities.includes(p)}/>{t[p]}</label>)}</fieldset></ActionForm>}
-    {step===3&&org&&<ActionForm action={coreAction} label={t.next} locale={locale} saveAndExit><ContextFields locale={locale} org={org.id} operation="location" id={locations[0]?.id||crypto.randomUUID()}/><input type="hidden" name="onboarding" value="true"/><label>{t.name}<input name="name" defaultValue={locations[0]?.name||org.name} required minLength={2} maxLength={100}/></label><TimezoneField locale={locale} value={locations[0]?.timezone||org.timezone}/><p className="field-hint">{tr(locale,"Las clases se mostrarán en la hora local de esta sede.","Classes will use this location’s local time.","As aulas serão apresentadas na hora local deste local.")}</p></ActionForm>}
-    {step===4&&org&&<><WeeklySchedule locale={locale} org={org} locations={locations} db={db} canManage href={`/${locale}/onboarding?step=4`} locationId={query.location} editId={query.schedule} onboarding/><div className="onboarding-finish"><p className="field-hint">{tr(locale,"Puedes completar o cambiar el horario más adelante en Clases.","You can finish or change the timetable later in Classes.","Pode completar ou alterar o horário mais tarde em Aulas.")}</p><ActionForm action={coreAction} label={tr(locale,"Entrar en mi academia","Open my academy","Entrar na minha academia")} locale={locale}><ContextFields locale={locale} org={org.id} operation="onboarding"/><input type="hidden" name="step" value="5"/></ActionForm></div></>}
-    {step>2&&<Link className="back-link" href={`/${locale}/onboarding?step=${step-1}`}>{t.back}</Link>}
-    </section></div></main>;
+export default async function Page({params,searchParams}:{params:Promise<{locale:string}>;searchParams:Promise<{step?:string|string[];location?:string;schedule?:string;edit?:string}>}) {
+ const {locale}=await params;if(!isLocale(locale))notFound();
+ const {db,user}=await requireUser(locale),t=privateCopy[locale];
+ const progress=optional(await db.from("onboarding_progress").select("*").eq("user_id",user.id).maybeSingle<Onboarding>());
+ if(progress?.completed_at)redirect(`/${locale}/app`);
+ const org=progress?checked(await db.from("organizations").select("*").eq("id",progress.organization_id).single<Organization>()):null;
+ const [locationResult,subscriptionResult]=await Promise.all([
+  org?db.from("locations").select("*").eq("organization_id",org.id).eq("active",true).order("created_at").order("id").returns<Location[]>():null,
+  org?db.from("saas_accounts").select("seat_limit").eq("organization_id",org.id).single():null,
+ ]);
+ const locations=locationResult?checked(locationResult):[],limit=subscriptionResult?checked(subscriptionResult).seat_limit:0;
+ const query=await searchParams,rawStep=query.step;
+ const requested=typeof rawStep==="string"&&/^[1-4]$/.test(rawStep)?Math.min(Number(rawStep),3):0;
+ const maximum=org?(locations.length?3:2):1;
+ const step=Math.min(requested||(org?(progress!.step>=4?3:2):1),maximum);
+ const labels=[tr(locale,"Tu equipo","Your team","A sua equipa"),tr(locale,"Tus sedes","Your locations","Os seus locais"),tr(locale,"Horarios","Timetables","Horários")];
+ const shortLabels=[tr(locale,"Equipo","Team","Equipa"),tr(locale,"Sedes","Locations","Locais"),labels[2]];
+ return <main className="onboarding-page"><header>
+  <Link href={`/${locale}/app`} aria-label={tr(locale,"gymindex, ir al panel","gymindex, open dashboard","gymindex, abrir painel")}><Brand/></Link><AppLanguages locale={locale}/>
+  <form action={signOut}><input type="hidden" name="locale" value={locale}/><button className="button button-text"><LogOut size={17}/>{t.signout}</button></form>
+ </header><div className="onboarding-grid"><aside>
+  <h1>{tr(locale,"Un equipo. Todas tus sedes.","One team. Every location.","Uma equipa. Todos os locais.")}</h1>
+  <p>{tr(locale,"Tu equipo agrupa las academias que gestionas. Cada sede tendrá sus alumnos, clases y cuotas.","Your team brings together the academies you manage. Each location has its own students, classes and fees.","A sua equipa reúne as academias que gere. Cada local terá os seus alunos, aulas e quotas.")}</p>
+  <ol className="onboarding-steps">{labels.map((label,index)=><li key={label} aria-current={step===index+1?"step":undefined}>
+   {index+1<step?<Link href={`/${locale}/onboarding?step=${index+1}`}><span><Check size={16}/></span><b className="step-long">{label}</b><b className="step-short">{shortLabels[index]}</b></Link>:<><span>{index+1}</span><b className="step-long">{label}</b><b className="step-short">{shortLabels[index]}</b></>}
+  </li>)}</ol>
+  {org&&<div className="team-tree"><span>{labels[0]}</span><strong>{org.name}</strong>{locations.length>0&&<ul>{locations.map(location=><li key={location.id}>{location.name}</li>)}</ul>}</div>}
+  <p className="saved-note">{tr(locale,"Puedes guardar y salir para seguir más tarde.","You can save and exit to continue later.","Pode guardar e sair para continuar mais tarde.")}</p>
+ </aside><section className="onboarding-panel" key={step}>
+  <p className="step-count">{tr(locale,`Paso ${step} de 3`,`Step ${step} of 3`,`Passo ${step} de 3`)}</p><h2>{labels[step-1]}</h2>
+  {step===1&&<>
+   <p className="onboarding-lead">{tr(locale,"Empieza por el nombre que comparten tus academias.","Start with the name your academies share.","Comece pelo nome que as suas academias partilham.")}</p>
+   <div className="team-example"><span>{tr(locale,"Por ejemplo","For example","Por exemplo")}</span><strong>Team FM</strong><ul><li>Barao Jiujitsu Cork</li><li>Barao Jiujitsu Mislata</li></ul></div>
+   {org?<OrganizationName locale={locale} id={org.id} name={org.name} onboarding/>:<ActionForm action={coreAction} label={tr(locale,"Continuar a mis sedes","Continue to my locations","Continuar para os meus locais")} locale={locale} saveAndExit>
+    <ContextFields locale={locale} operation="organization"/>
+    <label>{tr(locale,"Nombre del equipo","Team name","Nome da equipa")}<input name="name" required minLength={2} maxLength={100} autoComplete="organization" placeholder="Team FM"/></label>
+    <p className="field-hint">{tr(locale,"Si solo tienes una academia, puedes usar el mismo nombre para el equipo y su sede.","If you have one academy, you can use the same name for your team and location.","Se tem apenas uma academia, pode usar o mesmo nome para a equipa e o local.")}</p>
+    <div className="form-row"><label>{tr(locale,"País desde el que gestionas el equipo","Country you manage the team from","País onde gere a equipa")}<select name="country" defaultValue="ES">{["ES","IE","PT","BR","GB"].map(country=><option key={country} value={country}>{new Intl.DisplayNames([locale],{type:"region"}).of(country)}</option>)}</select></label><TimezoneField locale={locale} label={tr(locale,"Tu hora local","Your local time","A sua hora local")}/></div>
+    <fieldset className="choice-group"><legend>{tr(locale,"¿Qué enseñáis?","What do you teach?","Que modalidades ensinam?")}</legend>{["BJJ","Judo","Muay Thai","MMA","Grappling","Karate","Taekwondo","Aikido","Boxing","Fitness"].map(discipline=><label key={discipline} className="choice"><input type="checkbox" name="disciplines" value={discipline} defaultChecked={discipline==="BJJ"}/>{discipline}</label>)}</fieldset>
+    <p className="field-hint">{tr(locale,"7 días de prueba gratis. Sin tarjeta.","7-day free trial. No card required.","7 dias de teste grátis. Sem cartão.")}</p>
+   </ActionForm>}
+  </>}
+  {step===2&&org&&<>
+   <p className="onboarding-lead">{tr(locale,`Añade los lugares donde enseña ${org.name}. Pueden estar en ciudades o países distintos.`,`Add the places where ${org.name} teaches. They can be in different cities or countries.`,`Adicione os espaços onde ${org.name} dá aulas. Podem estar em cidades ou países diferentes.`)}</p>
+   <LocationSetup locale={locale} org={org} locations={locations} href={`/${locale}/onboarding?step=2`} editId={query.edit} limit={limit} onboarding>
+    {locations.length>0&&<div className="onboarding-finish"><p>{tr(locale,"¿Ya están todas? Continúa con sus horarios. Podrás añadir más sedes desde el panel.","All locations added? Continue to their timetables. You can add more locations from your dashboard.","Já adicionou todos os locais? Continue para os horários. Pode adicionar mais locais no painel.")}</p><ActionForm action={coreAction} label={tr(locale,"Continuar a los horarios","Continue to timetables","Continuar para os horários")} locale={locale} saveAndExit><ContextFields locale={locale} org={org.id} operation="onboarding"/><input type="hidden" name="step" value="4"/></ActionForm></div>}
+   </LocationSetup>
+  </>}
+  {step===3&&org&&<><p className="onboarding-lead">{tr(locale,"Crea el horario semanal de cada sede. Las clases se repetirán automáticamente.","Create each location’s weekly timetable. Classes will repeat automatically.","Crie o horário semanal de cada local. As aulas repetem-se automaticamente.")}</p><WeeklySchedule locale={locale} org={org} locations={locations} db={db} canManage href={`/${locale}/onboarding?step=3`} locationId={query.location} editId={query.schedule} onboarding/><div className="onboarding-finish"><p className="field-hint">{tr(locale,"También puedes hacerlo más tarde en Clases. Tu equipo y tus sedes ya están guardados.","You can also do this later in Classes. Your team and locations are already saved.","Também pode fazê-lo mais tarde em Aulas. A equipa e os locais já estão guardados.")}</p><ActionForm action={coreAction} label={tr(locale,"Terminar y abrir mi panel","Finish and open my dashboard","Terminar e abrir o meu painel")} locale={locale} saveAndExit><ContextFields locale={locale} org={org.id} operation="onboarding"/><input type="hidden" name="step" value="5"/></ActionForm></div></>}
+  {step>1&&<Link className="back-link" href={`/${locale}/onboarding?step=${step-1}`}>{tr(locale,`Volver a ${step===2?"mi equipo":"mis sedes"}`,`Back to my ${step===2?"team":"locations"}`,`Voltar ${step===2?"à minha equipa":"aos meus locais"}`)}</Link>}
+ </section></div></main>;
 }

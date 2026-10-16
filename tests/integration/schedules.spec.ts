@@ -5,16 +5,16 @@ import {academy,identity,login} from './fixtures';
 
 test('onboarding saves a weekly timetable, repeats each class and preserves individual changes',async({page},testInfo)=>{
  const actor=await identity('timetable');await login(page,actor);
- await page.getByLabel('Nombre',{exact:true}).fill('Academia de horarios sintética');await page.getByRole('button',{name:'Continuar',exact:true}).click();
- await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByLabel('Nombre',{exact:true}).fill('Tatami sintético');await page.getByRole('button',{name:'Continuar',exact:true}).click();
- await expect(page.getByRole('heading',{name:'Tu horario',exact:true})).toBeVisible();
+ await page.getByLabel('Nombre del equipo',{exact:true}).fill('Academia de horarios sintética');await page.getByRole('button',{name:'Continuar a mis sedes',exact:true}).click();
+ await page.getByLabel('Nombre de la sede',{exact:true}).fill('Tatami sintético');await page.getByRole('button',{name:'Guardar sede 1',exact:true}).click();await page.getByRole('button',{name:'Continuar a los horarios',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Horarios',exact:true})).toBeVisible();
  const form=page.locator('#schedule-editor');
  await form.getByLabel('Nombre de la clase',{exact:true}).fill('Kimono sintético');await form.getByLabel('martes',{exact:true}).check();await form.getByRole('button',{name:'Añadir al horario',exact:true}).click();
  await expect(page.locator('.week-class').getByRole('link',{name:'Kimono sintético',exact:true})).toHaveCount(2);
  await page.reload();await expect(page.locator('.week-class').getByRole('link',{name:'Kimono sintético',exact:true})).toHaveCount(2);
  await form.getByLabel('Nombre de la clase',{exact:true}).fill('Básica sintética');await form.getByLabel('Hora de inicio',{exact:true}).fill('20:00');await form.getByRole('button',{name:'Añadir al horario',exact:true}).click();
  await expect(page.locator('.week-class').getByRole('link',{name:'Básica sintética',exact:true})).toHaveCount(1);
- await page.getByRole('button',{name:'Entrar en mi academia',exact:true}).click();await expect(page).toHaveURL(/app\/o\//);const base=new URL(page.url()).pathname;
+ await page.getByRole('button',{name:'Terminar y abrir mi panel',exact:true}).click();await expect(page).toHaveURL(/app\/o\//);const base=new URL(page.url()).pathname;
  const rules=await actor.db.from('class_schedules').select('*').order('start_time');expect(rules.error).toBeNull();expect(rules.data).toHaveLength(2);
  const sessions=await actor.db.from('class_sessions').select('id,schedule_id,starts_at,scheduled_date,reminder_minutes,duration_minutes,status').order('starts_at');expect(sessions.error).toBeNull();
  const gi=rules.data![0],basic=rules.data![1];const a=sessions.data!.find(s=>s.schedule_id===gi.id&&new Date(s.starts_at).getTime()>Date.now()+86400000)!;

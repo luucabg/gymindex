@@ -14,6 +14,7 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
   let result:{data:unknown;error:{message:string;code?:string}|null};
   switch(operation) {
     case "organization": result=await db.rpc("create_organization",{p_name:value("name"),p_country:value("country"),p_timezone:value("timezone"),p_locale:locale,p_disciplines:form.getAll("disciplines").map(String)}); break;
+    case "organization-name": result=await db.rpc("save_organization_name",{p_org:org,p_name:value("name")}); break;
     case "onboarding": result=await db.rpc("save_onboarding",{p_org:org,p_step:Number(value("step")),p_team:value("team_size")||null,p_students:value("student_range")||null,p_priorities:form.getAll("priorities").map(String)}); break;
     case "location": result=await db.rpc("save_location",{p_org:org,p_id:value("id"),p_name:value("name"),p_timezone:value("timezone")}); break;
     case "student": result=await db.rpc("save_student",{p_org:org,p_location:value("location_id"),p_id:value("id"),p_name:value("name"),p_discipline:value("discipline"),p_grade:value("grade"),p_active:value("active")!=="false"}); break;
@@ -28,14 +29,15 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
     case "revoke": result=await db.rpc("revoke_membership",{p_org:org,p_user:value("user_id")}); break;
     default: return {error:t.accessDenied};
   }
-  if(result.error) return {error:result.error.message.includes("trial_expired")?t.expired:result.error.message.includes("invalid_dst_time")?tr(locale,"Esa hora no existe por el cambio de hora en esta sede. Elige otra hora.","That local time does not exist because the clocks change at this location. Choose another time.","Essa hora não existe devido à mudança de hora neste local. Escolha outra hora."):result.error.code==="42501"?t.accessDenied:t.error};
+  if(result.error) return {error:result.error.message.includes("location_limit")?tr(locale,"Has alcanzado el número de sedes de tu suscripción. Revisa tu suscripción en Configuración antes de añadir otra.","You have reached your subscription's location limit. Review your subscription in Settings before adding another.","Atingiu o limite de locais da sua subscrição. Reveja a subscrição em Definições antes de adicionar outro."):result.error.message.includes("trial_expired")?t.expired:result.error.message.includes("invalid_dst_time")?tr(locale,"Esa hora no existe por el cambio de hora en esta sede. Elige otra hora.","That local time does not exist because the clocks change at this location. Choose another time.","Essa hora não existe devido à mudança de hora neste local. Escolha outra hora."):result.error.code==="42501"?t.accessDenied:t.error};
   revalidatePath(`/${locale}/app`,"layout");
   revalidatePath(`/${locale}/onboarding`);
-  if(operation==="location" && value("onboarding")==="true") {
-    const progress=await db.rpc("save_onboarding",{p_org:org,p_step:4});
-    if(progress.error) return {error:t.error};
-  }
   if(value("exit")==="true") {await db.auth.signOut();redirect(`/${locale}/login`);}
-  if(operation==="organization"||operation==="onboarding"||(operation==="location"&&value("onboarding")==="true"))redirect(operation==="onboarding"&&Number(value("step"))===5?`/${locale}/app`:`/${locale}/onboarding`);
+  if(operation==="organization"||(["location","organization-name"].includes(operation)&&value("onboarding")==="true"))redirect(`/${locale}/onboarding?step=2`);
+  if(operation==="onboarding")redirect(Number(value("step"))===5?`/${locale}/app`:`/${locale}/onboarding?step=${Number(value("step"))===4?3:2}`);
+  if(operation==="location"){
+    const {data}=await db.from("organizations").select("slug").eq("id",org).single();
+    if(data)redirect(`/${locale}/app/o/${data.slug}/team`);
+  }
   return {success:t.saved};
 }

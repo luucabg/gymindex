@@ -21,7 +21,7 @@ test('invitation switches accounts, preserves unfinished onboarding, and enforce
  await inviteForm.getByLabel('Correo electrónico', {exact: true}).fill(recipient.email);
  await inviteForm.getByRole('combobox', {name: 'Rol', exact: true}).selectOption('manager');
  await inviteForm.getByRole('checkbox', {name: 'Sede sintética', exact: true}).check();
- await inviteForm.getByRole('button', {name: 'Invitar al equipo', exact: true}).click();
+ await inviteForm.getByRole('button', {name: 'Invitar a una persona', exact: true}).click();
  await expect(inviteForm.getByRole('status')).toContainText('guardada');
  const token = await invitation(recipient), destination = `/es/invite?token=${token}`;
  await page.goto(destination);
@@ -36,7 +36,7 @@ test('invitation switches accounts, preserves unfinished onboarding, and enforce
  await page.getByRole('button', {name: 'Entrar', exact: true}).click();
  await expect(page.getByRole('button', {name: 'Aceptar invitación', exact: true})).toBeVisible();
  await page.getByRole('button', {name: 'Aceptar invitación', exact: true}).click();
- await expect(page.locator('main h1')).toHaveText('Tu academia, de un vistazo');
+ await expect(page.locator('main h1')).toHaveText('Tu equipo, de un vistazo');
  expect(new URL(page.url()).pathname).toBe(owner.base);
  await page.goto(`${owner.base}/students`);
  await expect(page.getByRole('link', {name: 'Alumno visible sintético', exact: true})).toBeVisible();
@@ -51,7 +51,7 @@ test('invitation switches accounts, preserves unfinished onboarding, and enforce
  await page.goto(`${owner.base}/team`);
  await expect(page.getByRole('heading', {name: '404', exact: true})).toBeVisible();
  await expect(page.getByRole('link', {name: 'Volver a mis academias', exact: true})).toBeVisible();
- await expect(page.getByRole('button', {name: 'Invitar al equipo', exact: true})).toHaveCount(0);
+ await expect(page.getByRole('button', {name: 'Invitar a una persona', exact: true})).toHaveCount(0);
  await page.goto('/es/app');
  await expect(page.getByRole('heading', {name: 'Elige tu academia', exact: true})).toBeVisible();
  await expect(page.getByRole('link', {name: 'Continuar configuración', exact: true})).toBeVisible();

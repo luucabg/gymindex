@@ -11,7 +11,7 @@ test('hosted invitation is accepted by Resend and its sensitive payload is erase
  await form.getByLabel('Correo electrónico',{exact:true}).fill(recipient!);
  await form.getByRole('combobox',{name:'Rol',exact:true}).selectOption('instructor');
  await form.getByRole('checkbox',{name:'Sede sintética',exact:true}).check();
- await form.getByRole('button',{name:'Invitar al equipo',exact:true}).click();
+ await form.getByRole('button',{name:'Invitar a una persona',exact:true}).click();
  await expect(form.getByRole('status')).toContainText('Invitación enviada');
  const job=await owner.admin.from('email_outbox').select('id,status,provider_id,payload').eq('organization_id',owner.org.id).eq('recipient',recipient).single();
  expect(job.error).toBeNull();expect(job.data?.status).toBe('sent');expect(!!job.data?.provider_id).toBe(true);expect(job.data?.payload).toEqual({});
