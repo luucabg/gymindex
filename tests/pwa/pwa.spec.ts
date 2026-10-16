@@ -14,7 +14,7 @@ test('forms wait for hydration before accepting edits on a slow connection',asyn
  await expect(page.getByRole('textbox',{name:'Correo electrónico',exact:true})).toBeEnabled();
 });
 
-test('localized installation, valid icons and a private offline fallback',async({page,context,browserName})=>{
+test('localized installation, valid icons and a private offline fallback',async({page,context,browserName},testInfo)=>{
  for(const locale of ['es','en','pt']){
   const response=await page.request.get(`/${locale}/manifest.webmanifest`);
   expect(response.ok()).toBe(true);
@@ -28,6 +28,11 @@ test('localized installation, valid icons and a private offline fallback',async(
  }
  await page.goto('/es/install');
  await expect(page.getByRole('heading',{name:'gymindex, en tu móvil'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Ordenador',exact:true})).toHaveCount(0);
+ if(testInfo.project.name==='pwa-chrome'){
+  await expect(page.getByText('Para instalarla, abre esta página desde tu iPhone o Android. En el ordenador puedes usar gymindex desde la web.',{exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Instalar gymindex',exact:true})).toHaveCount(0);
+ }
  await page.getByRole('button',{name:'iPhone / iPad',exact:true}).click();
  await expect(page.getByText('Abre gymindex en Safari.',{exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Android',exact:true}).click();

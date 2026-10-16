@@ -9,6 +9,11 @@ type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{
 const PwaContext = createContext<{ installed: boolean; canInstall: boolean; install: () => Promise<void> }>({ installed: false, canInstall: false, install: async () => {} });
 export const usePwa = () => useContext(PwaContext);
 
+export function mobilePlatform(): "ios" | "android" | null {
+  if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "ios";
+  return /Android/.test(navigator.userAgent) ? "android" : null;
+}
+
 export function PwaProvider({ children, locale }: { children: React.ReactNode; locale: Locale }) {
   const [prompt, setPrompt] = useState<InstallEvent | null>(null);
   const [installed, setInstalled] = useState(false);
@@ -20,7 +25,7 @@ export function PwaProvider({ children, locale }: { children: React.ReactNode; l
     const media = matchMedia("(display-mode: standalone)");
     const installedNow = () => setInstalled(media.matches || Boolean((navigator as Navigator & { standalone?: boolean }).standalone));
     const connection = () => setOffline(!navigator.onLine);
-    const offer = (event: Event) => { event.preventDefault(); setPrompt(event as InstallEvent); };
+    const offer = (event: Event) => { event.preventDefault(); if (mobilePlatform()) setPrompt(event as InstallEvent); };
     const complete = () => { setInstalled(true); setPrompt(null); };
     installedNow(); connection();
     media.addEventListener("change", installedNow);

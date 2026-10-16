@@ -4,7 +4,7 @@ Actualizado: 16 de octubre de 2026.
 
 ## Entrega actual: PWA y móvil
 
-gymindex dispone de instalación guiada en ES/EN/PT, manifiestos con identidad común, iconos personalizados y arranque directo en la academia. El acceso está en login, Configuración y el menú móvil. Safari tiene instrucciones específicas; los navegadores compatibles ofrecen el diálogo real de instalación.
+gymindex funciona como página web en ordenador y ofrece instalación PWA para iPhone y Android. Dispone de guía en ES/EN/PT, manifiestos con identidad común, iconos personalizados y arranque directo en la academia. El acceso está en login, Configuración y el menú móvil. Safari tiene instrucciones específicas; los navegadores móviles compatibles ofrecen el diálogo real de instalación. No se ofrecen instalaciones de escritorio, extensiones ni aplicaciones para tiendas.
 
 La navegación móvil tiene accesos inferiores a Resumen, Alumnos, Clases y Más. El menú adicional utiliza un diálogo nativo con foco y Escape. Se respetan áreas seguras, zoom y formularios de 16 píxeles. Los campos esperan a que esté lista su interacción y conservan lo escrito cuando el dispositivo indica que está sin conexión.
 
@@ -24,7 +24,7 @@ El service worker solo guarda una pantalla pública sin conexión y un icono. No
 | Web pública y acceso | 24 pruebas correctas en la ronda final, escritorio y móvil. |
 | Archivos privados y horarios | Dos pruebas de archivos y dos de avisos/lista manual correctas. Los dos recorridos de onboarding/horario pasan tras corregir la interacción móvil y proteger la carga inicial de los formularios. |
 | Inspección visual | Playwright CLI en 320, 390, 768 y 1440 píxeles. Menú, foco, cierre por Escape, instalación y panel. Sin desbordamiento global tras corregir el encabezado de instalación en 320 px. |
-| Instalabilidad | Chrome con perfil propio no privado informa cero errores de instalación. La pantalla de instalación muestra su botón nativo. No se ha instalado en un teléfono físico. |
+| Instalabilidad | Chrome con perfil propio no privado informa cero errores en los requisitos de instalación. El botón de instalación se restringe a dispositivos móviles. No se ha instalado en un teléfono físico. |
 | Revisión adicional | Detector: cero hallazgos obligatorios, diez avisos sobre valores ya empleados en la interfaz privada. 24 scripts de cliente sin valores privilegiados. |
 
 Las pruebas PWA verifican selectores de cámara/galería, reducción de una foto sintética de 4600 a 4096 píxeles, guardado real, respuesta perdida después del guardado y reintento sin duplicados, persistencia tras recargar, errores HEIC, formularios sin conexión, caché pública acotada y recuperación de una ruta privada sin servir datos offline. La emulación de dispositivo y WebKit en Windows no equivalen a pruebas físicas de iOS.

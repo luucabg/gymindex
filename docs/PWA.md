@@ -2,7 +2,7 @@
 
 ## Funcionamiento
 
-gymindex se instala desde `/es/install`, `/en/install` o `/pt/install`. La guía está enlazada en el acceso, Configuración y el menú móvil. En navegadores que ofrecen `beforeinstallprompt`, el botón abre su instalación real. Safari recibe instrucciones para Compartir, Añadir a pantalla de inicio y Abrir como app cuando aparezca esa opción. No se simula la instalación ni se solicitan notificaciones.
+gymindex es una página web en ordenador y ofrece instalación PWA para iPhone y Android desde `/es/install`, `/en/install` o `/pt/install`. La guía está enlazada en el acceso, Configuración y el menú móvil. En navegadores móviles que ofrecen `beforeinstallprompt`, el botón abre su instalación real. Safari recibe instrucciones para Compartir, Añadir a pantalla de inicio y Abrir como app cuando aparezca esa opción. En ordenador no se ofrece un botón de instalación. No se crean programas de escritorio, extensiones ni aplicaciones para tiendas.
 
 Cada idioma tiene un manifiesto estático con el mismo identificador `/`, alcance `/` y arranque en su ruta `/app`. Los controles de sesión y organización existentes deciden si mostrar acceso, onboarding o academia. El manifiesto nunca incluye usuarios, academias, enlaces de invitación ni tokens. La ventana es independiente y la orientación queda libre.
 
