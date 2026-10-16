@@ -9,6 +9,10 @@ test('recovery changes the password, revokes old sessions and rejects token reus
  if (generated.error || !generated.data.properties.hashed_token) throw new Error('Synthetic recovery token could not be generated');
  const callback = `/es/auth/confirm?type=recovery&token_hash=${encodeURIComponent(generated.data.properties.hashed_token)}`;
  await page.goto(callback);
+ await expect(page.getByRole('button',{name:'Confirmar y continuar',exact:true})).toBeVisible();
+ // Link previews and reloads must not consume the token.
+ await page.reload();
+ await page.getByRole('button',{name:'Confirmar y continuar',exact:true}).click();
  await expect(page.getByLabel('Contraseña', {exact: true})).toBeVisible();
  const password = randomBytes(24).toString('base64url');
  await page.getByLabel('Contraseña', {exact: true}).fill(password);
@@ -22,6 +26,7 @@ test('recovery changes the password, revokes old sessions and rejects token reus
  await login(page, {...owner, password}, owner.base);
  await expect(page.locator('main h1')).toHaveText('Tu academia, de un vistazo');
  await page.goto(callback);
+ await page.getByRole('button',{name:'Confirmar y continuar',exact:true}).click();
  await expect.poll(() => new URL(page.url()).pathname).toBe('/es/login');
  await expect(page.locator('main').getByRole('alert')).toBeVisible();
 });

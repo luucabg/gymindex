@@ -25,7 +25,7 @@ export async function authAction(_: FormState, form: FormData): Promise<FormStat
     const {error}=operation==='register'
       ? await db.auth.signUp({ email, password, options: { emailRedirectTo: callback, data: { locale } } })
       : operation==='recover'
-        ? await db.auth.resetPasswordForEmail(email, { redirectTo: `${appOrigin()}/${locale}/auth/confirm?next=/${locale}/set-password` })
+        ? await db.auth.resetPasswordForEmail(email, { redirectTo: callback })
         : await db.auth.resend({ type: "signup", email, options: { emailRedirectTo: callback } });
     return authEmailAccepted(error)?{success:text.checkEmail}:{error:text.authError};
   }
@@ -35,13 +35,24 @@ export async function authAction(_: FormState, form: FormData): Promise<FormStat
     const { error } = await db.auth.updateUser({ password });
     if (error) return { error: text.authError };
     await db.auth.signOut({ scope: "global" });
-    redirect(`/${locale}/login`);
+    redirect(`/${locale}/login?next=${encodeURIComponent(next)}`);
   }
   if (operation !== "login") return { error: text.authError };
   const { data, error } = await db.auth.signInWithPassword({ email, password });
   if (error || !data.user?.email_confirmed_at) return { error: text.authError };
   revalidatePath(`/${locale}`, "layout");
   redirect(next);
+}
+
+export async function confirmEmail(_:FormState,form:FormData):Promise<FormState>{
+ const selected=String(form.get('locale')),locale=isLocale(selected)?selected:'es';
+ const hash=String(form.get('token_hash')),type=String(form.get('type'));
+ const next=safeReturnPath(form.get('next'),locale);
+ if(!/^[a-f0-9]{32,128}$/.test(hash)||!['email','recovery','invite','magiclink'].includes(type))return{error:privateCopy[locale].authError};
+ const db=await createClient();
+ const {error}=await db.auth.verifyOtp({token_hash:hash,type:type as 'email'|'recovery'|'invite'|'magiclink'});
+ if(error)redirect(`/${locale}/login?link=expired&next=${encodeURIComponent(next)}`);
+ redirect(type==='recovery'||type==='invite'?`/${locale}/set-password?next=${encodeURIComponent(next)}`:next);
 }
 
 export async function signOut(form: FormData) {

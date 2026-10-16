@@ -1,0 +1,15 @@
+import Link from 'next/link';
+import {notFound} from 'next/navigation';
+import {Brand} from '@/components/brand';
+import {ActionForm} from '@/components/private/action-form';
+import {isLocale} from '@/content/public-site';
+import {tr} from '@/content/private-app';
+import {confirmEmail} from '@/modules/auth/actions';
+import {safeReturnPath} from '@/lib/auth/redirect';
+import '@/styles/private.css';
+
+export default async function Page({params,searchParams}:{params:Promise<{locale:string}>;searchParams:Promise<{token_hash?:string;type?:string;next?:string}>}){
+ const {locale}=await params,query=await searchParams;
+ if(!isLocale(locale)||!query.token_hash||!/^[a-f0-9]{32,128}$/.test(query.token_hash)||!['email','recovery','invite','magiclink'].includes(query.type||''))notFound();
+ return <main className="organization-picker"><Link href={`/${locale}`} aria-label="gymindex"><Brand/></Link><h1>{tr(locale,'Confirma tu acceso','Confirm your access','Confirme o seu acesso')}</h1><p>{tr(locale,'Continúa para verificar tu correo y abrir gymindex.','Continue to verify your email and open gymindex.','Continue para verificar o seu email e abrir o gymindex.')}</p><ActionForm action={confirmEmail} locale={locale} label={tr(locale,'Confirmar y continuar','Confirm and continue','Confirmar e continuar')}><input type="hidden" name="locale" value={locale}/><input type="hidden" name="token_hash" value={query.token_hash}/><input type="hidden" name="type" value={query.type}/><input type="hidden" name="next" value={safeReturnPath(query.next,locale)}/></ActionForm></main>;
+}

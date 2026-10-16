@@ -1,0 +1,52 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {database,identity,asUser,createOrg,location} from './harness.ts';
+
+test('PostgreSQL: mail lease, retries, delivery order, suppression and tenant isolation',async()=>{
+ const db=await database();try{
+  const owner=await identity(db,'mail-owner@example.test'),other=await identity(db,'mail-other@example.test');
+  await asUser(db,owner);const org=await createOrg(db,'Correo sintético'),loc=await location(db,org,'Sede');
+  const id=(await db.query<{id:string}>("select public.invite_member($1,'receiver@example.test','instructor',$2) id",[org,[loc]])).rows[0].id;
+  await assert.rejects(db.query('select * from public.claim_email()'),/permission denied/);
+  await assert.rejects(db.query('select * from public.email_suppressions'),/permission denied/);
+  await asUser(db,other);await assert.rejects(db.query('select * from public.invitation_delivery($1)',[org]),/access_denied/);
+  await db.exec('reset role;set role service_role');
+  assert.equal((await db.query("select * from public.claim_email(null,array['not-allowed@example.test'])")).rows.length,0);
+  const first=(await db.query<{id:string;attempts:number;payload:{academy:string}}>('select * from public.claim_email()')).rows[0];
+  assert.equal(first.payload.academy,'Correo sintético');
+  assert.equal((await db.query('select * from public.claim_email()')).rows.length,0);
+  await assert.rejects(db.query('select public.finish_email($1,99,true,\'fake\')',[first.id]),/stale_job/);
+  await db.query("select public.finish_email($1,$2,false,null,'delivery_failed')",[first.id,first.attempts]);
+  assert.equal((await db.query('select * from public.claim_email()')).rows.length,0);
+  await db.exec('reset role');await db.query("update public.email_outbox set available_at=now()-interval '1 minute' where id=$1",[first.id]);await db.exec('set role service_role');
+  const second=(await db.query<{id:string;attempts:number}>('select * from public.claim_email()')).rows[0];assert.equal(second.attempts,2);
+  // A provider event can arrive before API acknowledgement is persisted.
+  await db.query("select public.record_email_event('event-1','provider-1','delivered','receiver@example.test',now())");
+  await db.query("select public.finish_email($1,$2,true,'provider-1')",[second.id,second.attempts]);
+  assert.deepEqual((await db.query<{payload:object}>('select payload from public.email_outbox where id=$1',[first.id])).rows[0].payload,{});
+  await db.query("select public.record_email_event('event-1','provider-1','delivered','receiver@example.test',now())");
+  await db.query("select public.record_email_event('event-2','provider-1','sent','receiver@example.test',now())");
+  await asUser(db,owner);assert.equal((await db.query<{delivery:string}>('select * from public.invitation_delivery($1)',[org])).rows[0].delivery,'delivered');
+  await assert.rejects(db.query('select public.resend_invitation($1)',[id]),/rate_limited/);
+  await db.exec('reset role');await db.query("update public.organization_invitations set created_at=now()-interval '2 minutes' where id=$1",[id]);
+  await asUser(db,owner);const replacement=(await db.query<{id:string}>('select public.resend_invitation($1) id',[id])).rows[0].id;
+  assert.notEqual(replacement,id);
+  await db.exec('reset role;set role service_role');
+  await db.query("select public.record_email_event('event-3','provider-1','bounced','receiver@example.test',now())");
+  assert.equal((await db.query('select * from public.claim_email()')).rows.length,0);
+  await asUser(db,owner);assert.equal((await db.query<{delivery:string}>('select * from public.invitation_delivery($1)',[org])).rows[0].delivery,'suppressed');
+ }finally{await db.close();}
+});
+
+test('PostgreSQL: uncertain delivery cannot retry beyond provider idempotency window',async()=>{
+ const db=await database();try{
+  const owner=await identity(db,'uncertain@example.test');await asUser(db,owner);
+  const org=await createOrg(db,'Incierta'),loc=await location(db,org,'Sede');
+  await db.query("select public.invite_member($1,'receiver@example.test','instructor',$2)",[org,[loc]]);
+  await db.exec('reset role;set role service_role');const first=(await db.query<{id:string}>('select * from public.claim_email()')).rows[0];
+  await db.exec('reset role');await db.query("update public.email_outbox set first_attempt_at=now()-interval '23 hours',locked_at=now()-interval '10 minutes' where id=$1",[first.id]);await db.exec('set role service_role');
+  assert.equal((await db.query('select * from public.claim_email()')).rows.length,0);
+  const job=(await db.query<{status:string;payload:object;error_code:string}>('select status,payload,error_code from public.email_outbox where id=$1',[first.id])).rows[0];
+  assert.deepEqual(job,{status:'cancelled',payload:{},error_code:'delivery_uncertain'});
+ }finally{await db.close();}
+});

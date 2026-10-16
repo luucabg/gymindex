@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtemp,rm,readdir} from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import {deliverMail,escapeHtml,invitationTemplate} from '../src/lib/mail/delivery.ts';
+import {deliverMail,escapeHtml,invitationTemplate,mailConfig,recipientAllowed} from '../src/lib/mail/delivery.ts';
 test('Local mail sink deduplicates and refuses non-fixture recipients',async()=>{
  const directory=await mkdtemp(path.join(os.tmpdir(),'gymindex-mail-'));
  try{
@@ -15,4 +15,23 @@ test('Local mail sink deduplicates and refuses non-fixture recipients',async()=>
   assert.equal(invitationTemplate('pt','https://example.test/?x="').subject,'Convite para o gymindex');
   assert.ok(invitationTemplate('en','https://example.test/?x="').html.includes('&quot;'));
  }finally{const target=path.resolve(directory);assert.equal(path.dirname(target),path.resolve(os.tmpdir()));assert.ok(path.basename(target).startsWith('gymindex-mail-'));await rm(target,{recursive:true});}
+});
+
+test('Hosted mail fails closed without an allowlist and sends branded idempotent requests',async()=>{
+ assert.equal(mailConfig({APP_ENV:'staging',MAIL_PROVIDER:'resend',RESEND_API_KEY:'synthetic'}),null);
+ assert.equal(mailConfig({APP_ENV:'development',MAIL_PROVIDER:'local',VERCEL:'1'}),null);
+ const config=mailConfig({APP_ENV:'staging',MAIL_PROVIDER:'resend',RESEND_API_KEY:'synthetic',MAIL_ALLOWED_RECIPIENTS:'allowed@example.com'})!;
+ assert.equal(recipientAllowed('someone@example.com',config),false);
+ assert.equal(recipientAllowed('fixture@example.test',config),false);
+ const realFetch=globalThis.fetch;const calls:RequestInit[]=[];
+ globalThis.fetch=async(_url,init)=>{calls.push(init!);return Response.json({id:'provider-fixture'});};
+ try{
+  const mail={id:crypto.randomUUID(),to:'allowed@example.com',...invitationTemplate('es','https://gymindex.app/es/invite?token=fixture','<script>Academia</script>')};
+  assert.ok(!mail.html.includes('<script>'));assert.ok(mail.html.includes('/images/email-logo.png'));assert.ok(mail.text.includes('No necesitas contratar'));
+  await deliverMail(mail,config);await deliverMail(mail,config);
+  assert.equal(JSON.stringify(calls[0]),JSON.stringify(calls[1]));
+  assert.equal(JSON.parse(calls[0].body as string).from,'gymindex <no-reply@gymindex.app>');
+  await assert.rejects(deliverMail({...mail,to:'notallowed@example.com'},config),/recipient_not_allowed/);
+  assert.equal(calls.length,2);
+ }finally{globalThis.fetch=realFetch;}
 });

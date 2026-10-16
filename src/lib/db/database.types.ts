@@ -7,7 +7,9 @@ export type Database = { public: { Tables: {
 "billing_operations": { Row: {"id": string;"organization_id": string;"location_id": string | null;"actor_id": string;"kind": string;"target_id": string;"request": Json;"status": string;"external_id": string | null;"external_url": string | null;"created_at": string;"completed_at": string | null}; Insert: never; Update: never; Relationships: [] };
 "class_sessions": { Row: {"id": string;"organization_id": string;"location_id": string;"title": string;"discipline": string;"starts_at": string;"duration_minutes": number;"status": string;"instructor_id": string | null}; Insert: never; Update: never; Relationships: [] };
 "dues": { Row: {"id": string;"organization_id": string;"location_id": string;"student_id": string;"billing_entity_id": string;"concept": string;"amount": number;"currency": string;"due_on": string;"contract_id": string | null;"provider_invoice_id": string | null;"account_id": string | null;"voided": boolean;"created_at": string;"void_reason": string | null}; Insert: never; Update: never; Relationships: [] };
-"email_outbox": { Row: {"id": string;"organization_id": string | null;"recipient": string;"template": string;"payload": Json;"dedupe_key": string;"status": string;"attempts": number;"available_at": string;"locked_at": string | null;"provider_id": string | null;"error_code": string | null;"created_at": string}; Insert: never; Update: never; Relationships: [] };
+"email_delivery_events": { Row: {"id": string;"provider_id": string;"status": string;"occurred_at": string;"created_at": string}; Insert: never; Update: never; Relationships: [] };
+"email_outbox": { Row: {"id": string;"organization_id": string | null;"recipient": string;"template": string;"payload": Json;"dedupe_key": string;"status": string;"attempts": number;"available_at": string;"locked_at": string | null;"provider_id": string | null;"error_code": string | null;"created_at": string;"first_attempt_at": string | null;"sent_at": string | null}; Insert: never; Update: never; Relationships: [] };
+"email_suppressions": { Row: {"recipient": string;"reason": string;"created_at": string}; Insert: never; Update: never; Relationships: [] };
 "location_billing_entities": { Row: {"organization_id": string;"location_id": string;"billing_entity_id": string}; Insert: never; Update: never; Relationships: [] };
 "locations": { Row: {"id": string;"organization_id": string;"name": string;"timezone": string;"active": boolean}; Insert: never; Update: never; Relationships: [] };
 "membership_plans": { Row: {"id": string;"organization_id": string;"location_id": string;"billing_entity_id": string;"name": string;"amount": number;"currency": string;"interval": string;"active": boolean}; Insert: never; Update: never; Relationships: [] };
@@ -46,7 +48,7 @@ export type Database = { public: { Tables: {
 "bind_contract_customer": { Args: {"p_contract"?: string | null;"p_account"?: string | null;"p_customer"?: string | null}; Returns: undefined };
 "bind_payment_connection": { Args: {"p_entity"?: string | null;"p_account"?: string | null;"p_enabled"?: boolean | null;"p_submitted"?: boolean | null}; Returns: undefined };
 "bind_saas_customer": { Args: {"p_org"?: string | null;"p_customer"?: string | null}; Returns: undefined };
-"claim_email": { Args: Record<string, never>; Returns: Database['public']['Tables']["email_outbox"]['Row'][] };
+"claim_email": { Args: {"p_org"?: string | null;"p_recipients"?: string[] | null;"p_invitation"?: string | null}; Returns: Database['public']['Tables']["email_outbox"]['Row'][] };
 "claim_file": { Args: {"p_id"?: string | null}; Returns: boolean };
 "claim_provider_event": { Args: Record<string, never>; Returns: Database['public']['Tables']["provider_events"]['Row'][] };
 "claim_recognition": { Args: {"p_provider"?: string | null}; Returns: Database['public']['Tables']["recognition_jobs"]['Row'][] };
@@ -65,6 +67,7 @@ export type Database = { public: { Tables: {
 "finish_recognition": { Args: {"p_job"?: string | null;"p_attempt"?: number | null;"p_candidates"?: Json | null}; Returns: undefined };
 "fulfill_stock": { Args: {"p_order"?: string | null;"p_action"?: string | null}; Returns: undefined };
 "ingest_stripe_event": { Args: {"p_account"?: string | null;"p_platform"?: string | null;"p_event"?: string | null;"p_type"?: string | null;"p_object"?: string | null}; Returns: string };
+"invitation_delivery": { Args: {"p_org"?: string | null}; Returns: {"invitation_id":string;"delivery":string;"sent_at":string}[] };
 "invite_member": { Args: {"p_org"?: string | null;"p_email"?: string | null;"p_role"?: string | null;"p_locations"?: string[] | null}; Returns: string };
 "payment_history": { Args: {"p_org"?: string | null;"p_limit"?: number | null;"p_offset"?: number | null}; Returns: {"id":string;"due_id":string;"amount":number;"method":string;"paid_at":string;"reference":string;"refunded":number}[] };
 "platform_overview": { Args: Record<string, never>; Returns: {"organization_id":string;"name":string;"status":string;"expires_at":string;"locations":number;"owner_email":string}[] };
@@ -72,10 +75,12 @@ export type Database = { public: { Tables: {
 "prepare_contract": { Args: {"p_id"?: string | null;"p_plan"?: string | null;"p_student"?: string | null;"p_payer_name"?: string | null;"p_payer_email"?: string | null}; Returns: Database['public']['Tables']["student_contracts"]['Row'] };
 "queue_recognition": { Args: {"p_object"?: string | null}; Returns: string };
 "record_attendance": { Args: {"p_session"?: string | null;"p_student"?: string | null;"p_present"?: boolean | null}; Returns: undefined };
+"record_email_event": { Args: {"p_id"?: string | null;"p_provider"?: string | null;"p_status"?: string | null;"p_recipient"?: string | null;"p_occurred"?: string | null}; Returns: undefined };
 "record_payment": { Args: {"p_due"?: string | null;"p_id"?: string | null;"p_amount"?: number | null;"p_method"?: string | null;"p_paid_at"?: string | null;"p_reference"?: string | null}; Returns: string };
 "refund_manual_payment": { Args: {"p_payment"?: string | null;"p_id"?: string | null;"p_amount"?: number | null;"p_reason"?: string | null}; Returns: string };
 "reject_file": { Args: {"p_id"?: string | null}; Returns: undefined };
 "report_summary": { Args: {"p_org"?: string | null;"p_from"?: string | null;"p_to"?: string | null}; Returns: {"paid":number;"refunded":number;"stock_paid":number;"stock_refunded":number;"attendances":number;"sessions":number}[] };
+"resend_invitation": { Args: {"p_id"?: string | null}; Returns: string };
 "reserve_file": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_session"?: string | null;"p_purpose"?: string | null;"p_size"?: number | null}; Returns: Database['public']['Tables']["stored_objects"]['Row'] };
 "reserve_stock": { Args: {"p_id"?: string | null;"p_org"?: string | null;"p_location"?: string | null;"p_variant"?: string | null;"p_student"?: string | null;"p_quantity"?: number | null}; Returns: string };
 "return_stock": { Args: {"p_id"?: string | null;"p_order"?: string | null;"p_quantity"?: number | null;"p_reason"?: string | null}; Returns: undefined };

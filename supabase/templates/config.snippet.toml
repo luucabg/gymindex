@@ -1,0 +1,24 @@
+
+[auth.email.template.confirmation]
+subject = '{{ if eq .Data.locale "en" }}Confirm your email{{ else if eq .Data.locale "pt" }}Confirme o seu email{{ else }}Confirma tu correo{{ end }} | gymindex'
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = '{{ if eq .Data.locale "en" }}Choose a new password{{ else if eq .Data.locale "pt" }}Escolha uma nova palavra-passe{{ else }}Elige una nueva contraseña{{ end }} | gymindex'
+content_path = "./supabase/templates/recovery.html"
+
+[auth.email.template.invite]
+subject = '{{ if eq .Data.locale "en" }}Your gymindex account{{ else if eq .Data.locale "pt" }}O seu acesso ao gymindex{{ else }}Tu acceso a gymindex{{ end }} | gymindex'
+content_path = "./supabase/templates/invite.html"
+
+[auth.email.template.magic_link]
+subject = '{{ if eq .Data.locale "en" }}Your sign-in link{{ else if eq .Data.locale "pt" }}O seu link de acesso{{ else }}Tu enlace para entrar{{ end }} | gymindex'
+content_path = "./supabase/templates/magic_link.html"
+
+[auth.email.template.email_change]
+subject = '{{ if eq .Data.locale "en" }}Confirm your email change{{ else if eq .Data.locale "pt" }}Confirme a alteração de email{{ else }}Confirma el cambio de correo{{ end }} | gymindex'
+content_path = "./supabase/templates/email_change.html"
+
+[auth.email.template.reauthentication]
+subject = '{{ if eq .Data.locale "en" }}Confirm it is you{{ else if eq .Data.locale "pt" }}Confirme a sua identidade{{ else }}Confirma que eres tú{{ end }} | gymindex'
+content_path = "./supabase/templates/reauthentication.html"

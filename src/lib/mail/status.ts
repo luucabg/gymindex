@@ -1,0 +1,3 @@
+export const mailStatuses:Record<string,[string,string,string]>={
+ pending:['Pendiente de envío','Queued','Na fila'],processing:['Enviando','Sending','A enviar'],sent:['Enviado','Sent','Enviado'],delivered:['Entregado','Delivered','Entregue'],delivery_delayed:['Entrega retrasada','Delivery delayed','Entrega atrasada'],failed:['Envío fallido','Delivery failed','Falha no envio'],cancelled:['Envío detenido','Sending stopped','Envio interrompido'],bounced:['Correo rechazado','Email bounced','Email rejeitado'],complained:['Marcado como spam','Reported as spam','Marcado como spam'],suppressed:['Dirección bloqueada por el proveedor','Address blocked by provider','Endereço bloqueado pelo fornecedor'],
+};

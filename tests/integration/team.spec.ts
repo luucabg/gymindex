@@ -62,7 +62,7 @@ test('invitation switches accounts, preserves unfinished onboarding, and enforce
  await expect(page.locator('main').getByRole('alert')).toBeVisible();
  // Switching accounts signed the original owner out globally. Reauthenticate in a separate browser.
  expect((await owner.db.rpc('revoke_membership', {p_org: owner.org.id, p_user: recipient.id})).error?.code).toBe('42501');
- const ownerContext=await browser.newContext({baseURL:'http://127.0.0.1:3000',viewport:page.viewportSize()});
+ const ownerContext=await browser.newContext({baseURL:new URL(page.url()).origin,viewport:page.viewportSize()});
  try{
   const ownerPage=await ownerContext.newPage();
   await login(ownerPage,owner,`${owner.base}/team`);

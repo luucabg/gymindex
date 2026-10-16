@@ -11,6 +11,12 @@ export async function GET(request: NextRequest, {params}: {params:Promise<{local
   const token_hash=request.nextUrl.searchParams.get("token_hash");
   const type=request.nextUrl.searchParams.get("type");
   const next=safeReturnPath(request.nextUrl.searchParams.get("next"),locale);
+  // GET is deliberately non-consuming: mailbox scanners may prefetch links.
+  if(token_hash&&type&&['email','recovery','invite','magiclink'].includes(type)){
+    const destination=new URL(`/${locale}/auth/verify`,appOrigin());
+    destination.searchParams.set('token_hash',token_hash);destination.searchParams.set('type',type);destination.searchParams.set('next',next);
+    return NextResponse.redirect(destination,{headers:{'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'}});
+  }
   const result=code ? await db.auth.exchangeCodeForSession(code) : token_hash && (type==="email" || type==="recovery")
     ? await db.auth.verifyOtp({token_hash,type}) : {error:true};
   const destination=result.error ? `/${locale}/login?link=expired` : type==="recovery" ? `/${locale}/set-password` : next;

@@ -1,11 +1,17 @@
 import {mkdir,writeFile,readFile} from "node:fs/promises";
 import path from "node:path";
-export type Mail={id:string;to:string;subject:string;html:string};
-export type MailConfig={provider:"local";directory:string}|{provider:"resend";key:string;allowedRecipient:string;from:string};
-export const escapeHtml=(value:string)=>value.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]!);
-export function invitationTemplate(locale:string,link:string){
- const copy=locale==='en'?['Invitation to gymindex','You have been invited to an academy on gymindex.','Accept invitation','Sign in with this email address. If you did not expect this invitation, ignore it. Never share your password.']:locale==='pt'?['Convite para o gymindex','Recebeu um convite para uma academia no gymindex.','Aceitar convite','Entre com este endereço de email. Se não esperava este convite, ignore-o. Nunca partilhe a sua palavra-passe.']:['Invitación a gymindex','Te han invitado a una academia en gymindex.','Aceptar invitación','Accede con este correo. Si no esperabas esta invitación, ignórala. No compartas tu contraseña.'];
- return{subject:copy[0],html:`<p>${copy[1]}</p><p><a href="${escapeHtml(link)}">${copy[2]}</a></p><p>${copy[3]}</p>`};
+export {escapeHtml,invitationTemplate} from './template.ts';
+export type Mail={id:string;to:string;subject:string;html:string;text?:string};
+export type MailConfig={provider:"local";directory:string}|{provider:"resend";key:string;allowedRecipients:string[]|null;from:string};
+export function mailConfig(env:Partial<NodeJS.ProcessEnv>):MailConfig|null{
+ if(env.MAIL_PROVIDER==='local'&&env.APP_ENV==='development'&&!env.VERCEL)return{provider:'local',directory:'.local-data/mail'};
+ if(env.MAIL_PROVIDER!=='resend'||!env.RESEND_API_KEY)return null;
+ const recipients=(env.MAIL_ALLOWED_RECIPIENTS||'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+ if(env.APP_ENV!=='production'&&!recipients.length)return null;
+ return{provider:'resend',key:env.RESEND_API_KEY,from:'gymindex <no-reply@gymindex.app>',allowedRecipients:env.APP_ENV==='production'?null:recipients};
+}
+export function recipientAllowed(recipient:string,config:MailConfig){
+ return config.provider==='local'?recipient.toLowerCase().endsWith('@example.test'):!recipient.toLowerCase().endsWith('.test')&&(config.allowedRecipients===null||config.allowedRecipients.includes(recipient.toLowerCase()));
 }
 export async function deliverMail(mail:Mail,config:MailConfig){
  if(!/^[a-f0-9-]{36}$/.test(mail.id))throw new Error("invalid_message_id");
@@ -15,7 +21,7 @@ export async function deliverMail(mail:Mail,config:MailConfig){
   try{await writeFile(file,body,{flag:"wx",mode:0o600});}catch(error){if((error as NodeJS.ErrnoException).code!=="EEXIST")throw error;if(await readFile(file,"utf8")!==body)throw new Error("idempotency_conflict");}
   return `local:${mail.id}`;
  }
- if(!config.key||!config.allowedRecipient||mail.to.toLowerCase()!==config.allowedRecipient.toLowerCase()||config.from!=="onboarding@resend.dev")throw new Error("recipient_not_allowed");
- const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:`Bearer ${config.key}`,"Content-Type":"application/json","Idempotency-Key":`gymindex/${mail.id}`},body:JSON.stringify({from:config.from,to:[mail.to],subject:mail.subject,html:mail.html}),signal:AbortSignal.timeout(15000)});
+ if(!config.key||!recipientAllowed(mail.to,config)||config.from!=="gymindex <no-reply@gymindex.app>")throw new Error("recipient_not_allowed");
+ const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:`Bearer ${config.key}`,"Content-Type":"application/json","Idempotency-Key":`gymindex/${mail.id}`},body:JSON.stringify({from:config.from,to:[mail.to],subject:mail.subject,html:mail.html,text:mail.text}),signal:AbortSignal.timeout(12000)});
  if(!response.ok)throw new Error(`mail_http_${response.status}`);const result=await response.json();if(typeof result.id!=="string")throw new Error("invalid_provider_response");return result.id;
 }
