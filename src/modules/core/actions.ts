@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/server";
 import { isLocale } from "@/content/public-site";
-import { privateCopy } from "@/content/private-app";
+import { privateCopy,tr } from "@/content/private-app";
 import type { FormState } from "@/components/private/action-form";
 
 export async function coreAction(_:FormState, form:FormData):Promise<FormState> {
@@ -22,7 +22,7 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
     case "revoke": result=await db.rpc("revoke_membership",{p_org:org,p_user:value("user_id")}); break;
     default: return {error:t.accessDenied};
   }
-  if(result.error) return {error:result.error.message.includes("trial_expired")?t.expired:result.error.code==="42501"?t.accessDenied:t.error};
+  if(result.error) return {error:result.error.message.includes("trial_expired")?t.expired:result.error.message.includes("invalid_dst_time")?tr(locale,"Esa hora no existe por el cambio de hora en esta sede. Elige otra hora.","That local time does not exist because the clocks change at this location. Choose another time.","Essa hora não existe devido à mudança de hora neste local. Escolha outra hora."):result.error.code==="42501"?t.accessDenied:t.error};
   revalidatePath(`/${locale}/app`,"layout");
   revalidatePath(`/${locale}/onboarding`);
   if(operation==="location" && value("onboarding")==="true") {

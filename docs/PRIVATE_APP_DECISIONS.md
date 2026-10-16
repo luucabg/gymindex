@@ -53,4 +53,12 @@ Las reservas se cancelan explícitamente. El campo de vencimiento queda preparad
 
 PGlite ejecuta PostgreSQL real y las migraciones, pero el esquema Auth del harness contiene identidades sintéticas. Estas pruebas comprueban SQL, RLS, transacciones y restricciones; no demuestran Supabase Auth integrado ni concurrencia entre varias conexiones. Se prepara una suite Playwright separada para el entorno Supabase seleccionado. No se activa ni se cuenta como superada si faltan sus credenciales.
 
-La aplicación privada mantiene la dirección visual pública, los idiomas ES/EN/PT, navegación adaptable, formularios con estados y movimiento reducido. La inspección de acceso y registro está ejecutada. La inspección visual de paneles con una sesión real sigue pendiente.
+La aplicación privada mantiene la dirección visual pública, los idiomas ES/EN/PT, navegación adaptable, formularios con estados y movimiento reducido. La inspección de acceso, registro y paneles con sesiones sintéticas reales está ejecutada en escritorio y móvil.
+
+## Revisión de formularios, historial y filtros
+
+Los formularios compartidos impiden el reinicio nativo cuando la acción devuelve un error de validación. Así se conservan texto y selecciones para corregirlos, manteniendo el reinicio después de guardar. No se guarda contenido del formulario en almacenamiento del navegador.
+
+Dar de baja a un alumno no cambia sus asistencias anteriores. La lista de clase incluye los alumnos activos y los que ya tienen un registro en esa clase; los inactivos se muestran como consulta, de acuerdo con la restricción existente de PostgreSQL. Reactivar al alumno permite corregir la asistencia sin debilitar permisos.
+
+Las listas de alumnos y clases usan 25 filas y un segundo criterio de orden por identificador para resolver empates. Los filtros repetidos toman el primer valor, igual que la API de exportación. Los informes validan el calendario completo antes de consultar PostgreSQL, con el mismo control en pantalla y CSV.

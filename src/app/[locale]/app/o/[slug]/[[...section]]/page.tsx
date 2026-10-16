@@ -7,12 +7,18 @@ import { BillingPage } from "@/components/private/billing-page";
 import {InventoryPage} from "@/components/private/inventory-page";
 import {RecognitionPage} from "@/components/private/recognition-page";
 import {ReportsPage} from "@/components/private/reports-page";
+import {uuid} from "@/lib/auth/api";
 export const dynamic="force-dynamic";
-export default async function Page({params,searchParams}:{params:Promise<{locale:string;slug:string;section?:string[]}>;searchParams:Promise<Record<string,string|undefined>>}) {
+export default async function Page({params,searchParams}:{params:Promise<{locale:string;slug:string;section?:string[]}>;searchParams:Promise<Record<string,string|string[]|undefined>>}) {
  const {locale,slug,section=[]}=await params;if(!isLocale(locale)||section.length>2)notFound();
  const context=await organizationContext(locale,slug);const key=section[0]||"overview";
- const props={locale,context,query:await searchParams,id:section[1]};
- const Page={overview:Overview,students:Students,classes:Classes,settings:Settings,team:Team,payments:BillingPage,inventory:InventoryPage,recognition:RecognitionPage,reports:ReportsPage}[key];
- if(!Page)notFound();
+ const query:Record<string,string>=Object.fromEntries(Object.entries(await searchParams).map(([key,value])=>[key,Array.isArray(value)?value[0]:value]).filter(([,value])=>value!==undefined));
+ const id=section[1];
+ if(id&&(!["students","classes"].includes(key)||!uuid(id)))notFound();
+ if(["students","classes"].includes(key)&&query.location&&!uuid(query.location))notFound();
+ const props={locale,context,query,id};
+ const pages={overview:Overview,students:Students,classes:Classes,settings:Settings,team:Team,payments:BillingPage,inventory:InventoryPage,recognition:RecognitionPage,reports:ReportsPage};
+ if(!Object.hasOwn(pages,key))notFound();
+ const Page=pages[key as keyof typeof pages];
  return <AppShell locale={locale} context={context} section={key}><Page {...props}/></AppShell>;
 }

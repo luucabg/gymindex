@@ -1,6 +1,6 @@
 # Criterios de aceptación verificables
 
-No se ha ejecutado ninguna de estas pruebas. Son la guía para construirlas.
+Estos escenarios guían la verificación. Los resultados ejecutados y sus límites están en `HANDOFF_LATEST.md` y `PROJECT_STATUS.md`.
 Cada evidencia debe identificar entorno, comando/acción, resultado y limitaciones.
 
 ## Fase 0: base

@@ -30,12 +30,23 @@ El propietario completó el registro y la confirmación por correo y comunicó q
 - Plataforma incorpora búsqueda, país del piloto, idiomas, regreso a las academias y salida. Configuración enlaza a plataforma solo si el usuario tiene el rol correspondiente.
 - La pantalla de acceso no disponible ofrece regreso y textos ES/EN/PT. En móvil, los campos usan 16 px y el menú mantiene visible la sección activa sin desplazar la página.
 - Comprobación visual de administración y material en escritorio y móvil. Playwright CLI confirmó 390 px sin desbordamiento, campos a 16 px y foco de teclado visible. Solo se capturaron datos sintéticos; la administración se filtró al piloto sintético antes de capturar.
+## Revisión adicional de formularios e historial
+
+- Los formularios conservan los valores tras un error del servidor y los restablecen después de guardar correctamente.
+- Clases paginadas de 25 en 25, con filtros conservados y orden estable. Se comprobó el acceso a una clase que quedaba fuera del anterior límite de cien.
+- Las clases conservan visibles los alumnos inactivos con asistencia registrada. Cambiar grado, dar de baja y reactivar mantiene el historial.
+- Rutas y filtros mal formados tienen salida recuperable; los parámetros repetidos ya no rompen el panel. Una ficha no hereda la página de su listado.
+- Informes y CSV validan fechas reales y periodos; las fechas iniciales respetan la zona de la organización.
+- El cambio horario recibe un error específico. Cancelación y prueba vencida muestran correctamente el estado y las limitaciones de escritura.
+
+Validación final de esta revisión: 64 pruebas correctas, lint, tipos y compilación. No se han cambiado permisos RLS, precios ni proveedores.
+
 ## Recursos y bloqueos observados
 
 | Recurso | Estado |
 | --- | --- |
 | GitHub | Privado, creado y con código de aplicación enviado. Los commits se registran en Git y HANDOFF. |
-| Supabase | CLI verificada como luucabg, proyecto gymindex-dev Healthy en Frankfurt. Once migraciones, RLS y Auth configurados; claves locales y catorce pruebas privadas correctas. |
+| Supabase | CLI verificada como luucabg, proyecto gymindex-dev Healthy en Frankfurt. Once migraciones, RLS y Auth configurados; claves locales y veintidós pruebas privadas correctas. |
 | Docker | Instalado, sin daemon operativo. Fallo de socket sailor-ingest.sock; no se ha borrado configuración ni restablecido el entorno. |
 | R2 | La activación pide una suscripción de facturación. No se activó ni se creó bucket. |
 | Resend | Identidad comprobada, formulario de clave de envío preparado. Falta intervención del titular y prueba de entrega. |
@@ -48,7 +59,7 @@ Las identidades exactas y referencias de recursos permanecen en docs/RESOURCE_MA
 
 - `npm run lint`: PASS, sin errores tras la revisión final.
 - `npm run typecheck`: correcto con todos los módulos privados y la suite de integración preparada.
-- `npm test`: PASS, 10 pruebas correctas, incluido el tratamiento de errores de envío de Auth sin revelar cuentas existentes.
+- `npm test`: PASS, 12 pruebas correctas, incluido el tratamiento de errores de envío de Auth sin revelar cuentas existentes.
 - `npm run test:db`: PASS, 10 pruebas correctas en PostgreSQL/PGlite. Aislamiento, roles, sesión, prueba caducada, invitaciones, MFA lógico, archivos, saldos, devoluciones, inventario, cola facial y eventos Stripe. Dos cuentas conectadas sintéticas prueban aislamiento de facturas y devoluciones, duplicados y rechazo de intentos caducados; no son cuentas creadas en Stripe.
 - `npm run test:e2e`: 20 pruebas correctas en escritorio y móvil. Incluye 14 de la web pública y seis de acceso sin sesión, enlace caducado, idioma y APIs cerradas.
 - `npm run build`: PASS tras las correcciones finales, incluida la comprobación TypeScript.
@@ -56,7 +67,7 @@ Las identidades exactas y referencias de recursos permanecen en docs/RESOURCE_MA
 - HTTP local `/es/login`: 200 con CSP, DENY, nosniff y no-referrer comprobados.
 - Inspección visual real del acceso en escritorio y del registro portugués en 390 px. Sin desbordamiento observado.
 - Corrección y regresión: añadir login produjo un desbordamiento a 320 px. Se trasladó el acceso al menú compacto y se repitió la suite completa, con resultado correcto.
-- `E2E_PRIVATE_ENABLED=1 npm run test:private`: PASS, 14 pruebas reales en escritorio y móvil, 4,2 minutos. Onboarding reanudable, alumnos y asistencia persistentes, cobros y devoluciones, inventario completo, dos solicitudes concurrentes de reserva y reembolso, archivos privados, recuperación de contraseña con token real sin envío, MFA verificado, piloto y primera sede, invitaciones, cambio de cuenta, aislamiento, CSV por sede y revocación. Sin errores de ejecución o consola en el recorrido de plataforma. Los roles de plataforma sintéticos se conceden y retiran por mantenimiento acotado.
+- `E2E_PRIVATE_ENABLED=1 npm run test:private`: PASS, 22 pruebas reales en escritorio y móvil, 5,6 minutos. Formularios con errores recuperables, bajas y reactivación, clases canceladas, prueba vencida, paginación, filtros, fechas reales, cambio horario, onboarding reanudable, alumnos y asistencia persistentes, cobros y devoluciones, inventario completo, dos solicitudes concurrentes de reserva y reembolso, archivos privados, recuperación de contraseña con token real sin envío, MFA verificado, piloto y primera sede, invitaciones, cambio de cuenta, aislamiento, CSV por sede y revocación. Sin errores de ejecución o consola en el recorrido de plataforma. Los roles de plataforma sintéticos se conceden y retiran por mantenimiento acotado.
 - Registro humano: entrega del correo y entrada confirmadas por el propietario. No se ha probado todavía recuperación de contraseña por correo.
 - Fallo corregido: el SVG del QR MFA acababa en un salto de línea rechazado por next/image. Se codifica en base64. Reproducción fallida antes del cambio y prueba correcta después, incluida recarga y nuevo alta sin eliminar factores verificados.
 - Las nuevas altas del autenticador usan `gymindex` como emisor, independientemente de la dirección local. Las etiquetas ya guardadas en el móvil se cambian allí; el factor verificado del propietario se conserva.
