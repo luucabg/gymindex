@@ -15,7 +15,7 @@ Se han retirado los avisos internos de desarrollo del acceso y los paneles. Esto
 - Errores de formularios conservan datos y reciben foco. Durante el envío se oculta el resultado anterior y se anuncia el estado ocupado. No se transforma un fallo en éxito.
 - Los idiomas conservan el aviso de enlace caducado y traducen el destino interno. URLs de acceso con parámetros repetidos se normalizan; pasos fraccionarios del onboarding se ignoran.
 - Invitación incompleta con explicación y regreso al acceso. Si no pertenece a la cuenta, se indica cómo cambiar de cuenta o pedir otro enlace.
-- Retorno de confirmación inválida conserva la invitación. La nueva pantalla de error permite volver a consultar el servidor y recomienda comprobar un cambio antes de repetirlo.
+- Retorno de confirmación inválida conserva la invitación. Los enlaces de verificación incompletos también vuelven al acceso con explicación localizada; las páginas no disponibles reutilizan la pantalla de recuperación existente. La nueva pantalla de error permite volver a consultar el servidor y recomienda comprobar un cambio antes de repetirlo.
 - Stripe desactivado muestra su disponibilidad sin desplegar formularios inoperables. Los contratos existentes siguen visibles y los pagos manuales se conservan. Los avisos de pagos de prueba se mantienen cuando se habilita expresamente sandbox.
 - Suscripciones con estados traducidos. Un acceso cancelado muestra modo de consulta, sin llamarlo prueba vencida. Fechas de prueba usan la zona de la academia.
 - Onboarding incorpora selector de idioma, países traducidos y explica que las estimaciones no cambian el precio. Cargas de fotos indican formatos y tamaño, sin notas internas.
@@ -29,12 +29,13 @@ Se han retirado los avisos internos de desarrollo del acceso y los paneles. Esto
 | npm test | PASS, 17 pruebas. |
 | npm run test:db | PASS, 12 pruebas: permisos, integridad, dinero, inventario, archivos, correo y trabajos. Sin migraciones nuevas. |
 | Playwright local, web pública y acceso | PASS, 24 pruebas en escritorio/móvil. Precios, ES/EN/PT, teclado, movimiento reducido, fotos de ejemplo y formularios. |
-| Regresión local final del acceso | PASS, 10 pruebas después de corregir el retorno de enlaces inválidos. |
+| Regresión local final del acceso | PASS, 10 pruebas después de corregir el retorno de enlaces inválidos; otras diez tras detectar en el dominio un 404 genérico para enlaces de verificación incompletos. |
 | Integración local con Supabase real | PASS, 26 pruebas en 7,1 minutos. Alta invitada, recuperación normal/PKCE, MFA, reenvío, permisos, onboarding reanudable, asistencia, cuotas manuales, devoluciones, inventario, archivos y aislamiento. |
 | Segunda comprobación de prueba vencida/cancelación | PASS, dos pruebas finales en escritorio/móvil; bloqueo de escritura conservado. |
 | Revisión visual | Acceso y configuración en escritorio y 390 px. Sin desbordamiento; ayuda accesible por teclado; movimiento reducido desactiva la animación privada. |
 | Revisión del diseño | Detector sin hallazgos obligatorios; advertencias sobre valores ya presentes que no figuran en la guía visual histórica. Se conserva el diseño existente. |
-| Despliegue y regresión alojada | Pendientes de registrar después de publicar este commit. |
+| Despliegue y regresión alojada | c34cb29 publicado y Ready en gymindex.app. Web pública y acceso: 24 pruebas correctas. Regresión privada y corrección final de enlaces pendientes de registrar al terminar. |
+| Runtime publicado | ES/EN/PT, HTTPS, www 308, noindex, cron sin autorización 401 y webhook sin firma 400. Diez scripts públicos descargados sin secretos; 24 archivos de la compilación local también comprobados. |
 
 Las pruebas privadas usan identidades sintéticas y Supabase Auth/PostgREST reales. Las pruebas de alta y recuperación generan tokens reales sin enviar correo a example.test. SMTP/API y webhook de Resend ya se comprobaron en la entrega anterior; esta revisión no necesita nuevos correos a personas. La prueba optativa mail-delivery no se ha ejecutado de nuevo. No se ha provocado una caída de Supabase para comprobar el nuevo límite de errores inesperados.
 

@@ -40,6 +40,10 @@ test('Malformed auth URLs and invitations provide a usable path forward',async({
   await expect.poll(()=>new URL(page.url()).searchParams.getAll('next')).toEqual(['/pt/app']);
  }
  for(const locale of ['es','en','pt']){
+  await page.goto(`/${locale}/auth/verify?token_hash=incomplete&type=email&next=/${locale}/invite?token=synthetic`);
+  await expect.poll(()=>new URL(page.url()).pathname).toBe(`/${locale}/login`);
+  await expect(page.locator('.auth-panel').getByRole('alert')).toBeVisible();
+  expect(new URL(page.url()).searchParams.get('next')).toBe(`/${locale}/invite?token=synthetic`);
   await page.goto(`/${locale}/invite?token=invalid&token=duplicate`);
   await expect(page.locator('main h1')).toBeVisible();
   await expect(page.locator(`a[href="/${locale}/login"]`)).toBeVisible();
