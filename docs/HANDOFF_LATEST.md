@@ -2,7 +2,7 @@
 
 Actualizado: 16 de octubre de 2026.
 
-## Alta de equipos y sedes
+## Entrega actual: alta de equipos y sedes
 
 El alta distingue ahora tres pasos: Tu equipo, Tus sedes y Horarios. Muestra un ejemplo de equipo con dos academias, permite añadir y editar sedes numeradas, y elimina la encuesta de tamaño que no hacía falta para empezar. Cada sede conserva su zona horaria; el selector muestra países y ciudades reconocibles.
 
@@ -10,9 +10,13 @@ Se pueden corregir el nombre del equipo desde Configuración y las sedes desde S
 
 Los avances del alta anterior se adaptan a los tres pasos sin borrar el progreso. Las altas ya completadas siguen entrando al panel. Los logos privados enlazan al resumen del equipo o al inicio del administrador, según el contexto. Corregido el solapamiento entre logo y selector de equipo a 320 píxeles.
 
+Publicado d6238aee04efacb557e7273814b0b11c2b13b8a5 en gymindex.app. Vercel confirma READY para dpl_2aSJXnPnPp8PDVNxb12NmJgeRmnz y los dominios gymindex.app y www.gymindex.app.
+
+Ocho recorridos alojados aprobados con Supabase real: alta y horarios en escritorio y móvil emulado. Inspección adicional con Playwright CLI del menú y las sedes en el dominio, sin desbordamiento ni errores de consola. Cabeceras ES/EN/PT, 11 archivos JavaScript públicos sin secretos, redirección www 308, cron sin sesión 401 y webhook sin firma 400 comprobados. Registro local: .local/onboarding-hosted.log; captura: .local/qa/locations-hosted-mobile.png.
+
 ### Verificación de esta entrega
 
-- Lint y TypeScript correctos. 17 pruebas unitarias y 15 de base de datos aprobadas.
+- Lint, TypeScript y compilación de producción correctos. 17 pruebas unitarias y 15 de base de datos aprobadas. Escaneo de 24 archivos JavaScript públicos sin valores privilegiados.
 - Cuatro pruebas nuevas del alta aprobadas con Supabase Auth real en escritorio y móvil: dos sedes, horas de Cork y Mislata, guardar y salir, reanudación, edición, idiomas, logo, menú móvil y compatibilidad con los pasos anteriores.
 - Cuatro pruebas de horarios y asistencia aprobadas, con recurrencia, excepciones, recordatorio y lista manual persistentes.
 - Las 24 pruebas públicas y de acceso anónimo aprobadas. No se han repetido los envíos de correo de invitación o recuperación en esta entrega.
@@ -23,13 +27,13 @@ Para arrancar: npm ci y npm run dev con los archivos locales de entorno ya confi
 
 Si el alta ya está terminada, cambiar el equipo en Configuración, apartado Cambiar el nombre del equipo. Añadir o corregir sus sedes en Sedes y personal. No hace falta volver a registrar la cuenta.
 
-## Alta administrativa individual posterior
+## Provisión anterior de una cuenta
 
 Por solicitud expresa del propietario se creó una cuenta de academia sin enviar correo, mediante la API administrativa de Auth. No se modificó la confirmación obligatoria del registro público. La propiedad del buzón no se ha verificado y queda indicada en los metadatos administrativos. No se asignaron permisos de plataforma ni acceso a academias existentes.
 
 Comprobados el acceso por contraseña en gymindex.app, la llegada al primer paso del onboarding, el formulario autenticado de cambio de contraseña y el cierre de la sesión de comprobación. Sin confirmación enviada ni mensajes en la cola para esa dirección. El propietario elige la nueva contraseña desde /es/set-password después de entrar; la prueba no la cambia. Identificador y evidencia en .local/barao-account-provisioning.json, ignorado por Git, sin contraseña. No hay cambios de código ni despliegue adicional en esta operación.
 
-## Entrega actual: PWA y móvil
+## Entrega anterior: PWA y móvil
 
 gymindex funciona como página web en ordenador y ofrece instalación PWA para iPhone y Android. Dispone de guía en ES/EN/PT, manifiestos con identidad común, iconos personalizados y arranque directo en la academia. El acceso está en login, Configuración y el menú móvil. Safari tiene instrucciones específicas; los navegadores móviles compatibles ofrecen el diálogo real de instalación. No se ofrecen instalaciones de escritorio, extensiones ni aplicaciones para tiendas.
 
@@ -74,7 +78,7 @@ La revisión HTTP alojada confirma ES/EN/PT, cabeceras de protección, noindex, 
 - Node.js 24. npm ci y npm run dev. Desarrollo en http://127.0.0.1:3000/es.
 - Credenciales en archivos locales ignorados. Para PWA: npm run build, E2E_PRIVATE_ENABLED=1 y npm run test:pwa. La configuración crea su servidor de prueba de producción en 3100. PWA_BASE_URL=https://gymindex.app selecciona exclusivamente el dominio autorizado.
 - GitHub privado luucabg/gymindex. Identidad verificada antes de publicar. Vercel CLI con .local/vercel-auth en lucabenidze10-6756; no usar la sesión global de otra cuenta.
-- Supabase gymindex-dev, quince migraciones y 38 tablas públicas con RLS. R2 privado europeo y correo configurados. No hay nuevas dependencias, planes, claves o servicios.
+- Supabase gymindex-dev, dieciséis migraciones y 38 tablas públicas con RLS. R2 privado europeo y correo configurados. No hay nuevas dependencias, planes, claves o servicios.
 - Se conserva el horario por sede, la generación horaria de 35 días de sesiones, los avisos internos, la foto recibida/sin foto y la asistencia manual. Detalle en SCHEDULES.md.
 - Para revertir esta entrega, conservar la base de datos. No basta con borrar sw.js para retirar un worker instalado: publicar un worker de retirada que elimine solo gymindex-public-* y cancele su registro. Las versiones nuevas de offline.html o del icono precargado deben incrementar la versión del caché.
 

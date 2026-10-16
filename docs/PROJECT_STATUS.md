@@ -10,6 +10,8 @@ Se pueden corregir el nombre del equipo desde Configuración y las sedes desde S
 
 Los avances del alta anterior se adaptan a los tres pasos sin borrar el progreso. Las altas ya completadas siguen entrando al panel. Los logos privados enlazan al resumen del equipo o al inicio del administrador, según el contexto. Corregido el solapamiento entre logo y selector de equipo a 320 píxeles.
 
+Publicado d6238aee04efacb557e7273814b0b11c2b13b8a5 en gymindex.app. Vercel confirma READY para dpl_2aSJXnPnPp8PDVNxb12NmJgeRmnz y los dominios gymindex.app y www.gymindex.app. Ocho pruebas alojadas aprobadas; las comprobaciones y límites están en HANDOFF_LATEST.md.
+
 ## Alcance vigente
 
 El propietario amplió expresamente el trabajo a la aplicación privada y a recursos de desarrollo. Se conservan web pública, marca gymindex, ES/EN/PT, siete días de prueba y precios: 49 EUR/mes primera sede, 29 adicionales; 490 y 290 EUR/año. El límite es de 500 alumnos activos por sede.
@@ -66,7 +68,7 @@ Excepción posterior expresamente autorizada: alta de una cuenta de academia con
 ## Implementado y límites
 
 - Repositorio privado luucabg/gymindex creado. Navegador y GitHub CLI verificados como luucabg. Base 5b1d8dd y aplicación 93d3a21 subidas a main. Secretos, archivos locales y artefactos excluidos. Revisión de 113 archivos preparados y comprobación de diff correctas.
-- Aplicación privada Next.js/TypeScript con Supabase Auth SSR y quince migraciones. Onboarding por pasos con guardar y salir, invitaciones ligadas al correo, roles y ámbito por sede, administrador de plataforma con MFA, alumnos, clases y asistencia.
+- Aplicación privada Next.js/TypeScript con Supabase Auth SSR y dieciséis migraciones. Onboarding por pasos con guardar y salir, invitaciones ligadas al correo, roles y ámbito por sede, administrador de plataforma con MFA, alumnos, clases y asistencia.
 - Cuotas, pagos manuales, devoluciones y anulación con historial. Agregación de saldos antes de paginar. Inventario con variantes, reservas, pago, entrega, retorno de material y traslados. Informes y CSV acotado.
 - Archivos privados con validación de bytes y copia WebP inmutable. Adaptadores local y R2, limpieza de caducados y outbox de correo con reintentos.
 - Código Stripe exclusivamente sandbox: identidad de cuenta, Connect v1, checkout SaaS y de alumnos, portal, cancelación, reembolso, webhook firmado y conciliación duradera. No se ha ejecutado contra Stripe.
@@ -101,7 +103,7 @@ Validación final de esta revisión: 64 pruebas correctas, lint, tipos y compila
 | Recurso | Estado |
 | --- | --- |
 | GitHub | Privado, creado y con código de aplicación enviado. Los commits se registran en Git y HANDOFF. |
-| Supabase | CLI verificada como luucabg, proyecto gymindex-dev Healthy en Frankfurt. Quince migraciones, 38 tablas con RLS y Auth configurados. Pruebas de esta entrega en HANDOFF_LATEST. |
+| Supabase | CLI verificada como luucabg, proyecto gymindex-dev Healthy en Frankfurt. Dieciséis migraciones, 38 tablas con RLS y Auth configurados. Pruebas de esta entrega en HANDOFF_LATEST. |
 | Docker | Instalado, sin daemon operativo. Fallo de socket sailor-ingest.sock; no se ha borrado configuración ni restablecido el entorno. |
 | R2 | Suscripción activada por el propietario. Bucket privado UE, claves limitadas, integración real y limpieza diaria desplegadas. |
 | Resend | Dominio verificado y SMTP de Supabase conectado. Recuperación entregada. Invitaciones API, reintentos alojados y webhook de entrega comprobados; correos con logo ES/EN/PT. |

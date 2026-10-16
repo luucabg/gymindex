@@ -70,7 +70,7 @@ test('one team, two locations, save and resume, correct names and dashboard logo
  await page.goto('/es/onboarding');await expect(page).toHaveURL(new RegExp(`${base}$`));
 });
 
-test('legacy progress resumes safely, invalid step does not skip locations and foreign location is not editable',async({page})=>{
+test('legacy progress resumes safely, invalid step does not skip locations and an unknown location is not editable',async({page})=>{
  const actor=await identity('onboarding-legacy');
  const created=await actor.db.rpc('create_organization',{p_name:'Equipo anterior sintético',p_country:'ES',p_timezone:'Europe/Madrid',p_locale:'es',p_disciplines:['BJJ']});expect(created.error).toBeNull();const org=created.data;
  await login(page,actor);
