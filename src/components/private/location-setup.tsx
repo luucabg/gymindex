@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { Building2, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
+import {LocationPhoto,LocationPhotoEditor} from "./location-photo";
+import {storageConfigured} from "@/lib/storage/runtime";
 import type { Locale } from "@/content/public-site";
 import { tr } from "@/content/private-app";
 import type { Location, Organization } from "@/modules/core/data";
@@ -17,7 +19,7 @@ export function LocationSetup({locale,org,locations,href,editId,limit,writable=t
  return <div className="location-setup">
   <ol className="location-list" aria-label={tr(locale,"Sedes guardadas","Saved locations","Locais guardados")}>
    {locations.map((location,index)=><li key={location.id}>
-    <Building2 size={22} aria-hidden="true"/>
+    <LocationPhoto id={location.profile_photo_id} name={location.name}/>
     <div><span>{label} {index+1}</span><h3>{location.name}</h3><p>{timezoneLabel(locale,location.timezone)}</p></div>
     {writable&&<Link href={editHref(location.id)} aria-label={`${tr(locale,"Editar sede","Edit location","Editar local")} ${index+1}`}>{tr(locale,"Editar","Edit","Editar")}</Link>}
    </li>)}
@@ -32,7 +34,8 @@ export function LocationSetup({locale,org,locations,href,editId,limit,writable=t
     <TimezoneField locale={locale} value={editing?.timezone||org.timezone} label={tr(locale,"Hora local de esta sede","This location’s local time","Hora local deste local")}/>
     <p className="field-hint">{tr(locale,"Las clases y los avisos seguirán esta hora, aunque otras sedes estén en otro país.","Classes and reminders will follow this time, even if other locations are in a different country.","As aulas e os avisos seguem esta hora, mesmo que outros locais estejam noutro país.")}</p>
    </ActionForm>
-   {locations.length>0&&<Link className="back-link" href={href}>{tr(locale,"Cancelar","Cancel","Cancelar")}</Link>}
+   {editing&&storageConfigured()&&<LocationPhotoEditor locale={locale} organizationId={org.id} locationId={editing.id} photoId={editing.profile_photo_id} name={editing.name}/>}
+   {locations.length>0&&<Link className="back-link" href={href}>{editing?tr(locale,"Volver a sedes","Back to locations","Voltar aos locais"):tr(locale,"Cancelar","Cancel","Cancelar")}</Link>}
   </section>:<>
    {writable&&locations.length<limit&&<Link className="button button-outline add-location" href={editHref("new")}><Plus size={18}/>{tr(locale,`Añadir sede ${locations.length+1}`,`Add location ${locations.length+1}`,`Adicionar local ${locations.length+1}`)}</Link>}
    {writable&&locations.length>=limit&&<p className="field-hint">{tr(locale,"Has añadido todas las sedes disponibles en tu suscripción.","You have added all the locations available in your subscription.","Adicionou todos os locais disponíveis na sua subscrição.")}</p>}

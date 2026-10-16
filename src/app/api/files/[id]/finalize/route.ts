@@ -13,7 +13,7 @@ export async function POST(request:NextRequest,{params}:{params:Promise<{id:stri
   if(object.status==="ready")return Response.json({id,status:"ready"},{headers:{"Cache-Control":"private, no-store"}});
   const claim=await db.rpc("claim_file",{p_id:id});if(claim.error||!claim.data)throw new Error("file_busy");claimed=id;
   const original=await store.get(object.staging_key);if(original.length>object.expected_bytes)throw new Error("invalid_size");
-  const validated=await validateImage(original);
+  const validated=await validateImage(original,object.purpose==="logo");
   finalKey=`private/${object.organization_id}/${crypto.randomUUID()}`;await store.put(finalKey,validated.bytes);
   const completion=await trusted.rpc("complete_file",{p_id:id,p_actor:user.id,p_key:finalKey,p_bytes:validated.bytes.length,p_width:validated.width,p_height:validated.height,p_mime:validated.mime});
   if(completion.error)throw new Error("finalization_failed");

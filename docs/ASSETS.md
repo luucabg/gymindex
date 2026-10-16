@@ -2,6 +2,14 @@
 
 Fecha: 16 de octubre de 2026.
 
+## Portada actual: fotografía aportada por el propietario
+
+La portada usa `C:/Users/skr/Downloads/pexels-davidgari-11740028.jpg`, aportada expresamente para este uso. No representa clientes de gymindex y no se usa para reconocimiento facial. Original de 3745 por 4681 píxeles y 3385150 bytes, conservado fuera del repositorio.
+
+Se sirven `public/images/tatami-progress-480-v1.webp` (16374 bytes) y `public/images/tatami-progress-960-v1.webp` (56724 bytes). Conversión con Sharp, WebP de calidad 78, orientación corregida y metadatos eliminados. Sin modificar a las personas. El navegador elige el tamaño con srcset. Son activos estáticos con caché pública anual; cualquier sustitución debe cambiar el sufijo de versión. No pasan por el optimizador de imágenes de Vercel.
+
+La imagen generada descrita a continuación es la portada anterior. Ya no se muestra en esa sección. La demostración de asistencia sigue usando el archivo sintético `class-team.webp`.
+
 ## Fotografía ilustrativa
 
 - Archivo servido: `public/images/academy-team.webp`, 147572 bytes antes de optimización de Next.js.

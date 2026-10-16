@@ -2,7 +2,8 @@ import {AppLanguages} from "./app-languages";
 import {AppNavigation} from "./app-navigation";
 import {PhotoReminders} from "./photo-reminders";
 import Link from "next/link";
-import { LayoutDashboard,Users,CalendarDays,Wallet,Package,Settings,Building2,ChartNoAxesCombined,LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
+import {academyNavigation} from "@/content/app-navigation";
 import { Brand } from "@/components/brand";
 import type { Locale } from "@/content/public-site";
 import { privateCopy,tr } from "@/content/private-app";
@@ -13,21 +14,7 @@ import "@/styles/location-setup.css";
 
 export function AppShell({locale,context,section,children}:{locale:Locale;context:OrganizationContext;section:string;children:React.ReactNode}) {
   const {org,member,writable,organizations,saas}=context; const t=privateCopy[locale]; const base=`/${locale}/app/o/${org.slug}`;
-  const items={
-    overview:{icon:LayoutDashboard,label:t.overview},
-    students:{icon:Users,label:t.students},
-    classes:{icon:CalendarDays,label:tr(locale,"Clases y asistencias","Classes and attendance","Aulas e presenças")},
-    payments:{icon:Wallet,label:tr(locale,"Cuotas y cobros","Fees and payments","Quotas e pagamentos")},
-    inventory:{icon:Package,label:tr(locale,"Material y ventas","Equipment and sales","Material e vendas")},
-    reports:{icon:ChartNoAxesCombined,label:t.reports},
-    team:{icon:Building2,label:t.team},
-    settings:{icon:Settings,label:t.settings},
-  };
-  const groups=[
-    {label:tr(locale,"Academia","Academy","Academia"),keys:["students","classes"]},
-    {label:tr(locale,"Gestión","Management","Gestão"),keys:["payments","inventory","reports"]},
-    {label:tr(locale,"Equipo","Team","Equipa"),keys:["team","settings"]},
-  ] as const;
+  const {items,groups}=academyNavigation(locale);
   const visible=(key:keyof typeof items)=>!(member.role==="instructor"&&["payments","inventory","reports"].includes(key))&&!(["manager","instructor"].includes(member.role)&&key==="team");
   const link=(key:keyof typeof items,compact=false)=>{
     const {icon:Icon,label}=items[key];

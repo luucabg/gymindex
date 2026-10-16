@@ -59,13 +59,13 @@ test("Public preview, calculator, simulated attendance and language work", async
   await product.getByRole("combobox", { name: "Sede" }).selectOption("1");
   await expect(product.getByText("Emma Walsh")).toBeVisible();
   await expect(product.getByText("Sofía Costa")).toHaveCount(0);
-  await product.getByRole("tab", { name: "Clases", exact: true }).click();
+  await product.getByRole("tab", { name: "Clases y asistencias", exact: true }).click();
   await product.getByRole("button", { name: /BJJ Fundamentals/ }).click();
   await expect(product.getByRole("tabpanel")).toBeFocused();
-  await product.getByRole("checkbox", { name: "Marcar asistencia: Emma Walsh" }).check();
-  await expect(product.getByText("1 / 4 seleccionados")).toBeVisible();
-  await product.getByRole("checkbox", { name: "Marcar asistencia: Emma Walsh" }).uncheck();
-  await expect(product.getByText("0 / 4 seleccionados")).toBeVisible();
+  await product.getByRole("button", { name: "Marcar presente: Emma Walsh" }).click();
+  await expect(product.getByText("1 / 3 presentes")).toBeVisible();
+  await product.getByRole("button", { name: "Marcar ausente: Emma Walsh" }).click();
+  await expect(product.getByText("0 / 3 presentes")).toBeVisible();
 
   const price = page.locator("#planes");
   await price.getByRole("button", { name: "Añadir una sede" }).click();
@@ -128,8 +128,29 @@ test("Keyboard navigation and reduced motion preserve all content", async ({ pag
   expect(errors).toEqual([]);
 });
 
+test('preview follows current modules, student details, weekly schedule and independent locations',async({page})=>{
+ await page.goto('/es');const product=page.locator('#producto');
+ const image=page.locator('.hero-photo img');await expect(image).toHaveAttribute('srcset',/tatami-progress-480-v1.webp 480w/);
+ expect(await image.evaluate((img:HTMLImageElement)=>img.currentSrc)).not.toContain('/_next/image');
+ await product.getByRole('tab',{name:'Alumnos',exact:true}).click();
+ await product.getByRole('button',{name:'Lucas Martín',exact:true}).click();
+ await expect(product.getByRole('heading',{name:'Lucas Martín',exact:true})).toBeVisible();
+ await expect(product.getByText('Historial de asistencia',{exact:true})).toBeVisible();
+ await product.getByRole('button',{name:'Volver a alumnos',exact:true}).click();
+ await product.getByRole('tab',{name:'Clases y asistencias',exact:true}).click();
+ await product.getByRole('button',{name:'Horario semanal',exact:true}).click();
+ await expect(product.getByRole('heading',{name:'Horario semanal',exact:true})).toBeVisible();
+ await expect(product.getByText('Viernes',{exact:true})).toHaveCount(3);
+ await product.getByRole('tab',{name:'Sedes y personal',exact:true}).click();
+ await product.getByRole('button',{name:/Atlas Cork/}).click();
+ await expect(product.getByRole('combobox',{name:'Sede',exact:true})).toHaveValue('1');
+ await product.getByRole('tab',{name:'Alumnos',exact:true}).click();
+ await expect(product.getByRole('button',{name:'Emma Walsh',exact:true})).toBeVisible();
+ await expect(product.getByRole('button',{name:'Lucas Martín',exact:true})).toHaveCount(0);
+});
 
-test("Product tabs keep the page fixed and show attendance and renewal details", async ({ page }) => {
+
+test("Product tabs keep the page fixed and show actual grades, attendance and fee balances", async ({ page }) => {
   await page.goto("/es");
   await expect(page.locator(".product-preview")).toHaveCount(1);
   const product = page.locator("#producto");
@@ -140,16 +161,16 @@ test("Product tabs keep the page fixed and show attendance and renewal details",
     next: document.querySelector(".discipline-strip")!.getBoundingClientRect().top + scrollY,
   }));
   const before = await geometry();
-  for (const name of ["Alumnos", "Clases", "Cobros", "Resumen"]) {
+  for (const name of ["Alumnos", "Clases y asistencias", "Cuotas y cobros", "Sedes y personal", "Resumen"]) {
     await product.getByRole("tab", { name, exact: true }).click();
     await expect(product.getByRole("tab", { name, exact: true })).toHaveAttribute("aria-selected", "true");
     expect(await geometry()).toEqual(before);
   }
   await product.getByRole("tab", { name: "Alumnos", exact: true }).click();
-  await expect(product.getByText("46", { exact: true })).toBeVisible();
+  await expect(product.getByRole("columnheader", { name: "Grado", exact: true })).toBeVisible();
   await expect(product.getByText("Grado: Azul", { exact: true })).toHaveCount(1);
-  await product.getByRole("tab", { name: "Cobros", exact: true }).click();
-  await expect(product.getByRole("columnheader", { name: "Renueva" })).toBeVisible();
+  await product.getByRole("tab", { name: "Cuotas y cobros", exact: true }).click();
+  await expect(product.getByRole("columnheader", { name: "Pendiente" })).toBeVisible();
   await expect(product.getByText("Pago: 1 oct", { exact: true })).toBeVisible();
   await expect(product.getByText("Sin abonar", { exact: false })).toBeVisible();
   await expect(page.locator("body")).not.toContainText("Producto en desarrollo");

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Check, CircleDollarSign, GraduationCap, Play, ScanFace, ShieldCheck, Shirt, Users } from "lucide-react";
 import { copy, type Locale } from "@/content/public-site";
@@ -20,7 +19,12 @@ export function LandingPage({ locale }: { locale: Locale }) {
       <section className="hero section-width" aria-labelledby="hero-title">
         <div className="hero-copy"><p className="hero-eyebrow"><ScanFace size={28} aria-hidden="true"/><span>{t.eyebrow}</span></p><HeroHeadline locale={locale}/><p>{t.intro}</p><div className="hero-actions"><a className="button button-blue" href="#asistencia">{t.primary}<span className="button-square" aria-hidden="true"><PlusMark/></span></a><a href="#producto" className="button button-text"><Play size={15} fill="currentColor"/>{t.secondary}</a></div><Link className="hero-trial" href={`/${locale}/register`}>{t.trial}</Link></div>
         <div className="hero-showcase">
-          <div className="hero-photo"><Image src="/images/academy-team.webp" alt={t.photoAlt} fill sizes="(max-width: 800px) 100vw, 36vw" loading="eager" fetchPriority="high"/><div className="hero-photo-copy"><span className="photo-line"/><strong>{t.photoCaption}<br/>{t.photoSub}</strong></div></div>
+          <div className="hero-photo">
+            {/* Fixed, pre-sized assets avoid on-demand image transformations. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/tatami-progress-960-v1.webp" srcSet="/images/tatami-progress-480-v1.webp 480w, /images/tatami-progress-960-v1.webp 960w" sizes="(max-width: 800px) 100vw, 36vw" alt={t.photoAlt} width={960} height={1200} loading="eager" fetchPriority="high"/>
+            <div className="hero-photo-copy"><span className="photo-line"/><strong>{t.photoCaption}<br/>{t.photoSub}</strong></div>
+          </div>
           <div className="hero-product" id="producto"><h2 className="sr-only">{t.preview}</h2><div className="hero-product-grid" aria-hidden="true"/><ProductPreview locale={locale}/></div>
         </div>
         <div className="discipline-strip"><div>{t.disciplines.map((discipline) => <span key={discipline}>{discipline}</span>)}</div></div>

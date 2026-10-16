@@ -10,7 +10,7 @@ export const copy = {
     eyebrow: "Reconocimiento facial para tu academia",
     intro: "Pasa lista con una foto. Sigue sus grados, detecta ausencias y controla cuotas y renovaciones.", trial: "7 días gratis",
     primary: "Ver cómo funciona", secondary: "Explorar la plataforma",
-    photoAlt: "Equipo de adultos con kimono en un tatami luminoso", photoCaption: "La clase termina.", photoSub: "Su progreso continúa.",
+    photoAlt: "Dos practicantes de jiu-jitsu entrenando con kimono en el tatami", photoCaption: "La clase termina.", photoSub: "Su progreso continúa.",
     disciplines: ["Jiu-jitsu", "Judo", "Muay Thai", "MMA", "Grappling", "Karate", "Taekwondo", "Kickboxing", "Aikido", "Lucha", "Fitness"],
     productTitle: ["Cada clase cuenta.", "Cada alumno, también."],
     features: [
@@ -63,7 +63,7 @@ export const copy = {
     hero: ["Less admin.", "More"], heroWords: ["mat time.", "progress.", "team time."], heroAccessible: "Less admin. More mat time.",
     eyebrow: "Facial recognition for your academy",
     intro: "Take attendance with a photo. Track grades, spot absences and stay on top of fees and renewals.", trial: "7 days free", primary: "See how it works", secondary: "Explore the platform",
-    photoAlt: "A team of adults wearing gis in a bright martial arts academy", photoCaption: "The class ends.", photoSub: "Their progress continues.",
+    photoAlt: "Two jiu-jitsu practitioners training in gis on the mats", photoCaption: "The class ends.", photoSub: "Their progress continues.",
     disciplines: ["Jiu-jitsu", "Judo", "Muay Thai", "MMA", "Grappling", "Karate", "Taekwondo", "Kickboxing", "Aikido", "Wrestling", "Fitness"],
     productTitle: ["Every class counts.", "So does every student."],
     features: [
@@ -152,7 +152,7 @@ export const copy = {
     "trial": "7 dias grátis",
     "primary": "Ver como funciona",
     "secondary": "Explorar a plataforma",
-    "photoAlt": "Equipa de adultos com quimono num tatami luminoso",
+    "photoAlt": "Dois praticantes de jiu-jitsu a treinar de quimono no tatami",
     "photoCaption": "A aula termina.",
     "photoSub": "O progresso continua.",
     "disciplines": [

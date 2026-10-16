@@ -2,6 +2,32 @@
 
 Actualizado: 16 de octubre de 2026.
 
+## Entrega actual: fotografía pública, demo y perfil por sede
+
+La portada muestra la foto aportada por el propietario, en WebP estático de 480 y 960 píxeles. Tamaños de 16374 y 56724 bytes frente a los 3385150 del original. Metadatos eliminados; sin transformaciones de Vercel durante las visitas. Los nombres con versión admiten caché pública anual y deben cambiar si se sustituye el contenido. Procedencia en ASSETS.md.
+
+La demo usa las etiquetas, iconos y grupos de navegación del panel mediante `academyNavigation`. Incluye fichas de alumno, grados, historial, asistencia manual con alumnos activos, horario semanal, saldos de cuotas y dos sedes. Eliminados aforos, nombres de profesores por clase y la columna de renovación que no correspondían al panel actual. Conserva marco fijo, teclado, móvil y ES/EN/PT. Sus ejemplos permanecen en memoria y no consultan ni modifican academias reales. La simulación facial independiente no se convierte en un motor real.
+
+Foto por sede, confirmada por el propietario: Sedes y personal, Editar, Foto de perfil. La imagen es opcional; se puede guardar, reemplazar o quitar sin cambiar otras sedes. Mantiene el logo completo mediante ajuste proporcional sobre fondo transparente. El navegador reduce la imagen a 256 por 256 antes de enviar, con alternativa JPEG si no puede codificar WebP. Servidor decodifica, elimina metadatos y fija salida WebP de hasta 64 KiB. SVG y contenido inválido rechazados. Sin dependencias nuevas.
+
+Reutiliza reservas, URLs de subida firmadas, R2 privado europeo y limpieza existente. El servidor comprueba permisos con RLS antes de validar. Solo propietarios y administradores modifican; el personal solo lee las sedes autorizadas. Reemplazar o quitar marca el objeto anterior como vencido para su eliminación física por el cron; no se borran archivos ajenos durante pruebas. Caché privada de cinco minutos y enlaces firmados de diez minutos. Una copia ya descargada puede permanecer en el navegador hasta caducar; no se guarda en Cache Storage de la PWA. Las fotos de clases siguen con no-store y su retención anterior.
+
+Migración `202610160017_location_photos.sql` aplicada a gymindex-dev, wittvlzhyhxenabconnd. Plan previo y aplicación en `.local/photo-migration-plan.log` y `.local/photo-migration-apply.log`. Es aditiva y compatible con el despliegue anterior; no revertirla eliminando datos. Para retirar temporalmente la interfaz basta restaurar el despliegue anterior, conservando archivos y migración.
+
+Verificaciones ejecutadas durante la implementación:
+
+- 18 pruebas unitarias, 16 de base de datos y prueba adicional de aislamiento entre dos sedes aprobadas. Registros `.local/photo-unit-all.log`, `.local/photo-db.log`, `.local/photo-db-scope.log`.
+- Cuatro recorridos de archivos de clase y perfil aprobados en Chrome y móvil con Supabase Auth y R2 reales. Comprueban persistencia, tamaño, formato, metadatos, sustitución, retirada, origen y otra academia. `.local/photo-r2-integration.log`.
+- 34 pruebas públicas y de acceso aprobadas. `.local/photo-public-final.log`.
+- Navegación privada: diez pruebas aprobadas y una interrumpida por reinicio local de Next al editar su configuración. El diagnóstico fue ERR_CONNECTION_REFUSED; la prueba móvil afectada pasó después sin cambiar sus requisitos. `.local/photo-private-final.log` y `.local/photo-navigation-retry.log`.
+- Dos pruebas WebKit de perfil aprobadas, incluido el caso de navegador sin codificador WebP. Repetidas sobre la compilación con npm start: ambas aprobadas. `.local/photo-webkit-final.log` y `.local/photo-webkit-production.log`. El primer intento en desarrollo quedó esperando la preparación; las pruebas aisladas de decodificación y selección no lo reprodujeron, y el recorrido completo sobre la compilación pasó.
+- Seis pruebas de demo aprobadas sobre npm start después del ajuste final de caché y etiquetas móviles. `.local/photo-public-production.log`. Petición HEAD a la imagen de 480 píxeles: HTTP 200, Content-Length 16374 y Cache-Control público anual immutable.
+- Lint, tipos y compilación correctos. `.local/photo-lint-final.log`, `.local/photo-typecheck.log`, `.local/photo-build.log`. Inspección con Playwright CLI de portada y demo en escritorio y móvil de 320 píxeles; capturas del editor en `.local/qa/location-photo-private-desktop.png` y `location-photo-private-mobile.png`.
+
+Arranque: `npm run dev`. Verificación de producción local: `npm run build` y `npm start`. Las pruebas privadas requieren `E2E_PRIVATE_ENABLED=1` y APP_ENV=development, apuntando expresamente a gymindex-dev. Para comprobar R2 se cargaron las variables locales ya autorizadas y se cambió OBJECT_STORAGE_PROVIDER solo en el proceso del servidor; no se escribieron secretos ni se modificaron los archivos de entorno. Pendiente la comprobación física en iPhone/Android y que el propietario seleccione los logos de sus sedes. No requiere nuevas credenciales.
+
+Los cuatro documentos V3 no versionados siguen intactos y no forman parte de esta entrega. No se han activado pagos reales, biometría ni servicios de pago nuevos.
+
 ## Entrega actual: acceso visible desde la web pública
 
 Publicado el commit 8cd56252f0f22ad9b3956bd7eea5c24ee9b2782d en gymindex.app y www.gymindex.app. Vercel confirma el despliegue dpl_EjzxqKrUxKFDiBiP6JgtCtYzam7T como Ready, con destino production y funciones en Frankfurt. Esta entrega incluye la cabecera pública y la navegación privada por módulos.

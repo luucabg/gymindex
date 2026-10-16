@@ -193,6 +193,25 @@
 .preview-body, .compact .preview-body { min-height: 0; }
 .preview-main, .compact .preview-main { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
 .preview-content { min-width: 0; }
+.compact .preview-body{grid-template-columns:172px minmax(0,1fr)}
+.preview-team-name{font-size:13px;padding:0 8px;color:#273543}
+.preview-nav-group{display:block;padding:15px 8px 5px;font-size:10px;color:#596574;font-weight:650;letter-spacing:.03em}
+.preview-tabs button{line-height:1.35}
+.preview-student-link,.preview-text-button{border:0;background:none;padding:0;color:var(--blue);text-align:left;min-height:36px;font-weight:600;font-size:12px}
+.preview-student-link:hover,.preview-text-button:hover{text-decoration:underline;text-underline-offset:3px}
+.preview-student-detail dl{display:flex;gap:28px;padding:20px 0;margin:0}
+.preview-student-detail dt{font-size:12px;color:#596574}.preview-student-detail dd{font-size:16px;margin:6px 0 0;font-weight:600}
+.preview-student-detail h4,.preview-staff-heading{font-size:13px;margin-top:20px}.preview-student-detail p{font-size:12px;color:#596574;margin-top:8px}
+.preview-student-detail ul{list-style:none;padding:0}.preview-student-detail li,.preview-staff{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e4e8ec;font-size:12px}
+.preview-view-switch{display:flex;gap:6px;margin-bottom:20px}.preview-view-switch button{background:white;border:1px solid #d9dfe7;border-radius:6px;min-height:44px;padding:8px;font-size:12px}.preview-view-switch button[aria-pressed=true]{background:#edf1fc;border-color:#2946cf;color:#2946cf}
+.preview-class-context{font-size:12px;color:#596574;margin-bottom:12px}.preview-class-note{display:flex;flex-direction:column;gap:6px;padding:12px 0 18px;margin-bottom:16px;border-bottom:1px solid #e4e8ec;font-size:13px;font-weight:600}.preview-class-note span{font-size:12px;font-weight:400;color:#596574}
+.preview-locations{display:grid;gap:12px}.preview-locations button{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid #d9dfe7;background:white;border-radius:8px;text-align:left}.preview-locations button[aria-pressed=true]{border-color:#2946cf;background:#f5f7fe}.preview-locations button>span{display:grid;gap:6px;flex:1}.preview-locations strong{font-size:14px}.preview-locations small{font-size:11px;color:#596574}
+@media(max-width:540px){
+ .compact .preview-body{grid-template-columns:minmax(0,1fr)}
+ .preview-team-name{display:none}.preview-tabs{overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:3px}.preview-nav-item{flex:0 0 112px}.preview-nav-group{display:none}
+ .preview-tabs button,.compact .preview-tabs button{min-height:64px;font-size:12px}.preview-sidebar,.compact .preview-sidebar{min-width:0}
+ .preview-student-link,.preview-text-button{min-height:44px}
+}
 .photo-attendance-link { display: flex; gap: 12px; align-items: center; padding: 13px 12px; margin-top: 17px; border: 1px solid #dbe3fa; border-radius: 7px; color: #2946cf; background: #f2f5fe; transition: background .2s; }
 .photo-attendance-link:hover { background: #e8edfe; }
 .photo-attendance-link strong, .photo-attendance-link small { display: block; }
@@ -213,3 +232,6 @@
   .preview-body, .compact .preview-body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
   .photo-attendance-link small { font-size: 12px; }
 }
+
+.preview-tab-short{display:none}@media(max-width:540px){.preview-tabs{overflow:visible;gap:2px}.preview-nav-item{flex:1;min-width:0}.preview-tab-full{display:none}.preview-tab-short{display:inline}.preview-tabs button,.compact .preview-tabs button{min-height:56px;font-size:11px;padding:4px 1px;gap:5px}}
+.preview-attendance-row{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #edf0f4;font-size:12px}.preview-attendance-row>span:nth-child(2){flex:1}.preview-attendance-row small{display:block;color:#596574;margin-top:5px}.preview-attendance-row button{flex-shrink:0;max-width:105px;min-height:44px;padding:6px 8px;border:1px solid #d9dfe7;border-radius:6px;background:white;color:#2946cf;font-size:11px}.preview-attendance-row button[aria-pressed=true]{background:#edf1fc}

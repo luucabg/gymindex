@@ -40,6 +40,16 @@ test('R2 upload signatures bind the reserved size and content type',async()=>{
  await assert.rejects(store.putUrl(key,MAX_FILE_BYTES+1),/invalid_size/);
  await assert.rejects(store.putUrl(key,0),/invalid_size/);
 });
+test('profile images are small, square, metadata-free, and privately cacheable',async()=>{
+ const input=await sharp({create:{width:1600,height:800,channels:3,background:'#295174'}}).jpeg().withMetadata({orientation:6}).toBuffer();
+ const result=await validateImage(input,true),meta=await sharp(result.bytes).metadata();
+ assert.equal(result.width,256);assert.equal(result.height,256);assert.ok(result.bytes.length<=65536);
+ assert.equal(meta.exif,undefined);assert.equal(meta.format,'webp');
+ const store=objectStore({provider:'r2',endpoint:`https://${'a'.repeat(32)}.eu.r2.cloudflarestorage.com`,bucket:'synthetic',accessKeyId:'synthetic',secretAccessKey:'synthetic'});
+ const url=new URL((await store.getUrl(`private/${crypto.randomUUID()}/${crypto.randomUUID()}`,true))!);
+ assert.equal(url.searchParams.get('response-cache-control'),'private, max-age=300');
+ assert.equal(url.searchParams.get('X-Amz-Expires'),'600');
+});
 test("local private objects cannot overwrite validated bytes or escape the storage root",async()=>{
  const root=await mkdtemp(path.join(os.tmpdir(),"gymindex-storage-"));try{
  const store=objectStore({provider:"local",root});const key=`private/${crypto.randomUUID()}/${crypto.randomUUID()}`;

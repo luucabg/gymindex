@@ -2,6 +2,16 @@
 
 Actualizado: 16 de octubre de 2026.
 
+## Fotos por sede y demostración del panel
+
+El propietario confirmó una foto opcional por sede. Se configura en Sedes y personal, Editar sede, Foto de perfil. Reutiliza el almacenamiento privado y los permisos de propietario/administrador. Preparación local a 256 por 256, validación y eliminación de metadatos en servidor, WebP final de hasta 64 KiB. Una sede no altera la foto de otra. La sustitución y retirada expiran la anterior para el limpiador existente; la imagen activa no vence por la retención de otras fotos. Caché privada del navegador de cinco minutos, sin caché compartida ni optimizador de Vercel. Las fotos de clase mantienen no-store.
+
+Migración 17 aplicada mediante la CLI autenticada solo a gymindex-dev, referencia wittvlzhyhxenabconnd. Cambio aditivo, sin reinicio ni modificación de cuentas reales. Ensayo previo con una única migración pendiente. El entorno alojado sigue usando este proyecto de desarrollo.
+
+Portada sustituida por la fotografía aportada y versiones estáticas de 16 y 57 KB. Demo pública alineada con nombres, grupos y acciones del panel: alumnos y grados, asistencias manuales, horario semanal, cuotas pendientes y sedes. Comparte la definición de navegación con el panel privado. Datos de ejemplo locales, sin consultas a academias ni procesamiento biométrico. ES/EN/PT y precios conservados.
+
+Pruebas y publicación de esta entrega se registran en HANDOFF_LATEST.md. Los documentos de cobros V3 añadidos por el propietario permanecen intactos y fuera de este cambio.
+
 ## Acceso desde la web pública, publicado
 
 La cabecera sustituye «Explorar gymindex» por un botón azul de inicio de sesión, visible en escritorio y móvil sin abrir el menú. ES/EN/PT, controles táctiles de al menos 44 píxeles y selector de idioma dentro del menú móvil. Escape cierra primero el idioma y después el menú; en pantallas bajas el menú permite desplazarse.

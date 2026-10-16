@@ -12,7 +12,7 @@ export type Database = { public: { Tables: {
 "email_outbox": { Row: {"id": string;"organization_id": string | null;"recipient": string;"template": string;"payload": Json;"dedupe_key": string;"status": string;"attempts": number;"available_at": string;"locked_at": string | null;"provider_id": string | null;"error_code": string | null;"created_at": string;"first_attempt_at": string | null;"sent_at": string | null}; Insert: never; Update: never; Relationships: [] };
 "email_suppressions": { Row: {"recipient": string;"reason": string;"created_at": string}; Insert: never; Update: never; Relationships: [] };
 "location_billing_entities": { Row: {"organization_id": string;"location_id": string;"billing_entity_id": string}; Insert: never; Update: never; Relationships: [] };
-"locations": { Row: {"id": string;"organization_id": string;"name": string;"timezone": string;"active": boolean;"created_at": string}; Insert: never; Update: never; Relationships: [] };
+"locations": { Row: {"id": string;"organization_id": string;"name": string;"timezone": string;"active": boolean;"created_at": string;"profile_photo_id": string | null}; Insert: never; Update: never; Relationships: [] };
 "membership_plans": { Row: {"id": string;"organization_id": string;"location_id": string;"billing_entity_id": string;"name": string;"amount": number;"currency": string;"interval": string;"active": boolean}; Insert: never; Update: never; Relationships: [] };
 "onboarding_progress": { Row: {"user_id": string;"organization_id": string;"step": number;"team_size": string | null;"student_range": string | null;"priorities": string[];"completed_at": string | null;"updated_at": string}; Insert: never; Update: never; Relationships: [] };
 "organization_invitations": { Row: {"id": string;"organization_id": string;"email": string;"role": string;"location_ids": string[];"token_hash": string;"status": string;"expires_at": string;"invited_by": string;"accepted_by": string | null;"created_at": string}; Insert: never; Update: never; Relationships: [] };
@@ -80,6 +80,7 @@ export type Database = { public: { Tables: {
 "record_payment": { Args: {"p_due"?: string | null;"p_id"?: string | null;"p_amount"?: number | null;"p_method"?: string | null;"p_paid_at"?: string | null;"p_reference"?: string | null}; Returns: string };
 "refund_manual_payment": { Args: {"p_payment"?: string | null;"p_id"?: string | null;"p_amount"?: number | null;"p_reason"?: string | null}; Returns: string };
 "reject_file": { Args: {"p_id"?: string | null}; Returns: undefined };
+"remove_location_photo": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_photo"?: string | null}; Returns: undefined };
 "report_summary": { Args: {"p_org"?: string | null;"p_from"?: string | null;"p_to"?: string | null}; Returns: {"paid":number;"refunded":number;"stock_paid":number;"stock_refunded":number;"attendances":number;"sessions":number}[] };
 "resend_invitation": { Args: {"p_id"?: string | null}; Returns: string };
 "reserve_file": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_session"?: string | null;"p_purpose"?: string | null;"p_size"?: number | null}; Returns: Database['public']['Tables']["stored_objects"]['Row'] };

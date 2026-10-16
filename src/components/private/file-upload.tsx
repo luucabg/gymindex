@@ -31,7 +31,7 @@ export function FileUpload({locale,organizationId,locationId,sessionId,purpose}:
  async function choose(input:HTMLInputElement){
   const selected=input.files?.[0];input.value="";if(!selected)return;
   const version=++selection.current;setPhase("preparing");setMessage("");setFailed(false);clear();
-  try{const prepared=await preparePhoto(selected);if(version===selection.current){setFile(prepared);setPreview(URL.createObjectURL(prepared));}}
+  try{const prepared=await preparePhoto(selected,purpose==="logo");if(version===selection.current){setFile(prepared);setPreview(URL.createObjectURL(prepared));}}
   catch(error){if(version===selection.current){setFailed(true);setMessage(error instanceof Error&&error.message==="photo_heic"?tr(locale,"Este navegador no puede abrir esta foto HEIC. Haz una foto con la cámara o selecciona una copia JPEG.","This browser cannot open this HEIC photo. Take a camera photo or select a JPEG copy.","Este navegador não consegue abrir esta fotografia HEIC. Tire uma fotografia com a câmara ou selecione uma cópia JPEG."):tr(locale,"No se ha podido guardar. Selecciona una foto JPEG, PNG o WebP válida de hasta 30 MB.","Could not save the file. Select a valid JPEG, PNG or WebP photo up to 30 MB.","Não foi possível guardar. Selecione uma fotografia JPEG, PNG ou WebP válida até 30 MB."));}}
   finally{if(version===selection.current)setPhase("idle");}
  }
@@ -57,7 +57,7 @@ export function FileUpload({locale,organizationId,locationId,sessionId,purpose}:
   finally{window.clearTimeout(timeout);sending.current=false;setPhase("idle");controller.current=null;}
  }
  const progress=phase==="preparing"?tr(locale,"Preparando foto…","Preparing photo…","A preparar fotografia…"):phase==="finalizing"?tr(locale,"Guardando foto…","Saving photo…","A guardar fotografia…"):tr(locale,"Enviando foto…","Uploading photo…","A enviar fotografia…");
- return <form className="app-form photo-upload" aria-busy={busy} onSubmit={event=>{event.preventDefault();void upload();}}>
+ return <form className={`app-form photo-upload ${purpose==="logo"?"profile-upload":""}`} aria-busy={busy} onSubmit={event=>{event.preventDefault();void upload();}}>
   <fieldset disabled={busy}><div className="photo-picker-actions">
    {purpose==="class_photo"&&<button type="button" className="button button-blue" onClick={()=>camera.current?.click()}><Camera size={19}/>{tr(locale,"Usar cámara","Use camera","Usar câmara")}</button>}
    <button type="button" className="button button-outline" onClick={()=>gallery.current?.click()}><ImagePlus size={19}/>{tr(locale,"Elegir de la galería","Choose from gallery","Escolher da galeria")}</button>
@@ -65,8 +65,8 @@ export function FileUpload({locale,organizationId,locationId,sessionId,purpose}:
   <input ref={gallery} type="file" name="file" hidden aria-label={tr(locale,"Imagen privada","Private image","Imagem privada")} accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={event=>void choose(event.currentTarget)}/>
   <input ref={camera} type="file" hidden aria-label={tr(locale,"Foto desde la cámara","Photo from camera","Fotografia da câmara")} accept="image/*" capture="environment" onChange={event=>void choose(event.currentTarget)}/>
   <small>{tr(locale,"Solo se enviará la foto que elijas y confirmes. Las fotos grandes se ajustan antes de subirlas.","Only the photo you select and confirm will be sent. Large photos are resized before uploading.","Só será enviada a fotografia que escolher e confirmar. As fotografias grandes são ajustadas antes do envio.")}</small>
-  {file&&preview&&<figure className="photo-selection"><Image src={preview} alt={tr(locale,"Foto seleccionada, aún sin guardar","Selected photo, not saved yet","Fotografia selecionada, ainda não guardada")} width={640} height={400} unoptimized/><figcaption><span>{tr(locale,"Lista para enviar","Ready to upload","Pronta para enviar")} ({new Intl.NumberFormat(locale,{maximumFractionDigits:1}).format(file.size/1024/1024)} MB)</span><button type="button" onClick={clear} aria-label={tr(locale,"Quitar foto","Remove photo","Remover fotografia")}><X size={20}/></button></figcaption></figure>}
-  {file&&<button type="submit" className="button button-blue" aria-describedby={message?`${id}-message`:undefined}>{busy?progress:tr(locale,"Subir imagen","Upload image","Carregar imagem")}</button>}
+  {file&&preview&&<figure className="photo-selection"><Image src={preview} alt={tr(locale,"Foto seleccionada, aún sin guardar","Selected photo, not saved yet","Fotografia selecionada, ainda não guardada")} width={640} height={400} unoptimized/><figcaption><span>{tr(locale,"Lista para enviar","Ready to upload","Pronta para enviar")} ({new Intl.NumberFormat(locale,{maximumFractionDigits:1}).format(file.size/(purpose==="logo"?1024:1024*1024))} {purpose==="logo"?"KB":"MB"})</span><button type="button" onClick={clear} aria-label={tr(locale,"Quitar foto","Remove photo","Remover fotografia")}><X size={20}/></button></figcaption></figure>}
+  {file&&<button type="submit" className="button button-blue" aria-describedby={message?`${id}-message`:undefined}>{busy?progress:purpose==="logo"?tr(locale,"Guardar foto de perfil","Save profile photo","Guardar fotografia de perfil"):tr(locale,"Subir imagen","Upload image","Carregar imagem")}</button>}
   </fieldset>
   {busy&&<p role="status" className="photo-progress">{progress}</p>}
   {!busy&&message&&<p id={`${id}-message`} role="status" className={`form-message ${failed?"error":"success"}`}>{!failed&&<Check size={16}/>} {message}</p>}

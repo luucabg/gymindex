@@ -30,6 +30,6 @@ export function objectStore(config:StoreConfig){
   async get(key:string){const result=await client.send(new GetObjectCommand({...input(key),Range:`bytes=0-${MAX_FILE_BYTES}`}));const bytes=await result.Body?.transformToByteArray();if(!bytes?.length||bytes.length>MAX_FILE_BYTES)throw new Error("invalid_size");return Buffer.from(bytes);},
   async remove(key:string){await client.send(new DeleteObjectCommand(input(key)));},
   async putUrl(key:string,size:number){if(!Number.isInteger(size)||size<1||size>MAX_FILE_BYTES)throw new Error("invalid_size");return getSignedUrl(client,new PutObjectCommand({...input(key),ContentType:"application/octet-stream",ContentLength:size}),{expiresIn:120,signableHeaders:new Set(["content-type","content-length"])});},
-  async getUrl(key:string){return getSignedUrl(client,new GetObjectCommand({...input(key),ResponseContentType:"image/webp",ResponseContentDisposition:"inline",ResponseCacheControl:"private, no-store"}),{expiresIn:60});},
+  async getUrl(key:string,profile=false){return getSignedUrl(client,new GetObjectCommand({...input(key),ResponseContentType:"image/webp",ResponseContentDisposition:"inline",ResponseCacheControl:profile?"private, max-age=300":"private, no-store"}),{expiresIn:profile?600:60});},
  };
 }
