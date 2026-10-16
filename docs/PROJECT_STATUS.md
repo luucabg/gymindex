@@ -2,6 +2,8 @@
 
 Actualizado: 16 de octubre de 2026.
 
+Portada, ajuste local posterior: aumentado el espacio entre las acciones iniciales y la foto/demo. Márgenes adaptados a escritorio, tableta y móvil. Compilación aprobada e inspección en navegador a 1920 y 390 px, sin desbordamiento horizontal. Pendiente publicación autorizada.
+
 ## Cobros V3: entrega local, sin publicar
 
 Implementados estado económico y cobertura por período, bajas persistentes, excepciones, avisos en alumnos/clases y bandeja de incidencias. Un pago reciente no elimina atrasos y una baja conserva el servicio pagado. Añadidos enlace/QR individual, código de verificación, justificante y proceso periódico con salud y reanudación. Contratación Stripe sandbox preparada; Square mantiene únicamente un adaptador desconectado y pruebas contractuales sintéticas.

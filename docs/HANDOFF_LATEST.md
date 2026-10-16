@@ -2,6 +2,8 @@
 
 Actualizado: 16 de octubre de 2026.
 
+Ajuste visual posterior a V3: `src/app/globals.css` aumenta únicamente el margen superior de la foto/demo, de 50 a 80 px en escritorio, de 55 a 88 px en pantallas grandes, de 35 a 56 px en tableta y de 28 a 44 px en móvil. Compilación local aprobada y capturas revisadas en Chrome a 1920 y 390 px, sin desbordamiento horizontal. Sin push ni publicación. Evidencia local en `.local/qa/hero-spacing-desktop.png` y `.local/qa/hero-spacing-mobile.png`.
+
 ## Entrega actual: cobros V3 en local
 
 Rama `codex/modular-navigation`. Esta entrega no se ha subido ni publicado. El dominio y la base alojada conservan la versión anterior. No se han leído claves del ZIP, activado pagos reales, enviado correos externos ni modificado Aimos.

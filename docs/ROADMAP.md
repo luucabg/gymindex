@@ -1,5 +1,7 @@
 # Roadmap vigente V2 y cobros V3
 
+Ajuste local de portada: mayor separación bajo los botones antes de la foto y el panel, comprobada en escritorio y ancho móvil. Compilación aprobada. No publicado.
+
 ## Cobros V3, 16 de octubre de 2026
 
 | Entrega | Estado | Pendiente |
