@@ -4,6 +4,18 @@ Actualizado: 16 de octubre de 2026.
 
 ## Entrega actual: acceso visible desde la web pública
 
+Publicado el commit 8cd56252f0f22ad9b3956bd7eea5c24ee9b2782d en gymindex.app y www.gymindex.app. Vercel confirma el despliegue dpl_EjzxqKrUxKFDiBiP6JgtCtYzam7T como Ready, con destino production y funciones en Frankfurt. Esta entrega incluye la cabecera pública y la navegación privada por módulos.
+
+Verificación de la publicación:
+
+- 32 pruebas públicas y de acceso aprobadas contra https://gymindex.app. Registro: .local/publish-public-hosted.log.
+- Nueve pruebas de navegación privada aprobadas en Chrome de escritorio, móvil emulado y WebKit. Incluyen todos los destinos, fichas, idiomas, permisos de instructor y encargado, teclado, foco y cierre del menú. Usuarios y academias sintéticos, sin envíos de correo. Registro: .local/publish-navigation-hosted.log. La misma suite pasó antes sobre la compilación local, en .local/navigation-predeploy-final.log.
+- ESLint y tipos correctos y 17 pruebas unitarias aprobadas en la revisión previa. 14 archivos de la entrega revisados por el control de exclusiones y secretos; 24 archivos JavaScript de la compilación local examinados sin coincidencias con credenciales privilegiadas.
+- ES/EN/PT responden 200; www redirige con 308 al dominio principal. Rutas privadas con private, no-store y redirección al login sin sesión. Programador sin autorización rechazado con 401. Doce archivos JavaScript publicados examinados sin valores privilegiados. Registro: .local/qa/navigation-publish-check.json.
+- Inspección adicional con Playwright CLI del acceso público, panel, menú móvil, Configuración y cierre de sesión en el dominio. Consola sin errores ni avisos. Capturas .local/qa/published-header-mobile.png, published-navigation-desktop.png y published-navigation-mobile.png.
+
+Repositorio privado luucabg/gymindex y proyecto Vercel gymindex de lucabenidze10-6756 verificados. Sin migraciones, cambios de variables, contratación, activación de cobros ni reconocimiento real. Los proveedores mantienen la configuración anterior. No se han repetido operaciones financieras, envío de correos o fotografías. Sigue pendiente probar un dispositivo físico y el nuevo acceso con el profesor; no hace falta intervención del propietario para completar esta publicación.
+
 Retirado el botón «Explorar gymindex» de la cabecera. El acceso es ahora un único botón azul, «Iniciar sesión», «Sign in» o «Iniciar sessão», visible sin abrir el menú y también al desplazarse por la página. En móvil, el idioma queda dentro del menú. Se conserva el resto de llamadas a la acción y los precios. No se modifica la autenticación.
 
 Decisión: priorizar un nombre reconocible y un destino directo al formulario existente. La cabecera anterior ocultaba el acceso en móvil y daba más peso visual a explorar el producto. Se reutilizan estilos, enlaces y controles del proyecto, sin dependencias nuevas. Referencias consultadas: [Centered Nav Header en 21st.dev](https://21st.dev/@olewandowski1/components/centered-nav-header) y [navegación pública de Notion](https://www.notion.com/). La CLI de 21st devolvió HTTP 401; se consultaron sus páginas públicas, sin recuperar componentes ni consumir acciones de pago.
@@ -19,7 +31,7 @@ Comprobaciones ejecutadas:
 
 Para revisar: npm start después de npm run build, en http://127.0.0.1:3000/es. Durante la inspección hubo un aviso de precarga de CSS privado sin uso inmediato, también presente antes del cambio; no hubo errores de ejecución. No se ha medido la facilidad de descubrimiento con usuarios reales: falta que el profesor pruebe el nuevo acceso.
 
-El propietario ha autorizado publicar todos los cambios pendientes en gymindex.app. Se prepara una entrega conjunta de la cabecera y la navegación privada descrita debajo. La verificación del dominio se registrará después del despliegue. No se requieren claves ni cambios de cuenta para esta mejora.
+El propietario autorizó publicar todos los cambios pendientes en gymindex.app y se ha completado la entrega conjunta. No se requieren claves ni cambios de cuenta para esta mejora.
 
 La revisión previa al despliegue se ejecuta sobre npm start, además del modo de desarrollo utilizado antes. Se ajusta la suite de navegación para usar la URL configurada y recorrer enlaces reales de fichas e idiomas. Next.js conserva en producción un contenedor oculto al mostrar un 404: la prueba comprueba ahora que siga oculto y no contenga tablas ni formularios del módulo denegado. Los guardas de servidor se ejecutan antes de consultar esos datos y no se han modificado. El cambio evita exigir una estructura interna específica del modo de desarrollo.
 
@@ -27,7 +39,7 @@ Un ensayo aislado en WebKit registró cero errores al navegar por enlaces y un e
 
 ## Entrega conjunta: navegación por módulos
 
-Implementada en la rama codex/modular-navigation. Publicación autorizada expresamente por el propietario junto con la cabecera pública. GitHub despliega automáticamente al recibir cambios de aplicación en main.
+Implementada en la rama codex/modular-navigation y publicada desde main en 8cd5625, junto con la cabecera pública. GitHub despliega automáticamente al recibir cambios de aplicación en main.
 
 En la entrega anterior, el control automático rechazó un comando combinado de documentación y commit con «blocked by policy», sin motivo más concreto. El trabajo quedó guardado sin publicar. La autorización posterior permite continuar con la entrega, conservando los controles de exclusiones y credenciales.
 

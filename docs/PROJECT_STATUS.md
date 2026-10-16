@@ -2,19 +2,19 @@
 
 Actualizado: 16 de octubre de 2026.
 
-## Acceso desde la web pública, publicación autorizada
+## Acceso desde la web pública, publicado
 
 La cabecera sustituye «Explorar gymindex» por un botón azul de inicio de sesión, visible en escritorio y móvil sin abrir el menú. ES/EN/PT, controles táctiles de al menos 44 píxeles y selector de idioma dentro del menú móvil. Escape cierra primero el idioma y después el menú; en pantallas bajas el menú permite desplazarse.
 
-Ocho pruebas de cabecera y 24 pruebas existentes aprobadas. Inspección visual en Chrome y WebKit, 21 combinaciones de idioma y anchura sin desbordamiento, lint, tipos y compilación correctos. No cambia la autenticación ni se introducen dependencias. El propietario ha autorizado publicarlo junto con la navegación privada. Falta comprobar la versión alojada y el nuevo acceso con el profesor. Evidencias en HANDOFF_LATEST.md.
+Publicado 8cd5625 junto con la navegación privada en gymindex.app. Las 32 pruebas públicas y de acceso están aprobadas también en el dominio alojado. Inspección visual en Chrome y WebKit, 21 combinaciones locales de idioma y anchura sin desbordamiento, lint, tipos y compilación correctos. No cambia la autenticación ni se introducen dependencias. Falta comprobar el nuevo acceso con el profesor. Evidencias en HANDOFF_LATEST.md.
 
-## Navegación por módulos, publicación autorizada
+## Navegación por módulos, publicada
 
 El menú privado conserva Resumen arriba y agrupa las rutas existentes en Academia (Alumnos, Clases y asistencias), Gestión (Cuotas y cobros, Material y ventas, Informes) y Equipo (Sedes y personal, Configuración). Se mantiene el lenguaje visual claro de gymindex. No se crean pantallas sin funcionalidad ni destinos duplicados para planes, asistencias, inventario o ventas. Los grados permanecen en la ficha de alumno.
 
 Escritorio y móvil comparten orden, traducciones ES/EN/PT y permisos comprobados en servidor. El menú móvil completo mantiene los accesos inferiores habituales, la sección activa y el cierre accesible. Reconocimiento facial pasa a Configuración; continúa desactivado y accesible desde las clases.
 
-Corregidos el desbordamiento del resumen con una tabla en portugués y el retorno de foco al cerrar el menú en WebKit. Sin cambios de base de datos, dependencias, precios ni cuentas del propietario. Publicación autorizada expresamente junto con la cabecera pública. Comprobados nueve escenarios distintos de navegación en Chrome y WebKit y cuatro de regresión del alta, con datos sintéticos. El escenario de interacción de WebKit pasó tres repeticiones tras corregir la sincronización de la prueba. Lint, tipos, compilación y 17 pruebas unitarias correctos. Evidencias y limitaciones en HANDOFF_LATEST.md.
+Corregidos el desbordamiento del resumen con una tabla en portugués y el retorno de foco al cerrar el menú en WebKit. Sin cambios de base de datos, dependencias, precios ni cuentas del propietario. Publicado 8cd5625, despliegue dpl_EjzxqKrUxKFDiBiP6JgtCtYzam7T confirmado Ready en gymindex.app y www.gymindex.app. Nueve pruebas de navegación aprobadas sobre la compilación local y otras nueve sobre el dominio, con Chrome, móvil y WebKit, usando datos sintéticos. Se conservan los cuatro recorridos del alta verificados en la entrega anterior. Lint, tipos, compilación y 17 pruebas unitarias correctos. Comprobados HTTPS, redirecciones, caché privada y ausencia de credenciales privilegiadas en los doce archivos JavaScript públicos examinados. Evidencias y limitaciones en HANDOFF_LATEST.md.
 
 ## Alta de equipos y sedes
 
