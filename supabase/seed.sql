@@ -1,0 +1,2 @@
+-- Intentionally empty. Auth fixtures are provisioned only by the isolated test runner.
+-- Do not import customer records into this development database.

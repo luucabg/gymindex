@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
+import {privateCopy} from "@/content/private-app";
 import { Brand } from "./brand";
 import type { Locale, SiteCopy } from "@/content/public-site";
 
@@ -28,8 +29,9 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: SiteCopy }) {
       <Link className="brand-link" href={`/${locale}`} aria-label="gymindex"><Brand /></Link>
       <nav className={`main-nav${open ? " is-open" : ""}`} id="main-nav" aria-label={t.labels.navigation}>
         {t.nav.map((label, index) => <a key={label} href={`#${anchors[index]}`} onClick={() => setOpen(false)}>{label}</a>)}
+        <Link className="mobile-login" href={`/${locale}/login`}>{privateCopy[locale].login}</Link>
       </nav>
-      <div className="header-actions">
+      <div className="header-actions"><Link href={`/${locale}/login`} className="language-link header-login">{privateCopy[locale].login}</Link>
         <details className="language-menu" ref={languageMenu} onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) event.currentTarget.open = false; }}>
           <summary className="language-link" aria-label={t.language}>{locale.toUpperCase()}<ChevronDown size={13} aria-hidden="true"/></summary>
           <nav aria-label={t.language}>{languages.map(language => <Link key={language.code} href={`/${language.code}`} scroll={false} hrefLang={language.code} lang={language.code} aria-current={locale === language.code ? "page" : undefined} onClick={() => { if (languageMenu.current) languageMenu.current.open = false; setOpen(false); }}>{language.name}</Link>)}</nav>

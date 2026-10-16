@@ -1,3 +1,9 @@
+# Estado de implementación V2
+
+La aplicación privada utiliza Next.js, Supabase Auth SSR y PostgreSQL con RLS. El código operativo está en `src/modules`, `src/components/private`, `src/lib` y once migraciones de `supabase/migrations`. `PRIVATE_APP_DECISIONS.md` describe el aislamiento, los trabajos, el almacenamiento, Connect v1 y los límites actuales. `HANDOFF_LATEST.md` distingue lo ejecutado de las integraciones pendientes.
+
+Los adaptadores de R2, Resend y Stripe están escritos, pero no se han verificado contra sus servicios. Auth alojado tampoco se ha conectado a la aplicación. No hay motor facial real ni despliegue. La arquitectura inicial se conserva a continuación como contexto; no acredita implementación de sus propuestas.
+
 # Arquitectura inicial propuesta
 
 Esta es una propuesta de implementación, no infraestructura ya existente.

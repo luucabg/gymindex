@@ -65,14 +65,17 @@ Las referencias técnicas oficiales están en `docs/SOURCES.md`.
 
 ## Comandos
 
-Página pública local Next.js/TypeScript. Node.js 24, dependencias fijadas en package-lock.json.
+Aplicación Next.js/TypeScript con web pública y rutas privadas conectadas a Supabase. Node.js 24, dependencias fijadas en package-lock.json.
 
 - `npm ci`: instalar dependencias reproducibles.
 - `npm run dev`: desarrollo en http://127.0.0.1:3000.
 - `npm run build` y `npm start`: compilación y servidor de producción.
 - `npm run lint`: ESLint.
 - `npm run typecheck`: tipos de rutas y TypeScript.
-- `npm test`: precios y traducciones.
+- `npm test`: utilidades, precios, redirecciones, archivos, correo y firmas.
+- `npm run test:db`: migraciones, RLS e integridad en PostgreSQL/PGlite. No sustituye Supabase Auth.
+- `npm run test:private`: suite real de Auth y paneles. Bloqueada si no se configura explícitamente el entorno dev.
+- `npm run db:types`: tipos generados de migraciones.
 - `npm run test:e2e`: Playwright en Chrome, escritorio y emulación móvil.
 
 Alcance vigente ampliado expresamente el 16 de octubre de 2026: conservar la página pública y construir la aplicación privada persistente según los documentos V2. Se autoriza el repositorio privado indicado y los recursos de desarrollo concretos de `docs/ACCOUNTS_SETUP.local.md`, que nunca se versiona. Sin publicación, contratación, activación de facturación, Stripe live ni datos reales. Aimos queda fuera de alcance. Seguir los hitos disponibles, documentar bloqueos por servicio y dejar `docs/HANDOFF_LATEST.md`.

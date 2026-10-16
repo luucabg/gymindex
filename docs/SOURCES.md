@@ -34,3 +34,21 @@ como obligatoria la lista completa de requisitos enterprise comentada previament
 - Motion, useScroll y accesibilidad: https://motion.dev/docs/react-use-scroll y https://motion.dev/docs/react-accessibility
 - Referencia visual pública de 21st.dev: https://cdn.21st.dev/bundled/1081.html?theme=light
 - Aviso pendiente de herramientas de desarrollo: https://github.com/advisories/GHSA-vfj7-8cjw-p6xm
+
+
+## Implementación privada, 16 de octubre de 2026
+
+Consultas de documentación oficial mediante Context7, contrastadas con los tipos de las versiones instaladas:
+
+- [Supabase SSR](https://supabase.com/docs/guides/auth/server-side/nextjs): cookies y validación de identidad.
+- [Supabase Auth](https://supabase.com/docs/guides/auth/debugging/error-codes): códigos de error de envío y protección frente a enumeración de usuarios.
+- [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security): aislamiento y funciones.
+- [Supabase CLI](https://supabase.com/docs/reference/cli/supabase-db-push): migraciones, vinculación y ensayo previo.
+- [PGlite](https://pglite.dev/docs/): PostgreSQL embebido para pruebas locales; no sustituye Auth.
+- [Stripe controller properties](https://docs.stripe.com/connect/migrate-to-controller-properties): Accounts v1, Dashboard y responsabilidades.
+- [Stripe Invoice Payments](https://docs.stripe.com/api/invoice-payment/retrieve): pagos asociados a facturas en la API actual.
+- [Stripe Node](https://github.com/stripe/stripe-node): SDK 23.0.0, firma y opciones por petición. Los tipos instalados usan `allowed_payment_method_types` en Checkout y `accounts.retrieve(null)`.
+- [Resend](https://resend.com/docs/api-reference/emails/send-email): API de envío y clave de idempotencia.
+- [Next.js headers](https://nextjs.org/docs/app/api-reference/config/next-config-js/headers): cabeceras de seguridad.
+
+Estas referencias describen APIs. No prueban una conexión realizada ni autorizan costes, datos reales o despliegue.

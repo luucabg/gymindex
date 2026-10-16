@@ -1,98 +1,59 @@
-# Estado del proyecto
+# Estado actual de gymindex
 
 Actualizado: 16 de octubre de 2026.
 
-## Hechos observados
+## Alcance vigente
 
-- Carpeta local inspeccionada y editable: `C:\Users\skr\Desktop\gymindex app`.
-- Documentación inicial conservada. Existe una página pública Next.js/TypeScript; no existe todavía una aplicación privada de gestión.
-- Entorno comprobado: Node.js 24.19.0, npm 11.17.0, Git y Docker disponibles. No se ha iniciado una base de datos ni se ha conectado ningún proveedor.
-- Dependencias fijadas mediante package-lock.json: Next.js 16.4.2, React 19.3.1, Motion 14.3.0 y TypeScript 5.9.3. ESLint y Playwright están configurados.
-- La carpeta no era un repositorio Git al empezar. No se ha creado un commit ni un despliegue.
+El propietario amplió expresamente el trabajo a la aplicación privada y a recursos de desarrollo. Se conservan web pública, marca gymindex, ES/EN/PT, siete días de prueba y precios: 49 EUR/mes primera sede, 29 adicionales; 490 y 290 EUR/año. El límite es de 500 alumnos activos por sede.
 
-## Alcance confirmado
+No hay autorización de publicación, facturación, Stripe live, gasto ni datos reales. Los documentos V2 sustituyen la anterior limitación a la landing.
 
-El producto sigue siendo un SaaS para alumnos, cuotas, clases, asistencia por foto e inventario. Caso inicial: Felipe, Mislata y Cork. Debe admitir otras organizaciones y disciplinas.
+## Implementado y límites
 
-La petición vigente limita esta entrega a la página pública, explicativa, animada y adaptable a móvil. Primero frontend. Destino previsto por el propietario: Vercel, Supabase y Cloudflare R2, sin conexión ni contratación en esta entrega.
+- Repositorio privado luucabg/gymindex creado. Navegador y GitHub CLI verificados como luucabg. Primera base subida: 5b1d8dd. Secretos, archivos locales y artefactos excluidos.
+- Aplicación privada Next.js/TypeScript con Supabase Auth SSR y once migraciones. Onboarding por pasos con guardar y salir, invitaciones ligadas al correo, roles y ámbito por sede, administrador de plataforma con MFA, alumnos, clases y asistencia.
+- Cuotas, pagos manuales, devoluciones y anulación con historial. Agregación de saldos antes de paginar. Inventario con variantes, reservas, pago, entrega, retorno de material y traslados. Informes y CSV acotado.
+- Archivos privados con validación de bytes y copia WebP inmutable. Adaptadores local y R2, limpieza de caducados y outbox de correo con reintentos.
+- Código Stripe exclusivamente sandbox: identidad de cuenta, Connect v1, checkout SaaS y de alumnos, portal, cancelación, reembolso, webhook firmado y conciliación duradera. No se ha ejecutado contra Stripe.
+- Preparación facial con permisos, cola y revisión humana. Las pruebas usan candidatos sintéticos y no procesan caras. Motor real desactivado y todavía sin validar.
+- La web pública mantiene su demo ilustrativa. Se añade acceso a login y registro desde la oferta de prueba.
 
-## Entrega del 16 de octubre de 2026
+Estos módulos usan consultas y escrituras reales de Supabase en el código. No están conectados a una base de datos de ejecución en esta entrega. Las pruebas PostgreSQL/PGlite ejecutan las migraciones con un esquema Auth de fixtures y no sustituyen el recorrido integrado.
 
-- Rutas `/es`, `/en` y `/pt`, metadatos y redirección inicial a español.
-- Portada con fotografía ilustrativa de adultos ficticios, una agenda de altura fija y titular con palabras alternas.
-- Demo local: alumnos, búsqueda por nombre, cambio de sede, clases, selección de asistentes y estado de cuotas. Incluye asistencias acumuladas, grados y fechas de pago y renovación. Sin persistencia ni llamadas externas.
-- Demostración de revisión de asistencia por foto, con coincidencias predefinidas. No realiza reconocimiento facial.
-- Explicación por disciplinas, inventario ilustrativo, calculadora de precios, preguntas frecuentes y menú móvil.
-- Fuente Manrope servida localmente, imagen WebP optimizada, preferencia de movimiento reducido y controles de teclado.
-- Documentos nuevos: PRODUCT.md, DESIGN.md, docs/PUBLIC_SITE_DESIGN.md, docs/PUBLIC_SITE_QA.md y docs/ASSETS.md.
+## Recursos y bloqueos observados
 
-## Revisión solicitada por el propietario
-
-El propietario pidió reforzar el reconocimiento facial y orientar la página a venta, sin avisos públicos de desarrollo. La página explica foto de grupo, revisión y asistencia vinculada a clase, fecha y hora. Se han eliminado el segundo panel interactivo y las notas públicas de provisionalidad. Se conserva una demostración identificada como DEMO y un ejemplo de clase con coincidencias predefinidas; no se ha implementado ni activado reconocimiento real.
-
-Se amplían las disciplinas y se relaciona el historial de asistencia con la valoración de grados por el profesor. Los importes propuestos no cambian. La presentación comercial no confirma condiciones de contratación ni autoriza publicación.
-
-## Captura y precios, revisión 3
-
-Se integra la imagen aportada por el propietario en la demostración de asistencia. La interacción muestra manos y móvil en horizontal, captura, barrido y seis nombres inventados. Un estado de cuota pendiente ilustra la consulta de pagos, sin atribuir esos datos a las personas de la imagen. Se retira el control visible del titular. Los precios usan cifras rodantes y un anual verde con ahorro del 16,7 % y su importe según sedes. Se mantienen los importes anteriores y no se conecta ningún servicio.
-
-## Decisiones y propuestas
-
-Revisión 4: el propietario fija la escritura de marca como `gymindex`. Se incorpora portugués europeo, incluidos menús, demostraciones, precios y metadatos. El selector de idioma desactiva el desplazamiento automático de la navegación: se reproduce y corrige el salto desde la portada hasta casi 5.000 píxeles de desplazamiento.
-
-La página anuncia 7 días gratis en portada, precios y cierre. Esta es la oferta elegida para el frontend; todavía no hay registro, activación de prueba, tarjeta ni contratación. No se añaden promesas sobre condiciones de cobro no acordadas. Se recorta texto repetido, se alinean las dos líneas del titular, se amplía la mención al reconocimiento facial y su icono, y las cifras de precios cambian en 220 ms.
-
-| Decisión | Estado y motivo |
+| Recurso | Estado |
 | --- | --- |
-| gymindex | Nombre provisional. Marca y dominio sin confirmar. |
-| Next.js y TypeScript | Implementados para la página pública; compatibles con el destino Vercel indicado. |
-| Supabase y R2 | Previstas, sin SDK, credenciales, acceso ni recursos creados. |
-| Stripe y Rekognition | Candidatos previos, no elegidos ni configurados para producción. |
-| Datos de las demos | Sintéticos, en memoria del navegador, se reinician al recargar. |
-| Precios | Propuesta visual: 49 EUR/mes primera sede, 29 EUR/mes adicional; 490 y 290 EUR/año respectivamente. 500 alumnos activos por sede. Impuestos y proveedor de pagos aparte. Sin contratación. |
-| Prueba gratuita | Oferta de 7 días incorporada por petición del propietario. Activación y condiciones operativas pendientes de implementar con el registro. |
-| Reconocimiento facial | Central en el alcance futuro; no activado. Precisión, costes y habilitación pendientes. |
-| SEO | Noindex durante la revisión local. Cambiar al preparar una publicación con dominio y contenido confirmados. |
+| GitHub | Privado, creado y con primer push verificado. Los commits de aplicación se registran en Git. |
+| Supabase | Organización Free gymindex y gymindex-dev creados, Frankfurt y Healthy. No se han aplicado migraciones ni configurado claves locales. |
+| Docker | Instalado, sin daemon operativo. Fallo de socket sailor-ingest.sock; no se ha borrado configuración ni restablecido el entorno. |
+| R2 | La activación pide una suscripción de facturación. No se activó ni se creó bucket. |
+| Resend | Identidad comprobada, formulario de clave de envío preparado. Falta intervención del titular y prueba de entrega. |
+| Stripe | Falta crear la cuenta independiente gymindex y sandbox por el titular. No se han utilizado claves, productos ni configuraciones de Aimos. |
+| Vercel | Cuenta y plan Hobby comprobados. Sin importación ni despliegue. |
 
-## Comprobaciones ejecutadas
+Las identidades exactas y referencias de recursos permanecen en docs/RESOURCE_MAP.local.md, fuera de Git. `.env.services.local` contiene campos pendientes; nunca se muestran valores secretos.
 
-- `npm run lint`: correcto.
-- `npm run typecheck`: correcto.
-- `npm test`: 2 pruebas correctas.
-- `npm run test:e2e`: 14 recorridos correctos, escritorio y emulación móvil. Repetidos los 2 de cambio de idioma tras ajustar el enfoque por teclado en la prueba.
-- `npm run build`: compilación de producción correcta; rutas ES/EN/PT pregeneradas.
-- `npm start -- --port 3001`: servidor de producción iniciado correctamente para verificación.
-- Inspección real con Playwright CLI en 1440, 1280, 768 y 390 px; teclado, filtros, estados vacíos, selección, precios y movimiento reducido.
-- Axe: correcciones de contraste y foco; sin infracciones detectadas en los estados finales comprobados. El alcance exacto y límites están en docs/PUBLIC_SITE_QA.md.
-- `npm audit --omit=dev`: cero vulnerabilidades. Auditoría completa: cinco entradas altas de una cadena de desarrollo sin parche compatible disponible; documentadas en PUBLIC_SITE_QA.md.
+## Verificación ejecutada
 
-## Estado por fase
+- `npm run lint`: PASS, sin errores tras la revisión final.
+- `npm run typecheck`: correcto con todos los módulos privados y la suite de integración preparada.
+- `npm test`: PASS, 9 pruebas correctas, incluido el tratamiento de errores de envío de Auth sin revelar cuentas existentes.
+- `npm run test:db`: PASS, 10 pruebas correctas en PostgreSQL/PGlite. Aislamiento, roles, sesión, prueba caducada, invitaciones, MFA lógico, archivos, saldos, devoluciones, inventario, cola facial y eventos Stripe. Dos cuentas conectadas sintéticas prueban aislamiento de facturas y devoluciones, duplicados y rechazo de intentos caducados; no son cuentas creadas en Stripe.
+- `npm run test:e2e`: 20 pruebas correctas en escritorio y móvil. Incluye 14 de la web pública y seis de acceso sin sesión, enlace caducado, idioma y APIs cerradas.
+- `npm run build`: PASS tras las correcciones finales, incluida la comprobación TypeScript.
+- `npm run db:types`: PASS, tipos regenerados desde las once migraciones.
+- HTTP local `/es/login`: 200 con CSP, DENY, nosniff y no-referrer comprobados.
+- Inspección visual real del acceso en escritorio y del registro portugués en 390 px. Sin desbordamiento observado.
+- Corrección y regresión: añadir login produjo un desbordamiento a 320 px. Se trasladó el acceso al menú compacto y se repitió la suite completa, con resultado correcto.
+- `npm run test:private`: BLOCKED. El comando se ejecutó y la comprobación previa lo detuvo por ausencia de configuración y habilitación explícita de desarrollo. Ningún recorrido de esa suite llegó a ejecutarse.
 
-| Fase | Estado |
-| --- | --- |
-| Entrega previa: página pública | Implementada, con los cambios de contenido e interacción solicitados. Verificada localmente. |
-| 0: base y demo de gestión | Parcial: base técnica y controles listos. Área privada, esquema y migraciones pendientes. |
-| 1: persistencia y acceso | No iniciada. |
-| 2: prueba facial | No iniciada. La simulación pública no valida viabilidad. |
-| 3: cuotas y cobros | No iniciada. |
-| 4: inventario e informes | No iniciada. |
-| 5: piloto operativo | No iniciado. |
-| 6: segundo cliente | No iniciado. |
+`npm audit --omit=dev`: PASS, cero vulnerabilidades. `npm audit`: WARN, cinco avisos altos en la cadena de herramientas ESLint de Next.js, originados por braces. La corrección automática ofrecida retrocede eslint-config-next a 14.2.35; no se ha aplicado a Next.js 16.4.2. No se afirma que el árbol completo esté libre de avisos.
 
-## Pendientes y momento en que bloquean
+## Decisiones y siguiente paso
 
-| Dato | Cuándo hace falta |
-| --- | --- |
-| Marca, dominio y titularidad | Antes de publicar y contratar. |
-| Precio definitivo y condiciones | Antes de ofrecer contratación. |
-| Titulares jurídicos de Mislata y Cork | Antes de organizaciones y cobros reales. |
-| Exportaciones y acceso a aplicaciones anteriores | Antes de la importación. |
-| Cuotas, vencimientos e impagos reales | Antes de configuración comercial real. |
-| Evaluación y habilitación del tratamiento facial | Antes de fotos reales, prueba técnica y activación. |
-| Fotos autorizadas y volumen por clase | Para validar precisión, latencia y coste. |
-| Menores y tutores | Antes de incluirlos en el piloto. |
-| Presupuesto y servicios autorizados | Antes de contratar o desplegar. |
+`PRIVATE_APP_DECISIONS.md` recoge las decisiones reversibles y su motivo. `PERMISSIONS.md` describe el reparto de permisos. `HANDOFF_LATEST.md` contiene comandos y pasos humanos mínimos.
 
-## Siguiente acción
+El siguiente paso bloqueado es guardar las claves del proyecto gymindex-dev y disponer de un entorno Supabase operativo para migrar y ejecutar la suite privada. Después deben verificarse Auth, correo, archivos, dos cuentas Connect de prueba y los paneles con sesiones reales. La creación del administrador humano requiere elegir su UUID verificado y completar MFA.
 
-Revisar la página pública con el propietario. Después continuar la base del área privada por fases, con autenticación, aislamiento y persistencia verificables. La entrega actual no valida RLS, pagos, inventario real ni reconocimiento facial.
+Los hitos A, B, C y D no están cerrados. No hay piloto con clientes, reconocimiento real, pagos externos comprobados, concurrencia multiconexión ni recuperación de copias ensayada. No se ha desplegado la aplicación.

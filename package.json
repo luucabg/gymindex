@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24 <25" },
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
@@ -11,22 +13,41 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:db": "node --experimental-strip-types --test --test-concurrency=1 tests/db/*.test.ts",
+    "db:types": "node --experimental-strip-types scripts/generate-types.mjs",
+    "setup:env": "node scripts/setup-env.mjs",
+    "setup:stripe": "node --experimental-strip-types scripts/setup-stripe.mjs",
+    "worker:email": "node --experimental-strip-types scripts/work-email.mjs",
+    "worker:stripe": "node --experimental-strip-types scripts/work-stripe.mjs",
+    "files:cleanup": "node --experimental-strip-types scripts/cleanup-files.mjs",
+    "supabase:start": "supabase start",
+    "supabase:stop": "supabase stop",
+    "test:private": "playwright test --config playwright.private.config.ts",
+    "check:staged": "node scripts/check-staged.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1152.0",
+    "@aws-sdk/s3-request-presigner": "3.1152.0",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.118.0",
+    "lucide-react": "1.57.0",
+    "motion": "14.3.0",
     "next": "16.4.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "motion": "14.3.0",
-    "lucide-react": "1.57.0"
+    "sharp": "0.35.5",
+    "stripe": "23.0.0"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
+    "@electric-sql/pglite": "0.5.10",
+    "@playwright/test": "1.64.1",
     "@types/node": "24.19.2",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "eslint": "10.12.0",
     "eslint-config-next": "16.4.2",
-    "@playwright/test": "1.64.1"
+    "supabase": "2.121.0",
+    "typescript": "5.9.3"
   }
 }

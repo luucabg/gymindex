@@ -1,10 +1,12 @@
 # gymindex
 
-**Estado:** página pública local implementada; aplicación de gestión pendiente.
+**Estado:** web pública conservada y aplicación privada implementada en código. Integración con servicios y pruebas autenticadas pendientes.
 **Fecha:** 16 de octubre de 2026.
-**Nombre:** provisional; dominio y marca no confirmados.
+**Marca:** gymindex. Dominio pendiente de confirmar.
 
-## Qué se va a construir
+Consulta [HANDOFF_LATEST](docs/HANDOFF_LATEST.md) para el arranque privado, pruebas, recursos comprobados y bloqueos. El encargo vigente amplía expresamente el alcance a la aplicación real.
+
+## Producto
 
 Un SaaS de gestión para gimnasios, academias de artes marciales y centros deportivos:
 alumnos, cuotas y cobros, clases, asistencias, reconocimiento facial por foto de grupo,
@@ -35,7 +37,7 @@ será exclusivo de Barão ni de BJJ.
 
 ## Arranque local
 
-Requiere Node.js 24 y npm. Versiones fijadas en package-lock.json. No hacen falta cuentas ni variables de entorno para esta página.
+Requiere Node.js 24 y npm. Versiones fijadas en package-lock.json. La web pública funciona sin cuentas ni variables de entorno. Para el área privada, seguir `docs/HANDOFF_LATEST.md`.
 
 ```powershell
 npm ci
@@ -51,14 +53,16 @@ Abrir http://127.0.0.1:3000/es, http://127.0.0.1:3000/en o http://127.0.0.1:3000
 | `npm start` | Servidor de la compilación. |
 | `npm run lint` | Revisión estática. |
 | `npm run typecheck` | Generación de tipos de rutas y comprobación TypeScript. |
-| `npm test` | Pruebas de precios y traducciones. |
+| `npm test` | Precios, traducciones, redirecciones, dinero, correo, archivos y firmas. |
+| `npm run test:db` | Migraciones, permisos y transacciones en PostgreSQL/PGlite. |
+| `npm run test:private` | Recorridos privados con Supabase configurado. Pendiente de ejecución. |
 | `npm run test:e2e` | Recorridos de escritorio y móvil con Playwright. |
 
 Las pruebas de navegador usan Google Chrome instalado. La configuración puede adaptarse al Chromium de Playwright en CI. El servidor de pruebas se inicia automáticamente si no existe uno local.
 
-La entrega incluye página pública ES/EN/PT, demos de alumnos y clases, revisión fotográfica simulada, calculadora de precios y preguntas frecuentes. Anuncia una prueba de 7 días, pendiente de activar con el registro. Los cambios de las demos se pierden al recargar. No existe contratación, captura de contactos ni reconocimiento facial real.
+La página pública incluye ES/EN/PT, demos de alumnos y clases, revisión fotográfica simulada, calculadora de precios y preguntas frecuentes. Los cambios de las demos se pierden al recargar. El área privada implementa una prueba de siete días autorizada en servidor, distinta de esas demos. Su conexión con Supabase está pendiente; no hay reconocimiento facial real habilitado.
 
-El siguiente paso es revisar esta página con el propietario antes de construir el área privada. Vercel, Supabase y Cloudflare R2 siguen siendo el destino previsto, sin servicios conectados. La página está en `noindex` durante la revisión; antes de publicación habrá que confirmar dominio, marca, condiciones, metadatos e indexación.
+El alcance vigente incluye el área privada. Supabase dev ya está creado; faltan claves y migraciones para ejecutar los recorridos autenticados. Vercel y R2 son los destinos previstos, sin despliegue ni activación de facturación. La página conserva `noindex` durante el desarrollo. Publicar requiere autorización expresa, dominio y condiciones confirmados.
 
 Diseño: `DESIGN.md`. Referencias: `docs/PUBLIC_SITE_DESIGN.md`. Evidencia y límites: `docs/PUBLIC_SITE_QA.md`. Activos: `docs/ASSETS.md`.
 

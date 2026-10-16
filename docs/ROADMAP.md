@@ -1,6 +1,25 @@
+# Roadmap vigente V2
+
+Actualizado: 16 de octubre de 2026. Esta tabla sustituye el alcance anterior limitado a la landing. El desglose inicial se conserva debajo como referencia; sus fases no se consideran completadas por tener pantallas o pruebas aisladas.
+
+| Hito | Estado comprobado | Salida pendiente |
+| --- | --- | --- |
+| 0. GitHub | Repositorio privado creado, identidad verificada y primera base subida. | Commits de desarrollo y verificación final en HANDOFF. |
+| A. Acceso y academia | Código SSR, onboarding, invitaciones, permisos, MFA, alumnos, clases y asistencia. RLS probado en PGlite. | Conectar Auth y migraciones a Supabase; ejecutar suite privada con sesiones reales. |
+| B. Archivos y correo | Adaptadores local/R2, validación de imagen y outbox con reintentos. Pruebas locales ejecutadas. | R2 requiere facturación no autorizada. Resend, SMTP y entrega pendientes de credencial y comprobación. |
+| C. Cobros | Registros manuales y devoluciones probados en SQL. Código de Stripe sandbox, Connect, checkout, portal y eventos. | Cuenta independiente, claves y dos academias conectadas de prueba. Sin operaciones externas ejecutadas. |
+| D. Reconocimiento | Cola, permisos, revisión y asistencia probados con coincidencias sintéticas. | Motor real, referencias, consentimiento y evaluación técnica. Desactivado. |
+| Inventario e informes | Reservas, pagos, entregas, devoluciones, traslado e informes persistentes en código. Integridad SQL probada. | Concurrencia multiconexión y recorrido autenticado. Caducidad automática de reservas. |
+| Vercel | Cuenta y plan identificados. Compilación local preparada. | Autorización de publicación y plan adecuado. Sin despliegue. |
+| Revisión final | Lint, tipos, unidades, PostgreSQL y navegador público/sin sesión. | Paneles con sesión real, proveedores, correo y recuperación de copias. |
+
+No se marcan A, B, C o D como terminados. Los bloqueos, pasos concretos y resultados están en `HANDOFF_LATEST.md` y `PROJECT_STATUS.md`.
+
+## Desglose inicial conservado
+
 # Plan de desarrollo
 
-El 16 de octubre de 2026 el propietario priorizó la página pública antes del área privada. La fase 0 queda parcial; las fases siguientes no se han iniciado.
+La planificación inicial priorizaba la página pública. Su estado histórico se conserva aquí; la tabla V2 anterior describe el alcance y avance actuales.
 
 ## Entrega previa: página pública
 
@@ -13,7 +32,7 @@ El 16 de octubre de 2026 el propietario priorizó la página pública antes del 
 - [x] Aplicar la revisión del propietario: asistencia facial destacada, grados, cuotas y renovaciones, más disciplinas, un solo panel estable y animaciones de titular y precios.
 - [x] Incorporar fotografía aportada, animación de captura y escaneo, cuotas de ejemplo y ahorro anual destacado; retirar el control del titular.
 - [x] Recortar texto redundante, anunciar 7 días gratis, ajustar titular y velocidad de precios, traducir a portugués y corregir el salto al cambiar idioma. Marca en minúsculas.
-- [ ] Decisión del propietario sobre la siguiente entrega.
+- [x] El propietario amplía el alcance a la aplicación privada mediante los documentos V2.
 
 ## Fase 0 · base del proyecto y demo local
 
