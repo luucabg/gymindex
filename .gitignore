@@ -1,0 +1,67 @@
+# Dependencias, build y pruebas
+node_modules/
+.next/
+out/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# Secretos y configuraciones locales
+.local/
+docs/ACCOUNTS_SETUP.local.md
+docs/RESOURCE_MAP.local.md
+*.local.md
+*.local.json
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+.vercel/
+.wrangler/
+.supabase/
+supabase/.temp/
+supabase/.branches/
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Datos privados y copias: solo datos sintéticos versionados en rutas revisadas
+.local-data/
+.private/
+uploads/
+backups/
+private-exports/
+*.dump
+*.backup
+*.sqlite
+*.sqlite3
+*.db
+*.zip
+*.7z
+
+# Sistema/editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+
+# Mantener versionados AGENTS.md, CLAUDE.md, docs, migraciones y lockfile.
+# Gitignore no protege archivos ya versionados: revisar git diff y git status.
+
+# Evidencia visual y estado local de herramientas
+.design-research/
+.playwright-cli/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/state/
+*.log
+.impeccable/live/

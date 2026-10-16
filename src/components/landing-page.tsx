@@ -1,0 +1,56 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Check, CircleDollarSign, GraduationCap, Play, ScanFace, ShieldCheck, Shirt, Users } from "lucide-react";
+import { copy, type Locale } from "@/content/public-site";
+import { SiteHeader } from "./site-header";
+import { Brand } from "./brand";
+import { ProductPreview } from "./product-preview";
+import { HeroHeadline } from "./hero-headline";
+import { PhotoDemo } from "./photo-demo";
+import { AcademyTabs } from "./academy-tabs";
+import { Pricing } from "./pricing";
+
+export function LandingPage({ locale }: { locale: Locale }) {
+  const t = copy[locale];
+  const featureIcons = [Users, GraduationCap, CircleDollarSign];
+  return <>
+    <a className="skip-link" href="#main">{t.skip}</a>
+    <SiteHeader locale={locale} t={t}/>
+    <main id="main">
+      <section className="hero section-width" aria-labelledby="hero-title">
+        <div className="hero-copy"><p className="hero-eyebrow"><ScanFace size={28} aria-hidden="true"/><span>{t.eyebrow}</span></p><HeroHeadline locale={locale}/><p>{t.intro}</p><div className="hero-actions"><a className="button button-blue" href="#asistencia">{t.primary}<span className="button-square" aria-hidden="true"><PlusMark/></span></a><a href="#producto" className="button button-text"><Play size={15} fill="currentColor"/>{t.secondary}</a></div><a className="hero-trial" href="#planes">{t.trial}</a></div>
+        <div className="hero-showcase">
+          <div className="hero-photo"><Image src="/images/academy-team.webp" alt={t.photoAlt} fill sizes="(max-width: 800px) 100vw, 36vw" loading="eager" fetchPriority="high"/><div className="hero-photo-copy"><span className="photo-line"/><strong>{t.photoCaption}<br/>{t.photoSub}</strong></div></div>
+          <div className="hero-product" id="producto"><h2 className="sr-only">{t.preview}</h2><div className="hero-product-grid" aria-hidden="true"/><ProductPreview locale={locale}/></div>
+        </div>
+        <div className="discipline-strip"><div>{t.disciplines.map((discipline) => <span key={discipline}>{discipline}</span>)}</div></div>
+      </section>
+
+      <section className="product-section section-width" aria-labelledby="product-title">
+        <div className="split-heading"><h2 id="product-title">{t.productTitle[0]}<br/><span>{t.productTitle[1]}</span></h2></div>
+
+        <div className="feature-explanations">{t.features.map((feature, index) => { const Icon = featureIcons[index]; return <article key={feature.title}><Icon size={23} strokeWidth={1.5}/><h3>{feature.title}</h3><p>{feature.text}</p></article>; })}</div>
+      </section>
+
+      <section className="recognition-section" id="asistencia" aria-labelledby="recognition-title"><div className="section-width recognition-layout">
+        <div className="recognition-copy"><p className="section-eyebrow">{t.recognition.eyebrow}</p><h2 id="recognition-title">{t.recognition.title[0]}<br/><span>{t.recognition.title[1]}</span></h2><p>{t.recognition.body}</p><ol className="recognition-steps">{t.recognition.steps.map((step, index) => <li key={step}><span className="step-number">{index + 1}</span><div><h3>{step}</h3><p>{t.recognition.captions[index]}</p></div></li>)}</ol><p className="recognition-note"><ShieldCheck size={18}/>{t.recognition.note}</p></div>
+        <PhotoDemo locale={locale}/>
+      </div></section>
+
+      <section className="academy-section section-width" id="academias" aria-labelledby="academy-title"><div className="split-heading"><h2 id="academy-title">{t.academy.title[0]}<br/><span>{t.academy.title[1]}</span></h2></div><AcademyTabs locale={locale}/></section>
+
+      <section className="inventory-section section-width" aria-labelledby="inventory-title"><div className="inventory-art" aria-label={t.labels.inventory}><div className="inventory-product"><div className="gi-icon"><Shirt size={60} strokeWidth={1}/></div><div><h3>{t.inventory.product}</h3><p>{t.inventory.variant}</p><div className="size-options" aria-hidden="true"><span>A1</span><span className="size-selected">A2</span><span>A3</span><span>A4</span></div><span className="stock-count"><span className="status-dot"/>{t.inventory.stock}<strong>8</strong></span><small>{t.inventory.unit}</small></div></div><div className="sale-receipt"><div><CircleDollarSign size={20}/><strong>{t.inventory.sale}</strong></div><span className="status-label status-good"><Check size={12}/>{t.inventory.paid}</span><p>{t.inventory.delivery}</p></div></div><div className="inventory-copy"><h2 id="inventory-title">{t.inventory.title}</h2><p>{t.inventory.body}</p><span className="inventory-rule"/></div></section>
+
+      <section className="pricing-section" id="planes" aria-labelledby="pricing-title"><div className="section-width"><div className="center-heading"><h2 id="pricing-title">{t.pricing.title[0]}<br/><span>{t.pricing.title[1]}</span></h2><p>{t.pricing.body}</p></div><Pricing locale={locale}/></div></section>
+
+      <section className="faq-section section-width" id="preguntas" aria-labelledby="faq-title"><h2 id="faq-title">{t.faqTitle}</h2><div className="faq-list">{t.faqs.map((faq, index) => <details key={faq.q} name="faq" open={index === 0}><summary>{faq.q}<span><PlusMark/></span></summary><p>{faq.a}</p></details>)}</div></section>
+
+      <section className="final-section section-width" aria-labelledby="final-title"><div className="final-copy"><h2 id="final-title">{t.final[0]}<br/><span>{t.final[1]}</span></h2><p>{t.finalBody}</p><a className="button button-light" href="#asistencia">{t.finalCta}<ScanFace size={18}/></a></div><div className="final-mats" aria-hidden="true"><span/><span/><span/><span/></div></section>
+    </main>
+    <footer className="site-footer section-width"><div className="footer-top"><Link href={`/${locale}`} aria-label="gymindex"><Brand/></Link><nav aria-label={t.labels.footer}>{t.nav.map((label, index) => <a key={label} href={`#${["producto", "academias", "planes", "preguntas"][index]}`}>{label}</a>)}</nav></div><div className="footer-bottom"><span>© 2026 {t.copyright}</span></div></footer>
+  </>;
+}
+
+function PlusMark() {
+  return <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg>;
+}

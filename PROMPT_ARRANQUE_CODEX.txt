@@ -1,0 +1,73 @@
+Continúa en C:\Users\skr\Desktop\gymindex app. No empieces otro proyecto.
+He añadido INSTRUCCIONES_ACTUALIZADAS.md y los documentos V2.
+
+AMPLÍO EXPRESAMENTE EL ALCANCE: quiero que configures tú los recursos de desarrollo
+indicados, construyas la aplicación privada real y avances por los hitos disponibles,
+con varias revisiones y pruebas. No quiero solo un plan ni que termines al hacer
+la primera pantalla. Conserva la landing, marca gymindex, idiomas ES/EN/PT y precios.
+
+EMPIEZA AHORA POR GITHUB. Quiero atender los avisos de aprobación del PC antes de
+irme. Lee primero AGENTS.md, INSTRUCCIONES_ACTUALIZADAS.md,
+docs/ACCOUNTS_SETUP.local.md y el paso 0 de docs/SERVICE_PROVISIONING_V2.md.
+Haz la comprobación local de seguridad necesaria y crea el repositorio PRIVADO
+`gymindex` en mi usuario `luucabg`. Verifica también qué identidad usa la CLI.
+No demores los permisos iniciales hasta después de programar.
+
+Las sesiones de proveedores ya están abiertas, pero verifica la identidad y el
+contexto antes de actuar. Usa únicamente las cuentas exactas del archivo local:
+Supabase vinculado a mi GitHub, Cloudflare R2, Resend, Stripe y Vercel.
+
+EN STRIPE: crea una cuenta de negocio/plataforma nueva e independiente para gymindex
+y su sandbox. NO TOQUES AIMOS, ni producción ni pruebas, ni copies sus ajustes,
+clientes, precios, datos legales, bancos, claves o webhooks. Crear una cuenta de
+Stripe no autoriza inventar una empresa jurídica ni activar cobros reales.
+
+No crees cuentas nuevas de login en los demás proveedores. Crea tú la organización
+Free/proyecto dev en Supabase y los recursos dedicados de R2/Resend permitidos.
+No borres ni reutilices proyectos ajenos si falta cuota. Vercel debe corresponder
+a la cuenta indicada y al plan adecuado; preparar no significa desplegar públicamente.
+
+ANTES DEL PRIMER COMMIT/PUSH: excluye docs/ACCOUNTS_SETUP.local.md,
+docs/RESOURCE_MAP.local.md, .local/, .env con secretos, dumps, fotos privadas,
+node_modules y .next. Revisa también lo ya rastreado. No subas claves ni muestres
+valores secretos. No cambies la configuración global de Git ni permisos del equipo.
+
+Después de GitHub, lee README y PROJECT_STATUS actuales, y aplica:
+- docs/IMPLEMENTATION_SPEC_V2.md
+- docs/ONBOARDING_UX_V2.md
+- docs/QA_AUTONOMOUS_V2.md
+- docs/SERVICE_PROVISIONING_V2.md
+
+Actualiza las instrucciones locales antiguas que limitaban el alcance a la landing
+o me obligaban a crear cada recurso manualmente, conservando todas las reglas de
+seguridad. Los documentos nuevos amplían el alcance; no autorizan saltarte las
+aprobaciones o políticas de la herramienta.
+
+Quiero mi panel de administrador, usuarios propios de cada academia, permisos
+servidor/RLS, alta e invitaciones sin contraseñas temporales, onboarding reanudable
+con preguntas útiles (equipo, alumnos aproximados, sedes, disciplinas), panel
+intuitivo y animaciones cuidadas y accesibles. Alumnos, clases y asistencias deben
+persistir de verdad. Continúa después con R2, cobros Stripe de prueba, preparación
+del reconocimiento facial e inventario según los hitos. Distingue suscripción a
+gymindex de cuotas de alumnos pagadas a la cuenta conectada de su academia.
+
+Toma decisiones reversibles por tu cuenta y documenta su motivo. No me consultes
+cada detalle de diseño. Prioriza recorridos completos y mantenibles sobre muchas
+pantallas incompletas. Revisa funcionalidad, seguridad y UX; corrige y vuelve a
+probar. No marques como terminado lo simulado o no probado.
+
+No contrates servicios, no actives facturación ni Stripe live, no hagas pagos reales,
+no publiques el SaaS y no proceses datos ni fotografías reales de alumnos. No
+compres dominios ni uses dominios de Aimos. Para pruebas de correo usa solo la
+cuenta del titular de Resend indicada o el correo local permitido.
+
+Si aparece MFA, consentimiento financiero, permisos amplios, falta de dominio o
+una credencial sin vía segura, deja bloqueada SOLO esa acción y sigue con trabajo
+independiente. No intentes sortear aprobaciones ni detener todo por ese bloqueo.
+No cambies configuraciones de seguridad para mantenerte ejecutando.
+
+Al terminar, deja commits seguros y docs/HANDOFF_LATEST.md con cómo arrancarlo,
+qué implementaste, pruebas ejecutadas y resultados, integraciones verificadas,
+bloqueos y pasos humanos mínimos. Actualiza PROJECT_STATUS y ROADMAP. No inventes
+pruebas, no prometas perfección ni afirmes que seguirás trabajando tras cerrar
+esta ejecución. Empieza por GitHub, no solo por explicarme lo que harías.

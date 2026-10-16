@@ -1,0 +1,34 @@
+# Activos de la página pública
+
+Fecha: 16 de octubre de 2026.
+
+## Fotografía ilustrativa
+
+- Archivo servido: `public/images/academy-team.webp`, 147572 bytes antes de optimización de Next.js.
+- Procedencia: imagen generada para este proyecto mediante imagegen, sin fotos de referencia ni personas reales aportadas.
+- Original conservado fuera del repositorio: `C:/Users/skr/.codex/generated_images/01a141d5-90e3-7262-9944-fd09c90a7a0a/exec-7b1de26a-65c4-48ee-a13b-14476e1c7457.png`.
+- Transformación: conversión a WebP con FFmpeg, calidad 85. Los encuadres se realizan mediante CSS; no se ha modificado el contenido fotográfico después de generarlo.
+- Uso: portada y ejemplo de revisión de asistencia. La imagen no representa clientes ni alumnos reales. Las coincidencias de nombres del ejemplo están predefinidas; no existe reconocimiento facial.
+
+Prompt original:
+
+> Create a high-end editorial sports photograph for a modern martial arts academy software website. Landscape aspect ratio 3:2. Authentic documentary photography, not a website mockup, no graphics and absolutely no text or logos. A candid moment just before Brazilian jiu-jitsu training in a bright contemporary dojo: five fictional adult athletes, mixed genders and diverse appearances, wearing clean off-white and deep cobalt blue gi uniforms with simple belts, sitting or kneeling together at the edge of a deep blue tatami, one coach standing to the left casually discussing the session. Natural relaxed expressions, team camaraderie, no fighting pose, accurate hands and anatomical proportions. Wide architectural framing, large high windows, white plaster walls and warm light oak paneling. Directional afternoon sunlight makes long soft shadows across blue mats. Colour story rich ultramarine blue, warm white cotton, pale oak, natural skin. Premium sports magazine aesthetic, tactile woven fabric, shot on 35mm lens, restrained film grain, realistic documentary lighting, elegant composition, subjects clustered in central and right area, no brand identifiers, no real people, no watermarks.
+
+## Tipografía e iconos
+
+- Manrope, obtenida mediante `next/font/google` y servida localmente por Next.js. Conservar la licencia incluida en la distribución de la fuente.
+- Lucide React para iconos de interfaz; versión y dependencia en package-lock.json.
+- Marca gymindex provisional en SVG, creada para esta entrega. No se ha realizado búsqueda de marca o dominio.
+
+## Referencias de composición
+
+Las seis capturas del propietario son referencias visuales. No se reutilizan sus imágenes, marcas, testimonios o código. La referencia pública Container Scroll Animation de 21st.dev orienta el movimiento de perspectiva; la implementación es original y no se ha recuperado código de pago.
+
+## Imagen aportada para la demostración de asistencia
+
+- Archivo original aportado expresamente por el propietario: `C:/Users/skr/Downloads/Six-Man Martial Arts Team Portrait.png`, 1672 por 941 píxeles.
+- El 16 de octubre de 2026 el propietario confirma que es una imagen generada con personas ficticias. Puede conservarse como activo sintético en el repositorio privado autorizado.
+- Archivo servido: `public/images/class-team.webp`, 120360 bytes. Conversión a WebP, calidad 88, sin recorte ni modificación de las personas.
+- Uso: únicamente el ejemplo de asistencia por foto; la fotografía de la portada se conserva.
+- Los nombres Lucas, Bruno, Álex, Diego, Hugo y Leo y sus estados de pago son datos inventados para explicar el producto. No identifican a las personas retratadas ni describen su situación económica.
+- Silueta de manos y teléfono: SVG original integrado en el componente. Captura y reconocimiento representados mediante una animación local; no se solicita cámara ni se procesa biometría.

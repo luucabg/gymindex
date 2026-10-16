@@ -1,0 +1,36 @@
+# Referencias y procedencia
+
+Los requisitos específicos proceden de la conversación del propietario. Las opciones
+de implementación y controles son propuestas de este paquete, no funciones vistas en
+las aplicaciones anteriores. No se ha utilizado su código ni bases de datos.
+
+Referencias técnicas oficiales consultadas el 16 de octubre de 2026. Consultar la
+versión aplicable antes de implementar; condiciones y APIs pueden cambiar.
+
+| Código | Fuente | Uso concreto en este paquete |
+| --- | --- | --- |
+| S1 | [OpenAI: AGENTS.md](https://developers.openai.com/codex/agent-configuration/agents-md) | Instrucciones por proyecto para Codex. |
+| S2 | [Claude Code: memoria e importaciones](https://code.claude.com/docs/en/memory) | CLAUDE.md con importación de AGENTS.md. |
+| S3 | [Next.js: despliegue](https://nextjs.org/docs/app/getting-started/deploying) | Opciones Node.js y Docker; no depender necesariamente de Vercel. |
+| S4 | [Supabase: desarrollo local](https://supabase.com/docs/guides/local-development) | Entorno local mediante CLI y Docker. |
+| S5 | [Vercel: Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines) | Hobby personal no comercial; no asumir que una preproducción comercial es válida. |
+| S6 | [Supabase: Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security) | RLS, roles y precauciones con credenciales privilegiadas. |
+| S7 | [Cloudflare R2: presigned URLs](https://developers.cloudflare.com/r2/api/s3/presigned-urls/) | Acceso temporal firmado a objetos. |
+| S8 | [Stripe: webhooks](https://docs.stripe.com/webhooks) | Firmas, duplicados, reintentos y orden de eventos. |
+| S9 | [AWS: SearchFacesByImage](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_SearchFacesByImage.html) | Matching, cara más grande e imagen de entrada. |
+| S10 | [RGPD: texto oficial en EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng) | Referencia normativa general para revisión especializada; no dictamen de viabilidad. |
+
+No hay comprobación de marca, dominio disponible, contratación de proveedor,
+revisión de consentimiento, presupuesto de producción ni certificación de seguridad.
+No se garantiza coste cero para llamadas reales o servicios por uso.
+
+El bloque de normas de ingeniería adapta las necesidades del proyecto; no impone
+como obligatoria la lista completa de requisitos enterprise comentada previamente.
+
+## Referencias de la página pública, 16 de octubre de 2026
+
+- Next.js App Router, instalación manual y rutas: https://nextjs.org/docs/app/getting-started/installation
+- Next.js Image: https://nextjs.org/docs/app/api-reference/components/image
+- Motion, useScroll y accesibilidad: https://motion.dev/docs/react-use-scroll y https://motion.dev/docs/react-accessibility
+- Referencia visual pública de 21st.dev: https://cdn.21st.dev/bundled/1081.html?theme=light
+- Aviso pendiente de herramientas de desarrollo: https://github.com/advisories/GHSA-vfj7-8cjw-p6xm

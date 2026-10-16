@@ -1,0 +1,39 @@
+GYMINDEX: NUEVO ENCARGO PARA CODEX
+Preparado el 16 de octubre de 2026.
+
+1. Extrae TODO el contenido de este ZIP directamente en:
+   C:\Users\skr\Desktop\gymindex app
+   Sin crear una carpeta intermedia.
+
+2. Este paquete añade instrucciones nuevas. No contiene código de la aplicación,
+   dependencias, credenciales ni configuraciones ya aplicadas a los proveedores.
+   No reemplaza AGENTS.md, README.md, package.json, .env.local ni tu código.
+   Si ya hay un archivo local con exactamente uno de estos nombres y lo has
+   modificado, conserva tu copia y pide a Codex que lo reconcilie, no que lo borre.
+
+3. Abre ESA carpeta en Codex y envía PROMPT_ARRANQUE_CODEX.txt.
+   El encargo actualiza el alcance antiguo de AGENTS.md dentro del propio proyecto.
+   No necesitas enviar de nuevo los prompts de fases anteriores.
+
+4. Permanece delante del PC durante los permisos iniciales de GitHub y otros
+   accesos que requieran tu intervención. No desactives MFA ni las protecciones
+   para que pueda continuar. La sesión de navegador puede requerir autorizaciones
+   adicionales. Los documentos no garantizan una ejecución ininterrumpida.
+
+5. GitHub va primero. Codex comprobará la identidad, creará el repositorio privado
+   y dejará fuera los secretos y los archivos locales ANTES del primer push.
+   Las cuentas concretas están en docs/ACCOUNTS_SETUP.local.md. Ese archivo NO
+   debe subirse a Git. El prompt exige excluirlo antes de añadir archivos.
+
+6. R2: si necesita activar facturación, Codex debe dejar ese paso para ti.
+   Stripe: SOLO cuenta nueva/independiente de gymindex y sandbox; Aimos es ajeno.
+   Vercel: utilizar únicamente la cuenta indicada, sin contratar un plan ni
+   desplegar esta aplicación comercial sobre Hobby. El trabajo local continúa.
+
+7. Al terminar, Codex debe dejar docs/HANDOFF_LATEST.md con lo implementado,
+   resultados de pruebas, bloqueos y pasos manuales pendientes, sin secretos.
+   No se considera terminado por tener pantallas ni por un resumen optimista.
+
+Base de preparación: conversación y documentos/código contenidos en los ZIP
+facilitados. Esta entrega NO confirma el estado actual de tu carpeta, tus sesiones
+ni tus proveedores. Codex debe inspeccionarlos en su ejecución.

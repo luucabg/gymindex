@@ -1,0 +1,30 @@
+Trabaja en esta carpeta como raíz del proyecto. Lee AGENTS.md, README.md y
+los documentos de contexto inicial que indica AGENTS.md antes de modificar archivos.
+
+Quiero construir este SaaS, no solo una landing o una maqueta. gymindex es un
+nombre provisional. Respeta el alcance confirmado y distingue las propuestas
+arquitectónicas de las decisiones pendientes.
+
+Empieza por la fase 0 de docs/ROADMAP.md:
+- Comprueba el entorno y el contenido real de la carpeta.
+- Resume lo que vas a construir y las decisiones reversibles que tomarás.
+- Inicializa Next.js y TypeScript con versiones estables compatibles, conservando
+  estos documentos. Usa gymindex-app como nombre técnico del paquete, sin renombrar
+  mi carpeta ni borrarla para que funcione un generador.
+- Implementa la estructura base y un panel DEMO navegable, responsive, con datos
+  sintéticos de Mislata, Cork y una segunda organización de prueba.
+- Prepara el esquema inicial de datos y las primeras migraciones y políticas
+  de aislamiento, sin ejecutar nada contra producción.
+- Prepara lint, typecheck, tests básicos y build. Ejecuta lo que permita el entorno.
+
+No contrates ni despliegues servicios, no hagas cobros reales y no proceses
+fotografías biométricas reales. Las integraciones que falten deben indicarse como
+no configuradas, nunca como completadas. No conviertas una demo en un sistema real
+ocultando el aviso DEMO.
+
+No te quedes únicamente en un plan: implementa esta primera fase. Si falta una
+herramienta o credencial, avanza con lo que pueda hacerse localmente y documenta
+el bloqueo. No intentes construir todas las fases en una sola entrega.
+
+Al terminar, indica cómo arrancarlo, qué comandos ejecutaste y sus resultados,
+qué falta por probar y actualiza docs/PROJECT_STATUS.md y docs/ROADMAP.md.

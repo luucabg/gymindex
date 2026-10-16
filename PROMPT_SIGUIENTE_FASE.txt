@@ -1,0 +1,23 @@
+Continúa el proyecto existente en C:\Users\skr\Desktop\gymindex app.
+
+Lee AGENTS.md, README.md, docs/PROJECT_STATUS.md y estos documentos nuevos:
+- docs/NEXT_PHASE_AUTH_PAYMENTS.md
+- docs/SERVICE_SETUP_CHECKLIST.md
+- docs/REVIEW_2026-10-16.md
+- docs/INTEGRATION_REFERENCES.md
+
+AMPLIACIÓN EXPRESA DEL ALCANCE: ya no estamos limitados a la landing. Quiero comenzar la aplicación privada real, con mi panel de administración de gymindex y los espacios independientes de cada academia. Conserva la web pública, su diseño, idiomas ES/EN/PT y precios actuales. Actualiza las instrucciones antiguas que prohíben iniciar autenticación o Supabase, sin eliminar las reglas de seguridad.
+
+Empieza implementando el HITO A de NEXT_PHASE_AUTH_PAYMENTS.md: Supabase Auth, esquema multiempresa con RLS, mi rol platform_admin, panel de plataforma, panel de academia, invitaciones, asistente inicial reanudable y el circuito alumno → clase → asistencia manual persistente. No construyas solo más pantallas de demostración.
+
+Comprueba primero qué recursos de desarrollo he creado. Usa exclusivamente los proyectos, buckets y cuentas de prueba que yo identifique. Si no hay conexión disponible, utiliza Supabase local cuando Docker esté operativo. Si falta un servicio, termina las partes independientes y documenta el bloqueo; no simules que la integración es real.
+
+Antes de usar un servicio externo por primera vez, muestra solo su nombre, proyecto/bucket/entorno y las operaciones previstas, nunca las claves. Los accesos a mi navegador no autorizan cambios en otros proyectos. No contrates planes, no despliegues públicamente, no actives Stripe live, no hagas cobros/devoluciones reales y no subas fotografías ni datos reales de alumnos. Yo introduciré credenciales, completaré MFA y aceptaré condiciones o activaciones de facturación que sean necesarias.
+
+Configura invitaciones y recuperación con Supabase Auth y Resend SMTP cuando estén disponibles. Nunca envíes contraseñas temporales. Para pruebas sin dominio, usa la bandeja local de Supabase o el modo de prueba permitido del proveedor; no envíes correos a terceros.
+
+Diseña desde ahora los cobros con Stripe Connect: cuenta de plataforma de gymindex y cuentas conectadas de los negocios, con cobros directos. Mantén totalmente separados el pago de una academia a gymindex y los pagos de los alumnos a su academia. No pidas las API keys de cada gimnasio. La implementación de Stripe y R2 corresponde a los hitos siguientes del documento, después de validar identidad y aislamiento.
+
+Solicito implementación, no solo un plan. Haz cambios incrementales, ejecuta las comprobaciones disponibles y revisa el diff. No instales paquetes sin comprobar nombre y versión oficial. No borres ni reinicialices el proyecto. No actualices frameworks por iniciativa propia sin una razón necesaria y documentada.
+
+Al cerrar el HITO A, entrega: comandos de arranque, rutas reales, procedimiento seguro para convertir MI usuario verificado en platform_admin, pruebas realmente ejecutadas, resultados, bloqueos y siguiente hito. Actualiza PROJECT_STATUS.md y ROADMAP.md. No afirmes que pagos, R2 o reconocimiento facial funcionan si aún no se han probado.

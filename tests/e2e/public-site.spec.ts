@@ -1,0 +1,199 @@
+import { test, expect } from "@playwright/test";
+
+test("Language changes preserve the reading position and Portuguese works throughout", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto("/es");
+  async function changeLanguage(name: string, code: string) {
+    await page.locator(".language-menu summary").evaluate(element => (element as HTMLElement).focus({ preventScroll: true }));
+    await page.keyboard.press("Enter");
+    await page.getByRole("link", { name, exact: true }).evaluate(element => (element as HTMLElement).focus({ preventScroll: true }));
+    await page.keyboard.press("Enter");
+    await expect(page.locator("html")).toHaveAttribute("lang", code);
+    await expect(page.locator(".language-menu")).not.toHaveAttribute("open");
+  }
+  for (const [name, code] of [["Português", "pt"], ["English", "en"], ["Español", "es"]]) {
+    await changeLanguage(name, code);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
+    await expect(page.locator(".hero-trial")).toBeVisible();
+  }
+  await page.locator(".language-menu summary").focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".language-menu summary")).toBeFocused();
+  await expect(page.locator(".language-menu")).not.toHaveAttribute("open");
+  await page.evaluate(() => window.scrollTo({ top: document.querySelector("#planes")!.getBoundingClientRect().top + scrollY - 100, behavior: "instant" }));
+  await changeLanguage("Português", "pt");
+  await expect.poll(() => page.locator("#pricing-title").evaluate(element => element.getBoundingClientRect().top)).toBeGreaterThan(0);
+  await expect.poll(() => page.locator("#pricing-title").evaluate(element => element.getBoundingClientRect().top)).toBeLessThan(500);
+  await page.locator("#planes").getByRole("button", { name: "Anual", exact: true }).click();
+  await expect(page.locator(".price-amount .sr-only")).toContainText("490");
+  await expect(page.locator(".price-amount .sr-only")).toContainText("/ano");
+  await expect(page.locator(".annual-savings-card")).toContainText("Poupas");
+  await page.getByRole("button", { name: "Tirar uma foto", exact: true }).click();
+  await expect(page.getByRole("checkbox", { name: "Lucas", exact: true })).toBeVisible();
+  await expect(page.getByText("Pagamento em falta", { exact: true })).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 844 });
+  await expect(page.locator("body")).toHaveJSProperty("scrollWidth", 320);
+  expect(errors).toEqual([]);
+});
+
+test("Public preview, calculator, simulated attendance and language work", async ({ page, isMobile }) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto("/es");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Menos gestión. Más tatami.");
+  const product = page.locator("#producto");
+  await product.getByRole("tab", { name: "Alumnos", exact: true }).click();
+  await product.getByRole("textbox", { name: "Buscar alumno" }).fill("sofia");
+  await expect(product.getByText("Sofía Costa")).toBeVisible();
+  await product.getByRole("textbox", { name: "Buscar alumno" }).fill("zzzzz");
+  await expect(product.getByText("No hay alumnos con esa búsqueda.")).toBeVisible();
+  await product.getByRole("combobox", { name: "Sede" }).selectOption("1");
+  await expect(product.getByText("Emma Walsh")).toBeVisible();
+  await expect(product.getByText("Sofía Costa")).toHaveCount(0);
+  await product.getByRole("tab", { name: "Clases", exact: true }).click();
+  await product.getByRole("button", { name: /BJJ Fundamentals/ }).click();
+  await expect(product.getByRole("tabpanel")).toBeFocused();
+  await product.getByRole("checkbox", { name: "Marcar asistencia: Emma Walsh" }).check();
+  await expect(product.getByText("1 / 4 seleccionados")).toBeVisible();
+  await product.getByRole("checkbox", { name: "Marcar asistencia: Emma Walsh" }).uncheck();
+  await expect(product.getByText("0 / 4 seleccionados")).toBeVisible();
+
+  const price = page.locator("#planes");
+  await price.getByRole("button", { name: "Añadir una sede" }).click();
+  await expect(price.locator(".price-amount")).toContainText("78");
+  if (isMobile) await price.getByRole("button", { name: "Anual", exact: true }).tap();
+  else await price.getByRole("button", { name: "Anual", exact: true }).click();
+  await expect(price.locator(".price-amount")).toContainText("780");
+  await price.getByRole("button", { name: "Quitar una sede" }).click();
+  await expect(price.getByRole("button", { name: "Quitar una sede" })).toBeDisabled();
+
+  const recognition = page.locator("#asistencia");
+  await recognition.getByRole("button", { name: "Tomar una foto" }).click();
+  await expect(recognition.getByRole("checkbox", { name: "Lucas", exact: true })).toBeFocused();
+  for (const name of ["Lucas", "Bruno", "Álex", "Diego", "Hugo", "Leo"]) await recognition.getByRole("checkbox", { name, exact: true }).uncheck();
+  await expect(recognition.getByRole("button", { name: "Confirmar selección" })).toBeDisabled();
+  await recognition.getByRole("checkbox", { name: "Bruno", exact: true }).check();
+  await recognition.getByRole("button", { name: "Confirmar selección" }).click();
+  await expect(recognition.getByText("Lista confirmada")).toBeVisible();
+  await recognition.getByRole("button", { name: "Volver a probar" }).click();
+
+  await page.getByRole("tab", { name: "Judo y artes marciales", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Cada grado tiene su recorrido." })).toBeVisible();
+  await page.getByText("¿Cómo cambia el precio al añadir sedes?", { exact: true }).click();
+  await expect(page.locator("details[open]").filter({ hasText: "La primera sede cuesta 49 €" })).toBeVisible();
+  await expect(page.locator("body")).toHaveJSProperty("scrollWidth", await page.evaluate(() => document.documentElement.clientWidth));
+  await page.locator(".language-menu summary").click();
+  await page.getByRole("link", { name: "English", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Less admin. More mat time.");
+  await page.setViewportSize({ width: 320, height: 844 });
+  await expect(page.locator("body")).toHaveJSProperty("scrollWidth", 320);
+  expect(errors).toEqual([]);
+});
+
+test("Keyboard navigation and reduced motion preserve all content", async ({ page, isMobile }) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/es");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Saltar al contenido" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  if (isMobile) {
+    await page.getByRole("button", { name: "Abrir menú" }).tap();
+    await expect(page.getByRole("navigation", { name: "Navegación principal" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("button", { name: "Abrir menú" })).toBeFocused();
+    await expect(page.getByRole("navigation", { name: "Navegación principal" })).toBeHidden();
+  }
+  const overview = page.locator("#producto").getByRole("tab", { name: "Resumen", exact: true });
+  await overview.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#producto").getByRole("tab", { name: "Alumnos", exact: true })).toBeFocused();
+  await expect(page.locator("#producto").getByRole("tab", { name: "Alumnos", exact: true })).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(".hero h1 > span").first()).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".product-preview")).toHaveCSS("transform", "none");
+  await expect(page.getByRole("button", { name: "Pausar animación del titular" })).toHaveCount(0);
+  await expect(page.locator(".word-current")).toHaveText("tatami.");
+  expect(errors).toEqual([]);
+});
+
+
+test("Product tabs keep the page fixed and show attendance and renewal details", async ({ page }) => {
+  await page.goto("/es");
+  await expect(page.locator(".product-preview")).toHaveCount(1);
+  const product = page.locator("#producto");
+  await product.scrollIntoViewIfNeeded();
+  const geometry = () => page.evaluate(() => ({
+    height: document.documentElement.scrollHeight,
+    frame: document.querySelector(".product-preview")!.getBoundingClientRect().height,
+    next: document.querySelector(".discipline-strip")!.getBoundingClientRect().top + scrollY,
+  }));
+  const before = await geometry();
+  for (const name of ["Alumnos", "Clases", "Cobros", "Resumen"]) {
+    await product.getByRole("tab", { name, exact: true }).click();
+    await expect(product.getByRole("tab", { name, exact: true })).toHaveAttribute("aria-selected", "true");
+    expect(await geometry()).toEqual(before);
+  }
+  await product.getByRole("tab", { name: "Alumnos", exact: true }).click();
+  await expect(product.getByText("46", { exact: true })).toBeVisible();
+  await expect(product.getByText("Grado: Azul", { exact: true })).toHaveCount(1);
+  await product.getByRole("tab", { name: "Cobros", exact: true }).click();
+  await expect(product.getByRole("columnheader", { name: "Renueva" })).toBeVisible();
+  await expect(product.getByText("Pago: 1 oct", { exact: true })).toBeVisible();
+  await expect(product.getByText("Sin abonar", { exact: false })).toBeVisible();
+  await expect(page.locator("body")).not.toContainText("Producto en desarrollo");
+  await expect(page.locator("body")).not.toContainText("Datos ficticios. Los cambios no se guardan.");
+});
+
+test("Headline has no pause control and pricing calculates annual savings for all locations", async ({ page, isMobile }) => {
+  await page.goto("/es");
+  await expect(page.locator(".headline-wrap button")).toHaveCount(0);
+
+  const price = page.locator("#planes");
+  const tap = async (name: string) => {
+    const button = price.getByRole("button", { name, exact: true });
+    if (isMobile) await button.tap(); else await button.click();
+  };
+  for (let index = 1; index < 10; index++) await tap("Añadir una sede");
+  await expect(price.getByRole("button", { name: "Añadir una sede" })).toBeDisabled();
+  await tap("Anual");
+  await expect(price.locator(".price-amount .sr-only")).toContainText("3100");
+  await expect(price.locator(".annual-savings-card")).toContainText("620");
+  await expect(price.locator(".member-capacity")).toContainText("5000");
+  await expect(page.locator("body")).toHaveJSProperty("scrollWidth", await page.evaluate(() => document.documentElement.clientWidth));
+  await tap("Mensual");
+  await expect(price.locator(".price-amount .sr-only")).toContainText("310");
+});
+
+test("Photo sequence can reset and keeps pending fees separate from attendance", async ({ page }) => {
+  await page.goto("/es");
+  const demo = page.locator(".photo-demo");
+  await demo.getByRole("button", { name: "Tomar una foto" }).click();
+  await expect(demo).toHaveAttribute("data-stage", "capture");
+  await expect(demo.locator(".capture-phone")).toBeVisible();
+  await demo.getByRole("button", { name: "Volver a probar" }).click();
+  await expect(demo).toHaveAttribute("data-stage", "idle");
+  await demo.getByRole("button", { name: "Tomar una foto" }).click();
+  await expect(demo).toHaveAttribute("data-stage", "scan");
+  await expect(demo).toHaveAttribute("data-stage", "review");
+  await expect(demo.locator(".identified-face")).toHaveCount(6);
+  await expect(demo.locator(".payment-due")).toContainText("Álex");
+  await expect(demo.locator(".payment-due")).toContainText("65");
+  await expect(demo.getByRole("checkbox", { name: "Álex", exact: true })).toBeChecked();
+  await demo.getByRole("button", { name: "Confirmar selección" }).click();
+  await expect(demo.getByText("6 alumnos presentes")).toBeVisible();
+  await expect(demo.getByRole("button", { name: "Volver a probar" })).toBeFocused();
+});
+
+test("Reduced motion opens photo results without a flash or moving phone", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/es");
+  const demo = page.locator(".photo-demo");
+  await demo.getByRole("button", { name: "Tomar una foto" }).click();
+  await expect(demo).toHaveAttribute("data-stage", "review");
+  await expect(demo.locator(".capture-phone, .capture-flash, .capture-scan")).toHaveCount(0);
+  await expect(demo.getByRole("checkbox")).toHaveCount(6);
+});
