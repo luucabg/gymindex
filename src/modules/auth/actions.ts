@@ -35,11 +35,11 @@ export async function authAction(_: FormState, form: FormData): Promise<FormStat
     const { error } = await db.auth.updateUser({ password });
     if (error) return { error: text.authError };
     await db.auth.signOut({ scope: "global" });
-    redirect(`/${locale}/login?next=${encodeURIComponent(next)}`);
+    redirect(`/${locale}/login?status=password-updated&next=${encodeURIComponent(next)}`);
   }
   if (operation !== "login") return { error: text.authError };
   const { data, error } = await db.auth.signInWithPassword({ email, password });
-  if (error || !data.user?.email_confirmed_at) return { error: text.authError };
+  if (error || !data.user?.email_confirmed_at) return { error: text.loginError };
   revalidatePath(`/${locale}`, "layout");
   redirect(next);
 }

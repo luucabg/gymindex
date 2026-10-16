@@ -5,29 +5,35 @@ import { privateCopy, tr } from "@/content/private-app";
 import type { Locale } from "@/content/public-site";
 import { authAction } from "@/modules/auth/actions";
 import { authConfigured } from "@/lib/auth/server";
+import { safeReturnPath } from "@/lib/auth/redirect";
+import { AppLanguages } from "./app-languages";
 import "@/styles/private.css";
 
-export function AuthPage({ locale, mode, next,expired=false }: { locale: Locale; mode: "login" | "register" | "recover" | "set-password"; next?: string;expired?:boolean }) {
+export function AuthPage({ locale, mode, next: destination, expired=false, passwordUpdated=false }: { locale: Locale; mode: "login" | "register" | "recover" | "set-password"; next?: string | string[]; expired?:boolean; passwordUpdated?:boolean }) {
   const t = privateCopy[locale];
+  const next = safeReturnPath(destination, locale);
+  const configured = authConfigured();
   const title = { login: t.login, register: t.register, recover: t.recover, "set-password": t.savePassword }[mode];
   const invited=!!next?.match(/^\/(es|en|pt)\/invite\?/);
   return <main className="auth-layout">
     <div className="auth-story"><Link href={`/${locale}`} aria-label="gymindex"><Brand /></Link>
       <div><h2>{tr(locale,"Tu academia, en orden.","Your academy, organised.","A sua academia, organizada.")}</h2><p>{tr(locale,"Alumnos, clases y cuotas. Todo preparado para volver a lo que importa: enseñar.","Students, classes and payments. Everything in place so you can focus on teaching.","Alunos, aulas e pagamentos. Tudo organizado para se concentrar em ensinar.")}</p></div>
-      <p>{t.demoEnvironment}</p>
     </div>
-    <div className="auth-content"><nav className="app-languages" aria-label="Language">{(["es","en","pt"] as const).map(l=><Link key={l} href={`/${l}/${mode === "recover" ? "forgot-password" : mode}${next?`?next=${encodeURIComponent(next.replace(/^\/(es|en|pt)(?=\/)/,`/${l}`))}`:""}`} scroll={false} aria-current={l===locale?"page":undefined}>{l.toUpperCase()}</Link>)}</nav>
+    <div className="auth-content"><AppLanguages locale={locale}/>
       <section className="auth-panel"><h1>{title}</h1>
         {expired&&<p role="alert" className="form-message error">{tr(locale,"El enlace ha caducado o ya se ha utilizado. Solicita uno nuevo.","This link has expired or was already used. Request a new one.","A liga\u00e7\u00e3o expirou ou j\u00e1 foi utilizada. Solicite uma nova.")}</p>}
+        {passwordUpdated&&<p role="status" className="form-message success">{tr(locale,"Contraseña actualizada. Entra con tu nueva contraseña.","Password updated. Sign in with your new password.","Palavra-passe atualizada. Entre com a nova palavra-passe.")}</p>}
         {mode === "register" && <p>{invited?tr(locale,"Crea tu acceso con el correo de la invitación. Después te unirás a tu academia.","Create your account using the invitation email. Then join your academy.","Crie o seu acesso com o email do convite. Depois, entre na sua academia."):tr(locale,"7 días para conocer gymindex. Sin tarjeta.","Get to know gymindex for 7 days. No card required.","Conheça o gymindex durante 7 dias. Sem cartão.")}</p>}
-        {!authConfigured() && <p role="status" className="form-message">{t.configError}</p>}
-        <ActionForm action={authAction} label={title} locale={locale} disabled={!authConfigured()}>
+        {mode==="recover"&&<p>{tr(locale,"Introduce el correo de tu cuenta y te enviaremos un enlace para elegir una nueva contraseña.","Enter your account email and we’ll send a link to choose a new password.","Introduza o email da sua conta e enviaremos uma ligação para escolher uma nova palavra-passe.")}</p>}
+        {mode==="set-password"&&<p>{tr(locale,"Elige una nueva contraseña. Al guardarla, tendrás que volver a entrar en tus dispositivos.","Choose a new password. After saving, you’ll need to sign in again on your devices.","Escolha uma nova palavra-passe. Depois de guardar, terá de voltar a entrar nos seus dispositivos.")}</p>}
+        {!configured && <p role="status" className="form-message">{t.configError}</p>}
+        <ActionForm action={authAction} label={title} pendingLabel={mode==="login"?tr(locale,"Entrando…","Signing in…","A entrar…"):mode==="recover"?tr(locale,"Enviando enlace…","Sending link…","A enviar ligação…"):undefined} locale={locale} disabled={!configured}>
           <input type="hidden" name="locale" value={locale}/><input type="hidden" name="operation" value={mode}/><input type="hidden" name="next" value={next || `/${locale}/app`}/>
           {mode!=="set-password" && <label>{t.email}<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>}
-          {mode!=="recover" && <><label htmlFor="password">{t.password}<input id="password" name="password" type="password" minLength={10} maxLength={128} aria-describedby="password-hint" autoComplete={mode==="login"?"current-password":"new-password"} required/></label><small id="password-hint">{tr(locale,"Al menos 10 caracteres.","At least 10 characters.","Pelo menos 10 caracteres.")}</small></>}
+          {mode!=="recover" && <><label htmlFor="password">{t.password}<input id="password" name="password" type="password" minLength={10} maxLength={128} aria-describedby={mode!=="login"?"password-hint":undefined} autoComplete={mode==="login"?"current-password":"new-password"} required/></label>{mode!=="login"&&<small id="password-hint">{tr(locale,"Al menos 10 caracteres.","At least 10 characters.","Pelo menos 10 caracteres.")}</small>}</>}
         </ActionForm>
         <div className="auth-links">{mode==="login" ? <><Link href={`/${locale}/forgot-password${next?`?next=${encodeURIComponent(next)}`:""}`}>{t.forgot}</Link><Link href={`/${locale}/register${next?`?next=${encodeURIComponent(next)}`:""}`}>{t.register}</Link></> : <Link href={`/${locale}/login${next?`?next=${encodeURIComponent(next)}`:""}`}>{t.login}</Link>}</div>
-        {mode==="login" && <details className="app-details"><summary>{tr(locale,"Reenviar confirmación","Resend confirmation","Reenviar confirmação")}</summary><ActionForm action={authAction} label={tr(locale,"Enviar enlace","Send link","Enviar ligação")} locale={locale}><input type="hidden" name="locale" value={locale}/><input type="hidden" name="operation" value="resend"/><input type="hidden" name="next" value={next||`/${locale}/app`}/><label>{t.email}<input name="email" type="email" required/></label></ActionForm></details>}
+        {mode==="login" && <details className="app-details auth-help"><summary>{tr(locale,"¿No has recibido el correo de confirmación?","Didn’t receive your confirmation email?","Não recebeu o email de confirmação?")}</summary><p className="field-hint">{tr(locale,"Revisa la carpeta de spam o solicita otro enlace con el correo que usaste al registrarte.","Check your spam folder or request another link using the email you registered with.","Verifique a pasta de spam ou peça outra ligação com o email que utilizou no registo.")}</p><ActionForm action={authAction} label={tr(locale,"Reenviar enlace de confirmación","Resend confirmation link","Reenviar ligação de confirmação")} pendingLabel={tr(locale,"Enviando enlace…","Sending link…","A enviar ligação…")} locale={locale} disabled={!configured}><input type="hidden" name="locale" value={locale}/><input type="hidden" name="operation" value="resend"/><input type="hidden" name="next" value={next}/><label>{t.email}<input name="email" type="email" autoComplete="email" maxLength={254} required/></label></ActionForm></details>}
       </section>
     </div>
   </main>;

@@ -20,7 +20,7 @@ export async function teamAction(_:FormState,form:FormData):Promise<FormState>{
  }
  else return {error:t.accessDenied};
  if(result.error?.message==='rate_limited')return{error:tr(locale,'Espera un minuto antes de reenviar. Si sigue fallando, se ha alcanzado el límite de invitaciones.','Wait one minute before resending. If it still fails, the invitation limit has been reached.','Aguarde um minuto antes de reenviar. Se continuar a falhar, foi atingido o limite de convites.')};
- if(result.error)return{error:operation==="accept"?tr(locale,"La invitación no es válida para esta cuenta, ha caducado o ya se ha utilizado.","This invitation does not match this account, has expired or has already been used.","O convite não corresponde a esta conta, expirou ou já foi utilizado."):t.error};
+ if(result.error)return{error:operation==="accept"?tr(locale,"La invitación no es válida para esta cuenta, ha caducado o ya se ha utilizado. Usa el correo que recibió la invitación o pide a tu academia un nuevo enlace.","This invitation does not match this account, has expired or has already been used. Use the email that received the invitation or ask your academy for a new link.","O convite não corresponde a esta conta, expirou ou já foi utilizado. Use o email que recebeu o convite ou peça uma nova ligação à sua academia."):t.error};
  const sending=operation==='invite'||operation==='resend-invitation';
  const sent=sending&&await sendInvitation(org,email,result.data as string);
  revalidatePath(`/${locale}/app`,"layout");

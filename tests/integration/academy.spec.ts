@@ -10,10 +10,17 @@ test('real identity, resumable onboarding, student, class, payments, panels and 
  const admin=createClient(url,process.env.SUPABASE_SECRET_KEY!,{auth:{persistSession:false,autoRefreshToken:false}});
  const tag=randomUUID().slice(0,8),email=`owner+${tag}@example.test`,password=randomBytes(24).toString('base64url');
  const created=await admin.auth.admin.createUser({email,password,email_confirm:true});if(created.error)throw new Error('Could not create the synthetic test identity');
- await page.goto('/es/login');await page.getByRole('textbox',{name:'Correo electrónico',exact:true}).fill(email);await page.getByLabel('Contraseña',{exact:true}).fill(password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
+ await page.goto('/es/login');await page.getByRole('textbox',{name:'Correo electrónico',exact:true}).fill(email);await page.getByLabel('Contraseña',{exact:true}).fill(password+'-wrong');await page.getByRole('button',{name:'Entrar',exact:true}).click();
+ await expect(page.locator('.auth-panel').getByRole('alert')).toContainText('No hemos podido iniciar sesión');
+ await expect(page.locator('.auth-panel').getByRole('alert')).toBeFocused();
+ await expect(page.getByRole('textbox',{name:'Correo electrónico',exact:true})).toHaveValue(email);
+ await page.getByLabel('Contraseña',{exact:true}).fill(password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Tu academia',exact:true})).toBeVisible();await expect(page).toHaveURL(/onboarding/);
  await page.getByLabel('Nombre',{exact:true}).fill(`Academia E2E ${tag}`);await page.getByRole('button',{name:'Continuar',exact:true}).click();
- await expect(page.getByRole('heading',{name:'Tu equipo',exact:true})).toBeVisible();await page.getByRole('combobox',{name:'Personas en el equipo',exact:true}).selectOption('2-5');await page.getByRole('button',{name:'Guardar y salir',exact:true}).click();await expect(page).toHaveURL(/login/);
+ await expect(page.getByRole('heading',{name:'Tu equipo',exact:true})).toBeVisible();
+ await page.goto('/es/onboarding?step=2.5');await expect(page.getByRole('heading',{name:'Tu equipo',exact:true})).toBeVisible();
+ await page.getByRole('link',{name:'PT',exact:true}).click();await expect(page.getByRole('heading',{name:'A sua equipa',exact:true})).toBeVisible();
+ await page.getByRole('link',{name:'ES',exact:true}).click();await expect(page.getByRole('heading',{name:'Tu equipo',exact:true})).toBeVisible();await page.getByRole('combobox',{name:'Personas en el equipo',exact:true}).selectOption('2-5');await page.getByRole('button',{name:'Guardar y salir',exact:true}).click();await expect(page).toHaveURL(/login/);
  await page.getByRole('textbox',{name:'Correo electrónico',exact:true}).fill(email);await page.getByLabel('Contraseña',{exact:true}).fill(password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Primera sede',exact:true})).toBeVisible();await page.getByLabel('Nombre',{exact:true}).fill('Sede sintética');await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Entrar en mi academia',exact:true}).click();
  await expect(page).toHaveURL(/\/app\/o\//);const base=page.url();
@@ -37,6 +44,8 @@ test('real identity, resumable onboarding, student, class, payments, panels and 
  for(const section of ['inventory','reports','team','settings','recognition','']){
   const response=await page.goto(`${base}${section?`/${section}`:''}`);expect(response?.status()).toBe(200);
   await expect(page.locator('main h1')).toBeVisible();
+  await expect(page.locator('main')).not.toContainText(/Entorno de desarrollo|Development environment|Ambiente de desenvolvimento/);
+  if(section==='settings')await expect(page.getByText('La contratación online aún no está disponible.',{exact:true})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
   await expect.poll(()=>page.locator('nav[aria-label="Academia"]').evaluate(nav=>{
    const active=nav.querySelector('[aria-current="page"]')!.getBoundingClientRect(),bounds=nav.getBoundingClientRect();

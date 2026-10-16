@@ -54,6 +54,9 @@ test('student grade, inactive attendance history, cancellation and expired trial
  await expect(page.locator('#new')).toHaveCount(0);
  await expect(page.getByRole('button',{name:'Marcar ausente',exact:true})).toBeDisabled();
  expect((await actor.db.rpc('save_student',{p_org:actor.org.id,p_location:actor.location,p_id:student,p_name:'Blocked',p_discipline:'BJJ',p_grade:'Azul',p_active:true})).error?.message).toContain('trial_expired');
+ maintenance(`update public.saas_accounts set status='cancelled' where organization_id='${actor.org.id}'`);
+ await page.reload();await expect(page.locator('.trial-banner')).toContainText('modo de consulta');
+ await expect(page.locator('.trial-banner')).not.toContainText('La prueba ha terminado');
  mkdirSync('.local/qa',{recursive:true});
  await page.screenshot({path:`.local/qa/lifecycle-${testInfo.project.name}.png`,fullPage:true,caret:'initial'});
  // Synthetic session only, in an ignored directory for an independent CLI inspection.

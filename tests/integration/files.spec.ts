@@ -10,7 +10,7 @@ test('private class image uploads, survives reload and rejects other academies, 
  const image = await sharp({create: {width: 320, height: 180, channels: 3, background: '#34617d'}}).png().toBuffer();
  await page.getByLabel('Imagen privada', {exact: true}).setInputFiles({name: 'synthetic.png', mimeType: 'image/png', buffer: image});
  await page.getByRole('button', {name: 'Subir imagen', exact: true}).click();
- const preview = page.getByRole('img', {name: 'Imagen sintética de la clase', exact: true});
+ const preview = page.getByRole('img', {name: 'Foto privada de la clase', exact: true});
  await expect(preview).toBeVisible();
  await expect.poll(() => preview.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(320);
  const path = await preview.getAttribute('src');

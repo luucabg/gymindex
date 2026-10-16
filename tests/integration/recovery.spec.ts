@@ -23,6 +23,7 @@ for(const prefixed of [false,true])test(`recovery ${prefixed?'PKCE':'legacy'} ch
  await page.getByLabel('Contraseña', {exact: true}).fill(password);
  await page.getByRole('button', {name: 'Guardar contraseña', exact: true}).click();
  await expect.poll(() => new URL(page.url()).pathname).toBe('/es/login');
+ await expect(page.locator('.auth-panel').getByRole('status')).toContainText('Contraseña actualizada');
  const oldPassword = await client().auth.signInWithPassword({email: owner.email, password: owner.password});
  expect(oldPassword.error?.code).toBe('invalid_credentials');
  // RLS checks the session, not merely the still-unexpired JWT signature.

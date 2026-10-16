@@ -19,7 +19,7 @@ export async function GET(request: NextRequest, {params}: {params:Promise<{local
   }
   const result=code ? await db.auth.exchangeCodeForSession(code) : token_hash && (type==="email" || type==="recovery")
     ? await db.auth.verifyOtp({token_hash,type}) : {error:true};
-  const destination=result.error ? `/${locale}/login?link=expired` : type==="recovery" ? `/${locale}/set-password` : next;
+  const destination=result.error ? `/${locale}/login?link=expired&next=${encodeURIComponent(next)}` : type==="recovery" ? `/${locale}/set-password?next=${encodeURIComponent(next)}` : next;
   const response=NextResponse.redirect(new URL(destination,appOrigin()));
   response.headers.set("Cache-Control","private, no-store");
   response.headers.set("Referrer-Policy","no-referrer");

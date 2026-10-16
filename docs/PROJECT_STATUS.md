@@ -8,6 +8,15 @@ El propietario amplió expresamente el trabajo a la aplicación privada y a recu
 
 El propietario autorizó después la publicación en Vercel y la configuración de gymindex.app. Ha elegido activar Pro más adelante y activó personalmente la suscripción R2. Siguen prohibidos contratar planes desde el agente, Stripe live y datos reales. El entorno publicado es staging con Supabase dev; no se declara lanzamiento comercial.
 
+## Revisión de experiencia del 16 de octubre
+
+- Retirados avisos internos de desarrollo del acceso y los paneles. Los requisitos operativos siguen en documentación y configuración: staging, datos sintéticos, destinatarios limitados, noindex, Stripe y biometría desactivados.
+- Acceso con ayuda secundaria de confirmación, campos ocultos hasta desplegarla, autocompletado, carga específica y errores que conservan los datos y reciben foco. Cambiar contraseña confirma el resultado al volver a entrar.
+- Idiomas conservan avisos, contexto de invitación y parámetros válidos. Parámetros repetidos de acceso y pasos no enteros del onboarding ya no rompen la pantalla. Las invitaciones incompletas ofrecen una salida útil.
+- Corregido el retorno de confirmación inválida: conserva la invitación original. Errores inesperados tienen recuperación localizada y reintento que vuelve a consultar el servidor.
+- Formularios Stripe ocultos cuando el proveedor está desactivado; limitación visible y cobros manuales conservados. Estados de suscripción traducidos y modo de consulta distinguido de prueba vencida.
+- Verificación y despliegue: consultar HANDOFF_LATEST para los resultados de esta entrega. No cambia ninguna política RLS, migración, precio, clave ni destinatario autorizado.
+
 ## Correo e invitaciones del 16 de octubre
 
 - MAIL_PROVIDER=resend operativo en gymindex.app. Invitación por interfaz y otra por el programador entregadas a direcciones autorizadas. No se envían contraseñas.
