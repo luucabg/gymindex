@@ -8,10 +8,14 @@ Fecha: 16 de octubre de 2026. Revisión del código, pruebas locales y pruebas c
 - Sesiones y JWT reales: aislamiento entre dos academias, escritura cruzada denegada, DML directo denegado, profesor revocado sin acceso y token de sesión cerrada sin filas visibles.
 - Correo sin confirmar rechazado por Supabase Auth. Contraseña mínima de diez caracteres, confirmación obligatoria y callbacks locales configurados.
 - Bootstrap humano por UUID autorizado expresamente. Los administradores sintéticos de las pruebas reciben y pierden su rol mediante mantenimiento acotado; no se concede INSERT sobre platform_roles a service_role.
-- Alta TOTP probada en escritorio y móvil. Se corrigió el SVG del QR y se comprobó el reinicio después de recargar. Solo se eliminan factores propios, sin verificar y con el nombre gymindex. La verificación del segundo factor humano sigue pendiente.
+- Alta TOTP probada en escritorio y móvil. Se corrigió el SVG del QR y se comprobó el reinicio después de recargar. Solo se eliminan factores propios, sin verificar y con el nombre gymindex. El propietario confirmó su acceso con el autenticador y se comprobó su factor verificado.
 - Las rutas de confirmación e invitación no se registran en el log de peticiones de desarrollo. No se capturan QR, contraseñas ni sesiones en la evidencia visual; las claves y artefactos locales permanecen fuera de Git.
 
 ## Controles comprobados
+
+- Nuevos recorridos contra Supabase: TOTP verificado y sesión AAL2, recuperación de contraseña con invalidación de sesiones y token de un solo uso, invitación con cuenta incorrecta y reintento, revocación por interfaz y aislamiento del CSV por sede. No se enviaron nuevos correos.
+- Archivos locales: subida por la interfaz, validación WebP, persistencia, lectura sin caché, segunda finalización idempotente y rechazo de sustitución, origen ajeno, otra academia y bytes que no son una imagen.
+- Dos solicitudes concurrentes a Supabase para la última unidad y para devolver el saldo restante permiten una sola operación. Se conservan stock y saldo. Es un ensayo acotado, no una prueba de carga sostenida ni una medición del conjunto de conexiones del proveedor.
 
 - Operaciones ordinarias con sesión y RLS, incluidas acciones de servidor. El cliente privilegiado se limita a finalización de archivos y trabajos de proveedor.
 - Identidad verificada y sesión vigente consultadas en SQL. Los permisos se consultan en cada operación; revocar la membresía deniega acceso aunque el token siga existiendo.
@@ -37,11 +41,11 @@ Fecha: 16 de octubre de 2026. Revisión del código, pruebas locales y pruebas c
 
 ## Riesgos y validaciones pendientes
 
-No se han ejecutado ataques o cargas contra proveedores. Faltan Supabase Auth real, RLS con JWT reales, dos cuentas Connect en sandbox, prueba R2 de URL firmada y sustitución del staging, entrega y rebotes de correo, concurrencia con conexiones PostgreSQL separadas y revisión visual de paneles autenticados.
+No se han ejecutado ataques ni carga sostenida contra proveedores. Supabase Auth, RLS con JWT reales y los paneles autenticados ya se han comprobado. Faltan dos cuentas Connect en sandbox, R2 con URL firmada y sustitución del staging, entrega y rebotes de correo y recuperación de copias.
 
 La CSP de esta fase restringe marcos, objetos y base URI. Todavía no implanta una política estricta de scripts con nonce. No hay control distribuido de abuso delante de las APIs ni monitorización desplegada. Los límites de Auth y SMTP alojados deben configurarse y comprobarse antes de abrir el registro.
 
-PGlite prueba las políticas con identidades y sesiones sintéticas. No demuestra la validez criptográfica de un JWT de Supabase, el comportamiento de su servidor Auth ni carreras entre conexiones distintas. Los bloqueos de fila están implementados, pero requieren ese ensayo de concurrencia.
+PGlite prueba las políticas con identidades y sesiones sintéticas. Las pruebas de Auth, JWT y solicitudes concurrentes citadas arriba pertenecen a la suite separada contra Supabase dev; no se atribuyen a PGlite.
 
 La regresión ejecutada incluye dos cuentas Stripe sintéticas en SQL con el mismo identificador externo de factura y pago: sus saldos quedan separados. También se prueban duplicados, un reembolso en una sola academia, un intento caducado y su recuperación. Esto no equivale a probar dos cuentas con el proveedor.
 

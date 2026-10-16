@@ -1,19 +1,24 @@
 import {test,expect} from '@playwright/test';
-import {createClient} from '@supabase/supabase-js';
-import {randomUUID,randomBytes} from 'node:crypto';
-import {execFileSync} from 'node:child_process';
+import {createHmac} from 'node:crypto';
+import {mkdirSync} from 'node:fs';
+import {academy, identity, invitation, login, client, maintenance} from './fixtures';
 
-function maintenance(sql:string){
- try{execFileSync(process.execPath,['node_modules/supabase/dist/supabase.js','db','query','--linked','--project-ref',process.env.SUPABASE_PROJECT_REF!,sql],{stdio:'pipe',timeout:30000});}
- catch{throw new Error('Synthetic platform fixture maintenance requires the authenticated Supabase CLI');}
+function totp(secret:string, time=Date.now()){
+ const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';let bits='';
+ for(const char of secret.toUpperCase().replace(/=+$/,''))bits+=alphabet.indexOf(char).toString(2).padStart(5,'0');
+ const key=Buffer.from(bits.match(/.{8}/g)!.map(byte=>parseInt(byte,2)));
+ const counter=Buffer.alloc(8);counter.writeBigUInt64BE(BigInt(Math.floor(time/30000)));
+ const hash=createHmac('sha1',key).update(counter).digest(),offset=hash[hash.length-1]&15;
+ return String((hash.readUInt32BE(offset)&0x7fffffff)%1000000).padStart(6,'0');
 }
 
-test('platform requires MFA and can restart an interrupted QR enrollment',async({page})=>{
- const admin=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.SUPABASE_SECRET_KEY!,{auth:{persistSession:false,autoRefreshToken:false}});
- const email=`platform+${randomUUID()}@example.test`,password=randomBytes(24).toString('base64url');
- const created=await admin.auth.admin.createUser({email,password,email_confirm:true});
- if(created.error||!created.data.user)throw new Error('Synthetic platform identity could not be created');
- const userId=created.data.user.id;
+test('platform MFA, pilot invitation, first location and administrator navigation',async({page,browser},testInfo)=>{
+ const runtimeErrors:string[]=[];
+ page.on('pageerror',error=>runtimeErrors.push(error.message.replace(/[A-Za-z0-9_+/=-]{48,}/g,'[redacted]')));
+ page.on('console',message=>{if(message.type()==='error'&&!message.text().startsWith('Failed to load resource'))runtimeErrors.push(message.text().replace(/[A-Za-z0-9_+/=-]{48,}/g,'[redacted]'));});
+ // RFC 6238 vector, truncated to the six digits used by Supabase.
+ expect(totp('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ',59000)).toBe('287082');
+ const actor=await academy(),{email,password,id:userId}=actor;
  // Bootstrap remains maintenance-only; never widen service_role privileges for a test.
  maintenance(`insert into public.platform_roles(user_id) select id from auth.users where id='${userId}' and email='${email}' and email_confirmed_at is not null`);
  try {
@@ -32,6 +37,85 @@ test('platform requires MFA and can restart an interrupted QR enrollment',async(
    await expect(page.getByLabel('Código del autenticador',{exact:true})).toBeVisible();
    await expect(page.getByRole('heading',{name:'Administración de gymindex',exact:true})).toHaveCount(0);
   }
+  const operator=client();
+  expect((await operator.auth.signInWithPassword({email,password})).error).toBeNull();
+  const factors=await operator.auth.mfa.listFactors();
+  for(const factor of factors.data!.all)expect((await operator.auth.mfa.unenroll({factorId:factor.id})).error).toBeNull();
+  const enrolled=await operator.auth.mfa.enroll({factorType:'totp',friendlyName:'gymindex'});
+  if(enrolled.error)throw new Error('Synthetic TOTP enrollment failed');
+  const secret=enrolled.data.totp.secret,factorId=enrolled.data.id;
+  expect((await operator.auth.mfa.challengeAndVerify({factorId,code:totp(secret)})).error).toBeNull();
+  await login(page,{email,password},'/es/platform');
+  await expect(page.getByLabel('Código del autenticador',{exact:true})).toBeVisible();
+  // A verified factor cannot reuse the enrollment counter. No MFA bypass or JWT modification.
+  await new Promise(resolve=>setTimeout(resolve,31000-Date.now()%30000));
+  await page.getByLabel('Código del autenticador',{exact:true}).fill(totp(secret));
+  await page.getByRole('button',{name:'Verificar',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Administración de gymindex',exact:true})).toBeVisible();
+  const recipient=await identity('pilot');
+  const name=`Piloto sintético ${recipient.id.slice(0,8)}`;
+  await page.getByLabel('Nombre',{exact:true}).fill(name);
+  await page.getByLabel('Correo electrónico',{exact:true}).fill(recipient.email);
+  await page.getByRole('combobox',{name:'País',exact:true}).selectOption('IE');
+  await page.getByRole('combobox',{name:'Zona horaria',exact:true}).selectOption('Europe/Dublin');
+  await page.getByRole('button',{name:'Guardar',exact:true}).click();
+  await expect(page.getByRole('cell',{name,exact:true})).toBeVisible();
+  const token=await invitation(recipient);
+  const recipientContext=await browser.newContext({baseURL:'http://127.0.0.1:3000',viewport:page.viewportSize()});
+  try{
+   const pilot=await recipientContext.newPage();
+   await login(pilot,recipient,`/es/invite?token=${token}`);
+   await pilot.getByRole('button',{name:'Aceptar invitación',exact:true}).click();
+   await expect(pilot.locator('main h1')).toHaveText('Tu academia, de un vistazo');
+   expect((await recipient.db.from('organizations').select('country,timezone').eq('name',name).single()).data).toMatchObject({country:'IE',timezone:'Europe/Dublin'});
+   const base=new URL(pilot.url()).pathname;
+   // Newly accepted pilots have no locations. Every operational page must guide the owner.
+   for(const section of ['payments','students','classes','inventory']){
+    await pilot.goto(`${base}/${section}`);
+    await expect(pilot.getByRole('heading',{name:'Añade tu primera sede',exact:true})).toBeVisible();
+    await expect(pilot.getByRole('link',{name:'Añadir sede',exact:true})).toBeVisible();
+   }
+   await pilot.getByRole('link',{name:'Añadir sede',exact:true}).click();
+   const locationForm=pilot.locator('form').filter({has:pilot.locator('input[value="location"]')});
+   await locationForm.getByLabel('Nombre',{exact:true}).fill('Sede piloto sintética');
+   await locationForm.getByRole('button',{name:'Guardar',exact:true}).click();
+   await expect(locationForm.getByRole('status')).toHaveText('Guardado');
+   await pilot.goto(`${base}/payments`);
+   await expect(pilot.locator('main h1')).toHaveText('Cobros');
+   await expect(pilot.getByRole('heading',{name:'Añade tu primera sede',exact:true})).toHaveCount(0);
+   const fee=pilot.locator('details').filter({has:pilot.locator('input[value="due"]')});
+   await fee.locator('summary').click();
+   await expect(fee.getByRole('button',{name:'Guardar',exact:true})).toBeDisabled();
+   await expect(fee.getByRole('link',{name:'Añade un alumno para crear su cuota.',exact:true})).toBeVisible();
+   await expect(fee.getByRole('link',{name:'Asigna el titular de los cobros de esta sede.',exact:true})).toBeVisible();
+   const plan=pilot.locator('details').filter({has:pilot.locator('input[value="plan"]')});
+   await plan.locator('summary').click();
+   await expect(plan.getByRole('button',{name:'Guardar',exact:true})).toBeDisabled();
+  }finally{await recipientContext.close();await recipient.db.auth.signOut();}
+  await page.getByRole('searchbox',{name:'Buscar academia',exact:true}).fill(name);
+  await page.getByRole('button',{name:'Buscar',exact:true}).click();
+  await expect(page.locator('tbody tr')).toHaveCount(1);
+  await expect(page.getByRole('cell',{name,exact:true})).toBeVisible();
+  await page.evaluate(()=>window.scrollTo(0,0));
+  mkdirSync('.local/qa',{recursive:true});
+  // Filtering guarantees this explicit capture contains only the synthetic pilot.
+  await page.screenshot({path:`.local/qa/platform-${testInfo.project.name}.png`,fullPage:true,caret:'initial'});
+  for(const locale of ['pt','en','es']){
+   await page.getByRole('link',{name:locale.toUpperCase(),exact:true}).click();
+   await expect.poll(()=>new URL(page.url()).pathname).toBe(`/${locale}/platform`);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+  await page.getByRole('link',{name:'Mis academias',exact:true}).click();
+  await expect(page.locator('main h1')).toHaveText('Tu academia, de un vistazo');
+  await page.getByRole('link',{name:'Configuración',exact:true}).click();
+  await page.getByRole('link',{name:'Administración de gymindex',exact:true}).click();
+  await expect(page.locator('main h1')).toHaveText('Administración de gymindex');
+  await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();
+  await expect.poll(()=>new URL(page.url()).pathname).toBe('/es/login');
+  await page.goto('/es/platform');
+  await expect.poll(()=>new URL(page.url()).pathname).toBe('/es/login');
+  await operator.auth.signOut();
+  expect(runtimeErrors).toEqual([]);
  } finally {
   // Only the exact synthetic test identity loses its temporary platform role.
   maintenance(`delete from public.platform_roles where user_id='${userId}' and exists(select 1 from auth.users where id='${userId}' and email='${email}')`);

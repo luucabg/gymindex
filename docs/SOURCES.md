@@ -50,5 +50,8 @@ Consultas de documentación oficial mediante Context7, contrastadas con los tipo
 - [Stripe Node](https://github.com/stripe/stripe-node): SDK 23.0.0, firma y opciones por petición. Los tipos instalados usan `allowed_payment_method_types` en Checkout y `accounts.retrieve(null)`.
 - [Resend](https://resend.com/docs/api-reference/emails/send-email): API de envío y clave de idempotencia.
 - [Next.js headers](https://nextjs.org/docs/app/api-reference/config/next-config-js/headers): cabeceras de seguridad.
+- [Next.js not-found](https://nextjs.org/docs/app/api-reference/file-conventions/not-found): respuesta 200 cuando la transmisión ya ha empezado, pantalla de error y etiqueta noindex. Consultado mediante Context7 el 16 de octubre de 2026.
+- [Next.js useParams](https://nextjs.org/docs/app/api-reference/functions/use-params): idioma del segmento activo en la pantalla de acceso no disponible.
+- [Supabase TOTP](https://supabase.com/docs/guides/auth/auth-mfa/totp): inscripción, desafío y verificación del segundo factor. Consultado mediante Context7 el 16 de octubre de 2026.
 
 Estas referencias describen APIs. No prueban una conexión realizada ni autorizan costes, datos reales o despliegue.

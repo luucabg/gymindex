@@ -33,13 +33,17 @@ test('real identity, resumable onboarding, student, class, payments, panels and 
  const csv=await page.request.get(`/api/reports?org=${new URL(base).pathname.split('/').at(-1)}&kind=payments&from=2026-10-01&to=2026-10-31`);
  expect(csv.status()).toBe(200);expect(csv.headers()['content-type']).toContain('text/csv');expect(await csv.text()).toContain('5000');
  mkdirSync('.local/qa',{recursive:true});
- await page.screenshot({path:`.local/qa/payments-${testInfo.project.name}.png`,fullPage:true});
+ await page.screenshot({path:`.local/qa/payments-${testInfo.project.name}.png`,fullPage:true,caret:'initial'});
  for(const section of ['inventory','reports','team','settings','recognition','']){
   const response=await page.goto(`${base}${section?`/${section}`:''}`);expect(response?.status()).toBe(200);
   await expect(page.locator('main h1')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+  await expect.poll(()=>page.locator('nav[aria-label="Academia"]').evaluate(nav=>{
+   const active=nav.querySelector('[aria-current="page"]')!.getBoundingClientRect(),bounds=nav.getBoundingClientRect();
+   return active.left>=bounds.left-1&&active.right<=bounds.right+1;
+  })).toBe(true);
  }
- await page.screenshot({path:`.local/qa/dashboard-${testInfo.project.name}.png`,fullPage:true});
+ await page.screenshot({path:`.local/qa/dashboard-${testInfo.project.name}.png`,fullPage:true,caret:'initial'});
  for(const locale of ['pt','en','es']){
   await page.getByRole('link',{name:locale.toUpperCase(),exact:true}).click();
   await expect(page).toHaveURL(new RegExp(`/${locale}/app/o/`));await expect(page.locator('main h1')).toBeVisible();

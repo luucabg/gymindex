@@ -46,8 +46,9 @@ export async function authAction(_: FormState, form: FormData): Promise<FormStat
 
 export async function signOut(form: FormData) {
   const locale = isLocale(String(form.get("locale"))) ? String(form.get("locale")) : "es";
+  const next = form.has("next") ? safeReturnPath(form.get("next"), locale) : null;
   const db = await createClient();
   await db.auth.signOut();
   revalidatePath(`/${locale}`, "layout");
-  redirect(`/${locale}/login`);
+  redirect(`/${locale}/login${next ? `?next=${encodeURIComponent(next)}` : ""}`);
 }

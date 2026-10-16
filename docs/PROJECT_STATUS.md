@@ -20,14 +20,22 @@ No hay autorización de publicación, facturación, Stripe live, gasto ni datos 
 
 La aplicación está conectada a gymindex-dev. Se aplicaron las once migraciones después de comprobar que el esquema público estaba vacío y revisar el dry-run. Las 35 tablas públicas tienen RLS. Las pruebas privadas utilizan Supabase Auth y PostgREST reales, sin sustituir llamadas de red. PGlite sigue siendo una comprobación independiente del esquema.
 
-El propietario completó el registro y la confirmación por correo y comunicó que había entrado. Autorizó expresamente el correo de prueba y la designación de su usuario verificado como administrador. Se ejecutó el bootstrap de mantenimiento contra ese UUID. La verificación de su segundo factor sigue pendiente; no se ha omitido MFA.
+El propietario completó el registro y la confirmación por correo y comunicó que había entrado. Autorizó expresamente el correo de prueba y la designación de su usuario verificado como administrador. Se ejecutó el bootstrap de mantenimiento contra ese UUID. El propietario confirmó que completó el autenticador y entró en administración. Se comprobó que su factor TOTP está verificado; no se ha omitido MFA.
 
+## Revisión de paneles y recorridos
+
+- Se corrigió el error del panel de cobros cuando un piloto aún no tiene sede. Alumnos, clases, cobros y material indican ahora cómo añadir la primera sede.
+- Aceptar una invitación abre la academia aceptada, aunque haya otra configuración a medias. El selector permite reanudarla. Cambiar de cuenta conserva la invitación.
+- Cuotas y planes explican sus requisitos y no permiten enviar formularios sin alumnos o sin titular de cobros, según corresponda. Se distinguieron tipo de movimiento y método de pago en material.
+- Plataforma incorpora búsqueda, país del piloto, idiomas, regreso a las academias y salida. Configuración enlaza a plataforma solo si el usuario tiene el rol correspondiente.
+- La pantalla de acceso no disponible ofrece regreso y textos ES/EN/PT. En móvil, los campos usan 16 px y el menú mantiene visible la sección activa sin desplazar la página.
+- Comprobación visual de administración y material en escritorio y móvil. Playwright CLI confirmó 390 px sin desbordamiento, campos a 16 px y foco de teclado visible. Solo se capturaron datos sintéticos; la administración se filtró al piloto sintético antes de capturar.
 ## Recursos y bloqueos observados
 
 | Recurso | Estado |
 | --- | --- |
 | GitHub | Privado, creado y con código de aplicación enviado. Los commits se registran en Git y HANDOFF. |
-| Supabase | CLI verificada como luucabg, proyecto gymindex-dev Healthy en Frankfurt. Once migraciones, RLS y Auth configurados; claves locales y seis pruebas privadas correctas. |
+| Supabase | CLI verificada como luucabg, proyecto gymindex-dev Healthy en Frankfurt. Once migraciones, RLS y Auth configurados; claves locales y catorce pruebas privadas correctas. |
 | Docker | Instalado, sin daemon operativo. Fallo de socket sailor-ingest.sock; no se ha borrado configuración ni restablecido el entorno. |
 | R2 | La activación pide una suscripción de facturación. No se activó ni se creó bucket. |
 | Resend | Identidad comprobada, formulario de clave de envío preparado. Falta intervención del titular y prueba de entrega. |
@@ -48,7 +56,7 @@ Las identidades exactas y referencias de recursos permanecen en docs/RESOURCE_MA
 - HTTP local `/es/login`: 200 con CSP, DENY, nosniff y no-referrer comprobados.
 - Inspección visual real del acceso en escritorio y del registro portugués en 390 px. Sin desbordamiento observado.
 - Corrección y regresión: añadir login produjo un desbordamiento a 320 px. Se trasladó el acceso al menú compacto y se repitió la suite completa, con resultado correcto.
-- `E2E_PRIVATE_ENABLED=1 npm run test:private`: PASS, seis pruebas reales en escritorio y móvil, 1,4 minutos. Incluyen onboarding guardado y reanudado, alumnos y asistencia persistentes, pagos manuales y devolución parcial, CSV, paneles, ES/EN/PT, revocación del profesor, aislamiento entre academias, rechazo de correo sin verificar y JWT tras cerrar sesión, y reinicio de alta MFA. El fixture de plataforma se concede y retira por mantenimiento; no se amplían permisos de service_role.
+- `E2E_PRIVATE_ENABLED=1 npm run test:private`: PASS, 14 pruebas reales en escritorio y móvil, 4,2 minutos. Onboarding reanudable, alumnos y asistencia persistentes, cobros y devoluciones, inventario completo, dos solicitudes concurrentes de reserva y reembolso, archivos privados, recuperación de contraseña con token real sin envío, MFA verificado, piloto y primera sede, invitaciones, cambio de cuenta, aislamiento, CSV por sede y revocación. Sin errores de ejecución o consola en el recorrido de plataforma. Los roles de plataforma sintéticos se conceden y retiran por mantenimiento acotado.
 - Registro humano: entrega del correo y entrada confirmadas por el propietario. No se ha probado todavía recuperación de contraseña por correo.
 - Fallo corregido: el SVG del QR MFA acababa en un salto de línea rechazado por next/image. Se codifica en base64. Reproducción fallida antes del cambio y prueba correcta después, incluida recarga y nuevo alta sin eliminar factores verificados.
 - Etiquetas accesibles de contraseña y hora de clase separadas de su ayuda. Se corrigieron también los selectores y las esperas de la suite que todavía no se había ejecutado.
@@ -61,6 +69,6 @@ Las identidades exactas y referencias de recursos permanecen en docs/RESOURCE_MA
 
 `PRIVATE_APP_DECISIONS.md` recoge las decisiones reversibles y su motivo. `PERMISSIONS.md` describe el reparto de permisos. `HANDOFF_LATEST.md` contiene comandos y pasos humanos mínimos.
 
-Supabase y el recorrido básico ya están desbloqueados. El paso humano inmediato es completar MFA en `/es/platform`. Quedan recuperación de contraseña por correo, archivos contra el proveedor, dos cuentas Connect de prueba y recorridos de inventario con concurrencia. Los paneles de esos módulos cargan, pero esa navegación no acredita sus operaciones externas.
+Supabase y el recorrido básico ya están desbloqueados. El propietario ya completó MFA y confirmó su entrada en `/es/platform`. Quedan la entrega del correo de recuperación, R2 y dos cuentas Connect de prueba. La recuperación con token real, los archivos locales privados y el inventario completo con solicitudes concurrentes ya se han comprobado. El ensayo de concurrencia es acotado y no acredita carga sostenida.
 
-Los hitos A, B, C y D no están cerrados. No hay piloto con clientes, reconocimiento real, pagos externos comprobados, concurrencia multiconexión ni recuperación de copias ensayada. No se ha desplegado la aplicación.
+Los hitos A, B, C y D no están cerrados. No hay piloto con clientes, reconocimiento real, pagos externos comprobados, pruebas de carga sostenida ni recuperación de copias ensayada. No se ha desplegado la aplicación.

@@ -14,6 +14,10 @@ export async function teamAction(_:FormState,form:FormData):Promise<FormState>{
  else return {error:t.accessDenied};
  if(result.error)return{error:operation==="accept"?tr(locale,"La invitación no es válida para esta cuenta, ha caducado o ya se ha utilizado.","This invitation does not match this account, has expired or has already been used.","O convite não corresponde a esta conta, expirou ou já foi utilizado."):t.error};
  revalidatePath(`/${locale}/app`,"layout");
- if(operation==="accept")redirect(`/${locale}/app`);
+ if(operation==="accept"){
+  // Open the accepted academy even if another academy's onboarding is unfinished.
+  const {data:org}=await db.from("organizations").select("slug").eq("id",result.data as string).maybeSingle();
+  redirect(org?`/${locale}/app/o/${org.slug}`:`/${locale}/app`);
+ }
  return{success:operation==="invite"?tr(locale,"Invitación guardada para enviar.","Invitation queued for sending.","Convite guardado para envio."):t.saved};
 }

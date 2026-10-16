@@ -5,13 +5,13 @@ Actualizado: 16 de octubre de 2026. Esta tabla sustituye el alcance anterior lim
 | Hito | Estado comprobado | Salida pendiente |
 | --- | --- | --- |
 | 0. GitHub | Repositorio privado creado, identidad verificada y aplicación subida a main en 93d3a21. Exclusiones y diff revisados. | Sin bloqueo en este paso. Evidencias en HANDOFF. |
-| A. Acceso y academia | Supabase conectado y migrado. Registro humano confirmado; onboarding reanudable, alumnos, clases, asistencia y permisos probados con sesiones reales en móvil y escritorio. QR MFA y reinicio corregidos. | Completar MFA del administrador humano y probar recuperación por correo. |
-| B. Archivos y correo | Adaptadores local/R2, validación de imagen y outbox con reintentos. Pruebas locales ejecutadas. | R2 requiere facturación no autorizada. Resend, SMTP y entrega pendientes de credencial y comprobación. |
+| A. Acceso y academia | Supabase conectado y migrado. Registro humano confirmado; onboarding reanudable, alumnos, clases, asistencia y permisos probados con sesiones reales en móvil y escritorio. MFA humano completado. MFA sintético, creación de piloto, invitaciones y recuperación con token real comprobados. | Probar entrega del correo de recuperación y completar SMTP. |
+| B. Archivos y correo | Carga privada local por interfaz, recarga, aislamiento, rechazo de sustitución y contenido inválido comprobados. Adaptador R2 y outbox con reintentos preparados. | R2 requiere facturación no autorizada. Resend, SMTP y entrega pendientes de credencial y comprobación. |
 | C. Cobros | Cuota, pago manual, devolución parcial y exportación CSV comprobados mediante la interfaz y Supabase. Código de Stripe sandbox, Connect, checkout, portal y eventos. | Cuenta independiente, claves y dos academias conectadas de prueba. Sin operaciones Stripe ejecutadas. |
 | D. Reconocimiento | Cola, permisos, revisión y asistencia probados con coincidencias sintéticas. | Motor real, referencias, consentimiento y evaluación técnica. Desactivado. |
-| Inventario e informes | Integridad SQL probada. Paneles autenticados cargan; exportación de pagos comprobada contra Supabase. | Recorrido completo de inventario y concurrencia multiconexión. Caducidad automática de reservas. |
+| Inventario e informes | Reserva, pago, entrega, retorno, reembolso, cancelación y traslado comprobados por interfaz y Supabase. Solicitudes concurrentes de última unidad y reembolso acotadas. CSV respeta la sede asignada. | Caducidad automática de reservas y carga sostenida. |
 | Vercel | Cuenta y plan identificados. Compilación local preparada. | Autorización de publicación y plan adecuado. Sin despliegue. |
-| Revisión final | Lint, tipos, compilación, diez unidades, veinte pruebas públicas y seis privadas. Aislamiento y sesión revocada comprobados en Supabase. | Proveedores restantes, MFA humano, recuperación por correo y copias. |
+| Revisión final | Lint, tipos, compilación, diez unidades, veinte pruebas públicas y catorce privadas. Aislamiento y sesión revocada comprobados en Supabase. | Proveedores restantes, entrega de recuperación por correo y copias. |
 
 No se marcan A, B, C o D como terminados. Los bloqueos, pasos concretos y resultados están en `HANDOFF_LATEST.md` y `PROJECT_STATUS.md`.
 

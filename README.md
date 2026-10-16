@@ -55,7 +55,7 @@ Abrir http://127.0.0.1:3000/es, http://127.0.0.1:3000/en o http://127.0.0.1:3000
 | `npm run typecheck` | Generación de tipos de rutas y comprobación TypeScript. |
 | `npm test` | Precios, traducciones, redirecciones, dinero, correo, archivos y firmas. |
 | `npm run test:db` | Migraciones, permisos y transacciones en PostgreSQL/PGlite. |
-| `npm run test:private` | Seis pruebas privadas en Supabase dev. Requiere `E2E_PRIVATE_ENABLED=1` y CLI autenticada para el fixture de administración. |
+| `npm run test:private` | Catorce pruebas privadas en Supabase dev, en escritorio y móvil. Requiere `E2E_PRIVATE_ENABLED=1` y CLI autenticada para el fixture de administración. |
 | `npm run test:e2e` | Recorridos de escritorio y móvil con Playwright. |
 
 Las pruebas de navegador usan Google Chrome instalado. La configuración puede adaptarse al Chromium de Playwright en CI. El servidor de pruebas se inicia automáticamente si no existe uno local.

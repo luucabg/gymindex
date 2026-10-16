@@ -4,6 +4,17 @@ Fecha: 16 de octubre de 2026. Estas decisiones describen código de desarrollo; 
 
 ## Acceso y persistencia
 
+Revisión de recorridos del 16 de octubre de 2026:
+
+- Aceptar una invitación abre directamente la academia aceptada. Una configuración propia sin terminar se conserva y se puede reanudar desde el selector; no bloquea el trabajo en otra academia.
+- Cambiar de cuenta desde una invitación conserva su destino después de cerrar sesión. El destino pasa por la misma validación de rutas locales que el acceso normal.
+- Una academia sin sedes muestra el siguiente paso antes de ofrecer operaciones que las necesitan. Las cuotas requieren un alumno y un titular de cobros; la interfaz explica cómo añadirlos y SQL sigue validándolo.
+- La plataforma ofrece navegación de regreso, idiomas, salida y búsqueda sobre las 200 academias más recientes. Al alcanzar ese límite se indica en pantalla. La búsqueda no cambia las autorizaciones ni permite suplantar a propietarios.
+- Las pruebas privadas crean solo identidades sintéticas. La recuperación usa un token real de Supabase generado sin enviar correo. La verificación TOTP usa un factor propio del fixture, sin modificar JWT ni omitir MFA. El rol temporal de plataforma se retira al finalizar, incluso si la prueba falla.
+- En móvil, el menú desplaza únicamente su contenido horizontal para mostrar la sección activa. No cambia el desplazamiento de la página ni el foco. Los campos usan 16 px para evitar el zoom automático de iOS.
+- La comprobación de rutas denegadas verifica la pantalla de acceso no disponible y la ausencia de datos o controles restringidos. Next.js puede conservar HTTP 200 si ya empezó a enviar la respuesta antes de ejecutar `notFound`; las políticas y las APIs siguen denegando los datos.
+- Las capturas de pruebas conservan el cursor original. Ocultarlo mediante estilos antes de completar la hidratación provocaba un aviso de React causado por Playwright. Se mantiene la comprobación de errores de ejecución y consola, sin silenciar los avisos de la aplicación.
+
 Se conserva Next.js y se utiliza Supabase Auth con su integración SSR. Cada operación normal usa la sesión y la clave publicable, también en acciones de servidor. RLS y funciones transaccionales comprueban la identidad verificada, la sesión vigente, la organización, el rol y la sede. El administrador de plataforma requiere un UUID asignado por mantenimiento y MFA; no se infiere del correo del proveedor.
 
 La prueba empieza al crear la organización y dura siete días, sin tarjeta. Una identidad no puede crear pruebas ilimitadas. Al vencer, la organización conserva lectura y pierde escrituras operativas. El piloto administrativo dura 30 días y no genera pagos. Se limita el desarrollo a diez sedes y 500 alumnos activos por sede. Una suscripción confirmada autoriza las sedes de su contratación; ampliar esa contratación queda pendiente de recorrido específico.
