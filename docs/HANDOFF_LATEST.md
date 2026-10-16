@@ -2,6 +2,12 @@
 
 Actualizado: 16 de octubre de 2026.
 
+## Alta administrativa individual posterior
+
+Por solicitud expresa del propietario se creó una cuenta de academia sin enviar correo, mediante la API administrativa de Auth. No se modificó la confirmación obligatoria del registro público. La propiedad del buzón no se ha verificado y queda indicada en los metadatos administrativos. No se asignaron permisos de plataforma ni acceso a academias existentes.
+
+Comprobados el acceso por contraseña en gymindex.app, la llegada al primer paso del onboarding, el formulario autenticado de cambio de contraseña y el cierre de la sesión de comprobación. Sin confirmación enviada ni mensajes en la cola para esa dirección. El propietario elige la nueva contraseña desde /es/set-password después de entrar; la prueba no la cambia. Identificador y evidencia en .local/barao-account-provisioning.json, ignorado por Git, sin contraseña. No hay cambios de código ni despliegue adicional en esta operación.
+
 ## Entrega actual: PWA y móvil
 
 gymindex funciona como página web en ordenador y ofrece instalación PWA para iPhone y Android. Dispone de guía en ES/EN/PT, manifiestos con identidad común, iconos personalizados y arranque directo en la academia. El acceso está en login, Configuración y el menú móvil. Safari tiene instrucciones específicas; los navegadores móviles compatibles ofrecen el diálogo real de instalación. No se ofrecen instalaciones de escritorio, extensiones ni aplicaciones para tiendas.

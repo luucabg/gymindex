@@ -18,6 +18,8 @@ La revisión de experiencia añade acceso más claro, recuperación de enlaces, 
 
 El horario semanal está integrado en el alta y en Clases por sede, con sesiones persistentes, avisos internos y resolución por foto o lista manual. Las migraciones 13 a 15 añaden generación automática y protección de cambios individuales. Detalle en SCHEDULES.md.
 
+En el hito A se ha comprobado también un alta individual autorizada sin correo: entrada real, comienzo del onboarding y acceso al cambio de contraseña. Se conserva la confirmación del registro público y no se conceden permisos de plataforma. El propietario debe completar la academia y elegir una contraseña privada. Evidencia en HANDOFF_LATEST y en el registro local excluido de Git.
+
 No se marcan A, B, C o D como terminados. Los bloqueos, pasos concretos y resultados están en `HANDOFF_LATEST.md` y `PROJECT_STATUS.md`.
 
 El alta del autenticador ya fija el emisor `gymindex`. La corrección conserva los factores existentes y evita que las nuevas entradas usen la dirección de desarrollo como nombre.

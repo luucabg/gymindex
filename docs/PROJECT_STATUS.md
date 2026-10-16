@@ -8,6 +8,8 @@ El propietario amplió expresamente el trabajo a la aplicación privada y a recu
 
 El propietario autorizó después la publicación en Vercel y la configuración de gymindex.app. Ha elegido activar Pro más adelante y activó personalmente la suscripción R2. Siguen prohibidos contratar planes desde el agente, Stripe live y datos reales. El entorno publicado es staging con Supabase dev; no se declara lanzamiento comercial.
 
+Excepción posterior expresamente autorizada: alta de una cuenta de academia con la dirección indicada por el propietario, sin enviar correos. Acceso alojado y formulario de cambio de contraseña comprobados. No tiene rol de plataforma ni academias asignadas; queda en el inicio del onboarding. La propiedad del buzón sigue sin verificar. Evidencia local ignorada en .local/barao-account-provisioning.json. Esta autorización no amplía el tratamiento de datos de alumnos.
+
 ## PWA y móvil
 
 - Página web en ordenador e instalación PWA para iPhone y Android. Guía ES/EN/PT, manifiestos localizados con identidad común, iconos propios, modo independiente y arranque en la academia. Acceso desde login, Configuración y menú móvil. Sin programas de escritorio, extensiones ni aplicaciones para tiendas.
