@@ -27,6 +27,8 @@ Se aceptan archivos de entrada de hasta 30 MB. El navegador comprueba que puede 
 
 La subida continúa por las reservas, firmas y validación privadas existentes. El servidor decodifica, aplica orientación y elimina metadatos al generar WebP. Si se pierde la respuesta después de confirmar, Reintentar utiliza el mismo identificador, evitando duplicados. No se envía de nuevo automáticamente una operación incierta. Las cargas incompletas conservan el ciclo de limpieza existente.
 
+Si la vista de una foto falla, ofrece una acción para volver a cargarla. Al recuperar conexión reintenta esa lectura una vez. Cada intento vuelve a pasar por la autorización del servidor y obtiene una URL privada nueva; no guarda la foto en caché ni modifica la asistencia.
+
 Guardar una foto no activa reconocimiento facial ni sustituye la revisión de asistencia. La biometría sigue desactivada. Las fotos de clase siguen sujetas a permisos, límites de cuota y caducidad de siete días.
 
 ## Verificación reproducible

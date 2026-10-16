@@ -114,6 +114,8 @@ test('mobile navigation and camera or gallery uploads survive failures without d
  expect(metadata.width).toBe(4096);expect(metadata.format).toBe('webp');expect(metadata.exif).toBeUndefined();
  expect(response.headers()['cache-control']).toContain('no-store');
  await page.reload();await expect(saved).toHaveCount(1);
+ await saved.scrollIntoViewIfNeeded();
+ await expect.poll(()=>saved.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth)).toBe(4096);
  const gallery=page.getByLabel('Imagen privada',{exact:true});
  expect(await gallery.getAttribute('capture')).toBeNull();
  await gallery.setInputFiles({name:'broken.heic',mimeType:'image/heic',buffer:Buffer.from('synthetic invalid HEIC')});
@@ -121,6 +123,10 @@ test('mobile navigation and camera or gallery uploads survive failures without d
  const title=page.getByLabel('Nombre de la clase',{exact:true});
  await title.fill('Cambio pendiente sin conexión');
  await context.setOffline(true);
+ // Force an actual failed image request, then verify recovery when online.
+ await saved.evaluate((img:HTMLImageElement)=>{const url=new URL(img.src);url.searchParams.set('offline-probe','1');img.src=url.href;});
+ await expect(page.getByRole('button',{name:'Volver a cargar la foto',exact:true})).toBeVisible();
+ await page.locator('.private-photos').screenshot({path:`.local/qa/pwa-photo-retry-${testInfo.project.name}.png`});
  await page.getByRole('button',{name:'Guardar',exact:true}).click();
  await expect(page.getByRole('alert').filter({hasText:'Sin conexión'})).toBeVisible();
  await expect(title).toHaveValue('Cambio pendiente sin conexión');

@@ -7,3 +7,4 @@
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 @media(display-mode:standalone){body{padding-top:env(safe-area-inset-top)}html:has(.app-shell){scroll-padding-top:24px;scroll-behavior:auto}}
 .install-browser-note{margin-top:20px;font-size:14px;line-height:1.65}
+.photo-load-error{aspect-ratio:600/340;min-height:160px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:16px;border:1px solid var(--line);border-radius:8px}.photo-load-error p{margin:0;font-size:14px}
