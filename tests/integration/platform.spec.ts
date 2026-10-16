@@ -64,8 +64,24 @@ test('platform MFA, pilot invitation, first location and administrator navigatio
   await page.getByRole('combobox',{name:'Zona horaria',exact:true}).selectOption('Europe/Dublin');
   await page.getByRole('button',{name:'Guardar',exact:true}).click();
   await expect(page.getByRole('cell',{name,exact:true})).toBeVisible();
-  const token=await invitation(recipient);
-  const recipientContext=await browser.newContext({baseURL:'http://127.0.0.1:3000',viewport:page.viewportSize()});
+  const initialToken=await invitation(recipient);
+  const pilotRow=page.getByRole('row').filter({has:page.getByRole('cell',{name,exact:true})});
+  await pilotRow.getByRole('link',{name:'Revisar invitación',exact:true}).click();
+  const invitePanel=page.locator('#invitation');
+  await expect(invitePanel.getByText(recipient.email,{exact:true})).toBeVisible();
+  await expect(invitePanel.getByText('Pendiente de envío',{exact:true})).toBeVisible();
+  await invitePanel.getByRole('button',{name:'Reenviar invitación',exact:true}).click();
+  await expect(invitePanel.getByRole('alert')).toContainText('Espera un minuto');
+  // Age only the synthetic fixture; never loosen the production resend limit.
+  maintenance(`update public.organization_invitations set created_at=now()-interval '2 minutes' where email='${recipient.email}' and invited_by='${userId}'`);
+  await invitePanel.getByRole('button',{name:'Reenviar invitación',exact:true}).click();
+  await expect(invitePanel.getByRole('status')).toContainText('Invitación guardada');
+  const token=await invitation(recipient);expect(token!==initialToken).toBe(true);
+  expect((await recipient.db.rpc('accept_invitation',{p_token:initialToken})).error).not.toBeNull();
+  expect((await actor.admin.from('organizations').select('id').eq('name',name)).data).toHaveLength(1);
+  mkdirSync('.local/qa',{recursive:true});
+  await invitePanel.screenshot({path:`.local/qa/platform-invitation-${testInfo.project.name}.png`});
+  const recipientContext=await browser.newContext({baseURL:new URL(page.url()).origin,viewport:page.viewportSize()});
   try{
    const pilot=await recipientContext.newPage();
    await login(pilot,recipient,`/es/invite?token=${token}`);

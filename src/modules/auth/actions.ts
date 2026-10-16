@@ -48,7 +48,7 @@ export async function confirmEmail(_:FormState,form:FormData):Promise<FormState>
  const selected=String(form.get('locale')),locale=isLocale(selected)?selected:'es';
  const hash=String(form.get('token_hash')),type=String(form.get('type'));
  const next=safeReturnPath(form.get('next'),locale);
- if(!/^[a-f0-9]{32,128}$/.test(hash)||!['email','recovery','invite','magiclink'].includes(type))return{error:privateCopy[locale].authError};
+ if(!/^(?:pkce_)?[a-f0-9]{32,128}$/.test(hash)||!['email','recovery','invite','magiclink'].includes(type))return{error:privateCopy[locale].authError};
  const db=await createClient();
  const {error}=await db.auth.verifyOtp({token_hash:hash,type:type as 'email'|'recovery'|'invite'|'magiclink'});
  if(error)redirect(`/${locale}/login?link=expired&next=${encodeURIComponent(next)}`);

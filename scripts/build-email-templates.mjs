@@ -22,8 +22,11 @@ for(const [kind,translations] of Object.entries(copy)){
   return(i===0?'{{ if eq .Data.locale "en" }}':i===1?'{{ else if eq .Data.locale "pt" }}':'{{ else }}')+rendered;
  }).join('')+'{{ end }}';
  const type=kind==='confirmation'?'email':kind==='magic_link'?'magiclink':kind;
- const confirmation=kind==='email_change'?'{{ .ConfirmationURL }}':`{{ if .RedirectTo }}{{ .RedirectTo }}{{ else }}{{ .SiteURL }}/es/auth/confirm?next=/es/app{{ end }}&token_hash={{ .TokenHash }}&type=${type}`;
- await writeFile(`supabase/templates/${kind}.html`,html.replaceAll('LINK_PLACEHOLDER',confirmation).replaceAll('TOKEN_PLACEHOLDER','{{ .Token }}')+'\n');
+ // Resolve the fallback before entering href. Branching inside a URL makes Go's
+ // contextual HTML escaper reject TokenHash as an ambiguous URL context.
+ const redirect='{{ $redirect := .RedirectTo }}{{ if not $redirect }}{{ $redirect = printf "%s/es/auth/confirm?next=/es/app" .SiteURL }}{{ end }}';
+ const confirmation=kind==='email_change'?'{{ .ConfirmationURL }}':`{{ $redirect }}&token_hash={{ .TokenHash }}&type=${type}`;
+ await writeFile(`supabase/templates/${kind}.html`,redirect+html.replaceAll('LINK_PLACEHOLDER',confirmation).replaceAll('TOKEN_PLACEHOLDER','{{ .Token }}')+'\n');
  const subject=`{{ if eq .Data.locale "en" }}${translations.en[0]}{{ else if eq .Data.locale "pt" }}${translations.pt[0]}{{ else }}${translations.es[0]}{{ end }} | gymindex`;
  config+=`\n[auth.email.template.${kind}]\nsubject = '${subject}'\ncontent_path = "./supabase/templates/${kind}.html"\n`;
 }

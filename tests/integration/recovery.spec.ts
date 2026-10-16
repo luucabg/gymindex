@@ -1,18 +1,23 @@
 import {test, expect} from '@playwright/test';
 import {randomBytes} from 'node:crypto';
-import {academy, client, login} from './fixtures';
+import {academy, client, login, maintenance} from './fixtures';
 
-test('recovery changes the password, revokes old sessions and rejects token reuse', async ({page}) => {
+for(const prefixed of [false,true])test(`recovery ${prefixed?'PKCE':'legacy'} changes the password, revokes old sessions and rejects token reuse`, async ({page}) => {
  const owner = await academy();
  // generateLink creates a real Auth recovery token without delivering an email.
  const generated = await owner.admin.auth.admin.generateLink({type: 'recovery', email: owner.email});
  if (generated.error || !generated.data.properties.hashed_token) throw new Error('Synthetic recovery token could not be generated');
- const callback = `/es/auth/confirm?type=recovery&token_hash=${encodeURIComponent(generated.data.properties.hashed_token)}`;
+ // SMTP from an SSR signup/recovery includes pkce_. Reproduce that stored hash
+ // on this exact synthetic identity, then verify with the real Auth endpoint.
+ if(prefixed)maintenance(`with fixture as (update auth.users set recovery_token='pkce_'||recovery_token where id='${owner.id}' and email='${owner.email}' returning id) update auth.one_time_tokens set token_hash='pkce_'||token_hash where user_id in(select id from fixture) and token_type='recovery_token'`);
+ const token=(prefixed?'pkce_':'')+generated.data.properties.hashed_token;
+ const callback = `/es/auth/confirm?type=recovery&token_hash=${encodeURIComponent(token)}`;
  await page.goto(callback);
  await expect(page.getByRole('button',{name:'Confirmar y continuar',exact:true})).toBeVisible();
  // Link previews and reloads must not consume the token.
  await page.reload();
  await page.getByRole('button',{name:'Confirmar y continuar',exact:true}).click();
+ await expect.poll(()=>new URL(page.url()).pathname).toBe('/es/set-password');
  await expect(page.getByLabel('Contraseña', {exact: true})).toBeVisible();
  const password = randomBytes(24).toString('base64url');
  await page.getByLabel('Contraseña', {exact: true}).fill(password);

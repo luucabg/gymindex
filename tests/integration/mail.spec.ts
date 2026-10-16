@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {randomUUID,randomBytes} from 'node:crypto';
-import {academy,client} from './fixtures';
+import {academy,client,maintenance} from './fixtures';
 
 test('new invitee confirms email in another browser and joins without creating another academy',async({page})=>{
  const owner=await academy(),email=`mail-new+${randomUUID()}@example.test`,password=randomBytes(24).toString('base64url');
@@ -15,7 +15,9 @@ test('new invitee confirms email in another browser and joins without creating a
  // Auth issues a real signup token without sending synthetic addresses to SMTP.
  const signup=await owner.admin.auth.admin.generateLink({type:'signup',email,password,options:{data:{locale:'es'}}});
  if(signup.error||!signup.data.properties.hashed_token)throw new Error('Signup link unavailable');
- const callback=`/es/auth/confirm?next=${encodeURIComponent(destination)}&type=email&token_hash=${encodeURIComponent(signup.data.properties.hashed_token)}`;
+ // Match the PKCE-prefixed hash received through the real SMTP template.
+ maintenance(`with fixture as (update auth.users set confirmation_token='pkce_'||confirmation_token where id='${signup.data.user.id}' and email='${email}' returning id) update auth.one_time_tokens set token_hash='pkce_'||token_hash where user_id in(select id from fixture) and token_type='confirmation_token'`);
+ const callback=`/es/auth/confirm?next=${encodeURIComponent(destination)}&type=email&token_hash=${encodeURIComponent('pkce_'+signup.data.properties.hashed_token)}`;
  await page.goto(callback);await page.reload();
  await page.getByRole('button',{name:'Confirmar y continuar',exact:true}).click();
  await page.getByRole('button',{name:'Aceptar invitación',exact:true}).click();

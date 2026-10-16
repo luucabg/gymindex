@@ -6,7 +6,7 @@ const patterns=[['private key',/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY----
 const findings=[];
 for(const file of files){
  if(forbidden.test(file)||(/(^|\/)\.env(?:\.|$)/.test(file)&&!file.endsWith('.example')))findings.push(`${file}: excluded path`);
- if(!/\.(?:ts|tsx|js|mjs|json|md|txt|sql|toml|ya?ml|example|css)$/.test(file))continue;
+ if(!/\.(?:ts|tsx|js|mjs|json|md|txt|sql|toml|ya?ml|example|css|html)$/.test(file))continue;
  const content=git(['show',`:${file}`]);
  for(const [name,pattern] of patterns)if(pattern.test(content))findings.push(`${file}: possible ${name}`);
  if(content.includes('\uFFFD'))findings.push(`${file}: invalid text replacement character`);
