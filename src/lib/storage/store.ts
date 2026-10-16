@@ -26,10 +26,10 @@ export function objectStore(config:StoreConfig){
  const client=new S3Client({region:"auto",endpoint:config.endpoint,credentials:{accessKeyId:config.accessKeyId,secretAccessKey:config.secretAccessKey}});
  const input=(key:string)=>{safeObjectPath("objects",key);return{Bucket:config.bucket,Key:key};};
  return{
-  async put(key:string,bytes:Uint8Array){if(bytes.length>MAX_FILE_BYTES)throw new Error("invalid_size");await client.send(new PutObjectCommand({...input(key),Body:bytes,ContentType:"image/webp",IfNoneMatch:"*"}));},
+  async put(key:string,bytes:Uint8Array){if(bytes.length>MAX_FILE_BYTES)throw new Error("invalid_size");await client.send(new PutObjectCommand({...input(key),Body:bytes,ContentType:"image/webp",CacheControl:"private, no-store",IfNoneMatch:"*"}));},
   async get(key:string){const result=await client.send(new GetObjectCommand({...input(key),Range:`bytes=0-${MAX_FILE_BYTES}`}));const bytes=await result.Body?.transformToByteArray();if(!bytes?.length||bytes.length>MAX_FILE_BYTES)throw new Error("invalid_size");return Buffer.from(bytes);},
   async remove(key:string){await client.send(new DeleteObjectCommand(input(key)));},
   async putUrl(key:string){return getSignedUrl(client,new PutObjectCommand({...input(key),ContentType:"application/octet-stream"}),{expiresIn:120,signableHeaders:new Set(["content-type"])});},
-  async getUrl(key:string){return getSignedUrl(client,new GetObjectCommand({...input(key),ResponseContentType:"image/webp",ResponseContentDisposition:"inline"}),{expiresIn:60});},
+  async getUrl(key:string){return getSignedUrl(client,new GetObjectCommand({...input(key),ResponseContentType:"image/webp",ResponseContentDisposition:"inline",ResponseCacheControl:"private, no-store"}),{expiresIn:60});},
  };
 }

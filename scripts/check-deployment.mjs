@@ -11,6 +11,7 @@ export function deploymentErrors(env){
  if(!env.NEXT_PUBLIC_SUPABASE_URL||!env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)errors.push('Supabase URL and publishable key are required.');
  if(!['disabled','r2'].includes(env.OBJECT_STORAGE_PROVIDER))errors.push('Use R2 or disable uploads. Local storage is not persistent on Vercel.');
  if(env.OBJECT_STORAGE_PROVIDER==='r2'&&['SUPABASE_SECRET_KEY','R2_ENDPOINT','R2_BUCKET_NAME','R2_ACCESS_KEY_ID','R2_SECRET_ACCESS_KEY'].some(key=>!env[key]))errors.push('R2 configuration is incomplete.');
+ if(env.OBJECT_STORAGE_PROVIDER==='r2'&&(!env.CRON_SECRET||env.CRON_SECRET.length<32))errors.push('R2 requires a cleanup cron secret of at least 32 characters.');
  if(env.MAIL_PROVIDER==='local')errors.push('Local mail delivery is unavailable on Vercel.');
  if(env.PAYMENTS_PROVIDER!=='disabled'||env.FACIAL_RECOGNITION_ENABLED!=='false')errors.push('Payments and facial recognition must stay disabled for this release.');
  if(env.SUPABASE_DB_PASSWORD||env.SUPABASE_ACCESS_TOKEN)errors.push('Database and CLI credentials must not be deployed.');

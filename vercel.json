@@ -5,5 +5,6 @@
   "buildCommand": "node scripts/check-deployment.mjs && npm run build",
   "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':!docs/**' ':!*.md' ':!tests/**'",
   "regions": ["fra1"],
-  "fluid": true
+  "fluid": true,
+  "crons": [{"path": "/api/cron/files", "schedule": "0 3 * * *"}]
 }

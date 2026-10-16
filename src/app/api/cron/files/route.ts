@@ -1,0 +1,17 @@
+import {timingSafeEqual} from 'node:crypto';
+import {systemClient} from '@/lib/db/system';
+import {storage,storageConfigured} from '@/lib/storage/runtime';
+import {cleanupExpiredFiles} from '@/lib/storage/cleanup';
+
+export const maxDuration=60;
+export const dynamic='force-dynamic';
+export async function GET(request:Request){
+ const headers={'Cache-Control':'private, no-store'};
+ const secret=process.env.CRON_SECRET;
+ const supplied=Buffer.from(request.headers.get('authorization')||'');
+ const expected=Buffer.from(`Bearer ${secret||''}`);
+ if(!secret||secret.length<32||supplied.length!==expected.length||!timingSafeEqual(supplied,expected))return Response.json({error:'unauthorized'},{status:401,headers});
+ if(process.env.OBJECT_STORAGE_PROVIDER!=='r2'||!storageConfigured())return Response.json({error:'storage_not_configured'},{status:503,headers});
+ try{return Response.json(await cleanupExpiredFiles(systemClient(),storage()),{headers});}
+ catch{return Response.json({error:'cleanup_failed'},{status:500,headers});}
+}
