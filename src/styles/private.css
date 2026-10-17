@@ -165,3 +165,10 @@
  .app-sidebar .mobile-app-nav a .navigation-pending{margin:4px 0}
 }
 @media(prefers-reduced-motion:reduce){.navigation-pending,.route-loading>div{animation:none}.academy-switcher summary>svg{transition:none}}
+
+.incident-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;align-items:end;margin:20px 0}
+.incident-filters label{display:grid;gap:6px;font-size:13px;color:var(--ink)}
+.incident-filters input,.incident-filters select{width:100%;min-width:0;min-height:44px;border:1px solid #d8ddd9;border-radius:8px;padding:9px;background:#fff;color:inherit;font:inherit}
+.incident-pagination{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;border-top:1px solid #e3e5e1}
+.incident-pagination a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+#billing-attention-title{scroll-margin-top:90px}

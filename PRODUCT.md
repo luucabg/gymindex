@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Next.js y TypeScript, según la propuesta del proyecto. La petición del 16 de octubre de 2026 establece Vercel, Supabase y Cloudflare R2 como destinos previstos. Esta entrega se desarrolla en local y solo implementa la web pública.
+Next.js, React y TypeScript. Web y PWA para móvil, con Vercel, Supabase y Cloudflare R2. La aplicación privada y la web pública están implementadas. Estado por entorno en docs/PROJECT_STATUS.md.
 
 ## Users
 
@@ -20,7 +20,7 @@ Reunir alumnos, clases, asistencia, cuotas, cobros e inventario en una aplicaci�
 
 ## Capabilities and Constraints
 
-La aplicación de gestión todavía no está implementada. La web muestra ejemplos visuales identificados como DEMO. No hay registros, cobros, procesamiento facial ni formularios conectados. El encargo actual sustituye la primera entrega de panel por una página pública; el resto de las fases se conserva pendiente.
+La aplicación privada conecta Auth, academias, sedes, alumnos, clases, asistencia manual, cuotas y correo. Las demos públicas siguen identificadas. Stripe y Square están comprobados en Sandbox local; pagos alojados y reconocimiento facial real están desactivados. V5 etapa A mejora operación e incidencias sin rehacer la interfaz.
 
 La propuesta comercial conversada es 49 EUR al mes por la primera sede, 29 EUR por sede adicional y 490 EUR al año por la primera sede; capacidad propuesta de 500 alumnos activos por sede. Por petición expresa del propietario, la página usa textos comerciales sin avisos de provisionalidad. Los importes siguen pendientes de confirmación contractual y la contratación no está habilitada.
 

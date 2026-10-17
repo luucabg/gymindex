@@ -25,7 +25,9 @@ try{
  if(stripe.STRIPE_SECRET_KEY)env.SAAS_PAYMENTS_PROVIDER='stripe_sandbox';
 }catch(error){if(error.code!=='ENOENT')throw error;}
 try{env.CRON_SECRET=readFileSync('.local/billing-cron-secret','utf8').trim();}catch{}
-const [mode,...args]=process.argv.slice(2);
+const [mode,...rawArgs]=process.argv.slice(2);
+const args=rawArgs.filter(arg=>arg!=='--payments-disabled');
+if(rawArgs.includes('--payments-disabled')){for(const key of Object.keys(env))if(key.startsWith('SQUARE_')||key.startsWith('STRIPE_'))env[key]='';env.SAAS_PAYMENTS_PROVIDER='disabled';env.TUITION_PAYMENTS_PROVIDER='disabled';}
 if(mode==='https'){env.APP_URL='https://localhost:3002';env.NEXT_DIST_DIR='.next-square-https';}
 if(mode==='build'||mode==='start')env.NEXT_DIST_DIR='.next-build-v3';
 const command=mode==='test'?['node_modules/@playwright/test/cli.js','test','--config','playwright.v3.config.ts',...args]:mode==='script'?args:mode==='build'?['node_modules/next/dist/bin/next','build']:mode==='start'?['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port','3001']:['node_modules/next/dist/bin/next','dev','--hostname','127.0.0.1','--port',mode==='https'?'3002':'3001',...(mode==='https'?['--experimental-https','--experimental-https-key','.local/tls/localhost-key.pem','--experimental-https-cert','.local/tls/localhost.pem']:[])];

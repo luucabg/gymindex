@@ -1,21 +1,31 @@
 import type {SupabaseClient} from '@supabase/supabase-js';
+import type {Database} from '../db/database.types.ts';
 import type {objectStore} from './store.ts';
 
-// System maintenance only. Expiration is fixed by the database, never by a caller.
-// Generated application types disallow direct writes; this service-role job is
-// restricted here to marking expired objects after their bytes have been removed.
-export async function cleanupExpiredFiles(db:SupabaseClient,store:ReturnType<typeof objectStore>){
- const cutoff=new Date().toISOString(),deadline=Date.now()+45000;
- const result=await db.from('stored_objects').select('id,staging_key,final_key').neq('status','deleted').lt('expires_at',cutoff).order('expires_at').order('id').limit(50);
- if(result.error)throw new Error('expired_files_query_failed');
- let removed=0;
- for(const file of result.data){
-  if(Date.now()>=deadline)break;
-  await store.remove(file.staging_key);
-  if(file.final_key)await store.remove(file.final_key);
-  const saved=await db.from('stored_objects').update({status:'deleted'}).eq('id',file.id).lt('expires_at',cutoff);
-  if(saved.error)throw new Error('expired_files_update_failed');
-  removed++;
+// Bounded work, resumable leases and idempotent deletes. Never log storage keys.
+export async function cleanupExpiredFiles(db:SupabaseClient<Database>,store:Pick<ReturnType<typeof objectStore>,'remove'>){
+ const deadline=Date.now()+40000;let processed=0,removed=0,failed=0;
+ while(processed<200&&Date.now()<deadline-1000){
+  const batch=await db.rpc('claim_expired_files',{p_limit:Math.min(10,200-processed)});
+  if(batch.error)throw new Error('expired_files_query_failed');
+  if(!batch.data?.length)break;
+  for(const file of batch.data){
+   // Remaining leases recover after 2 minutes if this invocation times out.
+   if(Date.now()>=deadline-1000)break;
+   let deleted=false;
+   try{
+    const signal=AbortSignal.timeout(Math.min(4000,deadline-Date.now()-500));
+    await store.remove(file.staging_key,signal);
+    if(file.final_key)await store.remove(file.final_key,signal);
+    deleted=true;
+   }catch{failed++;}
+   const saved=await db.rpc('finish_expired_file',{p_id:file.id,p_lease:file.lease,p_removed:deleted});
+   if(saved.error||!saved.data)throw new Error('expired_files_update_failed');
+   processed++;if(deleted)removed++;
+  }
  }
- return{removed,batchFull:result.data.length===50||removed<result.data.length};
+ const backlog=await db.rpc('operation_backlog',{p_task:'files'});
+ if(backlog.error)throw new Error('expired_files_metrics_failed');
+ const {pending,oldest_at}=backlog.data as {pending:number;oldest_at:string|null};
+ return{processed,removed,failed,pending,oldestExpiredAt:oldest_at,batchFull:pending>0};
 }

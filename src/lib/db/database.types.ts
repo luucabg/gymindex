@@ -22,6 +22,7 @@ export type Database = { public: { Tables: {
 "locations": { Row: {"id": string;"organization_id": string;"name": string;"timezone": string;"active": boolean;"created_at": string;"profile_photo_id": string | null;"payment_grace_days": number}; Insert: never; Update: never; Relationships: [] };
 "membership_plans": { Row: {"id": string;"organization_id": string;"location_id": string;"billing_entity_id": string;"name": string;"amount": number;"currency": string;"interval": string;"active": boolean}; Insert: never; Update: never; Relationships: [] };
 "onboarding_progress": { Row: {"user_id": string;"organization_id": string;"step": number;"team_size": string | null;"student_range": string | null;"priorities": string[];"completed_at": string | null;"updated_at": string}; Insert: never; Update: never; Relationships: [] };
+"operation_runs": { Row: {"task": string;"finished_at": string;"processed": number;"failed": number;"error_code": string | null}; Insert: never; Update: never; Relationships: [] };
 "organization_invitations": { Row: {"id": string;"organization_id": string;"email": string;"role": string;"location_ids": string[];"token_hash": string;"status": string;"expires_at": string;"invited_by": string;"accepted_by": string | null;"created_at": string}; Insert: never; Update: never; Relationships: [] };
 "organization_memberships": { Row: {"organization_id": string;"user_id": string;"role": string;"status": string}; Insert: never; Update: never; Relationships: [] };
 "organizations": { Row: {"id": string;"slug": string;"name": string;"country": string;"locale": string;"currency": string;"timezone": string;"disciplines": string[];"created_by": string | null;"created_at": string;"logo_id": string | null}; Insert: never; Update: never; Relationships: [] };
@@ -52,7 +53,7 @@ export type Database = { public: { Tables: {
 "stock_movements": { Row: {"id": string;"organization_id": string;"location_id": string;"variant_id": string;"delta": number;"kind": string;"reason": string;"order_id": string | null;"transfer_id": string | null;"created_at": string;"actor_id": string}; Insert: never; Update: never; Relationships: [] };
 "stock_orders": { Row: {"id": string;"organization_id": string;"location_id": string;"variant_id": string;"student_id": string | null;"quantity": number;"unit_price": number;"returned": number;"state": string;"expires_at": string;"created_at": string;"created_by": string}; Insert: never; Update: never; Relationships: [] };
 "stock_transactions": { Row: {"id": string;"organization_id": string;"location_id": string;"order_id": string;"kind": string;"amount": number;"method": string;"reason": string;"created_at": string;"actor_id": string}; Insert: never; Update: never; Relationships: [] };
-"stored_objects": { Row: {"id": string;"organization_id": string;"location_id": string | null;"session_id": string | null;"uploaded_by": string;"purpose": string;"staging_key": string;"final_key": string | null;"status": string;"expected_bytes": number;"bytes": number | null;"mime": string | null;"width": number | null;"height": number | null;"created_at": string;"expires_at": string}; Insert: never; Update: never; Relationships: [] };
+"stored_objects": { Row: {"id": string;"organization_id": string;"location_id": string | null;"session_id": string | null;"uploaded_by": string;"purpose": string;"staging_key": string;"final_key": string | null;"status": string;"expected_bytes": number;"bytes": number | null;"mime": string | null;"width": number | null;"height": number | null;"created_at": string;"expires_at": string;"cleanup_attempts": number;"cleanup_retry_at": string | null;"cleanup_lease": string | null;"cleanup_locked_until": string | null;"cleanup_error": string | null}; Insert: never; Update: never; Relationships: [] };
 "student_contracts": { Row: {"id": string;"organization_id": string;"location_id": string;"student_id": string;"plan_id": string;"payer_id": string;"amount": number;"currency": string;"status": string;"account_id": string;"stripe_customer_id": string | null;"stripe_subscription_id": string | null;"stripe_session_id": string | null;"created_at": string;"provider": string;"starts_on": string | null;"renews": boolean;"terms_version": string | null;"terms_text": string | null;"terms_accepted_at": string | null;"provider_status": string | null;"last_synced_at": string | null;"provider_period_end": string | null;"cancellation_received_at": string | null;"cancellation_effective_on": string | null;"cancellation_sync_pending": boolean;"discipline": string | null;"billing_kind": string}; Insert: never; Update: never; Relationships: [] };
 "students": { Row: {"id": string;"organization_id": string;"location_id": string;"name": string;"discipline": string;"grade": string;"active": boolean;"created_at": string}; Insert: never; Update: never; Relationships: [] };
 }; Views: Record<string, never>; Functions: {
@@ -71,6 +72,7 @@ export type Database = { public: { Tables: {
 "apply_tuition_sync": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_contract"?: string | null;"p_account"?: string | null;"p_status"?: string | null;"p_end"?: string | null;"p_cancel"?: string | null}; Returns: undefined };
 "archive_plan": { Args: {"p_id"?: string | null}; Returns: undefined };
 "assign_square_location": { Args: {"p_location"?: string | null;"p_square_location"?: string | null}; Returns: undefined };
+"billing_incident_page": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_kind"?: string | null;"p_status"?: string | null;"p_search"?: string | null;"p_age"?: string | null;"p_order"?: string | null;"p_page"?: number | null}; Returns: Json };
 "billing_worker_health": { Args: {"p_org"?: string | null}; Returns: Json };
 "bind_contract_customer": { Args: {"p_contract"?: string | null;"p_account"?: string | null;"p_customer"?: string | null}; Returns: undefined };
 "bind_payment_connection": { Args: {"p_entity"?: string | null;"p_account"?: string | null;"p_enabled"?: boolean | null;"p_submitted"?: boolean | null}; Returns: undefined };
@@ -82,6 +84,7 @@ export type Database = { public: { Tables: {
 "checkpoint_square_disputes": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_cursor"?: string | null}; Returns: undefined };
 "claim_billing_cycle": { Args: Record<string, never>; Returns: string };
 "claim_email": { Args: {"p_org"?: string | null;"p_recipients"?: string[] | null;"p_invitation"?: string | null;"p_provider"?: string | null;"p_message"?: string | null}; Returns: Database['public']['Tables']["email_outbox"]['Row'][] };
+"claim_expired_files": { Args: {"p_limit"?: number | null}; Returns: {"id":string;"staging_key":string;"final_key":string;"lease":string}[] };
 "claim_file": { Args: {"p_id"?: string | null}; Returns: boolean };
 "claim_next_billing_event": { Args: {"p_providers"?: string[] | null}; Returns: Database['public']['Tables']["provider_events"]['Row'][] };
 "claim_payer_checkout": { Args: {"p_hash"?: string | null;"p_terms_version"?: string | null;"p_recurring"?: boolean | null}; Returns: Json };
@@ -115,6 +118,7 @@ export type Database = { public: { Tables: {
 "fee_balances": { Args: {"p_org"?: string | null;"p_limit"?: number | null;"p_offset"?: number | null;"p_location"?: string | null}; Returns: {"id":string;"student_id":string;"student_name":string;"location_id":string;"concept":string;"amount":number;"due_on":string;"received":number;"refunded":number;"outstanding":number}[] };
 "finish_billing_cycle": { Args: {"p_lease"?: string | null;"p_error"?: string | null}; Returns: undefined };
 "finish_email": { Args: {"p_id"?: string | null;"p_attempt"?: number | null;"p_sent"?: boolean | null;"p_provider"?: string | null;"p_error"?: string | null}; Returns: undefined };
+"finish_expired_file": { Args: {"p_id"?: string | null;"p_lease"?: string | null;"p_removed"?: boolean | null}; Returns: boolean };
 "finish_payer_checkout": { Args: {"p_operation"?: string | null;"p_external"?: string | null;"p_status"?: string | null}; Returns: undefined };
 "finish_provider_event": { Args: {"p_id"?: string | null;"p_attempt"?: number | null;"p_error"?: string | null}; Returns: undefined };
 "finish_recognition": { Args: {"p_job"?: string | null;"p_attempt"?: number | null;"p_candidates"?: Json | null}; Returns: undefined };
@@ -138,10 +142,12 @@ export type Database = { public: { Tables: {
 "invite_member": { Args: {"p_org"?: string | null;"p_email"?: string | null;"p_role"?: string | null;"p_locations"?: string[] | null}; Returns: string };
 "issue_payer_link": { Args: {"p_contract"?: string | null;"p_hash"?: string | null}; Returns: string };
 "mark_square_revoked": { Args: {"p_event"?: string | null;"p_attempt"?: number | null}; Returns: undefined };
+"operation_backlog": { Args: {"p_task"?: string | null}; Returns: Json };
 "payer_cancellation": { Args: {"p_hash"?: string | null;"p_challenge"?: string | null;"p_id"?: string | null;"p_kind"?: string | null;"p_reason"?: string | null}; Returns: Json };
 "payer_management_context": { Args: {"p_hash"?: string | null;"p_challenge"?: string | null}; Returns: Json };
 "payer_offer": { Args: {"p_hash"?: string | null}; Returns: Json };
 "payment_history": { Args: {"p_org"?: string | null;"p_limit"?: number | null;"p_offset"?: number | null;"p_location"?: string | null}; Returns: {"id":string;"due_id":string;"amount":number;"method":string;"paid_at":string;"reference":string;"refunded":number}[] };
+"platform_operations": { Args: Record<string, never>; Returns: Json };
 "platform_overview": { Args: Record<string, never>; Returns: {"organization_id":string;"name":string;"status":string;"expires_at":string;"locations":number;"owner_email":string}[] };
 "prepare_billing_cycle": { Args: {"p_lease"?: string | null}; Returns: number };
 "prepare_billing_cycle_v3": { Args: {"p_lease"?: string | null}; Returns: number };
@@ -158,6 +164,7 @@ export type Database = { public: { Tables: {
 "quote_saas_change": { Args: {"p_id"?: string | null;"p_amount"?: number | null}; Returns: undefined };
 "record_attendance": { Args: {"p_session"?: string | null;"p_student"?: string | null;"p_present"?: boolean | null}; Returns: undefined };
 "record_email_event": { Args: {"p_id"?: string | null;"p_provider"?: string | null;"p_status"?: string | null;"p_recipient"?: string | null;"p_occurred"?: string | null}; Returns: undefined };
+"record_operation": { Args: {"p_task"?: string | null;"p_processed"?: number | null;"p_failed"?: number | null;"p_error"?: string | null}; Returns: undefined };
 "record_payment": { Args: {"p_due"?: string | null;"p_id"?: string | null;"p_amount"?: number | null;"p_method"?: string | null;"p_paid_at"?: string | null;"p_reference"?: string | null}; Returns: string };
 "record_payment_on_date": { Args: {"p_due"?: string | null;"p_id"?: string | null;"p_amount"?: number | null;"p_method"?: string | null;"p_day"?: string | null;"p_reference"?: string | null}; Returns: string };
 "refresh_billing_attention": { Args: {"p_org"?: string | null;"p_location"?: string | null}; Returns: undefined };

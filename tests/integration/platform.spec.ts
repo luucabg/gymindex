@@ -56,6 +56,7 @@ test('platform MFA, pilot invitation, first location and administrator navigatio
   await page.getByLabel('Código del autenticador',{exact:true}).fill(totp(secret));
   await page.getByRole('button',{name:'Verificar',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Administración de gymindex',exact:true})).toBeVisible();
+  const operations=page.locator('section').filter({has:page.getByRole('heading',{name:'Procesos automáticos',exact:true})});await expect(operations.locator('tbody tr')).toHaveCount(3);await expect(operations).not.toContainText('Invalid Date');mkdirSync('.local/v5/screenshots',{recursive:true});await operations.screenshot({path:'.local/v5/screenshots/operations-platform.png'});
   const recipient=await identity('pilot');
   const name=`Piloto sintético ${recipient.id.slice(0,8)}`;
   await page.getByLabel('Nombre',{exact:true}).fill(name);
@@ -116,7 +117,7 @@ test('platform MFA, pilot invitation, first location and administrator navigatio
   }finally{await recipientContext.close();await recipient.db.auth.signOut();}
   await page.getByRole('searchbox',{name:'Buscar academia',exact:true}).fill(name);
   await page.getByRole('button',{name:'Buscar',exact:true}).click();
-  await expect(page.locator('tbody tr')).toHaveCount(1);
+  await expect(page.locator('section').filter({has:page.getByRole('heading',{name:'Administración de gymindex',exact:true})}).locator('tbody tr')).toHaveCount(1);
   await expect(page.getByRole('cell',{name,exact:true})).toBeVisible();
   await page.evaluate(()=>window.scrollTo(0,0));
   mkdirSync('.local/qa',{recursive:true});

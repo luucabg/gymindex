@@ -22,7 +22,7 @@ export async function drainBilling(db:SupabaseClient<Database>){
    return context;
   };
   const providers=['stripe','square'].filter(p=>p==='stripe'?stripeConfigured():squareConfigured());
-  for(let turn=0;turn<6&&Date.now()<deadline-5000&&providers.length;turn++){
+  for(let turn=0;turn<30&&Date.now()<deadline-5000&&providers.length;turn++){
     const claimed=await db.rpc('claim_next_billing_event',{p_providers:providers});if(claimed.error)throw new Error('event_claim_failed');const job=claimed.data?.[0];if(!job)break;
     const provider=job.provider;
     let problem:string|null=null,complete=true;

@@ -1,6 +1,6 @@
 # gymindex: instrucciones del proyecto
 
-gymindex es un nombre provisional. Estamos construyendo un SaaS de gestión de
+gymindex es la marca del SaaS de gestión de
 academias y gimnasios, no una landing ni una aplicación personal de entrenamientos.
 El primer caso es Barão: Mislata y Cork. El producto debe admitir otros clientes.
 
@@ -17,7 +17,8 @@ y documentar cualquier bloqueo antes de habilitar una integración pendiente.
 ## Contexto que debes leer
 
 Al empezar una sesión, lee `README.md` y `docs/PROJECT_STATUS.md`.
-Para cobros, la entrega vigente es Square V4: lee primero la sección más reciente
+La entrega vigente es V5 etapa A: lee PROMPT_PILOTO_V5.txt y docs/REVISION_PRODUCTO_V5.md.
+Para cobros se conserva Square V4: lee la sección más reciente
 de `docs/HANDOFF_LATEST.md` y `docs/SQUARE_V4_STATUS.md`. El encargo aportado está
 en `PROMPT_SQUARE_V4.txt` y `docs/SQUARE_V4_IMPLEMENTACION.md`; V3 se conserva como
 antecedente. Square cobra cuotas de alumnos solo en Sandbox local. Stripe sigue
@@ -94,4 +95,4 @@ Aplicación Next.js/TypeScript con web pública y rutas privadas conectadas a Su
 - `npm run db:types`: tipos generados de migraciones.
 - `npm run test:e2e`: Playwright en Chrome, escritorio y emulación móvil.
 
-Alcance vigente ampliado expresamente el 16 de octubre de 2026: conservar la página pública y construir la aplicación privada persistente según los documentos V2. Se autoriza el repositorio privado indicado y los recursos de desarrollo concretos de `docs/ACCOUNTS_SETUP.local.md`, que nunca se versiona. Sin publicación, contratación, activación de facturación, Stripe live ni datos reales. Aimos queda fuera de alcance. Seguir los hitos disponibles, documentar bloqueos por servicio y dejar `docs/HANDOFF_LATEST.md`.
+Alcance vigente ampliado expresamente el 16 de octubre de 2026: conservar la página pública y construir la aplicación privada persistente según los documentos V2. Se autoriza el repositorio privado indicado y los recursos de desarrollo concretos de `docs/ACCOUNTS_SETUP.local.md`, que nunca se versiona. La publicación sigue la autorización vigente indicada arriba. Sin contratación, activación de facturación, Stripe live ni datos reales. Aimos queda fuera de alcance. Seguir los hitos disponibles, documentar bloqueos por servicio y dejar `docs/HANDOFF_LATEST.md`.

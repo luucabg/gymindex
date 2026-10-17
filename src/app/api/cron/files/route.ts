@@ -2,6 +2,7 @@ import {timingSafeEqual} from 'node:crypto';
 import {systemClient} from '@/lib/db/system';
 import {storage,storageConfigured} from '@/lib/storage/runtime';
 import {cleanupExpiredFiles} from '@/lib/storage/cleanup';
+import {recordOperation} from '@/lib/operations';
 
 export const maxDuration=60;
 export const dynamic='force-dynamic';
@@ -14,8 +15,10 @@ export async function GET(request:Request){
  try{
   const db=systemClient();const purged=await db.rpc('purge_expired_biometric_consents');if(purged.error)throw new Error('consent_cleanup_failed');
   if(process.env.OBJECT_STORAGE_PROVIDER!=='r2'||!storageConfigured())return Response.json({error:'storage_not_configured'},{status:503,headers});
-  return Response.json({...await cleanupExpiredFiles(db,storage()),consentsRemoved:purged.data},{headers});
+  const result=await cleanupExpiredFiles(db,storage());
+  await recordOperation(db,'files',result);
+  return Response.json({...result,consentsRemoved:purged.data},{status:result.failed?503:200,headers});
  }
- catch{return Response.json({error:'cleanup_failed'},{status:500,headers});}
+ catch{await recordOperation(systemClient(),'files',{processed:0,failed:1,error:'cleanup_failed'}).catch(()=>{});return Response.json({error:'cleanup_failed'},{status:500,headers});}
 }
 export const POST=GET;

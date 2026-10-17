@@ -1,3 +1,5 @@
+> Evidencia histórica de Square V4. Para publicación y pendientes vigentes, consultar PROJECT_STATUS.md. Esta entrega no se ha repetido externamente en V5.
+
 # Square V4: implementación y evidencias
 
 17 de octubre de 2026. Código publicado en gymindex.app desde `793297d`, junto con las migraciones 27 a 43, bajo la nueva autorización permanente del propietario. Los cobros Square permanecen exclusivamente en Sandbox local. No se han publicado sus credenciales ni se ha activado OAuth o cobro alojado. Sin cargos reales, datos reales de alumnos ni intervención en Aimos. El historial de pruebas V4 descrito debajo corresponde al Sandbox local.

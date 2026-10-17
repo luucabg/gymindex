@@ -1,0 +1,35 @@
+Continúa GymIndex sobre el código actual. He añadido una revisión V5 de producto y operación.
+
+Lee AGENTS.md, docs/PROJECT_STATUS.md, la sección realmente vigente de docs/HANDOFF_LATEST.md, docs/REVISION_PRODUCTO_V5.md y docs/ACEPTACION_PILOTO_V5.md.
+
+Contrasta la revisión con el repositorio actual. El ZIP revisado puede ser anterior a tus cambios. No des por cierta una carencia que ya esté resuelta ni borres avances por documentos antiguos. Prepara un plan breve basado en código, revísalo críticamente una vez y ejecuta el primer hito acotado.
+
+OBJETIVO DE ESTE ENCARGO: ETAPA A, OPERACIÓN Y CONTROL.
+No es implementar todo el backlog V5, ni volver a construir Square o Stripe.
+
+1. Aclara en una única matriz qué funciona localmente, qué está verificado contra sandbox, qué está publicado y qué falta para producción. Conserva un historial resumido, pero elimina contradicciones en los documentos de estado vigentes. No uses verificaciones antiguas como nuevas.
+
+2. Resuelve la bandeja de incidencias: total real, navegación por todos los resultados, filtros, permisos y consultas acotadas. La revisión observó limit(30) con solo las incidencias más antiguas y carga de todos los nombres. Mantén el contacto/acuse separado de resolver la causa económica. No debe ocultarse una incidencia nueva porque existen muchas antiguas.
+
+3. Revisa y corrige el drenaje de trabajos y archivos. La revisión observó un único cron de archivos diario y un lote máximo de 50, además de /api/cron/billing con POST sin scheduler declarado en vercel.json. Comprueba si hay un invocador externo autorizado antes de asumir su ausencia. Define un mecanismo reproducible compatible, continuación acotada, errores por tarea, reintentos, aislamiento, métricas de retraso y procedimiento de recuperación. No contrates un servicio nuevo para resolverlo sin autorización.
+
+4. Define la política de impago de la propia suscripción GymIndex, independiente de la cuota de alumnos. Ahora past_due no concede escrituras habituales. Presenta la propuesta de gracia y suspensión gradual sin inventar condiciones contractuales ni activar un plazo nuevo arbitrariamente. Implementa y prueba las partes reversibles que no requieren esa decisión, preservando recuperación, bajas y derechos aplicables.
+
+5. Conserva las barreras sandbox/live. Prepara validadores, configuración y pruebas para staging de pagos, pero no elimines simplemente las comprobaciones localhost/VERCEL ni actives live. No alteres identidades de cuentas, precios o bancos. No toques Aimos. No cambies permisos ni despliegues externos por el mero hecho de disponer de una sesión abierta.
+
+6. Reutiliza scripts/export-review.mjs; no crees otro exportador paralelo. Añade explícitamente los archivos de configuración y documentos vigentes necesarios, incluido vercel.json, manteniendo una lista de inclusión y comprobación de secretos. No uses ni copies los secretos de archivos compartidos. No rotes ni revoques credenciales sin una operación expresamente autorizada y plan de actualización de consumidores.
+
+7. Prepara una verificación reproducible con Node 24 y los tests pertinentes. Evalúa CI si no está ya configurado. Deja procedimiento de restauración y repetición segura de conciliación, sin ejecutar restauraciones sobre entornos existentes. No prometas recuperación que no has ensayado.
+
+PRESERVA:
+- Interfaz, navegación, ES/EN/PT y PWA.
+- Precios 49/29 EUR mensuales, 490/290 EUR anuales y decisiones comerciales vigentes.
+- Stripe para la suscripción de GymIndex y Square para cuotas deportivas.
+- RLS, MFA, controles de acceso, contratos, cobertura, excepciones, bajas y trazabilidad.
+- Datos actuales y migraciones compatibles. No reinicies bases ni hagas un refactor global.
+
+DESPUÉS, SOLO PLANIFICA la etapa B: importación con previsualización, contactos/tutores reutilizables y validación en recepción. Documenta el impacto del modelo actual de un alumno/una sede/una disciplina y la futura ampliación, sin mezclar esa migración grande con este primer lote.
+
+Al terminar, entrega código y pruebas del hito, comandos/resultados nuevos, lo no probado, bloqueos humanos concretos y siguiente tarea. Actualiza el estado canónico y HANDOFF sin otra colección de afirmaciones contradictorias. Las evidencias deben distinguir simulación, integración local, sandbox externo y servicio publicado.
+
+No hagas cobros reales, pruebas con alumnos reales, compras o activaciones de costes. Las autorizaciones anteriores solo se aplican a su alcance real; este encargo no concede permisos nuevos sobre servicios externos. Continúa con tareas independientes cuando una aprobación bloquee otra, sin eludir controles.

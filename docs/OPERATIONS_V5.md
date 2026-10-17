@@ -1,0 +1,73 @@
+# Operación V5, etapa A
+
+La matriz vigente está en PROJECT_STATUS.md. Esta guía describe mecanismos y reproducción, no certifica por sí sola su ejecución.
+
+## Incidencias
+
+`billing_incident_page` devuelve total y 30 resultados por página bajo RLS del usuario. Incluye nombre del alumno en esa misma consulta, filtros de motivo, contacto, estado, antigüedad y búsqueda literal. Orden inicial por fecha descendente e id para desempatar. Una página inexistente se ajusta a la última. El selector de sede de la aplicación conserva el ámbito.
+
+El contacto escribe una nota y un evento de auditoría; no marca pagada una cuota ni resuelve su causa. Las revisiones de asistencia conservan su cierre explícito. Los cambios en alumno, cuota, pago y devolución actualizan las incidencias del alumno afectado. La revisión temporal recorre hasta 100 alumnos por ciclo con cursor persistido; no se recorre la academia entera al abrir la bandeja. Con N alumnos, una vuelta puede necesitar ceil(N/100) ciclos de cinco minutos y uno adicional para reiniciar el cursor.
+
+## Ejecutores existentes y capacidad
+
+Supabase pg_cron invoca por POST mediante pg_net los endpoints alojados. La credencial existente está en Vault. No se copia a logs ni a Git. Los scripts `provision-mail-cron.mjs`, `provision-billing-cron.sql`, `provision-file-cron.sql` y el programador de horarios describen el aprovisionamiento explícito. No basta con el estado succeeded de cron: este solo confirma el despacho; revisar la respuesta de pg_net y el latido de la aplicación.
+
+- Correo: cada cinco minutos, hasta 30 trabajos y 40 segundos. Mantiene arrendamientos, presupuesto, prioridad y reintentos existentes. Los fallos de entrega devuelven 503. El resultado distingue aceptados, fallidos y pendientes; aceptado por Resend no implica entregado al buzón.
+- Conciliación: cada cinco minutos, hasta 30 avisos y 40 segundos, con reparto entre proveedores y vendedores, puntos de continuación y protección frente a ejecuciones antiguas. Conserva los límites de preparación de contratos y alumnos. Un proveedor sin configurar con trabajo pendiente genera alerta.
+- Archivos: propuesta aplicada por el script de aprovisionamiento, cada cinco minutos en el minuto 3 del intervalo. Solo despacha si hay archivos o consentimientos caducados. Conserva el GET diario de Vercel como respaldo idempotente. Hasta 200 objetos y 40 segundos por llamada, lotes de diez, reserva de dos minutos, timeout de almacenamiento de cuatro segundos por objeto. Un fallo no interrumpe los demás. Reintento exponencial desde un minuto hasta una hora. No hay límite final que abandone el archivo silenciosamente.
+
+Estas son cotas, no rendimiento garantizado. Si el proveedor tarda, se procesa menos. La continuidad depende de la siguiente invocación, no de un proceso vivo en el PC. Las reservas abandonadas vencen solas. Los borrados repetidos de claves ausentes son idempotentes. Un objeto no se marca eliminado hasta borrar su contenido temporal y final. El acceso rechaza la caducidad aunque el proveedor de almacenamiento falle. La limpieza no borra asistencias ni aplica la caducidad de fotos a documentos de consentimiento.
+
+`operation_runs` conserva la última ejecución por cola, con contadores y código de error genérico. `operation_backlog` mide pendientes, fallidos y fecha más antigua. Solo el servicio tiene acceso directo. El panel de plataforma exige MFA y muestra los agregados, sin correos, tokens ni claves de archivos. Alerta por errores, trabajo de correo/conciliación de más de 15 minutos o archivos caducados de más de una hora. Son umbrales de operación, no plazos contractuales. No hay alertas externas nuevas ni garantía de respuesta humana permanente.
+
+## Reproducción local
+
+Node 24.19.0, dependencias de package-lock.json. Docker y Supabase CLI local, sin base alojada ni credenciales externas:
+
+```powershell
+npm ci
+npm test
+npm run test:db
+npm run db:types
+npm run typecheck
+npm run lint
+npm run build
+npx supabase start
+npx supabase status -o env > .local/supabase.env
+npx supabase migration up --local
+node scripts/local-v3.mjs dev --payments-disabled
+```
+
+En otro terminal:
+
+```powershell
+node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config playwright.operations.config.ts
+node scripts/restore-rehearsal.mjs
+node scripts/export-review.mjs
+```
+
+El modo `--payments-disabled` neutraliza ambos proveedores incluso si existen archivos Sandbox locales. El navegador usa cuentas sintéticas de Auth local. Los datos de prueba no se borran mediante reset. La suite PostgreSQL/PGlite crea una base nueva para cada prueba; su Auth es una representación para comprobar políticas, no el servicio Supabase Auth. La limpieza prueba bytes locales reales y simula un único fallo de almacenamiento.
+
+CI está preparada en `.github/workflows/verify.yml`, manual o en solicitudes de incorporación a main. Node fijado, acciones oficiales fijadas por commit, permisos de lectura, sin secretos ni proveedores habilitados. No configura planes ni se ejecuta por cada push. Su ejecución remota debe registrarse por separado de las comprobaciones locales.
+
+## Incidencia operativa y repetición segura
+
+1. Revisar el panel de plataforma, cron.job, últimas respuestas de net._http_response y errores sanitizados. No imprimir cabeceras, Vault, cargas de correo ni payloads de proveedores.
+2. Corregir configuración o conectividad antes de reintentar. No editar importes, períodos ni estados de pago para limpiar una alerta.
+3. Reinvocar el endpoint autorizado con el mismo secreto, sin rotarlo. Usar POST; archivos también acepta GET por compatibilidad. Respuestas 401 no se reintentan con menos seguridad.
+4. Dejar actuar los arrendamientos y el retroceso de reintentos. Para un aviso agotado, revisar la identidad de cuenta y el objeto en Sandbox antes de cualquier intervención de mantenimiento. No existe un botón para reactivar avisos agotados. La conciliación periódica vuelve a consultar contratos desactualizados con un nuevo aviso deduplicado por hora; conserva el aviso fallido original como diagnóstico. No crear otro checkout ni otra suscripción para recuperarlo.
+5. Comprobar el saldo por período, identificadores originales, reducción de pendientes y última sincronización. Una respuesta HTTP 200 no demuestra que toda una cola esté vacía.
+
+## Restauración
+
+`scripts/restore-rehearsal.mjs` crea dos bases nuevas de nombre aleatorio en el PostgreSQL de Supabase local, aplica las migraciones, genera datos sintéticos, hace pg_dump y pg_restore y comprueba lectura por propietario y rechazo entre organizaciones. Retiene las colas restauradas con available_at y locked_at en infinito. Elimina únicamente las bases que acaba de crear. No conecta una API de pagos ni envía correo. El dump sintético queda en .local/v5, excluido de Git.
+
+Esto ensaya esquema, datos de aplicación y RLS con un esquema Auth mínimo. No prueba restaurar un proyecto Supabase completo, identidades reales, Vault, cron, R2 ni recuperación ante pérdida de región. No ejecutar este procedimiento contra la base existente.
+
+Antes de una recuperación real: copia cifrada de DB, inventario de objetos y configuración, entorno nuevo aislado con ejecutores y pagos desactivados; restaurar y validar permisos; reconciliar con los proveedores en lectura; identificar operaciones ya cobradas o enviadas después de la copia; revisar cada cola retenida y liberar por lotes. No reactivar un worker sobre un snapshot antiguo sin esa conciliación. Los archivos ya caducados se mantienen inaccesibles y no deben resucitar desde una copia. Restaurar almacenamiento y Auth completo requiere un ensayo adicional autorizado.
+
+## Staging de pagos
+
+`check-payment-staging.mjs` valida un archivo local dedicado `.env.payment-staging.local` y un manifiesto autorizado `.local/payment-staging-approved.json` con origin, database, stripeAccount y squareApplication. Exige HTTPS, base distinta de gymindex.app, identidades esperadas, claves Sandbox y webhooks de ese origen. No activa nada y no modifica CSP. Un resultado correcto de configuración no prueba identidad API, entrega externa ni contratación.
+
+Queda pendiente un entorno alojado separado autorizado, claves específicas, comprobación por API de cada identidad, OAuth y webhooks HTTPS estables. Las barreras actuales de despliegue y de Square local siguen cerradas. No se usarán la base publicada ni una variable global como sustituto de ese proceso.

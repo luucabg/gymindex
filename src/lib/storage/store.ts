@@ -19,7 +19,7 @@ export function objectStore(config:StoreConfig){
  if(config.provider==="local")return{
   async put(key:string,bytes:Uint8Array){if(bytes.length>MAX_FILE_BYTES)throw new Error("invalid_size");const file=safeObjectPath(config.root,key);await mkdir(path.dirname(file),{recursive:true});await writeFile(file,bytes,{flag:"wx",mode:0o600});},
   async get(key:string){const bytes=await readFile(safeObjectPath(config.root,key));if(bytes.length>MAX_FILE_BYTES)throw new Error("invalid_size");return bytes;},
-  async remove(key:string){await unlink(safeObjectPath(config.root,key)).catch((error:NodeJS.ErrnoException)=>{if(error.code!=="ENOENT")throw error;});},
+  async remove(key:string,signal?:AbortSignal){signal?.throwIfAborted();await unlink(safeObjectPath(config.root,key)).catch((error:NodeJS.ErrnoException)=>{if(error.code!=="ENOENT")throw error;});},
   async putUrl(){return null;},async getUrl(){return null;},
  };
  if(!r2Endpoint.test(config.endpoint)||!config.bucket||!config.accessKeyId||!config.secretAccessKey)throw new Error("r2_eu_configuration_required");
@@ -28,7 +28,7 @@ export function objectStore(config:StoreConfig){
  return{
   async put(key:string,bytes:Uint8Array){if(bytes.length>MAX_FILE_BYTES)throw new Error("invalid_size");await client.send(new PutObjectCommand({...input(key),Body:bytes,ContentType:"image/webp",CacheControl:"private, no-store",IfNoneMatch:"*"}));},
   async get(key:string){const result=await client.send(new GetObjectCommand({...input(key),Range:`bytes=0-${MAX_FILE_BYTES}`}));const bytes=await result.Body?.transformToByteArray();if(!bytes?.length||bytes.length>MAX_FILE_BYTES)throw new Error("invalid_size");return Buffer.from(bytes);},
-  async remove(key:string){await client.send(new DeleteObjectCommand(input(key)));},
+  async remove(key:string,signal?:AbortSignal){await client.send(new DeleteObjectCommand(input(key)),{abortSignal:signal});},
   async putUrl(key:string,size:number){if(!Number.isInteger(size)||size<1||size>MAX_FILE_BYTES)throw new Error("invalid_size");return getSignedUrl(client,new PutObjectCommand({...input(key),ContentType:"application/octet-stream",ContentLength:size}),{expiresIn:120,signableHeaders:new Set(["content-type","content-length"])});},
   async getUrl(key:string,profile=false,ttl=60){return getSignedUrl(client,new GetObjectCommand({...input(key),ResponseContentType:"image/webp",ResponseContentDisposition:"inline",ResponseCacheControl:profile?"private, max-age=300":"private, no-store"}),{expiresIn:profile?600:Math.max(1,Math.min(60,ttl))});},
  };

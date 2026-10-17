@@ -1,6 +1,26 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
 import {database,identity,asUser,createOrg,location} from './harness.ts';
+
+test('V5 A12: SaaS arrears preserve reading and student cancellation; recovery restores writes without changing tuition',async()=>{
+ const db=await database();try{
+ const owner=await identity(db,'saas-arrears@example.test');await asUser(db,owner);const org=await createOrg(db,'SaaS arrears'),loc=await location(db,org,'Test');
+ const student=randomUUID(),plan=randomUUID(),contract=randomUUID();
+ await db.query("select public.save_billing_entity($1,$2,$3,'Synthetic entity','ES')",[org,loc,randomUUID()]);await db.query("select public.create_plan($1,$2,$3,'BJJ monthly',4900)",[org,loc,plan]);
+ await db.query("select public.save_student($1,$2,$3,'Synthetic student','BJJ','',true)",[org,loc,student]);await db.query("select public.create_student_contract($1,$2,$3,'Synthetic payer','payer@example.test',current_date,'Synthetic agreed terms','manual')",[contract,plan,student]);
+ await db.exec('reset role');await db.query("update public.saas_accounts set status='past_due' where organization_id=$1",[org]);await asUser(db,owner);
+ assert.equal((await db.query('select id from public.students where id=$1',[student])).rows.length,1);
+ await assert.rejects(db.query("select public.save_student($1,$2,$3,'Changed name','BJJ','',true)",[org,loc,student]),/trial_expired/);
+ await db.query("select public.communicate_cancellation($1,$2,'end_of_period',null,'SaaS is unpaid')",[contract,randomUUID()]);
+ assert.equal((await db.query('select * from public.contract_notices where contract_id=$1',[contract])).rows.length,1);
+ const before=(await db.query('select * from public.student_contracts where id=$1',[contract])).rows;
+ await db.exec('reset role');await db.query("update public.saas_accounts set status='active',current_period_end=now()+interval '1 month' where organization_id=$1",[org]);await asUser(db,owner);
+ await db.query("select public.save_student($1,$2,$3,'Changed name','BJJ','',true)",[org,loc,student]);
+ assert.deepEqual((await db.query('select * from public.student_contracts where id=$1',[contract])).rows,before);
+ assert.equal((await db.query('select organization_id from public.saas_accounts where organization_id=$1',[org])).rows.length,1);
+ }finally{await db.close();}
+});
 
 test('Checkout survives 23h30, changes period only after confirmed expiry, and fences old retries',async()=>{
  const db=await database();try{
