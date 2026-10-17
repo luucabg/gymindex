@@ -2,6 +2,45 @@
 
 Actualizado: 17 de octubre de 2026.
 
+## Entrega más reciente: identidad del equipo y navegación por sede
+
+Cambios sobre el commit local `6a7f32d`, en `codex/square-v4`. La versión alojada, sus datos y las cuentas de proveedores no se han modificado. No se ha ejecutado push ni despliegue.
+
+### Resultado y decisiones
+
+- El logo del equipo sustituye su nombre pequeño junto a ES/EN/PT. Sin imagen, aparece un emblema con iniciales. El enlace abre Configuración, donde propietarios y administradores pueden cambiarlo. Se conserva un logo propio por sede. No se ha inventado ni guardado una marca en el equipo real de Felipe.
+- El selector lateral ofrece Vista general y las sedes que autoriza RLS, con sus imágenes. Otros equipos quedan en un grupo secundario si el usuario pertenece a varios. El selector cierra con clic exterior, Escape, pérdida de foco de ventana, salida de foco hacia otro control y navegación. Escape devuelve el foco al control.
+- La selección usa `?location=UUID`, sin preferencias globales compartidas entre pestañas. Se mantiene al navegar, consultar una ficha y cambiar idioma. Cambiar de sede sale de la ficha anterior y limpia filtros incompatibles. El servidor rechaza sedes ajenas o identificadores inválidos.
+- Alumnos, clases, cuotas, planes, incidencias, existencias, ventas, contratos Stripe, informes, CSV y recordatorios respetan la sede. Las consultas filtran antes de limitar o paginar. Vista general reúne las sedes permitidas; se ha eliminado el selector redundante de incidencias. Sedes y personal, catálogo de productos y configuración general conservan su alcance de equipo.
+- El contenedor privado pasa a un layout persistente. El contexto se comparte con React `cache` exclusivamente dentro de la petición; no hay caché global de datos privados. Las rutas tienen estado de carga parcial y los enlaces muestran espera. Las pruebas observan el mismo elemento de cabecera antes y después de navegar, y comprueban la respuesta visual con una demora controlada. No es una medición de mejora de latencia frente a la versión anterior.
+- Se reutiliza el circuito privado de imágenes, con reducción en navegador, validación en servidor, WebP de 256 por 256 píxeles, hasta 64 KiB y retirada de metadatos. El nuevo propósito `team_logo` usa ámbito de equipo explícito; los demás objetos siguen obligados a tener sede. Solo miembros activos ven el logo vigente, y solo propietario/administrador puede modificarlo. Imágenes sustituidas o retiradas caducan para el limpiador existente. Caché privada de cinco minutos y URL de objeto distinta tras reemplazar.
+
+### Migraciones y verificación ejecutada
+
+`202610160042_team_logos.sql` añade identidad de equipo, controles, permisos y conservación de imágenes. `202610160043_location_views.sql` añade filtro opcional de sede a las consultas agregadas. Sus llamadas anteriores siguen usando todas las sedes permitidas. No modifica movimientos de dinero ni contratos existentes. Ambas se aplicaron a `supabase_db_gymindex-local` sin reiniciar ni borrar datos.
+
+| Comando | Resultado |
+| --- | --- |
+| `node scripts/migrate-local.mjs` | Migraciones 42 y 43 aplicadas solo a Docker. |
+| `npm run db:types` | Tipos generados desde las 43 migraciones. |
+| `npm test` | 32 aprobadas. Incluye conservación y limpieza explícita del contexto en enlaces. |
+| `npm run test:db` | 32 aprobadas. Incluye límites de imágenes, permisos, reemplazo, miembros revocados, filtros antes de paginar, informes, CSV, recordatorios y aislamiento de sedes. |
+| `node scripts/local-v3.mjs build` | Compilación de producción local correcta. |
+| `node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.academy-view.config.ts --project academy-desktop` | 9 aprobadas en 35,5 s. |
+| Mismo comando con `--project academy-mobile` | 9 aprobadas en 47,5 s, WebKit con iPhone emulado. |
+| `node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.tuition.config.ts` | 4 regresiones aprobadas. Conexiones de proveedor sintéticas, sin cargos ni llamadas bancarias nuevas. |
+| `npm run lint`, `npm run typecheck`, `git diff --check` | Correctos tras los cambios. |
+
+Los recorridos de paneles usan Auth, PostgreSQL y almacenamiento local reales con usuarios e imágenes sintéticos. Se comprueban persistencia tras recargar, independencia entre logo y foto de sede, tamaño y metadatos, falta de acceso anónimo, docente/gestor restringido, tres idiomas, historial, cierre del selector, navegación y pantallas de 320 a 1280 píxeles. Se mantienen las pruebas previas de imágenes, menús y permisos. Los primeros fallos de la suite nueva fueron un nombre de argumento incorrecto en su fixture, comparación de URL relativa con absoluta y un clic de prueba tapado por el desplegable móvil; corregidos antes de las ejecuciones completas indicadas. La latencia forzada es exclusivamente una prueba de interfaz.
+
+También se interactuó mediante Playwright CLI y se revisaron las capturas de escritorio y móvil. Evidencia ignorada por Git: `.local/academy-unit.log`, `academy-db.log`, `academy-build.log`, `academy-types.log`, `academy-lint.log`, `academy-desktop.log`, `academy-mobile.log`, `academy-tuition-regression.log`; imágenes en `.local/evidence/selector-final-desktop.png`, `selector-final-mobile.png`, `academy-selector-academy-*.png` y `team-logo-academy-*.png`. La invocación del detector de Impeccable no emitió un informe; no se presenta como una auditoría automática aprobada.
+
+### Arranque y límites
+
+Con Docker activo, ejecutar `node scripts/local-v3.mjs` y abrir `http://127.0.0.1:3001`. Este ejecutor fuerza Auth y archivos locales y no carga las credenciales de almacenamiento alojado. Para comprobar el compilado local, ejecutar primero `node scripts/local-v3.mjs build` y después `node scripts/local-v3.mjs start`, con el puerto 3001 libre. Se deja este último servidor accesible para revisión.
+
+Faltan pruebas físicas en iPhone y Android y aceptación de Felipe. No se ha ensayado esta entrega nueva con R2 remoto ni se ha medido rendimiento de producción. La cadena Square V4 y las migraciones 41, 42 y 43 continúan sin alojar; publicar requiere autorización específica, revisión de esa cadena y configuración correspondiente. Se conservan los bloqueos de Stripe, países, monedas, correo y procesos de conciliación descritos en las entregas anteriores. No hace falta aportar credenciales para revisar estos cambios locales.
+
 ## Entrega más reciente: elección de proveedor de cuotas
 
 Implementado en local, sobre `78c03d9`, sin push, despliegue ni cambios en la base alojada. La migración 41 se ha aplicado únicamente a `supabase_db_gymindex-local`. Stripe sigue gestionando la suscripción SaaS y sus contratos anteriores. Esta entrega no activa cobros reales ni amplía Square fuera del Sandbox local ES/IE.

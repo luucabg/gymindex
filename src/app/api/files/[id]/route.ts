@@ -13,15 +13,15 @@ export async function GET(request:NextRequest,{params}:Params){try{
  const {db}=await apiUser(request,false);const {id}=await params;if(!uuid(id))throw new Error("invalid_input");
  const {data,error}=await db.from("stored_objects").select("*").eq("id",id).single();
  if(error||!data||data.status!=="ready"||!data.final_key||new Date(data.expires_at)<new Date())throw new Error("access_denied");
- const profile=data.purpose==="logo",cache=profile?"private, max-age=300":"private, no-store";
+ const profile=["logo","team_logo"].includes(data.purpose),cache=profile?"private, max-age=300":"private, no-store";
  const store=storage();const url=await store.getUrl(data.final_key,profile);if(url)return new Response(null,{status:302,headers:{Location:url,"Cache-Control":cache,"Referrer-Policy":"no-referrer","Vary":"Cookie"}});
  const bytes=await store.get(data.final_key);return new Response(new Uint8Array(bytes),{headers:{"Content-Type":"image/webp","X-Content-Type-Options":"nosniff","Content-Security-Policy":"default-src 'none'","Cache-Control":cache,"Vary":"Cookie"}});
  }catch(error){return apiError(error);}}
 export async function DELETE(request:NextRequest,{params}:Params){try{
  const {db}=await apiUser(request);const {id}=await params;if(!uuid(id))throw new Error("invalid_input");
  const {data,error}=await db.from("stored_objects").select("organization_id,location_id,purpose").eq("id",id).single();
- if(error||!data||data.purpose!=="logo")throw new Error("access_denied");
- const removed=await db.rpc("remove_location_photo",{p_org:data.organization_id,p_location:data.location_id,p_photo:id});
+ if(error||!data||!["logo","team_logo"].includes(data.purpose))throw new Error("access_denied");
+ const removed=data.purpose==="team_logo"?await db.rpc("remove_team_logo",{p_org:data.organization_id,p_photo:id}):await db.rpc("remove_location_photo",{p_org:data.organization_id,p_location:data.location_id!,p_photo:id});
  if(removed.error)throw new Error("access_denied");
  return new Response(null,{status:204,headers:{"Cache-Control":"private, no-store"}});
  }catch(error){return apiError(error);}}

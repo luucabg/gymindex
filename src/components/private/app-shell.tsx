@@ -1,7 +1,9 @@
 import {AppLanguages} from "./app-languages";
 import {AppNavigation} from "./app-navigation";
 import {PhotoReminders} from "./photo-reminders";
-import Link from "next/link";
+import Link from "./academy-link";
+import {AcademySwitcher} from "./academy-switcher";
+import {LocationPhoto} from "./location-photo";
 import { LogOut } from "lucide-react";
 import {academyNavigation} from "@/content/app-navigation";
 import { Brand } from "@/components/brand";
@@ -12,19 +14,19 @@ import type { OrganizationContext } from "@/modules/core/data";
 import "@/styles/private.css";
 import "@/styles/location-setup.css";
 
-export function AppShell({locale,context,section,children}:{locale:Locale;context:OrganizationContext;section:string;children:React.ReactNode}) {
-  const {org,member,writable,organizations,saas}=context; const t=privateCopy[locale]; const base=`/${locale}/app/o/${org.slug}`;
+export function AppShell({locale,context,children}:{locale:Locale;context:OrganizationContext;children:React.ReactNode}) {
+  const {org,member,writable,organizations,saas,locations}=context; const t=privateCopy[locale]; const base=`/${locale}/app/o/${org.slug}`;
   const {items,groups}=academyNavigation(locale);
   const visible=(key:keyof typeof items)=>!(member.role==="instructor"&&["payments","inventory","reports"].includes(key))&&!(["manager","instructor"].includes(member.role)&&key==="team");
   const link=(key:keyof typeof items,compact=false)=>{
     const {icon:Icon,label}=items[key];
-    return <Link key={key} href={`${base}${key==="overview"?"":`/${key}`}`} aria-current={section===key?"page":section==="recognition"&&key==="settings"?"location":undefined}><Icon size={19} aria-hidden="true"/><span>{compact?t[key]:label}</span></Link>;
+    return <Link key={key} href={`${base}${key==="overview"?"":`/${key}`}`} navKey={key}><Icon size={19} aria-hidden="true"/><span>{compact?t[key]:label}</span></Link>;
   };
-  return <div className="app-shell"><a href="#app-main" className="skip-link">{tr(locale,"Ir al contenido","Skip to content","Ir para o conteúdo")}</a><aside className="app-sidebar"><Link href={base} aria-label={tr(locale,"gymindex, ir al resumen","gymindex, open overview","gymindex, abrir resumo")}><Brand/></Link><details className="org-switch"><summary><span className="org-monogram">{org.name.slice(0,2).toUpperCase()}</span><span>{org.name}<small>{t[member.role]}</small></span></summary><div>{organizations.map(o=><Link key={o.id} href={`/${locale}/app/o/${o.slug}`}>{o.name}</Link>)}</div></details>
-    <AppNavigation locale={locale} label={tr(locale,"Navegación principal","Main navigation","Navegação principal")} overview={link("overview")} shortcuts={<>{link("overview",true)}{link("students",true)}{link("classes",true)}</>} moreActive={!["overview","students","classes"].includes(section)}>
+  return <div className="app-shell"><a href="#app-main" className="skip-link">{tr(locale,"Ir al contenido","Skip to content","Ir para o conteúdo")}</a><aside className="app-sidebar"><Link href={base} aria-label={tr(locale,"gymindex, ir al resumen","gymindex, open overview","gymindex, abrir resumo")}><Brand/></Link><AcademySwitcher locale={locale} base={base} locations={locations} teams={organizations} teamId={org.id}/>
+    <AppNavigation locale={locale} label={tr(locale,"Navegación principal","Main navigation","Navegação principal")} overview={link("overview")} shortcuts={<>{link("overview",true)}{link("students",true)}{link("classes",true)}</>}>
       {groups.map(group=>{const keys=group.keys.filter(visible);return keys.length>0&&<div className="app-nav-group" key={group.label}><h2>{group.label}</h2><ul>{keys.map(key=><li key={key}>{link(key)}</li>)}</ul></div>;})}
     </AppNavigation><div className="sidebar-bottom"><form action={signOut}><input type="hidden" name="locale" value={locale}/><button><LogOut size={17}/>{t.signout}</button></form></div></aside>
-    <div className="app-workspace"><header className="app-topbar"><span>{org.name}</span><AppLanguages locale={locale}/><Link href={`${base}/settings`} className="account-avatar" aria-label={t.account}>{context.user.email?.slice(0,2).toUpperCase()}</Link></header>
+    <div className="app-workspace"><header className="app-topbar"><Link href={`${base}/settings#team-logo`} className="team-identity" aria-label={tr(locale,`Logo de ${org.name}`,`${org.name} logo`,`Logótipo de ${org.name}`)}><LocationPhoto id={org.logo_id} name={org.name} team/></Link><AppLanguages locale={locale}/><Link href={`${base}/settings`} className="account-avatar" aria-label={t.account}>{context.user.email?.slice(0,2).toUpperCase()}</Link></header>
     {!writable&&<p className="trial-banner">{saas.status==="trialing"?t.expired:tr(locale,"Tu academia está en modo de consulta. Revisa tu suscripción en Configuración.","Your academy is in view-only mode. Review your subscription in Settings.","A sua academia está em modo de consulta. Consulte a subscrição nas Definições.")} <Link href={`${base}/settings`}>{t.settings}</Link></p>}
     <main id="app-main" className="app-main">{writable&&<PhotoReminders org={org.id} base={base} locale={locale}/>} {children}</main></div></div>;
 }

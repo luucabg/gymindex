@@ -1,11 +1,12 @@
 import "server-only";
+import {cache} from "react";
 import type {SupabaseClient} from "@supabase/supabase-js";
 import type {Database} from "@/lib/db/database.types";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth/server";
 import type { Locale } from "@/content/public-site";
 
-export type Organization = { id:string; slug:string; name:string; country:string; timezone:string; locale:Locale; disciplines:string[]; created_at:string };
+export type Organization = { id:string; slug:string; name:string; country:string; timezone:string; locale:Locale; disciplines:string[]; created_at:string; logo_id?:string|null };
 export type Location = { id:string; organization_id:string; name:string; timezone:string; active:boolean; profile_photo_id?:string|null; payment_grace_days?:number };
 export type Role = "owner" | "admin" | "manager" | "instructor";
 export type Membership = { organization_id:string; user_id:string; role:Role; status:string };
@@ -23,7 +24,7 @@ export function checked<R extends {data:unknown;error:{code?:string}|null}>(resu
 
 export function completed(result:{error:unknown}){if(result.error)throw new Error('Database operation failed');}
 
-export async function organizationContext(locale:Locale,slug:string) {
+export const organizationContext=cache(async function organizationContext(locale:Locale,slug:string) {
   const {db,user}=await requireUser(locale);
   const org=optional(await db.from("organizations").select("*").eq("slug",slug).maybeSingle<Organization>());
   if(!org) notFound();
@@ -37,7 +38,7 @@ export async function organizationContext(locale:Locale,slug:string) {
   const saas=checked(subscription);
   const expiry=saas.status==="trialing"?saas.trial_ends_at:saas.status==="pilot"?saas.pilot_ends_at:saas.status==="active"?saas.current_period_end:null;
   return {db,user,org,member,locations:checked(locations),organizations,saas,writable:Boolean(expiry&&new Date(expiry)>new Date())};
-}
+});
 export type OrganizationContext = Awaited<ReturnType<typeof organizationContext>>;
 
 export function optional<T>(result:{data:T|null;error:{code?:string}|null}):T|null {

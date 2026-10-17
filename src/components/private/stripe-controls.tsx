@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from './academy-link';
 import {ActionForm} from './action-form';
 import {privateCopy,tr} from '@/content/private-app';
 import {stripeConfigured} from '@/lib/payments/stripe';
@@ -13,10 +13,10 @@ export function SaasControls({locale,context}:Pick<PageProps,'locale'|'context'>
  if(!ready)return <p className="app-notice app-section">{tr(locale,'La contratación online aún no está disponible.','Online subscription is not available yet.','A subscrição online ainda não está disponível.')}</p>;
  return <div className="app-section"><p className="field-hint">{tr(locale,'Pagos de prueba. No se realizan cargos reales.','Test payments. No real charges are made.','Pagamentos de teste. Não são efetuadas cobranças reais.')}</p><ActionForm action={stripeAction} locale={locale} label={tr(locale,'Abrir contratación de prueba','Open test checkout','Abrir pagamento de teste')} disabled={!ready}><input type="hidden" name="locale" value={locale}/><input type="hidden" name="organization_id" value={org.id}/><input type="hidden" name="kind" value="saas_checkout"/><input type="hidden" name="request_id" value={crypto.randomUUID()}/><label>{tr(locale,'Periodo','Billing period','Período')}<select name="interval"><option value="month">{tr(locale,'Mensual','Monthly','Mensal')}: {formatMoney(estimatePlan(Math.max(1,Math.min(10,locations.length)),false).total,locale)}</option><option value="year">{tr(locale,'Anual','Annual','Anual')}: {formatMoney(estimatePlan(Math.max(1,Math.min(10,locations.length)),true).total,locale)}</option></select></label></ActionForm><ActionForm action={openBillingPortal} locale={locale} label={tr(locale,'Gestionar suscripción y facturas','Manage subscription and invoices','Gerir subscrição e faturas')} disabled={!ready}><input type="hidden" name="locale" value={locale}/><input type="hidden" name="organization_id" value={org.id}/></ActionForm></div>;
 }
-export async function StripeContracts({locale,context}:Pick<PageProps,'locale'|'context'>){
+export async function StripeContracts({locale,context,locationId}:Pick<PageProps,'locale'|'context'>&{locationId?:string}){
  const {db,org}=context,t=privateCopy[locale];
  const [contractsResult,studentsResult]=await Promise.all([
-  db.from('student_contracts').select('*').eq('organization_id',org.id).eq('provider','stripe').order('created_at',{ascending:false}).limit(100),
+  db.from('student_contracts').select('*').eq('organization_id',org.id).eq('provider','stripe').in('location_id',locationId?[locationId]:context.locations.map(l=>l.id)).order('created_at',{ascending:false}).limit(100),
   db.from('students').select('id,name,location_id').eq('organization_id',org.id).eq('active',true),
  ]);
  const contracts=checked(contractsResult),students=checked(studentsResult);

@@ -2,6 +2,14 @@
 
 Actualizado: 17 de octubre de 2026.
 
+## Identidad del equipo y vista por sede, última entrega local
+
+El panel muestra el logo del equipo junto a los idiomas, con un emblema de iniciales cuando no hay imagen. Configuración permite guardarlo o quitarlo; es independiente de las fotos de cada sede. El selector lateral contiene Vista general y las sedes autorizadas con sus propias imágenes. Se cierra al pulsar fuera, salir de la ventana, usar Escape o navegar.
+
+La sede se conserva en la URL, navegación, historial e idiomas. Filtra alumnos, clases, cuotas, incidencias, inventario, contratos, informes, CSV y recordatorios. La vista general reúne las sedes permitidas. Configuración y Sedes y personal siguen siendo módulos del equipo. Estructura de navegación persistente, contexto compartido durante cada petición y respuesta visual al navegar. No se ha medido una mejora porcentual de velocidad.
+
+Migraciones 42 y 43 aplicadas exclusivamente al Supabase Docker local. Logos privados de 256 por 256 píxeles y hasta 64 KiB, sin metadatos; sustitución y retirada con caducidad para limpieza. Verificados 32 tests unitarios, 32 PostgreSQL, 18 recorridos de interfaz Chrome/WebKit móvil y cuatro regresiones de configuración de cobros. Tipos, lint y compilación local correctos. Ningún dato real, cuenta de proveedor, base alojada, push o despliegue modificado. Pendientes dispositivos físicos y autorización de publicación con las migraciones locales aún no alojadas. Detalles y comandos en HANDOFF_LATEST.
+
 ## Configuración de cobros por titular, última entrega local
 
 Vista propia desde Cuotas y cobros para configurar Stripe, Square o registro manual. Preferencia persistente por titular, sedes asociadas y opciones filtradas por conexión y tipo de plan en la ficha del alumno. Se conservan contratos, tarjetas, períodos y Stripe SaaS. Migración 41 aplicada solo a Docker local, sin push ni publicación.

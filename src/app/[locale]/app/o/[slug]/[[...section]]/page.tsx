@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { isLocale } from "@/content/public-site";
 import { organizationContext } from "@/modules/core/data";
-import { AppShell } from "@/components/private/app-shell";
 import { Overview,Students,Classes,Settings,Team } from "@/components/private/academy-pages";
 import { BillingPage } from "@/components/private/billing-page";
 import {InventoryPage} from "@/components/private/inventory-page";
@@ -15,10 +14,10 @@ export default async function Page({params,searchParams}:{params:Promise<{locale
  const query:Record<string,string>=Object.fromEntries(Object.entries(await searchParams).map(([key,value])=>[key,Array.isArray(value)?value[0]:value]).filter(([,value])=>value!==undefined));
  const id=section[1];
  if(id&&(!["students","classes"].includes(key)||!uuid(id)))notFound();
- if(["students","classes"].includes(key)&&query.location&&!uuid(query.location))notFound();
+ if(query.location&&(!uuid(query.location)||!context.locations.some(l=>l.id===query.location)))notFound();
  const props={locale,context,query,id};
  const pages={overview:Overview,students:Students,classes:Classes,settings:Settings,team:Team,payments:BillingPage,inventory:InventoryPage,recognition:RecognitionPage,reports:ReportsPage};
  if(!Object.hasOwn(pages,key))notFound();
  const Page=pages[key as keyof typeof pages];
- return <AppShell locale={locale} context={context} section={key}><Page {...props}/></AppShell>;
+ return <Page {...props}/>;
 }

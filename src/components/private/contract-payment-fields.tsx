@@ -1,6 +1,6 @@
 'use client';
 import {useState} from 'react';
-import Link from 'next/link';
+import Link from './academy-link';
 import {tr} from '@/content/private-app';
 import type {Locale} from '@/content/public-site';
 import {formatMoney} from '@/lib/payments/money';

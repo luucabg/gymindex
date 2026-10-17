@@ -6,8 +6,9 @@ import {Menu, X, Smartphone} from "lucide-react";
 import {tr} from "@/content/private-app";
 import type {Locale} from "@/content/public-site";
 
-export function AppNavigation({label,overview,shortcuts,children,moreActive,locale}:{label:string;overview:ReactNode;shortcuts:ReactNode;children:ReactNode;moreActive:boolean;locale:Locale}) {
+export function AppNavigation({label,overview,shortcuts,children,locale}:{label:string;overview:ReactNode;shortcuts:ReactNode;children:ReactNode;locale:Locale}) {
  const dialog=useRef<HTMLDialogElement>(null),path=usePathname(),id=useId();
+ const moreActive=!["overview","students","classes"].includes(path.split("/")[5]||"overview");
  const [open,setOpen]=useState(false);
  useEffect(()=>{dialog.current?.close();},[path]);
  useEffect(()=>{

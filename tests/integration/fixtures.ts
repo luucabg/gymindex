@@ -8,6 +8,9 @@ export function client(privileged = false) {
 }
 
 export function maintenance(sql: string) {
+ if(process.env.APP_ENV==='development'&&process.env.NEXT_PUBLIC_SUPABASE_URL==='http://127.0.0.1:54321'){
+  execFileSync('docker',['exec','-i','supabase_db_gymindex-local','psql','-v','ON_ERROR_STOP=1','-U','postgres','-d','postgres'],{input:sql,stdio:['pipe','pipe','pipe'],timeout:30000});return;
+ }
  try {
   execFileSync(process.execPath, ['node_modules/supabase/dist/supabase.js', 'db', 'query', '--linked', '--project-ref', process.env.SUPABASE_PROJECT_REF!, sql], {stdio: 'pipe', timeout: 30000});
  } catch { throw new Error('Synthetic fixture maintenance requires the authenticated development Supabase CLI'); }

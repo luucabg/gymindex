@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./academy-link";
 import { Plus } from "lucide-react";
 import {LocationPhoto,LocationPhotoEditor} from "./location-photo";
 import {storageConfigured} from "@/lib/storage/runtime";

@@ -10,6 +10,7 @@ const local=Object.fromEntries(readFileSync('.local/supabase.env','utf8').split(
 if(local.API_URL!=='http://127.0.0.1:54321'||!local.SERVICE_ROLE_KEY||!local.ANON_KEY)throw new Error('Local Supabase status is missing. Save `supabase status -o env` to .local/supabase.env first.');
 Object.assign(env,{APP_ENV:'development',APP_URL:'http://127.0.0.1:3001',NEXT_PUBLIC_SUPABASE_URL:local.API_URL,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:local.ANON_KEY,SUPABASE_SECRET_KEY:local.SERVICE_ROLE_KEY,SUPABASE_PROJECT_REF:'gymindex-local',E2E_PRIVATE_ENABLED:'1',MAIL_PROVIDER:'local',PAYMENTS_PROVIDER:'disabled',NEXT_DIST_DIR:'.next-v3'});
 // This dedicated, ignored file is populated by the owner from the new Sandbox app.
+Object.assign(env,{OBJECT_STORAGE_PROVIDER:'local',LOCAL_UPLOAD_DIR:'.local-data/uploads'});
 // Never import Square credentials from hosted settings, archives or backups.
 for(const key of Object.keys(env))if(key.startsWith('SQUARE_')||key==='TUITION_PAYMENTS_PROVIDER'||key==='SAAS_PAYMENTS_PROVIDER')env[key]='';
 try{
@@ -19,6 +20,6 @@ try{
 try{env.CRON_SECRET=readFileSync('.local/billing-cron-secret','utf8').trim();}catch{}
 const [mode,...args]=process.argv.slice(2);
 if(mode==='https'){env.APP_URL='https://localhost:3002';env.NEXT_DIST_DIR='.next-square-https';}
-if(mode==='build')env.NEXT_DIST_DIR='.next-build-v3';
-const command=mode==='test'?['node_modules/@playwright/test/cli.js','test','--config','playwright.v3.config.ts',...args]:mode==='script'?args:mode==='build'?['node_modules/next/dist/bin/next','build']:['node_modules/next/dist/bin/next','dev','--hostname','127.0.0.1','--port',mode==='https'?'3002':'3001',...(mode==='https'?['--experimental-https','--experimental-https-key','.local/tls/localhost-key.pem','--experimental-https-cert','.local/tls/localhost.pem']:[])];
+if(mode==='build'||mode==='start')env.NEXT_DIST_DIR='.next-build-v3';
+const command=mode==='test'?['node_modules/@playwright/test/cli.js','test','--config','playwright.v3.config.ts',...args]:mode==='script'?args:mode==='build'?['node_modules/next/dist/bin/next','build']:mode==='start'?['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port','3001']:['node_modules/next/dist/bin/next','dev','--hostname','127.0.0.1','--port',mode==='https'?'3002':'3001',...(mode==='https'?['--experimental-https','--experimental-https-key','.local/tls/localhost-key.pem','--experimental-https-cert','.local/tls/localhost.pem']:[])];
 const child=spawn(process.execPath,command,{env,stdio:'inherit'});child.on('exit',code=>process.exit(code??1));

@@ -1,5 +1,14 @@
 # Roadmap vigente V2, cobros V3 y Square V4
 
+## Logos y navegación por sede, 17 de octubre de 2026
+
+| Entrega | Estado comprobado | Pendiente |
+| --- | --- | --- |
+| Identidad del equipo y sedes | Logo de equipo independiente, alternativas por defecto y fotos de sede en el selector. Archivos privados optimizados; permisos y reemplazo verificados. | El propietario puede elegir su imagen desde Configuración cuando se publique. |
+| Vista general y sede seleccionada | Selección persistente en URL, datos filtrados antes de paginar, cierres del selector y menú móvil comprobados. | Validación en teléfonos físicos. |
+| Navegación | Estructura persistente, contexto por petición, carga parcial e indicación de espera. Chrome y WebKit móvil pasan. | No hay medición comparativa de latencia de producción. |
+| Verificación y publicación | 32 unitarias, 32 PostgreSQL, 18 recorridos de paneles y cuatro regresiones de cobros aprobados. Migraciones 42 y 43 solo locales. | Autorización específica para aplicar la cadena de migraciones pendiente y desplegar. |
+
 ## Elección del proveedor de cuotas, 17 de octubre de 2026
 
 | Entrega | Estado comprobado | Pendiente |

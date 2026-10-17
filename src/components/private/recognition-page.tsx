@@ -1,14 +1,14 @@
-import Link from 'next/link';
+import Link from './academy-link';
 import {ScanFace,ClipboardCheck} from 'lucide-react';
 import {Heading,type PageProps} from './academy-pages';
 import {ActionForm} from './action-form';
 import {privateCopy,tr} from '@/content/private-app';
 import {checked} from '@/modules/core/data';
 import {reviewRecognition} from '@/modules/recognition/actions';
-export async function RecognitionPage({locale,context}:PageProps){
+export async function RecognitionPage({locale,context,query}:PageProps){
  const {db,org,writable}=context,t=privateCopy[locale];
  const [jobsResult,studentsResult,candidatesResult]=await Promise.all([
-  db.from('recognition_jobs').select('*').eq('organization_id',org.id).order('created_at',{ascending:false}).limit(30),
+  db.from('recognition_jobs').select('*').eq('organization_id',org.id).in('location_id',query.location?[query.location]:context.locations.map(l=>l.id)).order('created_at',{ascending:false}).limit(30),
   db.from('students').select('id,name').eq('organization_id',org.id).eq('active',true),
   db.from('recognition_candidates').select('*').eq('organization_id',org.id),
  ]);
