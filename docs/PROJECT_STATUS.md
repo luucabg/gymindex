@@ -1,5 +1,9 @@
 # Estado actual de gymindex
 
+## Publicación verificada e icono de Stripe, 17 de octubre de 2026
+
+Código 786ccb2 publicado en gymindex.app, Vercel READY, despliegue dpl_C8GiudE1fx8UxiEGq1nnCf6czG2N. Icono configurado en la cuenta gymindex y su Sandbox; guardado comprobado. Pasan 35 pruebas unitarias, tipos y lint. Dominio, ES/EN/PT, protección de rutas y navegación pública hasta login y registro comprobados. Sin nuevas migraciones ni cambios de variables alojadas. Stripe sigue en Sandbox local y la contratación alojada continúa deshabilitada; publicar código no habilita pagos reales. Detalles y evidencias en HANDOFF_LATEST.
+
 ## Stripe Sandbox conectado y comprobado, 17 de octubre de 2026
 
 Cuenta gymindex creada por el titular y verificada en España. Sandbox independiente gymindex-dev, con clave dedicada autorizada, cuatro precios y portal configurados. Contratación mensual y anual, rechazo y recuperación, ampliación con 3D Secure, reintentos sin duplicados, factura anulada, renovación fallida y recuperada y baja al vencer el periodo comprobados contra la API real de Sandbox y Supabase local. Webhooks reales entregados por Stripe CLI con firma y procesados por la cola. Aimos intacto; sin live, banco, claves en Git, configuración alojada ni despliegue en esta entrega.

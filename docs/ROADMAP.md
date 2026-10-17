@@ -1,5 +1,9 @@
 # Roadmap vigente V2, cobros V3 y Square V4
 
+## Publicación del retorno de pago e imagen de marca
+
+Publicado 786ccb2 en gymindex.app el 17 de octubre de 2026, Vercel READY. Icono guardado y comprobado en gymindex y gymindex-dev. Validaciones de código y comprobaciones del dominio aprobadas. Se mantiene pendiente el hito comercial siguiente: la publicación no activa Stripe live ni instala claves de Sandbox en Vercel.
+
 ## Stripe independiente comprobado en Sandbox
 
 Cuenta gymindex y Sandbox gymindex-dev verificados. Precios, portal, Checkout mensual/anual, ampliación, SCA, reintentos, factura anulada, renovación impagada y recuperada y baja comprobados con Stripe Sandbox real, usuarios sintéticos y Supabase local. Retorno de pago corregido y verificado. Ver HANDOFF_LATEST para separar pruebas de navegador, API, reloj de Stripe y dobles locales.

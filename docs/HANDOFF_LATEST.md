@@ -2,6 +2,24 @@
 
 Actualizado: 17 de octubre de 2026.
 
+## Publicación e icono de Stripe, 17 de octubre de 2026
+
+Publicada la revisión 786ccb28643a88af0bbe93b9ba32956cea08f69b en https://gymindex.app y www.gymindex.app. Despliegue Vercel dpl_C8GiudE1fx8UxiEGq1nnCf6czG2N, READY, con ambas direcciones asignadas al commit verificado. GitHub privado luucabg/gymindex y Vercel lucabenidze10-6756 comprobados antes del push. Publicación automática desde main. No hay migraciones nuevas ni cambios de variables alojadas en esta entrega.
+
+Icono público existente public/icons/icon-512.png configurado en la cuenta gymindex acct_1URcU0L1q22tuLIq y en su Sandbox gymindex-dev acct_1URcU7LTwBWJk28b. Cuenta principal comprobada recargando Imagen de marca; Sandbox confirmado además por API, file_1URd4jLTwBWJk28bELpHe0BL. No se activaron pagos ni transferencias. Aimos no se modificó.
+
+Verificaciones nuevas:
+
+- npm test: 35 aprobadas, ninguna omitida o fallida.
+- npm run typecheck y npm run lint: salida 0.
+- Revisión de los once archivos del intervalo publicado: sin rutas excluidas ni patrones de credenciales reconocidos. git diff origin/main..HEAD --check correcto antes del push.
+- node .local/stripe-publish-vercel.mjs verify: identidad, proyecto, commit, estado READY y dominios correctos.
+- node .local/publish-check.mjs y node .local/v3-publish-check.mjs: ES/EN/PT HTTP 200, www 308, caché privada sin almacenamiento, acceso anónimo al panel redirigido, cron no autorizado 401 y enlace de pagador inválido 400. Trece archivos JavaScript públicos revisados sin coincidencias con las credenciales privilegiadas locales comparadas.
+- Navegador sobre gymindex.app: Inicio de sesión abre el formulario, Crear mi cuenta abre el registro con el aviso del correo de acceso. No se enviaron formularios ni se modificaron usuarios reales.
+- Icono principal persistente tras recarga y Sandbox confirmado por API. Capturas sin secretos en .local/qa/stripe-gymindex-icon.png y .local/qa/stripe-sandbox-icon.png. Informes y registros de publicación bajo .local/stripe-publish-*, excluidos de Git.
+
+Límite: se publica el código corregido, pero la contratación alojada sigue deshabilitada. La integración comprobada de Stripe permanece en Sandbox local; no se trasladaron sus claves a Vercel. Continúan los pasos comerciales indicados abajo para habilitar pagos reales. Reversión de aplicación disponible al despliegue anterior dpl_Gtbbt7eVXanuLYtcs8qLrnDqP6KH; no se ejecutó.
+
 ## Stripe independiente conectado y verificado en Sandbox, 17 de octubre de 2026
 
 Esta sección sustituye el bloqueo de apertura descrito en la entrega anterior. El titular creó la cuenta gymindex y autorizó expresamente guardar y usar su clave Sandbox local. Cuenta de negocio española `acct_1URcU0L1q22tuLIq`; Sandbox separado gymindex-dev `acct_1URcU7LTwBWJk28b`. No se copiaron ajustes de Aimos ni se operó sobre su cuenta. No se activaron pagos reales, datos bancarios, configuración de Vercel o base alojada.
