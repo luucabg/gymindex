@@ -1,6 +1,7 @@
 // Explicit one-time setup for the approved isolated project. Never used by the app.
 import {readFileSync,writeFileSync,unlinkSync} from 'node:fs';
 import {parseEnv} from 'node:util';
+import {resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {paymentStaging} from '../src/lib/payments/staging-policy.mjs';
 
@@ -23,11 +24,16 @@ end $$;
 ${billing}
 select cron.schedule('gymindex-class-schedules','7 * * * *','select private.refresh_class_schedules()');
 `;
-const file=`${dir}/schedule-secret.local.sql`;
+const file=resolve(`${dir}/schedule-secret.local.sql`);
 try{
  writeFileSync(file,sql,{mode:0o600});
  const result=spawnSync(process.execPath,['node_modules/supabase/dist/supabase.js','db','query','--linked','--project-ref',ref,'--workdir',dir,'--file',file],{env:{...process.env,SUPABASE_DB_PASSWORD:JSON.parse(readFileSync(`${dir}/database.local.json`)).password},encoding:'utf8',timeout:60000});
  // A failed SQL diagnostic may contain the statement and its credential.
- if(result.status!==0)throw Error('Staging scheduler setup failed; provider output suppressed');
+ if(result.status!==0){
+  let diagnostic=(result.stderr||'')+'\n'+(result.stdout||'');
+  for(const value of [...Object.values(runtime),JSON.parse(readFileSync(`${dir}/database.local.json`)).password])if(value&&value.length>=12)diagnostic=diagnostic.replaceAll(value,'[redacted]');
+  writeFileSync(`${dir}/scheduler-error.local.log`,diagnostic,{mode:0o600});
+  throw Error('Staging scheduler setup failed; redacted diagnostic saved locally');
+ }
  console.log(JSON.stringify({origin:paymentStaging.origin,project:ref,billingSchedule:'2-59/5 * * * *',endpointVerified:true,scheduledDeliveryVerified:false}));
 }finally{unlinkSync(file);}

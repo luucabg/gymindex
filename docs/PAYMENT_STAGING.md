@@ -1,6 +1,6 @@
 # Entorno aislado de pagos
 
-Autorizado por el propietario el 18 de octubre de 2026. Dominio: staging.gymindex.app. CNAME guardado en Namecheap y validado por Vercel; propagación y HTTPS pendientes de comprobación completa. Solo Sandbox, datos ficticios y tarjetas de prueba. Sin planes nuevos, facturación adicional, cobros reales, Aimos ni copias de datos de gymindex.app.
+Autorizado por el propietario el 18 de octubre de 2026. Dominio: staging.gymindex.app. CNAME guardado en Namecheap y validado por Vercel. Certificado emitido y HTTPS 200 comprobado. El resolver del PC conservaba NXDOMAIN; la comprobación local usó la respuesta pública de DNS manteniendo validación TLS. Solo Sandbox, datos ficticios y tarjetas de prueba. Sin planes nuevos, facturación adicional, cobros reales, Aimos ni copias de datos de gymindex.app.
 
 ## Recursos
 
@@ -34,6 +34,6 @@ npm run lint
 
 El helper local .local/build-payment-staging.mjs compila con variables aisladas, neutralizando las de producción. No ejecuta pagos. La configuración de Supabase está en .local/payment-staging/supabase/config.toml y el enlace CLI de ese directorio debe seguir apuntando a qvwxeownfajlfqtkrdtr.
 
-Cuando el DNS y el despliegue estén operativos, ejecutar `node scripts/provision-payment-staging.mjs`. Antes de programar, exige HTTP 401 sin credencial y HTTP 200 con la credencial específica del nuevo entorno. Registra conciliación cada cinco minutos en pg_cron y reutiliza la lógica publicada del worker. No rota una credencial existente. Comprobar después la respuesta de pg_net y operation_runs, no solo el despacho de cron. Correo y archivos no se programan porque no están habilitados para este hito.
+Configuración inicial realizada con `node scripts/provision-payment-staging.mjs`. Antes de programar, exige HTTP 401 sin credencial y HTTP 200 con la credencial específica del nuevo entorno. Registra conciliación cada cinco minutos en pg_cron y reutiliza la lógica publicada del worker. No rota una credencial existente. Primera ejecución automática comprobada: pg_cron succeeded, pg_net HTTP 200 y operation_runs billing sin errores a las 22:32 UTC del 17 de octubre. Todavía sin operaciones de cobro en esa primera ejecución. Correo y archivos no se programan porque no están habilitados para este hito.
 
-Pendiente de verificar: contratación Stripe desde el navegador alojado, entrega automática de su webhook, conciliación programada, conexión OAuth Square alojada, tarjeta y cobro Sandbox, recuperación y repetición sin duplicados. Las pruebas externas locales anteriores no demuestran estos puntos en staging.
+Stripe mensual: el navegador alojado abrió Checkout; tarjeta de prueba aceptada, sesión complete/paid y eventos recibidos automáticamente en Supabase, aún pendientes de conciliación al comprobarlos. Square: webhook gymindex staging Sandbox creado y Enabled, 15 eventos, firma guardada solo en staging. Falta publicar sus variables actualizadas y verificar conexión OAuth, tarjeta y cobro Sandbox, recuperación y repetición sin duplicados. Vercel omitió los builds de 83c8c62 al cambiar solo tests y documentación; esos intentos Canceled no publicaron las nuevas variables. Las pruebas externas locales anteriores no demuestran estos puntos en staging.
