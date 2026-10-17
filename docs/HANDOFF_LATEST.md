@@ -2,6 +2,47 @@
 
 Actualizado: 17 de octubre de 2026.
 
+## Entrega más reciente: publicación de los cambios pendientes
+
+El propietario indicó "todo siempre ponlo en produccion". AGENTS.md recoge su autorización permanente para publicar cambios terminados y verificados, push y migraciones compatibles necesarias. No incluye cobros reales, costes nuevos, cambios destructivos, pruebas con datos reales ni Aimos.
+
+### Versión y alcance publicado
+
+`793297df529c9b4da969ece34dc6825052201626`, GitHub privado `luucabg/gymindex`, rama `main`. Vercel `dpl_4CBtZBHVaLvsmiLEFgQFA6M352st`, Ready, asignado a gymindex.app y www.gymindex.app. Compilación Git automática completada el 17 de octubre a las 12:05 UTC, sin una segunda compilación por CLI. Se verificaron las identidades GitHub luucabg, Vercel lucabenidze10-6756 y el proyecto Supabase gymindex-dev enlazado. Vercel usa la autenticación dedicada `.local/vercel-auth`.
+
+Incluye V4, configuración por titular, logos de equipo y sede, selector con Vista general, cierre exterior y navegación persistente. La versión alojada conserva `APP_ENV=staging`, pagos y biometría desactivados, R2 y Resend con su lista permitida. Square continúa restringido al Sandbox local y Stripe conserva sus contratos y código. Los endpoints publicados rechazan activar Square y recibir eventos de pago mientras no exista una configuración validada y autorizada. La nueva comprobación de despliegue bloquea también `SAAS_PAYMENTS_PROVIDER`, `TUITION_PAYMENTS_PROVIDER` y credenciales Square locales.
+
+### Base de datos y seguridad de la publicación
+
+Se aplicaron las migraciones 27 a 43 mediante la CLI autenticada, después de revisar el plan, guardar esquema, datos de aplicación y roles y probar la actualización con registros sintéticos de la versión 26. Las 43 migraciones locales coinciden con las alojadas. La prueba nueva verifica conservación de cuotas, pagos y devoluciones y compatibilidad de los argumentos RPC anteriores.
+
+Antes y después de migrar se compararon recuentos y huellas de cada fila en estudiantes, cuotas, pagos, devoluciones, contratos, conexiones, archivos, clases y asistencias. Coinciden las nueve tablas. Se conservaron 64 cuotas, 60 pagos, 19 devoluciones y cuatro contratos, antes de añadir las pruebas sintéticas del despliegue. No se editaron academias reales ni se ejecutó un reset. Copias privadas excluidas de Git en `.local/publish-current/backup-*.sql`. El volcado de datos advierte de referencias circulares entre sedes y archivos; no se ha ensayado una restauración completa y no se presenta como verificada. La prueba de actualización usa solo datos sintéticos.
+
+Revisados 350 archivos del commit frente a las credenciales locales, sin coincidencias, además del control de secretos en los cinco archivos del commit nuevo. Los cinco documentos V4 aportados por el propietario y todavía no versionados permanecen intactos y fuera del push.
+
+### Verificaciones ejecutadas
+
+| Comando o comprobación | Resultado |
+| --- | --- |
+| `npm test` | 32 aprobadas. |
+| `npm run test:db` | 33 aprobadas, incluida actualización 26 a 43. |
+| `npm run lint`, `npm run typecheck`, `git diff --check`, `npm run check:staged` | Correctos. |
+| Compilación Git en Vercel, `node scripts/check-deployment.mjs && npm run build` | Configuración, compilación y TypeScript correctos; Ready. |
+| `node .local/run-hosted-current.mjs` | Ocho recorridos aprobados sobre gymindex.app, cuatro Chrome y cuatro WebKit con iPhone emulado, 1,3 minutos. |
+| `node .local/photo-publish-check.mjs` | ES/EN/PT 200; www 308; rutas privadas sin caché compartida, anónimo dirigido a login; cron sin autorización 401. Trece scripts públicos revisados, cero coincidencias con credenciales privadas. |
+| Peticiones sin credenciales a integraciones | Square webhook 503, inicio OAuth Square 400, webhook Stripe 503, cron de cobros 401. |
+| Playwright CLI | Selector, Escape, escritorio y móvil inspeccionados; sin desbordamiento horizontal a 390 píxeles. |
+
+Los ocho recorridos usan Auth, PostgreSQL y R2 reales con cuentas e imágenes sintéticas. Verifican los datos por sede, idiomas e historial, cierre exterior, logotipos independientes, subida y sustitución, retirada, reducción a 256 por 256 y 64 KiB como máximo, ausencia de metadatos, caché privada, denegación anónima y permisos del gestor. La respuesta de espera se comprueba con una demora controlada en navegador; no demuestra una reducción porcentual de latencia real. No se enviaron correos de prueba ni se procesaron pagos en esta publicación.
+
+Evidencia local excluida de Git: `.local/publish-current/`, con logs de migraciones, comparaciones, pruebas, compilación y dominio. Capturas `selector-desktop.png` y `dashboard-mobile.png`, revisadas visualmente. Runner y configuración alojados de prueba en `.local/run-hosted-current.mjs` y `.local/academy-hosted.config.ts`; las sesiones y claves locales no se publican.
+
+### Recuperación y pendientes
+
+Despliegue anterior conservado: `dpl_HkFvCjtbphK178it54NaWcJjsuG6`. Si surge una regresión, se puede revertir la aplicación con `vercel rollback` usando la autenticación dedicada y ese identificador. No se ha ejecutado una reversión. Las migraciones mantienen los argumentos anteriores de las consultas; no deben deshacerse eliminando tablas ni datos.
+
+No se necesita intervención para esta publicación. Faltan dispositivos físicos, aceptación del profesor y las validaciones bancarias descritas en SQUARE_V4_STATUS. No se han activado pagos alojados, países adicionales, correo sin restricciones ni facturación nueva. El logo de un equipo real lo elige su propietario desde Configuración; si no lo aporta se usa el emblema por defecto. El arranque local permanece `node scripts/local-v3.mjs` con Docker, sin apuntar las pruebas locales a la base alojada.
+
 ## Entrega más reciente: identidad del equipo y navegación por sede
 
 Cambios sobre el commit local `6a7f32d`, en `codex/square-v4`. La versión alojada, sus datos y las cuentas de proveedores no se han modificado. No se ha ejecutado push ni despliegue.

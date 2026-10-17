@@ -2,7 +2,17 @@
 
 Actualizado: 17 de octubre de 2026.
 
-## Identidad del equipo y vista por sede, última entrega local
+## Publicación vigente y autorización permanente
+
+Publicado `793297d` en https://gymindex.app. Vercel `dpl_4CBtZBHVaLvsmiLEFgQFA6M352st`, Ready, desde GitHub `main`. Supabase alojado tiene las 43 migraciones. La comparación previa y posterior confirma conservación exacta de registros en nueve tablas, incluidas cuotas, pagos, contratos, archivos y asistencias. Copia previa de esquema, datos de aplicación y roles en una carpeta local excluida de Git. No se ha ensayado una restauración completa de esa copia.
+
+Verificación nueva: 32 pruebas unitarias, 33 de PostgreSQL, lint, tipos y compilación Vercel correctos. Ocho recorridos de navegador sobre gymindex.app aprobados con Auth y R2 reales, datos sintéticos, Chrome y WebKit móvil emulado. Cubren logos independientes, compresión, persistencia, cierre del selector, navegación, idiomas, permisos y falta de acceso anónimo. Revisión visual adicional con Playwright CLI. Web pública ES/EN/PT y redirección www correctas. Sin pruebas físicas en teléfonos ni medición comparativa de latencia.
+
+El propietario autoriza desde ahora publicar los cambios terminados y verificados, incluido push y migraciones compatibles necesarias. No autoriza pagos reales, costes nuevos, operaciones destructivas, datos reales de alumnos para pruebas ni Aimos. Se mantiene `APP_ENV=staging`, pagos desactivados y biometría desactivada. Las nuevas variables de proveedores y las credenciales Square locales también quedan bloqueadas por la comprobación de despliegue. Square sigue siendo exclusivamente Sandbox local; publicar su código no habilita cobros ni OAuth en el dominio público. El correo conserva su lista de destinatarios permitidos.
+
+La entrega de logos y selección de sede ya puede usarse en producción. No se necesita intervención del propietario para esta publicación. Los límites de cobros, países y monedas siguen vigentes. Las secciones siguientes describen el estado histórico anterior a este despliegue; comandos, pruebas y recuperación en HANDOFF_LATEST.
+
+## Identidad del equipo y vista por sede, implementación previa
 
 El panel muestra el logo del equipo junto a los idiomas, con un emblema de iniciales cuando no hay imagen. Configuración permite guardarlo o quitarlo; es independiente de las fotos de cada sede. El selector lateral contiene Vista general y las sedes autorizadas con sus propias imágenes. Se cierra al pulsar fuera, salir de la ventana, usar Escape o navegar.
 

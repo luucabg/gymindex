@@ -1,5 +1,11 @@
 # Roadmap vigente V2, cobros V3 y Square V4
 
+## Publicación del 17 de octubre de 2026
+
+Completada en gymindex.app con `793297d`, Vercel Ready y migraciones 1 a 43. Logos, selector, navegación y configuración por titular publicados. Ocho recorridos sobre el dominio real aprobados con datos sintéticos, Auth y R2; 32 unitarias y 33 PostgreSQL aprobadas. La actualización conserva registros financieros y asistencias existentes. La autorización permanente del propietario sustituye los bloqueos históricos de publicación indicados debajo.
+
+Pendiente: teléfonos físicos, validación de cobros fuera del Sandbox local, Stripe Connect probado con vendedores Sandbox, países/monedas adicionales y ensayo de restauración completa. No se activan cobros reales, se amplía la lista de correo ni se cambian costes. Las filas siguientes conservan el historial previo al despliegue.
+
 ## Logos y navegación por sede, 17 de octubre de 2026
 
 | Entrega | Estado comprobado | Pendiente |

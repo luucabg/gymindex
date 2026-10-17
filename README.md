@@ -6,7 +6,7 @@
 
 Consulta [HANDOFF_LATEST](docs/HANDOFF_LATEST.md) para el arranque privado, pruebas, recursos comprobados y bloqueos. El encargo vigente amplía expresamente el alcance a la aplicación real.
 
-Square V4 está implementado y probado en Sandbox local de España e Irlanda para cuotas de alumnos. Stripe se conserva para el SaaS y contratos existentes. Esta entrega no está publicada. Arranque, resultados y límites en [SQUARE_V4_STATUS](docs/SQUARE_V4_STATUS.md).
+La versión `793297d` está publicada en gymindex.app, con las migraciones 1 a 43. Logos de equipo y sede, selector y navegación comprobados en el dominio público. El código Square V4 está publicado, pero sus cobros siguen habilitados únicamente en Sandbox local de España e Irlanda. Stripe se conserva para el SaaS y contratos existentes. Arranque, resultados y límites en [SQUARE_V4_STATUS](docs/SQUARE_V4_STATUS.md).
 
 ## Producto
 
