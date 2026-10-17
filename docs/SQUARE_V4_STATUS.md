@@ -1,4 +1,4 @@
-> Evidencia histórica de Square V4. Para publicación y pendientes vigentes, consultar PROJECT_STATUS.md. Las nuevas comprobaciones alojadas de España están en PAYMENT_STAGING.md; el historial de esta página sigue correspondiendo a V4 local.
+> Evidencia histórica de Square V4. Para publicación y pendientes vigentes, consultar PROJECT_STATUS.md. Las nuevas comprobaciones alojadas de España e Irlanda están en PAYMENT_STAGING.md; el historial de esta página sigue correspondiendo a V4 local.
 
 # Square V4: implementación y evidencias
 

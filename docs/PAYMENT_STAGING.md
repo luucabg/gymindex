@@ -1,76 +1,83 @@
 # Entorno aislado de pagos
 
-Autorizado por el propietario el 18 de octubre de 2026. Dominio: staging.gymindex.app. CNAME guardado en Namecheap y validado por Vercel. Certificado emitido y HTTPS 200 comprobado. El resolver del PC sigue devolviendo ENOTFOUND y el usuario confirma que el dominio aún no le carga. La comprobación local usó la respuesta pública de DNS manteniendo validación TLS, sin cambiar el sistema. Solo Sandbox, datos ficticios y tarjetas de prueba. Sin planes nuevos, facturación adicional, cobros reales, Aimos ni copias de datos de gymindex.app.
+Actualizado el 18 de octubre de 2026. Autorización expresa para staging.gymindex.app, recursos separados y credenciales Sandbox. El dominio funciona con el DNS y navegador normales, certificado válido y HTTPS 200. No hay cobros reales, datos reales de alumnos ni cambios en Aimos.
 
-## Recursos
+## Recursos y límites
 
-- Supabase gymindex-staging, qvwxeownfajlfqtkrdtr, Frankfurt, organización gymindex Free. Migraciones 1 a 54 aplicadas a una base nueva.
-- Vercel gymindex-staging, prj_4sC4HDsINiYC3ZegclHRmZjXsZ8o, equipo lucabenidze10-6756s-projects. Node 24. Repositorio privado luucabg/gymindex. Variables solo para su destino Production, que aquí sirve el entorno de pruebas.
-- Stripe Sandbox gymindex-dev, acct_1URcU7LTwBWJk28b. Cuenta y cuatro precios comprobados por API. Webhook independiente we_1URfjXLTwBWJk28bYDVUctDZ para /api/stripe/webhook. Los objetos de pruebas locales se conservan; no se copian contratos a la base nueva.
-- Square gymindex, aplicación Sandbox sandbox-sq0idb-NY44OGDcO1cYfW3mFKs-dw. Callback actualizado a https://staging.gymindex.app/api/square/oauth/callback. El callback local anterior era http://127.0.0.1:3001/api/square/oauth/callback; nuevas conexiones locales requieren restaurarlo expresamente. No se han cambiado credenciales ni conexiones locales existentes.
+- Supabase gymindex-staging, qvwxeownfajlfqtkrdtr, Frankfurt, organización gymindex Free. Base nueva con 54 migraciones. Altas públicas desactivadas.
+- Vercel gymindex-staging, prj_4sC4HDsINiYC3ZegclHRmZjXsZ8o, equipo lucabenidze10-6756s-projects, Node 24 y repositorio privado luucabg/gymindex. Variables protegidas en su destino Production, que sirve este entorno de pruebas.
+- Stripe Sandbox gymindex-dev, acct_1URcU7LTwBWJk28b. Cuatro precios comprobados y webhook independiente we_1URfjXLTwBWJk28bYDVUctDZ para /api/stripe/webhook.
+- Square Sandbox gymindex, sandbox-sq0idb-NY44OGDcO1cYfW3mFKs-dw. Vendedores ficticios ES e IE. Callback https://staging.gymindex.app/api/square/oauth/callback. Webhook permanente Enabled con 15 eventos. El callback local anterior era http://127.0.0.1:3001/api/square/oauth/callback; nuevas conexiones locales requieren restaurarlo expresamente. No se alteraron sus contratos existentes.
+- Resend: clave gymindex-staging-send con Sending access limitado a gymindex.app. Webhook 83d9ac36-9326-4e77-b5f5-3e0c61b54a68 para /api/mail/webhook, siete eventos. Solo las dos direcciones del titular autorizadas; las credenciales de producción se conservaron.
 
-La combinación de proyecto Vercel, origen, base y cuentas está fijada en src/lib/payments/staging-policy.mjs. APP_ENV por sí sola no habilita pagos. La compilación y cada proveedor verifican su contexto. Se rechazan previews, gymindex.app, la base publicada, otras cuentas y claves Stripe live. El SDK Square conserva exclusivamente su endpoint Sandbox.
+La política de src/lib/payments/staging-policy.mjs fija proyecto, origen, base e identidades de proveedor. APP_ENV por sí sola no habilita pagos. Se rechazan previews, gymindex.app, la base principal, otras cuentas y claves live. Square mantiene además su restricción de pagadores @example.test. El correo de staging exige una lista explícita de destinatarios y rechaza direcciones .test. No retirar esos controles para completar un ensayo combinado.
 
-Las claves están en .env.payment-staging.local y en variables protegidas del proyecto nuevo. La contraseña de la base queda en .local/payment-staging/database.local.json; no se instala en Vercel. Tampoco se instala el token de administración Supabase. Estos archivos y las capturas de prueba están excluidos de Git.
+Claves en .env.payment-staging.local y Vercel gymindex-staging. Contraseña de base en .local/payment-staging/database.local.json, nunca en Vercel. Tokens administrativos, credenciales de fixtures, enlaces privados y capturas se conservan fuera de Git. Tres propietarios sintéticos y un instructor de prueba, cuatro identidades en tres organizaciones. El instructor usa una dirección autorizada del titular y una contraseña generada exclusivamente para este entorno, no enviada por correo. R2 permanece desactivado.
 
-## Acceso y límites
+## DNS
 
-Las altas públicas de este proyecto Supabase están desactivadas. Tres identidades sintéticas se han creado mediante la API administrativa exclusivamente como fixtures. Las operaciones de organización y sede se ejecutaron después con sus usuarios normales. Se comprobó rechazo de escritura entre organizaciones. Las credenciales de fixtures permanecen en .local/payment-staging/fixtures.local.json.
+El CNAME staging apunta a 898479965cf7ca71.vercel-dns-017.com. Namecheap y Vercel estaban bien configurados. Los dos resolutores del proveedor de Internet conservaron una respuesta NXDOMAIN con serial SOA antiguo. Tras caducar y vaciar la caché local, a las 23:25 UTC del 17 de octubre se comprobó resolución normal, HTTPS 200 con validación TLS y carga en el navegador habitual. No se cambiaron hosts, DNS del sistema ni protecciones.
 
-R2 y correo transaccional están desactivados en staging. Las invitaciones o avisos en cola no equivalen a correos entregados. La interfaz muestra un aviso de pruebas solo en el proyecto aislado autorizado. La web principal conserva su presentación y sus proveedores desactivados.
+Las primeras pruebas de Stripe, España y correo usaron el registro público en un navegador QA aislado y conservaron TLS. No se presentan como retorno automático normal. La conexión OAuth y cobertura de Irlanda se comprobaron después del arreglo desde el navegador normal, sin esa configuración.
 
-La protección Vercel cubre URLs de despliegue y previews. El dominio propio debe admitir los callbacks públicos firmados de Stripe y Square; los paneles siguen exigiendo autenticación y permisos. El entorno conserva noindex.
+## Procesos y código publicado
 
-## Verificación reproducible
+Código d6713bee9a5738142cd1e212e3ac12b02f96f742. Staging Ready dpl_ES1QRMWP6EvKP2XntFwhn6YB8YpU; gymindex.app Ready dpl_wPcMLTjJ8TmG4MpEYG6YaDzrL9Zg. No se aplicaron migraciones nuevas en esta continuación. Producción conserva pagos desactivados.
 
-```powershell
-node --experimental-strip-types --test tests/payment-staging-runtime.test.ts tests/payment-staging.test.ts tests/deployment.test.ts tests/stripe.test.ts tests/square-secrets.test.ts
+scripts/provision-payment-staging.mjs valida el proyecto y la autenticación del cron antes de programar. Conciliación 2-59/5 y correo */5 en pg_cron; generación de horarios horaria. Solo se envía correo si hay trabajo elegible para las direcciones autorizadas. Secretos de cron en Vault, sin contraseña DB en Vercel. El programa se ejecutó realmente y no rota credenciales existentes.
+
+Resend añade gymindex_environment a los mensajes. Cada webhook verifica la firma y filtra la instalación antes de persistir entregas o supresiones. Su identificador depende de APP_URL, porque ambos proyectos conservan APP_ENV=staging para restringir envíos. Solo gymindex.app admite mensajes antiguos sin etiqueta. Un cambio de APP_ENV no permite envíos abiertos desde staging.gymindex.app. La regresión reprodujo la colisión anterior de identificadores y comprobó su corrección. Seis eventos previos de envío/entrega de staging llegaron a la base principal, sin rebotes; se conservan sin borrar auditoría. Los avisos artificiales de aislamiento se distinguen de entregas externas.
+
+## Resultados externos
+
+Stripe: mensual de 49 EUR y anual de 490 EUR, Checkout y tarjetas ficticias. API confirma livemode false, sesiones complete/paid, una suscripción por cliente y ocho eventos conciliados automáticamente. Paneles activos. El retorno se abrió en QA durante el bloqueo DNS; repetir la vuelta automática normal sigue pendiente.
+
+Square España: OAuth, credenciales cifradas, sede y preferencia guardadas. Una mensualidad con SDK real y desafío 3DS, otra mensualidad del mismo correo de pagador y un mes suelto mediante nonce público Sandbox. Cada contrato conserva su propio cliente, suscripción cuando procede y un pago. Reintentos sin duplicados, pestañas de hermanos independientes y móvil emulado 390 por 844. El simulador 3DS emitió un TypeError propio aunque completó el pago. No es una prueba en teléfono físico.
+
+Baja de España desde la academia ficticia: sincronizada automáticamente a las 22:57 UTC, renews false y cancellation_sync_pending false. Pago conservado y proveedor con cancelación programada. Regla de asistencia consultada con p_at: 17 de noviembre cubierto y 18 finalizado. No se aceleró el calendario del proveedor.
+
+Square Irlanda: OAuth y retorno automático en navegador normal, mismo consentimiento existente; local LJRZJB0K988R7, país IE, EUR y vendedor MLVEWEKV2KHWV comprobados. Cuota mensual de 12 EUR con nonce público Sandbox mediante la API alojada. Suscripción 2a5e653f-e9ed-4717-8fa0-865c4983aeb6, factura PAID y pago iQmpXKEdtsobVLuFN4VQwNa9eEMZY COMPLETED. Conciliación de las 23:32 UTC, contrato activo, un período y un pago. Dos preparaciones reutilizaron operación; repetir el cargo produjo confirmation_pending y la consulta posterior mantuvo un solo pago. Cobertura visible en navegador normal. No se repitió la introducción de tarjeta/3DS en Irlanda en este entorno.
+
+Correo: dos códigos de pagador, invitación y justificante entregados según Resend y ocho eventos firmados persistidos, un intento por mensaje. Invitación y justificante se enviaron automáticamente a las 23:20 UTC, dos procesados y cero fallos. El código y la invitación se obtuvieron del contenido realmente entregado en Resend, no de una cola simulada. Delivered acredita aceptación por el servidor destinatario, no lectura en Gmail.
+
+Recorridos de correo: verificación del código y comunicación de baja; aceptación de invitación y panel de instructor. RLS con usuario normal limita sedes a la asignada y devuelve cero contratos financieros. La identidad del invitado se creó como fixture porque el registro público está cerrado. El segundo código, entregado a las 23:42 UTC, utiliza la plantilla final con logo e instrucciones para volver a la página original. Se validó en el navegador normal. El justificante también usa la plantilla final sin enlace vacío a /pay. ES/EN/PT tienen pruebas automatizadas. La base principal no incorporó los nuevos eventos de staging y rechazó la prueba de rebote artificial firmada de ese entorno: cero filas del identificador de prueba y seis filas históricas conservadas.
+
+## Incidencias y pruebas todavía pendientes
+
+- Siete eventos Square corresponden a la suscripción de una antigua prueba local, 1a67240e-58bb-4cb0-9927-e7cb714546a7. Su cliente apunta a un contrato presente en .local/square-fixture.json y ausente en staging. Se mantienen como square_unmapped_resource; no se asociaron por correo ni se copió el contrato. Separar o clasificar explícitamente estos avisos ajenos sigue pendiente.
+- El contrato de correo f24a70bc-d1f6-4e8b-8a1f-9bf4fdb66fdd no cobró: el motor rechazó su dirección autorizada por exigir @example.test antes de crear recursos externos. La baja posterior dejó square_cancellation_requires_review. No demuestra baja de un período pagado ni se ha marcado como resuelto artificialmente.
+- Por estas incidencias, la cola global puede responder 503 y mostrar atención requerida, aunque los contratos propios confirmados y el correo se procesen. No declarar toda la operación limpia. El tratamiento debe conservar trazabilidad y no omitir una respuesta externa incierta.
+- Repetir cambio de tarjeta y baja de un contrato pagado con verificación por correo real en un único recorrido, con una solución explícita para los destinatarios sintéticos. No hacen falta nuevas claves para investigar esto.
+- Renovación de tokens, reembolso y disputa conservan pruebas externas locales previas, no una repetición alojada nueva. Retorno normal automático de Stripe pendiente de repetir.
+- R2 de staging, teléfonos físicos y alta pública/Supabase SMTP no se verificaron aquí. Pagos reales requieren una autorización posterior; este entorno no los habilita.
+
+## Comprobaciones reproducibles
+
+~~~powershell
 npm test
 $env:TZ="UTC"
 npm run test:db
 npm run typecheck
 npm run lint
-```
-
-El helper local .local/build-payment-staging.mjs compila con variables aisladas, neutralizando las de producción. No ejecuta pagos. La configuración de Supabase está en .local/payment-staging/supabase/config.toml y el enlace CLI de ese directorio debe seguir apuntando a qvwxeownfajlfqtkrdtr.
-
-Configuración inicial realizada con `node scripts/provision-payment-staging.mjs`. Antes de programar, exige HTTP 401 sin credencial y HTTP 200 con la credencial específica del nuevo entorno. Registra conciliación cada cinco minutos en pg_cron y reutiliza la lógica publicada del worker. No rota una credencial existente. Primera ejecución automática comprobada: pg_cron succeeded, pg_net HTTP 200 y operation_runs billing sin errores a las 22:32 UTC del 17 de octubre. Todavía sin operaciones de cobro en esa primera ejecución. Correo y archivos no se programan porque no están habilitados para este hito.
-
-## Resultados alojados
-
-Código publicado: cc5685fbac0d367a081a5f37a1e1347ae4e57989. Vercel Ready en staging y gymindex.app. Las variables de Square están instaladas en el despliegue de staging; POST sin firma responde 400. Los intentos anteriores de construir 83c8c62 quedaron Canceled por la regla de omitir cambios solo de tests/documentación; no se confundieron con publicación.
-
-Stripe: plan mensual de 49 EUR y anual de 490 EUR pagados con tarjeta ficticia en Checkout. API de la cuenta exacta confirma livemode false, sesiones complete/paid y una suscripción por cliente. Ocho eventos externos se recibieron y conciliaron automáticamente. Los dos paneles muestran suscripción activa con una sede. El ciclo mensual se verificó a las 22:37 UTC y el anual a las 22:47 UTC del 17 de octubre.
-
-Square España: OAuth del vendedor Sandbox existente, credenciales cifradas, asignación de sede y elección de Square guardadas desde el panel. Una mensualidad pasó por el formulario real del SDK y el desafío 3DS. Una segunda mensualidad con el mismo correo de pagador y un mes suelto usaron el nonce público de pruebas por la API alojada. No son respuestas simuladas, pero estos dos últimos casos no prueban introducción de tarjeta en navegador. El programador de las 22:52 UTC concilió los tres: un pago por contrato, dos suscripciones distintas y un pago único sin suscripción. Las facturas, pedidos y pagos se vinculan a cada contrato.
-
-Reintentos: preparar dos veces reutilizó la operación; repetir el cargo devolvió confirmation_pending y los recuentos permanecieron en uno. Dos enlaces de alumnos abiertos en pestañas del mismo navegador conservaron su contrato al actualizar. El pagador a 390 por 844 mostró cobertura activa, sin desbordamiento y con el fragmento secreto retirado. Square emite un TypeError en su simulador 3DS, aunque el desafío, el cargo y la cobertura se completaron.
-
-Evidencia local ignorada, sin secretos en capturas:
-
-- .local/payment-staging/stripe-monthly-active.png y stripe-annual-active.png.
-- .local/payment-staging/square-webhook-enabled.png, square-es-connected.png y square-paid-mobile.png.
-- stripe-hosted-monthly-result.json, stripe-hosted-annual-result.json, square-hosted-result.json y square-provider-result.json. Identificadores ficticios de proveedor, sin claves.
-- scheduler-evidence.local.log y sibling-tabs.local.log. El segundo contiene el código de prueba con enlaces privados de fixtures y no se comparte ni versiona.
-
-Los helpers locales de solo lectura permiten repetir la comprobación de estado sin crear cargos:
-
-~~~powershell
-node --import ./.local/payment-staging/public-dns.mjs .local/payment-staging/check-payments.mjs
-node .local/payment-staging/check-square.mjs
-node .local/payment-staging/verify-cancellation.mjs
-node --experimental-strip-types .local/payment-staging/verify-square-provider.mjs
-node --import ./.local/payment-staging/public-dns.mjs .local/payment-staging/check-scheduler.mjs
+node .local/build-payment-staging.mjs
+git diff --check
 ~~~
 
-public-dns.mjs consulta DNS público exclusivamente para staging.gymindex.app y conserva validación TLS. El navegador QA usa el mismo registro mediante su configuración aislada. No equivale a resolver el fallo de DNS del navegador habitual. El retorno de Stripe se revisó abriendo su URL de éxito en QA; el de OAuth España se completó en la sesión original, manteniendo cookie/state. La vuelta automática de extremo a extremo en un navegador normal todavía necesita repetirse.
+43 unitarias aprobadas. Seis pruebas de base dirigidas a correo/invitaciones aprobadas. CI 39079841792 aprobada en d6713be, con suite completa de base, tipos, lint, compilación y exportación. El helper de compilación aislada no realiza cobros. La firma y conciliación de las suites locales usan dobles; las pruebas externas están separadas arriba.
 
-Baja al final del período comprobada con el usuario normal de la academia ficticia. El ciclo automático de las 22:57 UTC la sincronizó con Square. La API del proveedor confirma cancelación programada; gymindex muestra renews false y cancellation_sync_pending false, con el pago conservado. Consulta de la regla de asistencia: 17 de noviembre cubierto, 18 de noviembre finalizado. Se comprobaron esas fechas mediante p_at, sin cambiar el reloj ni esperar un mes.
+Helpers de solo lectura disponibles en este PC, excluidos de Git:
 
-## Pendientes concretos
+~~~powershell
+node .local/payment-staging/check-dns.mjs
+node .local/payment-staging/check-final-evidence.mjs
+node .local/payment-staging/audit-main-mail.mjs
+node --experimental-strip-types .local/payment-staging/check-ireland.mjs
+node .local/payment-staging/check-mail.mjs
+node .local/payment-staging/check-invitation-permissions.mjs
+node .local/payment-staging/check-scheduler.mjs
+node --experimental-strip-types .local/payment-staging/check-unmapped.mjs
+~~~
 
-- Resolver la accesibilidad DNS desde el PC y repetir los retornos normales. No modificar hosts, DNS del sistema o validación HTTPS para ocultar el problema.
-- Repetir OAuth y cobro de Irlanda en staging. La sesión del vendedor se abrió, pero la navegación de autorización falló por DNS; no hay conexión alojada de Irlanda. Las pruebas locales antiguas siguen siendo evidencia de otro entorno.
-- Correo y R2 siguen desactivados. Por ello, código de verificación por correo, cambio de tarjeta y baja de autoservicio no se han probado completos en staging. No leer un código interno como sustituto de entrega real.
-- Renovación de credenciales, reembolso, disputa y recuperación después de caída conservan pruebas externas locales anteriores, no una repetición alojada nueva.
-- Los cobros reales requieren autorización posterior del titular y del vendedor correcto. Este entorno no los habilita.
+No repetir prepare-ireland, charge-fixture ni invitaciones para comprobar estado: crean fixtures u operaciones. Los helpers anteriores leen evidencia y no crean cargos. check-ireland devuelve fallo si la conciliación no está confirmada; falló antes del ciclo y pasó después. No eliminar esa aserción.
+
+Evidencia en .local/payment-staging: dns-latest.json, ireland-hosted-result.json, mail-evidence.json, invitation-permissions.json, unmapped-evidence.json y mail-http-evidence.json. Capturas sin secretos: square-ie-connected.png, square-ie-paid.png, resend-automatic-delivered.png, resend-cancellation-receipt.png, invited-teacher-dashboard.png payer-mail-cancellation-mobile.png y payer-code-verified-normal.png. Los archivos con enlaces privados, códigos o credenciales terminan en .local y no se comparten. Las capturas y todo este directorio están ignorados.
