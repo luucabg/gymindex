@@ -3,13 +3,26 @@ import path from "node:path";
 export {escapeHtml,invitationTemplate} from './template.ts';
 export type Mail={id:string;to:string;subject:string;html:string;text?:string};
 export type MailConfig={provider:"local";directory:string}|{provider:"resend";key:string;allowedRecipients:string[]|null;from:string;environment:string};
+// The public installation can retain staging send restrictions. Its event namespace
+// must still differ from the isolated payment project; it grants no send permissions.
+export function mailEventEnvironment(env:Partial<NodeJS.ProcessEnv>):string|undefined{
+ if(!env.APP_ENV||!['production','staging','development'].includes(env.APP_ENV))return;
+ try{
+  const url=new URL(env.APP_URL||'');
+  if(!['http:','https:'].includes(url.protocol)||url.username||url.password||url.search||url.hash||url.pathname!=='/')return;
+  if(url.origin==='https://gymindex.app')return 'production';
+  if(url.origin==='https://staging.gymindex.app')return 'staging';
+  if(env.APP_ENV==='development'&&!env.VERCEL&&['localhost','127.0.0.1','[::1]'].includes(url.hostname))return 'development';
+ }catch{return;}
+}
 export function mailConfig(env:Partial<NodeJS.ProcessEnv>):MailConfig|null{
  if(env.MAIL_PROVIDER==='local'&&env.APP_ENV==='development'&&!env.VERCEL)return{provider:'local',directory:'.local-data/mail'};
  if(env.MAIL_PROVIDER!=='resend'||!env.RESEND_API_KEY)return null;
- if(!env.APP_ENV||!['production','staging','development'].includes(env.APP_ENV))return null;
+ const environment=mailEventEnvironment(env);if(!environment)return null;
  const recipients=(env.MAIL_ALLOWED_RECIPIENTS||'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
- if(env.APP_ENV!=='production'&&!recipients.length)return null;
- return{provider:'resend',key:env.RESEND_API_KEY,from:'gymindex <no-reply@gymindex.app>',environment:env.APP_ENV,allowedRecipients:env.APP_ENV==='production'?null:recipients};
+ const unrestricted=env.APP_ENV==='production'&&environment==='production';
+ if(!unrestricted&&!recipients.length)return null;
+ return{provider:'resend',key:env.RESEND_API_KEY,from:'gymindex <no-reply@gymindex.app>',environment,allowedRecipients:unrestricted?null:recipients};
 }
 export function recipientAllowed(recipient:string,config:MailConfig){
  return config.provider==='local'?recipient.toLowerCase().endsWith('@example.test'):!recipient.toLowerCase().endsWith('.test')&&(config.allowedRecipients===null||config.allowedRecipients.includes(recipient.toLowerCase()));

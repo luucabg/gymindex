@@ -33,7 +33,7 @@ test('Payer emails do not link to an empty payment page without the private capa
 test('Hosted mail fails closed without an allowlist and sends branded idempotent requests',async()=>{
  assert.equal(mailConfig({APP_ENV:'staging',MAIL_PROVIDER:'resend',RESEND_API_KEY:'synthetic'}),null);
  assert.equal(mailConfig({APP_ENV:'development',MAIL_PROVIDER:'local',VERCEL:'1'}),null);
- const config=mailConfig({APP_ENV:'staging',MAIL_PROVIDER:'resend',RESEND_API_KEY:'synthetic',MAIL_ALLOWED_RECIPIENTS:'allowed@example.com'})!;
+ const config=mailConfig({APP_ENV:'staging',APP_URL:'https://staging.gymindex.app',MAIL_PROVIDER:'resend',RESEND_API_KEY:'synthetic',MAIL_ALLOWED_RECIPIENTS:'allowed@example.com'})!;
  assert.equal(recipientAllowed('someone@example.com',config),false);
  assert.equal(recipientAllowed('fixture@example.test',config),false);
  const realFetch=globalThis.fetch;const calls:RequestInit[]=[];
@@ -48,4 +48,15 @@ test('Hosted mail fails closed without an allowlist and sends branded idempotent
   await assert.rejects(deliverMail({...mail,to:'notallowed@example.com'},config),/recipient_not_allowed/);
   assert.equal(calls.length,2);
  }finally{globalThis.fetch=realFetch;}
+});
+
+test('Mail namespaces separate hosted projects even while both retain staging send restrictions',()=>{
+ const base={APP_ENV:'staging',MAIL_PROVIDER:'resend',RESEND_API_KEY:'synthetic',MAIL_ALLOWED_RECIPIENTS:'allowed@example.com'};
+ const primary=mailConfig({...base,APP_URL:'https://gymindex.app'}),stage=mailConfig({...base,APP_URL:'https://staging.gymindex.app'});
+ assert.ok(primary?.provider==='resend'&&stage?.provider==='resend');
+ assert.equal(primary.environment,'production');assert.equal(stage.environment,'staging');
+ assert.equal(recipientAllowed('notallowed@example.com',primary),false);
+ assert.equal(mailConfig({...base,APP_ENV:'production',APP_URL:'https://staging.gymindex.app',MAIL_ALLOWED_RECIPIENTS:''}),null);
+ assert.equal(recipientAllowed('notallowed@example.com',mailConfig({...base,APP_ENV:'production',APP_URL:'https://staging.gymindex.app'})!),false);
+ for(const APP_URL of [undefined,'https://unknown.example','http://gymindex.app','https://gymindex.app.evil.test'])assert.equal(mailConfig({...base,APP_URL}),null);
 });
