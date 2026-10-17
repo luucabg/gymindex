@@ -62,7 +62,7 @@ export async function Students(props:PageProps){
  if(id==="import"){
   if(member.role==="instructor")notFound();
   if(!locations.length)return <LocationRequired locale={locale} context={context} title={t.students}/>;
-  return <><Heading title={tr(locale,"Importar alumnos","Import students","Importar alunos")}/>{writable?<StudentImport locale={locale} slug={org.slug} locations={locations.map(l=>({id:l.id,name:l.name}))} disciplines={org.disciplines} location={query.location}/>:<p className="app-notice">{t.expired}</p>}<Link className="back-link" href={`${base}/students`}>{t.back}</Link></>;
+  return <><Heading title={tr(locale,"Importar alumnos","Import students","Importar alunos")}/>{writable?<StudentImport key={query.location||"all"} locale={locale} slug={org.slug} locations={locations.map(l=>({id:l.id,name:l.name}))} disciplines={org.disciplines} location={query.location}/>:<p className="app-notice">{t.expired}</p>}<Link className="back-link" href={`${base}/students`}>{t.back}</Link></>;
  }
  const page=id?0:Math.max(0,Math.min(Math.floor(Number(query.page)||0),10000));
  let request=db.from("students").select("*",{count:"exact"}).eq("organization_id",org.id).order("name").order("id");

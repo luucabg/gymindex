@@ -10,10 +10,10 @@ import {studentCsvTemplate,IMPORT_MAX_BYTES} from '@/lib/student-import';
 type Props={locale:Locale;slug:string;locations:{id:string;name:string}[];disciplines:string[];location?:string};
 const subscribe=()=>()=>{};
 export function StudentImport(props:Props){
- const [attempt,setAttempt]=useState(0);
- return <ImportForm key={attempt} {...props} restart={()=>setAttempt(n=>n+1)}/>;
+ const [selection,setSelection]=useState({attempt:0,source:'lista-inicial',location:props.location});
+ return <ImportForm key={selection.attempt} {...props} source={selection.source} location={selection.location} restart={(source,location)=>setSelection(previous=>({attempt:previous.attempt+1,source,location}))}/>;
 }
-function ImportForm({locale,slug,locations,disciplines,location,restart}:Props&{restart:()=>void}){
+function ImportForm({locale,slug,locations,disciplines,location,source,restart}:Props&{source:string;restart:(source:string,location:string)=>void}){
  const ready=useSyncExternalStore(subscribe,()=>true,()=>false),feedback=useRef<HTMLHeadingElement>(null);
  const [page,setPage]=useState(0),[fileError,setFileError]=useState('');
  const [state,submit,pending]=useActionState(async(previous:ImportState,form:FormData)=>{
@@ -34,7 +34,7 @@ function ImportForm({locale,slug,locations,disciplines,location,restart}:Props&{
     <input type="hidden" name="locale" value={locale}/><input type="hidden" name="slug" value={slug}/>
     <fieldset disabled={!ready||pending}>
      <label>{t.location}<select required name="location_id" defaultValue={location||(locations.length===1?locations[0].id:'')}><option value="" disabled>{tr(locale,'Elige dónde entrenan','Choose where they train','Escolha onde treinam')}</option>{locations.map(l=><option key={l.id} value={l.id}>{l.name}</option>)}</select></label>
-     <label>{tr(locale,'Nombre de esta lista','List name','Nome desta lista')}<input name="source" required minLength={2} maxLength={80} defaultValue="lista-inicial" aria-describedby="import-source-help"/></label>
+     <label>{tr(locale,'Nombre de esta lista','List name','Nome desta lista')}<input name="source" required minLength={2} maxLength={80} defaultValue={source} aria-describedby="import-source-help"/></label>
      <p id="import-source-help" className="import-help">{tr(locale,'Usa siempre el mismo nombre y los mismos ID al corregir o ampliar esta lista. Así evitamos duplicados.','Keep the same name and IDs when correcting or extending this list. This prevents duplicates.','Mantenha o mesmo nome e os mesmos ID ao corrigir ou ampliar esta lista. Assim evitamos duplicados.')}</p>
      <label>{tr(locale,'Archivo de alumnos','Student file','Ficheiro de alunos')}<input type="file" name="file" accept=".csv,text/csv" required onChange={e=>setFileError((e.target.files?.[0]?.size||0)>IMPORT_MAX_BYTES?importMessage(locale,'file_size'):'')}/></label>
      {fileError&&<p role="alert" className="form-message error">{fileError}</p>}
@@ -59,7 +59,7 @@ function ImportForm({locale,slug,locations,disciplines,location,restart}:Props&{
       <button type="submit" className="button button-blue">{pending?t.saving:tr(locale,`Importar ${report.ready} ${report.ready===1?'alumno válido':'alumnos válidos'}`,`Import ${report.ready} valid ${report.ready===1?'student':'students'}`,`Importar ${report.ready} ${report.ready===1?'aluno válido':'alunos válidos'}`)}</button>
      </fieldset>
     </form>}
-    <div className="section-toolbar import-actions"><button type="button" className="button button-outline" disabled={pending} onClick={restart}>{state.done?tr(locale,'Importar otro archivo','Import another file','Importar outro ficheiro'):tr(locale,'Elegir otro archivo','Choose another file','Escolher outro ficheiro')}</button><Link className="button button-outline" href={`${base}?location=${preview.location}`}>{tr(locale,'Ver alumnos','View students','Ver alunos')}</Link></div>
+    <div className="section-toolbar import-actions"><button type="button" className="button button-outline" disabled={pending} onClick={()=>restart(preview.source,preview.location)}>{state.done?tr(locale,'Importar otro archivo','Import another file','Importar outro ficheiro'):tr(locale,'Elegir otro archivo','Choose another file','Escolher outro ficheiro')}</button><Link className="button button-outline" href={`${base}?location=${preview.location}`}>{tr(locale,'Ver alumnos','View students','Ver alunos')}</Link></div>
    </>}
   </section>}
  </div>;

@@ -8,8 +8,9 @@ test('CSV import: preview, partial errors, offline recovery, retry, correction a
  await page.getByRole('link',{name:'Importar CSV',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Importar alumnos',exact:true})).toBeVisible();
  mkdirSync('.local/v5b/screenshots',{recursive:true});await page.screenshot({path:`.local/v5b/screenshots/import-form-${info.project.name}.png`,fullPage:true});
+ await page.getByLabel('Nombre de esta lista',{exact:true}).fill('CSV del equipo');
  const csv=(fixed=false)=>'id_externo,nombre,disciplina,grado,activo\n'+Array.from({length:30},(_,i)=>`${String(i).padStart(3,'0')},${i<2?'Alex Sintético':'Alumno '+i},BJJ,,true`).join('\n')+`\n030,Alumno corregible,${fixed?'Judo':'Unknown'},,true\n`;
- async function upload(fixed=false){await page.getByLabel('Archivo de alumnos',{exact:true}).setInputFiles({name:'alumnos.csv',mimeType:'text/csv',buffer:Buffer.from(csv(fixed))});await page.getByRole('button',{name:'Revisar antes de importar',exact:true}).click();await expect(page.getByRole('heading',{name:'Revisa tu lista',exact:true})).toBeVisible();}
+ async function upload(fixed=false){await expect(page.getByLabel('Nombre de esta lista',{exact:true})).toHaveValue('CSV del equipo');await page.getByLabel('Archivo de alumnos',{exact:true}).setInputFiles({name:'alumnos.csv',mimeType:'text/csv',buffer:Buffer.from(csv(fixed))});await page.getByRole('button',{name:'Revisar antes de importar',exact:true}).click();await expect(page.getByRole('heading',{name:'Revisa tu lista',exact:true})).toBeVisible();}
  await upload();
  await expect(page.getByRole('status').filter({hasText:'listos para importar'})).toContainText('30 listos para importar, 0 ya importados, 1 con errores');
  expect((await actor.db.from('students').select('id',{count:'exact',head:true}).eq('organization_id',actor.org.id)).count).toBe(0);
@@ -22,7 +23,7 @@ test('CSV import: preview, partial errors, offline recovery, retry, correction a
  await page.getByRole('button',{name:'Importar otro archivo',exact:true}).click();await upload();await expect(page.getByRole('status').filter({hasText:'listos para importar'})).toContainText('0 listos para importar, 30 ya importados, 1 con errores');
  await page.getByRole('button',{name:'Elegir otro archivo',exact:true}).click();await upload(true);await page.getByRole('button',{name:'Importar 1 alumno válido',exact:true}).click();await expect(page.getByRole('status').filter({hasText:'alumno añadido'})).toContainText('1 alumno añadido');
  await page.getByRole('link',{name:'Ver alumnos',exact:true}).click();await expect(page).toHaveURL(new URL(`${actor.base}/students?location=${actor.location}`,'http://127.0.0.1:3001').href);await expect(page.getByRole('heading',{name:'Alumnos',exact:true})).toBeVisible();await expect(page.getByRole('table')).toContainText('Alex Sintético');
- const args={p_org:actor.org.id,p_location:actor.location,p_source:'lista-inicial',p_rows:[{line:2,external_id:'concurrent',name:'Concurrente sintético',discipline:'BJJ',grade:'',active:'true'}],p_confirm:true};
+ const args={p_org:actor.org.id,p_location:actor.location,p_source:'CSV del equipo',p_rows:[{line:2,external_id:'concurrent',name:'Concurrente sintético',discipline:'BJJ',grade:'',active:'true'}],p_confirm:true};
  const results=await Promise.all([actor.db.rpc('import_students',args),actor.db.rpc('import_students',args)]);
  for(const r of results)expect(r.error).toBeNull();
  expect(results.map(r=>(r.data as {created:number}).created).sort()).toEqual([0,1]);
