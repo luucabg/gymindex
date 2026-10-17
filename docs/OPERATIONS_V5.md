@@ -72,11 +72,7 @@ Actualización del 18 de octubre: la autorización específica ha sido recibida.
 
 `check-payment-staging.mjs` valida un archivo local dedicado `.env.payment-staging.local` y un manifiesto autorizado `.local/payment-staging-approved.json` con origin, database, stripeAccount y squareApplication. Exige HTTPS, base distinta de gymindex.app, identidades esperadas, claves Sandbox y webhooks de ese origen. No activa nada y no modifica CSP. Un resultado correcto de configuración no prueba identidad API, entrega externa ni contratación.
 
-Queda pendiente un entorno alojado separado autorizado, claves específicas, comprobación por API de cada identidad, OAuth y webhooks HTTPS estables. Las barreras actuales de despliegue y de Square local siguen cerradas. No se usarán la base publicada ni una variable global como sustituto de ese proceso.
-
-Propuesta concreta para ese entorno: subdominio `staging.gymindex.app`, proyecto Vercel `gymindex-staging` en el equipo existente y proyecto Supabase `gymindex-staging` en la organización gymindex. La CLI solo muestra actualmente gymindex-dev; esto no garantiza disponibilidad de cuota gratuita al crear otro proyecto. Crear únicamente si no exige contratar ni ampliar facturación. Credenciales Sandbox específicas de gymindex en variables protegidas del proyecto de pruebas; nunca claves live o de Aimos. No copiar la base alojada ni datos de alumnos. No aprovisionar R2 ni correo comercial para este hito.
-
-Antes de habilitar ese entorno: confirmar identidades y claves por API, fijar orígenes y cuentas esperados, adaptar y probar las barreras actuales para admitir exclusivamente ese staging, registrar OAuth y webhooks HTTPS, ejecutar recorridos de pago y reintentos con datos sintéticos. La autorización anterior de la clave Stripe era para uso local; su instalación en otro servicio necesita ampliar expresamente ese alcance. La propuesta no concede ni registra por sí sola esa autorización.
+El entorno separado fue autorizado y publicado el 18 de octubre de 2026. Identidades, aislamiento, programador, pruebas externas y límites vigentes en PAYMENT_STAGING.md. Los pagos de gymindex.app continúan desactivados. La configuración de staging no autoriza live ni permite reutilizar su base para producción.
 
 ## Importación de fichas
 
