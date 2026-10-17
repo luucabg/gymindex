@@ -71,3 +71,11 @@ Antes de una recuperación real: copia cifrada de DB, inventario de objetos y co
 `check-payment-staging.mjs` valida un archivo local dedicado `.env.payment-staging.local` y un manifiesto autorizado `.local/payment-staging-approved.json` con origin, database, stripeAccount y squareApplication. Exige HTTPS, base distinta de gymindex.app, identidades esperadas, claves Sandbox y webhooks de ese origen. No activa nada y no modifica CSP. Un resultado correcto de configuración no prueba identidad API, entrega externa ni contratación.
 
 Queda pendiente un entorno alojado separado autorizado, claves específicas, comprobación por API de cada identidad, OAuth y webhooks HTTPS estables. Las barreras actuales de despliegue y de Square local siguen cerradas. No se usarán la base publicada ni una variable global como sustituto de ese proceso.
+
+## Importación de fichas
+
+Desde Alumnos, Importar CSV. Elegir sede, conservar el nombre de lista y el ID externo, revisar y confirmar las filas válidas. Corregir errores y repetir el mismo archivo no duplica ni sobrescribe registros. Los nombres repetidos requieren confirmación; no identifican a una persona. La capacidad de 500 activos por sede se comprueba de nuevo al confirmar, bajo la misma reserva que el alta manual.
+
+La migración 54 solo añade un registro de procedencia y un índice de búsqueda, sin modificar fichas existentes. La operación usa el usuario autenticado y el permiso de alumnos de su sede. No utiliza credenciales administrativas. Los conflictos se corrigen revisando la ficha, no alterando el ID para forzar otro alta. El archivo no se conserva en R2 ni en la base; se guarda una huella de su fila, la procedencia, el alumno y el lote.
+
+Pruebas: `node --experimental-strip-types --test tests/student-import.test.ts tests/db/student-import.test.ts` y `node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test student-import.spec.ts --config playwright.operations.config.ts --project desktop --project iphone --project android`. Requiere aplicar las migraciones locales pendientes, sin resetear la base.

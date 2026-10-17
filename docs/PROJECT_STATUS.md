@@ -1,6 +1,6 @@
 # Estado vigente de gymindex
 
-Entrega: V5, etapa A. Actualización: 17 de octubre de 2026. Publicado db7b5fe88fdeb3f3b2dd5f04661536e2d65cd904, Vercel dpl_CtqUpq5K4Jd2bmuuFCnSVgPWBx76, Ready. Esta es la única matriz de estado actual. Los hitos previos están resumidos en STATUS_HISTORY.md; sus pruebas no se presentan como ejecuciones nuevas.
+Entrega: V5, primera parte de B en verificación; etapa A publicada. Actualización: 17 de octubre de 2026. Publicado db7b5fe88fdeb3f3b2dd5f04661536e2d65cd904, Vercel dpl_CtqUpq5K4Jd2bmuuFCnSVgPWBx76, Ready. Esta es la única matriz de estado actual. Los hitos previos están resumidos en STATUS_HISTORY.md; sus pruebas no se presentan como ejecuciones nuevas.
 
 | Área | Implementado y pruebas locales nuevas | Sandbox externo | Publicado | Pendiente para operación comercial |
 | --- | --- | --- | --- | --- |
@@ -11,7 +11,8 @@ Entrega: V5, etapa A. Actualización: 17 de octubre de 2026. Publicado db7b5fe88
 | Square deportivo | Contratos, QR, cobertura, deuda y bajas conservados | Vendedores ES/IE comprobados anteriormente; no repetidos externamente en V5 | Cobros alojados desactivados | Staging separado, OAuth del vendedor y autorización live posterior |
 | Correo | Límite de drenaje ampliado, fallos visibles y métricas | Resend ya integrado; esta entrega no envía mensajes nuevos de prueba | Correo existente y programador cada cinco minutos comprobados | Entrega de nuevas funciones de pago alojadas no verificada |
 | Biometría | Consentimiento, retención y controles conservados | Motor real pendiente | Desactivada | Proveedor, revisión de documentación y piloto autorizado |
-| Recuperación y CI | Dump/restore sintético PostgreSQL, RLS y cuarentena de colas aprobados. CI preparada sin secretos | No aplica | No se ha restaurado la base alojada | Ensayo completo de Auth, Vault, cron y almacenamiento; ejecución remota de CI |
+| Recuperación y CI | Dump/restore sintético PostgreSQL, RLS y cuarentena de colas aprobados. CI real de GitHub aprobada sobre la base V5 A | No aplica | No se ha restaurado la base alojada | Ensayo completo de Auth, Vault, cron y almacenamiento |
+| Importación de alumnos | CSV con revisión, validación, confirmación e idempotencia. Migración 54 | No necesita proveedor | Pendiente de publicación de este lote | Saldos, cobertura histórica y validación de un formato de origen real anonimizado |
 
 ## Evidencia nueva
 
@@ -25,6 +26,6 @@ Tras publicar, los programadores alojados de correo, conciliación y archivos se
 - No se introduce gracia SaaS arbitraria. Propuesta y capacidades actuales en SAAS_DELINQUENCY.md.
 - La preparación de staging valida configuración pero no habilita proveedores ni despliegue. Falta un entorno separado autorizado y pruebas externas persistentes.
 - No se necesita una credencial nueva para desarrollar la etapa A. Las decisiones comerciales y el staging pendiente no se ocultan como funciones operativas.
-- Etapa B solo planificada en STAGE_B_PLAN.md. No se han creado importador, tutores ni migración a múltiples disciplinas.
+- Etapa B iniciada con fichas de alumnos. El resto está en STAGE_B_PLAN.md: saldos y cobertura, contactos/tutores, recepción y revisión de múltiples disciplinas permanecen pendientes.
 
 Guía reproducible y recuperación: OPERATIONS_V5.md. Resultado exacto y límites de aceptación: HANDOFF_LATEST.md.

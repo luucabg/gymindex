@@ -17,7 +17,7 @@ y documentar cualquier bloqueo antes de habilitar una integración pendiente.
 ## Contexto que debes leer
 
 Al empezar una sesión, lee `README.md` y `docs/PROJECT_STATUS.md`.
-La entrega vigente es V5 etapa A: lee PROMPT_PILOTO_V5.txt y docs/REVISION_PRODUCTO_V5.md.
+La entrega vigente es V5: operación y primera importación de fichas, según PROJECT_STATUS.md. Lee PROMPT_PILOTO_V5.txt, docs/REVISION_PRODUCTO_V5.md y docs/STAGE_B_PLAN.md.
 Para cobros se conserva Square V4: lee la sección más reciente
 de `docs/HANDOFF_LATEST.md` y `docs/SQUARE_V4_STATUS.md`. El encargo aportado está
 en `PROMPT_SQUARE_V4.txt` y `docs/SQUARE_V4_IMPLEMENTACION.md`; V3 se conserva como

@@ -14,7 +14,7 @@ export default async function Page({params,searchParams}:{params:Promise<{locale
  const context=await organizationContext(locale,slug);const key=section[0]||"overview";
  const query:Record<string,string>=Object.fromEntries(Object.entries(await searchParams).map(([key,value])=>[key,Array.isArray(value)?value[0]:value]).filter(([,value])=>value!==undefined));
  const id=section[1];
- if(id&&(!["students","classes","consents"].includes(key)||!uuid(id)))notFound();
+ if(id&&!(key==="students"&&id==="import")&&(!["students","classes","consents"].includes(key)||!uuid(id)))notFound();
  if(key==="consents"&&!id)notFound();
  if(query.location&&(!uuid(query.location)||!context.locations.some(l=>l.id===query.location)))notFound();
  const props={locale,context,query,id};

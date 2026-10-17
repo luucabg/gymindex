@@ -1,5 +1,17 @@
 # Entrega y reanudación
 
+## V5 B, primera entrega de importación
+
+Continuación autorizada por el propietario tras V5 A. Migración compatible 54 y recorrido Alumnos, Importar CSV. Máximo 250 filas y 128 KB, revisión en páginas de 25, errores por fila y confirmación antes de persistir. IDs ligados a organización, sede y origen; reserva de la sede para concurrencia y capacidad. El CSV no se almacena. Se conservan cambios manuales y se señalan conflictos sin sobrescribir. No se crean contratos ni importes y no se envían invitaciones. El proceso de incidencias existente puede generar el resumen habitual al responsable.
+
+La revisión encontró y corrigió la etiqueta de paginación, la posición de la casilla y la lectura de errores en móvil. Las pruebas detectaron un resumen económico generado por el worker existente; se ajustó la comprobación al requisito de no enviar invitaciones, manteniendo el resumen y sin ocultar envíos de otro tipo. Se corrigió además una espera de navegación de la prueba WebKit que confundía la tabla anterior con la pantalla de destino.
+
+Verificación automática real en GitHub de la base V5 A: https://github.com/luucabg/gymindex/actions/runs/39068371887, éxito. No usa secretos. Resultados nuevos de B: 38 pruebas unitarias, 52 pruebas PostgreSQL/PGlite, tipos, lint y compilación aprobados. Navegador con Auth local en escritorio Chrome, iPhone WebKit y Android Chrome: tres recorridos completos aprobados. Incluyen revisión sin escritura, filas inválidas, nombres coincidentes, caída de red, repetición, corrección, idiomas y dos confirmaciones concurrentes que crean un solo registro. Datos sintéticos y proveedores desactivados. Capturas en .local/v5b/screenshots. Publicación pendiente de cierre.
+
+Siguiente trabajo: importación de saldos y cobertura con procedencia; contactos/tutores y recepción. No se han creado recursos de staging ni habilitado pagos alojados, biometría o live.
+
+## Entrega anterior V5 A
+
 V5 etapa A, 17 de octubre de 2026. Matriz vigente en PROJECT_STATUS.md. Historial previo en STATUS_HISTORY.md y Git. Esta entrega conserva Stripe, Square, interfaz, idiomas, precios y PWA.
 
 ## Implementado

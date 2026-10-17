@@ -15,6 +15,7 @@ import { ActionForm } from "./action-form";
 import { ContextFields,LocationField } from "./fields";
 import { OrganizationName } from "./organization-name";
 import {LocationPhotoEditor} from "./location-photo";
+import {StudentImport} from "./student-import";
 import { LocationSetup } from "./location-setup";
 import { coreAction } from "@/modules/core/actions";
 import { signOut } from "@/modules/auth/actions";
@@ -58,6 +59,11 @@ export async function Overview(props:PageProps){
 export async function Students(props:PageProps){
  const {locale,context,query,id}=props;const {db,org,locations,member,writable}=context;const t=privateCopy[locale];const base=basePath(props);const editable=member.role!=="instructor"&&writable;
  if(!locations.length&&!id)return <LocationRequired locale={locale} context={context} title={t.students}/>;
+ if(id==="import"){
+  if(member.role==="instructor")notFound();
+  if(!locations.length)return <LocationRequired locale={locale} context={context} title={t.students}/>;
+  return <><Heading title={tr(locale,"Importar alumnos","Import students","Importar alunos")}/>{writable?<StudentImport locale={locale} slug={org.slug} locations={locations.map(l=>({id:l.id,name:l.name}))} disciplines={org.disciplines} location={query.location}/>:<p className="app-notice">{t.expired}</p>}<Link className="back-link" href={`${base}/students`}>{t.back}</Link></>;
+ }
  const page=id?0:Math.max(0,Math.min(Math.floor(Number(query.page)||0),10000));
  let request=db.from("students").select("*",{count:"exact"}).eq("organization_id",org.id).order("name").order("id");
  if(query.location)request=request.eq("location_id",query.location);
@@ -65,7 +71,7 @@ export async function Students(props:PageProps){
  const response=await request.range(page*25,page*25+24).returns<Student[]>();const students=checked(response);if(id&&!students[0])notFound();const student=id?students[0]:undefined;
  const access=students.length?checked(await db.rpc("student_access_status",{p_org:org.id,p_students:students.map(s=>s.id)})):[];
  const history=student?checked(await db.rpc("student_attendance_history",{p_student:student.id})):[];
- return <><Heading title={student?.name||t.students} subtitle={student?locations.find(l=>l.id===student.location_id)?.name:tr(locale,"Conoce a quienes vuelven al tatami.","Keep track of everyone on the mat.","Acompanhe quem volta ao tatami.")}>{editable&&!student&&<Link className="button button-blue" href="#new"><Plus size={16}/>{t.addStudent}</Link>}</Heading>
+ return <><Heading title={student?.name||t.students} subtitle={student?locations.find(l=>l.id===student.location_id)?.name:tr(locale,"Conoce a quienes vuelven al tatami.","Keep track of everyone on the mat.","Acompanhe quem volta ao tatami.")}>{editable&&!student&&<div className="import-actions"><Link className="button button-outline" href={`${base}/students/import${query.location?`?location=${query.location}`:''}`}>{tr(locale,"Importar CSV","Import CSV","Importar CSV")}</Link><Link className="button button-blue" href="#new"><Plus size={16}/>{t.addStudent}</Link></div>}</Heading>
  {!student&&<><Filters {...props}/>{students.length?<div className="app-table-wrap"><table className="app-table"><thead><tr><th>{t.name}</th><th>{t.discipline}</th><th>{t.grade}</th><th>{t.location}</th><th>{t.status}</th></tr></thead><tbody>{students.map(s=><tr key={s.id}><td><Link href={`${base}/students/${s.id}`}>{s.name}</Link></td><td>{s.discipline}</td><td>{s.grade||tr(locale,"Sin asignar","Unassigned","Por atribuir")}</td><td>{locations.find(l=>l.id===s.location_id)?.name}</td><td><span className={`status-pill ${s.active?"good":""}`}>{s.active?t.active:t.inactive}</span><AccessBadge locale={locale} status={access.find(a=>a.student_id===s.id)}/></td></tr>)}</tbody></table></div>:query.q||query.location?<p className="app-notice">{t.noResults} <Link href={`${base}/students`}>{t.reset}</Link></p>:<Empty title={t.emptyStudents} body={t.emptyStudentsBody} href="#new" label={t.addStudent} enabled={editable}/>}
  <Pagination locale={locale} query={query} page={page} count={response.count??0}/></>}
  {student&&<StudentBilling locale={locale} context={context} student={student}/>}

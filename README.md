@@ -1,6 +1,6 @@
 # gymindex
 
-Web pública y aplicación privada publicadas en gymindex.app, con ES/EN/PT y PWA. La entrega actual es V5, etapa A: operación y control. Stripe SaaS y Square deportivo cuentan con verificaciones Sandbox locales anteriores, pero los cobros alojados y reales siguen desactivados.
+Web pública y aplicación privada publicadas en gymindex.app, con ES/EN/PT y PWA. La entrega V5 incluye operación, control e importación inicial de fichas de alumnos. Stripe SaaS y Square deportivo cuentan con verificaciones Sandbox locales anteriores, pero los cobros alojados y reales siguen desactivados.
 
 El estado exacto por entorno está en [PROJECT_STATUS](docs/PROJECT_STATUS.md). Arranque, pruebas y pendientes en [HANDOFF_LATEST](docs/HANDOFF_LATEST.md). Procedimientos reproducibles y recuperación en [OPERATIONS_V5](docs/OPERATIONS_V5.md).
 

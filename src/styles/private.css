@@ -172,3 +172,17 @@
 .incident-pagination{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;border-top:1px solid #e3e5e1}
 .incident-pagination a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
 #billing-attention-title{scroll-margin-top:90px}
+
+/* CSV import follows the existing form and table layout. */
+.import-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.student-import{max-width:960px}
+.student-import>.app-form,.student-import>section{margin-top:28px}
+.import-help{max-width:70ch;color:var(--muted);font-size:14px;line-height:1.6;margin:14px 0}
+.student-import .app-form .import-help{margin:0 0 8px}
+.student-import .app-table td:last-child{min-width:220px;max-width:360px;white-space:normal}
+.student-import .import-confirm,.student-import .import-actions{margin-top:24px}
+.student-import h2:focus{outline:2px solid var(--blue);outline-offset:6px}
+@media(max-width:540px){.import-actions{width:100%}.import-actions .button{flex:1}.student-import .import-help{font-size:15px}}
+
+.import-mobile-label{display:none}
+@media(max-width:600px){.student-import .app-table{min-width:0;width:100%}.student-import .app-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.student-import .app-table tbody{display:block}.student-import .app-table tr{display:grid;grid-template-columns:55px minmax(0,1fr);padding:14px 12px;border-bottom:1px solid var(--line)}.student-import .app-table tr:last-child{border-bottom:0}.student-import .app-table td{padding:4px;border:0;white-space:normal;overflow-wrap:anywhere}.student-import .app-table td:first-child{grid-row:span 2}.student-import .app-table td:nth-child(3){grid-column:2;color:var(--muted)}.student-import .app-table td:last-child{grid-column:1/-1;min-width:0;max-width:none;padding-top:12px}.student-import .import-mobile-label{display:inline}}
