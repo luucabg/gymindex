@@ -1,6 +1,6 @@
 # Entorno aislado de pagos
 
-Autorizado por el propietario el 18 de octubre de 2026. Dominio previsto: staging.gymindex.app. Solo Sandbox, datos ficticios y tarjetas de prueba. Sin planes nuevos, facturación adicional, cobros reales, Aimos ni copias de datos de gymindex.app.
+Autorizado por el propietario el 18 de octubre de 2026. Dominio: staging.gymindex.app. CNAME guardado en Namecheap y validado por Vercel; propagación y HTTPS pendientes de comprobación completa. Solo Sandbox, datos ficticios y tarjetas de prueba. Sin planes nuevos, facturación adicional, cobros reales, Aimos ni copias de datos de gymindex.app.
 
 ## Recursos
 
@@ -26,6 +26,8 @@ La protección Vercel cubre URLs de despliegue y previews. El dominio propio deb
 ```powershell
 node --experimental-strip-types --test tests/payment-staging-runtime.test.ts tests/payment-staging.test.ts tests/deployment.test.ts tests/stripe.test.ts tests/square-secrets.test.ts
 npm test
+$env:TZ="UTC"
+npm run test:db
 npm run typecheck
 npm run lint
 ```

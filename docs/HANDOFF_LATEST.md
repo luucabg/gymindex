@@ -8,7 +8,11 @@ Implementadas barreras compartidas de entorno para compilación y ejecución: pr
 
 Pruebas: 40 unitarias aprobadas, tipos y compilación con configuración aislada correctos. Lint inicialmente inspeccionó la nueva carpeta generada de Next y falló; se añadió esa carpeta a las exclusiones de artefactos, sin excluir fuentes, y la repetición pasó. Auth Supabase alojado de staging: tres fixtures creados, escrituras mediante usuarios normales, escritura entre organizaciones rechazada y registro público desactivado comprobado. Stripe: cuenta Sandbox y cuatro precios consultados por API, webhook nuevo específico creado. Ningún pago nuevo de esta entrega está todavía confirmado.
 
-Bloqueos actuales: sesión de Namecheap para el CNAME staging, finalizar webhook Square y verificar despliegue, OAuth, tarjeta, webhook real, repetición y conciliación automática. No confundir estas pruebas pendientes con las verificaciones externas locales anteriores. La web principal conserva el comportamiento publicado anterior hasta comprobar el nuevo despliegue.
+Despliegues 24d45bc comprobados Ready en ambos proyectos. Web principal: ES/EN/PT HTTP 200, www 308, privado sin caché compartida, cron anónimo 401, enlace de pagador inválido 400 y trece scripts sin coincidencias de credenciales privadas. Namecheap ya tiene el CNAME staging y Vercel lo valida; falta completar la propagación y HTTPS. OAuth Square conserva el callback de staging tras volver a abrir su configuración. Crear el webhook produjo un error de Square; todavía no existe una firma de staging.
+
+CI 39074520337 detectó tres pruebas que usaban current_date UTC para una sede de Madrid. Los tres fallos se reprodujeron; se corrigieron las fechas de los fixtures, conservando la sesión SQL en UTC y las mismas aserciones. Repetición: 3 de 3 dirigidas y 52 de 52 PostgreSQL/PGlite aprobadas con TZ=UTC. No se cambió la lógica de pagos para hacerlas pasar.
+
+Pendiente: webhook Square, OAuth alojado, tarjeta, entrega real de eventos, repetición y conciliación automática. No confundir estos recorridos pendientes con las verificaciones externas locales anteriores.
 
 ## V5 B, primera entrega de importación
 
@@ -22,9 +26,9 @@ Publicación de 25a3578 comprobada en GitHub/Vercel, Production, despliegue dpl_
 
 El lote máximo de 250 filas creó 250 alumnos sintéticos en Supabase local; repetirlo creó cero y reconoció los 250 existentes. Primera operación: 759 ms en ese PC, sin extrapolar rendimiento alojado. El caso de volumen y el rechazo de 251 filas quedan también en tests/db/student-import.test.ts.
 
-Pendiente de respuesta la autorización solicitada para staging.gymindex.app y recursos aislados sin nuevos costes, con credenciales Sandbox específicas. No se han instalado claves Sandbox en Vercel ni creado esos recursos.
+Estado histórico de esta entrega B: staging aún no estaba autorizado. La autorización y los recursos posteriores figuran en la sección inicial.
 
-Siguiente trabajo: importación de saldos y cobertura con procedencia; contactos/tutores y recepción. No se han creado recursos de staging ni habilitado pagos alojados, biometría o live.
+Backlog posterior: importación de saldos y cobertura con procedencia; contactos/tutores y recepción. Biometría y cobros reales siguen desactivados.
 
 ## Entrega anterior V5 A
 

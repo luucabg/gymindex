@@ -5,6 +5,8 @@ import {database,identity,asUser,createOrg,location} from './harness.ts';
 const digest=(s:string)=>createHash('sha256').update(s).digest('hex');
 test('Square contracts isolate siblings and merchants; leases, idempotency, arrears and cancellations preserve the ledger',async()=>{
  const db=await database();try{
+  // Keep the server in UTC; fixture calendar dates belong to the Madrid academy.
+  await db.exec("set timezone='UTC'");
   const owner=await identity(db,'square-ledger@example.test');await asUser(db,owner);
   const org=await createOrg(db,'Square ledger team'),loc=await location(db,org,'Square Madrid'),entity=randomUUID(),plan=randomUUID();
   await db.query("select public.save_billing_entity($1,$2,$3,'Synthetic owner','ES')",[org,loc,entity]);
@@ -18,7 +20,7 @@ test('Square contracts isolate siblings and merchants; leases, idempotency, arre
   for(let i=0;i<2;i++){
    const student=randomUUID(),id=randomUUID(),hash=digest(id);
    await db.query("select public.save_student($1,$2,$3,$4,'BJJ','White',true)",[org,loc,student,'Synthetic child '+i]);
-   await db.query("select public.create_student_contract($1,$2,$3,'Same parent','parent@example.test',current_date,'Same monthly terms','square')",[id,plan,student]);
+   await db.query("select public.create_student_contract($1,$2,$3,'Same parent','parent@example.test',(now() at time zone 'Europe/Madrid')::date,'Same monthly terms','square')",[id,plan,student]);
    await db.query('select public.issue_payer_link($1,$2)',[id,hash]);
    await db.exec('reset role;set role service_role');
    const prepare=async()=> (await db.query<{data:{operation:string}}>('select public.prepare_square_checkout($1,$2,true) data',[hash,id])).rows[0].data;
@@ -39,11 +41,11 @@ test('Square contracts isolate siblings and merchants; leases, idempotency, arre
   await db.query('select public.finish_square_checkout($1,$2,true)',[b.operation,other.lease]);
   const job=(await db.query<{id:string;attempts:number}>('select * from public.claim_provider_event_for(\'square\')')).rows[0];assert.ok(job);
   // Historical ledger fixture, intentionally bypassing normal user writes in this isolated DB.
-  await db.exec('reset role');await db.query("update public.student_contracts set starts_on=(date_trunc('month',current_date)-interval '3 months')::date where id=$1",[a.id]);await db.exec('set role service_role');
+  await db.exec('reset role');await db.query("update public.student_contracts set starts_on=(date_trunc('month',(now() at time zone 'Europe/Madrid')::date)-interval '3 months')::date where id=$1",[a.id]);await db.exec('set role service_role');
   for(let i=0;i<4;i++){
    const invoice='invoice-'+i;await db.query("select public.bind_square_resource($1,$2,$3,'invoice',$4)",[job.id,job.attempts,a.id,invoice]);
    if(i===3)await db.query("select public.bind_square_resource($1,$2,$3,'payment','payment-current')",[job.id,job.attempts,a.id]);
-   const apply=()=>db.query("select public.apply_square_period($1,$2,$3,$4,12000,(date_trunc('month',current_date)+($5-3)*interval '1 month')::date,(date_trunc('month',current_date)+($5-3)*interval '1 month')::date,(date_trunc('month',current_date)+($5-2)*interval '1 month')::date,$6,false,$7)",[job.id,job.attempts,a.id,invoice,i,i===3?'confirmed':'failed',JSON.stringify(i===3?[{id:'payment-current',amount:12000,paid_at:new Date().toISOString()}]:[])]);
+   const apply=()=>db.query("select public.apply_square_period($1,$2,$3,$4,12000,(date_trunc('month',(now() at time zone 'Europe/Madrid')::date)+($5-3)*interval '1 month')::date,(date_trunc('month',(now() at time zone 'Europe/Madrid')::date)+($5-3)*interval '1 month')::date,(date_trunc('month',(now() at time zone 'Europe/Madrid')::date)+($5-2)*interval '1 month')::date,$6,false,$7)",[job.id,job.attempts,a.id,invoice,i,i===3?'confirmed':'failed',JSON.stringify(i===3?[{id:'payment-current',amount:12000,paid_at:new Date().toISOString()}]:[])]);
    await apply();await apply();
   }
   await db.query("select public.apply_square_sync($1,$2,$3,'ACTIVE',null)",[job.id,job.attempts,a.id]);
@@ -52,7 +54,7 @@ test('Square contracts isolate siblings and merchants; leases, idempotency, arre
   const another=randomUUID(),anotherHash=digest(another);
   // A previous cancelled contract can retain paid coverage while a replacement is unpaid.
   await db.exec('reset role');await db.query("update public.student_contracts set status='cancelled' where id=$1",[a.id]);await asUser(db,owner);
-  await db.query("select public.create_student_contract($1,$2,$3,'Same parent','parent@example.test',current_date,'Additional contract terms','square')",[another,plan,a.student]);
+  await db.query("select public.create_student_contract($1,$2,$3,'Same parent','parent@example.test',(now() at time zone 'Europe/Madrid')::date,'Additional contract terms','square')",[another,plan,a.student]);
   await db.query('select public.issue_payer_link($1,$2)',[another,anotherHash]);
   await db.exec('reset role;set role service_role');
   const offer=async(hash:string)=>(await db.query<{data:{state:string;can_pay:boolean}}>('select public.payer_offer($1) data',[hash])).rows[0].data;
@@ -69,7 +71,7 @@ test('Square contracts isolate siblings and merchants; leases, idempotency, arre
   const once=randomUUID(),oneContract=randomUUID(),oneHash=digest(oneContract),oneStudent=randomUUID();
   await db.query("select public.save_student($1,$2,$3,'Synthetic decline','BJJ','White',true)",[org,loc,oneStudent]);
   await db.query("select public.create_membership_plan($1,$2,$3,'One month',12000,'once')",[org,loc,once]);
-  await db.query("select public.create_student_contract($1,$2,$3,'Same parent','parent@example.test',current_date,'One month contract terms','square')",[oneContract,once,oneStudent]);
+  await db.query("select public.create_student_contract($1,$2,$3,'Same parent','parent@example.test',(now() at time zone 'Europe/Madrid')::date,'One month contract terms','square')",[oneContract,once,oneStudent]);
   await db.query('select public.issue_payer_link($1,$2)',[oneContract,oneHash]);
   await db.exec('reset role;set role service_role');
   const prepareOne=async()=>(await db.query<{data:{operation:string}}>('select public.prepare_square_checkout($1,$2,false) data',[oneHash,oneContract])).rows[0].data;
