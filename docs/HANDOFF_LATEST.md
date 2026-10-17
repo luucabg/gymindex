@@ -2,6 +2,39 @@
 
 Actualizado: 17 de octubre de 2026.
 
+## Revisión general más reciente: contratación y recorridos, 17 de octubre de 2026
+
+El propietario pidió revisar el conjunto después de valorar el alta mediante Stripe y el precio de 49 EUR. Esta entrega es una revisión: no cambia código de aplicación, precios, prueba de siete días, proveedores, migraciones ni datos alojados. Se conserva el despliegue de aplicación `0f67724`. Los cambios de esta entrega son documentación; las pruebas y reproducciones usan datos sintéticos locales.
+
+Hallazgos confirmados, pendientes de corrección:
+
+1. **Duplicación posible de contratación SaaS.** `prepare_billing_operation`, migración 9, deja de reutilizar operaciones completadas después de 23 horas. `stripe-actions.ts` crea Checkout sin `expires_at`, cuyo valor predeterminado documentado por Stripe es 24 horas. Reproducción aislada con todas las migraciones: a las 23 horas y 30 minutos se obtiene otro identificador sin caducar ni consultar el checkout anterior. Dos sesiones podrían seguir aceptando pagos. Se ha reproducido la decisión de base de datos, no dos cobros en Stripe. La sustitución debe consultar y cerrar la sesión anterior antes de permitir otra.
+2. **Cambio de mensual a anual bloqueado tras abrir Checkout.** La operación existente conserva el intervalo; volver y elegir el otro produce `operation_pending`. La misma reproducción comprueba que un reintento sin cambiar el intervalo sí reutiliza la operación. Falta un recorrido seguro para sustituir una sesión no pagada.
+3. **Ampliación de sedes después de contratar incompleta.** `save_location` impide añadir una segunda sede cuando `seat_limit=1`. No existe una operación de ampliación SaaS; el conciliador compara la cantidad con la petición inicial y rechaza cantidades distintas. Se reproduce `location_limit` en PostgreSQL. Hace falta confirmar el nuevo precio, actualizar la suscripción y conceder la capacidad comprobada, sin eliminar el límite ni crear otra suscripción.
+4. **Cuota global de correo que impide verificaciones urgentes.** `claim_email` admite 80 primeros intentos en 24 horas y comparte presupuesto y orden FIFO entre resúmenes y códigos del pagador. La base local alcanzó exactamente 80; las pruebas de gestión de cuota se detienen porque el código queda pendiente. El código caduca a los diez minutos. Hay que reservar capacidad o prioridad para mensajes de acceso, indicar el bloqueo y revisar la capacidad contratada antes de abrir el servicio; no quitar los controles para pasar la prueba. No se enviaron correos externos.
+5. **Promesa pública y disponibilidad diferentes.** La portada y la tarifa incluyen reconocimiento facial, pero el motor real permanece desactivado. Además, el botón principal de la tarifa vuelve a `#producto` y el cierre de la página a `#asistencia`, aunque hablan de probar el producto. Comprobado en gymindex.app, también a 390 px. Existe un enlace pequeño de siete días al registro en el bloque inicial. Conviene ofrecer el alta desde precios y distinguir la función pendiente de las disponibles.
+6. **Alta después del pago y cambio de correo pendientes.** La contratación requiere sesión y organización previas; no crea una cuenta desde el correo de Checkout. Mi cuenta no ofrece cambio de correo. Son recorridos por implementar, no funciones terminadas. Usar enlace de activación con contraseña elegida por el usuario, conservar cuentas existentes y separar correo de acceso de facturación. No se enviarán contraseñas temporales.
+
+Precios comprobados: 49/29 EUR mensuales, 490/290 anuales, descuento 16,7 %, 500 alumnos activos por sede y siete días de prueba coinciden entre interfaz y reglas. Esta coherencia no demuestra aceptación comercial, ahorro de tiempo ni margen con un proveedor biométrico real.
+
+Verificaciones nuevas:
+
+- `npm test`: 32 aprobadas, `.local/review-unit.log`.
+- `npm run test:db`: 43 aprobadas, `.local/review-db.log`.
+- `npm run lint` y `npm run typecheck`: correctos. `node scripts/local-v3.mjs script node_modules/next/dist/bin/next build`: compilación correcta en directorio separado. Se restauraron únicamente los imports generados de `next-env.d.ts`.
+- `npm audit --omit=dev --json`: cero vulnerabilidades conocidas comunicadas para dependencias de ejecución. No equivale a una auditoría completa de seguridad.
+- `node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config .local/review.playwright.config.ts`: **41 aprobadas y 9 fallidas**. Chrome y WebKit, Auth/PostgreSQL locales, sin proveedores financieros reales. Cubre web pública, acceso, alta, sedes, paneles, inventario, horarios, permisos, cuotas, recuperación e invitaciones. La configuración está protegida contra una base alojada.
+- Las nueve fallidas incluyen cuatro expectativas anteriores a cambios de interfaz/reglas (alumno inactivo, alta con paso fraccionario, nombre del selector de equipo y formulario de sede del piloto); una prueba de indicador pendiente que puede no interceptar una navegación precargada; dos pruebas de conciliación que suponen que la cola global devuelve su evento pese a existir trabajo anterior; y dos recorridos del pagador detenidos por el presupuesto de correo. No se han borrado pruebas, cambiado límites ni vaciado colas para conseguir un resultado verde. El recorrido de administración llega al panel con MFA, pero no completa el alta de sede del piloto en esta ejecución.
+- `.local/review.pwa.config.ts`: **4 aprobadas y 2 fallidas**. Manifiestos, iconos, hidratación y salida sin conexión pasan. El antiguo recorrido de cámara espera directamente un selector de archivos al pulsar Usar cámara, pero ahora se abre la captura web. Ese test requiere adaptarse y volver a comprobar su parte de recuperación de errores.
+- `playwright.consent.config.ts`: **5 aprobadas y 1 omitida expresamente**. Firma, versiones, retirada, aislamiento, galería, caducidad y eliminación pasan. La cámara sintética pasa en Chrome; se omite en WebKit. No sustituye una prueba en teléfono físico.
+- `node --experimental-strip-types .local/review-saas-repro.ts`: reproduce las tres decisiones de contratación descritas arriba con PostgreSQL/PGlite, cero llamadas a Stripe.
+- Playwright CLI: interacción real con tarifa anual, registro, configuración y navegación de alumnos; sin desbordamiento horizontal en las vistas móviles inspeccionadas. Capturas `.local/qa/review-pricing-mobile.png` y `.local/qa/review-students-mobile.png`.
+- `.local/review-readiness.mjs`: páginas ES/EN/PT con HTTP 200; ambos webhooks de pagos responden 503 sin configuración activa. La ruta privada usa no-store y la redirección se verifica en navegador, no se infiere solo del estado HTTP de una respuesta transmitida por partes.
+
+En total, los tres grupos de navegador ejecutan 62 casos: 50 aprobados, 11 fallidos y uno omitido. No presentar esta revisión como una suite completa aprobada. Persisten también los pendientes anteriores de integración financiera real, correo para destinatarios fuera de la lista autorizada, motor biométrico y teléfonos físicos. No se han activado servicios, usado alumnos reales, modificado Aimos ni ejecutado pagos.
+
+Referencia del plazo de Checkout: https://docs.stripe.com/api/checkout/sessions/create, parámetro `expires_at`. La revisión distingue evidencia local de comportamiento no comprobado con el proveedor real.
+
 ## Entrega más reciente: fotos de 72 horas y consentimiento por alumno
 
 Publicado `0f67724` en GitHub `main` y en https://gymindex.app. Vercel `dpl_GdEVNYko8LpyWjymttiuZPCToqWP`, Ready, con dominio comprobado contra ese despliegue. Migración `202610170045_photo_retention_consent.sql` aplicada en local y Supabase alojado tras copia previa de esquema, datos y roles. La comparación antes y después conserva exactamente los registros de trece tablas existentes. Cron `gymindex-file-expiry` activo a los siete minutos de cada hora, con comprobación de pendientes antes de invocar el endpoint.

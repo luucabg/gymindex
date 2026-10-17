@@ -1,5 +1,16 @@
 # Roadmap vigente V2, cobros V3 y Square V4
 
+## Prioridades de la revisión general, 17 de octubre de 2026
+
+Revisión completada, correcciones e integración comercial pendientes. Mantener los precios y la prueba actuales hasta una decisión expresa.
+
+- Cerrar y conciliar el checkout anterior antes de reemplazarlo; cubrir abandono, cambio de intervalo y reintento a las 23 horas y media. Reproducción local confirmada, sin cobros externos.
+- Completar ampliación/reducción de sedes con actualización de la suscripción, importe confirmado y permisos consistentes. La ampliación actual se bloquea al alcanzar las sedes contratadas.
+- Implementar pago SaaS y activación por enlace, reutilización de cuentas existentes y cambio seguro del correo de acceso. Mantener independientes facturación y titularidad.
+- Revisar presupuesto/prioridad de correo y mensajes de espera: los códigos urgentes comparten el límite global de 80 intentos diarios con resúmenes.
+- Conectar los botones de precios y cierre con el alta; ajustar la promesa pública a la disponibilidad real del reconocimiento.
+- Actualizar y aislar las pruebas completas sin rebajar requisitos. Resultado nuevo: 32 unitarias y 43 de base aprobadas; navegador 50 aprobadas, 11 fallidas y una omitida. Lint, tipos y compilación correctos. Causas, comandos y límites en HANDOFF_LATEST.
+
 ## Fotos y consentimiento, 17 de octubre de 2026
 
 Implementado y verificado: captura web con confirmación, fotos nuevas de 72 horas, eliminación anticipada, política por sede, firma presencial, copia inmutable, renovación, retirada y caducidad. Migración 45 aplicada con copia previa; datos anteriores conservados. Publicado `0f67724` en gymindex.app, Vercel Ready, cron horario activo y entrega HTTP de limpieza comprobada. Dos recorridos adicionales sobre el dominio real aprobados con datos sintéticos, Auth y R2.

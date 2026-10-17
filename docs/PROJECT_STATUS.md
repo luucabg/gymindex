@@ -1,5 +1,11 @@
 # Estado actual de gymindex
 
+## Revisión de contratación y recorridos, 17 de octubre de 2026
+
+Revisión sin cambios de aplicación ni precios. La versión publicada sigue siendo `0f67724`. Pasan 32 pruebas unitarias, 43 de base, lint, tipos y compilación. Los tres grupos de navegador suman 50 aprobadas, 11 fallidas y una omitida; no se considera completa la validación. Hay pruebas antiguas de interfaz y cámara, interferencia de trabajos previos en dos pruebas de conciliación y bloqueo de códigos del pagador al alcanzar el presupuesto local de 80 correos diarios. Detalle y comandos en la primera sección de HANDOFF_LATEST.
+
+Prioridades antes de cobrar: impedir dos checkouts SaaS simultáneos en la ventana entre 23 y 24 horas, permitir sustituir una sesión no pagada al cambiar de mensual a anual y completar ampliaciones de sedes sin duplicar suscripciones. Reproducciones PostgreSQL aisladas, sin operaciones Stripe. Reservar capacidad para correos urgentes, completar pago y activación por correo y cambio seguro de correo. La tarifa y el cierre público vuelven a demos; el reconocimiento se anuncia aunque sigue desactivado. Los 49/29 EUR, 490/290 anuales, 500 alumnos por sede y siete días son coherentes, pero no prueban precio óptimo ni rentabilidad. No se modifica ninguna decisión comercial.
+
 ## Fotos y documentos de consentimiento, 17 de octubre de 2026
 
 Implementados cámara web con confirmación, caducidad de nuevas fotos a las 72 horas, eliminación anticipada sin borrar asistencia y consentimiento versionado por sede/alumno. Firma presencial con ratón o dedo, testigo, identidad minimizada, copia imprimible, retirada y purga. La firma no activa reconocimiento ni certifica cumplimiento legal.
