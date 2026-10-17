@@ -70,15 +70,11 @@ El punto de partida es local. Next.js puede ejecutarse en un servidor Node.js y
 Supabase documenta desarrollo local con CLI y Docker [S3, S4]. El agente debe comprobar
 si esas herramientas están instaladas antes de utilizarlas; no asumirlo.
 
-Si no hay Docker, se podrá avanzar con una demo visual local explícita y dejar
-la integración pendiente, o configurar un proyecto de desarrollo autorizado.
-No instalar Docker ni crear cuentas externas silenciosamente.
-
-Las opciones gratuitas no constituyen una autorización de uso comercial ni una
-garantía de coste cero. Vercel Hobby se limita a uso personal no comercial, incluso
-si un despliegue aún no cobra a clientes: su política contempla la finalidad de lucro
-[S5]. No se desplegará este proyecto allí por defecto. Evaluar un plan permitido
-cuando se decida publicar. En local no hace falta contratar Vercel.
+Sin Docker se pueden ejecutar las pruebas unitarias y de PostgreSQL/PGlite;
+eso no sustituye los recorridos con Supabase Auth. No instalar Docker ni crear
+cuentas externas silenciosamente. Los recursos alojados existentes y sus límites
+están documentados en PROJECT_STATUS.md y OPERATIONS_V5.md. No contratar servicios
+ni ampliar costes sin autorización.
 
 ## Convenciones
 

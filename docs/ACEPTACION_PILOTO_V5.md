@@ -1,6 +1,6 @@
 # Criterios de aceptación del piloto V5
 
-Fecha: 17-10-2026. Todos los escenarios de esta lista están **pendientes de una nueva ejecución**. No marcar como aprobados por leer un documento antiguo. No reemplazan la suite existente. Datos sintéticos y servicios de prueba hasta autorización específica.
+Fecha: 17-10-2026. Esta lista define los escenarios exigidos, no su estado de aprobación. Las ejecuciones nuevas y sus límites están en HANDOFF_LATEST.md y la matriz vigente en PROJECT_STATUS.md. No marcar como aprobados por leer un documento antiguo. No reemplazan la suite existente. Datos sintéticos y servicios de prueba hasta autorización específica.
 
 | ID | Etapa | Escenario | Resultado exigido |
 |---|---|---|---|
