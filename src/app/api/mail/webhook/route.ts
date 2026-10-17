@@ -10,7 +10,7 @@ export async function POST(request:Request){
  const chunks:Uint8Array[]=[];let size=0;
  while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>65536){await reader.cancel();return new Response(null,{status:413,headers});}chunks.push(value);}
  let event;
- try{event=verifyMailEvent(Buffer.concat(chunks).toString('utf8'),request.headers,secret);}
+ try{event=verifyMailEvent(Buffer.concat(chunks).toString('utf8'),request.headers,secret,process.env.APP_ENV);}
  catch{return Response.json({error:'invalid_event'},{status:400,headers});}
  if(event){
   const result=await systemClient().rpc('record_email_event',event);

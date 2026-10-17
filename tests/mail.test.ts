@@ -31,6 +31,7 @@ test('Hosted mail fails closed without an allowlist and sends branded idempotent
   await deliverMail(mail,config);await deliverMail(mail,config);
   assert.equal(JSON.stringify(calls[0]),JSON.stringify(calls[1]));
   assert.equal(JSON.parse(calls[0].body as string).from,'gymindex <no-reply@gymindex.app>');
+  assert.deepEqual(JSON.parse(calls[0].body as string).tags,[{name:'gymindex_environment',value:'staging'}]);
   await assert.rejects(deliverMail({...mail,to:'notallowed@example.com'},config),/recipient_not_allowed/);
   assert.equal(calls.length,2);
  }finally{globalThis.fetch=realFetch;}
