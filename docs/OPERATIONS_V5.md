@@ -72,6 +72,10 @@ Antes de una recuperación real: copia cifrada de DB, inventario de objetos y co
 
 Queda pendiente un entorno alojado separado autorizado, claves específicas, comprobación por API de cada identidad, OAuth y webhooks HTTPS estables. Las barreras actuales de despliegue y de Square local siguen cerradas. No se usarán la base publicada ni una variable global como sustituto de ese proceso.
 
+Propuesta concreta para ese entorno: subdominio `staging.gymindex.app`, proyecto Vercel `gymindex-staging` en el equipo existente y proyecto Supabase `gymindex-staging` en la organización gymindex. La CLI solo muestra actualmente gymindex-dev; esto no garantiza disponibilidad de cuota gratuita al crear otro proyecto. Crear únicamente si no exige contratar ni ampliar facturación. Credenciales Sandbox específicas de gymindex en variables protegidas del proyecto de pruebas; nunca claves live o de Aimos. No copiar la base alojada ni datos de alumnos. No aprovisionar R2 ni correo comercial para este hito.
+
+Antes de habilitar ese entorno: confirmar identidades y claves por API, fijar orígenes y cuentas esperados, adaptar y probar las barreras actuales para admitir exclusivamente ese staging, registrar OAuth y webhooks HTTPS, ejecutar recorridos de pago y reintentos con datos sintéticos. La autorización anterior de la clave Stripe era para uso local; su instalación en otro servicio necesita ampliar expresamente ese alcance. La propuesta no concede ni registra por sí sola esa autorización.
+
 ## Importación de fichas
 
 Desde Alumnos, Importar CSV. Elegir sede, conservar el nombre de lista y el ID externo, revisar y confirmar las filas válidas. Corregir errores y repetir el mismo archivo no duplica ni sobrescribe registros. Los nombres repetidos requieren confirmación; no identifican a una persona. La capacidad de 500 activos por sede se comprueba de nuevo al confirmar, bajo la misma reserva que el alta manual.
