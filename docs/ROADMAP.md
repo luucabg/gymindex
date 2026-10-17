@@ -3,7 +3,7 @@
 
 ## Contratación y acceso, 17 de octubre de 2026
 
-Implementados y verificados localmente los seis puntos de la revisión, con registro previo al pago como decisión de producto. Checkout persistente, ampliación de la suscripción existente, prioridad de correo, cambio de email y botones de alta. 34 unitarias, 46 pruebas de base y recorridos de interfaz aprobados; ver HANDOFF_LATEST para distinguir proveedor simulado, Auth real y pruebas omitidas. Publicación en curso con migraciones 46 a 51.
+Implementados y verificados localmente los seis puntos de la revisión, con registro previo al pago como decisión de producto. Checkout persistente, ampliación de la suscripción existente, prioridad de correo, cambio de email y botones de alta. 34 unitarias, 46 pruebas de base y recorridos de interfaz aprobados; ver HANDOFF_LATEST para distinguir proveedor simulado, Auth real y pruebas omitidas. Publicado c454a64 en gymindex.app, Vercel READY. Migraciones 46 a 51 alojadas tras copia y comparación de trece tablas.
 
 Siguiente hito: comprobar Checkout y ampliación con Stripe Sandbox dedicado, incluida autenticación de tarjeta y factura caducada, antes de plantear activación comercial. Se mantienen pendientes el motor facial y los teléfonos físicos.
 
