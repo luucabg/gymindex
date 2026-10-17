@@ -28,6 +28,18 @@ test('Square contracts isolate siblings and merchants; leases, idempotency, arre
    contracts.push({id,student,hash,operation:first.operation});await asUser(db,owner);
   }
   const [a,b]=contracts;assert.notEqual(a.operation,b.operation);
+  // Preflight failure is atomic: no operation, attempt or accepted terms remain.
+  await db.exec('reset role');
+  const preflightStudent=randomUUID(),preflightContract=randomUUID(),preflightHash=digest(preflightContract);
+  await asUser(db,owner);
+  await db.query("select public.save_student($1,$2,$3,'Synthetic inbox test','BJJ','White',true)",[org,loc,preflightStudent]);
+  await db.query("select public.create_student_contract($1,$2,$3,'Synthetic payer','owner@example.org',(now() at time zone 'Europe/Madrid')::date,'Sandbox inbox contract','square')",[preflightContract,plan,preflightStudent]);
+  await db.query('select public.issue_payer_link($1,$2)',[preflightContract,preflightHash]);
+  await assert.rejects(db.query('select public.prepare_square_checkout($1,$2,true,$3)',[preflightHash,preflightContract,['owner@example.org']]),/permission denied/);
+  await db.exec('reset role;set role service_role');
+  await assert.rejects(db.query('select public.prepare_square_checkout($1,$2,true)',[preflightHash,preflightContract]),/synthetic_payer_required/);
+  assert.equal((await db.query('select id from public.payer_checkout_attempts where contract_id=$1',[preflightContract])).rows.length,0);
+  await db.query('select public.prepare_square_checkout($1,$2,true,$3)',[preflightHash,preflightContract,['owner@example.org']]);
   await db.exec('reset role;set role service_role');
   await assert.rejects(db.query("select public.claim_square_checkout($1,$2,'v1.source')",[b.hash,a.operation]),/checkout_not_allowed/);
   const claim=(await db.query<{data:{lease:string}}>("select public.claim_square_checkout($1,$2,'v1.source') data",[a.hash,a.operation])).rows[0].data;
@@ -82,5 +94,19 @@ test('Square contracts isolate siblings and merchants; leases, idempotency, arre
   const retry=await prepareOne();assert.notEqual(retry.operation,attempt.operation);
   assert.equal((await db.query<{order_id:string|null}>('select order_id from public.square_contracts where contract_id=$1',[oneContract])).rows[0].order_id,null);
   assert.equal((await db.query("select external_id from public.square_resource_links where external_id='declined-order'")).rows.length,1);
+  await db.query('select public.finish_provider_event($1,$2)',[job.id,job.attempts]);
+  const foreignEvent=(await db.query<{id:string}>("select public.ingest_square_event('ledger-merchant','external-test','subscription.updated','external-sub') id")).rows[0].id;
+  const foreign=(await db.query<{id:string;attempts:number}>('select * from public.claim_provider_event_by_id($1)',[foreignEvent])).rows[0];
+  const classify=async(contract:string,customer='external-customer',resource='external-sub')=>(await db.query<{v:boolean}>("select public.record_square_external_event($1,$2,$3,$4,'subscription',$5) v",[foreign.id,foreign.attempts,contract,customer,resource])).rows[0].v;
+  assert.equal(await classify(a.id),false,'known contract with late binding must retry');
+  assert.equal(await classify(randomUUID(),'external-customer','sub-a'),false,'known resource must not be discarded');
+  await db.exec('reset role');await db.query("update public.square_contracts set customer_id='known-customer' where contract_id=$1",[a.id]);await db.exec('set role service_role');
+  assert.equal(await classify(randomUUID(),'known-customer'),false);
+  const externalContract=randomUUID();assert.equal(await classify(externalContract),true);
+  await db.query('select public.finish_provider_event($1,$2)',[foreign.id,foreign.attempts]);
+  const evidence=(await db.query<{status:string;checkpoint:{disposition:string;contract:string}}>('select status,checkpoint from public.provider_events where id=$1',[foreign.id])).rows[0];
+  assert.equal(evidence.status,'completed');assert.deepEqual(evidence.checkpoint.contract,externalContract);assert.equal(evidence.checkpoint.disposition,'external_contract');
+  await assert.rejects(classify(randomUUID()),/stale/);
+  await asUser(db,owner);await assert.rejects(classify(randomUUID()),/permission denied/);
  }finally{await db.close();}
 });

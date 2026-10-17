@@ -30,6 +30,12 @@ test('Square batch deadline bounds all requests and stops expired jobs before tr
  await assert.rejects(squareDeadlineTransport(Date.now()+30,stalled)('https://example.test'),/time_budget/);
 });
 function request(id:string,kind:SquareCheckoutRequest['kind']='month'):SquareCheckoutRequest{return{operation:id,lease:'test',contract:'contract-'+id,entity:'entity',merchant:'test-merchant',location:'test-location',name:'Synthetic parent',email:'same-parent@example.test',amount:12000,currency:'EUR',plan:'Monthly',kind,start:'2026-10-17',bindings:{customer_id:null,card_id:null,plan_id:null,variation_id:null,subscription_id:null,order_id:null,payment_id:null}};}
+
+test('unapproved payer validation makes no Square requests',async()=>{
+ const h=harness(),r=request('preflight');r.email='unapproved@example.org';
+ await assert.rejects(completeSquareJourney(h.square,r,'cnon:synthetic',async()=>{}),/synthetic_payer_required/);
+ assert.equal(h.requests.length,0);
+});
 test('synthetic transport: two children with the same payer and amount retain separate subscriptions',async()=>{
  const h=harness(),a=request('child-a'),b=request('child-b');
  await completeSquareJourney(h.square,a,'cnon:synthetic',async()=>{});await completeSquareJourney(h.square,b,'cnon:synthetic',async()=>{});

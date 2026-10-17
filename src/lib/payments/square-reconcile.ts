@@ -30,18 +30,30 @@ export async function reconcileSquareEvent(db:SupabaseClient<Database>,connect:(
   if(page.cursor){if(page.cursor===cursor)throw new Error('square_cursor_repeated');done(await db.rpc('checkpoint_square_disputes',{p_event:job.id,p_attempt:job.attempts,p_cursor:page.cursor}));return false;}
   return true;
  }
- const bindingFor=async(kind:string,id:string)=>{
+ const bindingFor=async(kind:string,id:string,payment?:SquarePayment)=>{
   const link=await db.from('square_resource_links').select('contract_id').eq('merchant_id',job.account_id).eq('kind',kind).eq('external_id',id).maybeSingle();done(link);
-  if(!link.data)throw new Error('square_unmapped_resource');return link.data.contract_id;
+  if(link.data)return link.data.contract_id;
+  // Contracts are committed before any provider request. A missing mapping for
+  // a known contract can be a webhook race and must still retry. Only an exact
+  // provider customer reference to an absent contract identifies another environment.
+  const resource=kind==='subscription'?await api.subscription(id):kind==='order'?await api.order(id):kind==='payment'?await api.payment(id):null;
+  const customerId=resource?.customer_id||(kind==='order'&&payment?.order_id===id&&payment.location_id===location?payment.customer_id:null);
+  if(!customerId||resource?.location_id!==location)throw new Error('square_unmapped_resource');
+  const customer=await api.customer(customerId);
+  if(customer?.id!==customerId||! /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(customer.reference_id||''))throw new Error('square_unmapped_resource');
+  const outside=await db.rpc('record_square_external_event',{p_event:job.id,p_attempt:job.attempts,p_contract:customer.reference_id,p_customer:customer.id,p_kind:kind,p_resource:id});
+  if(outside.error||outside.data!==true)throw new Error('square_unmapped_resource');
+  return null;
  };
- let contractId:string;
+ let contractId:string|null;
  if(job.event_type==='gymindex.square.contract')contractId=job.object_id;
  else if(job.event_type.startsWith('subscription.'))contractId=await bindingFor('subscription',job.object_id);
  else if(job.event_type.startsWith('invoice.')){const invoice:SquareInvoice=await api.invoice(job.object_id);contractId=await bindingFor('subscription',invoice.subscription_id);}
- else if(job.event_type.startsWith('payment.')){const payment:SquarePayment=await api.payment(job.object_id);contractId=await bindingFor('order',payment.order_id);}
+ else if(job.event_type.startsWith('payment.')){const payment:SquarePayment=await api.payment(job.object_id);contractId=await bindingFor('order',payment.order_id,payment);}
  else if(job.event_type.startsWith('refund.')){const refund=await api.refund(job.object_id);contractId=await bindingFor('payment',refund.payment_id);}
  else if(job.event_type.startsWith('dispute.')){const dispute=await api.dispute(job.object_id);contractId=await bindingFor('payment',dispute.disputed_payment?.payment_id);}
  else throw new Error('unsupported_square_event');
+ if(contractId===null)return true;
  const [br,cr]=await Promise.all([db.from('square_contracts').select('*').eq('contract_id',contractId).eq('merchant_id',job.account_id).single(),db.from('student_contracts').select('*').eq('id',contractId).eq('provider','square').single()]);
  done(br);done(cr);if(!br.data||!cr.data)throw new Error('square_contract_mismatch');const b:Binding=br.data,c=cr.data;
  api=await context(b.billing_entity_id,b.square_location_id);

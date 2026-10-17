@@ -3,10 +3,11 @@ import type {Database} from '../db/database.types.ts';
 import {squareConfig} from './square-config.ts';
 import {squareConnection} from './square-connection.ts';
 import {openSquareSecret,sealSquareSecret} from './square-secrets.ts';
-import {completeSquareJourney,recoverCancelledSquareJourney,type SquareCheckoutRequest} from './square-journey.ts';
+import {completeSquareJourney,recoverCancelledSquareJourney,validateSquareJourney,type SquareCheckoutRequest} from './square-journey.ts';
+import {squareSandboxMailRecipients} from './staging-policy.mjs';
 
 export async function prepareSquareCheckout(db:SupabaseClient<Database>,hash:string,terms:string,recurring:boolean){
- const config=squareConfig();const result=await db.rpc('prepare_square_checkout',{p_hash:hash,p_terms:terms,p_recurring:recurring});
+ const config=squareConfig();const result=await db.rpc('prepare_square_checkout',{p_hash:hash,p_terms:terms,p_recurring:recurring,p_allowed_payers:squareSandboxMailRecipients(process.env)});
  if(result.error)throw new Error(result.error.message==='contract_start_expired'?'contract_start_expired':'confirmation_pending');
  const context=result.data as {operation:string;entity:string;location:string;merchant:string;intent:'STORE'|'CHARGE';amount:number};
  return{...context,applicationId:config.applicationId};
@@ -21,6 +22,7 @@ export async function chargeSquareCheckout(db:SupabaseClient<Database>,hash:stri
 export async function executeSquareCheckout(db:SupabaseClient<Database>,request:SquareCheckoutRequest&{encrypted_source:string},deadline=Date.now()+45000){
  const config=squareConfig(),operation=request.operation;
  try{
+  if(!request.cancelled)validateSquareJourney(request);
   const square=await squareConnection(db,request.entity,request.location,deadline-1000);
   const bind:Parameters<typeof completeSquareJourney>[3]=async(kind,id)=>{
    const saved=await db.rpc('bind_square_checkout_step',{p_operation:operation,p_lease:request.lease,p_kind:kind,p_external:id});if(saved.error)throw new Error('square_binding_failed');

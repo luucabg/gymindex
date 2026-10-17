@@ -82,6 +82,7 @@ export class SquareSandbox {
   if(!result.payment?.id||result.payment.order_id!==order||result.payment.location_id!==this.config.locationId||result.payment.customer_id!==customer)throw new Error('square_payment_mismatch');return result.payment.id as string;
  }
  async invoice(id:string){return (await this.request(`/v2/invoices/${encodeURIComponent(id)}`)).invoice;}
+ async customer(id:string){return (await this.request(`/v2/customers/${encodeURIComponent(id)}`)).customer;}
  async order(id:string){return (await this.request(`/v2/orders/${encodeURIComponent(id)}`)).order;}
  async payment(id:string){return (await this.request(`/v2/payments/${encodeURIComponent(id)}`)).payment;}
  async refund(id:string){return (await this.request(`/v2/refunds/${encodeURIComponent(id)}`)).refund;}

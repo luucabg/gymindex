@@ -26,3 +26,11 @@ export function stagingSquareReady(env) {
   && /^[a-f0-9]{64}$/.test(env.SQUARE_ENCRYPTION_KEY || '') && Boolean(env.SQUARE_WEBHOOK_SIGNATURE_KEY)
   && env.SQUARE_WEBHOOK_URL === `${paymentStaging.origin}/api/square/webhook`;
 }
+
+// Real inboxes are allowed only for the owner's explicitly configured test contacts
+// in the isolated Sandbox deployment. Local and primary deployments stay synthetic.
+export function squareSandboxMailRecipients(env) {
+ return stagingSquareReady(env) && env.MAIL_PROVIDER === 'resend'
+  ? (env.MAIL_ALLOWED_RECIPIENTS || '').split(',').map(email => email.trim().toLowerCase()).filter(Boolean)
+  : [];
+}

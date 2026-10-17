@@ -158,7 +158,8 @@ export type Database = { public: { Tables: {
 "prepare_contract": { Args: {"p_id"?: string | null;"p_plan"?: string | null;"p_student"?: string | null;"p_payer_name"?: string | null;"p_payer_email"?: string | null}; Returns: Database['public']['Tables']["student_contracts"]['Row'] };
 "prepare_saas_change": { Args: {"p_org"?: string | null;"p_seats"?: number | null}; Returns: Database['public']['Tables']["saas_changes"]['Row'] };
 "prepare_square_card": { Args: {"p_hash"?: string | null;"p_challenge"?: string | null}; Returns: Json };
-"prepare_square_checkout": { Args: {"p_hash"?: string | null;"p_terms"?: string | null;"p_recurring"?: boolean | null}; Returns: Json };
+"prepare_square_checkout": { Args: {"p_hash"?: string | null;"p_terms"?: string | null;"p_recurring"?: boolean | null;"p_allowed_payers"?: string[] | null}; Returns: Json };
+"prepare_square_checkout_before_preflight": { Args: {"p_hash"?: string | null;"p_terms"?: string | null;"p_recurring"?: boolean | null}; Returns: Json };
 "prepare_square_checkout_v4": { Args: {"p_hash"?: string | null;"p_terms"?: string | null;"p_recurring"?: boolean | null}; Returns: Json };
 "publish_biometric_policy": { Args: {"p_id"?: string | null;"p_location"?: string | null;"p_locale"?: string | null;"p_controller"?: string | null;"p_address"?: string | null;"p_email"?: string | null;"p_terms"?: string | null;"p_months"?: number | null;"p_reviewed"?: boolean | null}; Returns: string };
 "purge_expired_biometric_consents": { Args: Record<string, never>; Returns: number };
@@ -169,6 +170,7 @@ export type Database = { public: { Tables: {
 "record_operation": { Args: {"p_task"?: string | null;"p_processed"?: number | null;"p_failed"?: number | null;"p_error"?: string | null}; Returns: undefined };
 "record_payment": { Args: {"p_due"?: string | null;"p_id"?: string | null;"p_amount"?: number | null;"p_method"?: string | null;"p_paid_at"?: string | null;"p_reference"?: string | null}; Returns: string };
 "record_payment_on_date": { Args: {"p_due"?: string | null;"p_id"?: string | null;"p_amount"?: number | null;"p_method"?: string | null;"p_day"?: string | null;"p_reference"?: string | null}; Returns: string };
+"record_square_external_event": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_contract"?: string | null;"p_customer"?: string | null;"p_kind"?: string | null;"p_resource"?: string | null}; Returns: boolean };
 "refresh_billing_attention": { Args: {"p_org"?: string | null;"p_location"?: string | null}; Returns: undefined };
 "refund_manual_payment": { Args: {"p_payment"?: string | null;"p_id"?: string | null;"p_amount"?: number | null;"p_reason"?: string | null}; Returns: string };
 "reject_file": { Args: {"p_id"?: string | null}; Returns: undefined };

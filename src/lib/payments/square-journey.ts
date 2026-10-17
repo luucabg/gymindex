@@ -1,11 +1,15 @@
 import type {SquareSandbox} from './square-sandbox.ts';
+import {squareSandboxMailRecipients} from './staging-policy.mjs';
 export type SquareBindings={customer_id:string|null;card_id:string|null;plan_id:string|null;variation_id:string|null;subscription_id:string|null;order_id:string|null;payment_id:string|null};
 export type SquareCheckoutRequest={operation:string;lease:string;contract:string;entity:string;merchant:string;location:string;name:string;email:string;amount:number;currency:string;plan:string;kind:'month'|'once'|'enrolment';start:string;timezone?:string;flow?:'direct';cancelled?:boolean;bindings:SquareBindings};
 type Step='customer'|'card'|'plan'|'variation'|'subscription'|'order'|'payment';
 // The caller persists each result before the next side effect. Replaying a lost response
 // uses the same operation, payload and provider idempotency key, never a contact search.
+export function validateSquareJourney(r:SquareCheckoutRequest,env:NodeJS.ProcessEnv=process.env){
+ if((!r.email?.endsWith('@example.test')&&!squareSandboxMailRecipients(env).includes(r.email))||!Number.isSafeInteger(r.amount)||r.amount<100||r.amount>10000000||r.currency!=='EUR')throw new Error('square_synthetic_payer_required');
+}
 export async function completeSquareJourney(square:SquareSandbox,r:SquareCheckoutRequest,source:string,bind:(kind:Step,id:string)=>Promise<void>,guard:()=>Promise<void>=async()=>{}){
- if(!r.email?.endsWith('@example.test')||!Number.isSafeInteger(r.amount)||r.amount<100||r.amount>10000000||r.currency!=='EUR')throw new Error('square_synthetic_payer_required');
+ validateSquareJourney(r);
  await square.verifyMerchant();
  const step=async(kind:Step,create:()=>Promise<string>)=>{const key=`${kind}_id` as keyof SquareBindings;await guard();const id=r.bindings[key]||await create();await bind(kind,id);r.bindings[key]=id;return id;};
  const customer=await step('customer',()=>square.createCustomer(r.operation,r.contract,r.name,r.email));
