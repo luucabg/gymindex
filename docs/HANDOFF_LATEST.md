@@ -4,7 +4,7 @@ Actualizado: 17 de octubre de 2026.
 
 ## Entrega más reciente: fotos de 72 horas y consentimiento por alumno
 
-Implementación terminada y comprobada en local. Migración `202610170045_photo_retention_consent.sql` aplicada también en Supabase alojado tras copia previa de esquema, datos y roles. La comparación antes y después conserva exactamente los registros de trece tablas existentes. El despliegue de la aplicación y el cron horario se registrarán tras comprobarlos.
+Publicado `0f67724` en GitHub `main` y en https://gymindex.app. Vercel `dpl_GdEVNYko8LpyWjymttiuZPCToqWP`, Ready, con dominio comprobado contra ese despliegue. Migración `202610170045_photo_retention_consent.sql` aplicada en local y Supabase alojado tras copia previa de esquema, datos y roles. La comparación antes y después conserva exactamente los registros de trece tablas existentes. Cron `gymindex-file-expiry` activo a los siete minutos de cada hora, con comprobación de pendientes antes de invocar el endpoint.
 
 La cámara web prepara la imagen en memoria y espera confirmación para subirla. Alternativas de cámara del dispositivo y galería, retirada de fotos, caducidad de nuevas fotos a las 72 horas y URL firmada limitada por la caducidad. La asistencia se conserva. Las fotos anteriores mantienen su plazo original.
 
@@ -19,7 +19,13 @@ Verificación ejecutada:
 - `node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.academy-view.config.ts location-photos.spec.ts`: cuatro aprobadas, sin regresión en las fotos de perfil.
 - Lint, tipos y compilación local correctos. Inspección interactiva adicional con Playwright CLI; se corrigieron alineación de casillas y tamaño del área de firma táctil.
 
-Capturas sintéticas en `.local/qa/consent-*` y `.local/qa/class-photo-*`. Copias, huellas de datos y registros de migración en `.local/publish-consent/`, excluidos de Git. No se ha ensayado una restauración completa del backup. No hay fotos ni firmas reales en las pruebas.
+Verificación sobre el dominio publicado: `.local/test-consent-published.mjs` ejecutó el recorrido de firma, copia, aislamiento, nueva versión y retirada con Supabase Auth real y registros sintéticos. La prueba de galería, subida y borrado en R2 se repitió con `--grep 'gallery upload'` y pasó. La primera comprobación de caducidad falló por 1,8 segundos de diferencia entre el reloj del PC y la base; ahora compara dos fechas del servidor. PostgreSQL comprueba por separado el plazo exacto de 72 horas desde la finalización. Son dos recorridos publicados aprobados, sin reconocimiento real ni personas fotografiadas.
+
+`scripts/provision-file-cron.sql` aplicado. La función protegida de despacho, usando Vault y pg_net, recibió HTTP 200 del endpoint publicado: cinco archivos caducados eliminados, cero justificantes caducados, lote completo sin pendientes. Se comprobó el despacho real, no se esperó a una hora natural del cron. La consulta final muestra migración 45, un cron horario activo, cero organizaciones con reconocimiento habilitado y cero trabajos faciales. Las dos políticas y un justificante creados son del ensayo sintético aislado, no de Team FM. La prueba fallida dejó una foto sintética azul disponible hasta su caducidad normal.
+
+`node .local/photo-publish-check.mjs`: ES/EN/PT 200, www 308, rutas privadas sin caché y redirigidas al login para anónimos, cron sin secreto 401. Trece archivos JavaScript públicos revisados, sin coincidencias con las credenciales privadas locales. Las capturas publicadas incluyen `.local/qa/consent-document-consent-published.png` y `.local/qa/class-photo-consent-published.png`.
+
+Capturas sintéticas en `.local/qa/consent-*` y `.local/qa/class-photo-*`. Copias, huellas de datos y registros de migración en `.local/publish-consent/`, excluidos de Git. El volcado de datos advierte de las claves foráneas circulares ya existentes entre sedes, organizaciones y archivos. No se ha ensayado una restauración completa del backup. No hay fotos ni firmas reales en las pruebas.
 
 Pendiente humano: Felipe o su asesor debe aportar/revisar las condiciones concretas, responsable por sede, plazo de conservación, representación de menores y evaluación del tratamiento biométrico. No se ha comprobado el documento previo comunicado por el propietario. Pendiente técnico: proveedor real, alta y borrado de referencias, procesamiento, costes y piloto. No se ha conectado AWS. Cámara física, instalación PWA y guardado PDF en iPhone/Android requieren prueba en dispositivos. El motor continúa apagado.
 

@@ -74,7 +74,8 @@ test('photo consent, gallery upload, 72h access and early deletion preserve atte
  expect((await owner.db.from('stored_objects').select('id').eq('session_id',session)).data).toHaveLength(0);
  await photos.getByRole('button',{name:'Subir imagen',exact:true}).click();await expect(photos.getByRole('status')).toContainText('Foto guardada');await expect(photos.locator('.private-photos img')).toBeVisible();
  const file=(await owner.db.from('stored_objects').select('id,expires_at,created_at').eq('session_id',session).eq('status','ready').single()).data!;
- const hours=(new Date(file.expires_at).getTime()-Date.now())/3600000;expect(hours).toBeGreaterThan(71.9);expect(hours).toBeLessThanOrEqual(72);
+ // Compare server timestamps: the PC and hosted database can have clock skew.
+ const retention=(new Date(file.expires_at).getTime()-new Date(file.created_at).getTime())/3600000;expect(retention).toBeGreaterThanOrEqual(72);expect(retention).toBeLessThanOrEqual(72+90/3600);
  const response=await page.request.get(`/api/files/${file.id}`);expect(response.status()).toBe(200);expect(response.headers()['cache-control']).toContain('no-store');expect((await sharp(await response.body()).metadata()).exif).toBeUndefined();
  mkdirSync('.local/qa',{recursive:true});await photos.scrollIntoViewIfNeeded();await page.screenshot({path:`.local/qa/class-photo-${info.project.name}.png`});
  page.once('dialog',dialog=>dialog.accept());await photos.getByRole('button',{name:'Eliminar foto',exact:true}).click();await expect(photos.locator('.private-photos img')).toHaveCount(0);
