@@ -22,11 +22,11 @@ test('Synthetic Stripe contract with real DB: historical arrears, duplicate/reor
  const run=async(id:string)=>{
   const event=await rpc('ingest_stripe_event',{p_account:account,p_platform:'acct_platform',p_event:id,p_type:'customer.subscription.updated',p_object:`sub_${contract}`},true);
   expect(await rpc('ingest_stripe_event',{p_account:account,p_platform:'acct_platform',p_event:id,p_type:'customer.subscription.updated',p_object:`sub_${contract}`},true)).toBe(event);
-  const jobs=await rpc('claim_provider_event',{},true);let job=jobs.find((j:{id:string})=>j.id===event);expect(job).toBeTruthy();
+  const jobs=await rpc('claim_provider_event_by_id',{p_id:event},true);let job=jobs.find((j:{id:string})=>j.id===event);expect(job).toBeTruthy();
   if(id.startsWith('evt_initial_')){
    expect(await reconcileEvent(a.admin,stripe,'acct_platform',job,Date.now()-1)).toBe(false);
    expect((await a.admin.from('provider_events').select('status,failure_count').eq('id',event).single()).data).toEqual({status:'pending',failure_count:0});
-   await new Promise(resolve=>setTimeout(resolve,5100));job=(await rpc('claim_provider_event',{},true)).find((j:{id:string})=>j.id===event);expect(job).toBeTruthy();
+   await new Promise(resolve=>setTimeout(resolve,5100));job=(await rpc('claim_provider_event_by_id',{p_id:event},true)).find((j:{id:string})=>j.id===event);expect(job).toBeTruthy();
   }
   await reconcileEvent(a.admin,stripe,'acct_platform',job);await rpc('finish_provider_event',{p_id:event,p_attempt:job.attempts},true);
  };
@@ -57,7 +57,7 @@ test('Synthetic Stripe response: cancellation expires an open checkout before co
  let expired=0;
  const stripe={checkout:{sessions:{retrieve:async()=>({id:session,livemode:false,status:'open',metadata:{gymindex_operation:op.operation_id}}),expire:async(id:string,_args:unknown,options:{stripeAccount:string})=>{expect(id).toBe(session);expect(options.stripeAccount).toBe(account);expired++;return{id:session,livemode:false,status:'expired',metadata:{gymindex_operation:op.operation_id}};}}}} as unknown as Stripe;
  const event=await rpc('ingest_stripe_event',{p_account:account,p_platform:'acct_platform',p_event:`evt_cancel_${contract}`,p_type:'checkout.session.expired',p_object:session},true);
- const jobs=await rpc('claim_provider_event',{},true),job=jobs.find((j:{id:string})=>j.id===event);expect(job).toBeTruthy();
+ const jobs=await rpc('claim_provider_event_by_id',{p_id:event},true),job=jobs.find((j:{id:string})=>j.id===event);expect(job).toBeTruthy();
  expect(await reconcileEvent(a.admin,stripe,'acct_platform',job)).toBe(true);await rpc('finish_provider_event',{p_id:event,p_attempt:job.attempts},true);
  expect(expired).toBe(1);expect((await a.db.from('student_contracts').select('status,cancellation_sync_pending').eq('id',contract).single()).data).toEqual({status:'cancelled',cancellation_sync_pending:false});
  expect((await a.db.from('dues').select('id').eq('contract_id',contract)).data).toEqual([]);

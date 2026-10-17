@@ -3,7 +3,8 @@ import {redirect} from 'next/navigation';
 import {revalidatePath} from 'next/cache';
 import {requireUser,appOrigin} from '@/lib/auth/server';
 import {systemClient} from '@/lib/db/system';
-import {sandboxStripe,saasPrices} from '@/lib/payments/stripe';
+import {sandboxStripe} from '@/lib/payments/stripe';
+import {saasCheckout} from '@/lib/payments/saas-checkout';
 import {parseAmount} from '@/lib/payments/money';
 import {checked,completed} from '@/modules/core/data';
 import {isLocale} from '@/content/public-site';
@@ -11,6 +12,7 @@ import {privateCopy,tr} from '@/content/private-app';
 import type {FormState} from '@/components/private/action-form';
 
 export async function stripeAction(_:FormState,form:FormData):Promise<FormState>{
+ if(form.get('kind')==='saas_checkout')return startSaasCheckout(_,form);
  const v=(key:string)=>String(form.get(key)||''),raw=v('locale'),locale=isLocale(raw)?raw:'es',t=privateCopy[locale];const {db}=await requireUser(locale);
  let destination:string|undefined;
  try{
@@ -35,13 +37,6 @@ export async function stripeAction(_:FormState,form:FormData):Promise<FormState>
    if(account.id===platform)throw new Error('invalid_connected_account');
    completed(await system.rpc('bind_payment_connection',{p_entity:entity.id,p_account:account.id,p_enabled:account.charges_enabled,p_submitted:account.details_submitted}));
    const link=await stripe.accountLinks.create({account:account.id,type:'account_onboarding',refresh_url:returnUrl,return_url:returnUrl});destination=link.url;external=account.id;
-  }else if(kind==='saas_checkout'){
-   const saas=checked(await db.from('saas_accounts').select('*').eq('organization_id',org).single());
-   const customer=saas.stripe_customer_id|| (await stripe.customers.create({metadata:{gymindex_organization:org}},{idempotencyKey:`gymindex-customer-${org}`})).id;
-   completed(await system.rpc('bind_saas_customer',{p_org:org,p_customer:customer}));
-   const prices=await saasPrices(stripe,request.interval);
-   const session=await stripe.checkout.sessions.create({mode:'subscription',customer,allowed_payment_method_types:['card'],line_items:[{price:prices.base,quantity:1},...(request.seats>1?[{price:prices.additional,quantity:request.seats-1}]:[])],subscription_data:{metadata:{gymindex_operation:op.id}},metadata:{gymindex_operation:op.id},success_url:returnUrl,cancel_url:returnUrl},{idempotencyKey:`gymindex-checkout-${op.id}`});
-   if(session.livemode||!session.url)throw new Error('invalid_session');external=session.id;destination=session.url;
   }else if(kind==='tuition_checkout'||kind==='tuition_cancel'){
    const contract=checked(await db.from('student_contracts').select('*').eq('id',target).single());
    if(contract.account_id===platform)throw new Error('invalid_connected_account');
@@ -82,4 +77,17 @@ export async function openBillingPortal(_:FormState,form:FormData):Promise<FormS
   if(new URL(destination).hostname!=='billing.stripe.com')throw new Error('invalid_redirect');
  }catch{return{error:privateCopy[locale].error};}
  redirect(destination);
+}
+
+export async function startSaasCheckout(_:FormState,form:FormData):Promise<FormState>{
+ const raw=String(form.get('locale')),locale=isLocale(raw)?raw:'es';const {db}=await requireUser(locale);let url:string;
+ try{
+  const {stripe}=await sandboxStripe();
+  url=await saasCheckout(db,systemClient(),stripe,String(form.get('organization_id')),String(form.get('interval')),appOrigin());
+  const parsed=new URL(url);if(parsed.protocol!=='https:'||parsed.hostname!=='checkout.stripe.com')throw new Error('invalid_redirect');
+ }catch(error){
+  if(error instanceof Error&&error.message==='confirmation_pending')return{error:tr(locale,'El pago ya se está confirmando. Actualiza esta página en unos instantes; no necesitas volver a pagar.','Payment is being confirmed. Refresh this page shortly; you do not need to pay again.','O pagamento está a ser confirmado. Atualize esta página dentro de instantes; não precisa de pagar novamente.')};
+  return{error:tr(locale,'No se ha abierto el pago. Inténtalo de nuevo. Si ya has pagado, espera la confirmación antes de repetirlo.','Checkout could not open. Try again. If you have already paid, wait for confirmation before retrying.','Não foi possível abrir o pagamento. Tente novamente. Se já pagou, aguarde a confirmação antes de repetir.')};
+ }
+ redirect(url);
 }

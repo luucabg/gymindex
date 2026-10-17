@@ -1,5 +1,14 @@
 # Estado actual de gymindex
 
+
+## Correcciones implementadas, 17 de octubre de 2026
+
+Checkout sin sustitución mientras pueda aceptar pagos, cambio seguro de intervalo, ampliación de sedes con presupuesto y conciliación, prioridad de correo urgente, cambio de correo con doble confirmación y alta desde los botones de precios. Se conserva el registro antes del pago y los precios actuales. Migraciones locales 46 a 51.
+
+Verificado: 34 unitarias, 46 PostgreSQL/PGlite, 52 casos de la revisión de navegador aprobados contando las repeticiones dirigidas, seis PWA y cinco de consentimiento; un caso de cámara sintética omitido en WebKit. Última compilación con cuatro recorridos críticos aprobados, lint y tipos correctos. Stripe de estos casos es sintético; Auth, base y SMTP local son reales. Publicación en curso con copia previa. Resultado final, comandos y límites en la sección más reciente de HANDOFF_LATEST.
+
+Pendientes Stripe Sandbox para el nuevo recorrido y activación posterior autorizada, motor facial, teléfonos físicos y validación comercial. Los fallos de la revisión histórica siguiente quedan corregidos en código; el alta después del pago se sustituye deliberadamente por alta verificada antes del pago.
+
 ## Revisión de contratación y recorridos, 17 de octubre de 2026
 
 Revisión sin cambios de aplicación ni precios. La versión publicada sigue siendo `0f67724`. Pasan 32 pruebas unitarias, 43 de base, lint, tipos y compilación. Los tres grupos de navegador suman 50 aprobadas, 11 fallidas y una omitida; no se considera completa la validación. Hay pruebas antiguas de interfaz y cámara, interferencia de trabajos previos en dos pruebas de conciliación y bloqueo de códigos del pagador al alcanzar el presupuesto local de 80 correos diarios. Detalle y comandos en la primera sección de HANDOFF_LATEST.

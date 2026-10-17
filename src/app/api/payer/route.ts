@@ -8,6 +8,8 @@ import {stripeConfigured} from '@/lib/payments/stripe';
 import {squareConfigured} from '@/lib/payments/square-config';
 import {prepareSquareCheckout,chargeSquareCheckout} from '@/lib/payments/square-checkout';
 import {prepareSquareCard,updateSquareCard} from '@/lib/payments/square-card-change';
+import {mailConfig} from '@/lib/mail/delivery';
+import {drainMail} from '@/lib/mail/worker';
 
 export const dynamic='force-dynamic';
 const cookie='gymindex_payer',challengeCookie='gymindex_payer_verification';
@@ -52,10 +54,12 @@ export async function POST(request:NextRequest){
    if(new URL(url).hostname!=='checkout.stripe.com'||!url.startsWith('https://'))throw new Error('invalid_redirect');return reply({url});
   }
   if(action==='code'){
+   const config=mailConfig(process.env);if(!config)throw new Error('code_unavailable');
    const challenge=randomUUID();
    const result=await db.rpc('request_payer_code',{p_hash:hash,p_id:challenge,p_code:String(randomInt(0,1000000)).padStart(6,'0'),p_locale:locale});
    if(result.error)throw new Error('code_unavailable');
-   const response=reply({sent:true});response.cookies.set(verificationCookie,challenge,{...options,maxAge:900});return response;
+   const delivery=await drainMail(db,config,appOrigin(),undefined,1,undefined,'payer-code:'+challenge);
+   const response=reply({sent:delivery.accepted===1,queued:delivery.accepted!==1});response.cookies.set(verificationCookie,challenge,{...options,maxAge:900});return response;
   }
   const challenge=request.cookies.get(verificationCookie)?.value;if(!challenge||!/^[a-f0-9-]{36}$/.test(challenge))throw new Error('verification_required');
   if(action==='verify'){

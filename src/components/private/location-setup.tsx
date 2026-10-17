@@ -38,8 +38,8 @@ export function LocationSetup({locale,org,locations,href,editId,limit,writable=t
    {locations.length>0&&<Link className="back-link" href={href}>{editing?tr(locale,"Volver a sedes","Back to locations","Voltar aos locais"):tr(locale,"Cancelar","Cancel","Cancelar")}</Link>}
   </section>:<>
    {writable&&locations.length<limit&&<Link className="button button-outline add-location" href={editHref("new")}><Plus size={18}/>{tr(locale,`Añadir sede ${locations.length+1}`,`Add location ${locations.length+1}`,`Adicionar local ${locations.length+1}`)}</Link>}
-   {writable&&locations.length>=limit&&<p className="field-hint">{tr(locale,"Has añadido todas las sedes disponibles en tu suscripción.","You have added all the locations available in your subscription.","Adicionou todos os locais disponíveis na sua subscrição.")}</p>}
-   {children}
+   {writable&&locations.length>=limit&&<p className="field-hint">{tr(locale,"Has añadido todas las sedes contratadas. Puedes ampliar tu suscripción desde Ajustes.","All subscribed locations have been added. You can expand your subscription in Settings.","Adicionou todos os locais contratados. Pode ampliar a subscrição nas Definições.")}</p>}
+   {writable&&locations.length>=limit&&!onboarding&&<Link className="button button-outline" href={`/${locale}/app/o/${org.slug}/settings`}>{tr(locale,'Gestionar sedes contratadas','Manage subscribed locations','Gerir locais contratados')}</Link>}{children}
   </>}
  </div>;
 }

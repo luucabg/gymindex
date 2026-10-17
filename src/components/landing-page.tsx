@@ -49,7 +49,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
 
       <section className="faq-section section-width" id="preguntas" aria-labelledby="faq-title"><h2 id="faq-title">{t.faqTitle}</h2><div className="faq-list">{t.faqs.map((faq, index) => <details key={faq.q} name="faq" open={index === 0}><summary>{faq.q}<span><PlusMark/></span></summary><p>{faq.a}</p></details>)}</div></section>
 
-      <section className="final-section section-width" aria-labelledby="final-title"><div className="final-copy"><h2 id="final-title">{t.final[0]}<br/><span>{t.final[1]}</span></h2><p>{t.finalBody}</p><a className="button button-light" href="#asistencia">{t.finalCta}<ScanFace size={18}/></a></div><div className="final-mats" aria-hidden="true"><span/><span/><span/><span/></div></section>
+      <section className="final-section section-width" aria-labelledby="final-title"><div className="final-copy"><h2 id="final-title">{t.final[0]}<br/><span>{t.final[1]}</span></h2><p>{t.finalBody}</p><Link className="button button-light" href={`/${locale}/register`}>{t.finalCta}</Link></div><div className="final-mats" aria-hidden="true"><span/><span/><span/><span/></div></section>
     </main>
     <footer className="site-footer section-width"><div className="footer-top"><Link href={`/${locale}`} aria-label="gymindex"><Brand/></Link><nav aria-label={t.labels.footer}>{t.nav.map((label, index) => <a key={label} href={`#${["producto", "academias", "planes", "preguntas"][index]}`}>{label}</a>)}</nav></div><div className="footer-bottom"><span>© 2026 {t.copyright}</span></div></footer>
   </>;

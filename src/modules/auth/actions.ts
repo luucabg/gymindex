@@ -2,8 +2,8 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { isLocale } from "@/content/public-site";
-import { privateCopy } from "@/content/private-app";
-import { appOrigin, authConfigured, createClient } from "@/lib/auth/server";
+import { privateCopy,tr } from "@/content/private-app";
+import { appOrigin, authConfigured, createClient,requireUser } from "@/lib/auth/server";
 import { safeReturnPath } from "@/lib/auth/redirect";
 import { authEmailAccepted } from "@/lib/auth/email-result";
 import type { FormState } from "@/components/private/action-form";
@@ -48,11 +48,23 @@ export async function confirmEmail(_:FormState,form:FormData):Promise<FormState>
  const selected=String(form.get('locale')),locale=isLocale(selected)?selected:'es';
  const hash=String(form.get('token_hash')),type=String(form.get('type'));
  const next=safeReturnPath(form.get('next'),locale);
- if(!/^(?:pkce_)?[a-f0-9]{32,128}$/.test(hash)||!['email','recovery','invite','magiclink'].includes(type))return{error:privateCopy[locale].authError};
+ if(!/^(?:pkce_)?[a-f0-9]{32,128}$/.test(hash)||!['email','recovery','invite','magiclink','email_change'].includes(type))return{error:privateCopy[locale].authError};
  const db=await createClient();
- const {error}=await db.auth.verifyOtp({token_hash:hash,type:type as 'email'|'recovery'|'invite'|'magiclink'});
+ const {error}=await db.auth.verifyOtp({token_hash:hash,type:type as 'email'|'recovery'|'invite'|'magiclink'|'email_change'});
  if(error)redirect(`/${locale}/login?link=expired&next=${encodeURIComponent(next)}`);
+ if(type==='email_change')return{success:tr(locale,'Enlace confirmado. Confirma también el de la otra dirección si aún no lo has hecho. Después podrás iniciar sesión con tu nuevo correo.','Link confirmed. Confirm the link at the other address too if you have not already. You can then sign in with your new email.','Ligação confirmada. Confirme também a da outra direção se ainda não o fez. Depois pode entrar com o novo email.')};
  redirect(type==='recovery'||type==='invite'?`/${locale}/set-password?next=${encodeURIComponent(next)}`:next);
+}
+
+export async function changeEmail(_:FormState,form:FormData):Promise<FormState>{
+ const raw=String(form.get('locale')),locale=isLocale(raw)?raw:'es';const {db,user}=await requireUser(locale);
+ const email=String(form.get('email')||'').trim().toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||email===user.email?.toLowerCase())return{error:tr(locale,'Introduce un correo válido distinto del actual.','Enter a valid email different from your current one.','Introduza um email válido diferente do atual.')};
+ const assurance=await db.auth.mfa.getAuthenticatorAssuranceLevel();
+ if(assurance.error||assurance.data.nextLevel==='aal2'&&assurance.data.currentLevel!=='aal2')return{error:tr(locale,'Completa la verificación en dos pasos antes de cambiar el correo.','Complete two-step verification before changing your email.','Conclua a verificação em dois passos antes de alterar o email.')};
+ const {error}=await db.auth.updateUser({email},{emailRedirectTo:`${appOrigin()}/${locale}/auth/confirm?next=${encodeURIComponent('/'+locale+'/app')}`});
+ if(error)return{error:tr(locale,'No se ha solicitado el cambio. Revisa el correo o inténtalo más tarde.','Could not request the change. Check the email or try again later.','Não foi possível pedir a alteração. Verifique o email ou tente mais tarde.')};
+ return{success:tr(locale,'Revisa tu correo actual y el nuevo. Confirma ambos enlaces para cambiar tu acceso.','Check your current and new inboxes. Confirm both links to change your sign-in email.','Verifique o email atual e o novo. Confirme ambas as ligações para alterar o seu acesso.')};
 }
 
 export async function signOut(form: FormData) {

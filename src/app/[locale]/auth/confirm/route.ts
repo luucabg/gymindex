@@ -12,7 +12,7 @@ export async function GET(request: NextRequest, {params}: {params:Promise<{local
   const type=request.nextUrl.searchParams.get("type");
   const next=safeReturnPath(request.nextUrl.searchParams.get("next"),locale);
   // GET is deliberately non-consuming: mailbox scanners may prefetch links.
-  if(token_hash&&type&&['email','recovery','invite','magiclink'].includes(type)){
+  if(token_hash&&type&&['email','recovery','invite','magiclink','email_change'].includes(type)){
     const destination=new URL(`/${locale}/auth/verify`,appOrigin());
     destination.searchParams.set('token_hash',token_hash);destination.searchParams.set('type',type);destination.searchParams.set('next',next);
     return NextResponse.redirect(destination,{headers:{'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'}});

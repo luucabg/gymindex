@@ -3,12 +3,12 @@ export type Locale = "es" | "en" | "pt";
 export const copy = {
   es: {
     metaTitle: "gymindex | Menos gestión. Más tatami.",
-    metaDescription: "Pasa lista con una foto. Sigue la asistencia, los grados, las cuotas y las renovaciones de tu academia desde un solo lugar.",
+    metaDescription: "Gestiona alumnos, clases, asistencias, grados y cuotas de tu academia desde un solo lugar.",
     skip: "Saltar al contenido", nav: ["Producto", "Tu academia", "Precios", "Preguntas"], signIn: "Iniciar sesión", preview: "Explorar gymindex", menu: "Abrir menú", closeMenu: "Cerrar menú", language: "Cambiar idioma",
     labels: { navigation: "Navegación principal", footer: "Navegación del pie", inventory: "Ejemplo visual de inventario", academyType: "Tipo de academia", nextWeek: "Tu próxima semana", academy: "Tu academia", weekdays: ["L", "M", "X", "J", "V"], billing: "Periodo de facturación", demo: "Secciones de la demostración" },
     hero: ["Menos gestión.", "Más"], heroWords: ["tatami.", "equipo.", "progreso."], heroAccessible: "Menos gestión. Más tatami.",
-    eyebrow: "Reconocimiento facial para tu academia",
-    intro: "Pasa lista con una foto. Sigue sus grados, detecta ausencias y controla cuotas y renovaciones.", trial: "7 días gratis",
+    eyebrow: "Tu academia, organizada",
+    intro: "Registra asistencias, sigue sus grados y controla cuotas y renovaciones.", trial: "7 días gratis",
     primary: "Ver cómo funciona", secondary: "Explorar la plataforma",
     photoAlt: "Dos practicantes de jiu-jitsu entrenando con kimono en el tatami", photoCaption: "La clase termina.", photoSub: "Su progreso continúa.",
     disciplines: ["Jiu-jitsu", "Judo", "Muay Thai", "MMA", "Grappling", "Karate", "Taekwondo", "Kickboxing", "Aikido", "Lucha", "Fitness"],
@@ -26,10 +26,10 @@ export const copy = {
     },
     recognition: {
       eyebrow: "ASISTENCIA CON RECONOCIMIENTO FACIAL", title: ["Una foto de clase.", "Cada alumno cuenta."],
-      body: "Haz una foto del grupo y súbela a la clase. gymindex identifica a los alumnos para registrar quién ha venido, qué día y a qué hora.",
+      body: "Ya puedes guardar fotos de clase y pasar lista manualmente. El reconocimiento automático aún no está disponible; aquí puedes ver cómo será el recorrido.",
       steps: ["Haz la foto y súbela", "Revisa los alumnos identificados", "Confirma la asistencia"],
       captions: ["Selecciona la clase, la fecha y la hora.", "Comprueba las coincidencias y añade a mano a quien falte.", "Consulta la asistencia en su historial y valora su próximo grado."],
-      note: "También puedes pasar lista manualmente.",
+      note: "Reconocimiento automático pendiente de habilitación. La asistencia manual está disponible.",
       badge: "De la foto a la lista", example: "Ejemplo de clase", action: "Tomar una foto", confirm: "Confirmar selección", reset: "Volver a probar", review: "Alumnos identificados", ready: "Asistencia de la clase", people: "alumnos presentes", present: "Presente", classDate: "16 oct 2026", dateLabel: "Fecha y hora", photoAlt: "Seis personas con kimono posan juntas en una academia", framing: "Encuadrando al equipo", scanning: "Identificando alumnos", captureHint: "Una foto. Asistencia y cuotas a la vista.", paid: "Cuota al día", unpaid: "Cuota pendiente", identified: "alumnos identificados", confirmed: "Lista confirmada", paymentAmount: "Importe pendiente",
     },
     academy: {
@@ -42,27 +42,27 @@ export const copy = {
     },
     inventory: { title: "Y ese kimono, ¿está pagado?", body: "Controla el stock de kimonos y equipación, los pagos y las entregas pendientes.", product: "Kimono de entrenamiento", variant: "Azul / A2", stock: "En stock", unit: "unidades disponibles", sale: "Venta de kimono", paid: "Pagada", delivery: "Pendiente de entrega" },
     pricing: {
-      title: ["Una academia en orden.", "Un precio claro."], body: "Empieza con una sede. Añade más cuando tu equipo crezca.", monthly: "Mensual", annual: "Anual", annualSaving: "Ahorra 2 meses con el pago anual", plan: "Tu academia", periodMonth: "/mes", periodYear: "/año", tax: "Impuestos no incluidos", afterTrial: "Después de la prueba gratuita", sites: "Número de sedes", subtract: "Quitar una sede", add: "Añadir una sede", included: "Tu día a día, en un solo lugar", perSite: "Cada sede adicional", members: "alumnos activos incluidos", features: ["Alumnos, clases y seguimiento de grados", "Reconocimiento facial y asistencia manual", "Cuotas, pagos y renovaciones", "Inventario y gestión de varias sedes"], cta: "Explorar gymindex", first: "Primera sede", additional: "Sedes adicionales", noAdditional: "Sin sedes adicionales", savings: "de ahorro al año", save: "Ahorras", savePotential: "Ahorra", discount: "menos", annualLabel: "Con el plan anual", compare: "frente al pago mensual", billed: "Facturación anual", annualTotal: "Total anual", note: "Las comisiones del proveedor de pagos se cobran aparte.",
+      title: ["Una academia en orden.", "Un precio claro."], body: "Empieza con una sede. Añade más cuando tu equipo crezca.", monthly: "Mensual", annual: "Anual", annualSaving: "Ahorra 2 meses con el pago anual", plan: "Tu academia", periodMonth: "/mes", periodYear: "/año", tax: "Impuestos no incluidos", afterTrial: "Después de la prueba gratuita", sites: "Número de sedes", subtract: "Quitar una sede", add: "Añadir una sede", included: "Tu día a día, en un solo lugar", perSite: "Cada sede adicional", members: "alumnos activos incluidos", features: ["Alumnos, clases y seguimiento de grados", "Asistencia manual y fotos de clase", "Cuotas, pagos y renovaciones", "Inventario y gestión de varias sedes"], cta: "Empezar 7 días gratis", first: "Primera sede", additional: "Sedes adicionales", noAdditional: "Sin sedes adicionales", savings: "de ahorro al año", save: "Ahorras", savePotential: "Ahorra", discount: "menos", annualLabel: "Con el plan anual", compare: "frente al pago mensual", billed: "Facturación anual", annualTotal: "Total anual", note: "Las comisiones del proveedor de pagos se cobran aparte.",
     },
     faqTitle: "Resolvemos tus dudas.",
     faqs: [
-      { q: "¿Cómo funciona la asistencia por reconocimiento facial?", a: "Selecciona la clase y sube una foto del grupo. El reconocimiento facial propone los alumnos identificados. Revisas la lista, corriges lo necesario y confirmas. La asistencia queda vinculada al alumno, a la clase y a su fecha y hora." },
+      { q: "¿Cómo funciona la asistencia por reconocimiento facial?", a: "Actualmente puedes subir fotos y registrar la asistencia manualmente. El reconocimiento automático todavía no está habilitado. La demostración explica la identificación y la revisión previstas." },
       { q: "¿Y si alguien no aparece o no quiere usar su imagen?", a: "Puedes añadirlo manualmente a la lista. La asistencia por foto requiere la habilitación correspondiente y el consentimiento aplicable. Siempre hay una alternativa manual." },
       { q: "¿gymindex decide cuándo subir un cinturón?", a: "La decisión es del profesor. El historial de clases, asistencias y grados te da contexto para valorar la constancia del alumno junto a su nivel técnico." },
       { q: "¿Puedo ver quién ha pagado y cuándo renueva?", a: "La ficha de cada alumno reúne su cuota, los pagos registrados y la próxima renovación. Desde cobros puedes localizar las cuotas pendientes sin revisar alumno por alumno." },
       { q: "¿Sirve para varias disciplinas o sedes?", a: "Sí. Puedes organizar BJJ, judo, Muay Thai, MMA, karate y otras actividades dentro de la misma academia, y consultar cada sede por separado." },
       { q: "¿Cómo cambia el precio al añadir sedes?", a: "La primera sede cuesta 49 € al mes y cada sede adicional, 29 €. Con pago anual son 490 € y 290 €, respectivamente. Cada sede incluye 500 alumnos activos. Impuestos y comisiones de pago aparte." },
     ],
-    final: ["La próxima clase", "merece toda tu atención."], finalBody: "Prueba gymindex gratis durante 7 días.", finalCta: "Ver la asistencia por foto", copyright: "gymindex. Todos los derechos reservados.",
+    final: ["La próxima clase", "merece toda tu atención."], finalBody: "Prueba gymindex gratis durante 7 días.", finalCta: "Empezar 7 días gratis", copyright: "gymindex. Todos los derechos reservados.",
   },
   en: {
     metaTitle: "gymindex | Less admin. More mat time.",
-    metaDescription: "Take attendance with a photo. Track each student's classes, grades, payments and renewals in one place.",
+    metaDescription: "Manage your academy’s students, classes, attendance, grades and fees in one place.",
     skip: "Skip to content", nav: ["Product", "Your academy", "Pricing", "Questions"], signIn: "Sign in", preview: "Explore gymindex", menu: "Open menu", closeMenu: "Close menu", language: "Change language",
     labels: { navigation: "Main navigation", footer: "Footer navigation", inventory: "Inventory visual example", academyType: "Academy type", nextWeek: "Your next week", academy: "Your academy", weekdays: ["M", "T", "W", "T", "F"], billing: "Billing period", demo: "Demo sections" },
     hero: ["Less admin.", "More"], heroWords: ["mat time.", "progress.", "team time."], heroAccessible: "Less admin. More mat time.",
-    eyebrow: "Facial recognition for your academy",
-    intro: "Take attendance with a photo. Track grades, spot absences and stay on top of fees and renewals.", trial: "7 days free", primary: "See how it works", secondary: "Explore the platform",
+    eyebrow: "Your academy, organised",
+    intro: "Record attendance, track grades and manage fees and renewals.", trial: "7 days free", primary: "See how it works", secondary: "Explore the platform",
     photoAlt: "Two jiu-jitsu practitioners training in gis on the mats", photoCaption: "The class ends.", photoSub: "Their progress continues.",
     disciplines: ["Jiu-jitsu", "Judo", "Muay Thai", "MMA", "Grappling", "Karate", "Taekwondo", "Kickboxing", "Aikido", "Wrestling", "Fitness"],
     productTitle: ["Every class counts.", "So does every student."],
@@ -78,9 +78,9 @@ export const copy = {
       paymentsTitle: "Fees and renewals.", paid: "Paid", pending: "Pending", amount: "Amount", subscription: "October fee", paidOn: "Payment", renewsOn: "Renews", noPayment: "Unpaid", checkin: "Mark attendance", roster: "Class register", selected: "selected", photo: "Take attendance with a photo", photoHint: "Facial recognition, review and attendance.",
     },
     recognition: {
-      eyebrow: "ATTENDANCE WITH FACIAL RECOGNITION", title: ["One class photo.", "Every student counts."], body: "Take a group photo and upload it to the class. gymindex identifies students to record who attended, on which day and at what time.",
+      eyebrow: "ATTENDANCE WITH FACIAL RECOGNITION", title: ["One class photo.", "Every student counts."], body: "You can already save class photos and record attendance manually. Automatic recognition is not available yet; this example shows the planned workflow.",
       steps: ["Take and upload a photo", "Review the identified students", "Confirm attendance"], captions: ["Select the class, date and time.", "Check the matches and manually add anyone missing.", "Review attendance history when assessing the next grade."],
-      note: "You can also take attendance manually.", badge: "From photo to register", example: "Example class", action: "Take a photo", confirm: "Confirm selection", reset: "Try again", review: "Identified students", ready: "Class attendance", people: "students present", present: "Present", classDate: "16 Oct 2026", dateLabel: "Date and time", photoAlt: "Six people wearing gis pose together in a martial arts academy", framing: "Framing the team", scanning: "Identifying students", captureHint: "One photo. Attendance and fees at a glance.", paid: "Fees up to date", unpaid: "Fee outstanding", identified: "students identified", confirmed: "Register confirmed", paymentAmount: "Outstanding amount",
+      note: "Automatic recognition is not enabled yet. Manual attendance is available.", badge: "From photo to register", example: "Example class", action: "Take a photo", confirm: "Confirm selection", reset: "Try again", review: "Identified students", ready: "Class attendance", people: "students present", present: "Present", classDate: "16 Oct 2026", dateLabel: "Date and time", photoAlt: "Six people wearing gis pose together in a martial arts academy", framing: "Framing the team", scanning: "Identifying students", captureHint: "One photo. Attendance and fees at a glance.", paid: "Fees up to date", unpaid: "Fee outstanding", identified: "students identified", confirmed: "Register confirmed", paymentAmount: "Outstanding amount",
     },
     academy: {
       title: ["Your discipline.", "Your way of teaching."],
@@ -92,22 +92,22 @@ export const copy = {
     },
     inventory: { title: "Has that gi been paid for?", body: "Track gi and equipment stock, payments and pending deliveries.", product: "Training gi", variant: "Blue / A2", stock: "In stock", unit: "units available", sale: "Gi sale", paid: "Paid", delivery: "Awaiting delivery" },
     pricing: {
-      title: ["An organised academy.", "A clear price."], body: "Start with one location. Add more as your team grows.", monthly: "Monthly", annual: "Annual", annualSaving: "Save 2 months with annual billing", plan: "Your academy", periodMonth: "/month", periodYear: "/year", tax: "Taxes not included", afterTrial: "After your free trial", sites: "Number of locations", subtract: "Remove a location", add: "Add a location", included: "Your day to day, in one place", perSite: "Each additional location", members: "active students included", features: ["Students, classes and grade tracking", "Facial recognition and manual attendance", "Fees, payments and renewals", "Inventory and multiple locations"], cta: "Explore gymindex", first: "First location", additional: "Additional locations", noAdditional: "No additional locations", savings: "saved per year", save: "You save", savePotential: "Save", discount: "less", annualLabel: "With annual billing", compare: "compared with monthly billing", billed: "Billed annually", annualTotal: "Annual total", note: "Payment provider fees are charged separately.",
+      title: ["An organised academy.", "A clear price."], body: "Start with one location. Add more as your team grows.", monthly: "Monthly", annual: "Annual", annualSaving: "Save 2 months with annual billing", plan: "Your academy", periodMonth: "/month", periodYear: "/year", tax: "Taxes not included", afterTrial: "After your free trial", sites: "Number of locations", subtract: "Remove a location", add: "Add a location", included: "Your day to day, in one place", perSite: "Each additional location", members: "active students included", features: ["Students, classes and grade tracking", "Manual attendance and class photos", "Fees, payments and renewals", "Inventory and multiple locations"], cta: "Start 7 days free", first: "First location", additional: "Additional locations", noAdditional: "No additional locations", savings: "saved per year", save: "You save", savePotential: "Save", discount: "less", annualLabel: "With annual billing", compare: "compared with monthly billing", billed: "Billed annually", annualTotal: "Annual total", note: "Payment provider fees are charged separately.",
     },
     faqTitle: "Your questions, answered.",
     faqs: [
-      { q: "How does facial recognition attendance work?", a: "Select the class and upload a group photo. Facial recognition suggests identified students. Review the register, make any corrections and confirm. Attendance is linked to the student, the class and its date and time." },
+      { q: "How does facial recognition attendance work?", a: "You can currently upload photos and record attendance manually. Automatic recognition is not enabled yet. The demonstration shows the planned identification and review process." },
       { q: "What if someone is missing or prefers not to use their image?", a: "You can add them to the register manually. Photo attendance requires the relevant setup and applicable consent. A manual alternative is always available." },
       { q: "Does gymindex decide when to promote a student?", a: "The coach makes that decision. Class, attendance and grade history give you context to assess consistency alongside technical ability." },
       { q: "Can I see who has paid and when they renew?", a: "Each student's record brings together their fee, recorded payments and next renewal. The payments view helps you find outstanding fees without checking every student individually." },
       { q: "Does it support multiple disciplines or locations?", a: "Yes. You can organise BJJ, judo, Muay Thai, MMA, karate and other activities within the same academy, and view each location separately." },
       { q: "How does adding locations affect the price?", a: "The first location is €49 per month and each additional location is €29. Annual billing is €490 and €290 respectively. Each location includes 500 active students. Taxes and payment fees are separate." },
     ],
-    final: ["Your next class", "deserves your full attention."], finalBody: "Try gymindex free for 7 days.", finalCta: "See photo attendance", copyright: "gymindex. All rights reserved.",
+    final: ["Your next class", "deserves your full attention."], finalBody: "Try gymindex free for 7 days.", finalCta: "Start 7 days free", copyright: "gymindex. All rights reserved.",
   },
   pt: {
     "metaTitle": "gymindex | Menos gestão. Mais tatami.",
-    "metaDescription": "Regista presenças com uma foto. Acompanha aulas, graduações, pagamentos e renovações da tua academia num só lugar.",
+    "metaDescription": "Gere alunos, aulas, presenças, graduações e quotas da tua academia num só lugar.",
     "skip": "Saltar para o conteúdo",
     "nav": [
       "Produto",
@@ -147,8 +147,8 @@ export const copy = {
       "progresso."
     ],
     "heroAccessible": "Menos gestão. Mais tatami.",
-    "eyebrow": "Reconhecimento facial para a tua academia",
-    "intro": "Regista presenças com uma foto. Acompanha graduações, faltas, pagamentos e renovações.",
+    "eyebrow": "A tua academia, organizada",
+    "intro": "Regista presenças, acompanha graduações e gere quotas e renovações.",
     "trial": "7 dias grátis",
     "primary": "Ver como funciona",
     "secondary": "Explorar a plataforma",
@@ -247,7 +247,7 @@ export const copy = {
         "Uma foto da aula.",
         "Cada aluno conta."
       ],
-      "body": "Tira uma foto do grupo e carrega-a na aula. O gymindex identifica os alunos para registar quem esteve presente, em que dia e a que horas.",
+      "body": "Já podes guardar fotos de aulas e registar presenças manualmente. O reconhecimento automático ainda não está disponível; este exemplo mostra como será o processo.",
       "steps": [
         "Tira e carrega a foto",
         "Revê os alunos identificados",
@@ -258,7 +258,7 @@ export const copy = {
         "Verifica as correspondências e acrescenta manualmente quem faltar.",
         "Consulta o histórico de presenças ao avaliar a próxima graduação."
       ],
-      "note": "Também podes registar presenças manualmente.",
+      "note": "Reconhecimento automático ainda não ativado. O registo manual está disponível.",
       "badge": "Da foto à lista",
       "example": "Exemplo de aula",
       "action": "Tirar uma foto",
@@ -351,11 +351,11 @@ export const copy = {
       "members": "alunos ativos incluídos",
       "features": [
         "Alunos, aulas e acompanhamento de graduações",
-        "Reconhecimento facial e presenças manuais",
+        "Presenças manuais e fotos de aulas",
         "Mensalidades, pagamentos e renovações",
         "Inventário e gestão de várias academias"
       ],
-      "cta": "Explorar gymindex",
+      "cta": "Começar 7 dias grátis",
       "first": "Primeira academia",
       "additional": "Academias adicionais",
       "noAdditional": "Sem academias adicionais",
@@ -373,7 +373,7 @@ export const copy = {
     "faqs": [
       {
         "q": "Como funciona o registo de presenças por reconhecimento facial?",
-        "a": "Seleciona a aula e carrega uma foto do grupo. O reconhecimento facial sugere os alunos identificados. Revê a lista, faz as correções necessárias e confirma. A presença fica associada ao aluno, à aula e à respetiva data e hora."
+        "a": "Atualmente podes carregar fotos e registar presenças manualmente. O reconhecimento automático ainda não está ativado. A demonstração mostra a identificação e a revisão previstas."
       },
       {
         "q": "E se alguém não aparecer ou não quiser usar a sua imagem?",
@@ -401,7 +401,7 @@ export const copy = {
       "merece toda a tua atenção."
     ],
     "finalBody": "Experimenta o gymindex grátis durante 7 dias.",
-    "finalCta": "Ver presenças por foto",
+    "finalCta": "Começar 7 dias grátis",
     "copyright": "gymindex. Todos os direitos reservados."
   },
 };

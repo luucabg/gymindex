@@ -53,7 +53,7 @@ test('invitation switches accounts, preserves unfinished onboarding, and enforce
  await expect(page.getByRole('link', {name: 'Volver a mis academias', exact: true})).toBeVisible();
  await expect(page.getByRole('button', {name: 'Invitar a una persona', exact: true})).toHaveCount(0);
  await page.goto('/es/app');
- await expect(page.getByRole('heading', {name: 'Elige tu academia', exact: true})).toBeVisible();
+ await expect(page.getByRole('heading', {name: 'Elige tu equipo', exact: true})).toBeVisible();
  await expect(page.getByRole('link', {name: 'Continuar configuración', exact: true})).toBeVisible();
  const progress = await recipient.db.from('onboarding_progress').select('completed_at,step').eq('organization_id', ownOrg.data).single();
  expect(progress.data).toMatchObject({completed_at: null, step: 1});

@@ -18,14 +18,18 @@ export async function reconcileEvent(db:SupabaseClient<Database>,stripe:Stripe,p
   const op=await db.from('billing_operations').select('*').eq('id',sub.metadata.gymindex_operation).single();
   if(op.error||!op.data)throw new Error('unmapped_operation');
   const invoice=typeof sub.latest_invoice==='object'?sub.latest_invoice:null;
-  const state=subscriptionStatus(sub.status,invoice?.status==='paid');
+  const state=subscriptionStatus(sub.status,invoice?.status==='paid'||job.account_id===platform&&!!sub.pending_update&&sub.status==='active');
   const items=sub.items.data;if(!items.length||items.length>2||sub.items.has_more)throw new Error('invalid_subscription_items');
   let seats=1;
   if(job.account_id===platform){
    const request=op.data.request as {interval:'month'|'year';seats:number};const prices=await saasPrices(stripe,request.interval);
    const base=items.find(i=>i.price.id===prices.base),extra=items.find(i=>i.price.id===prices.additional);
    if(base?.quantity!==1||items.some(i=>![prices.base,prices.additional].includes(i.price.id)))throw new Error('invalid_subscription_price');
-   seats=1+(extra?.quantity||0);if(seats!==request.seats)throw new Error('invalid_subscription_quantity');
+   seats=1+(extra?.quantity||0);if(!Number.isInteger(seats)||seats<1||seats>10)throw new Error('invalid_subscription_quantity');
+   if(seats!==request.seats){
+    const authorized=await db.from('saas_changes').select('id').eq('organization_id',op.data.organization_id).eq('subscription_id',sub.id).eq('customer_id',objectId(sub.customer)!).eq('target_seats',seats).in('status',['submitted','applied']).limit(1);
+    if(authorized.error||!authorized.data?.length)throw new Error('unauthorized_quantity');
+   }
   }else{
    const contract=await db.from('student_contracts').select('account_id,amount').eq('id',op.data.target_id).single();
    if(contract.error||!contract.data||contract.data.account_id!==job.account_id||items.length!==1||items[0].quantity!==1||items[0].price.unit_amount!==contract.data.amount||items[0].price.currency!=='eur'||items[0].price.recurring?.interval!=='month')throw new Error('invalid_tuition_price');

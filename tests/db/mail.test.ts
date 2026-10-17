@@ -38,6 +38,22 @@ test('PostgreSQL: mail lease, retries, delivery order, suppression and tenant is
  }finally{await db.close();}
 });
 
+test('Mail reserves twenty external sends for access and keeps local file deliveries out of provider quotas',async()=>{
+ const db=await database();try{
+  const owner=await identity(db,'priority@example.test');await asUser(db,owner);
+  const org=await createOrg(db,'Priority fixture'),loc=await location(db,org,'Sede');
+  await db.exec('reset role');
+  await db.query("insert into public.email_outbox(organization_id,recipient,template,payload,dedupe_key,status,attempts,first_attempt_at,delivery_provider) select $1,'priority@example.test','billing_digest','{}','sent-'||n,'sent',1,now(),'resend' from generate_series(1,60) n",[org]);
+  await db.query("insert into public.email_outbox(organization_id,recipient,template,payload,dedupe_key) values($1,'priority@example.test','billing_digest','{}','waiting-digest')",[org]);
+  await asUser(db,owner);await db.query("select public.invite_member($1,'new-member@example.test','instructor',$2)",[org,[loc]]);
+  await db.exec('reset role;set role service_role');
+  const urgent=(await db.query<{template:string}>("select * from public.claim_email() ")).rows[0];assert.equal(urgent.template,'invitation');
+  assert.equal((await db.query('select * from public.claim_email()')).rows.length,0);
+  const local=(await db.query<{template:string;delivery_provider:string}>("select * from public.claim_email(p_provider=>'local')")).rows[0];assert.equal(local.template,'billing_digest');assert.equal(local.delivery_provider,'local');
+  const used=(await db.query<{n:number}>("select count(*)::int n from public.email_outbox where first_attempt_at>now()-interval '24 hours' and delivery_provider='resend'")).rows[0].n;assert.equal(used,61);
+ }finally{await db.close();}
+});
+
 test('PostgreSQL: uncertain delivery cannot retry beyond provider idempotency window',async()=>{
  const db=await database();try{
   const owner=await identity(db,'uncertain@example.test');await asUser(db,owner);

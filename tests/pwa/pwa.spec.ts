@@ -82,8 +82,12 @@ test('mobile navigation and camera or gallery uploads survive failures without d
   await page.getByRole('button',{name:'Cerrar menú',exact:true}).click();
   await expect(page.getByRole('dialog')).not.toBeVisible();
  }
- const chooserPromise=page.waitForEvent('filechooser');
+ // A denied camera permission must retain the native file/camera fallback.
+ await page.evaluate(()=>{if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=async()=>{throw new DOMException('Synthetic permission refusal','NotAllowedError');};});
  await page.getByRole('button',{name:'Usar cámara',exact:true}).click();
+ await expect(page.getByRole('dialog').getByRole('alert')).toBeVisible();
+ const chooserPromise=page.waitForEvent('filechooser');
+ await page.getByRole('button',{name:'Usar cámara del dispositivo',exact:true}).click();
  const chooser=await chooserPromise;
  expect(await chooser.element().getAttribute('capture')).toBe('environment');
  const image=await sharp({create:{width:4600,height:2600,channels:3,background:'#2946cf'}}).jpeg().toBuffer();

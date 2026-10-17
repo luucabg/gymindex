@@ -3,11 +3,11 @@ import type {Database} from '../db/database.types.ts';
 import {deliverMail,invitationTemplate,type MailConfig} from './delivery.ts';
 import {billingTemplate} from './template.ts';
 
-export async function drainMail(db:SupabaseClient<Database>,config:MailConfig,origin:string,org?:string,limit=3,invitation?:string){
+export async function drainMail(db:SupabaseClient<Database>,config:MailConfig,origin:string,org?:string,limit=3,invitation?:string,message?:string){
  const result={processed:0,accepted:0,failed:0};
  const deadline=Date.now()+40000;
  while(result.processed<limit&&Date.now()<deadline){
-  const claim=await db.rpc('claim_email',{p_org:org||null,p_recipients:config.provider==='resend'?config.allowedRecipients:null,p_invitation:invitation||null});
+  const claim=await db.rpc('claim_email',{p_org:org||null,p_recipients:config.provider==='resend'?config.allowedRecipients:null,p_invitation:invitation||null,p_provider:config.provider,p_message:message||null});
   if(claim.error)throw new Error('mail_claim_failed');const job=claim.data?.[0];if(!job)break;
   let provider:string|null=null,error:string|null=null;
   try{

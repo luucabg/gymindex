@@ -17,7 +17,8 @@ test('real identity, resumable onboarding, student, class, payments, panels and 
  await page.getByLabel('Contraseña',{exact:true}).fill(password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Tu equipo',exact:true})).toBeVisible();await expect(page).toHaveURL(/onboarding/);
  await page.getByLabel('Nombre del equipo',{exact:true}).fill(`Academia E2E ${tag}`);await page.getByRole('button',{name:'Continuar a mis sedes',exact:true}).click();
- await page.goto('/es/onboarding?step=2.5');await expect(page.getByRole('heading',{name:'Tus sedes',exact:true})).toBeVisible();
+ await page.goto('/es/onboarding?step=2.5');await expect(page.getByRole('heading',{name:'Tu equipo',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Continuar a mis sedes',exact:true}).click();
  await page.getByRole('link',{name:'PT',exact:true}).click();await expect(page.getByRole('heading',{name:'Os seus locais',exact:true})).toBeVisible();
  await page.getByRole('link',{name:'ES',exact:true}).click();await page.getByLabel('Nombre de la sede',{exact:true}).fill('Sede sintética');await page.getByRole('button',{name:'Guardar y salir',exact:true}).click();await expect(page).toHaveURL(/login/);
  await page.getByRole('textbox',{name:'Correo electrónico',exact:true}).fill(email);await page.getByLabel('Contraseña',{exact:true}).fill(password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
@@ -26,11 +27,14 @@ test('real identity, resumable onboarding, student, class, payments, panels and 
  await page.goto(`${base}/students`);await page.locator('#new').getByLabel('Nombre',{exact:true}).fill('Alumno sintético');await page.locator('#new').getByLabel('Cinturón o grado').fill('Blanco');await page.locator('#new').getByRole('button',{name:'Guardar',exact:true}).click();await expect(page.getByRole('link',{name:'Alumno sintético',exact:true})).toBeVisible();await page.reload();await expect(page.getByRole('link',{name:'Alumno sintético',exact:true})).toBeVisible();
  await page.goto(`${base}/classes`);await page.getByLabel('Nombre de la clase',{exact:true}).fill('Clase sintética');await page.getByLabel('Fecha y hora',{exact:true}).fill('2026-10-20T18:00');await page.locator('#new').getByRole('button',{name:'Guardar',exact:true}).click();await page.getByRole('link',{name:'Clase sintética',exact:true}).click();await page.getByRole('button',{name:'Marcar presente',exact:true}).click();await expect(page.getByRole('button',{name:'Marcar ausente',exact:true})).toBeVisible();await page.reload();await expect(page.getByRole('button',{name:'Marcar ausente',exact:true})).toBeVisible();
  await page.goto(`${base}/payments`);
- const entity=page.locator('details').filter({has:page.locator('input[name="name"]')}).filter({has:page.locator('input[value="entity"]')});
- await entity.locator('summary').click();await entity.getByLabel('Nombre de la entidad',{exact:true}).fill('Entidad sintética');await entity.getByRole('button',{name:'Guardar',exact:true}).click();await expect(entity).toHaveCount(0);
+ await page.getByRole('link',{name:'Configurar cobros',exact:true}).click();
+ await page.getByLabel('Nombre del titular',{exact:true}).fill('Entidad sintética');await page.getByRole('combobox',{name:'País del titular',exact:true}).selectOption('ES');
+ await page.getByRole('button',{name:'Guardar titular',exact:true}).click();await expect(page.getByRole('heading',{name:'Entidad sintética',exact:true})).toBeVisible();
+ await page.goto(`${base}/payments`);
  const due=page.locator('details').filter({has:page.locator('input[name="concept"]')});
  await due.locator('summary').click();await due.getByLabel('Concepto',{exact:true}).fill('Cuota sintética');await due.getByLabel('Importe (EUR)',{exact:true}).fill('50');await due.getByLabel('Vencimiento',{exact:true}).fill('2026-10-20');await due.getByRole('button',{name:'Guardar',exact:true}).click();
- await page.getByRole('link',{name:'Alumno sintético',exact:true}).click();
+ await expect(due.getByRole('status')).toHaveText('Guardado');
+ await page.getByRole('row').filter({hasText:'Cuota sintética'}).getByRole('link',{name:'Alumno sintético',exact:true}).click();
  await page.locator('#payment').getByLabel('Importe (EUR)',{exact:true}).fill('50');await page.locator('#payment').getByLabel('Fecha del pago',{exact:true}).fill('2026-10-16');await page.getByRole('button',{name:'Confirmar registro',exact:true}).click();
  await expect(page.getByRole('cell',{name:'Pagado',exact:true})).toBeVisible();await page.reload();await expect(page.getByRole('cell',{name:'Pagado',exact:true})).toBeVisible();
  const refund=page.locator('details').filter({has:page.locator('input[value="refund"]')});
@@ -46,8 +50,9 @@ test('real identity, resumable onboarding, student, class, payments, panels and 
   await expect(page.locator('main')).not.toContainText(/Entorno de desarrollo|Development environment|Ambiente de desenvolvimento/);
   if(section==='settings')await expect(page.getByText('La contratación online aún no está disponible.',{exact:true})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
-  await expect.poll(()=>page.locator('nav[aria-label="Academia"]').evaluate(nav=>{
-   const active=nav.querySelector('[aria-current="page"]')!.getBoundingClientRect(),bounds=nav.getBoundingClientRect();
+  await expect(page.locator('.desktop-app-nav [aria-current]')).toBeVisible();
+  await expect.poll(()=>page.locator('.desktop-app-nav').evaluate(nav=>{
+   const active=nav.querySelector('[aria-current]')!.getBoundingClientRect(),bounds=nav.getBoundingClientRect();
    return active.left>=bounds.left-1&&active.right<=bounds.right+1;
   })).toBe(true);
  }

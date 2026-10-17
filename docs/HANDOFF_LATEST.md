@@ -2,6 +2,50 @@
 
 Actualizado: 17 de octubre de 2026.
 
+
+## Correcciones de contratación y acceso, 17 de octubre de 2026
+
+Se implementan los hallazgos de la revisión anterior. Se mantiene el alta con correo verificado antes de contratar: la cuenta y el equipo existen antes del pago y el usuario elige su contraseña. No se envían contraseñas temporales ni se crea una cuenta sin propietario a partir de Checkout. Los precios permanecen en 49/29 EUR mensuales y 490/290 EUR anuales, con siete días de prueba.
+
+- Checkout conserva la operación hasta consultar su estado en Stripe. Cambiar de mensual a anual caduca primero la sesión abierta. Una sesión completada espera conciliación y nunca genera otra contratación. Reintentos simultáneos y el caso de 23 horas y 30 minutos están cubiertos.
+- Ampliar sedes presenta un presupuesto de Stripe válido durante 15 minutos, actualiza la suscripción existente y espera el pago antes de conceder capacidad. Conserva el acceso actual durante una autenticación de tarjeta pendiente. Los reintentos reutilizan operación y factura; una factura anulada permite pedir otro presupuesto. Una respuesta desconocida sin factura tras 23 horas exige conciliación antes de reintentar. No se implementan reducciones automáticas ni migraciones de contratos.
+- Los códigos del pagador se intentan entregar al solicitarlos, con respuesta veraz si quedan en cola. El presupuesto externo mantiene 80 primeros intentos por 24 horas, con un máximo de 60 para correo no urgente; códigos e invitaciones tienen prioridad. El correo local sintético no consume ese presupuesto. No se amplía la lista de destinatarios permitidos.
+- Mi cuenta permite cambiar el correo verificando ambas direcciones. Se conservan identidad, permisos y equipo; el correo de facturación de Stripe es independiente. Las cuentas con MFA deben completar su segundo factor. Comprobado en el panel alojado que Secure email change ya está activado. No se modificó ese ajuste.
+- Los botones de precios y cierre llevan al registro. La web ES/EN/PT distingue la asistencia disponible del reconocimiento automático pendiente. Se conserva la demo y el diseño.
+
+### Verificación ejecutada
+
+- npm test: 34 pruebas aprobadas. Stripe es un doble de prueba explícito en los nuevos casos; no hubo llamadas ni cobros en Stripe Sandbox en esta entrega.
+- npm run test:db: 46 pruebas PostgreSQL/PGlite aprobadas, incluidas permisos, presupuesto de correo, operaciones persistentes, capacidad y recuperación de una ampliación caducada.
+- Suite de revisión en Supabase local y Next compilado: 52 casos, 49 aprobados en la pasada completa y los tres fallos de selectores antiguos corregidos y aprobados en repeticiones dirigidas. La suite comprueba Auth, onboarding, equipos, permisos, cuotas, incidencias, invitaciones y administración con datos sintéticos.
+- Última compilación: cuatro recorridos aprobados de cambio de correo, códigos/bajas del pagador, asistencia con permisos y Checkout concurrente. El cambio de correo usa Supabase Auth y los dos mensajes SMTP recibidos en Mailpit; comprueba que una sola confirmación no cambia la cuenta y que la segunda conserva equipo y contraseña.
+- PWA: seis casos aprobados en Chrome y WebKit móvil emulado, incluidos cámara alternativa, galería, error de conexión y reintento. Consentimiento y fotos: cinco aprobados y un caso de cámara sintética omitido expresamente en WebKit. No se ha probado cámara física.
+- Lint, tipos, compilación y diff sin errores. Revisión visual con Playwright CLI a 390 px: registro desde la tarifa y formulario de cambio de correo. Detector Impeccable sin hallazgos en los componentes revisados.
+
+Comandos reproducibles y evidencias locales excluidas de Git:
+
+```text
+node scripts/migrate-local.mjs
+npm run db:types
+npm test
+npm run test:db
+npm run lint
+node scripts/local-v3.mjs script node_modules/next/dist/bin/next typegen
+npx tsc --noEmit
+node scripts/local-v3.mjs build
+node scripts/local-v3.mjs script node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3001
+node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config .local/review.playwright.config.ts
+node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config .local/review.pwa.config.ts
+```
+
+Logs: .local/fix-unit-final.log, fix-db-final.log, fix-lint-final.log, fix-types-final.log, fix-build-final.log, fix-browser.log, fix-browser-retry.log, fix-browser-final.log, fix-academy-final.log, fix-acceptance-final.log, fix-pwa-final.log y fix-consent.log. Capturas: .local/qa/fix-pricing-mobile.png y fix-account-email-mobile.png. Las configuraciones de revisión son locales; las suites habituales siguen disponibles en package.json.
+
+### Publicación y pendientes
+
+Publicación en curso conforme a la autorización permanente. Migraciones 46 a 51 aplicadas y verificadas en Supabase local. Copia previa alojada de esquema, datos y roles en .local/publish-review-fixes, excluida de Git. La copia no constituye un ensayo completo de restauración. Se registrará debajo el resultado del despliegue y la comparación de datos.
+
+Pendientes: validar el nuevo Checkout, cambio de periodo y ampliación con una cuenta Stripe Sandbox dedicada, sus cuatro precios y webhook; después autorizar y configurar por separado cualquier cobro real. La contratación sigue deshabilitada en gymindex.app. Square conserva su validación Sandbox anterior y los límites documentados. El reconocimiento facial sigue sin motor habilitado. Faltan teléfonos físicos y prueba comercial de aceptación del precio. Estos cambios no activan pagos, biometría ni costes y no afectan a Aimos.
+
 ## Revisión general más reciente: contratación y recorridos, 17 de octubre de 2026
 
 El propietario pidió revisar el conjunto después de valorar el alta mediante Stripe y el precio de 49 EUR. Esta entrega es una revisión: no cambia código de aplicación, precios, prueba de siete días, proveedores, migraciones ni datos alojados. Se conserva el despliegue de aplicación `0f67724`. Los cambios de esta entrega son documentación; las pruebas y reproducciones usan datos sintéticos locales.

@@ -31,9 +31,9 @@ test('student grade, inactive attendance history, cancellation and expired trial
  await expect(row).toBeVisible();
  await expect(row).toContainText('Presente');
  await expect(row).toContainText('Inactivo');
- await expect(row.getByRole('button')).toHaveCount(0);
+ await expect(row.getByRole('button',{name:'Marcar ausente',exact:true})).toBeEnabled();
  await expect(page.locator('.section-toolbar .status-pill')).toHaveText('1 / 1');
- // Historical presence remains stored, and an inactive pupil cannot gain new records.
+ // V3 retains historical presence and permits correcting actual attendance even after cancellation.
  expect((await actor.db.from('attendance_records').select('present').eq('student_id',student)).data).toEqual([{present:true}]);
  await page.goto(`${actor.base}/students/${student}`);
  await page.getByRole('combobox',{name:'Estado',exact:true}).selectOption('true');

@@ -97,9 +97,11 @@ test('platform MFA, pilot invitation, first location and administrator navigatio
    }
    await pilot.getByRole('link',{name:'Añadir sede',exact:true}).click();
    const locationForm=pilot.locator('form').filter({has:pilot.locator('input[value="location"]')});
-   await locationForm.getByLabel('Nombre',{exact:true}).fill('Sede piloto sintética');
-   await locationForm.getByRole('button',{name:'Guardar',exact:true}).click();
-   await expect(locationForm.getByRole('status')).toHaveText('Guardado');
+   await locationForm.getByLabel('Nombre de la sede',{exact:true}).fill('Sede piloto sintética');
+   await locationForm.getByRole('button',{name:'Guardar sede 1',exact:true}).click();
+   await expect(pilot.getByRole('heading',{name:'Sede piloto sintética',exact:true})).toBeVisible();
+   await pilot.reload();
+   await expect(pilot.getByRole('heading',{name:'Sede piloto sintética',exact:true})).toBeVisible();
    await pilot.goto(`${base}/payments`);
    await expect(pilot.locator('main h1')).toHaveText('Cobros');
    await expect(pilot.getByRole('heading',{name:'Añade tu primera sede',exact:true})).toHaveCount(0);

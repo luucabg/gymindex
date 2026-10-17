@@ -104,12 +104,13 @@ test('scoped staff cannot select another academy or alter team branding',async({
 });
 
 test('navigation gives pending feedback while keeping the shell mounted',async({page})=>{
- const a=await academy();await login(page,a,a.base);
- await page.locator('.app-topbar').evaluate(el=>el.setAttribute('data-persistence-probe','yes'));
+ const a=await academy();
  let release!:()=>void;
  const blocked=new Promise<void>(resolve=>{release=resolve;});
  // Controlled latency verifies feedback, not a claim about provider response times.
  await page.route(url=>url.pathname===`${a.base}/students`,async route=>{await blocked;await route.continue();});
+ await login(page,a,a.base);
+ await page.locator('.app-topbar').evaluate(el=>el.setAttribute('data-persistence-probe','yes'));
  const link=page.locator(page.viewportSize()!.width<=720?'.mobile-app-nav':'.desktop-app-nav').getByRole('link',{name:'Alumnos',exact:true});await link.click();
  try{await expect(link.locator('.navigation-pending[data-pending=true]')).toBeVisible();}
  finally{release();}

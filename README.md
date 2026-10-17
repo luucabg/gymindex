@@ -6,7 +6,7 @@
 
 Consulta [HANDOFF_LATEST](docs/HANDOFF_LATEST.md) para el arranque privado, pruebas, recursos comprobados y bloqueos. El encargo vigente amplía expresamente el alcance a la aplicación real.
 
-La versión `b3cb3e5` está publicada en gymindex.app, con las migraciones 1 a 44. Añade controles de caducidad, reintentos y retirada de autorizaciones a la cola facial, que sigue sin motor habilitado. Logos de equipo y sede, selector y navegación comprobados en el dominio público. El código Square V4 está publicado, pero sus cobros siguen habilitados únicamente en Sandbox local de España e Irlanda. Stripe se conserva para el SaaS y contratos existentes. Arranque, resultados y límites en [HANDOFF_LATEST](docs/HANDOFF_LATEST.md) y [SQUARE_V4_STATUS](docs/SQUARE_V4_STATUS.md).
+La entrega más reciente corrige contratación, ampliación de sedes, correo urgente y cambio de correo de acceso. El estado exacto de publicación, migraciones y pruebas está en [HANDOFF_LATEST](docs/HANDOFF_LATEST.md). Square conserva su validación Sandbox local; Stripe y reconocimiento real siguen pendientes de activación y validación.
 
 ## Producto
 

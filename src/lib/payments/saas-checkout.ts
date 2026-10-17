@@ -1,0 +1,35 @@
+import type Stripe from 'stripe';
+import type {SupabaseClient} from '@supabase/supabase-js';
+import type {Database} from '../db/database.types.ts';
+import {saasPrices} from './stripe.ts';
+import {checkoutDecision} from './checkout-lifecycle.ts';
+
+export async function saasCheckout(db:SupabaseClient<Database>,system:SupabaseClient<Database>,stripe:Stripe,org:string,interval:string,origin:string){
+ for(let attempt=0;attempt<3;attempt++){
+  const prepared=await db.rpc('prepare_billing_operation',{p_org:org,p_kind:'saas_checkout',p_target:org,p_interval:interval});
+  if(prepared.error||!prepared.data)throw new Error(prepared.error?.message||'operation_unavailable');
+  const op=prepared.data,request=op.request as {interval:'month'|'year';seats:number;email?:string};
+  const [account,organization,locations]=await Promise.all([
+   db.from('saas_accounts').select('stripe_customer_id').eq('organization_id',org).single(),
+   db.from('organizations').select('slug,locale').eq('id',org).single(),
+   db.from('locations').select('id',{count:'exact',head:true}).eq('organization_id',org).eq('active',true),
+  ]);
+  if(account.error||organization.error||locations.error)throw new Error('account_unavailable');
+  const customer=account.data.stripe_customer_id||(await stripe.customers.create({email:request.email,metadata:{gymindex_organization:org}},{idempotencyKey:`gymindex-customer-${org}`})).id;
+  if((await system.rpc('bind_saas_customer',{p_org:org,p_customer:customer})).error)throw new Error('customer_assignment_conflict');
+  let session:Stripe.Checkout.Session;
+  if(op.external_id)session=await stripe.checkout.sessions.retrieve(op.external_id);
+  else{
+   const prices=await saasPrices(stripe,request.interval);
+   const returnUrl=`${origin}/${organization.data.locale}/app/o/${organization.data.slug}/settings`;
+   session=await stripe.checkout.sessions.create({mode:'subscription',customer,allowed_payment_method_types:['card'],line_items:[{price:prices.base,quantity:1},...(request.seats>1?[{price:prices.additional,quantity:request.seats-1}]:[])],subscription_data:{metadata:{gymindex_operation:op.id}},metadata:{gymindex_operation:op.id},success_url:returnUrl,cancel_url:returnUrl},{idempotencyKey:`gymindex-checkout-${op.id}`});
+   if(session.livemode||session.metadata?.gymindex_operation!==op.id)throw new Error('invalid_session');
+   if((await system.rpc('complete_billing_operation',{p_id:op.id,p_external:session.id,p_url:session.url})).error)throw new Error('operation_conflict');
+  }
+  if(session.customer!==customer)throw new Error('customer_assignment_conflict');
+  const result=await checkoutDecision(stripe,session,op.id,request.interval!==interval||request.seats!==locations.count);
+  if(!result.expired)return result.url;
+  if((await system.rpc('retire_checkout',{p_id:op.id,p_external:session.id})).error)throw new Error('operation_conflict');
+ }
+ throw new Error('operation_pending');
+}
