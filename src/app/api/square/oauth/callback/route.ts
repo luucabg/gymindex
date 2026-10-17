@@ -14,14 +14,14 @@ export async function GET(request:NextRequest){
   const db=await createClient(),consumed=await db.rpc('consume_square_oauth',{p_hash:createHash('sha256').update(state).digest('hex')});
   if(consumed.error||!consumed.data)throw new Error();
   const context=consumed.data as {id:string;entity:string;country:string;locale:string;slug:string};
-  destination=`/${context.locale}/app/o/${encodeURIComponent(context.slug)}/payments?square=error`;
+  destination=`/${context.locale}/app/o/${encodeURIComponent(context.slug)}/payments?setup=collections&square=error&billing_entity=${encodeURIComponent(context.entity)}`;
   const code=request.nextUrl.searchParams.get('code');if(!code||code.length>4096||request.nextUrl.searchParams.has('error'))throw new Error();
   const tokens=await squareOAuthToken(config.applicationId,config.secret,{code,redirectUri:config.redirectUri});
   const identity=await squareIdentity(config.applicationId,tokens.merchant_id,tokens.access_token);
   if(identity.country!==context.country)throw new Error();
   const saved=await systemClient().rpc('complete_square_oauth',{p_state:context.id,p_merchant:tokens.merchant_id,p_country:identity.country,p_locations:identity.locations,p_tokens:sealSquareSecret(JSON.stringify({access_token:tokens.access_token,refresh_token:tokens.refresh_token}),context.entity+':oauth',config.key),p_expires:tokens.expires_at});
   if(saved.error)throw new Error();
-  destination=destination.replace('?square=error','?square=connected');
+  destination=destination.replace('&square=error','&square=connected');
  }catch{/* Never echo provider responses, codes, state or credentials. */}
  const response=NextResponse.redirect(new URL(destination,appOrigin()),303);
  response.cookies.set('gymindex_square_oauth','',{httpOnly:true,sameSite:'lax',secure:appOrigin().startsWith('https:'),path:'/api/square/oauth',maxAge:0});

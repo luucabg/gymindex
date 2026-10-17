@@ -4,12 +4,26 @@ import {requireUser} from "@/lib/auth/server";
 import {isLocale} from "@/content/public-site";
 import {privateCopy} from "@/content/private-app";
 import {parseAmount} from "@/lib/payments/money";
+import {stripeConfigured} from "@/lib/payments/stripe";
+import {squareConfigured} from "@/lib/payments/square-config";
 import type {FormState} from "@/components/private/action-form";
 export async function billingAction(_:FormState,form:FormData):Promise<FormState>{
  const selected=String(form.get("locale"));const locale=isLocale(selected)?selected:"es";const t=privateCopy[locale];const {db}=await requireUser(locale);const v=(key:string)=>String(form.get(key)||"");
  try{
+  if(['contract','enrolment','tuition-preference'].includes(v('operation'))){
+   const provider=v('provider');
+   if(!['manual','stripe','square'].includes(provider))return{error:t.error};
+   if(v('operation')==='enrolment'&&provider==='stripe')return{error:t.error};
+   if((provider==='stripe'&&!stripeConfigured())||(provider==='square'&&!squareConfigured()))return{error:t.accessDenied};
+  }
   let result;
   switch(v("operation")){
+   case "assign-entity":{
+    const existing=await db.from('billing_entities').select('id,name,country').eq('id',v('entity_id')).eq('organization_id',v('organization_id')).single();
+    if(existing.error||!existing.data)return{error:t.accessDenied};
+    result=await db.rpc('save_billing_entity',{p_org:v('organization_id'),p_location:v('location_id'),p_id:existing.data.id,p_name:existing.data.name,p_country:existing.data.country});break;
+   }
+   case "tuition-preference":result=await db.rpc("set_tuition_preference",{p_entity:v("entity_id"),p_provider:v("provider")});break;
    case "enrolment":if(v("terms_confirmed")!=="on")return{error:t.error};result=v("provider")==="square"?await db.rpc("create_student_contract",{p_id:v("id"),p_plan:v("plan_id"),p_student:v("student_id"),p_payer_name:v("payer_name"),p_payer_email:v("payer_email"),p_start:v("starts_on"),p_terms:v("terms"),p_provider:"square"}):await db.rpc("create_enrolment",{p_id:v("id"),p_plan:v("plan_id"),p_student:v("student_id"),p_payer_name:v("payer_name"),p_payer_email:v("payer_email"),p_terms:v("terms")});break;
    case "contract":if(v("terms_confirmed")!=="on")return{error:t.error};result=await db.rpc("create_student_contract",{p_id:v("id"),p_plan:v("plan_id"),p_student:v("student_id"),p_payer_name:v("payer_name"),p_payer_email:v("payer_email"),p_start:v("starts_on"),p_terms:v("terms"),p_provider:v("provider")});break;
    case "service-due":result=await db.rpc("create_service_due",{p_id:v("id"),p_contract:v("contract_id"),p_start:v("period_start"),p_end:nextDay(v("period_last")),p_due:v("due_on")});break;
@@ -29,7 +43,7 @@ export async function billingAction(_:FormState,form:FormData):Promise<FormState
    default:return{error:t.accessDenied};
   }
   if(result.error){const message=result.error.message;if(message.includes('trial_expired'))return{error:t.expired};
-   const errors:Record<string,[string,string,string]>={period_overlap:['Ya existe una cuota para esas fechas. Revisa los períodos antes de crear otra.','A fee already covers those dates. Review existing periods first.','Já existe uma quota para essas datas. Reveja os períodos existentes.'],one_off_period_exists:['El mes suelto ya tiene su cuota. Registra el pago en el período existente.','The single month already has a fee. Record payment against that period.','O mês avulso já tem uma quota. Registe o pagamento nesse período.'],stripe_not_connected:['Conecta primero el titular de cobros en Stripe sandbox o elige efectivo o transferencia.','Connect the payment recipient in Stripe sandbox first, or choose cash or transfer.','Ligue primeiro o titular ao Stripe sandbox ou escolha dinheiro ou transferência.'],one_off_online_not_available:['El mes suelto y la matrícula se registran por efectivo o transferencia por ahora.','Single months and enrolment currently use cash or bank transfer.','O mês avulso e a inscrição usam dinheiro ou transferência de momento.'],invalid_payment_date:['La fecha del pago no puede estar en el futuro.','Payment date cannot be in the future.','A data do pagamento não pode ser futura.']};
+   const errors:Record<string,[string,string,string]>={period_overlap:['Ya existe una cuota para esas fechas. Revisa los períodos antes de crear otra.','A fee already covers those dates. Review existing periods first.','Já existe uma quota para essas datas. Reveja os períodos existentes.'],one_off_period_exists:['El mes suelto ya tiene su cuota. Registra el pago en el período existente.','The single month already has a fee. Record payment against that period.','O mês avulso já tem uma quota. Registe o pagamento nesse período.'],stripe_not_connected:['Conecta primero el titular de cobros en Stripe sandbox o elige efectivo o transferencia.','Connect the payment recipient in Stripe sandbox first, or choose cash or transfer.','Ligue primeiro o titular ao Stripe sandbox ou escolha dinheiro ou transferência.'],square_not_connected:['Conecta Square y vincula esta sede antes de elegirlo.','Connect Square and link this location before choosing it.','Ligue o Square e associe este local antes de o escolher.'],one_off_online_not_available:['Stripe solo admite mensualidades en esta integración. Para este plan, elige Square conectado o efectivo y transferencia.','Stripe only supports monthly plans in this integration. For this plan, choose connected Square or cash and transfer.','O Stripe só admite mensalidades nesta integração. Para este plano, escolha Square ligado ou dinheiro e transferência.'],invalid_payment_date:['La fecha del pago no puede estar en el futuro.','Payment date cannot be in the future.','A data do pagamento não pode ser futura.']};
    const match=Object.entries(errors).find(([key])=>message.includes(key));return{error:match?match[1][locale==='en'?1:locale==='pt'?2:0]:t.error};}
   revalidatePath(`/${locale}/app`,"layout");return{success:t.saved};
  }catch{return{error:t.error};}

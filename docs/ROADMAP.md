@@ -1,5 +1,13 @@
 # Roadmap vigente V2, cobros V3 y Square V4
 
+## Elección del proveedor de cuotas, 17 de octubre de 2026
+
+| Entrega | Estado comprobado | Pendiente |
+| --- | --- | --- |
+| Configuración por titular y sedes | Vista independiente, estados y preferencia persistente para nuevas cuotas. Migración 41 solo local. | Aceptación con Felipe y dispositivo físico. |
+| Formularios y permisos | Métodos filtrados por conexión/plan, sin sustitución silenciosa ni migración de contratos. 31 unitarias, 30 PostgreSQL y cuatro recorridos Chrome/WebKit aprobados; lint, tipos y build correctos. | Conexión Stripe Sandbox real y recorrido bancario antes de ofrecer Stripe a los alumnos. |
+| Disponibilidad y publicación | Square ES/IE Sandbox y EUR conservados. Stripe SaaS separado. Sin push, despliegue ni base alojada modificada. | Países y monedas adicionales requieren validar proveedor e integración. Publicación solo con autorización específica. |
+
 ## Square V4, 17 de octubre de 2026
 
 | Entrega | Estado comprobado | Pendiente |

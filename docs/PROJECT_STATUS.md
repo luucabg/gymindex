@@ -2,6 +2,14 @@
 
 Actualizado: 17 de octubre de 2026.
 
+## Configuración de cobros por titular, última entrega local
+
+Vista propia desde Cuotas y cobros para configurar Stripe, Square o registro manual. Preferencia persistente por titular, sedes asociadas y opciones filtradas por conexión y tipo de plan en la ficha del alumno. Se conservan contratos, tarjetas, períodos y Stripe SaaS. Migración 41 aplicada solo a Docker local, sin push ni publicación.
+
+Verificado: 31 pruebas unitarias, 30 de PostgreSQL, cuatro recorridos reales de interfaz con datos sintéticos en Chrome y WebKit móvil, tipos, lint y build. Las conexiones de la suite son metadatos sintéticos sin llamadas a proveedores; se limpian al terminar. Prueba real previa de Square y sus límites en la sección siguiente. Stripe Connect para alumnos continúa sin habilitar ni validar en este entorno. El proceso local conserva ocho eventos Stripe pendientes y avisa `provider_not_configured`.
+
+No hay soporte mundial ni multimoneda confirmado: Square sigue restringido a Sandbox ES/IE y las cuotas a EUR. Faltan validación Stripe Sandbox, dispositivos físicos y autorización específica antes de alojar esta entrega. Decisiones, comandos y evidencias en la sección más reciente de [HANDOFF_LATEST.md](HANDOFF_LATEST.md).
+
 ## Square V4, entrega local vigente
 
 Implementación en `codex/square-v4`, sobre 78b0db4. Square Sandbox conectado mediante OAuth a vendedores de España e Irlanda, con credenciales cifradas, renovación comprobada, enlaces individuales, tarjeta del proveedor y conciliación persistente. Stripe SaaS y sus contratos se conservan. Migraciones 27 a 40 aplicadas exclusivamente al Supabase Docker local, sin reiniciar la base. La versión pública y su base siguen en la entrega V3 anterior.

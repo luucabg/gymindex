@@ -5,7 +5,7 @@ export type Database = { public: { Tables: {
 "attendance_access_checks": { Row: {"organization_id": string;"location_id": string;"session_id": string;"student_id": string;"decision": string;"reason": string;"checked_at": string;"valid_until": string | null}; Insert: never; Update: never; Relationships: [] };
 "attendance_records": { Row: {"organization_id": string;"location_id": string;"session_id": string;"student_id": string;"present": boolean;"method": string;"recorded_by": string;"updated_at": string}; Insert: never; Update: never; Relationships: [] };
 "audit_events": { Row: {"id": number;"organization_id": string | null;"actor_id": string | null;"action": string;"resource_id": string | null;"created_at": string}; Insert: never; Update: never; Relationships: [] };
-"billing_entities": { Row: {"id": string;"organization_id": string;"name": string;"country": string}; Insert: never; Update: never; Relationships: [] };
+"billing_entities": { Row: {"id": string;"organization_id": string;"name": string;"country": string;"preferred_tuition_provider": string | null}; Insert: never; Update: never; Relationships: [] };
 "billing_incidents": { Row: {"id": string;"organization_id": string;"location_id": string;"student_id": string;"kind": string;"subject": string;"opened_at": string;"last_seen_at": string;"resolved_at": string | null;"acknowledged_at": string | null;"acknowledged_by": string | null;"contact_note": string | null;"resolution_note": string | null}; Insert: never; Update: never; Relationships: [] };
 "billing_operations": { Row: {"id": string;"organization_id": string;"location_id": string | null;"actor_id": string;"kind": string;"target_id": string;"request": Json;"status": string;"external_id": string | null;"external_url": string | null;"created_at": string;"completed_at": string | null}; Insert: never; Update: never; Relationships: [] };
 "billing_worker_state": { Row: {"id": boolean;"lease_id": string | null;"locked_until": string | null;"last_started_at": string | null;"last_succeeded_at": string | null;"last_error": string | null;"student_cursor": string | null;"contract_cursor": string | null;"square_cursor": string | null}; Insert: never; Update: never; Relationships: [] };
@@ -178,6 +178,7 @@ export type Database = { public: { Tables: {
 "session_photo_tasks": { Args: {"p_org"?: string | null}; Returns: {"id":string;"title":string;"location_name":string;"timezone":string;"starts_at":string;"ends_at":string;"remind_at":string}[] };
 "set_payment_grace": { Args: {"p_location"?: string | null;"p_days"?: number | null}; Returns: undefined };
 "set_recognition_permission": { Args: {"p_student"?: string | null;"p_state"?: string | null;"p_evidence"?: string | null}; Returns: undefined };
+"set_tuition_preference": { Args: {"p_entity"?: string | null;"p_provider"?: string | null}; Returns: undefined };
 "square_checkout_attention": { Args: Record<string, never>; Returns: number };
 "square_connection_context": { Args: {"p_entity"?: string | null}; Returns: Json };
 "square_maintenance": { Args: Record<string, never>; Returns: Database['public']['Tables']["square_connections"]['Row'][] };
@@ -191,6 +192,7 @@ export type Database = { public: { Tables: {
 "team_directory": { Args: {"p_org"?: string | null}; Returns: {"user_id":string;"email":string;"role":string;"status":string}[] };
 "transfer_stock": { Args: {"p_id"?: string | null;"p_org"?: string | null;"p_from"?: string | null;"p_to"?: string | null;"p_variant"?: string | null;"p_quantity"?: number | null}; Returns: undefined };
 "tuition_cancellation_at": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_contract"?: string | null;"p_account"?: string | null}; Returns: string };
+"tuition_collection_options": { Args: {"p_location"?: string | null}; Returns: Json };
 "verify_payer_code": { Args: {"p_hash"?: string | null;"p_id"?: string | null;"p_code"?: string | null}; Returns: boolean };
 "void_manual_due": { Args: {"p_due"?: string | null;"p_reason"?: string | null}; Returns: undefined };
 }; Enums: Record<string, never>; CompositeTypes: Record<string, never> } };

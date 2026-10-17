@@ -1,0 +1,106 @@
+import Link from 'next/link';
+import {CreditCard,Landmark,CheckCircle2,Settings2} from 'lucide-react';
+import {ActionForm} from './action-form';
+import {SquareConnect} from './square-connect';
+import {ContextFields} from './fields';
+import {tr} from '@/content/private-app';
+import {checked} from '@/modules/core/data';
+import {billingAction} from '@/modules/billing/actions';
+import {stripeAction} from '@/modules/billing/stripe-actions';
+import {squareAction} from '@/modules/billing/square-actions';
+import {stripeConfigured} from '@/lib/payments/stripe';
+import {squareConfigured} from '@/lib/payments/square-config';
+import type {PageProps} from './academy-pages';
+import type {TuitionProvider} from '@/lib/payments/tuition-options';
+
+export async function TuitionSettings({locale,context,query}:PageProps) {
+ const {db,org,member,locations,writable}=context;
+ if(!['owner','admin'].includes(member.role))return <section id="collection-settings" className="app-section"><h2>{tr(locale,'Opciones de cobro','Collection options','Opções de cobrança')}</h2><p>{tr(locale,'El propietario o administrador configura las cuentas de cobro. En la ficha del alumno puedes elegir entre las opciones disponibles para tu sede.','The owner or administrator sets up payment accounts. Choose from your location’s available methods in the student record.','O proprietário ou administrador configura as contas de cobrança. Na ficha do aluno pode escolher as opções disponíveis para o seu local.')}</p></section>;
+ const [er,sr,qr,ar,lr]=await Promise.all([
+  db.from('billing_entities').select('id,name,country,preferred_tuition_provider').eq('organization_id',org.id).order('name'),
+  db.from('payment_connections').select('billing_entity_id,charges_enabled,details_submitted').eq('organization_id',org.id),
+  db.from('square_connections').select('billing_entity_id,status,locations,last_error').eq('organization_id',org.id),
+  db.from('square_location_assignments').select('location_id,billing_entity_id,square_location_id').eq('organization_id',org.id),
+  db.from('location_billing_entities').select('location_id,billing_entity_id').eq('organization_id',org.id),
+ ]);
+ const entities=checked(er),stripeConnections=checked(sr),squareConnections=checked(qr),assignments=checked(ar),links=checked(lr);
+ const entity=entities.find(e=>e.id===query.billing_entity)||entities[0];
+ const base=`/${locale}/app/o/${org.slug}`;
+ const preference=(provider:TuitionProvider)=>entity&&<ActionForm action={billingAction} locale={locale}
+  label={entity.preferred_tuition_provider===provider?tr(locale,'Opción guardada','Saved preference','Opção guardada'):tr(locale,'Usar para nuevas cuotas','Use for new memberships','Usar para novas quotas')}
+  disabled={!writable||entity.preferred_tuition_provider===provider}>
+  <input type="hidden" name="locale" value={locale}/><input type="hidden" name="operation" value="tuition-preference"/>
+  <input type="hidden" name="entity_id" value={entity.id}/><input type="hidden" name="provider" value={provider}/>
+ </ActionForm>;
+ const stripe=stripeConnections.find(c=>c.billing_entity_id===entity?.id),square=squareConnections.find(c=>c.billing_entity_id===entity?.id);
+ const stripeEnabled=stripeConfigured(),squareEnabled=squareConfigured();
+ const squareCountry=Boolean(entity&&['ES','IE'].includes(entity.country));
+ const squareConnected=square?.status==='connected'&&!square.last_error;
+ const entityLocations=locations.filter(l=>links.some(link=>link.location_id===l.id&&link.billing_entity_id===entity?.id));
+ const mapped=entityLocations.filter(l=>assignments.some(a=>a.location_id===l.id&&a.billing_entity_id===entity?.id));
+ const squareReady=squareEnabled&&squareConnected&&mapped.length>0;
+ const stripeReady=stripeEnabled&&stripe?.charges_enabled&&stripe.details_submitted;
+ const available=(square?.locations||[]) as {id:string;name:string}[];
+ const country=entity?new Intl.DisplayNames([locale],{type:'region'}).of(entity.country):'';
+ const unassigned=locations.filter(l=>!links.some(link=>link.location_id===l.id));
+ return <section className="tuition-settings app-section" id="collection-settings" aria-labelledby="collection-title">
+  <div className="section-toolbar"><h2 id="collection-title">{tr(locale,'Cómo cobras a tus alumnos','How you collect student fees','Como cobra aos seus alunos')}</h2><Settings2 size={20} aria-hidden/></div>
+  <p className="tuition-intro">{tr(locale,'Conecta la cuenta del titular y elige cómo cobrar las nuevas cuotas.','Connect the recipient’s account and choose how to collect new memberships.','Ligue a conta do titular e escolha como cobrar as novas quotas.')}</p>
+  <p className="tuition-test-note">{tr(locale,'Conexiones en modo de prueba. No se realizan cargos reales.','Connections are in test mode. No real charges are made.','Ligações em modo de teste. Não são efetuadas cobranças reais.')}</p>
+  {query.square==='error'&&<p className="form-message error" role="alert">{tr(locale,'Square no se ha conectado. Comprueba que la cuenta de prueba pertenece al país del titular y vuelve a intentarlo.','Square was not connected. Check that the test account matches the recipient’s country and try again.','O Square não foi ligado. Verifique se a conta de teste pertence ao país do titular e tente novamente.')}</p>}
+  {query.square==='connected'&&<p className="form-message success" role="status">{tr(locale,'Square conectado. Revisa las sedes y guarda tu preferencia.','Square connected. Check the locations and save your preference.','Square ligado. Verifique os locais e guarde a sua preferência.')}</p>}
+  {!entity?<div className="tuition-empty"><Landmark size={28} aria-hidden/><h3>{tr(locale,'¿Quién recibe el dinero?','Who receives the money?','Quem recebe o dinheiro?')}</h3><p>{tr(locale,'Añade el titular de los cobros de una sede para conectar su cuenta.','Add a location’s payment recipient to connect their account.','Adicione o titular dos recebimentos de um local para ligar a sua conta.')}</p><a className="button button-blue" href="#billing-entities">{tr(locale,'Añadir titular de cobros','Add payment recipient','Adicionar titular dos recebimentos')}</a></div>:<>
+   {entities.length>1&&<form className="filter-form tuition-entity-picker"><input type="hidden" name="setup" value="collections"/><label>{tr(locale,'Titular de los cobros','Payment recipient','Titular dos recebimentos')}<select name="billing_entity" defaultValue={entity.id}>{entities.map(e=><option key={e.id} value={e.id}>{e.name}</option>)}</select></label><button className="button button-outline">{tr(locale,'Ver opciones','View options','Ver opções')}</button></form>}
+   <div className="tuition-recipient"><Landmark size={22} aria-hidden/><div><h3>{entity.name}</h3><p>{country} / EUR</p><p>{entityLocations.map(l=>l.name).join(', ')}</p></div></div>
+   <div className="tuition-provider-grid">
+    <section className="tuition-provider" aria-labelledby="stripe-title" data-preferred={entity.preferred_tuition_provider==='stripe'}>
+     <div className="tuition-provider-heading"><h3 id="stripe-title">Stripe</h3><span className={`status-pill ${stripeReady?'good':''}`}>{stripeReady?tr(locale,'Conectado','Connected','Ligado'):stripe?tr(locale,'Revisar conexión','Check connection','Verificar ligação'):tr(locale,'Sin conectar','Not connected','Por ligar')}</span></div>
+     <p>{tr(locale,'Mensualidades con tarjeta. El pagador completa el alta en Stripe.','Monthly card payments. The payer completes checkout on Stripe.','Mensalidades com cartão. O pagador conclui a adesão no Stripe.')}</p>
+     {entity.preferred_tuition_provider==='stripe'&&<p className="tuition-selected"><CheckCircle2 size={16} aria-hidden/>{tr(locale,'Preferido para nuevas cuotas','Preferred for new memberships','Preferido para novas quotas')}</p>}
+     {!stripeEnabled?<p className="tuition-unavailable">{tr(locale,'La conexión Stripe para alumnos todavía no está habilitada en este entorno.','Student Stripe connections are not enabled in this environment yet.','A ligação Stripe para alunos ainda não está ativa neste ambiente.')}</p>:<>
+      {stripeReady?preference('stripe'):<ActionForm action={stripeAction} locale={locale} label={stripe?tr(locale,'Completar alta en Stripe','Complete Stripe setup','Concluir registo no Stripe'):tr(locale,'Configurar Stripe','Set up Stripe','Configurar Stripe')} disabled={!writable}>
+       <input type="hidden" name="locale" value={locale}/><input type="hidden" name="organization_id" value={org.id}/><input type="hidden" name="kind" value="connect"/><input type="hidden" name="target_id" value={entity.id}/><input type="hidden" name="request_id" value={crypto.randomUUID()}/>
+      </ActionForm>}
+     </>}
+    </section>
+    <section className="tuition-provider" aria-labelledby="square-title" data-preferred={entity.preferred_tuition_provider==='square'}>
+     <div className="tuition-provider-heading"><h3 id="square-title">Square</h3><span className={`status-pill ${squareReady?'good':''}`}>{squareReady?tr(locale,'Conectado','Connected','Ligado'):squareConnected?tr(locale,'Falta asignar sede','Assign a location','Falta associar local'):square?tr(locale,'Revisar conexión','Check connection','Verificar ligação'):tr(locale,'Sin conectar','Not connected','Por ligar')}</span></div>
+     <p>{tr(locale,'Mensualidades, meses sueltos y matrículas con tarjeta.','Card payments for monthly plans, single months and enrolment.','Mensalidades, meses avulsos e inscrições com cartão.')}</p>
+     {entity.preferred_tuition_provider==='square'&&<p className="tuition-selected"><CheckCircle2 size={16} aria-hidden/>{tr(locale,'Preferido para nuevas cuotas','Preferred for new memberships','Preferido para novas quotas')}</p>}
+     {!squareCountry?<p className="tuition-unavailable">{tr(locale,'Square no está habilitado en gymindex para este país. Las pruebas actuales cubren España e Irlanda.','Square is not enabled in gymindex for this country. Current tests cover Spain and Ireland.','O Square não está ativo no gymindex para este país. Os testes atuais abrangem Espanha e Irlanda.')}</p>:!squareEnabled?<p className="tuition-unavailable">{tr(locale,'La conexión Square todavía no está habilitada en este entorno.','Square connections are not enabled in this environment yet.','A ligação Square ainda não está ativa neste ambiente.')}</p>:<>
+      {squareReady?preference('square'):!squareConnected&&writable&&<SquareConnect locale={locale} entity={entity.id} connected={Boolean(square)}/>}
+      {square?.last_error&&<p role="alert" className="tuition-unavailable">{tr(locale,'Hay que verificar la conexión. Tus cuotas y pagos se conservan.','The connection needs verification. Your memberships and payments are preserved.','É necessário verificar a ligação. As quotas e os pagamentos estão preservados.')}</p>}
+     </>}
+    </section>
+   </div>
+   {squareEnabled&&squareConnected&&<details className="app-details tuition-location-mapping" open={mapped.length<entityLocations.length}>
+    <summary>{tr(locale,'Sedes vinculadas a Square','Locations linked to Square','Locais associados ao Square')} ({mapped.length}/{entityLocations.length})</summary>
+    <p className="field-hint">{tr(locale,'Relaciona cada sede con su local en Square para que los cobros lleguen al lugar correcto.','Match each location to its Square location so payments go to the right place.','Associe cada local ao respetivo local no Square para encaminhar os pagamentos corretamente.')}</p>
+    {entityLocations.map(location=><ActionForm key={location.id+(assignments.find(a=>a.location_id===location.id)?.square_location_id||'')} action={squareAction} locale={locale} label={tr(locale,'Guardar sede','Save location','Guardar local')} disabled={!writable}>
+     <input type="hidden" name="locale" value={locale}/><input type="hidden" name="operation" value="assign"/><input type="hidden" name="location_id" value={location.id}/>
+     <label>{location.name}<select name="square_location" required defaultValue={assignments.find(a=>a.location_id===location.id)?.square_location_id||''}><option value="" disabled>{tr(locale,'Selecciona el local de Square','Select the Square location','Selecione o local Square')}</option>{available.map(l=><option key={l.id} value={l.id}>{l.name}</option>)}</select></label>
+    </ActionForm>)}
+   </details>}
+   <div className="tuition-manual"><div><h3>{tr(locale,'Efectivo o transferencia','Cash or bank transfer','Dinheiro ou transferência')}</h3><p>{tr(locale,'Sin conectar una cuenta. Registra el pago cuando recibas el dinero.','No account connection required. Record payments when you receive the money.','Sem ligar uma conta. Registe o pagamento quando receber o dinheiro.')}</p></div>{preference('manual')}</div>
+   <p className="tuition-preservation"><CheckCircle2 size={18} aria-hidden/>{tr(locale,'Esta preferencia se aplica a nuevas cuotas. Los contratos, tarjetas y períodos pagados existentes mantienen su proveedor.','This preference applies to new memberships. Existing contracts, cards and paid periods keep their provider.','Esta preferência aplica-se a novas quotas. Os contratos, cartões e períodos pagos existentes mantêm o fornecedor.')}</p>
+   {square&&squareEnabled&&writable&&<details className="app-details"><summary>{tr(locale,'Gestionar conexión Square','Manage Square connection','Gerir ligação Square')}</summary><SquareConnect locale={locale} entity={entity.id} connected/>
+    <details className="app-details"><summary>{tr(locale,'Desconectar Square','Disconnect Square','Desligar Square')}</summary><p>{tr(locale,'Revoca el acceso de gymindex. Las suscripciones siguen en Square: desconectar no las cancela. Gestiona allí cualquier cobro pendiente.','Revoke gymindex access. Subscriptions remain in Square: disconnecting does not cancel them. Manage outstanding charges there.','Revoga o acesso do gymindex. As subscrições continuam no Square: desligar não as cancela. Gira lá as cobranças pendentes.')}</p><ActionForm action={squareAction} locale={locale} label={tr(locale,'Revocar acceso','Revoke access','Revogar acesso')}><input type="hidden" name="locale" value={locale}/><input type="hidden" name="operation" value="disconnect"/><input type="hidden" name="entity_id" value={entity.id}/></ActionForm></details>
+   </details>}
+  </>}
+  {unassigned.length>0&&<section className="app-editor" id="billing-entities"><h3>{tr(locale,'Sedes sin titular de cobros','Locations without a payment recipient','Locais sem titular dos recebimentos')}</h3><p className="field-hint">{tr(locale,'Indica la empresa o persona que recibe los pagos en cada sede.','Specify the business or person receiving payments at each location.','Indique a empresa ou pessoa que recebe os pagamentos em cada local.')}</p>
+   {unassigned.map(location=><details className="app-details" key={location.id} open={unassigned.length===1}><summary>{location.name}</summary>
+    {entities.length>0&&<ActionForm action={billingAction} locale={locale} label={tr(locale,'Usar este titular','Use this recipient','Usar este titular')} disabled={!writable}>
+     <ContextFields locale={locale} org={org.id} operation="assign-entity"/><input type="hidden" name="location_id" value={location.id}/>
+     <label>{tr(locale,'Usar un titular ya configurado','Use an existing recipient','Usar um titular já configurado')}<select name="entity_id" required defaultValue=""><option value="" disabled>{tr(locale,'Elige el titular','Choose the recipient','Escolha o titular')}</option>{entities.map(e=><option key={e.id} value={e.id}>{e.name} ({new Intl.DisplayNames([locale],{type:'region'}).of(e.country)})</option>)}</select></label>
+     <p className="field-hint">{tr(locale,'Elige esta opción si la misma persona o empresa recibe los pagos de ambas sedes. Compartirán conexión y preferencia de cobro.','Choose this when the same person or business receives payments for both locations. They will share the connection and collection preference.','Escolha esta opção se a mesma pessoa ou empresa recebe os pagamentos dos dois locais. Partilharão a ligação e a preferência de cobrança.')}</p>
+    </ActionForm>}
+    <details className="app-details" open={!entities.length}><summary>{tr(locale,'Crear otro titular','Create a new recipient','Criar outro titular')}</summary><ActionForm action={billingAction} locale={locale} label={tr(locale,'Guardar titular','Save recipient','Guardar titular')} disabled={!writable}>
+    <ContextFields locale={locale} org={org.id} operation="entity" id={crypto.randomUUID()}/><input type="hidden" name="location_id" value={location.id}/>
+    <label>{tr(locale,'Nombre del titular','Recipient name','Nome do titular')}<input name="name" minLength={2} maxLength={100} required/></label>
+    <label>{tr(locale,'País del titular','Recipient country','País do titular')}<select name="country" defaultValue={org.country}>{['ES','IE','PT','BR','GB','GE'].map(code=><option key={code} value={code}>{new Intl.DisplayNames([locale],{type:'region'}).of(code)}</option>)}</select></label>
+    <p className="field-hint">{tr(locale,'Las cuotas de esta versión se registran en EUR. La disponibilidad del cobro online depende del país y de la conexión.','Membership fees in this version use EUR. Online collection availability depends on country and connection.','As quotas desta versão são registadas em EUR. A cobrança online depende do país e da ligação.')}</p>
+   </ActionForm></details></details>)}
+  </section>}
+  <div className="tuition-saas-note"><CreditCard size={18} aria-hidden/><p>{tr(locale,'Tu suscripción a gymindex se gestiona por separado con Stripe.','Your gymindex subscription is managed separately with Stripe.','A sua subscrição do gymindex é gerida separadamente pelo Stripe.')} <Link href={`${base}/settings`}>{tr(locale,'Ver mi suscripción','View my subscription','Ver a minha subscrição')}</Link></p></div>
+ </section>;
+}

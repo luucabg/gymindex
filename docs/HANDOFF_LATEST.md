@@ -2,6 +2,45 @@
 
 Actualizado: 17 de octubre de 2026.
 
+## Entrega más reciente: elección de proveedor de cuotas
+
+Implementado en local, sobre `78c03d9`, sin push, despliegue ni cambios en la base alojada. La migración 41 se ha aplicado únicamente a `supabase_db_gymindex-local`. Stripe sigue gestionando la suscripción SaaS y sus contratos anteriores. Esta entrega no activa cobros reales ni amplía Square fuera del Sandbox local ES/IE.
+
+### Decisión e implementación
+
+La academia configura el proveedor por titular de los cobros, la persona o empresa que recibe el dinero, y ve sus sedes asociadas. El pagador no tiene que elegir entre Stripe y Square. La preferencia solo rellena formularios de nuevas cuotas; no cambia tarjetas, suscripciones, contratos ni períodos ya registrados.
+
+`Cuotas y cobros`, `Configurar cobros` abre una vista propia, sin recorrer el historial. Incluye selector de titular, estado de Stripe y Square, asignación de locales Square, opción de efectivo/transferencia, alta inicial del titular y separación de la suscripción a gymindex. Una sede nueva puede reutilizar el titular existente cuando cobra la misma persona o empresa, sin duplicar cuentas. El retorno de OAuth conserva el titular seleccionado. ES/EN/PT y diseño adaptable a móvil.
+
+Los formularios de alumno filtran por conexión, entorno y tipo de plan. Stripe solo se ofrece para mensualidades en la integración existente; Square admite mensualidad, mes suelto y matrícula. Si la preferencia deja de estar disponible se exige elegir otra, sin convertirla silenciosamente en efectivo. Los permisos se verifican en servidor y PostgreSQL: solo propietario/administrador puede guardar preferencias; personal con acceso a cobros recibe disponibilidad de su sede, sin identificadores externos ni credenciales.
+
+Se reutilizaron acciones, conexiones, formularios y componentes existentes. Referencias de interacción: [21st.dev, Connect Integration Cards](https://21st.dev/@olewandowski1/components/integrations-1) y [configuración de proveedores de Shopify](https://help.shopify.com/en/manual/payments/third-party-providers/configuring-providers). La búsqueda por CLI de 21st devolvió 401; se inspeccionó la referencia pública en navegador. No se instaló código ni se consumieron servicios de pago.
+
+### Verificación de esta entrega
+
+| Comando | Resultado |
+| --- | --- |
+| `npm run db:types` | Tipos generados con la migración 41. |
+| `npm test` | 31 aprobadas. Incluye disponibilidad por plan y ausencia de sustitución silenciosa. |
+| `npm run test:db` | 30 aprobadas. Incluye aislamiento por equipo/sede, permisos, proveedor sin conexión y conservación de contratos/cuotas. |
+| `node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.tuition.config.ts` | 4 aprobadas en 33,6 s, Chrome y WebKit con iPhone emulado. |
+| `npm run typecheck` y `npm run lint` | Correctos después de los últimos cambios. |
+| `node scripts/local-v3.mjs build` | Compilación local correcta. |
+
+Navegador: entrada desde cobros, alta inicial de titular y reutilización en una segunda sede sin duplicarlo, preferencia persistente tras recargar, aislamiento entre titulares, Brasil sin conexión Square ofrecida, formulario de alumno, contratación manual persistente, idiomas y ausencia de desbordamiento. También se interactuó mediante Playwright CLI con el selector ES/IE en la cuenta sintética V4 y se inspeccionaron escritorio y móvil. No se concedieron nuevos accesos OAuth ni se hicieron cargos en esta entrega.
+
+La suite nueva usa Supabase Auth y PostgreSQL locales reales, con metadatos Square sintéticos y sin credenciales. No demuestra comunicación nueva con Square ni Stripe. Durante las primeras ejecuciones, esos metadatos generaron ocho intentos de consulta de disputas a vendedores inexistentes. Se cerraron únicamente esas conexiones sin credenciales y se retiraron sus eventos de prueba. La suite ahora hace esa limpieza en `finally`. Permanecen las conexiones Sandbox reales ES/IE, sin revocarlas. No quedan conexiones sintéticas activas ni eventos de esos vendedores. Los ocho trabajos Stripe pendientes del entorno se conservan; el proceso informa `provider_not_configured`, por lo que no se declara saludable la cola completa.
+
+Evidencias locales, excluidas de Git: `.local/tuition-e2e-final.log`, `.local/tuition-build-final.log`, `.local/tuition-types-final.log`, `.local/tuition-lint-final.log`; capturas `.local/evidence/tuition-desktop-final.png`, `tuition-mobile-viewport.png` y `tuition-settings-collection-*.png`. El detector de diseño devolvió 117 observaciones consultivas, sin incidencias no consultivas; no constituye una auditoría de accesibilidad completa.
+
+### Arranque y pendientes
+
+Con Docker activo: `node scripts/migrate-local.mjs`, si falta la migración local, y `node scripts/local-v3.mjs`. Abrir `http://127.0.0.1:3001`, entrar en una academia sintética y abrir `Cuotas y cobros`, `Configurar cobros`.
+
+Stripe Connect para alumnos no está habilitado ni validado con cuentas reales de Sandbox en este entorno. Para ofrecerlo operativamente falta configurar la cuenta independiente de gymindex y verificar alta, pago, eventos y baja con vendedores de prueba. No basta con habilitar una variable. Square sigue limitado intencionadamente a ES/IE y EUR; no se promete disponibilidad para Brasil, Georgia ni otras monedas. La elección local no modifica estas limitaciones.
+
+Pendientes también prueba física en iPhone/Android, aceptación con Felipe y los límites de V4 documentados debajo. No hace falta ninguna credencial para revisar esta interfaz local. Cualquier publicación, migración alojada o activación bancaria requiere autorización específica.
+
 ## Entrega vigente: Square V4 local, sin publicación
 
 Trabajo en `codex/square-v4`, desde 78b0db4. Implementados OAuth por entidad y sede, credenciales cifradas y renovación, enlace/QR individual, SDK de tarjeta, mensualidad, mes suelto, matrícula, eventos firmados y conciliación sobre la contabilidad V3. Stripe SaaS y contratos existentes conservados. Migraciones 27 a 40 aplicadas únicamente a `supabase_db_gymindex-local`; la base alojada permanece en 26. No se ha hecho push ni despliegue y no se han usado alumnos reales, claves del ZIP o Aimos.

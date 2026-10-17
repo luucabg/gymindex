@@ -21,7 +21,7 @@ export async function stripeAction(_:FormState,form:FormData):Promise<FormState>
   if(kind==='tuition_cancel')completed(await db.rpc('communicate_cancellation',{p_contract:target,p_id:op.id,p_kind:'end_of_period',p_reason:''}));
   const system=systemClient(),{stripe,platform}=await sandboxStripe();
   const organization=checked(await db.from('organizations').select('slug').eq('id',org).single());
-  const returnUrl=`${appOrigin()}/${locale}/app/o/${organization.slug}/${kind==='saas_checkout'?'settings':'payments'}`;
+  const returnUrl=`${appOrigin()}/${locale}/app/o/${organization.slug}/${kind==='saas_checkout'?'settings':'payments'}${kind==='connect'?`?setup=collections&billing_entity=${encodeURIComponent(target)}`:''}`;
   const request=op.request as {interval:'month'|'year';seats:number;account_id?:string;amount?:number;reason?:string;payment_intent?:string};
   if(op.status==='completed'&&op.external_id&&['saas_checkout','tuition_checkout'].includes(kind)){
    const session=await stripe.checkout.sessions.retrieve(op.external_id,{},kind==='tuition_checkout'?{stripeAccount:request.account_id}:{});

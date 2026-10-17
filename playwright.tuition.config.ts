@@ -1,0 +1,3 @@
+import {defineConfig,devices} from '@playwright/test';
+if(process.env.NEXT_PUBLIC_SUPABASE_URL!=='http://127.0.0.1:54321'||process.env.APP_ENV!=='development'||process.env.APP_URL!=='http://127.0.0.1:3001')throw new Error('Tuition tests require the isolated local runner.');
+export default defineConfig({testDir:'./tests/integration',testMatch:'tuition-settings.spec.ts',workers:1,timeout:120000,expect:{timeout:15000},reporter:'list',outputDir:'.local/tuition-test-results',use:{baseURL:'http://127.0.0.1:3001',trace:'off',video:'off',screenshot:'off'},projects:[{name:'collection-desktop',use:{...devices['Desktop Chrome'],channel:'chrome'}},{name:'collection-mobile',use:{...devices['iPhone 13'],browserName:'webkit'}}]});
