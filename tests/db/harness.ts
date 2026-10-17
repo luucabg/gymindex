@@ -4,7 +4,7 @@ import { readFile,readdir } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 
 // This is PostgreSQL policy testing, not a substitute for Supabase Auth integration.
-export async function database() {
+export async function database(through?:string) {
  const db=new PGlite({extensions:{pgcrypto}});
  await db.exec(`create role anon; create role authenticated; create role service_role bypassrls;
  create schema auth; create schema extensions;
@@ -14,7 +14,7 @@ export async function database() {
  create function auth.uid() returns uuid language sql stable as $$select (auth.jwt()->>'sub')::uuid$$;
  grant usage on schema public,auth to authenticated,anon;
  grant execute on all functions in schema auth to authenticated,anon;`);
- for(const file of (await readdir("supabase/migrations")).filter(f=>f.endsWith(".sql")).sort()) await db.exec(await readFile(`supabase/migrations/${file}`,"utf8"));
+ for(const file of (await readdir("supabase/migrations")).filter(f=>f.endsWith(".sql")&&(!through||f.split('_')[0]<=through)).sort()) await db.exec(await readFile(`supabase/migrations/${file}`,"utf8"));
  return db;
 }
 export async function identity(db:PGlite,email:string,verified=true){

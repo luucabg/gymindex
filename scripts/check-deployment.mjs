@@ -15,7 +15,8 @@ export function deploymentErrors(env){
  if(env.MAIL_PROVIDER==='local')errors.push('Local mail delivery is unavailable on Vercel.');
  if(env.MAIL_PROVIDER==='resend'&&['RESEND_API_KEY','SUPABASE_SECRET_KEY','CRON_SECRET'].some(key=>!env[key]))errors.push('Transactional mail configuration is incomplete.');
  if(env.MAIL_PROVIDER==='resend'&&env.APP_ENV!=='production'&&!env.MAIL_ALLOWED_RECIPIENTS)errors.push('Non-production mail requires an explicit recipient allowlist.');
- if(env.PAYMENTS_PROVIDER!=='disabled'||env.FACIAL_RECOGNITION_ENABLED!=='false')errors.push('Payments and facial recognition must stay disabled for this release.');
+ if(env.PAYMENTS_PROVIDER!=='disabled'||['SAAS_PAYMENTS_PROVIDER','TUITION_PAYMENTS_PROVIDER'].some(key=>env[key]&&env[key]!=='disabled')||env.FACIAL_RECOGNITION_ENABLED!=='false')errors.push('Payments and facial recognition must stay disabled for this release.');
+ if(['SQUARE_APPLICATION_SECRET','SQUARE_ENCRYPTION_KEY','SQUARE_WEBHOOK_SIGNATURE_KEY'].some(key=>env[key]))errors.push('Local Square Sandbox credentials must not be deployed.');
  if(env.SUPABASE_DB_PASSWORD||env.SUPABASE_ACCESS_TOKEN)errors.push('Database and CLI credentials must not be deployed.');
  return errors;
 }
