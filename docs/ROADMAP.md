@@ -1,15 +1,17 @@
 # Roadmap vigente V2, cobros V3 y Square V4
 
-## Conexión Stripe independiente en curso
+## Stripe independiente comprobado en Sandbox
 
-Preparación local aislada y verificaciones de configuración completadas. Pendientes confirmación de la nueva cuenta gymindex, Sandbox gymindex-dev, clave exclusiva y recorrido de pago real de pruebas. No activar live ni reutilizar Aimos. El asistente preparado requiere que el titular complete la apertura; ver el último HANDOFF_LATEST. No marcar esta integración como comprobada por las pruebas sintéticas anteriores.
+Cuenta gymindex y Sandbox gymindex-dev verificados. Precios, portal, Checkout mensual/anual, ampliación, SCA, reintentos, factura anulada, renovación impagada y recuperada y baja comprobados con Stripe Sandbox real, usuarios sintéticos y Supabase local. Retorno de pago corregido y verificado. Ver HANDOFF_LATEST para separar pruebas de navegador, API, reloj de Stripe y dobles locales.
+
+Siguiente hito comercial: titular completa verificación de actividad y banco de gymindex. Después, autorización específica live, implementación y revisión de configuración comercial separada, productos/precios live, impuestos y datos de factura, webhook HTTPS persistente y compra autorizada. No basta sustituir una clave: los controles actuales bloquean live. No se necesita otro paso humano para seguir probando el Sandbox local. Aimos permanece fuera de alcance.
 
 
 ## Contratación y acceso, 17 de octubre de 2026
 
 Implementados y verificados localmente los seis puntos de la revisión, con registro previo al pago como decisión de producto. Checkout persistente, ampliación de la suscripción existente, prioridad de correo, cambio de email y botones de alta. 34 unitarias, 46 pruebas de base y recorridos de interfaz aprobados; ver HANDOFF_LATEST para distinguir proveedor simulado, Auth real y pruebas omitidas. Publicado c454a64 en gymindex.app, Vercel READY. Migraciones 46 a 51 alojadas tras copia y comparación de trece tablas.
 
-Siguiente hito: comprobar Checkout y ampliación con Stripe Sandbox dedicado, incluida autenticación de tarjeta y factura caducada, antes de plantear activación comercial. Se mantienen pendientes el motor facial y los teléfonos físicos.
+El hito de Checkout y ampliación con Stripe Sandbox, autenticación de tarjeta y factura anulada ya está comprobado en la entrega posterior de este documento. Se mantienen pendientes la activación comercial, el motor facial y los teléfonos físicos.
 
 ## Prioridades de la revisión general, 17 de octubre de 2026
 

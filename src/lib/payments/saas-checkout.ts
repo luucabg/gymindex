@@ -22,7 +22,7 @@ export async function saasCheckout(db:SupabaseClient<Database>,system:SupabaseCl
   else{
    const prices=await saasPrices(stripe,request.interval);
    const returnUrl=`${origin}/${organization.data.locale}/app/o/${organization.data.slug}/settings`;
-   session=await stripe.checkout.sessions.create({mode:'subscription',customer,allowed_payment_method_types:['card'],line_items:[{price:prices.base,quantity:1},...(request.seats>1?[{price:prices.additional,quantity:request.seats-1}]:[])],subscription_data:{metadata:{gymindex_operation:op.id}},metadata:{gymindex_operation:op.id},success_url:returnUrl,cancel_url:returnUrl},{idempotencyKey:`gymindex-checkout-${op.id}`});
+   session=await stripe.checkout.sessions.create({mode:'subscription',customer,allowed_payment_method_types:['card'],line_items:[{price:prices.base,quantity:1},...(request.seats>1?[{price:prices.additional,quantity:request.seats-1}]:[])],subscription_data:{metadata:{gymindex_operation:op.id}},metadata:{gymindex_operation:op.id},success_url:returnUrl+'?checkout=returned',cancel_url:returnUrl},{idempotencyKey:`gymindex-checkout-${op.id}`});
    if(session.livemode||session.metadata?.gymindex_operation!==op.id)throw new Error('invalid_session');
    if((await system.rpc('complete_billing_operation',{p_id:op.id,p_external:session.id,p_url:session.url})).error)throw new Error('operation_conflict');
   }

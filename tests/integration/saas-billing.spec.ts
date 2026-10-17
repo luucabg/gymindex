@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import type Stripe from 'stripe';
-import {academy,maintenance} from './fixtures';
+import {academy,maintenance,login} from './fixtures';
 import {saasCheckout} from '../../src/lib/payments/saas-checkout';
 
 test('Synthetic Stripe with real Auth/DB: parallel checkout retries, period replacement, 23h30 and a completed-payment race',async()=>{
@@ -19,4 +19,19 @@ test('Synthetic Stripe with real Auth/DB: parallel checkout retries, period repl
  expect(await start('year')).toBe(annual);expect(creations).toBe(2);
  [...sessions.values()].find(s=>s.status==='open')!.status='complete';
  await expect(start('month')).rejects.toThrow('confirmation_pending');expect(creations).toBe(2);
+});
+
+test('Checkout return does not grant access, bounds its wait and refreshes confirmed server state',async({page})=>{
+ const owner=await academy();await page.clock.install();await login(page,owner,owner.base+'/settings?checkout=returned');
+ await expect(page.getByRole('status')).toContainText('Estamos confirmando tu suscripción');
+ await expect(page.getByRole('button',{name:'Abrir contratación de prueba'})).toHaveCount(0);
+ expect((await owner.db.from('saas_accounts').select('status').eq('organization_id',owner.org.id).single()).data?.status).toBe('trialing');
+ await page.clock.fastForward(121000);
+ await expect(page.getByRole('status')).toContainText('No repitas el pago');
+ // Synthetic settlement only. Real Stripe delivery is verified separately in Sandbox.
+ maintenance(`update public.saas_accounts set status='active',stripe_subscription_id='sub_return_${owner.id.replaceAll('-','')}',seat_limit=1 where organization_id='${owner.org.id}';`);
+ await page.getByRole('button',{name:'Comprobar estado',exact:true}).click();
+ await expect(page.getByText('Sedes contratadas: 1',{exact:true})).toBeVisible();
+ await expect.poll(()=>new URL(page.url()).searchParams.has('checkout')).toBe(false);
+ await expect(page.getByRole('button',{name:'Gestionar suscripción y facturas'})).toBeVisible();
 });

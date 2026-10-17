@@ -1,8 +1,10 @@
 # Estado actual de gymindex
 
-## Conexión Stripe en curso, 17 de octubre de 2026
+## Stripe Sandbox conectado y comprobado, 17 de octubre de 2026
 
-Preparada la creación de una cuenta separada gymindex en España; creación y Sandbox todavía sin confirmar. El formulario del navegador no permaneció abierto y el titular no pudo completar el clic final. Autorización recibida, pero apertura pendiente de intervención humana. Aimos no se ha modificado. Aislamiento local de credenciales y aprovisionamiento dedicado implementados, con dos pruebas dirigidas aprobadas. No se han ejecutado pagos ni webhooks de Stripe Sandbox. Detalles y pasos de reanudación en HANDOFF_LATEST.
+Cuenta gymindex creada por el titular y verificada en España. Sandbox independiente gymindex-dev, con clave dedicada autorizada, cuatro precios y portal configurados. Contratación mensual y anual, rechazo y recuperación, ampliación con 3D Secure, reintentos sin duplicados, factura anulada, renovación fallida y recuperada y baja al vencer el periodo comprobados contra la API real de Sandbox y Supabase local. Webhooks reales entregados por Stripe CLI con firma y procesados por la cola. Aimos intacto; sin live, banco, claves en Git, configuración alojada ni despliegue en esta entrega.
+
+Corregida la vuelta de Checkout: espera acotada con actualización automática y comprobación manual si tarda; la URL nunca concede acceso. La ampliación confirma el resultado cuando la base ya lo ha conciliado. Tres pruebas unitarias dirigidas y dos de integración con Auth/DB reales aprobadas; los dobles y el reloj simulado se distinguen en HANDOFF_LATEST. Compilación, TypeScript, ESLint dirigido y diff comprobados. Sigue pendiente activar cobros comerciales de gymindex con verificación del titular, actividad, banco y autorización live; la aplicación sigue bloqueando claves live deliberadamente.
 
 
 ## Correcciones implementadas, 17 de octubre de 2026

@@ -39,6 +39,8 @@ export async function changeSaasSeats(_:SaasChangeState,form:FormData):Promise<S
     if(result.url)return{invoiceUrl:result.url,success:tr(locale,'Completa el pago seguro para activar las sedes adicionales. Tu suscripción actual se conserva.','Complete secure payment to activate the additional locations. Your current subscription stays in place.','Conclua o pagamento seguro para ativar os locais adicionais. A subscrição atual mantém-se.')};
    }
    revalidatePath(`/${locale}/app`,'layout');
+   const account=checked(await db.from('saas_accounts').select('status,seat_limit').eq('organization_id',org).single());
+   if(account.status==='active'&&account.seat_limit>=change.target_seats)return{success:tr(locale,'Ampliación confirmada. Las nuevas sedes ya están disponibles.','Expansion confirmed. The additional locations are now available.','Ampliação confirmada. Os novos locais já estão disponíveis.')};
    return{success:tr(locale,'Ampliación enviada. Las sedes estarán disponibles al confirmarse el pago. Actualiza la página para comprobarlo.','Expansion submitted. Locations become available once payment is confirmed. Refresh this page to check.','Ampliação enviada. Os locais ficam disponíveis após a confirmação do pagamento. Atualize a página para verificar.')};
   }
   const seats=Number(form.get('seats'));if(!Number.isInteger(seats))throw new Error('invalid_seats');

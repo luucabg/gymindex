@@ -2,6 +2,54 @@
 
 Actualizado: 17 de octubre de 2026.
 
+## Stripe independiente conectado y verificado en Sandbox, 17 de octubre de 2026
+
+Esta sección sustituye el bloqueo de apertura descrito en la entrega anterior. El titular creó la cuenta gymindex y autorizó expresamente guardar y usar su clave Sandbox local. Cuenta de negocio española `acct_1URcU0L1q22tuLIq`; Sandbox separado gymindex-dev `acct_1URcU7LTwBWJk28b`. No se copiaron ajustes de Aimos ni se operó sobre su cuenta. No se activaron pagos reales, datos bancarios, configuración de Vercel o base alojada.
+
+### Configuración comprobada
+
+- `.env.stripe.local` contiene exclusivamente configuración de pruebas de gymindex y queda ignorado. Se comprobó por API la identidad antes de operar. No se imprimieron claves ni se incluyeron en capturas.
+- `npm run setup:stripe` ejecutado dos veces, reutilizando cuatro precios EUR: 49/29 mensuales y 490/290 anuales. Portal con facturas, actualización del método y baja al final del periodo.
+- Stripe CLI 1.54.0 oficial, digest SHA256 comprobado. Escucha local con clave en variable de entorno, registros redactados y forwarding a `http://127.0.0.1:3001/api/stripe/webhook`. Eventos reales firmados, respuesta 200 y persistencia/conciliación local comprobadas. No se creó un endpoint público ni un túnel.
+- API Stripe fijada en `2026-09-30.endive`, SDK 23.0.0. Supabase exclusivamente `127.0.0.1:54321`; servidor compilado en puerto 3001. Usar `node scripts/local-v3.mjs start`, que carga `.next-build-v3`; ejecutar `script next start` usaría el directorio antiguo `.next-v3`.
+
+### Recorridos ejecutados contra Stripe Sandbox real
+
+1. Checkout mensual desde Configuración y tarjeta 4242: factura de 49 EUR, una suscripción, activación por webhook. Ampliación desde la interfaz a dos sedes: presupuesto de 29 EUR, factura pagada y misma suscripción a 78 EUR/mes. Portal muestra las dos facturas.
+2. Baja desde el portal: `cancel_at` al 17 de noviembre y acceso activo hasta ese periodo. Stripe usa `cancel_at` aunque `cancel_at_period_end` pueda ser falso; no inferir ausencia de baja solo a partir del segundo campo.
+3. Tres llamadas concurrentes al código de contratación con Auth y base reales reutilizan un único Checkout anual. Dos sedes cuestan 780 EUR. Tarjeta sin fondos rechazada en el navegador; cambiar a 4242 permite pagar el mismo checkout, con una sola suscripción.
+4. Ampliación anual a tres sedes preparada mediante las funciones de aplicación contra la API real. La tarjeta 3220 exige 3D Secure: factura pendiente de 290 EUR, reintento reutiliza esa factura, capacidad permanece en dos. Desafío completado en la página alojada de Stripe; factura pagada y capacidad tres tras conciliación.
+5. Otra ampliación a cuatro sedes genera factura pendiente. Se anula esa factura de Sandbox por API para reproducir la recuperación: la operación expira, un nuevo presupuesto es posible y se conservan tres sedes. Esta prueba comprueba anulación, no una espera de 23 horas reales.
+6. Suscripción sintética separada creada por API con Test Clock de Stripe. Avance simulado hasta renovación, tarjeta que rechaza después de vincularla, factura abierta y gymindex `past_due`. Pago de esa misma factura con otra tarjeta, estado `active`. Baja al final del periodo y avance de reloj, estado `cancelled` también en gymindex. Son objetos/API/webhooks reales de Sandbox con tiempo simulado; no un mes transcurrido ni una compra real.
+7. Reenvío local firmado de un evento auténtico: dos respuestas 200 y una única fila persistida. Firma incorrecta y sobre sintético marcado `livemode` rechazados con 400. La entrega normal sí llegó desde Stripe CLI, sin insertar manualmente los eventos de pago.
+8. Tras corregir el retorno de Checkout se repitió un alta mensual nueva desde el navegador. La pantalla llegó a suscripción activa sin recarga manual. Se repitió la ampliación a dos sedes y apareció «Ampliación confirmada» con la capacidad aplicada; API confirma un Checkout, una suscripción y facturas pagadas de 49 y 29 EUR. La contratación sigue requiriendo cuenta previa con correo verificado y contraseña elegida por el usuario; no se envían contraseñas temporales.
+
+### Cambios y verificaciones locales
+
+La URL de éxito abre una espera explícita, consulta el estado del servidor cada cinco segundos solo con la pestaña visible y para a los dos minutos. Si tarda, ofrece comprobación manual e indica que no se repita el pago. Solo el estado de base confirmado habilita las acciones; el marcador de URL se elimina después. La ampliación muestra confirmación cuando la capacidad ya está aplicada, en lugar de pedir una recarga innecesaria. ES/EN/PT conservados.
+
+Comandos ejecutados:
+
+```text
+npm run setup:stripe
+node --test tests/local-services.test.ts tests/stripe.test.ts tests/saas-change.test.ts
+node scripts/local-v3.mjs build
+npx tsc --noEmit
+npx eslint src/components/private/saas-checkout-return.tsx src/components/private/stripe-controls.tsx src/modules/billing/saas-actions.ts src/lib/payments/saas-checkout.ts tests/integration/saas-billing.spec.ts
+node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test tests/integration/saas-billing.spec.ts --config=.local/review.playwright.config.ts --project=review-private
+git diff --check
+```
+
+Resultados: tres unitarias dirigidas, dos pruebas Playwright aprobadas, compilación, tipos y ESLint sin errores. Las unitarias usan dobles explícitos. La prueba nueva de retorno usa Auth/DB reales y una liquidación sintética en la base para comprobar espera, expiración y actualización; no se cuenta como pago de Stripe. Primer intento falló por instalar el reloj de Playwright después de crear los temporizadores; corregido instalándolo antes de abrir la página y repetido con éxito. Las pruebas reales de proveedor de esta sección se realizaron aparte en navegador y API.
+
+Evidencias y utilidades locales ignoradas: `.local/stripe-results.json`, `.local/stripe-listener.log`, `.local/stripe-build.log`, `.local/stripe-browser.log`, `.local/qa/stripe-sandbox-created.png`, `.local/qa/stripe-cancellation-sandbox.png`, `.local/qa/stripe-declined-sandbox.png`, `.local/qa/stripe-sca-paid.png` y `.local/qa/stripe-return-active.png`. `.local/stripe-check.mjs`, `.local/stripe-clock.mjs`, `.local/stripe-sca.mjs` y `.local/stripe-final-check.mjs` verifican la cuenta y el host local antes de operar. Los fixtures y enlaces privados permanecen en `.local`.
+
+### Pendiente y límites
+
+No falta intervención del titular para el Sandbox. La activación comercial requiere que complete los datos veraces de titular, actividad y banco en gymindex y autorice live. Después hay que preparar la configuración comercial, precios y portal de producción, datos fiscales y webhook HTTPS estable; la aplicación actual rechaza live deliberadamente. No se ha comprobado recepción de dinero real, Apple Pay físico, Stripe Connect de academias ni correos externos de Stripe. Los alumnos siguen usando la integración independiente existente.
+
+El entorno local tenía 70 trabajos sintéticos antiguos de Stripe. Su fecha `available_at` se guardó en `.local/stripe-queue-backup.json` y se aplazó durante la prueba para evitar consultar identificadores ficticios a Stripe. No confundir esos fixtures con incidencias del proveedor real. Al terminar se detuvieron el listener y el servidor temporal y se restauraron y verificaron las 70 fechas originales mediante `.local/restore-stripe-queue.mjs`. Para reanudar, aislar primero los trabajos sintéticos, arrancar `.local/listen-stripe.mjs` y después `node scripts/local-v3.mjs start`. No ejecutar las utilidades de prueba contra una base alojada. Cambios de esta entrega conservados en commits locales, sin push ni despliegue.
+
 ## Stripe independiente: preparación y paso humano pendiente, 17 de octubre de 2026
 
 El propietario solicita crear la cuenta independiente gymindex y su Sandbox, sin intervenir en Aimos. En el navegador se verificó la sesión autorizada y se preparó el asistente mediante Crear cuenta, Crear una cuenta separada, nombre gymindex y país España. No se ha confirmado la creación: el titular no veía el botón final y el formulario dejó de estar abierto en comprobaciones posteriores. No declarar cuenta ni Sandbox existentes hasta verificarlos. La autorización está dada; el último clic requiere intervención del titular por la política del navegador sobre apertura de cuentas de pagos. No se modificó Aimos ni se activaron cobros reales.
