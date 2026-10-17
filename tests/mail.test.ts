@@ -4,6 +4,7 @@ import {mkdtemp,rm,readdir} from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {deliverMail,escapeHtml,invitationTemplate,mailConfig,recipientAllowed} from '../src/lib/mail/delivery.ts';
+import {billingTemplate} from '../src/lib/mail/template.ts';
 test('Local mail sink deduplicates and refuses non-fixture recipients',async()=>{
  const directory=await mkdtemp(path.join(os.tmpdir(),'gymindex-mail-'));
  try{
@@ -15,6 +16,18 @@ test('Local mail sink deduplicates and refuses non-fixture recipients',async()=>
   assert.equal(invitationTemplate('pt','https://example.test/?x="').subject,'Convite para o gymindex');
   assert.ok(invitationTemplate('en','https://example.test/?x="').html.includes('&quot;'));
  }finally{const target=path.resolve(directory);assert.equal(path.dirname(target),path.resolve(os.tmpdir()));assert.ok(path.basename(target).startsWith('gymindex-mail-'));await rm(target,{recursive:true});}
+});
+
+test('Payer emails do not link to an empty payment page without the private capability',()=>{
+ for(const locale of ['es','en','pt']){
+  for(const template of ['payer_code','cancellation_receipt']){
+   const rendered=billingTemplate(template,{locale,code:'123456',academy:'Academia ficticia',received_at:'2026-10-18T00:00:00Z',effective_on:'2026-11-18',notice_id:'synthetic'},'https://staging.gymindex.app');
+   assert.ok(!rendered.html.includes('href="https://staging.gymindex.app/'+locale+'/pay"'));
+   assert.ok(rendered.html.includes('/images/email-logo.png'));
+  }
+  const digest=billingTemplate('billing_digest',{locale},'https://staging.gymindex.app');
+  assert.ok(digest.html.includes(`href="https://staging.gymindex.app/${locale}/app"`));
+ }
 });
 
 test('Hosted mail fails closed without an allowlist and sends branded idempotent requests',async()=>{
