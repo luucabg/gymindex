@@ -1,5 +1,13 @@
 # Estado actual de gymindex
 
+## Fotos y documentos de consentimiento, 17 de octubre de 2026
+
+Implementados cámara web con confirmación, caducidad de nuevas fotos a las 72 horas, eliminación anticipada sin borrar asistencia y consentimiento versionado por sede/alumno. Firma presencial con ratón o dedo, testigo, identidad minimizada, copia imprimible, retirada y purga. La firma no activa reconocimiento ni certifica cumplimiento legal.
+
+Migración 45 aplicada en local y base alojada tras backup; trece tablas existentes sin cambios de registros. Publicación y provisión del cron horario en preparación. Pasan 32 unitarias, 41 pruebas de base completas más siete casos dirigidos que incluyen dos nuevos, dos pruebas concurrentes con Auth local, cinco recorridos nuevos de navegador y cuatro de regresión de fotos de perfil. El caso de cámara sintética de Chrome no se ejecuta en WebKit; no hay prueba de cámara física. Lint, tipos y build correctos. Evidencias y comandos en la primera sección de HANDOFF_LATEST.
+
+Faltan condiciones revisadas por Felipe o su asesor, proveedor/motor real, referencias y borrado, evaluación y piloto, además de teléfonos físicos. AWS no se ha configurado. Los permisos se pueden recoger una vez preparada la política; el reconocimiento sigue desactivado. Ver `docs/BIOMETRIC_CONSENT.md`.
+
 Actualizado: 17 de octubre de 2026.
 
 ## Preparación del reconocimiento, 17 de octubre de 2026

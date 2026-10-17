@@ -1,5 +1,11 @@
 # Roadmap vigente V2, cobros V3 y Square V4
 
+## Fotos y consentimiento, 17 de octubre de 2026
+
+Implementado y verificado: captura web con confirmación, fotos nuevas de 72 horas, eliminación anticipada, política por sede, firma presencial, copia inmutable, renovación, retirada y caducidad. Migración 45 aplicada con copia previa; datos anteriores conservados. La publicación y el cron horario se comprobarán tras desplegar.
+
+Siguiente hito: revisión de condiciones concretas por el responsable, evaluación del tratamiento, proveedor autorizado, referencias faciales y su borrado, procesamiento y piloto. El consentimiento registrado no sustituye esos controles ni habilita automáticamente la función. Pendientes cámara y PDF en teléfonos físicos.
+
 ## Preparación facial, 17 de octubre de 2026
 
 Publicado `b3cb3e5` en gymindex.app. Vercel Ready y dominio comprobado tras la compilación alojada.

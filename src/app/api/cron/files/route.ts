@@ -11,7 +11,11 @@ export async function GET(request:Request){
  const supplied=Buffer.from(request.headers.get('authorization')||'');
  const expected=Buffer.from(`Bearer ${secret||''}`);
  if(!secret||secret.length<32||supplied.length!==expected.length||!timingSafeEqual(supplied,expected))return Response.json({error:'unauthorized'},{status:401,headers});
- if(process.env.OBJECT_STORAGE_PROVIDER!=='r2'||!storageConfigured())return Response.json({error:'storage_not_configured'},{status:503,headers});
- try{return Response.json(await cleanupExpiredFiles(systemClient(),storage()),{headers});}
+ try{
+  const db=systemClient();const purged=await db.rpc('purge_expired_biometric_consents');if(purged.error)throw new Error('consent_cleanup_failed');
+  if(process.env.OBJECT_STORAGE_PROVIDER!=='r2'||!storageConfigured())return Response.json({error:'storage_not_configured'},{status:503,headers});
+  return Response.json({...await cleanupExpiredFiles(db,storage()),consentsRemoved:purged.data},{headers});
+ }
  catch{return Response.json({error:'cleanup_failed'},{status:500,headers});}
 }
+export const POST=GET;

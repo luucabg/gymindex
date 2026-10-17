@@ -1,0 +1,99 @@
+import {test,expect} from '@playwright/test';
+import {randomUUID} from 'node:crypto';
+import {mkdirSync,writeFileSync} from 'node:fs';
+import sharp from 'sharp';
+import {academy,login} from './fixtures';
+const terms='Condiciones sintéticas para pruebas locales. El reconocimiento de asistencia es opcional, con registro manual sin perjuicio. Las fotos se conservan 72 horas. El proveedor y los datos de este documento son ficticios. No autoriza publicidad.';
+
+test('policy, witnessed signature, immutable copy, new version and withdrawal persist',async({page,browser},info)=>{
+ const owner=await academy(),student=randomUUID(),errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ expect((await owner.db.rpc('save_student',{p_org:owner.org.id,p_location:owner.location,p_id:student,p_name:'Alumno sintético',p_discipline:'Judo',p_grade:'Blanco',p_active:true})).error).toBeNull();
+ await login(page,owner,`${owner.base}/students/${student}`);
+ const consent=page.getByRole('region',{name:'Permiso de reconocimiento facial'});
+ await expect(consent).toContainText('Sin permiso firmado');await consent.getByRole('link',{name:'Preparar documento'}).click();
+ await page.locator('#consent-policies summary').click();
+ await page.getByLabel('Nombre legal del responsable',{exact:true}).fill('Responsable sintético');
+ await page.getByLabel('Dirección del responsable',{exact:true}).fill('Dirección sintética 10');
+ await page.getByLabel('Correo para privacidad y retirada del permiso',{exact:true}).fill('privacy@example.test');
+ await page.getByLabel('Condiciones revisadas para esta sede',{exact:true}).fill(terms);
+ await page.getByLabel('Conservar el justificante firmado durante (meses)',{exact:true}).fill('12');
+ await page.getByLabel('Confirmo que el responsable ha revisado',{exact:false}).check();
+ await page.getByRole('button',{name:'Guardar condiciones revisadas',exact:true}).click();
+ await expect(page.locator('#consent-policies')).toContainText('versión 1');
+ await page.goto(`${owner.base}/students/${student}`);await consent.getByText('Leer y firmar permiso',{exact:true}).click();
+ await page.getByLabel('Documento de identidad: últimos 4 caracteres',{exact:true}).fill('123A');
+ await page.getByLabel('Nombre del responsable que comprueba la identidad',{exact:true}).fill('Profesor sintético');
+ await expect(page.getByLabel('He comprobado la identidad',{exact:false})).not.toBeChecked();
+ await page.getByLabel('He comprobado la identidad',{exact:false}).check();
+ await page.getByLabel('Consiento expresamente el reconocimiento facial',{exact:false}).check();
+ // Blank signatures must be rejected while retaining the form values.
+ await page.getByRole('button',{name:'Firmar y guardar permiso',exact:true}).click();
+ await expect(consent.getByRole('alert')).toContainText('Dibuja la firma');
+ await expect(page.getByLabel('Documento de identidad: últimos 4 caracteres')).toHaveValue('123A');
+ const canvas=page.locator('.signature-field canvas');await canvas.scrollIntoViewIfNeeded();const box=(await canvas.boundingBox())!;
+ await page.mouse.move(box.x+20,box.y+35);await page.mouse.down();await page.mouse.move(box.x+90,box.y+65,{steps:10});await page.mouse.move(box.x+150,box.y+25,{steps:10});await page.mouse.up();
+ await page.getByRole('button',{name:'Firmar y guardar permiso',exact:true}).click();await expect(consent).toContainText('Firmado');
+ await page.reload();await expect(consent).toContainText('Firmado');
+ const saved=await owner.db.from('biometric_consents').select('*').eq('student_id',student).single();expect(saved.error).toBeNull();const record=saved.data!;
+ expect(record.record_hash).toHaveLength(64);expect(record.signature.length).toBeLessThan(22000);expect(record.identity_last4).toBe('123A');
+ await consent.getByRole('link',{name:/Ver documento/}).click();await expect(page.locator('.consent-document')).toContainText('Alumno sintético');
+ await expect(page.locator('.consent-signature')).toBeVisible();await expect(page.locator('.consent-document')).toContainText(record.record_hash);
+ expect((await page.request.get(page.url())).headers()['cache-control']).toContain('no-store');
+ await page.emulateMedia({media:'print'});await expect(page.locator('.app-sidebar')).toBeHidden();await expect(page.locator('.consent-print-actions')).toBeHidden();
+ mkdirSync('.local/qa',{recursive:true});await page.screenshot({path:`.local/qa/consent-document-${info.project.name}.png`,fullPage:true});await page.emulateMedia({media:'screen'});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ const outsider=await academy(),other=await browser.newContext({baseURL:new URL(page.url()).origin});
+ try{const otherPage=await other.newPage();await login(otherPage,outsider,outsider.base);await otherPage.goto(`${outsider.base}/consents/${record.id}`);await expect(otherPage.getByRole('heading',{name:'404',exact:true})).toBeVisible();await expect(otherPage.locator('.consent-document')).toHaveCount(0);expect((await outsider.db.from('biometric_consents').select('id').eq('id',record.id)).data).toEqual([]);}finally{await other.close();await outsider.db.auth.signOut();}
+ const second=await owner.db.rpc('publish_biometric_policy',{p_id:randomUUID(),p_location:owner.location,p_locale:'es',p_controller:'Otro responsable sintético',p_address:'Dirección sintética 10',p_email:'privacy@example.test',p_terms:terms+' Versión nueva.',p_months:6,p_reviewed:true});expect(second.error).toBeNull();
+ await page.reload();await expect(page.locator('.consent-document')).toContainText('Responsable sintético');await expect(page.locator('.consent-document')).not.toContainText('Otro responsable');
+ await page.goto(`${owner.base}/students/${student}`);await expect(consent).toContainText('Condiciones actualizadas');await consent.getByText('Retirar permiso',{exact:true}).click();
+ await consent.getByRole('button',{name:'Confirmar retirada'}).click();await expect(consent.locator('.status-pill')).toHaveText('Retirado');
+ await page.reload();await expect(consent.locator('.status-pill')).toHaveText('Retirado');
+ await consent.scrollIntoViewIfNeeded();await page.screenshot({path:`.local/qa/consent-card-${info.project.name}.png`});
+ expect(errors).toEqual([]);
+ if(info.project.name==='consent-desktop'){
+  // Ignored, synthetic account only, for a separate interactive CLI inspection.
+  writeFileSync('.local/consent-qa.json',JSON.stringify({email:owner.email,password:owner.password,base:owner.base,student,location:owner.location}),{mode:0o600});
+  await page.context().storageState({path:'.local/consent-qa-state.json'});
+ }
+ await owner.db.auth.signOut();
+});
+
+test('photo consent, gallery upload, 72h access and early deletion preserve attendance',async({page},info)=>{
+ const owner=await academy(),session=randomUUID(),student=randomUUID();
+ expect((await owner.db.rpc('save_student',{p_org:owner.org.id,p_location:owner.location,p_id:student,p_name:'Alumno sintético',p_discipline:'Judo',p_grade:'Blanco',p_active:true})).error).toBeNull();
+ expect((await owner.db.rpc('save_session',{p_org:owner.org.id,p_location:owner.location,p_id:session,p_title:'Clase sintética',p_discipline:'Judo',p_local_start:'2026-10-17T18:00',p_duration:60,p_status:'scheduled'})).error).toBeNull();
+ expect((await owner.db.rpc('record_attendance',{p_session:session,p_student:student,p_present:true})).error).toBeNull();
+ await page.addInitScript(()=>{Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:()=>Promise.reject(new DOMException('Denied for test','NotAllowedError'))});});
+ await login(page,owner,`${owner.base}/classes/${session}`);
+ const photos=page.locator('#class-photos');await photos.getByRole('button',{name:'Usar cámara',exact:true}).click();
+ await expect(page.getByRole('dialog')).toBeVisible();await expect(page.getByRole('dialog').getByRole('alert')).toContainText('No hemos podido abrir la cámara');
+ await expect(page.getByRole('button',{name:'Usar cámara del dispositivo',exact:true})).toBeVisible();await page.getByRole('button',{name:'Cerrar cámara'}).click();
+ const bytes=await sharp({create:{width:800,height:600,channels:3,background:'#2946cf'}}).jpeg().withMetadata().toBuffer();
+ await photos.getByLabel('Imagen privada',{exact:true}).setInputFiles({name:'synthetic-photo.jpg',mimeType:'image/jpeg',buffer:bytes});await expect(photos.locator('.photo-selection')).toBeVisible();
+ expect((await owner.db.from('stored_objects').select('id').eq('session_id',session)).data).toHaveLength(0);
+ await photos.getByRole('button',{name:'Subir imagen',exact:true}).click();await expect(photos.getByRole('status')).toContainText('Foto guardada');await expect(photos.locator('.private-photos img')).toBeVisible();
+ const file=(await owner.db.from('stored_objects').select('id,expires_at,created_at').eq('session_id',session).eq('status','ready').single()).data!;
+ const hours=(new Date(file.expires_at).getTime()-Date.now())/3600000;expect(hours).toBeGreaterThan(71.9);expect(hours).toBeLessThanOrEqual(72);
+ const response=await page.request.get(`/api/files/${file.id}`);expect(response.status()).toBe(200);expect(response.headers()['cache-control']).toContain('no-store');expect((await sharp(await response.body()).metadata()).exif).toBeUndefined();
+ mkdirSync('.local/qa',{recursive:true});await photos.scrollIntoViewIfNeeded();await page.screenshot({path:`.local/qa/class-photo-${info.project.name}.png`});
+ page.once('dialog',dialog=>dialog.accept());await photos.getByRole('button',{name:'Eliminar foto',exact:true}).click();await expect(photos.locator('.private-photos img')).toHaveCount(0);
+ expect((await page.request.get(`/api/files/${file.id}`)).status()).toBe(400);
+ expect((await owner.db.from('attendance_records').select('student_id').eq('session_id',session)).data).toHaveLength(1);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await owner.db.auth.signOut();
+});
+
+test('camera captures locally, stops all tracks and waits for explicit upload',async({page},info)=>{
+ test.skip(info.project.name!=='consent-desktop','Chromium synthetic camera, not a physical iPhone camera test.');
+ const owner=await academy(),session=randomUUID();
+ expect((await owner.db.rpc('save_session',{p_org:owner.org.id,p_location:owner.location,p_id:session,p_title:'Clase cámara sintética',p_discipline:'Judo',p_local_start:'2026-10-17T19:00',p_duration:60,p_status:'scheduled'})).error).toBeNull();
+ await page.addInitScript(()=>{const original=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);navigator.mediaDevices.getUserMedia=async constraints=>{const stream=await original(constraints);Object.assign(window,{testCameraTracks:stream.getTracks()});return stream;};});
+ await login(page,owner,`${owner.base}/classes/${session}`);const photos=page.locator('#class-photos');await photos.getByRole('button',{name:'Usar cámara',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Tomar foto',exact:true})).toBeEnabled();
+ await page.getByRole('button',{name:'Tomar foto',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);await expect(photos.locator('.photo-selection img')).toBeVisible();
+ expect(await page.evaluate(()=>(window as unknown as {testCameraTracks:MediaStreamTrack[]}).testCameraTracks.every(track=>track.readyState==='ended'))).toBe(true);
+ expect((await owner.db.from('stored_objects').select('id').eq('session_id',session)).data).toHaveLength(0);
+ await photos.getByRole('button',{name:'Subir imagen',exact:true}).click();await expect(photos.getByRole('status')).toContainText('Foto guardada');
+ expect((await owner.db.from('stored_objects').select('id').eq('session_id',session).eq('status','ready')).data).toHaveLength(1);
+ await owner.db.auth.signOut();
+});

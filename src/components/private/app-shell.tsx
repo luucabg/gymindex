@@ -12,6 +12,7 @@ import { privateCopy,tr } from "@/content/private-app";
 import { signOut } from "@/modules/auth/actions";
 import type { OrganizationContext } from "@/modules/core/data";
 import "@/styles/private.css";
+import "@/styles/consent.css";
 import "@/styles/location-setup.css";
 
 export function AppShell({locale,context,children}:{locale:Locale;context:OrganizationContext;children:React.ReactNode}) {

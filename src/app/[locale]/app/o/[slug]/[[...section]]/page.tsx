@@ -6,6 +6,7 @@ import { BillingPage } from "@/components/private/billing-page";
 import {InventoryPage} from "@/components/private/inventory-page";
 import {RecognitionPage} from "@/components/private/recognition-page";
 import {ReportsPage} from "@/components/private/reports-page";
+import {ConsentDocumentPage} from "@/components/private/biometric-consent";
 import {uuid} from "@/lib/auth/api";
 export const dynamic="force-dynamic";
 export default async function Page({params,searchParams}:{params:Promise<{locale:string;slug:string;section?:string[]}>;searchParams:Promise<Record<string,string|string[]|undefined>>}) {
@@ -13,10 +14,11 @@ export default async function Page({params,searchParams}:{params:Promise<{locale
  const context=await organizationContext(locale,slug);const key=section[0]||"overview";
  const query:Record<string,string>=Object.fromEntries(Object.entries(await searchParams).map(([key,value])=>[key,Array.isArray(value)?value[0]:value]).filter(([,value])=>value!==undefined));
  const id=section[1];
- if(id&&(!["students","classes"].includes(key)||!uuid(id)))notFound();
+ if(id&&(!["students","classes","consents"].includes(key)||!uuid(id)))notFound();
+ if(key==="consents"&&!id)notFound();
  if(query.location&&(!uuid(query.location)||!context.locations.some(l=>l.id===query.location)))notFound();
  const props={locale,context,query,id};
- const pages={overview:Overview,students:Students,classes:Classes,settings:Settings,team:Team,payments:BillingPage,inventory:InventoryPage,recognition:RecognitionPage,reports:ReportsPage};
+ const pages={overview:Overview,students:Students,classes:Classes,settings:Settings,team:Team,payments:BillingPage,inventory:InventoryPage,recognition:RecognitionPage,reports:ReportsPage,consents:ConsentDocumentPage};
  if(!Object.hasOwn(pages,key))notFound();
  const Page=pages[key as keyof typeof pages];
  return <Page {...props}/>;
