@@ -1,5 +1,9 @@
 # Roadmap vigente V2, cobros V3 y Square V4
 
+## Conexión Stripe independiente en curso
+
+Preparación local aislada y verificaciones de configuración completadas. Pendientes confirmación de la nueva cuenta gymindex, Sandbox gymindex-dev, clave exclusiva y recorrido de pago real de pruebas. No activar live ni reutilizar Aimos. El asistente preparado requiere que el titular complete la apertura; ver el último HANDOFF_LATEST. No marcar esta integración como comprobada por las pruebas sintéticas anteriores.
+
 
 ## Contratación y acceso, 17 de octubre de 2026
 

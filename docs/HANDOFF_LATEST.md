@@ -2,6 +2,20 @@
 
 Actualizado: 17 de octubre de 2026.
 
+## Stripe independiente: preparación y paso humano pendiente, 17 de octubre de 2026
+
+El propietario solicita crear la cuenta independiente gymindex y su Sandbox, sin intervenir en Aimos. En el navegador se verificó la sesión autorizada y se preparó el asistente mediante Crear cuenta, Crear una cuenta separada, nombre gymindex y país España. No se ha confirmado la creación: el titular no veía el botón final y el formulario dejó de estar abierto en comprobaciones posteriores. No declarar cuenta ni Sandbox existentes hasta verificarlos. La autorización está dada; el último clic requiere intervención del titular por la política del navegador sobre apertura de cuentas de pagos. No se modificó Aimos ni se activaron cobros reales.
+
+Preparación local implementada:
+
+- `scripts/local-v3.mjs` descarta todas las variables Stripe heredadas y solo carga la lista permitida de `.env.stripe.local`. Rechaza claves live y conserva Supabase local y Square independiente.
+- `scripts/setup-stripe.mjs` lee y escribe únicamente ese archivo separado, verifica identidad antes de operar y valida los cuatro precios y el portal. No usa `.env.local` como alternativa. Conserva 49/29 EUR mensuales y 490/290 EUR anuales.
+- `.env.stripe.local` está preparado sin credenciales y excluido de Git. Stripe CLI 1.54.0 descargada del repositorio oficial en `.local/tools/stripe-1.54.0/stripe.exe`, con SHA256 contrastado con el digest publicado. No se inició sesión ni escucha de eventos.
+
+Verificación nueva: `node --test tests/local-services.test.ts tests/stripe.test.ts`, dos pruebas aprobadas; ESLint dirigido, sintaxis de setup y `git diff --check` correctos. La prueba nueva usa valores sintéticos y procesos locales para comprobar aislamiento, carga independiente y rechazo live. No comprueba llamadas a Stripe. El aprovisionamiento de precios no se ha ejecutado, al faltar una cuenta verificada y su clave.
+
+Reanudar: confirmar la cuenta gymindex, crear Sandbox gymindex-dev, verificar ambos identificadores y guardar la clave Sandbox en `.env.stripe.local`. Ejecutar setup, conectar la CLI solo con esa clave, probar webhooks firmados y recorrido completo sobre Supabase local. Pendientes contratación mensual/anual, reintentos, ampliación con autenticación, renovación fallida, recuperación y cancelación. No hay una nueva prueba de pago real de Sandbox ni cambios en la aplicación publicada en esta preparación.
+
 
 ## Correcciones de contratación y acceso, 17 de octubre de 2026
 

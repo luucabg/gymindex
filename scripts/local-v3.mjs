@@ -12,10 +12,17 @@ Object.assign(env,{APP_ENV:'development',APP_URL:'http://127.0.0.1:3001',NEXT_PU
 // This dedicated, ignored file is populated by the owner from the new Sandbox app.
 Object.assign(env,{OBJECT_STORAGE_PROVIDER:'local',LOCAL_UPLOAD_DIR:'.local-data/uploads'});
 // Never import Square credentials from hosted settings, archives or backups.
-for(const key of Object.keys(env))if(key.startsWith('SQUARE_')||key==='TUITION_PAYMENTS_PROVIDER'||key==='SAAS_PAYMENTS_PROVIDER')env[key]='';
+for(const key of Object.keys(env))if(key.startsWith('SQUARE_')||key.startsWith('STRIPE_')||key==='TUITION_PAYMENTS_PROVIDER'||key==='SAAS_PAYMENTS_PROVIDER')env[key]='';
 try{
  const square=parseEnv(readFileSync('.env.square.local','utf8'));
  for(const key of ['SQUARE_APPLICATION_ID','SQUARE_APPLICATION_SECRET','SQUARE_ENCRYPTION_KEY','SQUARE_WEBHOOK_SIGNATURE_KEY','SQUARE_WEBHOOK_URL','TUITION_PAYMENTS_PROVIDER'])if(square[key])env[key]=square[key];
+}catch(error){if(error.code!=='ENOENT')throw error;}
+// Stripe SaaS has its own Sandbox file, independent of tuition and hosted settings.
+try{
+ const stripe=parseEnv(readFileSync('.env.stripe.local','utf8'));
+ if(stripe.STRIPE_SECRET_KEY&&!/^sk_test_/.test(stripe.STRIPE_SECRET_KEY))throw new Error('Only a dedicated Stripe Sandbox key is allowed.');
+ for(const key of ['STRIPE_SECRET_KEY','STRIPE_EXPECTED_ACCOUNT_ID','STRIPE_WEBHOOK_SECRET','STRIPE_PRICE_MONTH_BASE','STRIPE_PRICE_MONTH_EXTRA','STRIPE_PRICE_YEAR_BASE','STRIPE_PRICE_YEAR_EXTRA','STRIPE_PORTAL_CONFIGURATION'])if(stripe[key])env[key]=stripe[key];
+ if(stripe.STRIPE_SECRET_KEY)env.SAAS_PAYMENTS_PROVIDER='stripe_sandbox';
 }catch(error){if(error.code!=='ENOENT')throw error;}
 try{env.CRON_SECRET=readFileSync('.local/billing-cron-secret','utf8').trim();}catch{}
 const [mode,...args]=process.argv.slice(2);

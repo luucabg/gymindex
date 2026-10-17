@@ -1,5 +1,9 @@
 # Estado actual de gymindex
 
+## Conexión Stripe en curso, 17 de octubre de 2026
+
+Preparada la creación de una cuenta separada gymindex en España; creación y Sandbox todavía sin confirmar. El formulario del navegador no permaneció abierto y el titular no pudo completar el clic final. Autorización recibida, pero apertura pendiente de intervención humana. Aimos no se ha modificado. Aislamiento local de credenciales y aprovisionamiento dedicado implementados, con dos pruebas dirigidas aprobadas. No se han ejecutado pagos ni webhooks de Stripe Sandbox. Detalles y pasos de reanudación en HANDOFF_LATEST.
+
 
 ## Correcciones implementadas, 17 de octubre de 2026
 
