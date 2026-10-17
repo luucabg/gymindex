@@ -12,6 +12,6 @@ Importación CSV de fichas publicada en 25a3578, con revisión, errores y repeti
 
 ## Hitos comerciales separados
 
-Preparar staging de pagos aislado con consentimiento específico sobre recursos; verificar OAuth, webhooks persistentes y recorridos completos sin depender del PC. Después, verificación del titular y autorización de cobros reales, cuentas/vendedores correctos y prueba de compra autorizada. Mantener la separación entre suscripción gymindex y cuotas deportivas.
+Staging de pagos autorizado y recursos aislados creados. Completar DNS, configuración de Square y verificación de OAuth, webhooks persistentes y recorridos completos sin depender del PC. Estado y comandos en PAYMENT_STAGING.md. Después, verificación del titular y autorización de cobros reales, cuentas/vendedores correctos y prueba de compra autorizada. Mantener la separación entre suscripción gymindex y cuotas deportivas.
 
 Biometría: proveedor real, revisión de políticas y documentos y piloto supervisado. La firma de consentimiento no activa por sí sola el motor. Conservar alternativa manual y retirada.

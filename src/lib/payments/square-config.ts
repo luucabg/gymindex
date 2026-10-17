@@ -1,4 +1,6 @@
+import {stagingSquareReady} from './staging-policy.mjs';
 export function squareConfigured(env:NodeJS.ProcessEnv=process.env){
+ if(stagingSquareReady(env))return true;
  try{
   const app=new URL(env.APP_URL||''),db=new URL(env.NEXT_PUBLIC_SUPABASE_URL||'');
   return env.APP_ENV==='development'&&!env.VERCEL&&env.TUITION_PAYMENTS_PROVIDER==='square_sandbox'

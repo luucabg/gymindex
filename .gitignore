@@ -4,6 +4,7 @@ node_modules/
 .next-v3/
 .next-build-v3/
 .next-square-https/
+.next-payment-staging/
 out/
 dist/
 coverage/

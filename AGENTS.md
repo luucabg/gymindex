@@ -14,6 +14,12 @@ de V4. No autoriza cobros reales, costes nuevos, cambios destructivos, pruebas c
 datos reales de alumnos ni cambios en Aimos. Conservar los límites de los servicios
 y documentar cualquier bloqueo antes de habilitar una integración pendiente.
 
+El propietario también ha autorizado staging.gymindex.app, con proyectos separados
+gymindex-staging en Vercel y Supabase y credenciales Sandbox específicas de gymindex.
+Solo datos ficticios, sin contratar planes, activar facturación ni cobros reales.
+No copiar datos de la base publicada. Consultar PROJECT_STATUS para la verificación
+efectiva de cada proveedor; crear los recursos no demuestra que el pago funcione.
+
 ## Contexto que debes leer
 
 Al empezar una sesión, lee `README.md` y `docs/PROJECT_STATUS.md`.
@@ -21,7 +27,8 @@ La entrega vigente es V5: operación y primera importación de fichas, según PR
 Para cobros se conserva Square V4: lee la sección más reciente
 de `docs/HANDOFF_LATEST.md` y `docs/SQUARE_V4_STATUS.md`. El encargo aportado está
 en `PROMPT_SQUARE_V4.txt` y `docs/SQUARE_V4_IMPLEMENTACION.md`; V3 se conserva como
-antecedente. Square cobra cuotas de alumnos solo en Sandbox local. Stripe sigue
+antecedente. Square cobra cuotas de alumnos solo en Sandbox local o en el staging
+aislado expresamente autorizado. Stripe sigue
 reservado a la suscripción SaaS y a sus contratos existentes. La publicación sigue
 la autorización vigente anterior; los cobros reales y Aimos quedan fuera de alcance.
 Antes de la primera implementación, lee también:

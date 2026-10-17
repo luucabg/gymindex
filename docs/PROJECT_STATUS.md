@@ -1,5 +1,7 @@
 # Estado vigente de gymindex
 
+18 de octubre de 2026: staging separado autorizado y en preparación. Supabase y Vercel gymindex-staging creados sin contratar planes; base nueva con 54 migraciones y tres academias ficticias. Stripe Sandbox identificado y webhook permanente creado. OAuth Square apunta al nuevo dominio. DNS, firma Square, despliegue y recorridos alojados siguen pendientes de completar. Detalles en PAYMENT_STAGING.md. Esto no modifica la evidencia de publicación que sigue abajo.
+
 Entrega: V5, operación e importación inicial de fichas. Actualización: 17 de octubre de 2026. Publicado 25a35781ce37862a5705c91e3ecefe99607b769e, Vercel dpl_22dxT65ZPxPp45XA2Be6dNnBrpEY, Production y success. Esta es la única matriz de estado actual. Historial previo en STATUS_HISTORY.md y HANDOFF_LATEST.md.
 
 | Área | Implementado y pruebas locales nuevas | Sandbox externo | Publicado | Pendiente para operación comercial |
@@ -24,8 +26,8 @@ Tras publicar, los programadores alojados de correo, conciliación y archivos se
 
 - No se cambian precios, cuentas, bancos, permisos externos, Stripe live ni Square live. Aimos fuera de alcance.
 - No se introduce gracia SaaS arbitraria. Propuesta y capacidades actuales en SAAS_DELINQUENCY.md.
-- La preparación de staging valida configuración pero no habilita proveedores ni despliegue. Falta un entorno separado autorizado y pruebas externas persistentes.
-- No se necesita una credencial nueva para importar fichas. Se ha solicitado ampliar la autorización para un staging alojado separado; está pendiente de respuesta. Propuesta concreta en OPERATIONS_V5.md. Las decisiones comerciales y el staging pendiente no se ocultan como funciones operativas.
+- Staging autorizado. Barreras de compilación y ejecución restringidas al nuevo proyecto, dominio, base e identidades Sandbox. Proveedores de gymindex.app conservados como desactivados. Las pruebas externas persistentes aún no están verificadas.
+- No se necesita una credencial nueva para importar fichas. Para finalizar staging faltan los pasos concretos de PAYMENT_STAGING.md. La autorización de sus recursos ya está concedida.
 - Etapa B iniciada con fichas de alumnos. El resto está en STAGE_B_PLAN.md: saldos y cobertura, contactos/tutores, recepción y revisión de múltiples disciplinas permanecen pendientes.
 
 Guía reproducible y recuperación: OPERATIONS_V5.md. Resultado exacto y límites de aceptación: HANDOFF_LATEST.md.

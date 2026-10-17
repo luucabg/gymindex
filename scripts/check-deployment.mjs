@@ -1,4 +1,5 @@
 import {pathToFileURL} from 'node:url';
+import {isPaymentStaging,stagingStripeReady,stagingSquareReady} from '../src/lib/payments/staging-policy.mjs';
 
 export function deploymentErrors(env){
  if(!env.VERCEL)return[];
@@ -15,8 +16,12 @@ export function deploymentErrors(env){
  if(env.MAIL_PROVIDER==='local')errors.push('Local mail delivery is unavailable on Vercel.');
  if(env.MAIL_PROVIDER==='resend'&&['RESEND_API_KEY','SUPABASE_SECRET_KEY','CRON_SECRET'].some(key=>!env[key]))errors.push('Transactional mail configuration is incomplete.');
  if(env.MAIL_PROVIDER==='resend'&&env.APP_ENV!=='production'&&!env.MAIL_ALLOWED_RECIPIENTS)errors.push('Non-production mail requires an explicit recipient allowlist.');
- if(env.PAYMENTS_PROVIDER!=='disabled'||['SAAS_PAYMENTS_PROVIDER','TUITION_PAYMENTS_PROVIDER'].some(key=>env[key]&&env[key]!=='disabled')||env.FACIAL_RECOGNITION_ENABLED!=='false')errors.push('Payments and facial recognition must stay disabled for this release.');
- if(['SQUARE_APPLICATION_SECRET','SQUARE_ENCRYPTION_KEY','SQUARE_WEBHOOK_SIGNATURE_KEY'].some(key=>env[key]))errors.push('Local Square Sandbox credentials must not be deployed.');
+ if(env.PAYMENTS_PROVIDER!=='disabled'||env.FACIAL_RECOGNITION_ENABLED!=='false')errors.push('Legacy payments and facial recognition must stay disabled.');
+ const saas=env.SAAS_PAYMENTS_PROVIDER||'disabled',tuition=env.TUITION_PAYMENTS_PROVIDER||'disabled';
+ if(saas!=='disabled'&&!stagingStripeReady(env))errors.push('Stripe is allowed only in the approved isolated Sandbox staging.');
+ if(tuition!=='disabled'&&!stagingSquareReady(env))errors.push('Square is allowed only in the approved isolated Sandbox staging.');
+ if(!isPaymentStaging(env)&&['STRIPE_SECRET_KEY','STRIPE_WEBHOOK_SECRET','SQUARE_APPLICATION_SECRET','SQUARE_ENCRYPTION_KEY','SQUARE_WEBHOOK_SIGNATURE_KEY'].some(key=>env[key]))errors.push('Payment credentials must not be deployed outside the approved staging.');
+ if((saas!=='disabled'||tuition!=='disabled')&&(!env.SUPABASE_SECRET_KEY||!env.CRON_SECRET||env.CRON_SECRET.length<32))errors.push('Sandbox payments require service credentials and a protected reconciliation scheduler.');
  if(env.SUPABASE_DB_PASSWORD||env.SUPABASE_ACCESS_TOKEN)errors.push('Database and CLI credentials must not be deployed.');
  return errors;
 }

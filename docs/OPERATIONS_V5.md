@@ -68,6 +68,8 @@ Antes de una recuperación real: copia cifrada de DB, inventario de objetos y co
 
 ## Staging de pagos
 
+Actualización del 18 de octubre: la autorización específica ha sido recibida. Los recursos nuevos ya están creados; configuración y comprobaciones actuales en PAYMENT_STAGING.md. Los párrafos siguientes describen el punto de partida de V5 A, anterior a esa autorización.
+
 `check-payment-staging.mjs` valida un archivo local dedicado `.env.payment-staging.local` y un manifiesto autorizado `.local/payment-staging-approved.json` con origin, database, stripeAccount y squareApplication. Exige HTTPS, base distinta de gymindex.app, identidades esperadas, claves Sandbox y webhooks de ese origen. No activa nada y no modifica CSP. Un resultado correcto de configuración no prueba identidad API, entrega externa ni contratación.
 
 Queda pendiente un entorno alojado separado autorizado, claves específicas, comprobación por API de cada identidad, OAuth y webhooks HTTPS estables. Las barreras actuales de despliegue y de Square local siguen cerradas. No se usarán la base publicada ni una variable global como sustituto de ese proceso.

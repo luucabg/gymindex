@@ -40,7 +40,9 @@
     ".next-build-v3/types/**/*.ts",
     ".next-build-v3/dev/types/**/*.ts",
     ".next-square-https/types/**/*.ts",
-    ".next-square-https/dev/types/**/*.ts"
+    ".next-square-https/dev/types/**/*.ts",
+    ".next-payment-staging/types/**/*.ts",
+    ".next-payment-staging/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

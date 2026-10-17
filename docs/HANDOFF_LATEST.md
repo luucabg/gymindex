@@ -1,5 +1,15 @@
 # Entrega y reanudación
 
+## Staging de pagos, 18 de octubre de 2026
+
+Autorización expresa recibida para staging.gymindex.app, proyectos nuevos gymindex-staging y claves Sandbox. Se crearon Supabase Free Frankfurt y Vercel en las cuentas verificadas; no se contrataron planes. La base nueva tiene 54 migraciones y tres organizaciones sintéticas, sin copiar datos de gymindex.app. Configuración, recursos y reproducción en PAYMENT_STAGING.md.
+
+Implementadas barreras compartidas de entorno para compilación y ejecución: proyecto Vercel, destino, origen, base y cuentas exactos. Stripe y Square solo se habilitan dentro de ese contexto y con sus credenciales de prueba. Se mantienen las barreras de live. Aviso visual solo para staging. Script de conciliación programada preparado, pendiente de que el endpoint alojado sea accesible.
+
+Pruebas: 40 unitarias aprobadas, tipos y compilación con configuración aislada correctos. Lint inicialmente inspeccionó la nueva carpeta generada de Next y falló; se añadió esa carpeta a las exclusiones de artefactos, sin excluir fuentes, y la repetición pasó. Auth Supabase alojado de staging: tres fixtures creados, escrituras mediante usuarios normales, escritura entre organizaciones rechazada y registro público desactivado comprobado. Stripe: cuenta Sandbox y cuatro precios consultados por API, webhook nuevo específico creado. Ningún pago nuevo de esta entrega está todavía confirmado.
+
+Bloqueos actuales: sesión de Namecheap para el CNAME staging, finalizar webhook Square y verificar despliegue, OAuth, tarjeta, webhook real, repetición y conciliación automática. No confundir estas pruebas pendientes con las verificaciones externas locales anteriores. La web principal conserva el comportamiento publicado anterior hasta comprobar el nuevo despliegue.
+
 ## V5 B, primera entrega de importación
 
 Continuación autorizada por el propietario tras V5 A. Migración compatible 54 y recorrido Alumnos, Importar CSV. Máximo 250 filas y 128 KB, revisión en páginas de 25, errores por fila y confirmación antes de persistir. IDs ligados a organización, sede y origen; reserva de la sede para concurrencia y capacidad. El CSV no se almacena. Se conservan cambios manuales y se señalan conflictos sin sobrescribir. No se crean contratos ni importes y no se envían invitaciones. El proceso de incidencias existente puede generar el resumen habitual al responsable.
