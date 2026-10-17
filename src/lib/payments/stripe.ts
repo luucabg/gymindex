@@ -1,7 +1,7 @@
 import Stripe from 'stripe';
 
 export function stripeConfigured(env:NodeJS.ProcessEnv=process.env){
- return env.APP_ENV==='development'&&env.PAYMENTS_PROVIDER==='stripe_sandbox'&&/^sk_test_/.test(env.STRIPE_SECRET_KEY||'')&&/^acct_[A-Za-z0-9]+$/.test(env.STRIPE_EXPECTED_ACCOUNT_ID||'');
+ return env.APP_ENV==='development'&&(env.SAAS_PAYMENTS_PROVIDER||env.PAYMENTS_PROVIDER)==='stripe_sandbox'&&/^sk_test_/.test(env.STRIPE_SECRET_KEY||'')&&/^acct_[A-Za-z0-9]+$/.test(env.STRIPE_EXPECTED_ACCOUNT_ID||'');
 }
 export async function sandboxStripe(env:NodeJS.ProcessEnv=process.env,requests={maxNetworkRetries:2,timeout:20000}){
  if(!stripeConfigured(env))throw new Error('stripe_not_configured');

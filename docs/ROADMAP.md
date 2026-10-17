@@ -1,4 +1,17 @@
-# Roadmap vigente V2 y cobros V3
+# Roadmap vigente V2, cobros V3 y Square V4
+
+## Square V4, 17 de octubre de 2026
+
+| Entrega | Estado comprobado | Pendiente |
+| --- | --- | --- |
+| V4.0: aislamiento y exportación | Rama local, secretos excluidos, exportador por inclusión y plan de revisión de credenciales. | El propietario decide cualquier rotación. |
+| V4.1: cobro Sandbox | Mensualidad, mes suelto y matrícula ES/IE comprobados con API; SDK y 3DS reales en Chrome móvil emulado. | Dispositivos físicos y prueba con Felipe. |
+| V4.2: conexión | OAuth ES/IE, tokens cifrados, renovación real y permisos de sede. Revocación y concurrencia cubiertas localmente. | Revocación del proveedor y reconexión tras ella, con autorización concreta. |
+| V4.3: pagador | Operación persistente, separación entre hijos y pestañas, cambio de tarjeta, rechazo y baja. | Entrega externa de códigos y justificantes; dos regresiones V3 bloqueadas por cuota de correo. |
+| V4.4: conciliación | Webhook real firmado, períodos, deuda, devolución, disputas, bajas y turnos entre proveedores. | Ensayo sostenido con alto volumen y desconexiones de red. |
+| V4.5: publicación | No autorizada ni realizada. Base alojada y gymindex.app conservados. | Autorización específica, entorno separado, copia y restauración ensayada, revisión de costes y configuración alojada. |
+
+La matriz distingue API real, pruebas PostgreSQL, transporte sintético y correo en [SQUARE_V4_STATUS.md](SQUARE_V4_STATUS.md). Las tablas anteriores se conservan como historia de V2/V3.
 
 V3 y separación de portada publicados en gymindex.app por autorización expresa. Migraciones 18 a 26 aplicadas y programador alojado comprobado. La publicación conserva los controles de staging, el correo restringido y los cobros con tarjeta desactivados. Evidencias y pendientes en HANDOFF_LATEST.md.
 

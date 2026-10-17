@@ -3,6 +3,7 @@ node_modules/
 .next/
 .next-v3/
 .next-build-v3/
+.next-square-https/
 out/
 dist/
 coverage/

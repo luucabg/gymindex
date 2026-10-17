@@ -1,6 +1,18 @@
 # Estado actual de gymindex
 
-Actualizado: 16 de octubre de 2026.
+Actualizado: 17 de octubre de 2026.
+
+## Square V4, entrega local vigente
+
+Implementación en `codex/square-v4`, sobre 78b0db4. Square Sandbox conectado mediante OAuth a vendedores de España e Irlanda, con credenciales cifradas, renovación comprobada, enlaces individuales, tarjeta del proveedor y conciliación persistente. Stripe SaaS y sus contratos se conservan. Migraciones 27 a 40 aplicadas exclusivamente al Supabase Docker local, sin reiniciar la base. La versión pública y su base siguen en la entrega V3 anterior.
+
+Comprobados contra Square: mensualidades de 75 y 120 EUR en ambos países, mes suelto, matrícula, dos hijos con el mismo pagador y precio, rechazo y recuperación, cambio de tarjeta ES, baja ES desde gymindex, baja externa IE, devolución parcial ES y disputas ES/IE. Navegador Chrome móvil emulado con SDK real y 3DS en ambos países. Los eventos reales llegaron firmados por el webhook temporal; 100 eventos Square completados en la comprobación de cierre. El fallo de período al cruzar medianoche UTC se reprodujo y corrigió. Las pruebas de respuesta perdida y determinadas carreras usan transporte sintético, no fallos bancarios provocados.
+
+Verificación: lint, tipos, build local, 30 unitarias, 29 PostgreSQL y 34 pruebas públicas aprobadas. Regresión V3: cuatro casos pasan y dos se detienen al esperar el código de correo, porque se agotaron los 80 primeros envíos locales por 24 horas. El límite no se ha alterado. La gestión Square con código obtenido de su propia cola sintética verifica permisos y persistencia, pero no entrega de correo. El webhook temporal quedó desactivado y el túnel cerrado. Resultados finales, comandos y capturas en [SQUARE_V4_STATUS.md](SQUARE_V4_STATUS.md) y [HANDOFF_LATEST.md](HANDOFF_LATEST.md).
+
+Pendiente: correo externo de estos recorridos, revocación real de OAuth, carga prolongada, dispositivo físico y aceptación de Felipe. El checkout alojado no se ensayó para reutilización; se eligió Web Payments SDK para mantener operación, cliente y creación de suscripción bajo idempotencia del servidor. No hay activación alojada, pagos reales, migración de suscripciones ni autorización de publicación. No se necesita otra clave para continuar en local.
+
+Las secciones siguientes describen publicaciones y entregas anteriores; sus referencias a cuentas Square pendientes quedan sustituidas por este estado local.
 
 ## V3 y portada publicados
 

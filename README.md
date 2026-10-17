@@ -1,10 +1,12 @@
 # gymindex
 
 **Estado:** web pública conservada y aplicación privada conectada a Supabase de desarrollo. Acceso, onboarding, alumnos, clases, asistencia y cobros manuales comprobados con sesiones reales. Invitaciones y correo de acceso operativos en gymindex.app. Stripe y reconocimiento real pendientes.
-**Fecha:** 16 de octubre de 2026.
+**Fecha:** 17 de octubre de 2026.
 **Marca:** gymindex. **Dominio:** https://gymindex.app.
 
 Consulta [HANDOFF_LATEST](docs/HANDOFF_LATEST.md) para el arranque privado, pruebas, recursos comprobados y bloqueos. El encargo vigente amplía expresamente el alcance a la aplicación real.
+
+Square V4 está implementado y probado en Sandbox local de España e Irlanda para cuotas de alumnos. Stripe se conserva para el SaaS y contratos existentes. Esta entrega no está publicada. Arranque, resultados y límites en [SQUARE_V4_STATUS](docs/SQUARE_V4_STATUS.md).
 
 ## Producto
 

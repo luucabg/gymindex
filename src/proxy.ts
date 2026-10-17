@@ -2,6 +2,19 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function proxy(request: NextRequest) {
+  if (/^\/(es|en|pt)\/pay$/.test(request.nextUrl.pathname)) {
+    const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
+    const csp = ["default-src 'self'", `script-src 'self' 'nonce-${nonce}' https://sandbox.web.squarecdn.com ${process.env.NODE_ENV === 'development' ? "'unsafe-eval'" : ''}`,
+      "frame-src 'self' https://sandbox.web.squarecdn.com https://api.squareupsandbox.com", "connect-src 'self' https://sandbox.web.squarecdn.com https://pci-connect.squareupsandbox.com https://o160250.ingest.sentry.io",
+      "style-src 'self' 'unsafe-inline' https://sandbox.web.squarecdn.com", "font-src 'self' https://square-fonts-production-f.squarecdn.com https://d1g145x70srn7h.cloudfront.net https://cash-f.squarecdn.com",
+      "img-src 'self' data: blob: https://sandbox.web.squarecdn.com", "object-src 'none'", "base-uri 'self'", "frame-ancestors 'none'", "form-action 'self' https://api.squareupsandbox.com"].join('; ');
+    const headers = new Headers(request.headers);
+    headers.set('Content-Security-Policy', csp);
+    const paymentResponse = NextResponse.next({request: {headers}});
+    paymentResponse.headers.set('Content-Security-Policy', csp);
+    paymentResponse.headers.set('Cache-Control', 'private, no-store');
+    return paymentResponse;
+  }
   let response = NextResponse.next({ request });
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) return response;
   const db = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, {
@@ -21,4 +34,4 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/:locale/login", "/:locale/register", "/:locale/forgot-password", "/:locale/set-password", "/:locale/auth/:path*", "/:locale/onboarding", "/:locale/invite", "/:locale/app/:path*", "/:locale/platform/:path*"] };
+export const config = { matcher: ["/:locale/pay", "/:locale/login", "/:locale/register", "/:locale/forgot-password", "/:locale/set-password", "/:locale/auth/:path*", "/:locale/onboarding", "/:locale/invite", "/:locale/app/:path*", "/:locale/platform/:path*"] };

@@ -1,0 +1,43 @@
+import type {SquareSandbox} from './square-sandbox.ts';
+export type SquareBindings={customer_id:string|null;card_id:string|null;plan_id:string|null;variation_id:string|null;subscription_id:string|null;order_id:string|null;payment_id:string|null};
+export type SquareCheckoutRequest={operation:string;lease:string;contract:string;entity:string;merchant:string;location:string;name:string;email:string;amount:number;currency:string;plan:string;kind:'month'|'once'|'enrolment';start:string;timezone?:string;flow?:'direct';cancelled?:boolean;bindings:SquareBindings};
+type Step='customer'|'card'|'plan'|'variation'|'subscription'|'order'|'payment';
+// The caller persists each result before the next side effect. Replaying a lost response
+// uses the same operation, payload and provider idempotency key, never a contact search.
+export async function completeSquareJourney(square:SquareSandbox,r:SquareCheckoutRequest,source:string,bind:(kind:Step,id:string)=>Promise<void>,guard:()=>Promise<void>=async()=>{}){
+ if(!r.email?.endsWith('@example.test')||!Number.isSafeInteger(r.amount)||r.amount<100||r.amount>10000000||r.currency!=='EUR')throw new Error('square_synthetic_payer_required');
+ await square.verifyMerchant();
+ const step=async(kind:Step,create:()=>Promise<string>)=>{const key=`${kind}_id` as keyof SquareBindings;await guard();const id=r.bindings[key]||await create();await bind(kind,id);r.bindings[key]=id;return id;};
+ const customer=await step('customer',()=>square.createCustomer(r.operation,r.contract,r.name,r.email));
+ const card=r.flow==='direct'&&r.kind!=='month'?source:await step('card',()=>square.createCard(r.operation,customer,source));
+ if(r.kind==='month'){
+  const plan=await step('plan',()=>square.createPlan(r.operation,r.plan));
+  const variation=await step('variation',()=>square.createVariation(r.operation,plan,r.plan,r.amount));
+  await step('subscription',()=>square.createSubscription(r.operation,customer,card,variation,r.start,r.timezone));
+ }else{
+  const order=await step('order',()=>square.createOrder(r.operation,customer,r.plan,r.amount));
+  await step('payment',()=>square.createPayment(r.operation,customer,card,order,r.amount));
+ }
+}
+// Cancellation recovery only retrieves existing resources. It never replays a
+// create request whose lost response could otherwise start a new charge.
+export async function recoverCancelledSquareJourney(square:SquareSandbox,r:SquareCheckoutRequest,bind:(kind:Step,id:string)=>Promise<void>){
+ const b=r.bindings;await square.verifyMerchant();
+ if(r.kind==='month'){
+  if(!b.subscription_id){
+   if(!b.customer_id||!b.variation_id)throw new Error('square_cancellation_requires_review');
+   const result=await square.subscriptionsForCustomer(b.customer_id);
+   if(result.cursor)throw new Error('square_cancellation_requires_review');
+   const matches=(result.subscriptions||[]).filter((s:{customer_id:string;plan_variation_id:string;location_id:string;start_date:string})=>s.customer_id===b.customer_id&&s.plan_variation_id===b.variation_id&&s.location_id===r.location&&s.start_date===r.start);
+   if(matches.length!==1)throw new Error('square_cancellation_requires_review');
+   await bind('subscription',matches[0].id);
+  }
+ }else if(!b.payment_id){
+  if(!b.order_id)throw new Error('square_cancellation_requires_review');
+  const order=await square.order(b.order_id);
+  if(order.reference_id!==r.operation||order.customer_id!==b.customer_id||order.location_id!==r.location||order.tenders?.length!==1)throw new Error('square_cancellation_requires_review');
+  const payment=await square.payment(order.tenders[0].payment_id);
+  if(payment.order_id!==order.id||payment.customer_id!==b.customer_id||payment.location_id!==r.location||payment.reference_id!==r.operation)throw new Error('square_cancellation_requires_review');
+  await bind('payment',payment.id);
+ }
+}

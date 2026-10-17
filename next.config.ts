@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
   // Auth URLs can carry one-time credentials, including an encoded invitation in next.
-  logging: { incomingRequests: { ignore: [/^\/(?:es|en|pt)\/(?:auth|invite|login|register|forgot-password|set-password)(?:\/|\?|$)/] } },
+  logging: { incomingRequests: { ignore: [/^\/(?:es|en|pt)\/(?:auth|invite|login|register|forgot-password|set-password)(?:\/|\?|$)/,/^\/api\/square\/oauth\//] } },
   async headers() {
     return [{source:"/images/tatami-progress-:width(480|960)-v1.webp",headers:[
       {key:"Cache-Control",value:"public, max-age=31536000, immutable"},

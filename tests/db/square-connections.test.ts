@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID,createHash} from 'node:crypto';
+import {database,identity,asUser,createOrg,location} from './harness.ts';
+const digest=(s:string)=>createHash('sha256').update(s).digest('hex');
+test('Square OAuth is session-bound, single-use, tenant isolated and stores no readable credentials',async()=>{
+ const db=await database();try{
+  const owner=await identity(db,'square-owner@example.test'),other=await identity(db,'square-other@example.test');
+  await asUser(db,owner);const org=await createOrg(db,'Square test team'),loc=await location(db,org,'Test Madrid'),entity=randomUUID();
+  await db.query("select public.save_billing_entity($1,$2,$3,'Test entity','ES')",[org,loc,entity]);
+  const hash=digest('square-oauth-test');await db.query("select public.start_square_oauth($1,$2,'es')",[entity,hash]);
+  await asUser(db,other);await assert.rejects(db.query('select public.consume_square_oauth($1)',[hash]),/invalid_oauth_state/);
+  await assert.rejects(db.query("select public.start_square_oauth($1,$2,'es')",[entity,digest('bad')]),/access_denied/);
+  await asUser(db,{...owner,session:randomUUID()});await assert.rejects(db.query('select public.consume_square_oauth($1)',[hash]),/invalid_oauth_state/);
+  await asUser(db,owner);
+  const state=(await db.query<{data:{id:string;entity:string}}>('select public.consume_square_oauth($1) data',[hash])).rows[0].data;
+  assert.equal(state.entity,entity);await assert.rejects(db.query('select public.consume_square_oauth($1)',[hash]),/invalid_oauth_state/);
+  await assert.rejects(db.query('select public.square_connection_context($1)',[entity]),/permission denied/);
+  await db.exec('reset role;set role service_role');
+  await assert.rejects(db.query('select * from private.square_credentials'),/permission denied/);
+  const locations=JSON.stringify([{id:'location-a',name:'Test Madrid',status:'ACTIVE',currency:'EUR'},{id:'location-b',name:'Second test location',status:'ACTIVE',currency:'EUR'}]);
+  await assert.rejects(db.query("select public.complete_square_oauth($1,'merchant-test','IE',$2,'v1.synthetic',now()+interval '30 days')",[state.id,locations]),/square_connection_mismatch/);
+  await db.query("select public.complete_square_oauth($1,'merchant-test','ES',$2,'v1.synthetic',now()+interval '30 days')",[state.id,locations]);
+  await assert.rejects(db.query("select public.complete_square_oauth($1,'merchant-test','ES',$2,'v1.synthetic',now()+interval '30 days')",[state.id,locations]),/invalid_oauth_state/);
+  const first=(await db.query<{id:string}>('select public.claim_square_refresh($1,1) id',[entity])).rows[0].id;assert.ok(first);
+  assert.equal((await db.query<{id:string|null}>('select public.claim_square_refresh($1,1) id',[entity])).rows[0].id,null);
+  await assert.rejects(db.query("select public.finish_square_refresh($1,$2,'v1.new',now()+interval '30 days')",[entity,randomUUID()]),/stale_refresh/);
+  await db.query("select public.finish_square_refresh($1,$2,'v1.new',now()+interval '30 days')",[entity,first]);
+  await asUser(db,owner);await db.query("select public.assign_square_location($1,'location-a')",[loc]);
+  await assert.rejects(db.query("select public.assign_square_location($1,'unknown-location')",[loc]),/square_location_mismatch/);
+  await asUser(db,other);assert.equal((await db.query('select * from public.square_connections')).rows.length,0);
+  await assert.rejects(db.query("select public.assign_square_location($1,'location-a')",[loc]),/access_denied/);
+  await asUser(db,owner);await db.query('select public.request_square_disconnect($1)',[entity]);
+  await db.exec('reset role;set role service_role');await db.query('select public.finish_square_disconnect($1)',[entity]);
+  assert.equal((await db.query<{data:unknown}>('select public.square_connection_context($1) data',[entity])).rows[0].data,null);
+  await asUser(db,owner);const revoked=digest('revoked-during-exchange');
+  await db.query("select public.start_square_oauth($1,$2,'es')",[entity,revoked]);
+  const pending=(await db.query<{data:{id:string}}>('select public.consume_square_oauth($1) data',[revoked])).rows[0].data;
+  await db.exec('reset role');await db.query("update auth.users set banned_until=now()+interval '1 day' where id=$1",[owner.id]);
+  await db.exec('set role service_role');
+  await assert.rejects(db.query("select public.complete_square_oauth($1,'merchant-test','ES',$2,'v1.synthetic',now()+interval '30 days')",[pending.id,locations]),/invalid_oauth_actor/);
+ }finally{await db.close();}
+});

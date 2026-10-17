@@ -7,6 +7,12 @@ El primer caso es Barão: Mislata y Cork. El producto debe admitir otros cliente
 ## Contexto que debes leer
 
 Al empezar una sesión, lee `README.md` y `docs/PROJECT_STATUS.md`.
+Para cobros, la entrega vigente es Square V4: lee primero la sección más reciente
+de `docs/HANDOFF_LATEST.md` y `docs/SQUARE_V4_STATUS.md`. El encargo aportado está
+en `PROMPT_SQUARE_V4.txt` y `docs/SQUARE_V4_IMPLEMENTACION.md`; V3 se conserva como
+antecedente. Square cobra cuotas de alumnos solo en Sandbox local. Stripe sigue
+reservado a la suscripción SaaS y a sus contratos existentes. Esta entrega no
+autoriza push, despliegue, base alojada, pagos reales ni cambios en Aimos.
 Antes de la primera implementación, lee también:
 - `INSTRUCCIONES_ACTUALIZADAS.md` y `PROMPT_ARRANQUE_CODEX.txt`: encargo vigente ampliado.
 - `docs/SERVICE_PROVISIONING_V2.md`: recursos de desarrollo autorizados y límites.

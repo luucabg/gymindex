@@ -1,5 +1,7 @@
 # Cobros V3: implementación y verificación
 
+Antecedente de Square V4. Desde el 17 de octubre, [SQUARE_V4_STATUS.md](SQUARE_V4_STATUS.md) describe el cobro de alumnos en Sandbox local. Reutiliza los contratos, QR, períodos, deuda, incidencias y bajas de este documento. Stripe SaaS y los contratos Stripe existentes se conservan. Las menciones históricas a Square pendiente de credenciales no describen el entorno local actual. La aplicación alojada mantiene V3, sin esta activación Square.
+
 Fecha: 16 de octubre de 2026. Publicación autorizada en gymindex.app, con migraciones 18 a 26 y programador alojado cada cinco minutos. Cuatro recorridos privados y 34 públicos aprobados sobre el dominio. Se conservan controles de staging y proveedores de tarjeta desactivados. La nueva migración separa el contador de invitaciones de los avisos de cobros y conserva el presupuesto global de envío. Resultados y límites de publicación en HANDOFF_LATEST.md; el resto documenta también los ensayos locales previos.
 
 ## Resultado por hallazgo

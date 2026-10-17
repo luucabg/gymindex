@@ -1,6 +1,51 @@
 # Entrega y reanudación
 
-Actualizado: 16 de octubre de 2026.
+Actualizado: 17 de octubre de 2026.
+
+## Entrega vigente: Square V4 local, sin publicación
+
+Trabajo en `codex/square-v4`, desde 78b0db4. Implementados OAuth por entidad y sede, credenciales cifradas y renovación, enlace/QR individual, SDK de tarjeta, mensualidad, mes suelto, matrícula, eventos firmados y conciliación sobre la contabilidad V3. Stripe SaaS y contratos existentes conservados. Migraciones 27 a 40 aplicadas únicamente a `supabase_db_gymindex-local`; la base alojada permanece en 26. No se ha hecho push ni despliegue y no se han usado alumnos reales, claves del ZIP o Aimos.
+
+Integración real Square Sandbox verificada en España e Irlanda: cobros mensuales de 75 y 120 EUR, cobros únicos, separación entre dos hijos del mismo pagador, rechazo y recuperación, renovación OAuth, cambio de tarjeta ES, baja desde gymindex ES, baja externa IE, devolución parcial ES y disputas ES/IE. SDK y 3DS comprobados en Chrome móvil emulado, con HTTPS confiable y CSP; sin PAN/CVV en la API de gymindex. Dos pestañas del mismo navegador retienen cada contrato. Respuesta perdida y carreras de cancelación usan simulaciones de transporte identificadas en sus pruebas.
+
+El webhook temporal recibió avisos reales y firmados. Square mostró HTTP 200 para pagos y facturas y 204 para eventos no consumidos. Se comprobó la cola con 100 eventos Square completados, sin pendientes. Después se encoló una notificación local de medición sobre una suscripción real de Sandbox: terminó en 2,29 segundos con seis consultas Square, una a vendedor, localización, suscripción, factura, pedido y pago. No se hizo un cargo en esa medición. No representa carga sostenida.
+
+Se reprodujo y corrigió un fallo de período en la factura irlandesa emitida después de medianoche UTC. La prueba nueva falló antes del cambio y pasó después. Los avisos originales se recuperaron con su backoff normal, sin reenviar tarjeta ni repetir el cobro. También se corrigieron la recuperación después de rechazo de un pago único, la cobertura confundida entre contratos de un mismo alumno y el contexto de pagador compartido entre pestañas.
+
+Verificaciones finales ejecutadas:
+
+| Comando | Resultado |
+| --- | --- |
+| `npm run lint` | Sin errores. |
+| `npm run typecheck` | Generación de rutas y TypeScript correctos. |
+| `npm test` | 30 aprobadas. |
+| `npm run test:db` | 29 aprobadas, migraciones y RLS PostgreSQL/PGlite. |
+| `node scripts/local-v3.mjs build` | Build local correcto. |
+| `node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config .local/public-v4.config.ts` | 34 aprobadas, web pública y acceso, escritorio y móvil Chrome. Configuración temporal con base local 3001 y sin servidor adicional. |
+| `node scripts/local-v3.mjs test` | 4 aprobadas; 2 fallidas al esperar el correo por agotamiento del presupuesto local de 80 primeros envíos/24 h. No se reinició ni elevó el límite. |
+| `node scripts/test-square-browser.mjs --execute-sandbox`, también `--ireland` | Recorridos ES/IE comprobados, incluida cobertura y separación entre hermanos en pestañas. La repetición consulta el pago existente. |
+| Scripts `test-square-sandbox`, `test-square-management`, `test-square-adjustments` y `test-square-recovery` | Operaciones de Sandbox y persistencia comprobadas; comandos y alcance exactos en SQUARE_V4_STATUS. |
+| `node --experimental-strip-types --test tests/review-export.test.ts` | Exportador por inclusión y detección de rutas/secretos aprobados. |
+
+La gestión del pagador en las pruebas Square utiliza el código de su propia cola sintética con `--queue-code` cuando el correo local está bloqueado. Esto comprueba verificación, permisos y baja, pero no demuestra entrega a un buzón. La regresión V3 original se conserva fallida por esa dependencia, sin sustituir su prueba de envío. No se ha enviado correo nuevo al propietario ni a alumnos en esta entrega.
+
+### Arranque y cierre del túnel
+
+Mantener Docker y Supabase local activos. Ejecutar `node scripts/migrate-local.mjs` solo si quedan migraciones locales; después `node scripts/local-v3.mjs` para HTTP 3001/OAuth y `node scripts/local-v3.mjs https` para tarjeta en HTTPS localhost 3002. Claves locales ya preparadas en `.env.square.local`; no copiarlas al entorno alojado. Certificado confiable en `.local/tls`. Preparación sintética y enlaces en `.local/square-fixture.json`, excluido de Git.
+
+La suscripción `gymindex local V4 temporary` quedó Disabled en Square Sandbox, y se detuvieron el relay 3003 y cloudflared al terminar. No queda la aplicación expuesta por ese túnel. Reabrir otra prueba requiere una URL vigente y ajustar la URL de firma; no usar la URL antigua como servicio permanente. Las conexiones OAuth ES/IE se conservan, no se revocaron ni rotaron por iniciativa propia.
+
+Capturas seleccionadas sin secretos en `.local/evidence`: `square-browser-ES.png`, `square-browser-IE.png`, `square-academy-ledger.png`, `square-webhook-delivery.png` y `square-webhook-disabled.png`. Se inspeccionaron pagador móvil, panel de incidencias y estado Disabled. Logs finales en `.local/v4-*-final.log`. Logs y capturas intermedias no se versionan ni exportan.
+
+`node scripts/export-review.mjs` generó y comprobó un ZIP de 281 archivos en `.local/review`, con manifiesto de hashes. Excluye entornos, sesiones, capacidades, claves, volcados y logs. El escáner rechazó un literal sintético del test; se cambió la construcción del dato, sin debilitar el patrón. `node scripts/check-staged.mjs` revisó 71 rutas preparadas sin archivos excluidos ni patrones de credenciales. La comparación adicional con los valores locales de credenciales y capacidades no encontró coincidencias en esos 71 archivos ni en los 281 exportados. Se revisó el diff y `git diff --cached --check` no encontró errores de espacio. Esto no equivale a una auditoría externa de seguridad.
+
+### Pendiente y siguiente acción humana
+
+No falta una credencial para continuar en local. Falta repetir las dos regresiones al vencer el límite de envío y probar entrega externa de códigos/justificantes a un buzón autorizado. También quedan revocación OAuth real y reconexión, carga prolongada, Safari/iPhone y Android físicos, y aceptación de Felipe. El SDK usa inglés en sus campos cuando la interfaz de gymindex está en portugués, por los idiomas disponibles del proveedor.
+
+Para un entorno alojado hace falta autorización específica, datos separados y plan de respaldo/restauración, correo y ejecución periódica. El código rechaza intencionadamente Square desde Vercel y bases alojadas en esta entrega: no basta con cambiar una variable. Live, banco, migración de suscripciones y biometría real siguen fuera de este cierre. La publicación V3 de abajo es histórica y no autoriza publicar V4.
+
+Detalle, matriz de evidencias y fuentes en [SQUARE_V4_STATUS.md](SQUARE_V4_STATUS.md). Inventario sin valores y plan del propietario en [SECURITY_CREDENTIALS_REVIEW.md](SECURITY_CREDENTIALS_REVIEW.md).
 
 ## Publicación autorizada de V3 y portada
 

@@ -10,7 +10,7 @@ export async function billingAction(_:FormState,form:FormData):Promise<FormState
  try{
   let result;
   switch(v("operation")){
-   case "enrolment":if(v("terms_confirmed")!=="on")return{error:t.error};result=await db.rpc("create_enrolment",{p_id:v("id"),p_plan:v("plan_id"),p_student:v("student_id"),p_payer_name:v("payer_name"),p_payer_email:v("payer_email"),p_terms:v("terms")});break;
+   case "enrolment":if(v("terms_confirmed")!=="on")return{error:t.error};result=v("provider")==="square"?await db.rpc("create_student_contract",{p_id:v("id"),p_plan:v("plan_id"),p_student:v("student_id"),p_payer_name:v("payer_name"),p_payer_email:v("payer_email"),p_start:v("starts_on"),p_terms:v("terms"),p_provider:"square"}):await db.rpc("create_enrolment",{p_id:v("id"),p_plan:v("plan_id"),p_student:v("student_id"),p_payer_name:v("payer_name"),p_payer_email:v("payer_email"),p_terms:v("terms")});break;
    case "contract":if(v("terms_confirmed")!=="on")return{error:t.error};result=await db.rpc("create_student_contract",{p_id:v("id"),p_plan:v("plan_id"),p_student:v("student_id"),p_payer_name:v("payer_name"),p_payer_email:v("payer_email"),p_start:v("starts_on"),p_terms:v("terms"),p_provider:v("provider")});break;
    case "service-due":result=await db.rpc("create_service_due",{p_id:v("id"),p_contract:v("contract_id"),p_start:v("period_start"),p_end:nextDay(v("period_last")),p_due:v("due_on")});break;
    case "cancellation":result=await db.rpc("communicate_cancellation",{p_contract:v("contract_id"),p_id:v("id"),p_kind:v("kind"),p_effective:v("effective_on")||null,p_reason:v("reason")});break;
