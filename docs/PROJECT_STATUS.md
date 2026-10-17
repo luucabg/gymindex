@@ -4,13 +4,15 @@ Actualizado: 17 de octubre de 2026.
 
 ## Preparación del reconocimiento, 17 de octubre de 2026
 
+Publicado `b3cb3e5` en gymindex.app, Vercel `dpl_H1GNG91oP4yEMaC36ocNLkPJaDh9`, Ready. Dominio y compilación alojada verificados. Supabase tiene las 44 migraciones.
+
 Migración 44 aplicada en Supabase local y en la base de gymindex.app, con copia previa. La cola rechaza resultados fuera de plazo, fotos vencidas o retiradas, clases canceladas, operadores sin acceso y configuraciones deshabilitadas o sin revisión. Los intentos agotados terminan como fallidos. Retirar una autorización cancela el trabajo pendiente de la sede y elimina sus propuestas; conserva las asistencias confirmadas. Revisión y retirada se serializan por organización.
 
 Verificado: 32 pruebas unitarias, 36 PostgreSQL/PGlite, lint, tipos y compilación local. Una prueba adicional sobre Supabase Auth y PostgreSQL 17.11 local comprueba los dos órdenes de confirmación y retirada con transacciones concurrentes. Solo metadatos sintéticos, sin imágenes ni motor facial. En la base alojada se conservan exactamente los registros de trece tablas antes y después de la migración; cero organizaciones con reconocimiento habilitado y cero trabajos faciales. Web ES/EN/PT y protección de rutas privadas comprobadas por HTTP.
 
 El propietario no tiene acceso al Square de Mislata. La conexión real requiere que Felipe o una persona autorizada complete OAuth. La cuenta AWS sigue sin verificar; no se ha creado ni conectado ningún recurso. El propietario refiere documentación firmada sobre reconocimiento biométrico e imagen, gestionada por Felipe, pero su texto no se ha revisado. Eso no se registra como validación completada. Pendientes motor real, alta y borrado de referencias, política de conservación, revisión de la documentación y piloto autorizado. El reconocimiento permanece desactivado. Comandos y límites en la primera sección de HANDOFF_LATEST.
 
-## Publicación vigente y autorización permanente
+## Publicación anterior y autorización permanente
 
 Publicado `793297d` en https://gymindex.app. Vercel `dpl_4CBtZBHVaLvsmiLEFgQFA6M352st`, Ready, desde GitHub `main`. Supabase alojado tiene las 43 migraciones. La comparación previa y posterior confirma conservación exacta de registros en nueve tablas, incluidas cuotas, pagos, contratos, archivos y asistencias. Copia previa de esquema, datos de aplicación y roles en una carpeta local excluida de Git. No se ha ensayado una restauración completa de esa copia.
 

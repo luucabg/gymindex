@@ -2,6 +2,8 @@
 
 ## Preparación facial, 17 de octubre de 2026
 
+Publicado `b3cb3e5` en gymindex.app. Vercel Ready y dominio comprobado tras la compilación alojada.
+
 Migración 44 aplicada en local y en la base alojada con copia previa. Corregida la validación de fotos, configuración, acceso, clases y plazos durante la cola y la revisión. Reintentos agotados terminan como fallidos. Retirada y confirmación concurrentes verificadas en PostgreSQL local; las asistencias ya confirmadas se conservan. Pasan 32 unitarias, 36 PostgreSQL/PGlite, una prueba concurrente con Auth local, lint, tipos y compilación.
 
 El motor continúa pendiente y desactivado. Siguiente hito: cuenta AWS dedicada o contexto autorizado, región y presupuesto acordados, revisión de la documentación con Felipe, alta y borrado de referencias, procesamiento por rostro y piloto supervisado. La firma comunicada por el propietario no sustituye la revisión del documento. Square de Mislata espera a un usuario autorizado para conectar su vendedor; el propietario no dispone de acceso.

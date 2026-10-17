@@ -4,6 +4,8 @@ Actualizado: 17 de octubre de 2026.
 
 ## Entrega más reciente: preparación y corrección de la cola facial
 
+Publicado `b3cb3e5` en GitHub `main` y en gymindex.app. Vercel `dpl_H1GNG91oP4yEMaC36ocNLkPJaDh9`, Ready; el dominio resuelve a ese despliegue. Compilación alojada y comprobación HTTP posterior correctas. Las funciones faciales siguen desactivadas. Evidencias en `.local/publish-recognition/`, excluidas de Git.
+
 La migración `202610160044_recognition_lifecycle.sql` está aplicada en Docker local y Supabase `wittvlzhyhxenabconnd`. No activa reconocimiento, no crea recursos AWS y no modifica asistencias existentes. El propietario confirma que no tiene acceso al vendedor Square de Mislata, que podría tener cuenta AWS y que Felipe gestiona documentación firmada de reconocimiento e imagen. La cuenta AWS y el contenido de esa documentación siguen sin verificar. No se han usado imágenes ni datos de alumnos reales.
 
 ### Cambios

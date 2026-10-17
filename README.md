@@ -6,7 +6,7 @@
 
 Consulta [HANDOFF_LATEST](docs/HANDOFF_LATEST.md) para el arranque privado, pruebas, recursos comprobados y bloqueos. El encargo vigente amplía expresamente el alcance a la aplicación real.
 
-La versión `793297d` está publicada en gymindex.app, con las migraciones 1 a 43. Logos de equipo y sede, selector y navegación comprobados en el dominio público. El código Square V4 está publicado, pero sus cobros siguen habilitados únicamente en Sandbox local de España e Irlanda. Stripe se conserva para el SaaS y contratos existentes. Arranque, resultados y límites en [SQUARE_V4_STATUS](docs/SQUARE_V4_STATUS.md).
+La versión `b3cb3e5` está publicada en gymindex.app, con las migraciones 1 a 44. Añade controles de caducidad, reintentos y retirada de autorizaciones a la cola facial, que sigue sin motor habilitado. Logos de equipo y sede, selector y navegación comprobados en el dominio público. El código Square V4 está publicado, pero sus cobros siguen habilitados únicamente en Sandbox local de España e Irlanda. Stripe se conserva para el SaaS y contratos existentes. Arranque, resultados y límites en [HANDOFF_LATEST](docs/HANDOFF_LATEST.md) y [SQUARE_V4_STATUS](docs/SQUARE_V4_STATUS.md).
 
 ## Producto
 
@@ -64,7 +64,7 @@ Las pruebas de navegador usan Google Chrome instalado. La configuración puede a
 
 La página pública incluye ES/EN/PT, demos de alumnos y clases, revisión fotográfica simulada, calculadora de precios y preguntas frecuentes. Los cambios de las demos se pierden al recargar. El área privada utiliza Supabase y una prueba de siete días autorizada en servidor. No hay reconocimiento facial real habilitado.
 
-Supabase dev tiene quince migraciones y 38 tablas públicas con RLS. Vercel sirve gymindex.app y R2 guarda archivos privados. Resend envía invitaciones y correos de acceso con logo en ES/EN/PT. La publicación y R2 fueron autorizados después del encargo inicial. El entorno sigue siendo staging con datos sintéticos y noindex. Stripe y el reconocimiento real continúan desactivados.
+Supabase dev tiene 44 migraciones y tablas públicas protegidas por RLS. Vercel sirve gymindex.app y R2 guarda archivos privados. Resend envía invitaciones y correos de acceso con logo en ES/EN/PT. La publicación y R2 fueron autorizados después del encargo inicial. El entorno sigue siendo staging con datos sintéticos y noindex. Stripe y el reconocimiento real continúan desactivados.
 
 Diseño: `DESIGN.md`. Referencias: `docs/PUBLIC_SITE_DESIGN.md`. Evidencia y límites: `docs/PUBLIC_SITE_QA.md`. Activos: `docs/ASSETS.md`.
 
