@@ -2,7 +2,47 @@
 
 Actualizado: 17 de octubre de 2026.
 
-## Entrega más reciente: publicación de los cambios pendientes
+## Entrega más reciente: preparación y corrección de la cola facial
+
+La migración `202610160044_recognition_lifecycle.sql` está aplicada en Docker local y Supabase `wittvlzhyhxenabconnd`. No activa reconocimiento, no crea recursos AWS y no modifica asistencias existentes. El propietario confirma que no tiene acceso al vendedor Square de Mislata, que podría tener cuenta AWS y que Felipe gestiona documentación firmada de reconocimiento e imagen. La cuenta AWS y el contenido de esa documentación siguen sin verificar. No se han usado imágenes ni datos de alumnos reales.
+
+### Cambios
+
+- Revalidación compartida del acceso del solicitante, configuración habilitada y revisada, proveedor, foto vigente y clase no cancelada al reclamar, entregar y revisar trabajos.
+- Rechazo de resultados de un intento vencido, inexistente o sin número de intento. Los tres intentos agotados dejan un estado fallido explícito.
+- Rechazo de resultados nulos, estudiantes ajenos, duplicados o sin permiso. Las coincidencias sintéticas no publican una puntuación de precisión.
+- Retirada y confirmación ordenadas mediante bloqueo transaccional por organización antes de bloquear las filas. La retirada elimina propuestas pendientes y conserva la asistencia ya confirmada. Autorizar de nuevo no recupera un trabajo cancelado.
+- Funciones del proceso reservadas al servidor, sin permisos nuevos para el navegador. Sin cambios en la interfaz ni dependencias nuevas.
+
+### Comprobaciones ejecutadas
+
+| Comando | Resultado |
+| --- | --- |
+| `node --experimental-strip-types --test tests/db/recognition.test.ts` antes de corregir | Una prueba previa pasa; tres regresiones nuevas fallan. Registro `.local/recognition-before.log`. |
+| Mismo comando después de corregir | Cuatro pruebas pasan. Incluyen 21 combinaciones de cambio de contexto y fase. |
+| `npm test` | 32 pasan. |
+| `npm run test:db` | 36 pasan, incluida conservación del estado financiero durante la actualización. |
+| `node scripts/migrate-local.mjs` | Migración 44 aplicada al contenedor local nombrado, sin reiniciar datos. |
+| `node scripts/local-v3.mjs script --experimental-strip-types --test tests/integration/recognition-concurrency.test.ts` | Una prueba pasa con Auth local y PostgreSQL 17.11 real. Observa espera por bloqueo y comprueba los dos órdenes de retirada y revisión. Solo metadatos sintéticos; ningún motor facial. |
+| `npm run db:types`, `npm run typecheck`, `npm run lint` | Correctos. Sin cambio en el contrato de tipos público. |
+| `node scripts/local-v3.mjs build` | Compilación de producción local correcta. |
+| `.local/publish-recognition.mjs preflight`, `backup`, `apply`, `fingerprint` | Solo migración 44 pendiente y aplicada. Copias de esquema, datos y roles excluidas de Git. Huellas exactas de trece tablas conservadas, incluidas las cuatro de reconocimiento. |
+| Consulta alojada de funciones, permisos y estado | Migración 44; cero organizaciones habilitadas, trabajos y candidatos; usuario público sin permiso para ejecutar el proceso; correcciones presentes. |
+| `node .local/photo-publish-check.mjs` | ES/EN/PT 200, www 308, rutas privadas sin caché compartida y redirección del anónimo al acceso, cron sin autorización 401. Trece scripts públicos sin coincidencias con claves privadas locales. |
+
+La primera ejecución de la nueva prueba concurrente falló por un nombre de argumento incorrecto en su preparación. Se corrigió a `p_local_start` y se repitió correctamente. Las pruebas no demuestran reconocimiento de rostros, precisión, consentimiento válido ni eliminación en AWS. No se han ejecutado nuevas pruebas visuales porque no cambia la interfaz. La copia previa presenta la advertencia conocida de dependencias circulares entre sede e imagen; no se ha ensayado su restauración completa.
+
+### Pendientes concretos
+
+1. Square Mislata: Felipe o una persona con permisos debe conectar su vendedor por OAuth. Que el propietario pague una compra piloto no concede acceso al vendedor. El Sandbox local sigue disponible.
+2. AWS: comprobar la cuenta del propietario, acordar región europea y presupuesto antes de crear recursos o habilitar gasto. Ninguna credencial nueva solicitada todavía.
+3. Documentación: obtener la plantilla sin cumplimentar o anonimizada, sin DNI ni firmas. Felipe y su asesor deben confirmar que cubre este tratamiento, proveedor, conservación y retirada. No marcar esta revisión como resuelta por la existencia de una firma.
+4. Motor: implementar alta y borrado de referencias, detección y búsqueda por cada rostro, permisos vigentes antes de enviar imágenes, borrado en proveedor y prueba supervisada. AWS `SearchFacesByImage` busca la cara mayor: requiere recortes separados para una foto de grupo. Fuente: https://docs.aws.amazon.com/rekognition/latest/APIReference/API_SearchFacesByImage.html.
+5. Validación: definir el piloto autorizado, medir errores y coste, comprobar retirada y conservación. Mantener revisión del profesor y alternativa manual. La integración real permanece desactivada hasta completar estos controles.
+
+No se ha accedido a Aimos ni se han activado cobros reales. La autorización permanente de publicación permite esta corrección compatible, sin habilitar servicios pendientes.
+
+## Entrega anterior: publicación de los cambios pendientes
 
 El propietario indicó "todo siempre ponlo en produccion". AGENTS.md recoge su autorización permanente para publicar cambios terminados y verificados, push y migraciones compatibles necesarias. No incluye cobros reales, costes nuevos, cambios destructivos, pruebas con datos reales ni Aimos.
 

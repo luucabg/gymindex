@@ -1,5 +1,11 @@
 # Roadmap vigente V2, cobros V3 y Square V4
 
+## Preparación facial, 17 de octubre de 2026
+
+Migración 44 aplicada en local y en la base alojada con copia previa. Corregida la validación de fotos, configuración, acceso, clases y plazos durante la cola y la revisión. Reintentos agotados terminan como fallidos. Retirada y confirmación concurrentes verificadas en PostgreSQL local; las asistencias ya confirmadas se conservan. Pasan 32 unitarias, 36 PostgreSQL/PGlite, una prueba concurrente con Auth local, lint, tipos y compilación.
+
+El motor continúa pendiente y desactivado. Siguiente hito: cuenta AWS dedicada o contexto autorizado, región y presupuesto acordados, revisión de la documentación con Felipe, alta y borrado de referencias, procesamiento por rostro y piloto supervisado. La firma comunicada por el propietario no sustituye la revisión del documento. Square de Mislata espera a un usuario autorizado para conectar su vendedor; el propietario no dispone de acceso.
+
 ## Publicación del 17 de octubre de 2026
 
 Completada en gymindex.app con `793297d`, Vercel Ready y migraciones 1 a 43. Logos, selector, navegación y configuración por titular publicados. Ocho recorridos sobre el dominio real aprobados con datos sintéticos, Auth y R2; 32 unitarias y 33 PostgreSQL aprobadas. La actualización conserva registros financieros y asistencias existentes. La autorización permanente del propietario sustituye los bloqueos históricos de publicación indicados debajo.
