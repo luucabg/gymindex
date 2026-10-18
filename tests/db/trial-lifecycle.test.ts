@@ -1,14 +1,23 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import {database,identity,asUser,createOrg,location} from './harness.ts';
 
 test('Trial retention only enrolls new opted-in trials; expiry denies writes but permits a complete owner export',async()=>{
  const db=await database();try{
   const owner=await identity(db,'retention@example.test');await asUser(db,owner);
-  const old=await createOrg(db,'Existing academy');await db.exec('reset role');
-  await db.exec('select public.configure_trial_policy(true)');
+  const old=await createOrg(db,'Existing academy');await location(db,old,'Existing location');await db.exec('reset role');
+  await db.query("update public.saas_accounts set trial_ends_at=now()-interval '30 days' where organization_id=$1",[old]);
+  const oldAccount=(await db.query('select * from public.saas_accounts where organization_id=$1',[old])).rows;
+  await db.exec(readFileSync('scripts/activate-new-trial-retention.sql','utf8'));
+  await assert.rejects(db.exec(readFileSync('scripts/activate-new-trial-retention.sql','utf8')),/trial_policy_already_enabled/);
+  await db.exec('rollback');
+  await db.exec('select public.advance_trial_retention();select public.purge_closed_trials()');
   assert.equal((await db.query('select * from public.trial_retention where organization_id=$1',[old])).rows.length,0);
+  assert.equal((await db.query('select * from public.email_outbox where organization_id=$1',[old])).rows.length,0);
+  assert.deepEqual((await db.query('select * from public.saas_accounts where organization_id=$1',[old])).rows,oldAccount);
+  assert.equal((await db.query('select id from public.locations where organization_id=$1',[old])).rows.length,1);
   const fresh=await identity(db,'fresh@example.test');await asUser(db,fresh);const org=await createOrg(db,'Trial academy'),loc=await location(db,org,'Location');
   await db.exec('reset role');
   await db.query("insert into public.students(organization_id,location_id,name,discipline) select $1,$2,'Student '||g,'BJJ' from generate_series(1,501) g",[org,loc]);

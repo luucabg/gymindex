@@ -118,3 +118,34 @@ test('navigation gives pending feedback while keeping the shell mounted',async({
  await expect(page.locator('.app-topbar')).toHaveAttribute('data-persistence-probe','yes');
  await expect(page.locator('.navigation-pending[data-pending=true]')).toHaveCount(0);
 });
+
+test('location and team switches show the destination while loading, recover offline and respect reduced motion',async({page,context},info)=>{
+ const a=await fixture();
+ const other=await academy(),otherOrg=other.org;
+ maintenance(`update public.organizations set name='Segundo equipo sintético' where id='${otherOrg.id}';update public.locations set name='Sede del segundo equipo' where id='${other.location}';insert into public.organization_memberships(organization_id,user_id,role) values('${otherOrg.id}','${a.id}','admin');`);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await login(page,a,a.base);
+ const switcher=page.locator('.academy-switcher'),summary=switcher.locator('summary'),feedback=page.locator('.switcher-feedback');
+ await context.setOffline(true);await summary.click();await switcher.getByRole('link',{name:'Academia Cork',exact:true}).click();
+ await expect(feedback).toContainText('Sin conexión');await expect(summary).toContainText('Vista general');
+ await context.setOffline(false);
+ for(const [name,href] of [['Academia Cork',`${a.base}?location=${a.location}`],['Segundo equipo sintético',`/es/app/o/${otherOrg.slug}`]]){
+  let release!:()=>void;const blocked=new Promise<void>(resolve=>{release=resolve;});
+  await page.route(url=>url.pathname===href.split('?')[0],async route=>{await blocked;await route.continue();});
+  await summary.click();const navigation=switcher.getByRole('link',{name,exact:true}).click();
+  try{
+   await expect(switcher).not.toHaveAttribute('open');await expect(feedback).toContainText(`Abriendo ${name}`);
+   await expect(summary).toHaveAttribute('aria-busy','true');
+   expect(await feedback.locator('svg').evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+   await page.screenshot({path:info.outputPath(name==='Academia Cork'?'location-pending.png':'team-pending.png'),fullPage:false});
+  }finally{release();}
+  await navigation;
+  await expect.poll(()=>new URL(page.url()).pathname+new URL(page.url()).search).toBe(href);
+  await expect(feedback).toBeEmpty();await expect(summary).toHaveAttribute('aria-busy','false');
+  await page.unrouteAll({behavior:'wait'});
+ }
+ await expect(page.locator('.team-name')).toHaveText('Segundo equipo sintético');
+ await summary.click();await expect(switcher.getByRole('link',{name:'Sede del segundo equipo',exact:true})).toBeVisible();
+ await expect(switcher.getByRole('link',{name:'Academia Cork',exact:true})).toHaveCount(0);
+});

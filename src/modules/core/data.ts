@@ -28,14 +28,16 @@ export const organizationContext=cache(async function organizationContext(locale
   const {db,user}=await requireUser(locale);
   const org=optional(await db.from("organizations").select("*").eq("slug",slug).maybeSingle<Organization>());
   if(!org) notFound();
-  const member=optional(await db.from("organization_memberships").select("*").eq("organization_id",org.id).eq("user_id",user.id).eq("status","active").maybeSingle<Membership>());
-  if(!member) notFound();
-  const [locations,subscription,organizations,retention]=await Promise.all([
+  // Independent reads retain RLS and share the authenticated user's client.
+  const [membership,organizations,locations,subscription,retention]=await Promise.all([
+    db.from("organization_memberships").select("*").eq("organization_id",org.id).eq("user_id",user.id).eq("status","active").maybeSingle<Membership>(),
+    memberOrganizations(db,user.id),
     db.from("locations").select("*").eq("organization_id",org.id).eq("active",true).order("created_at").order("id").returns<Location[]>(),
     db.from("saas_accounts").select("status,trial_ends_at,current_period_end,pilot_ends_at").eq("organization_id",org.id).single<SaasAccount>(),
-    memberOrganizations(db,user.id),
     db.from('trial_retention').select('delete_after,state').eq('organization_id',org.id).maybeSingle(),
   ]);
+  const member=optional(membership);
+  if(!member) notFound();
   const saas=checked(subscription);
   const expiry=saas.status==="trialing"?saas.trial_ends_at:saas.status==="pilot"?saas.pilot_ends_at:saas.status==="active"?saas.current_period_end:null;
   return {db,user,org,member,locations:checked(locations),organizations,saas,retention:optional(retention),writable:Boolean(expiry&&new Date(expiry)>new Date())};

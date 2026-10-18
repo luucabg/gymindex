@@ -48,6 +48,15 @@ test(`${locale}: public signup, delivered confirmation, scanner-safe link and se
  try {
   const confirmed = await other.newPage();
   await confirmed.goto(confirmation.href);
+  await expect(confirmed.getByRole('button',{name:labels[0],exact:true})).toBeEnabled();
+  const gap=await confirmed.evaluate(()=>{
+   const description=document.querySelector('.confirmation-description')!.getBoundingClientRect();
+   const button=document.querySelector('.auth-confirm button')!.getBoundingClientRect();
+   return button.top-description.bottom;
+  });
+  expect(gap).toBeGreaterThanOrEqual(28);
+  expect(await confirmed.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  if(locale==='es')await confirmed.screenshot({path:testInfo.outputPath('confirmation.png'),fullPage:true});
   await confirmed.getByRole('button', {name: labels[0], exact: true}).click();
   await expect(confirmed.getByRole('heading', {name: labels[1], exact: true})).toBeVisible();
   expect(await confirmed.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
