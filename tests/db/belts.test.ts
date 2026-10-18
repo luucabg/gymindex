@@ -9,7 +9,7 @@ test('catalogue aliases, real aggregation, authoritative degrees, custom colours
   const owner=await identity(db,'belts-owner@example.test');await asUser(db,owner);const org=await createOrg(db,'Synthetic belts'),loc=await location(db,org,'Synthetic location');
   for(const b of bjjBelts)for(const alias of b.aliases.flatMap(a=>[a,a.toUpperCase()]))assert.equal((await db.query<{k:string}>('select public.belt_key($1) k',[alias])).rows[0].k,b.key,alias);
   const students:string[]=[];for(const grade of ['Blanco','branco','White','balnco']){const id=randomUUID();students.push(id);await db.query("select public.save_student($1,$2,$3,'Synthetic pupil','BJJ',$4,true)",[org,loc,id,grade]);}
-  type Row={grade:string;color:string|null;students:number};const belts=async()=>(await db.query<{x:{belts:Row[]}}>('select public.academy_insights($1) x',[org])).rows[0].x.belts;
+  type Row={discipline:string;grade:string;color:string|null;students:number};const belts=async()=>(await db.query<{x:{belts:Row[]}}>('select public.academy_insights($1) x',[org])).rows[0].x.belts;
   assert.equal((await belts()).find(r=>r.grade==='white')?.students,3);assert.equal((await belts()).find(r=>r.grade==='balnco')?.students,1);
   assert.equal((await db.query<{grade:string}>('select grade from public.students where id=$1',[students[1]])).rows[0].grade,'branco','reading charts never rewrites historical data');
   const save=async(grade:string,degrees:number,color:string|null=null)=>{const row=(await db.query<{revision:number}>('select revision from public.student_disciplines where student_id=$1',[students[0]])).rows[0];return db.query("select public.save_student_discipline($1,'BJJ',$2,$3,null,true,$4,$5)",[students[0],grade,degrees,row.revision,color]);};
@@ -26,5 +26,10 @@ test('catalogue aliases, real aggregation, authoritative degrees, custom colours
   const fresh=randomUUID();await db.query("select public.save_student_details($1,$2,$3,'Synthetic custom','BJJ','Custom badge',true,null,'','#ab1234',3)",[org,loc,fresh]);
   assert.equal((await db.query<{grade_color:string}>('select grade_color from public.student_disciplines where student_id=$1',[fresh])).rows[0].grade_color,'#ab1234');
   await assert.rejects(db.query("select public.save_student_details($1,$2,$3,'Rejected','BJJ','white',true,null,'',null,5)",[org,loc,randomUUID()]),/invalid_belt_degrees/);
+  for(const grade of ['Black','Red / White','Red'])await db.query("select public.save_student_details($1,$2,$3,'Synthetic black category','BJJ',$4,true,null,'')",[org,loc,randomUUID(),grade]);
+  assert.equal((await belts()).find(r=>r.grade==='black')?.students,4);assert.equal((await belts()).some(r=>['red-black','red-white','red'].includes(r.grade)),false);
+  assert.equal((await db.query<{grade:string}>('select grade from public.students where id=$1',[senior])).rows[0].grade,'Red / Black');
+  const judo=(await db.query<{id:string}>("select public.create_organization('Synthetic Judo','ES','Europe/Madrid','es',array['Judo']) id")).rows[0].id,judoLoc=await location(db,judo,'Synthetic Judo location');await db.query("select public.save_student($1,$2,$3,'Synthetic judoka','Judo','Red',true)",[judo,judoLoc,randomUUID()]);
+  assert.equal((await db.query<{x:{belts:Row[]}}>('select public.academy_insights($1) x',[judo])).rows[0].x.belts.find(r=>r.discipline==='Judo')?.grade,'red');
  }finally{await db.close();}
 });

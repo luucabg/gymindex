@@ -6,9 +6,9 @@ import { privateCopy,tr } from "@/content/private-app";
 
 export type FormState = { error?: string; success?: string };
 const subscribe = () => () => {};
-export function ActionForm({ action, children, label, locale, className = "", disabled = false,saveAndExit=false,pendingLabel,submitDisabled=false }: {
+export function ActionForm({ action, children, label, locale, className = "", disabled = false,saveAndExit=false,pendingLabel,submitDisabled=false,resetOnSuccess=true }: {
   action: (state: FormState, form: FormData) => Promise<FormState>;
-  children: React.ReactNode; label: string; locale: Locale; className?: string; disabled?: boolean;saveAndExit?:boolean;pendingLabel?:string;submitDisabled?:boolean;
+  children: React.ReactNode; label: string; locale: Locale; className?: string; disabled?: boolean;saveAndExit?:boolean;pendingLabel?:string;submitDisabled?:boolean;resetOnSuccess?:boolean;
 }) {
   const preserveValues = useRef(false);
   // Prevent early edits from being replaced when React attaches on a slow device.
@@ -25,7 +25,7 @@ export function ActionForm({ action, children, label, locale, className = "", di
       preserveValues.current=true;
       return {error:tr(locale,'No hemos podido confirmar el guardado. Conservamos tus datos en esta página. Comprueba la conexión y revisa el estado antes de reintentar.','We could not confirm the save. Your entries remain on this page. Check your connection and the current status before retrying.','Não foi possível confirmar a gravação. Os dados mantêm-se nesta página. Verifique a ligação e o estado antes de tentar novamente.')};
     }
-    preserveValues.current=Boolean(result.error);
+    preserveValues.current=Boolean(result.error)||!resetOnSuccess;
     if(result.success&&["photo","session","schedule","attendance"].includes(String(form.get("operation"))))window.dispatchEvent(new Event("gymindex:class-updated"));
     return result;
   }, {});

@@ -69,6 +69,15 @@
 .belt-fields>label,.belt-fields .form-row>label { min-width:0; }
 .belt-fields input[type="color"] { width:100%; height:46px; padding:5px; cursor:pointer; }
 .belt-preview { padding:12px 0; }
+.degree-field { display:grid; gap:7px; }
+.degree-stepper { display:flex; align-items:stretch; width:min(100%,220px); }
+.degree-stepper button { display:grid; place-items:center; flex:0 0 48px; min-height:48px; padding:0; border:1px solid #cdd3da; background:white; color:var(--blue); cursor:pointer; touch-action:manipulation; }
+.degree-stepper button:first-child { border-radius:7px 0 0 7px; }
+.degree-stepper button:last-child { border-radius:0 7px 7px 0; }
+.degree-stepper button:disabled { color:var(--muted); background:var(--paper); cursor:default; }
+.app-form .degree-stepper input { min-width:0; min-height:48px; border-radius:0; border-inline:0; text-align:center; font-size:16px; font-variant-numeric:tabular-nums; appearance:textfield; }
+.degree-stepper input::-webkit-inner-spin-button,.degree-stepper input::-webkit-outer-spin-button { appearance:none; margin:0; }
+@media(hover:hover) { .degree-stepper button:not(:disabled):hover { background:var(--blue-soft); } }
 .training-totals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:20px 0; }
 .training-totals dt { font-size:12px; color:var(--muted); min-height:36px; line-height:1.4; }
 .training-totals dd { margin:6px 0 0; font-size:28px; font-weight:650; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }

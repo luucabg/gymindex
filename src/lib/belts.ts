@@ -19,7 +19,7 @@ export const bjjBelts:BeltPreset[]=[
   belt(key,en,es,pt,color,aliases,'kids',11),
   belt(`${key}-black`,`${en} / Black`,`${es} / negro`,`${pt} / preto`,color,aliases.flatMap(a=>['black','negro','preto'].map(v=>`${a} ${v}`)),'kids',11,0,'#242c36'),
  ]),
- belt('red-black','Red / Black','Rojo / negro','Vermelho / preto','#bd4141',[],'senior',7,7,'#242c36'),
+ {...belt('red-black','Red / Black','Negro / Rojo','Preto / Vermelho','#bd4141',['Rojo / negro','Vermelho / preto','Black / Red'],'senior',7,7,'#242c36'),en:'Black / Red'},
  belt('red-white','Red / White','Rojo / blanco','Vermelho / branco','#bd4141',[],'senior',8,8,'#f4f5f7'),
  belt('red','Red','Rojo','Vermelho','#bd4141',['roja','vermelha'],'senior',10,9),
 ];
@@ -29,7 +29,9 @@ export function beltPreset(grade:string){const key=normalizeBelt(grade);return b
 export function beltName(grade:string,locale:Locale){return beltPreset(grade)?.[locale]||grade;}
 export function beltPaint(grade:string,custom?:string|null){return beltPreset(grade)?.color||(/^#[0-9a-f]{6}$/i.test(custom||'')?custom!:'#98a3b5');}
 export const isGrappling=(discipline:string)=>['grappling','no-gi','nogi','grappling-no-gi'].includes(normalizeBelt(discipline));
-export function beltOptions(discipline:string){return isGrappling(discipline)?[]:isBjj(discipline)?bjjBelts:bjjBelts.filter(b=>!b.accent&&b.group!=='senior').map(b=>({...b,min:0,max:20,group:'general' as const}));}
+export function beltCategoryKey(grade:string,discipline:string){const rank=beltPreset(grade);return isBjj(discipline)&&rank?.group==='senior'?'black':rank?.key;}
+export function bjjBlackGrade(degrees:number){return bjjBelts.find(b=>b.group==='senior'&&degrees>=b.min&&degrees<=b.max)?.value||'Black';}
+export function beltOptions(discipline:string){return isGrappling(discipline)?[]:isBjj(discipline)?bjjBelts.filter(b=>b.group!=='senior').map(b=>b.key==='black'?{...b,max:10}:b):bjjBelts.filter(b=>!b.accent&&b.group!=='senior').map(b=>({...b,min:0,max:20,group:'general' as const}));}
 export function degreeText(degrees:number,locale:Locale){return locale==='es'?`${degrees} ${degrees===1?'grado':'grados'}`:locale==='pt'?`${degrees} ${degrees===1?'grau':'graus'}`:`${degrees} ${degrees===1?'degree':'degrees'}`;}
 
 // This records an instructor's decision, never determines eligibility by attendance.

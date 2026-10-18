@@ -1,5 +1,65 @@
 # Auditoría UX/UI de gymindex
 
+## 19/10/2026. Categoría Negro y consulta de referencias
+
+Negro reúne los grados 0 a 10 en BJJ y BJJ Gi. El nombre y el dibujo muestran
+el nivel exacto, sin opciones adicionales de coral o rojo. Se conserva el
+historial y la progresión confirmada por el profesor. La agrupación del gráfico
+se hace en servidor antes del límite de categorías. Otras disciplinas conservan
+su catálogo. Migración 72 aplicada en staging y principal con copias de esquema,
+datos y roles; 21 tablas idénticas inmediatamente antes y después, y permisos
+de las dos funciones conservados.
+
+La corrección incorpora botones de 48 px para quitar y añadir un grado, límites
+nativos, edición numérica directa y teclado. El guardado automático de React
+vaciaba el selector visible pese a persistir el nivel: ActionForm permite ahora
+conservar valores tras guardar una edición. Los formularios de alta mantienen
+el vaciado habitual tras éxito y las entradas tras error. La incorporación de
+otro deporte reinicia el control cuando cambia el catálogo disponible.
+
+Consultas reales mediante las skills Arc, 21st-cli-use e Impeccable:
+
+- Arc MCP: petición initialize a https://uiarc.dev/api/mcp, respuesta 401. No se
+  declara autenticado. Catálogo público https://uiarc.dev/r/catalog.json y
+  documentación de Number field, Select y Confirm morph obtenidos con HTTP 200.
+  Búsqueda acotada de number, stepper, select y confirm entre elementos gratuitos.
+- [Arc Number field](https://uiarc.dev/components/number-field/markdown): se
+  adapta el patrón de controles explícitos, límites y nombres accesibles. No se
+  incorpora su código, repetición al mantener pulsado, arrastre ni dígitos móviles,
+  innecesarios para registrar un grado deliberadamente.
+- [Arc Select](https://uiarc.dev/components/select/markdown): se conserva el select
+  nativo del proyecto para la lista cerrada y su experiencia en iOS, sin instalar
+  Radix ni modificar la arquitectura.
+- [Arc Confirm morph](https://uiarc.dev/components/confirm-morph/markdown): se
+  descarta su patrón destructivo para graduaciones. La confirmación existente
+  muestra destino y fecha y espera la persistencia real.
+- 21st: búsqueda gratuita autenticada `number stepper input form confirmation
+  accessible mobile`, cinco resultados. Vista previa de
+  [Number Field de coss.com](https://21st.dev/@coss.com/components/number-field)
+  descargada e inspeccionada. Se adapta su agrupación de menos, valor y más al
+  azul, tipografía y bordes de gymindex. Registration Stepper y Quantity Stepper
+  descartados por pasos y movimiento sin valor para esta tarea. Sin recuperar
+  código de pago, instalar componentes ni consumir acciones de generación.
+- Impeccable: contexto cargado una vez, criterio Operate y revisión conjunta
+  de capturas a 1366 y 390 px, con comprobación adicional a 320 y movimiento
+  reducido. Detector manual: 56 avisos consultivos de tokens, sin hallazgos no
+  consultivos. Los valores nuevos de borde, radio y tamaño reutilizan los
+  controles existentes; 16 px evita ampliar el campo al enfocarlo en iPhone.
+
+Verificación local: 73 unitarias y 71 PostgreSQL aprobadas; tipos, lint y build
+aprobados. Diez casos distintos de ficha, graduación, gráficos, datos privados e
+idiomas comprobados en Chrome y WebKit. El primer pase del nuevo control detectó
+dos expectativas con mayúsculas incorrectas y un aviso nativo de WebKit al
+reemplazar documentos con solicitudes pendientes. Corregido el texto esperado y
+esperado el fin de red, sin retirar la aserción de cero errores. Cuatro casos
+repetidos y aprobados. Otros seis casos de ActionForm comprueban filtros,
+borrador, validación, desconexión, guardado incierto, reintentos y alta única.
+El diagnóstico nativo confirmó que reset es cancelable y se cancela para la
+edición. Capturas y resultados en .local/black-category, sin secretos versionados.
+
+Publicación y comprobación alojada de este bloque pendientes en este punto.
+No se han hecho cargos, usado alumnos reales ni activado reconocimiento.
+
 ## 19/10/2026. Auditoría, fotos y cinturones publicados
 
 El permiso de publicación posterior sustituye la restricción local original. Bloque publicado en ambos dominios y migración 71 aplicada con copia. CI 39175263909 aprobada. Producción comprobada con recorridos completos de iPhone/WebKit y Android/Chrome: alta, errores, borrador, filtros, sedes, fotos en R2, idiomas y ascensos, con capturas revisadas. La inspección detectó márgenes en los retratos; se corrigió cliente/servidor, se añadió una regresión y se repitieron las pruebas. Evidencia, revisiones y límites exactos en HANDOFF_LATEST.md. Los resultados locales e hipótesis del informe se conservan debajo; esta publicación no convierte los recorridos parciales en revisados ni sustituye la prueba física.

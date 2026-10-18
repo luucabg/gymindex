@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {bjjBelts,beltPreset,beltName,beltOptions,beltPaint,isBjj,degreeText,nextBjjRank} from '../src/lib/belts.ts';
+import {bjjBelts,beltPreset,beltName,beltOptions,beltCategoryKey,bjjBlackGrade,beltPaint,isBjj,degreeText,nextBjjRank} from '../src/lib/belts.ts';
 test('belt catalogue uses one identity across languages and explicit custom values without guessing typos',()=>{
  for(const word of ['Blanco','branco','White',' branca '])assert.equal(beltPreset(word)?.key,'white');
  assert.equal(beltPreset('balnco'),undefined);assert.equal(beltName('white','pt'),'Branco');
@@ -13,6 +13,12 @@ test('belt catalogue uses one identity across languages and explicit custom valu
  assert.ok(isBjj('Jiu-jitsu brasileiro'));assert.ok(!isBjj('Japanese jiu-jitsu'));assert.equal(beltOptions('Judo').find(b=>b.key==='white')?.max,20);
  assert.deepEqual(beltOptions('Grappling'),[]);assert.deepEqual(beltOptions('No-Gi'),[]);
  assert.equal(degreeText(1,'es'),'1 grado');assert.equal(degreeText(1,'pt'),'1 grau');
+});
+
+test('BJJ senior colours share the Black category while retaining their precise rank',()=>{
+ const options=beltOptions('BJJ');assert.equal(options.filter(b=>b.key==='black').length,1);assert.equal(options.find(b=>b.key==='black')?.max,10);assert.equal(options.some(b=>b.group==='senior'),false);
+ for(const [degree,value]of [[0,'Black'],[6,'Black'],[7,'Red / Black'],[8,'Red / White'],[9,'Red'],[10,'Red']] as const){assert.equal(bjjBlackGrade(degree),value);assert.equal(beltCategoryKey(value,'BJJ'),'black');}
+ assert.equal(beltCategoryKey('Rojo','Judo'),'red');assert.equal(beltCategoryKey('Custom','BJJ'),undefined);assert.equal(beltName('Red / Black','es'),'Negro / Rojo');
 });
 
 test('BJJ promotion follows explicit stripes and senior colours, ending at honorary tenth degree',()=>{

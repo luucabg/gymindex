@@ -41,10 +41,11 @@ test('senior colours keep their own degree bars through 7, 8, 9 and honorary 10 
  await login(page,a,`${a.base}/students/${student}`);const card=page.locator('.sport-progress').first();const rankPanel=card.locator('.student-belt .belt-degree-panel');await expect(rankPanel.locator('i')).toHaveCount(6);await expect(rankPanel).toHaveCSS('background-color','rgb(185, 48, 54)');await expect(rankPanel).toHaveCSS('border-left-color','rgb(255, 255, 255)');
  mkdirSync('.local/student-profile-ux',{recursive:true});await card.screenshot({path:`.local/student-profile-ux/black-6-${info.project.name}.png`,animations:'disabled',scale:'css'});
  for(const degree of [7,8,9,10]){
-  await card.getByRole('button',{name:degree===10?'Siguiente grado':'Siguiente cinturón',exact:true}).click();
+  await card.getByRole('button',{name:'Siguiente grado',exact:true}).click();
   const confirm=card.getByRole('region',{name:'Registrar ascenso',exact:true});if(degree===10)await expect(confirm).toContainText('honorífico');
   await confirm.getByRole('button',{name:'Confirmar ascenso',exact:true}).click();await expect(card.locator('.student-belt')).toContainText(`${degree} grados`);await expect(rankPanel.locator('i')).toHaveCount(degree);await expect(rankPanel).toHaveCSS('background-color','rgb(244, 245, 247)');await expect(rankPanel).toHaveCSS('border-left-color',degree<9?'rgb(155, 159, 166)':'rgb(202, 157, 36)');
   if(degree<9)await expect(card.locator('.student-belt .belt-segmented')).toHaveCount(1);else await expect(card.locator('.student-belt .belt-segmented')).toHaveCount(0);
+  await card.getByText('Corregir nivel actual',{exact:true}).click();await expect(card.getByRole('combobox',{name:'Cinturón o nivel',exact:true})).toHaveValue('black');await expect(card.getByLabel('Grados o rayas',{exact:true})).toHaveValue(String(degree));await card.getByText('Corregir nivel actual',{exact:true}).click();
   mkdirSync('.local/student-profile-ux',{recursive:true});await card.screenshot({path:`.local/student-profile-ux/degree-${degree}-${info.project.name}.png`,animations:'disabled',scale:'css'});
  }
  await expect(card.locator('.bjj-promotion button')).toHaveCount(0);await page.reload();await expect(card.locator('.student-belt')).toContainText('10 grados');

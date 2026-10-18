@@ -3,6 +3,21 @@
 19/10/2026. El dibujo representa un registro, sin certificar aptitud o condición
 de profesor. No modifica edades ni permanencias para graduar.
 
+## Categoría Negro y nivel exacto
+
+El selector BJJ y BJJ Gi ofrece una sola categoría Negro, de 0 a 10 grados.
+Los grados 7, 8, 9 y 10 cambian el nombre y el dibujo sin exigir elegir otro
+cinturón: Negro / Rojo en el 7, Rojo / blanco en el 8 y Rojo en el 9 y 10.
+Siguiente grado mantiene esa secuencia y el 10 no permite otro ascenso.
+
+El nivel físico exacto sigue guardándose para conservar el historial y las
+horas desde cada graduación. La migración 72 agrupa esas apariencias bajo Negro
+en los gráficos antes de limitar categorías, sin reescribir alumnos o historial.
+Judo, Grappling, niveles infantiles y personalizados mantienen sus reglas.
+La corrección del nivel permite escribir los grados o usar botones de 48 px,
+con límites, teclado y previsualización antes de guardar. Tras guardar y recargar
+se conserva la categoría y el grado confirmados.
+
 | Cinturón | Franja de graduación | Marcas |
 | --- | --- | --- |
 | Blanco, azul, morado y marrón | Negra | Hasta cuatro blancas |

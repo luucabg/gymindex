@@ -3,7 +3,7 @@ import {useRef,useState} from 'react';
 import {ChevronRight} from 'lucide-react';
 import type {Locale} from '@/content/public-site';
 import {tr} from '@/content/private-app';
-import {beltName,degreeText,nextBjjRank} from '@/lib/belts';
+import {beltName,beltCategoryKey,degreeText,nextBjjRank} from '@/lib/belts';
 import {studentDisciplineAction} from '@/modules/core/student-actions';
 import {ActionForm} from './action-form';
 import {Belt} from './belt';
@@ -11,7 +11,7 @@ import {Belt} from './belt';
 export function BjjPromotion({locale,student,discipline,grade,degrees,revision,today}:{locale:Locale;student:string;discipline:string;grade:string;degrees:number;revision:number;today:string}){
  const [open,setOpen]=useState(false),trigger=useRef<HTMLButtonElement>(null),next=nextBjjRank(grade,degrees);
  if(!next)return null;
- const label=beltName(next.grade,locale)===beltName(grade,locale)?tr(locale,'Siguiente grado','Next degree','Próximo grau'):tr(locale,'Siguiente cinturón','Next belt','Próxima faixa');
+ const label=beltCategoryKey(next.grade,discipline)===beltCategoryKey(grade,discipline)?tr(locale,'Siguiente grado','Next degree','Próximo grau'):tr(locale,'Siguiente cinturón','Next belt','Próxima faixa');
  return <div className="bjj-promotion">
   <button ref={trigger} type="button" className="button button-outline" aria-expanded={open} disabled={open} onClick={()=>setOpen(true)}>{label}<ChevronRight size={18} aria-hidden/></button>
   {open&&<div className="promotion-confirm" role="region" aria-label={tr(locale,'Registrar ascenso','Record promotion','Registar graduação')}>
