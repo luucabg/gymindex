@@ -18,6 +18,26 @@ async function publish(db:Awaited<ReturnType<typeof database>>,loc:string,id=ran
 async function sign(db:Awaited<ReturnType<typeof database>>,student:string,policy:string,id=randomUUID(),explicit=true){
  await db.query("select public.sign_biometric_consent($1,$2,$3,'Synthetic Student','adult','123A','Synthetic Witness',$4,$5,true)",[id,student,policy,signature,explicit]);return id;
 }
+test('local policy binds country independently of language, validates authority and freezes the German signature',async()=>{
+ const db=await database();try{
+  const f=await setup(db);
+  const local=(country:string|null,language:string,authority:string|null='',name:string|null='',id:string=randomUUID(),loc=f.loc)=>db.query<{id:string}>("select public.publish_local_biometric_policy($1,$2,$3,'Synthetic controller','Synthetic address 10','privacy@example.test',$4,12,true,$5,$6,$7) id",[id,loc,language,terms,country,name,authority]);
+  await assert.rejects(local(null,'es'),/country_required/);
+  await assert.rejects(local('XX','en'),/country_required/);
+  await assert.rejects(local('DE','de'),/local_authority_required/);
+  await assert.rejects(local('OTHER','en','Synthetic authority'),/country_required/);
+  await assert.rejects(local('IE','fr'),/document_language_required/);
+  const policy=(await local('DE','de','Synthetic Land authority')).rows[0].id;
+  await local('DE','de','Synthetic Land authority','',policy);
+  await assert.rejects(local('DE','de','Changed authority','',policy),/retry_conflict/);
+  const id=await sign(db,f.student,policy),saved=(await db.query<{snapshot:{policy:{country_code:string;supervisory_authority:string;locale:string};declaration:string};record_hash:string}>('select snapshot,record_hash from public.biometric_consents where id=$1',[id])).rows[0];
+  assert.equal(saved.snapshot.policy.country_code,'DE');assert.equal(saved.snapshot.policy.supervisory_authority,'Synthetic Land authority');assert.equal(saved.snapshot.policy.locale,'de');assert.equal(saved.snapshot.declaration,consentDeclaration('de'));
+  await local('IE','es');assert.deepEqual((await db.query('select snapshot,record_hash from public.biometric_consents where id=$1',[id])).rows[0],saved);
+  const custom=(await local('OTHER','pt','Synthetic authority','Brazil')).rows[0].id;
+  assert.equal((await db.query<{country_name:string}>('select country_name from public.biometric_policies where id=$1',[custom])).rows[0].country_name,'Brazil');
+  await setup(db);await assert.rejects(local('IE','en'),/access_denied/);
+ }finally{await db.close();}
+});
 test('Consent is explicit, scoped, immutable, idempotent and does not enable recognition',async()=>{
  const db=await database();try{
   const f=await setup(db),policy=await publish(db,f.loc);

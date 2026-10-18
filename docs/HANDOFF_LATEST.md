@@ -1,8 +1,19 @@
 # Entrega y reanudación
 
+## 18/10/2026. Consentimientos por país e idioma
+
+Implementado y verificado localmente: país explícito por documento de sede, separado del país del equipo y del idioma. Bases para España, Irlanda y Alemania; documentos y firma en ES/EN/PT/DE. Otro país requiere texto revisado localmente. Alemania solicita autoridad competente del estado federado y explica el requisito condicionado de delegado. Cambiar contexto exige regenerar o confirmar adaptación. Detalle y fuentes oficiales en CONSENT_JURISDICTIONS.md.
+
+Migración 67 aplicada con copia de esquema, datos y roles en staging y principal. Trece tablas conservan sus valores anteriores, excluyendo únicamente las tres columnas nuevas y vacías de políticas. Las firmas y hashes anteriores no se modifican. Pendiente registrar el despliegue de esta ampliación.
+
+Verificación: npm test, 63 aprobadas; npm run test:db, 68 aprobadas; tipos, lint y compilación aprobados. Dos recorridos nuevos de país, idioma y firma alemana en Chrome y WebKit móvil, y dos recorridos de lectura, firma, nueva versión y retirada aprobados. Además, tres recorridos de fotos/cámara sintética aprobados y una cámara móvil omitida. Un selector inicial de la prueba no coincidía con el nombre accesible; se cambió a rol combobox y se repitieron los dos recorridos afectados, sin rebajar aserciones. PDF alemán real de cuatro páginas renderizado y leído; interacción adicional con Playwright CLI a 390 px sin desbordamiento. No hay prueba en móviles físicos ni dictamen jurídico de una academia.
+
+Evidencia reproducible ignorada en .local/consent-country: unit.log, db.log, typecheck-final.log, lint-final.log, build.log, browser-country.log y browser-existing-fixed.log. Capturas editor-mobile.png y german-consent-mobile.png; PDF german-consent-mobile.pdf y de-page-1.png a de-page-4.png. Ejecutar node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.consent.config.ts con Supabase local iniciado. Los dos recorridos nuevos y el par de regresión se ejecutaron también separados con --grep. Las pruebas remotas se limitan al staging y datos ficticios.
+
+
 ## 18/10/2026. Cinturones seleccionables y revisión del consentimiento
 
-Entrega en publicación, posterior a bba95eb. Catálogo BJJ de veinte opciones, niveles personalizados con color y grados visibles. Nombres canónicos para altas nuevas y agrupación de variantes históricas sin modificar las fichas. Blanco a marrón 0 a 4, negro 0 a 6, grados superiores 7/8/9 y variantes infantiles hasta 11 marcas. Judo conserva límites independientes. No se deducen ascensos ni se corrigen erratas por aproximación.
+Entrega publicada: 08f6792210c95058491db4225e1b919503b7c25f. CI 39156231649 aprobada. Principal dpl_AFQNR1EeRU5kbdfwdxEacGGEM6bx y staging dpl_AENA6i6WYCwRraM4j9QU8U1zP73L, Ready y con alias comprobados. Catálogo BJJ de veinte opciones, niveles personalizados con color y grados visibles. Nombres canónicos para altas nuevas y agrupación de variantes históricas sin modificar las fichas. Blanco a marrón 0 a 4, negro 0 a 6, grados superiores 7/8/9 y variantes infantiles hasta 11 marcas. Judo conserva límites independientes. No se deducen ascensos ni se corrigen erratas por aproximación.
 
 El generador exige información concreta de destinatarios, transferencias, conservación, copias y delegado si existe. Se explica la alternativa manual, retirada, límites de las fotos, menores y ausencia de exención de responsabilidad. Nuevas evidencias incluyen identidad del alumno, sede, equipo, política y caducidad dentro del hash. Cambiar nombre o nacimiento exige renovar el permiso, sin alterar las condiciones antiguas. Se coordina firma con edición de ficha. La evaluación jurídica y sus límites están en CONSENT_REVIEW_2026_10_18.md.
 
@@ -12,7 +23,7 @@ Inspección: Playwright CLI con sesión propia y datos locales ficticios, select
 
 Migraciones 65 y 66 aplicadas en staging y principal. Copias privadas de esquema/datos/roles en .local/belts/publish/{stage,main}. Trece tablas comparadas inmediatamente antes y después, incluidos perfiles, políticas y firmas: sin cambios. Identidades y contextos verificados: GitHub luucabg, principal wittvlzhyhxenabconnd y staging qvwxeownfajlfqtkrdtr. Prueba autenticada de staging con equipo nuevo: tres variantes blancas forman un grupo, cinco grados en blanco se rechazan y color personalizado persiste. Un primer intento con la antigua identidad de pruebas obtuvo cuatro alumnos por reutilizar su equipo existente; se aisló la identidad y se repitió satisfactoriamente. Solo datos ficticios.
 
-No se activan servicios, pagos ni reconocimiento. No se retocan políticas ya publicadas para aparentar aceptación de cláusulas nuevas. Requiere revisión del responsable de cada sede antes de activar biometría. Falta registrar aquí el commit, despliegues y verificación final alojada.
+No se activan servicios, pagos ni reconocimiento. No se retocan políticas ya publicadas para aparentar aceptación de cláusulas nuevas. Requiere revisión del responsable de cada sede antes de activar biometría. Diez grupos HTTP aprobados. En staging se completó lectura, firma y PDF privado con el mismo código; registro sintético da0587ad-5177-49a5-a7fd-1ee216498746.
 
 ## 18/10/2026. Gráficos, fichas por deporte y documento de consentimiento
 

@@ -67,3 +67,7 @@ Estas fuentes informan el diseño. No constituyen una validación jurídica de l
 El generador añade destinatarios, transferencias, conservación de asistencias, copias de seguridad y delegado si existe. Las nuevas evidencias identifican expresamente alumno, equipo, sede, política y caducidad. Cambiar el nombre, como ya ocurría con el nacimiento, exige renovar el permiso. Las evidencias históricas no se reescriben. La firma se coordina con las ediciones de ficha para evitar una copia de identidad obsoleta.
 
 El análisis, sus fuentes oficiales y los controles pendientes están en CONSENT_REVIEW_2026_10_18.md. La firma dibujada y el documento generado no certifican cumplimiento ni sustituyen la revisión jurídica del tratamiento concreto. Se mantiene desactivado el procesamiento facial real.
+
+## País de cada sede
+
+El documento selecciona explícitamente España, Irlanda, Alemania u otro país. El idioma es independiente y admite también alemán para lectura, firma y PDF. Cambiar estos datos exige una nueva revisión; no reescribe copias firmadas. Las bases y los límites jurídicos están documentados en [CONSENT_JURISDICTIONS.md](CONSENT_JURISDICTIONS.md).

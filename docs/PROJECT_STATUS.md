@@ -1,14 +1,23 @@
 # Estado vigente de gymindex
 
+## 18/10/2026. Consentimientos por país e idioma
+
+Implementado y verificado localmente: país explícito por documento de sede, separado del país del equipo y del idioma. Bases para España, Irlanda y Alemania; documentos y firma en ES/EN/PT/DE. Otro país requiere texto revisado localmente. Alemania solicita autoridad competente del estado federado y explica el requisito condicionado de delegado. Cambiar contexto exige regenerar o confirmar adaptación. Detalle y fuentes oficiales en CONSENT_JURISDICTIONS.md.
+
+Migración 67 aplicada con copia de esquema, datos y roles en staging y principal. Trece tablas conservan sus valores anteriores, excluyendo únicamente las tres columnas nuevas y vacías de políticas. Las firmas y hashes anteriores no se modifican. Pendiente registrar el despliegue de esta ampliación.
+
+Verificación: npm test, 63 aprobadas; npm run test:db, 68 aprobadas; tipos, lint y compilación aprobados. Dos recorridos nuevos de país, idioma y firma alemana en Chrome y WebKit móvil, y dos recorridos de lectura, firma, nueva versión y retirada aprobados. Además, tres recorridos de fotos/cámara sintética aprobados y una cámara móvil omitida. Un selector inicial de la prueba no coincidía con el nombre accesible; se cambió a rol combobox y se repitieron los dos recorridos afectados, sin rebajar aserciones. PDF alemán real de cuatro páginas renderizado y leído; interacción adicional con Playwright CLI a 390 px sin desbordamiento. No hay prueba en móviles físicos ni dictamen jurídico de una academia.
+
+
 ## 18/10/2026. Catálogo y revisión del consentimiento
 
-Código preparado para publicación. Migraciones 65 y 66 aplicadas en staging y principal, después de copias de esquema, datos y roles. Trece tablas de negocio y documentos conservan los mismos registros inmediatamente después en cada entorno. Los nuevos campos de color no reescriben niveles anteriores ni evidencias firmadas.
+Código publicado: 08f6792210c95058491db4225e1b919503b7c25f. CI 39156231649 aprobada. Principal Ready dpl_AFQNR1EeRU5kbdfwdxEacGGEM6bx y staging Ready dpl_AENA6i6WYCwRraM4j9QU8U1zP73L, con los dominios correctos. Migraciones 65 y 66 aplicadas en staging y principal, después de copias de esquema, datos y roles. Trece tablas de negocio y documentos conservan los mismos registros inmediatamente después en cada entorno. Los nuevos campos de color no reescriben niveles anteriores ni evidencias firmadas.
 
 Cinturones normalizados ES/EN/PT, opción personalizada con color, dibujo de rayas y límites BJJ comprobados en servidor. Gráficos agrupan traducciones conocidas. Valores ambiguos se conservan para que el profesor los corrija. Generador de consentimiento ampliado con datos de tratamiento exigidos, sin activar biometría ni certificar validez jurídica. Detalle en STUDENT_PROGRESS.md y CONSENT_REVIEW_2026_10_18.md.
 
 Verificado: 62 pruebas unitarias y 67 PostgreSQL, más nueve pruebas SQL afectadas repetidas tras la compatibilidad final. Typecheck, lint y compilación local aprobados. Seis recorridos de alumnos/gráficos en Chrome y WebKit móvil aprobados; cinco de firma/fotos/cámara sintética aprobados y una cámara móvil omitida. PDF de cuatro páginas renderizado y leído, idiomas y alfabeto georgiano comprobados. Playwright CLI usado para inspección interactiva a 390 px. No se han probado dispositivos físicos. Staging externo confirma agrupación de tres traducciones, rechazo de grados inválidos y persistencia de color con un nuevo equipo ficticio. El primer intento reutilizó una identidad con un equipo anterior y contaba un cuarto alumno; se corrigió el aislamiento de la prueba, no el criterio de agrupación.
 
-Pendiente en este punto: comprobar publicación del código y navegación alojada. La biometría real sigue bloqueada por sus controles técnicos y jurídicos, descritos en la revisión.
+Publicación y navegación alojada comprobadas: diez grupos de comprobaciones HTTP aprobados. Firma de alumno ficticio, persistencia y PDF privado de staging comprobados también por navegador. La biometría real sigue bloqueada por sus controles técnicos y jurídicos, descritos en la revisión.
 
 18/10/2026. Contratación SaaS publicada y habilitada en gymindex.app con Stripe real de gymindex. Primera sede: 49 EUR totales al mes o 490 EUR al año; adicional: 29/290. Sin Stripe Tax ni recargos, por decisión del titular. Siete días sin tarjeta y contratación con los días gratuitos restantes. El titular ha completado un Checkout live privado con descuento permanente del 100 %, factura pagada de cero y sin tarjeta. Ningún cargo positivo realizado.
 

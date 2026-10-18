@@ -5,6 +5,35 @@ import sharp from 'sharp';
 import {academy,login} from './fixtures';
 const terms='Condiciones sintéticas para pruebas locales. El reconocimiento de asistencia es opcional, con registro manual sin perjuicio. Las fotos se conservan 72 horas. El proveedor y los datos de este documento son ficticios. No autoriza publicidad.';
 
+test('location country, language and authority guide drafting and a German signature persists on mobile',async({page},info)=>{
+ const owner=await academy(),student=randomUUID();
+ expect((await owner.db.rpc('save_student',{p_org:owner.org.id,p_location:owner.location,p_id:student,p_name:'Synthetic Student',p_discipline:'BJJ',p_grade:'White',p_active:true})).error).toBeNull();
+ await login(page,owner,`${owner.base}/recognition?location=${owner.location}#consent-policies`);
+ for(const [label,value] of [
+  ['Persona o empresa responsable de los datos','Fiktiver Verantwortlicher'],['Dirección del responsable','Fiktive Anschrift 10'],['Correo para consultas de privacidad','privacy@example.test'],
+  ['Proveedor que reconocerá las caras','Fiktiver Anbieter, ohne Aktivierung'],['Países o regiones donde se procesarán y guardarán los datos','Europäische Union, fiktive Testdaten'],['Cuándo se borrarán las referencias faciales','Nach Widerruf, fiktive Testbedingungen'],
+  ['Otros destinatarios y para qué acceden','Nur fiktive Empfänger'],['Transferencias internacionales y garantías','Keine Übermittlungen in diesem fiktiven Test'],['Conservación de las asistencias confirmadas','Fiktive Testfrist'],['Copias de seguridad y borrado al restaurar','Fiktive Sicherungskopien, Löschung nach Test'],['Delegado de protección de datos, si existe','Fiktiver Datenschutzkontakt']
+ ])await page.getByLabel(label,{exact:true}).fill(value);
+ const country=page.getByRole('combobox',{name:'País de esta sede',exact:true}),language=page.getByRole('combobox',{name:'Idioma del documento',exact:true}),editor=page.getByRole('textbox',{name:'Documento para revisar',exact:true});
+ await country.selectOption('ES');await expect(language).toHaveValue('es');await page.getByRole('button',{name:'Generar texto del documento',exact:true}).click();await expect(editor).toHaveValue(/LOPDGDD/);
+ await country.selectOption('IE');await expect(language).toHaveValue('en');await expect(page.getByLabel('He adaptado el texto',{exact:false})).not.toBeChecked();await expect(page.locator('input[name="context_current"]')).toHaveValue('no');
+ await page.getByRole('button',{name:'Volver a generar texto',exact:true}).click();await expect(editor).toHaveValue(/Data Protection Act 2018/);await expect(editor).not.toHaveValue(/LOPDGDD|AEPD/);await expect(page.locator('input[name="context_current"]')).toHaveValue('yes');
+ await country.selectOption('OTHER');await expect(page.getByRole('button',{name:'Volver a generar texto',exact:true})).toBeHidden();await expect(page.getByLabel('Nombre del país',{exact:true})).toBeVisible();
+ await country.selectOption('DE');await expect(language).toHaveValue('de');await expect(page.getByRole('button',{name:'Volver a generar texto',exact:true})).toBeDisabled();await page.getByLabel('Autoridad de protección de datos y su web',{exact:true}).fill('Fiktive Landesaufsicht, https://example.test');
+ await language.selectOption('en');await page.getByRole('button',{name:'Volver a generar texto',exact:true}).click();await expect(editor).toHaveValue(/Bundesdatenschutzgesetz/);await expect(editor).toHaveValue(/1. Purpose/);
+ await language.selectOption('de');await page.getByRole('button',{name:'Volver a generar texto',exact:true}).click();await expect(editor).toHaveValue(/1. Zweck/);await page.getByLabel('Meses de conservación del documento firmado',{exact:true}).fill('12');await page.getByLabel('El responsable ha revisado el documento',{exact:false}).check();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.getByRole('button',{name:'Guardar documento revisado',exact:true}).click();await expect(page.locator('#consent-policies')).toContainText('versión 1');
+ await page.goto(`${owner.base}/students/${student}`);await page.getByRole('button',{name:'Dokument lesen',exact:true}).click();await expect(page.locator('.consent-document-text')).toHaveAttribute('lang','de');await expect(page.locator('.consent-document-text')).toContainText('Fiktive Landesaufsicht');await page.locator('.consent-reader-end').scrollIntoViewIfNeeded();await page.getByRole('button',{name:'Weiter zur Unterschrift'}).click();
+ await page.getByLabel('Ausweis: letzte vier Zeichen',{exact:true}).fill('123A');await page.getByLabel('Name der Person, die die Identität prüft',{exact:true}).fill('Fiktiver Trainer');await page.getByLabel('Ich habe die Identität',{exact:false}).check();await page.getByLabel('Ich willige ausdrücklich',{exact:false}).check();
+ const canvas=page.locator('.signature-field canvas');await canvas.scrollIntoViewIfNeeded();const box=(await canvas.boundingBox())!;await page.mouse.move(box.x+20,box.y+30);await page.mouse.down();await page.mouse.move(box.x+95,box.y+65,{steps:8});await page.mouse.move(box.x+150,box.y+25,{steps:8});await page.mouse.up();await page.getByRole('button',{name:'Unterschreiben und Einwilligung speichern'}).click();await expect(page.getByRole('region',{name:'Permiso de reconocimiento facial'})).toContainText('Firmado');
+ const result=await owner.db.from('biometric_consents').select('id,snapshot').eq('student_id',student).single();expect(result.error).toBeNull();const record=result.data!;expect(record.snapshot).toMatchObject({policy:{country_code:'DE',locale:'de',supervisory_authority:'Fiktive Landesaufsicht, https://example.test'}});
+ const pdf=await page.request.get(`/api/consent-document?record=${record.id}&download=1`);expect(pdf.status()).toBe(200);mkdirSync('.local/consent-country',{recursive:true});writeFileSync(`.local/consent-country/german-${info.project.name}.pdf`,await pdf.body());
+ await page.goto(`${owner.base}/consents/${record.id}`);await page.screenshot({path:`.local/consent-country/german-${info.project.name}.png`,fullPage:true});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ if(info.project.name==='consent-desktop'){writeFileSync('.local/consent-country/qa.local.json',JSON.stringify({email:owner.email,password:owner.password,base:owner.base,student,location:owner.location}));await page.context().storageState({path:'.local/consent-country/state.local.json'});}
+ await owner.db.auth.signOut();
+});
+
 test('policy, witnessed signature, immutable copy, new version and withdrawal persist',async({page,browser},info)=>{
  const owner=await academy(),student=randomUUID(),errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  expect((await owner.db.rpc('save_student',{p_org:owner.org.id,p_location:owner.location,p_id:student,p_name:'Alumno sintético',p_discipline:'Judo',p_grade:'Blanco',p_active:true})).error).toBeNull();
@@ -14,6 +43,7 @@ test('policy, witnessed signature, immutable copy, new version and withdrawal pe
  await page.getByLabel('Persona o empresa responsable de los datos',{exact:true}).fill('Responsable sintético');
  await page.getByLabel('Dirección del responsable',{exact:true}).fill('Dirección sintética 10');
  await page.getByLabel('Correo para consultas de privacidad',{exact:true}).fill('privacy@example.test');
+ await page.getByRole('combobox',{name:'País de esta sede',exact:true}).selectOption('ES');
  await page.getByLabel('Proveedor que reconocerá las caras',{exact:true}).fill('Proveedor ficticio para pruebas');
  await page.getByLabel('Países o regiones donde se procesarán y guardarán los datos',{exact:true}).fill('Unión Europea, entorno ficticio');
  await page.getByLabel('Cuándo se borrarán las referencias faciales',{exact:true}).fill('Retirada del permiso, condiciones sintéticas sin activación.');

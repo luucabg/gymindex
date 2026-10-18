@@ -1,8 +1,12 @@
 # Roadmap vigente
 
+## Consentimiento por jurisdicción
+
+Implementados país explícito por sede e idioma independiente, base común RGPD y referencias ES/IE/DE, alemán para documento, firma y PDF, revisión de cambios de contexto y opción de texto local para otros países. Verificaciones locales y migración 67 completadas. Publicación en comprobación. No equivale a aprobación jurídica ni habilita biometría. Consultar CONSENT_JURISDICTIONS.md.
+
 ## Catálogo de niveles y consentimiento revisado
 
-Implementados y comprobados el catálogo BJJ traducido, cinturones personalizados con color, rayas visibles, validación en base y gráficos sin duplicados por idioma. Revisión documentada de consentimiento y refuerzo de nuevas evidencias, sin reescribir las antiguas. Migraciones 65 y 66 aplicadas con copia; publicación del código en verificación. No se activa reconocimiento facial: la revisión concreta por sede y el proveedor real siguen pendientes. Consultar PROJECT_STATUS y CONSENT_REVIEW_2026_10_18.md.
+Implementados y comprobados el catálogo BJJ traducido, cinturones personalizados con color, rayas visibles, validación en base y gráficos sin duplicados por idioma. Revisión documentada de consentimiento y refuerzo de nuevas evidencias, sin reescribir las antiguas. Migraciones 65 y 66 aplicadas con copia; código publicado y comprobado en gymindex.app y staging. No se activa reconocimiento facial: la revisión concreta por sede y el proveedor real siguen pendientes. Consultar PROJECT_STATUS y CONSENT_REVIEW_2026_10_18.md.
 
 
 El estado comprobado por entorno está exclusivamente en PROJECT_STATUS.md. El historial resumido está en STATUS_HISTORY.md.
