@@ -10,9 +10,9 @@ Antes de habilitar nuevas pruebas con eliminación: comprobar contratación, cor
 
 ## Stripe
 
-La operación existente guarda `free_until` calculado en servidor. Checkout usa `billing_cycle_anchor` y `proration_behavior: none`: guarda el medio de pago y no factura el tramo restante. Esto admite menos de 48 horas, a diferencia del parámetro `trial_end` de Checkout. No se crea una factura de importe cero. La sesión indica `no_payment_required`; la suscripción sigue como prueba en gymindex hasta el final del tramo gratuito. Solo la conciliación autenticada confirma el estado. La URL de retorno no concede permisos.
+La operación existente guarda `free_until` calculado en servidor. Checkout usa `billing_cycle_anchor` y `proration_behavior: none`: guarda el medio de pago y no factura el tramo restante. Esto admite menos de 48 horas, a diferencia del parámetro `trial_end` de Checkout. No se crea una factura de importe cero. Al completarse, la sesión indica `no_payment_required`; la suscripción sigue como prueba en gymindex hasta el final del tramo gratuito. Solo la conciliación autenticada confirma el estado. La URL de retorno no concede permisos.
 
-Se conserva el cuerpo de la petición y la clave de idempotencia. Al cambiar mensual/anual o sedes, se confirma la caducidad de la sesión anterior. Una sesión completada no se sustituye. Si una petición antigua sin respuesta tiene el inicio de cobro en el pasado, se intenta primero recuperar con la misma clave; solo ante rechazo de validación y ausencia comprobada de una sesión asociada se retira la operación.
+Se conserva el cuerpo de la petición y la clave de idempotencia. Al cambiar mensual/anual o sedes, se confirma la caducidad de la sesión anterior. Una sesión completada no se sustituye. Si una petición antigua sin respuesta tiene el inicio de cobro en el pasado, se intenta primero recuperar con la misma clave; solo ante rechazo de validación y ausencia comprobada de una sesión asociada se retira la operación. Stripe puede omitir `param` en ese error; se admite también el mensaje exacto verificado en Sandbox, sin tratar otros errores como autorizaciones para reemplazar una operación.
 
 Fuente oficial consultada: https://docs.stripe.com/payments/checkout/billing-cycle?payment-ui=stripe-hosted. Stripe 23.0.0, API 2026-09-30.endive. No hay actualización de dependencias.
 
