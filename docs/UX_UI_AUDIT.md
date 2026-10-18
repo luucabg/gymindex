@@ -1,5 +1,9 @@
 # Auditoría UX/UI de gymindex
 
+## 19/10/2026. Auditoría, fotos y cinturones publicados
+
+El permiso de publicación posterior sustituye la restricción local original. Bloque publicado en ambos dominios y migración 71 aplicada con copia. CI 39175263909 aprobada. Producción comprobada con recorridos completos de iPhone/WebKit y Android/Chrome: alta, errores, borrador, filtros, sedes, fotos en R2, idiomas y ascensos, con capturas revisadas. La inspección detectó márgenes en los retratos; se corrigió cliente/servidor, se añadió una regresión y se repitieron las pruebas. Evidencia, revisiones y límites exactos en HANDOFF_LATEST.md. Los resultados locales e hipótesis del informe se conservan debajo; esta publicación no convierte los recorridos parciales en revisados ni sustituye la prueba física.
+
 ## Ampliación del 19/10/2026: ficha, foto y ascensos BJJ
 
 Implementada y comprobada solo en local, conservando el bloque anterior. Se

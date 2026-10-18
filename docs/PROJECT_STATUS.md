@@ -1,5 +1,11 @@
 # Estado vigente de gymindex
 
+## 19/10/2026. Auditoría, fotos y cinturones publicados
+
+Publicado y comprobado en gymindex.app y staging.gymindex.app. Código funcional b1cc5f8d89256b97e11d709ca7488c1ed49d62c8; migración 71 aplicada con copias y comparación de 21 tablas, sin reescribir registros anteriores. Auditoría de Alumnos y componentes compartidos, fotos privadas y ascensos BJJ incluidos. Corregido también el encuadre de nuevas fotos para llenar el avatar conservando los logos.
+
+CI 39175263909 aprobada: 72 unitarias, 71 PostgreSQL, tipos, lint, build y exportación. Veinte recorridos locales aprobados, dos de foto repetidos tras el ajuste y recorridos publicados completos en emulación iPhone/Android, con R2 real e imágenes sintéticas. Catorce grupos HTTP aprobados. Detalle, capturas, comandos y límites en HANDOFF_LATEST.md y UX_UI_AUDIT.md. No se han probado teléfonos físicos ni activado biometría o cobros. Los apartados locales siguientes describen el estado anterior a la publicación.
+
 ## 19/10/2026. Ficha de alumno y ascensos BJJ, solo local
 
 Revisión visual adicional: rayas un 20 % más finas; negro con franja roja entre dos bandas blancas; coral con franja blanca, bordes plateados y marcas rojas; rojo con franja blanca, bordes dorados y marcas rojas. Guía oficial IBJJF descargada y dibujos de páginas 5/6 revisados. Detalle en BJJ_GRADUATION_DISPLAY.md. Cuatro recorridos de ascenso repetidos y aprobados en Chrome/WebKit tras el ajuste; los límites no se cuentan como grados.

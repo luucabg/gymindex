@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 19/10/2026. Auditoría, fotos y cinturones publicados
+
+Entrega publicada en ambos dominios, con migración 71 y copias verificadas. Código funcional b1cc5f8d89256b97e11d709ca7488c1ed49d62c8. Auditoría de Alumnos, fotos privadas y ascensos comprobados en móvil emulado sobre producción; encuadre de retratos corregido tras revisar capturas. CI 39175263909 aprobada. Pendientes de esta entrega: teléfonos/cámara físicos, lector de pantalla y validación con entrenadores. Se conservan los límites de biometría y pagos. Los apartados siguientes registran la evolución previa; resultados completos en HANDOFF_LATEST.md.
+
 19/10/2026. Ficha simplificada y ascenso BJJ por grado/cinturón implementados y verificados localmente. Foto editable sobre imagen, confirmación y fecha del ascenso, representación de rayas/corales y rojo hasta 10 honorífico. Migración 71 solo local. Sin publicación ni cambios alojados. Cobertura y evidencia en UX_UI_AUDIT y HANDOFF_LATEST; no implica graduación automática, cambios de reglas infantiles ni certificación federativa.
 
 ## Auditoría UX/UI local, 19/10/2026
