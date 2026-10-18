@@ -1,12 +1,20 @@
 # Entrega y reanudación
 
-## Integración SaaS real, 18/10/2026, en verificación
+## Integración SaaS real, 18/10/2026
 
-Modo real específico y separado de Square y Stripe de alumnos. Parámetros de Checkout versionados; webhook con firma y entorno; vinculación de cliente a cuenta y modo; conciliación periódica de suscripciones y primeras sesiones; avisos de activación, impago y baja. Condiciones y privacidad ES/EN/PT con datos autorizados fuera de Git. Sin Stripe Tax, sin cargos reales ejecutados.
+Implementado el modo real exclusivo de la suscripción SaaS, limitado a cuenta, origen, proyecto y base principales. Cuotas de alumnos y Square conservan Sandbox. Checkout versionado, reintentos idempotentes, días gratuitos restantes, firma y entorno de eventos, recuperación periódica, baja al final del período y avisos con validación del propietario. Condiciones y privacidad ES/EN/PT, datos autorizados en variables privadas. Sin Stripe Tax ni cargos reales ejecutados.
 
-Cuenta Stripe real verificada por identidad exacta y capacidad de cobro/transferencia. Cuatro precios, portal y webhook creados; soporte, recibos y recordatorios configurados. El propietario confirmó la recepción del mensaje al alias de soporte. La API de cuenta propia no expone requirements: el auditor indica unavailable, no una verificación inventada. El estado de cuenta del Dashboard fue revisado sin tareas activas.
+Cuenta propia con cobros y transferencias activos en el panel, cuatro precios, portal, webhook, marca, recibos y recordatorios configurados. La API omite requirements; el auditor lo declara unavailable. El propietario confirmó el correo de soporte reenviado. No se ha configurado un buzón de salida para contestar manualmente como soporte.
 
-Pruebas locales: npm test, npm run test:db, npm run typecheck, npm run lint, compilación de staging y cinco recorridos de tests/integration/saas-billing.spec.ts. Las pruebas de API Stripe Sandbox aceptan Checkout V2, importe inicial cero y reutilización de sesión. La migración 58 está en staging; backups locales ignorados en .local/stripe-launch. Falta comprobar la publicación y completar el nuevo Checkout en Sandbox antes de abrir principal.
+Verificación externa en staging: Checkout con días gratis y cero inicial; segundo Checkout con factura de 49 EUR pagada en Sandbox; ambos vinculados al contrato correcto, sin duplicación al reintentar. Retorno al panel y portal comprobados en navegador. Cancelación desde el portal durante la prueba y cancelación de la cuota pagada mediante API Sandbox; conserva acceso hasta el 18 de noviembre. Cuatro correos de estado al destinatario autorizado constan delivered en eventos firmados de Resend. No se atribuye esta evidencia a cobros live.
+
+Se corrigió la interpretación de account.updated de la cuenta propia: sus cambios de perfil no son incidencias de Connect. Dieciséis eventos Sandbox se reprocesaron tras corregir la causa. Ciclo alojado: veinte procesados, cero fallos; siguiente ciclo: uno procesado, cero fallos. Backlog de cobros cero.
+
+Migraciones 58 y 59 aplicadas en local, staging y principal con copias previas; siete tablas de negocio sin cambios. La segunda evita que destinatarios .test consuman cupos de envío externo. Se cancelaron 400 correos sintéticos antiguos de principal conservando sus registros y contenido. Auditoría previa: ningún destinatario pendiente externo. Principal conserva la política de eliminación de pruebas desactivada hasta verificar contratación real; no hay inscripción retroactiva.
+
+Pruebas: npm test, 58 aprobadas; npm run test:db, 59 aprobadas en CI 39136177248 antes del último filtro de correo; seis pruebas específicas PostgreSQL de correo/invitaciones aprobadas después. Cinco recorridos locales Auth/panel con Stripe simulado, tipos y lint aprobados. Doce comprobaciones de páginas legales en ES/EN/PT a 390 y 1440 px, sin desbordamiento. CI final y publicación se registran a continuación cuando terminen.
+
+Comandos y evidencia local ignorada: .local/stripe-launch/stage-check.mjs check, check --paid, cron; migrate.mjs stage mail-proof; legal-qa.mjs; scripts/check-stripe-readiness.mjs --live. Capturas sandbox-cancel.png, stripe-subscription-emails.png, legal-stage-390.png. Las sesiones y credenciales solo están en archivos ignorados. La prueba real con tarjeta y transferencia bancaria sigue pendiente de consentimiento del titular. Reembolsos y disputas SaaS requieren revisión operativa; no se resuelven automáticamente.
 
 ## Preparación para contratación Stripe real, 18 de octubre de 2026
 

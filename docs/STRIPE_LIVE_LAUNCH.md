@@ -20,9 +20,9 @@ Condiciones y privacidad en ES/EN/PT enlazadas desde registro, pie, Checkout y p
 
 ## Evidencia y límites
 
-- 57 pruebas unitarias, 59 de base y cinco recorridos locales Auth/navegador aprobados. Stripe está simulado en estas suites locales.
-- API Sandbox externa: sesión creada, cero euros iniciales durante la prueba, días restantes conservados y una sola sesión al reintentar. La finalización y retorno se verifican antes de publicar.
-- Migración 58 en local y staging con copia previa. Principal tiene copia y espera la validación de staging.
+- 58 pruebas unitarias, 59 de base y cinco recorridos locales Auth/navegador aprobados. Stripe está simulado en estas suites locales.
+- API Sandbox externa: sesión creada, cero euros iniciales durante la prueba, días restantes conservados y una sola sesión al reintentar. Finalización, retorno y baja comprobados. Otra suscripción pagó 49 EUR en Sandbox, conservó su período al cancelar y generó correos delivered.
+- Migraciones 58 y 59 en los tres entornos con copia previa. La 59 excluye destinatarios .test de la cuota externa.
 - Panel live con cobros y transferencias activos. La API omite requirements: el comprobador declara ese dato no disponible, sin inventar una aprobación.
 - No se ha realizado un cargo real ni comprobado una transferencia bancaria.
 - Reembolsos y disputas SaaS se derivan a revisión operativa, sin resolución ni devolución automática.

@@ -1,8 +1,10 @@
 # Estado vigente de gymindex
 
-18/10/2026, integración SaaS real en verificación. Autorizadas la credencial exclusiva de la cuenta gymindex, su instalación en Vercel principal y la contratación. No se autoriza ejecutar un cargo real sin confirmación adicional. Cuatro precios live, portal con baja al finalizar el periodo y webhook creados. Stripe Tax desactivado por decisión expresa del propietario; 49 EUR es el total mensual de la primera sede. Datos públicos autorizados en variables privadas del servidor. Soporte por reenvío creado y recepción confirmada por el propietario.
+18/10/2026. Contratación SaaS live implementada y configurada para la cuenta propia de gymindex. Primera sede 49 EUR totales al mes, 490 EUR al año; adicional 29/290. Sin Stripe Tax por decisión del titular. Recursos, marca, correos y soporte configurados; recepción del reenvío confirmada. No se ha ejecutado un cargo real.
 
-Código local: modo live limitado a cuenta, proyecto, origen y base principales; cuotas de alumnos permanecen Sandbox. Migración 58 aplicada en staging con copia y siete tablas de negocio sin cambios. Principal todavía pendiente en esta entrega. Verificación: 56 unitarias y 59 PostgreSQL, cinco recorridos Auth/paneles; nuevo caso de auditoría añadido y aprobado después. Checkout V2 aceptado por Stripe Sandbox con consentimiento, importe inicial cero y reintento sin duplicación. Publicación de esta versión y pago Sandbox completo aún pendientes. El estado anterior se conserva debajo como historial.
+Migraciones 58 y 59 en principal, staging y local, con copia. Código verificado en staging: Checkout cero durante prueba, Checkout de 49 EUR con factura pagada Sandbox, retorno, portal, baja preservando período y cuatro correos entregados. Se corrigieron los eventos del perfil propio de Stripe y se reprocesaron sin fallos. Se apartaron 400 correos ficticios antiguos y se evita que .test consuma cupos externos.
+
+58 pruebas unitarias, 59 PostgreSQL en CI anterior al último filtro, seis PostgreSQL específicas posteriores, cinco recorridos Auth/navegador con Stripe simulado, doce comprobaciones legales móviles/escritorio. Publicación final en curso. La política de borrado de pruebas de principal sigue desactivada hasta comprobar contratación real. Pendiente una compra real autorizada y transferencia; reembolsos/disputas SaaS se revisan manualmente. Detalle y evidencia en HANDOFF_LATEST.md.
 
 ## Estado anterior a esta entrega
 
