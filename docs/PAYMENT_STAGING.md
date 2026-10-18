@@ -22,7 +22,7 @@ Las primeras pruebas de Stripe, España y correo usaron el registro público en 
 
 ## Procesos y código publicado
 
-Código 5f057edff6ffe65b09964c5692378cc84cfc0dc1. Staging Ready dpl_7MWjVD8r1JZfWPap9SkLBigFA5bS; gymindex.app Ready dpl_FgNp6E7d2uXFSHUgk5neqkep3FDr. Migración 55 aplicada solo a staging. Producción conserva pagos desactivados, por lo que no ejecuta las nuevas funciones Square. Aplicar 55 en la base principal será necesario antes de cualquier habilitación posterior autorizada.
+Código 949fb2d150cbadce42efbe8b42a66d60fde18e19. Staging Ready dpl_3F95QaePBNdiFi2x7PPS9snruJCr; gymindex.app Ready dpl_91SKYrB3PtZuXjHyZJZAvLDTDvp9. Migración 55 aplicada solo a staging. Producción conserva pagos desactivados, por lo que no ejecuta las nuevas funciones Square. Aplicar 55 en la base principal será necesario antes de cualquier habilitación posterior autorizada.
 
 scripts/provision-payment-staging.mjs valida el proyecto y la autenticación del cron antes de programar. Conciliación 2-59/5 y correo */5 en pg_cron; generación de horarios horaria. Solo se envía correo si hay trabajo elegible para las direcciones autorizadas. Secretos de cron en Vault, sin contraseña DB en Vercel. El programa se ejecutó realmente y no rota credenciales existentes.
 
@@ -30,7 +30,7 @@ Resend añade gymindex_environment a los mensajes. Cada webhook verifica la firm
 
 ## Resultados externos
 
-Stripe: mensual de 49 EUR y anual de 490 EUR, Checkout y tarjetas ficticias. API confirma livemode false, sesiones complete/paid, una suscripción por cliente y ocho eventos conciliados automáticamente. Paneles activos. El retorno se abrió en QA durante el bloqueo DNS; repetir la vuelta automática normal sigue pendiente.
+Stripe: mensual de 49 EUR y anual de 490 EUR, Checkout y tarjetas ficticias. API confirma livemode false, sesiones complete/paid, una suscripción por cliente y ocho eventos conciliados automáticamente. Paneles activos. El primer retorno se abrió en QA durante el bloqueo DNS. El 18 de octubre se repitió desde el navegador normal: mensualidad de 78 EUR para dos sedes, vuelta automática desde Checkout, sesión conservada y panel activo tras la conciliación. Una sesión, una suscripción, una factura pagada y cuatro eventos completados. Detalle del ensayo nuevo debajo.
 
 Square España: OAuth, credenciales cifradas, sede y preferencia guardadas. Una mensualidad con SDK real y desafío 3DS, otra mensualidad del mismo correo de pagador y un mes suelto mediante nonce público Sandbox. Cada contrato conserva su propio cliente, suscripción cuando procede y un pago. Reintentos sin duplicados, pestañas de hermanos independientes y móvil emulado 390 por 844. El simulador 3DS emitió un TypeError propio aunque completó el pago. No es una prueba en teléfono físico.
 
@@ -57,8 +57,41 @@ Peticiones reales sin código verificado rechazan preparar tarjeta, cambiar tarj
 - Catorce avisos antiguos de España e Irlanda estaban sin vinculación en staging. El worker consulta cliente y recurso directamente en Square, exige referencia exacta de contrato y comprueba que no haya contrato, cliente ni recurso vinculados en esta base. Se clasificaron como external_contract con auditoría. No se asociaron por correo o importe ni se copiaron contratos locales. Referencia ausente, conflicto o contrato conocido siguen requiriendo conciliación.
 - El contrato antiguo f24a70bc-d1f6-4e8b-8a1f-9bf4fdb66fdd fue rechazado antes de llamar a Square. La búsqueda exacta de su referencia devolvió cero clientes y la base no tenía recursos ni pagos. Se reparó solo ese fixture, con aserciones y auditoría: intento expirado, baja cerrada y operación terminal square_preflight_rejected. No se inventó cobertura ni se borró historial. El nuevo contrato pagado anterior acredita el recorrido solicitado.
 - A las 23:57 UTC el proceso automático trató 22 trabajos sin fallo. A las 00:07 UTC la cola no tenía eventos fallidos pendientes ni solicitudes Square que requirieran atención. Los seis correos están entregados; la base principal conserva sus seis eventos históricos y no incorporó ninguno de los cuatro eventos nuevos del recorrido pagado.
-- Renovación de tokens, reembolso y disputa conservan pruebas externas locales previas, no una repetición alojada nueva. Retorno normal automático de Stripe pendiente de repetir.
+- Renovación de credenciales, reembolso, disputas y retorno normal de Stripe se verificaron también en staging el 18 de octubre, según la sección siguiente. Los avisos económicos abiertos de fixtures sin cobertura o en disputa son resultados esperados, distintos de los errores técnicos de cola.
 - R2 de staging, teléfonos físicos y alta pública/Supabase SMTP no se verificaron aquí. Pagos reales requieren una autorización posterior; este entorno no los habilita.
+
+## Reembolsos, disputas, renovación y retorno, 18 de octubre
+
+Se crearon cuatro contratos y alumnos sintéticos de mes suelto mediante las funciones normales del propietario. La API alojada del pagador aceptó el nonce público de Square Sandbox. Preparar dos veces reutilizó la misma operación. Estos cuatro cargos no acreditan otra introducción de tarjeta o desafío 3DS en navegador; esos recorridos están documentados arriba.
+
+Reembolso: contrato 4d182dba-451b-4191-93b0-5a6217cd96fe, cobro de 12 EUR. Square aceptó una devolución de 3 EUR y otra de 9 EUR. Repetir cada petición con su clave de idempotencia devolvió exactamente la misma devolución. Las dos pasaron de PENDING a COMPLETED y llegaron por avisos firmados; conciliación automática, un pago y dos devoluciones por un total de 12 EUR. El saldo pendiente pasó de 3 a 12 EUR. La consulta del día siguiente devuelve ese importe vencido, sin duplicarlo. La cobertura queda sin confirmar y aparece la incidencia correspondiente. Se probó la conciliación de devoluciones iniciadas en Square; no se añadió un botón de devolución en gymindex.
+
+Disputas: el importe oficial de prueba de 88,03 EUR generó disputas externas en España e Irlanda. Una disputa abierta conserva un solo pago y una incidencia para revisión. Para el contrato español 07ef8520-0fd3-469d-9031-c77dbc9fc2a6 se aceptó la disputa PAc8jCCytxN8odVC695MU desde API Explorer Sandbox: Square ACCEPTED y gymindex lost, deuda de 88,03 EUR sin duplicación. Irlanda conserva EVIDENCE_REQUIRED como fixture abierto.
+
+En el contrato 1d521424-b3c5-4922-9b79-20ad0dc520f5, disputa DBXJMEaFJYs1jPboJkfisD, se cargó un PDF sintético llamado evidence_won.pdf y se envió como indica Square. El proveedor pasó de PROCESSING a WON. El ciclo alojado de las 00:32 UTC persistió won, recuperó cobertura, dejó saldo cero y cerró automáticamente la incidencia. El panel publicado mostró Pagado y retiró el aviso pendiente. No se concedió DISPUTES_WRITE a gymindex; las acciones de preparación del caso se hicieron con el acceso ya existente del titular en API Explorer Sandbox. No hay banco real en estas pruebas.
+
+Renovación: únicamente se adelantó la antigüedad almacenada de las dos conexiones sintéticas a siete días. El proceso automático de las 00:17 UTC renovó ambas ante Square, sin invocar manualmente el worker. Revisión de credencial de 1 a 2, ciphertext distinto, caducidad al 17 de noviembre y misma aplicación, vendedor y permisos, comprobados mediante /oauth2/token/status. No se esperó la caducidad natural de treinta días ni se amplió el acceso.
+
+Stripe: desde Configuración se abrió Checkout y se pagaron 78 EUR ficticios, 49 de base y 29 de sede adicional, con la tarjeta pública de prueba. El navegador regresó por sí mismo a settings?checkout=returned y conservó el acceso. El panel pasó de confirmando a suscripción activa para dos sedes y retiró el parámetro. Sub sub_1URhl7LTwBWJk28bYTLEuiFE, factura in_1URhl6LTwBWJk28bPlG0qybt, livemode false; una sesión completa, una suscripción activa, una factura pagada y cuatro eventos completados.
+
+Se encontró un límite incoherente: la pantalla agotaba la espera a los dos minutos, aunque la conciliación alojada tiene un ciclo de cinco. Código 949fb2d espera hasta seis minutos y consulta cada quince segundos con la pestaña visible. Conserva el bloqueo de pago repetido y la comprobación manual al agotar la espera. Tres pruebas de integración con Auth y base locales aprobadas, dos de ellas en navegador; el caso de confirmación a los cuatro minutos reprodujo el fallo antes del cambio. La liquidación y el reloj de esas pruebas son artificiales y no sustituyen el recorrido Stripe externo anterior. La prueba manual espera a que termine la última petición antes de modificar su fixture, para evitar una carrera en el propio test.
+
+El ciclo automático de las 00:32:07 UTC procesó tres trabajos sin error. Cero eventos fallidos y cero operaciones Square que requieran atención técnica. No se cambió la base principal ni se habilitaron pagos reales.
+
+Fuentes oficiales: [pruebas de disputas](https://developer.squareup.com/docs/disputes-api/sandbox-testing) y [proceso de disputas](https://developer.squareup.com/docs/disputes-api/process-disputes). Los desenlaces son simulaciones oficiales del proveedor, recibidas y conciliadas realmente en staging.
+
+Comprobaciones nuevas, de solo lectura salvo la suite local que crea sus fixtures:
+
+~~~powershell
+node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test saas-billing.spec.ts --config=.local/review.playwright.config.ts --project=review-private --reporter=line
+node --experimental-strip-types .local/payment-staging/adjustment-journeys.mjs check
+node .local/payment-staging/assert-adjustments.mjs
+node --experimental-strip-types .local/payment-staging/adjustment-journeys.mjs check-refresh
+node .local/payment-staging/check-stripe-normal-return.mjs
+node .local/payment-staging/check-queue-current.mjs
+~~~
+
+Artefactos ignorados: adjustment-partial-open-evidence.json, adjustment-final-evidence.json, refresh-evidence.json, stripe-normal-return-evidence.json, return-regression-red.log y return-regression-final.log. Capturas sin secretos: adjustments-published-panel.png y refund-published-panel.png. No volver a ejecutar prepare, prepare-won, charge, refund-partial, refund-rest o refresh-due como comprobaciones: modifican exclusivamente fixtures de staging. Las aserciones de renovación y disputa ganada fallaron antes del siguiente ciclo automático y pasaron después; no se relajaron para ocultar esa espera.
 
 ## Comprobaciones reproducibles
 
@@ -72,7 +105,7 @@ node .local/build-payment-staging.mjs
 git diff --check
 ~~~
 
-46 unitarias y 52 PostgreSQL/PGlite aprobadas. CI 39080862576 aprobada en 5f057ed, con generación de tipos, lint, compilación y exportación. El helper de compilación aislada no realiza cobros. La firma y conciliación de las suites locales usan dobles; las pruebas externas están separadas arriba. Tras publicar: ES/EN/PT 200, www 308, privado no-store, cron anónimo 401, pagador inválido 400 y trece scripts públicos sin coincidencias de credenciales privadas. Variables Vercel comprobadas: principal desactivado, staging solo Sandbox.
+46 unitarias y 52 PostgreSQL/PGlite aprobadas. CI 39082985125 aprobada en 949fb2d, con generación de tipos, lint, compilación y exportación. Tres pruebas locales de integración del retorno y checkout aprobadas, dos en navegador. El helper de compilación aislada no realiza cobros. La firma y conciliación de las suites locales usan dobles; las pruebas externas están separadas arriba. Tras publicar: ES/EN/PT 200, www 308, privado no-store, cron anónimo 401, pagador inválido 400 y trece scripts públicos sin coincidencias de credenciales privadas. Variables Vercel comprobadas: principal desactivado, staging solo Sandbox.
 
 Helpers de solo lectura disponibles en este PC, excluidos de Git:
 

@@ -1,5 +1,26 @@
 # Entrega y reanudación
 
+## Staging: reembolsos, disputas, renovación y retorno Stripe, 18 de octubre de 2026
+
+Código 949fb2d150cbadce42efbe8b42a66d60fde18e19. CI 39082985125 aprobada sobre esa revisión: 46 unitarias, 52 PostgreSQL/PGlite, tipos generados, TypeScript, lint, compilación y exportación. Staging Ready dpl_3F95QaePBNdiFi2x7PPS9snruJCr. gymindex.app y www Ready dpl_91SKYrB3PtZuXjHyZJZAvLDTDvp9, mismo código. No se añadió ninguna migración: staging conserva 55 y principal 54.
+
+Recorridos externos nuevos comprobados con datos ficticios:
+
+- Devolución de 3 EUR y después 9 EUR sobre un único cobro Square de 12 EUR. Repetir cada petición reutilizó su devolución. Webhooks y programador alojado persistieron exactamente dos devoluciones, sin duplicar pago ni saldo. Incidencia de falta de cobertura visible. La prueba ejercita devoluciones iniciadas en Square, no un nuevo botón en gymindex.
+- Disputas de 88,03 EUR en España e Irlanda. Abierta conserva revisión; aceptada en Sandbox se refleja como perdida. Otra pasó a WON mediante el PDF sintético oficial evidence_won.pdf: se recuperó la cobertura, saldo cero y cierre automático de la incidencia. El panel publicado confirma Pagado. Las acciones del vendedor se hicieron desde su acceso ya existente en API Explorer, sin ampliar los permisos de gymindex. Los estados los genera el simulador oficial de Square, no un banco real ni una respuesta inventada por la prueba.
+- Renovación de las dos conexiones por el proceso alojado de las 00:17 UTC. Se adelantó solo la antigüedad guardada de esos fixtures; Square renovó realmente los tokens. Revisión 1 a 2, cifrado actualizado, caducidad nueva y misma aplicación, vendedor y permisos comprobados por API. No se esperaron treinta días.
+- Stripe Checkout de 78 EUR ficticios para dos sedes. Retorno automático normal al panel, sesión conservada y suscripción activa tras conciliación, sin trasladar manualmente el callback. Una sesión completa, una factura pagada y una suscripción; cuatro eventos completados y livemode false.
+
+Corrección: la espera del retorno Stripe duraba dos minutos, menos que el ciclo de conciliación de cinco. Ahora espera hasta seis minutos y consulta cada quince segundos solo con la pestaña visible. No ofrece repetir un pago pendiente. Al agotar el plazo conserva la comprobación manual. Tres pruebas de integración con Auth y base locales aprobadas, dos de ellas en navegador. La nueva regresión reprodujo el fallo a los cuatro minutos antes del cambio y pasó después; reloj y liquidación de ese test son artificiales. Se corrigió además una carrera en la prueba manual, esperando el final de la última petición antes de cambiar el fixture.
+
+Verificación local adicional: npm test, npm run typecheck, npm run lint y node .local/build-payment-staging.mjs aprobados; git diff --check limpio. Detector Impeccable sin hallazgos para el componente modificado. El panel alojado se abrió y se comprobaron saldos y avisos después de publicar en staging. El ciclo automático de las 00:32:07 UTC procesó tres trabajos sin error; cero eventos fallidos y cero operaciones Square que requieran atención técnica. Las incidencias económicas abiertas de fixtures son resultados esperados y no errores de la cola.
+
+Comandos y referencias exactas en PAYMENT_STAGING.md. Evidencia local ignorada: adjustment-partial-open-evidence.json, adjustment-final-evidence.json, refresh-evidence.json, stripe-normal-return-evidence.json, return-regression-red.log, return-regression-final.log y adjustments-ci.log. Capturas sin secretos: adjustments-published-panel.png y refund-published-panel.png. Los helpers de solo lectura conservan aserciones; antes del ciclo automático algunas fallaron por estado todavía pendiente y pasaron después. No repetir los preparadores o cargos para comprobar estado.
+
+Comprobación posterior a la publicación principal: ES/EN/PT HTTP 200, www 308, rutas privadas no-store, cron anónimo 401 y pagador inválido 400. Trece scripts públicos sin coincidencias de las credenciales privadas comprobadas. Variables efectivas verificadas en ambos proyectos: principal disabled y staging solo stripe_sandbox y square_sandbox.
+
+Límites: no se ensayaron pagos reales, caducidad natural de credenciales, teléfonos físicos ni un ciclo mensual futuro. R2 de staging y registro público/SMTP siguen fuera de estas verificaciones. No se necesita intervención del titular para estos cuatro recorridos. No se tocaron Aimos ni datos reales de alumnos. Los proveedores de gymindex.app siguen desactivados y staging solo admite Sandbox.
+
 ## Staging: cuota pagada, tarjeta, baja y cola resuelta, 18 de octubre de 2026
 
 Encargo completado en el entorno aislado con datos de alumno ficticios y el correo del titular expresamente autorizado. Código 5f057edff6ffe65b09964c5692378cc84cfc0dc1, CI 39080862576 aprobada sobre ese commit. Staging Ready dpl_7MWjVD8r1JZfWPap9SkLBigFA5bS. gymindex.app y www verificados Ready en dpl_FgNp6E7d2uXFSHUgk5neqkep3FDr, mismo commit.
