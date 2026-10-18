@@ -7,7 +7,7 @@ import {ConsentFlow} from "./consent-flow";
 import {ConsentPolicyEditor} from "./consent-policy-editor";
 import {PrintConsent} from "./print-consent";
 import {consentAction} from "@/modules/recognition/consent-actions";
-import {isDocumentLanguage,documentText} from '@/modules/recognition/consent-jurisdiction';
+import {isDocumentLanguage,documentText,documentCountryName} from '@/modules/recognition/consent-jurisdiction';
 import {consentDeclaration} from "@/modules/recognition/consent-text";
 import {tr} from "@/content/private-app";
 import {type Locale} from "@/content/public-site";
@@ -19,13 +19,13 @@ type Policy=Database["public"]["Tables"]["biometric_policies"]["Row"];
 function PolicyText({policy,declaration}:{policy:Policy;locale:Locale;declaration?:string}){
  const language=isDocumentLanguage(policy.locale)?policy.locale:"es";
  return <div className="consent-document-text" lang={language}>
-  <dl><dt>{documentText(language,"Responsable del tratamiento","Data controller","Responsável pelo tratamento","Verantwortlicher")}</dt><dd>{policy.controller_name}</dd><dt>{documentText(language,"Dirección","Address","Morada","Anschrift")}</dt><dd>{policy.controller_address}</dd><dt>{documentText(language,"Contacto para ejercer derechos o retirar el permiso","Contact to exercise rights or withdraw consent","Contacto para exercer direitos ou retirar o consentimento","Kontakt zur Ausübung Ihrer Rechte und zum Widerruf")}</dt><dd>{policy.contact_email}</dd>
-  {policy.country_code&&<><dt>{documentText(language,'País de la sede','Location country','País da unidade','Standortland')}</dt><dd>{policy.country_code==='OTHER'?policy.country_name:new Intl.DisplayNames([language],{type:'region'}).of(policy.country_code)}</dd></>}
-  {policy.supervisory_authority&&<><dt>{documentText(language,'Autoridad de protección de datos','Data protection authority','Autoridade de proteção de dados','Datenschutzaufsichtsbehörde')}</dt><dd>{policy.supervisory_authority}</dd></>}
+  <dl><dt>{documentText(language,"Responsable del tratamiento","Data controller","Responsável pelo tratamento","Verantwortlicher","დამუშავებისთვის პასუხისმგებელი პირი","Controlador dos dados")}</dt><dd>{policy.controller_name}</dd><dt>{documentText(language,"Dirección","Address","Morada","Anschrift","მისამართი","Endereço")}</dt><dd>{policy.controller_address}</dd><dt>{documentText(language,"Contacto para ejercer derechos o retirar el permiso","Contact to exercise rights or withdraw consent","Contacto para exercer direitos ou retirar o consentimento","Kontakt zur Ausübung Ihrer Rechte und zum Widerruf","კონტაქტი უფლებების განსახორციელებლად ან თანხმობის გასაწვევად","Contato para exercer direitos ou revogar o consentimento")}</dt><dd>{policy.contact_email}</dd>
+  {policy.country_code&&<><dt>{documentText(language,'País de la sede','Location country','País da unidade','Standortland',"ფილიალის ქვეყანა")}</dt><dd>{policy.country_code==='OTHER'?policy.country_name:documentCountryName(language,policy.country_code)}</dd></>}
+  {policy.supervisory_authority&&<><dt>{documentText(language,'Autoridad de protección de datos','Data protection authority','Autoridade de proteção de dados','Datenschutzaufsichtsbehörde',"მონაცემთა დაცვის ორგანო")}</dt><dd>{policy.supervisory_authority}</dd></>}
   </dl>
   <p className="consent-terms">{policy.terms}</p>
   <p>{declaration??consentDeclaration(language)}</p>
-  <p>{documentText(language,`Este justificante se conserva durante ${policy.evidence_months} meses desde la firma. No incluye autorización para otros usos.`,`This evidence is retained for ${policy.evidence_months} months from signing. It does not authorise other uses.`,`Este comprovativo é conservado durante ${policy.evidence_months} meses após a assinatura. Não autoriza outras utilizações.`,`Dieser Nachweis wird ${policy.evidence_months} Monate ab der Unterschrift aufbewahrt. Er erlaubt keine anderen Verwendungen.`)}</p>
+  <p>{documentText(language,`Este justificante se conserva durante ${policy.evidence_months} meses desde la firma. No incluye autorización para otros usos.`,`This evidence is retained for ${policy.evidence_months} months from signing. It does not authorise other uses.`,`Este comprovativo é conservado durante ${policy.evidence_months} meses após a assinatura. Não autoriza outras utilizações.`,`Dieser Nachweis wird ${policy.evidence_months} Monate ab der Unterschrift aufbewahrt. Er erlaubt keine anderen Verwendungen.`,`ეს ჩანაწერი ხელმოწერიდან ${policy.evidence_months} თვის განმავლობაში ინახება. ის სხვა გამოყენებას არ იძლევა.`)}</p>
  </div>;
 }
 

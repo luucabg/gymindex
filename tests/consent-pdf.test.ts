@@ -4,15 +4,30 @@ import {PDFDocument} from 'pdf-lib';
 import {consentPdf} from '../src/modules/recognition/consent-pdf.ts';
 import {consentTemplate} from '../src/modules/recognition/consent-template.ts';
 import {beltColor,trainingHours} from '../src/lib/student-progress.ts';
-import {jurisdictionText} from '../src/modules/recognition/consent-jurisdiction.ts';
+import {jurisdictionText,defaultDocumentLanguage,isDocumentLanguage} from '../src/modules/recognition/consent-jurisdiction.ts';
 
-test('consent PDFs support ES EN PT DE and Georgian names, paginate and remain small without extra storage',async()=>{
- for(const locale of ['es','en','pt','de'] as const){
+test('consent PDFs support six document languages and Georgian names, paginate and remain small without extra storage',async()=>{
+ for(const locale of ['es','en','pt','pt-BR','de','ka'] as const){
   const bytes=await consentPdf({policy:{id:'synthetic-policy',version:3,locale,controller_name:'Synthetic controller',controller_address:'Synthetic address 10',contact_email:'privacy@example.test',terms:consentTemplate(locale,{location:'Synthetic academy',provider:'Synthetic provider',countries:'EU, synthetic test only',templateRetention:'Synthetic retention for testing only.',recipients:'Synthetic recipients only.',transfers:'Synthetic safeguards. Request a copy from the test contact.',attendanceRetention:'Synthetic attendance retention.',backups:'Synthetic backup deletion.',privacyOfficer:'Synthetic test contact.'},{country:'DE',authority:'Synthetic state authority, https://example.test'}),evidence_months:12},studentName:'Alumno Ficticio ბენიძე',organizationName:'Synthetic team',locationName:'Synthetic academy'});
   assert.equal(Buffer.from(bytes).subarray(0,5).toString(),'%PDF-');assert.ok(bytes.length<150000);
   const pdf=await PDFDocument.load(bytes);assert.ok(pdf.getPageCount()>=2);assert.equal(pdf.getCreator(),'gymindex');assert.equal(pdf.getAuthor(),'Synthetic controller');
  }
  assert.equal(trainingHours(90,'es'),'1,5');assert.equal(trainingHours(45,'en'),'0.8');assert.equal(beltColor('Branca'),beltColor('Blanco'));
+});
+
+test('Portugal Brazil and Georgia use local law and deadlines regardless of document language',()=>{
+ const details={location:'Synthetic location',provider:'Synthetic provider',countries:'Synthetic region',templateRetention:'Synthetic reference retention',recipients:'Synthetic recipients',transfers:'Synthetic transfer safeguards',attendanceRetention:'Synthetic attendance retention',backups:'Synthetic backups',privacyOfficer:'Synthetic privacy contact'};
+ assert.equal(defaultDocumentLanguage.PT,'pt');assert.equal(defaultDocumentLanguage.BR,'pt-BR');assert.equal(defaultDocumentLanguage.GE,'ka');assert.equal(isDocumentLanguage('ka'),true);assert.equal(isDocumentLanguage('pt-BR'),true);assert.equal(isDocumentLanguage('fr'),false);
+ for(const language of ['es','en','pt','pt-BR','de','ka'] as const){
+  const pt=consentTemplate(language,details,{country:'PT'}),br=consentTemplate(language,details,{country:'BR'}),ge=consentTemplate(language,details,{country:'GE'});
+  assert.match(pt,/Lei n.º 58\/2019/);assert.match(pt,/CNPD/);
+  assert.match(br,/LGPD/);assert.match(br,/ANPD/);assert.match(br,/15/);
+  assert.match(ge,/State Audit Office of Georgia/);assert.match(ge,/10/);
+  for(const doc of [br,ge]){assert.doesNotMatch(doc,/GDPR|RGPD|DSGVO|AEPD|CNPD|one month|un mes|num mês|num mês|um mês|einem Monat|ერთი თვე/);assert.equal(doc.split(/\n\n(?=\d\.)/).length,8);assert.ok(doc.length<16000);for(const value of Object.values(details))assert.ok(doc.includes(value));}
+ }
+ assert.match(consentTemplate('en',details,{country:'GE'}),/manual list.*must not be activated/);
+ assert.match(jurisdictionText('ka',{country:'GE'}),/ფილიალის ქვეყანა: საქართველო/);
+ assert.match(consentTemplate('pt-BR',details,{country:'BR'}),/Você pode revogar/);
 });
 
 test('country and document language are independent, with no universal or federal-authority fallback',()=>{

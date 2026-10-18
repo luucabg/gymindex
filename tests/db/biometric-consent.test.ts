@@ -62,6 +62,24 @@ test('Consent is explicit, scoped, immutable, idempotent and does not enable rec
   await assert.rejects(db.query('select public.withdraw_biometric_consent($1)',[id]),/access_denied/);
  }finally{await db.close();}
 });
+
+test('new countries and declarations persist without rewriting old signed evidence or enabling biometrics',async()=>{
+ const db=await database();try{
+  const f=await setup(db),old=await publish(db,f.loc),oldId=await sign(db,f.student,old);
+  const before=(await db.query('select snapshot,record_hash from public.biometric_consents where id=$1',[oldId])).rows[0];
+  for(const [country,locale] of [['PT','pt'],['BR','pt-BR'],['GE','ka']] as const){
+   const policy=randomUUID();const args=[policy,f.loc,locale,terms,country];
+   await db.query("select public.publish_local_biometric_policy($1,$2,$3,'Synthetic Controller','Synthetic Address 10','privacy@example.test',$4,12,true,$5,'','')",args);
+   await db.query("select public.publish_local_biometric_policy($1,$2,$3,'Synthetic Controller','Synthetic Address 10','privacy@example.test',$4,12,true,$5,'','')",args);
+   const signed=await sign(db,f.student,policy);
+   const record=(await db.query<{snapshot:{policy:{country_code:string;locale:string};declaration:string};record_hash:string}>('select snapshot,record_hash from public.biometric_consents where id=$1',[signed])).rows[0];
+   assert.equal(record.snapshot.policy.country_code,country);assert.equal(record.snapshot.policy.locale,locale);assert.equal(record.snapshot.declaration,consentDeclaration(locale));assert.equal(record.record_hash.length,64);
+   await assert.rejects(publish(db,f.loc,randomUUID(),locale==='pt'?'ka':locale),/biometric_policy_jurisdiction_check/);
+  }
+  assert.deepEqual((await db.query('select snapshot,record_hash from public.biometric_consents where id=$1',[oldId])).rows[0],before);
+  assert.equal((await db.query('select * from public.recognition_settings where enabled')).rows.length,0);
+ }finally{await db.close();}
+});
 test('correcting a pupil name withdraws active permission while preserving the exact signed evidence',async()=>{
  const db=await database();try{
   const f=await setup(db),policy=await publish(db,f.loc),id=await sign(db,f.student,policy);

@@ -1,5 +1,7 @@
 # Roadmap vigente
 
+18/10/2026. Documentos ampliados a Portugal, Brasil y Georgia, con pt-BR y ka, revisión de leyes locales y migración 68 compatible. Verificación local y copias de ambos entornos completas. Publicación y prueba alojada en curso, registradas en HANDOFF_LATEST. La revisión jurídica y lingüística de cada sede y la validación del motor facial siguen pendientes.
+
 ## Consentimiento por jurisdicción
 
 Implementados país explícito por sede e idioma independiente, base común RGPD y referencias ES/IE/DE, alemán para documento, firma y PDF, revisión de cambios de contexto y opción de texto local para otros países. Verificaciones locales y migración 67 completadas. Publicado y comprobado en gymindex.app y staging.gymindex.app, con nueva firma alemana y copia anterior preservada en staging. No equivale a aprobación jurídica ni habilita biometría. Consultar CONSENT_JURISDICTIONS.md.

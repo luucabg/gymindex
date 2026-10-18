@@ -1,4 +1,5 @@
 import {jurisdictionText,type ConsentJurisdiction,type DocumentLanguage} from './consent-jurisdiction.ts';
+import {localConsentSections} from './consent-local-terms.ts';
 export type ConsentDetails={location:string;provider:string;countries:string;templateRetention:string;recipients:string;transfers:string;attendanceRetention:string;backups:string;privacyOfficer:string};
 // Facts must describe the controller's actual treatment. Generation does not certify legal compliance.
 export function consentTemplate(locale:DocumentLanguage,d:ConsentDetails,jurisdiction:ConsentJurisdiction){
@@ -6,6 +7,46 @@ export function consentTemplate(locale:DocumentLanguage,d:ConsentDetails,jurisdi
  for(const value of Object.values(d))if(!value.trim())throw new Error('incomplete_consent_details');
  const {location,provider,countries,templateRetention,recipients,transfers,attendanceRetention,backups,privacyOfficer}=Object.fromEntries(Object.entries(d).map(([key,value])=>[key,value.trim().replace(/\.+$/,'')])) as ConsentDetails;
  const common={
+ ka:`1. მიზანი და ნებაყოფლობითი არჩევანი
+ფილიალში ${location} შეგიძლიათ ნება დართოთ თქვენი სახის ნიმუშების შედარებას გაკვეთილის ჯგუფურ ფოტოზე გამოსახულ პირებთან, დასწრების შეთავაზების მიზნით. მწვრთნელი დამთხვევებს შენახვამდე ამოწმებს. დაშვებაზე, გადახდაზე, სანქციებზე ან ხარისხის მინიჭებაზე მხოლოდ ავტომატური გადაწყვეტილებები არ მიიღება. ეს არ მოიცავს რეკლამას, ფოტოების გამოქვეყნებას, მოდელების სწავლებას ან სხვა მიზნით იდენტიფიცირებას.
+
+2. მონაცემები და სამართლებრივი საფუძველი
+გამოიყენება მოსწავლის სახელი, ამ მიზნით მოწოდებული ფოტოები, მისი ამომცნობი სახის ნიმუშები და კონკრეტული გაკვეთილისა და თარიღისთვის შეთავაზებული დამთხვევა. სახის ნიმუშები განსაკუთრებული კატეგორიის ბიომეტრიული მონაცემებია. ამ ნებაყოფლობითი დამუშავებისთვის მოთხოვნილია თანხმობა GDPR-ის მე-6 მუხლის პირველი პუნქტის „ა“ და აშკარა თანხმობა მე-9 მუხლის მე-2 პუნქტის „ა“ ქვეპუნქტების საფუძველზე. ის არ არის ჩარიცხვის ან ვარჯიშის კანონიერი ან სახელშეკრულებო პირობა. ჩვეულებრივ ჩარიცხვას, გადახდებსა და დასწრებას ცალკე კონფიდენციალურობის ინფორმაცია აქვს.
+
+3. პასუხისმგებელი, მიმღებები და ქვეყნები
+დამუშავებისთვის პასუხისმგებელი პირი და მისი საკონტაქტო მონაცემები დოკუმენტის დასაწყისშია. მონაცემთა დაცვის ოფიცრის კონტაქტი, თუ დანიშნულია: ${privacyOfficer}. gymindex პლატფორმას აკადემიის დავალებითა და მითითებებით უზრუნველყოფს. სახის ამოცნობის მომწოდებელი: ${provider}. სხვა მიმღებები ან მიმღებთა კატეგორიები და მათი ფუნქციები: ${recipients}. დამუშავების, შენახვისა და წვდომის ქვეყნები ან რეგიონები: ${countries}. საერთაშორისო გადაცემა, გარანტიები და მათი ასლის მიღების გზა: ${transfers}.
+
+4. შენახვა და წაშლა
+გაკვეთილის ფოტოებზე წვდომა დადასტურებული ატვირთვიდან არაუგვიანეს 72 საათში სრულდება. შემდეგ ავტომატური გასუფთავება საცავიდან წაშლას ითხოვს; ტექნიკურმა ხარვეზმა ფიზიკური წაშლა შეიძლება შეაფერხოს. ეს მომსახურების წესია და არა ზოგადი კანონიერი ვადა. საცნობარო ფოტოებისა და ბიომეტრიული ნიმუშების შენახვის ვადა და წაშლის კრიტერიუმები: ${templateRetention}. თანხმობის გაწვევისას მათი გამოყენება წყდება და წაშლა იწყება. დადასტურებული დასწრება: ${attendanceRetention}. სარეზერვო ასლების წაშლის ვადები და აღდგენისას დაცვის ზომები: ${backups}. gymindex ვერ შლის გარე მოწყობილობაზე შენახულ ასლებს. მათი მფლობელი პასუხისმგებელია დაცვასა და წაშლაზე.
+
+5. ალტერნატივა და გადაღების საზღვრები
+ხელით აღრიცხვა უზრუნველყოფს გაკვეთილებზე იმავე წვდომას დამატებითი ხარჯის, სანქციის ან უარესი მოპყრობის გარეშე. უარი ან თანხმობის გაწვევა არ მოქმედებს ჩარიცხვაზე, გადასახადებზე ან ხარისხის მინიჭებაზე. აკადემიამ ფოტო ისე უნდა გადაიღოს, რომ მასში მხოლოდ მოქმედი ნებართვის მქონე პირები მოხვდნენ. დაუშვებელია უნებართვო სახეების ჯერ დამუშავება და შემდეგ გამორიცხვა. შეცდომის გასწორება შეგიძლიათ მწვრთნელს სთხოვოთ. ხელით აღრიცხვისთვის ამ თანხმობის ხელმოწერა საჭირო არ არის.
+
+6. თანხმობის გაწვევა და უფლებები
+თანხმობის გაწვევა ნებისმიერ დროს შეგიძლიათ პერსონალთან ან მითითებულ კონტაქტზე, მიზეზისა და საფასურის გარეშე. გაწვევა არ ცვლის წინა კანონიერი დამუშავების კანონიერებას. შეგიძლიათ მოითხოვოთ წვდომა, შესწორება, წაშლა, შეზღუდვა და, შესაბამის შემთხვევაში, მონაცემთა გადატანა ან წინააღმდეგობის გამოხატვა. ჩვეულებრივ პასუხის ვადა ერთი თვეა; დასაშვები გაგრძელება უნდა დასაბუთდეს და გეცნობოთ. შეგიძლიათ მიმართოთ უფლებამოსილ საზედამხედველო ორგანოს, მათ შორის საცხოვრებელი, სამუშაო ან სავარაუდო დარღვევის ადგილის მიხედვით.
+
+7. ხელმოწერა, არასრულწლოვნები და მტკიცებულება
+ხელს აწერს თანხმობის გაცემის უნარის მქონე მოსწავლე ან მოქმედი წესების შესაბამისად მონაწილეობს მისი კანონიერი წარმომადგენელი. პერსონალი ადგილზე ამოწმებს ვინაობას და წარმომადგენლობას და იძლევა გასაგებ განმარტებას. მტკიცებულება შეიცავს მიღებულ ვერსიას, მითითებულ საიდენტიფიკაციო მონაცემებს, ხელმომწერსა და მის კავშირს მოსწავლესთან, ხელმოწერის გამოსახულებას, შემოწმებული საბუთის ბოლო ოთხ სიმბოლოს, დამსწრე პასუხისმგებელ პირსა და სერვერის თარიღს. ხელმოწერის წნევა, სიჩქარე და მოძრაობის ტრაექტორია არ ინახება. ნებართვის დასადასტურებლად და შესაძლო სამართლებრივი მოთხოვნებისთვის მტკიცებულება ინახება ქვემოთ მითითებული თვეების განმავლობაში, თანხმობის გაწვევის შემდეგაც. პასუხისმგებელმა პირმა ეს ვადა უნდა დაასაბუთოს; ის არ იძლევა გაწვევის შემდეგ სახის ამოცნობის გაგრძელების უფლებას. ხელმოწერილი ასლის ჩამოტვირთვა შესაძლებელია და პერსონალმა ის ხელმომწერს უნდა მიაწოდოს. ხელმოწერა არ ნიშნავს უფლებებზე უარს და არ ათავისუფლებს აკადემიას ან gymindex-ს პასუხისმგებლობისგან.`,
+ 'pt-BR':`1. Finalidade e escolha livre
+Na unidade ${location}, você pode autorizar a comparação das suas referências faciais com as pessoas em uma foto da aula para sugerir sua presença. O professor confere as correspondências antes de salvar. Não são tomadas decisões exclusivamente automatizadas sobre acesso, cobranças, sanções ou graduações. Não estão autorizados publicidade, publicação de imagens, treinamento de modelos ou identificação para outras finalidades.
+
+2. Dados e fundamento
+São usados o nome do aluno, as fotos fornecidas para esta finalidade, as referências faciais que o identificam e uma sugestão de presença para uma aula e data. As referências faciais são dados biométricos de categoria especial. Para este tratamento opcional são solicitados o consentimento do artigo 6.1.a e o consentimento explícito do artigo 9.2.a do RGPD. Ele não é um requisito legal ou contratual para se matricular ou treinar. Matrícula, pagamentos e controle comum de presença têm informações de privacidade separadas.
+
+3. Responsável, destinatários e países
+O responsável pelo tratamento e seus contatos estão no início do documento. Contato do encarregado de proteção de dados, se designado: ${privacyOfficer}. O gymindex fornece a plataforma por conta da academia e conforme suas instruções. Fornecedor do reconhecimento facial: ${provider}. Outros destinatários ou categorias com acesso e suas funções: ${recipients}. Países ou regiões de tratamento, armazenamento e acesso: ${countries}. Transferências internacionais, garantias e como obter uma cópia delas: ${transfers}.
+
+4. Conservação e exclusão
+O acesso às fotos da aula termina em até 72 horas após o envio confirmado. A limpeza automática solicita então a exclusão do armazenamento; falhas do serviço podem atrasar a exclusão física. Esse prazo é uma decisão do serviço, não um prazo legal geral. Imagens de referência e modelos faciais, prazo e critérios de exclusão: ${templateRetention}. Ao revogar o consentimento, o uso é interrompido e a exclusão é iniciada. Presenças confirmadas: ${attendanceRetention}. Backups, prazos de exclusão e medidas de restauração: ${backups}. O gymindex não pode apagar cópias salvas em dispositivos externos. Quem as mantiver deve cuidar da proteção e exclusão.
+
+5. Alternativa e limites da captura
+O registro manual garante o mesmo acesso às aulas, sem custo adicional, penalidade ou tratamento desfavorável. Recusar ou revogar o consentimento não afeta matrícula, mensalidades ou graduação. A academia deve organizar a foto para incluir apenas pessoas com autorização vigente. Não deve analisar primeiro rostos sem autorização para descartá-los depois. Você pode pedir ao professor que corrija uma correspondência incorreta. Não é necessário assinar este consentimento para usar o registro manual.
+
+6. Revogação e direitos
+Você pode revogar o consentimento a qualquer momento com a equipe ou pelo contato de privacidade indicado, sem justificar ou pagar. A revogação não afeta o tratamento anterior que tenha sido lícito. Você pode solicitar acesso, correção, exclusão, limitação e, quando aplicável, portabilidade ou oposição. A academia normalmente deve responder em um mês e explicar qualquer prorrogação permitida. Você pode reclamar à autoridade competente, especialmente a do local onde reside, trabalha ou ocorreu a infração.
+
+7. Assinatura, menores e comprovante
+Assina o aluno com capacidade para autorizar, ou participa seu representante legal conforme as regras aplicáveis à unidade. A equipe verifica pessoalmente identidade e representação e oferece uma explicação compreensível ao aluno. O comprovante guarda a versão aceita, os dados de identificação informados, o signatário e sua relação com o aluno, a imagem da assinatura, os últimos quatro caracteres do documento verificado, a testemunha e a data do servidor. Não guarda pressão, velocidade ou trajetória da assinatura. É conservado para comprovar a autorização e atender a possíveis responsabilidades pelos meses indicados abaixo, inclusive após a revogação. O responsável deve justificar esse prazo; ele não permite continuar o reconhecimento após a revogação. A cópia assinada pode ser baixada e a equipe deve entregá-la ao signatário. A assinatura não implica renúncia a direitos nem isenta a academia ou o gymindex de responsabilidade.`,
  de:`1. Zweck und freiwillige Entscheidung
 Am Standort ${location} können Sie erlauben, dass Ihre Gesichtsreferenzen mit Personen auf einem Gruppenfoto der Unterrichtsstunde verglichen werden, um Ihre Anwesenheit vorzuschlagen. Die Lehrkraft prüft die Treffer vor dem Speichern. Über Zugang, Zahlungen, Sanktionen oder Graduierungen wird nicht ausschließlich automatisiert entschieden. Werbung, Veröffentlichung von Bildern, Modelltraining und Identifizierung für andere Zwecke sind nicht umfasst.
 
@@ -87,5 +128,12 @@ Pode retirar o consentimento a qualquer momento junto do pessoal ou pelo contact
 7. Assinatura, menores e comprovativo
 Assina o aluno com capacidade para autorizar, ou intervém o representante legal segundo as regras aplicáveis à unidade. O pessoal verifica presencialmente a identidade e representação e oferece uma explicação compreensível ao aluno. O comprovativo inclui versão aceite, dados de identificação indicados, signatário e relação com o aluno, imagem da assinatura, últimos quatro caracteres do documento verificado, testemunha e data do servidor. Não guarda pressão, velocidade nem trajetória. Conserva-se para demonstrar a autorização e atender a possíveis responsabilidades durante os meses indicados abaixo, incluindo após a retirada. O responsável deve justificar esse prazo; não permite continuar o reconhecimento após a retirada. A cópia assinada pode ser descarregada e deve ser facultada pelo pessoal ao signatário. A assinatura não implica renúncia a direitos nem isenta a academia ou o gymindex de responsabilidade.`,
  }[locale];
- return common+'\n\n'+localTerms;
+ const local=localConsentSections(locale,jurisdiction.country);
+ const sections=common.split('\n\n');
+ if(local){
+  sections[1]=sections[1].split('\n')[0]+'\n'+local.basis;
+  sections[5]=sections[5].split('\n')[0]+'\n'+local.rights;
+  sections[6]+=' '+local.minors;
+ }
+ return sections.join('\n\n')+'\n\n'+localTerms;
 }

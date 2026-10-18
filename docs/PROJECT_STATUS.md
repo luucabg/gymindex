@@ -1,5 +1,15 @@
 # Estado vigente de gymindex
 
+## 18/10/2026. Portugal, Brasil y Georgia en documentos de consentimiento
+
+Implementación y verificación local terminadas. Se añaden PT, BR y GE a los países por sede, portugués de Brasil y georgiano al lector, firma y PDF, manteniendo ES/EN/PT/DE. Portugal usa RGPD, Lei 58/2019 y CNPD. Brasil sustituye fundamento y derechos por LGPD y ANPD. Georgia usa su ley de datos, consentimiento escrito, reglas de menores y State Audit Office vigente; advierte el requisito estricto de necesidad del artículo 9. La biometría sigue desactivada. Fuentes y límites en CONSENT_JURISDICTIONS.md. No es una validación jurídica de cada academia.
+
+Migración 68 aplicada en local, staging y principal con copias privadas de esquema, datos y roles en .local/consent-six/publish. Las trece tablas comparadas conservan todos sus valores al aplicar la migración en cada entorno. No se reescriben textos firmados, declaraciones ni hashes. Amplía valores permitidos y declaraciones de nuevas firmas, conservando los permisos y funciones anteriores.
+
+Pruebas: 64 unitarias y 69 PostgreSQL aprobadas; diez recorridos de consentimiento en Chrome y WebKit móvil aprobados, con firma, persistencia, PDF y regresiones de idioma, retirada y nueva versión. Repetidos los dos recorridos georgianos tras corregir un fallback de nombres de país del navegador. Tipos reproducibles, typecheck, lint y build final aprobados. Tres PDF firmados sintéticos, de cuatro páginas, renderizados y revisados; comprobación de límites y extracción de caracteres aprobada. Playwright CLI a 390 px confirma selección, idioma y aviso de texto obsoleto. Detector de interfaz: sin hallazgos. No se han probado teléfonos físicos, reconocimiento real ni datos reales de alumnos.
+
+Pendiente al preparar este commit: verificar los despliegues del mismo código y completar los tres recorridos sintéticos en staging. La publicación se registrará a continuación con su SHA y resultado, sin confundir pruebas locales con funcionamiento alojado.
+
 ## 18/10/2026. Consentimientos por país e idioma
 
 Publicado y verificado: país explícito por documento de sede, separado del país del equipo y del idioma. Bases para España, Irlanda y Alemania; documentos y firma en ES/EN/PT/DE. Otro país requiere texto revisado localmente. Alemania solicita autoridad competente del estado federado y explica el requisito condicionado de delegado. Cambiar contexto exige regenerar o confirmar adaptación. Detalle y fuentes oficiales en CONSENT_JURISDICTIONS.md.

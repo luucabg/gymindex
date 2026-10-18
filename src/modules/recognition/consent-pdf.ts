@@ -3,7 +3,7 @@ import {join} from 'node:path';
 import {PDFDocument,rgb,type PDFFont} from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import {consentDeclaration} from './consent-text.ts';
-import {documentText as tr,isDocumentLanguage} from './consent-jurisdiction.ts';
+import {documentText as tr,isDocumentLanguage,documentCountryName} from './consent-jurisdiction.ts';
 
 
 export type ConsentPdfPolicy={id:string;version:number;locale:string;controller_name:string;controller_address:string;contact_email:string;terms:string;evidence_months:number;country_code?:string|null;country_name?:string|null;supervisory_authority?:string|null};
@@ -34,49 +34,49 @@ export async function consentPdf(input:ConsentPdfInput){
  const label=(name:string,value:string)=>{ensure(42);paragraph(name,9,muted);y+=6;paragraph(value,10.5);};
  const section=(text:string)=>{ensure(68);y-=10;paragraph(text,13,blue);};
  const date=(value:string)=>new Intl.DateTimeFormat(locale,{dateStyle:'long',timeStyle:'short',timeZone:'UTC'}).format(new Date(value))+' UTC';
- const title=tr(locale,'Consentimiento de reconocimiento facial','Facial recognition consent','Consentimento de reconhecimento facial', "Einwilligung zur Gesichtserkennung");
+ const title=tr(locale,'Consentimiento de reconocimiento facial','Facial recognition consent','Consentimento de reconhecimento facial', "Einwilligung zur Gesichtserkennung","თანხმობა სახის ამოცნობაზე");
  document.setTitle(title);document.setAuthor(p.controller_name);document.setSubject(record?record.id:`policy:${p.id}`);document.setCreator('gymindex');
  paragraph('gymindex',14,blue);y-=8;paragraph(title,21);
- paragraph(record?tr(locale,'Documento firmado','Signed document','Documento assinado', "Unterschriebenes Dokument"):tr(locale,'Documento pendiente de firma','Document awaiting signature','Documento por assinar', "Dokument zur Unterschrift"),10,blue);
+ paragraph(record?tr(locale,'Documento firmado','Signed document','Documento assinado', "Unterschriebenes Dokument","ხელმოწერილი დოკუმენტი"):tr(locale,'Documento pendiente de firma','Document awaiting signature','Documento por assinar', "Dokument zur Unterschrift","ხელმოსაწერი დოკუმენტი"),10,blue);
  page.drawLine({start:{x:margin,y:y+2},end:{x:pageWidth-margin,y:y+2},thickness:1,color:line});y-=18;
- label(tr(locale,'Alumno','Student','Aluno', "Mitglied"),input.studentName);
- if(input.birthDate)label(tr(locale,'Fecha de nacimiento','Date of birth','Data de nascimento', "Geburtsdatum"),new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'UTC'}).format(new Date(input.birthDate+'T12:00:00Z')));
- label(tr(locale,'Equipo y sede','Team and location','Equipa e unidade', "Team und Standort"),`${input.organizationName} / ${input.locationName}`);
- label(tr(locale,'Responsable del tratamiento','Data controller','Responsável pelo tratamento', "Verantwortlicher"),p.controller_name);
- label(tr(locale,'Dirección','Address','Morada', "Anschrift"),p.controller_address);
- label(tr(locale,'Contacto de privacidad y retirada del permiso','Privacy and withdrawal contact','Contacto de privacidade e retirada', "Kontakt für Datenschutz und Widerruf"),p.contact_email);
- if(p.country_code)label(tr(locale,'País de la sede','Location country','País da unidade','Standortland'),p.country_code==='OTHER'?p.country_name||'':new Intl.DisplayNames([locale],{type:'region'}).of(p.country_code)||p.country_code);
- if(p.supervisory_authority)label(tr(locale,'Autoridad de protección de datos','Data protection authority','Autoridade de proteção de dados','Datenschutzaufsichtsbehörde'),p.supervisory_authority);
- paragraph(`${tr(locale,'Versión','Version','Versão', "Version")} ${p.version}`,9,muted);
+ label(tr(locale,'Alumno','Student','Aluno', "Mitglied","მოსწავლე"),input.studentName);
+ if(input.birthDate)label(tr(locale,'Fecha de nacimiento','Date of birth','Data de nascimento', "Geburtsdatum","დაბადების თარიღი"),new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'UTC'}).format(new Date(input.birthDate+'T12:00:00Z')));
+ label(tr(locale,'Equipo y sede','Team and location','Equipa e unidade', "Team und Standort","გუნდი და ფილიალი"),`${input.organizationName} / ${input.locationName}`);
+ label(tr(locale,'Responsable del tratamiento','Data controller','Responsável pelo tratamento', "Verantwortlicher","დამუშავებისთვის პასუხისმგებელი პირი","Controlador dos dados"),p.controller_name);
+ label(tr(locale,'Dirección','Address','Morada', "Anschrift","მისამართი","Endereço"),p.controller_address);
+ label(tr(locale,'Contacto de privacidad y retirada del permiso','Privacy and withdrawal contact','Contacto de privacidade e retirada', "Kontakt für Datenschutz und Widerruf","კონტაქტი მონაცემთა დაცვისა და თანხმობის გაწვევისთვის","Contato de privacidade e revogação"),p.contact_email);
+ if(p.country_code)label(tr(locale,'País de la sede','Location country','País da unidade','Standortland',"ფილიალის ქვეყანა"),p.country_code==='OTHER'?p.country_name||'':documentCountryName(locale,p.country_code));
+ if(p.supervisory_authority)label(tr(locale,'Autoridad de protección de datos','Data protection authority','Autoridade de proteção de dados','Datenschutzaufsichtsbehörde',"მონაცემთა დაცვის ორგანო"),p.supervisory_authority);
+ paragraph(`${tr(locale,'Versión','Version','Versão', "Version","ვერსია")} ${p.version}`,9,muted);
  for(const block of p.terms.split(/\n\s*\n/)){
   const [first,...rest]=block.trim().split('\n');
   if(/^\d+[.)]\s/.test(first)){section(first);if(rest.length)paragraph(rest.join('\n'));}
   else paragraph(block);
  }
- section(tr(locale,'Declaración de consentimiento','Consent declaration','Declaração de consentimento', "Einwilligungserklärung"));
+ section(tr(locale,'Declaración de consentimiento','Consent declaration','Declaração de consentimento', "Einwilligungserklärung","თანხმობის განცხადება"));
  paragraph(input.declaration||consentDeclaration(locale));
- paragraph(tr(locale,`Este justificante se conserva ${p.evidence_months} meses desde la firma. Al finalizar, se elimina y el permiso caduca.`,`This evidence is retained for ${p.evidence_months} months after signing. It is then deleted and consent expires.`,`Este comprovativo é conservado durante ${p.evidence_months} meses após a assinatura. No final é eliminado e o consentimento caduca.`, `Dieser Nachweis wird ${p.evidence_months} Monate nach der Unterschrift aufbewahrt. Danach wird er gelöscht und die Einwilligung läuft ab.`));
+ paragraph(tr(locale,`Este justificante se conserva ${p.evidence_months} meses desde la firma. Al finalizar, se elimina y el permiso caduca.`,`This evidence is retained for ${p.evidence_months} months after signing. It is then deleted and consent expires.`,`Este comprovativo é conservado durante ${p.evidence_months} meses após a assinatura. No final é eliminado e o consentimento caduca.`, `Dieser Nachweis wird ${p.evidence_months} Monate nach der Unterschrift aufbewahrt. Danach wird er gelöscht und die Einwilligung läuft ab.`,`ეს ჩანაწერი ხელმოწერიდან ${p.evidence_months} თვის განმავლობაში ინახება. შემდეგ იშლება და ნებართვა იწურება.`));
  if(record){
-  ensure(255);section(tr(locale,'Firma y registro','Signature and record','Assinatura e registo', "Unterschrift und Nachweis"));
-  label(tr(locale,'Firmante','Signatory','Signatário', "Unterzeichnende Person"),`${record.signer_name} (${record.signer_role==='guardian'?tr(locale,'representante legal','legal guardian','representante legal', "Gesetzliche Vertretung"):tr(locale,'alumno mayor de edad','adult student','aluno maior de idade', "Volljähriges Mitglied")})`);
-  label(tr(locale,'Últimos 4 caracteres del documento comprobado','Last 4 characters of the checked document','Últimos 4 caracteres do documento verificado', "Letzte vier Zeichen des geprüften Ausweises"),record.identity_last4);
-  label(tr(locale,'Responsable presente','Staff witness','Responsável presente', "Anwesende bezeugende Person"),record.witness_name);
+  ensure(255);section(tr(locale,'Firma y registro','Signature and record','Assinatura e registo', "Unterschrift und Nachweis","ხელმოწერა და ჩანაწერი","Assinatura e registro"));
+  label(tr(locale,'Firmante','Signatory','Signatário', "Unterzeichnende Person","ხელმომწერი"),`${record.signer_name} (${record.signer_role==='guardian'?tr(locale,'representante legal','legal guardian','representante legal', "Gesetzliche Vertretung","კანონიერი წარმომადგენელი"):tr(locale,'alumno mayor de edad','adult student','aluno maior de idade', "Volljähriges Mitglied","სრულწლოვანი მოსწავლე")})`);
+  label(tr(locale,'Últimos 4 caracteres del documento comprobado','Last 4 characters of the checked document','Últimos 4 caracteres do documento verificado', "Letzte vier Zeichen des geprüften Ausweises","შემოწმებული საბუთის ბოლო 4 სიმბოლო"),record.identity_last4);
+  label(tr(locale,'Responsable presente','Staff witness','Responsável presente', "Anwesende bezeugende Person","დამსწრე პასუხისმგებელი პირი"),record.witness_name);
   const image=await document.embedPng(record.signature),size=image.scaleToFit(260,115);ensure(size.height+24);
   page.drawImage(image,{x:margin,y:y-size.height,width:size.width,height:size.height});y-=size.height+12;
-  label(tr(locale,'Fecha de firma','Signature date','Data da assinatura', "Datum der Unterschrift"),date(record.signed_at));
-  label(tr(locale,'Conservación hasta','Retained until','Conservação até', "Aufbewahrung bis"),date(record.expires_at));
-  if(record.revoked_at)label(tr(locale,'Permiso retirado o sustituido','Consent withdrawn or superseded','Consentimento retirado ou substituído', "Einwilligung widerrufen oder ersetzt"),date(record.revoked_at));
-  section(tr(locale,'Datos de comprobación','Evidence details','Dados de verificação', "Angaben zum Nachweis"));
-  paragraph(tr(locale,'Firma electrónica recogida presencialmente. No es una firma cualificada ni un sello de tiempo certificado. La huella identifica el registro conservado en gymindex; no es una certificación de validez jurídica.','Electronic signature collected in person. It is not a qualified signature or certified timestamp. The fingerprint identifies the evidence stored in gymindex; it does not certify legal validity.','Assinatura eletrónica recolhida presencialmente. Não é uma assinatura qualificada nem um selo temporal certificado. A impressão identifica o registo conservado no gymindex; não certifica validade jurídica.', "Persönlich erfasste elektronische Unterschrift. Keine qualifizierte Signatur und kein zertifizierter Zeitstempel. Der Hashwert kennzeichnet den in gymindex gespeicherten Nachweis; er bestätigt keine rechtliche Gültigkeit."),9,muted);
-  label(tr(locale,'Identificador del documento','Document identifier','Identificador do documento', "Dokumentkennung"),record.id);
+  label(tr(locale,'Fecha de firma','Signature date','Data da assinatura', "Datum der Unterschrift","ხელმოწერის თარიღი"),date(record.signed_at));
+  label(tr(locale,'Conservación hasta','Retained until','Conservação até', "Aufbewahrung bis","შენახვის ბოლო თარიღი"),date(record.expires_at));
+  if(record.revoked_at)label(tr(locale,'Permiso retirado o sustituido','Consent withdrawn or superseded','Consentimento retirado ou substituído', "Einwilligung widerrufen oder ersetzt","თანხმობა გაწვეულია ან შეცვლილია","Consentimento revogado ou substituído"),date(record.revoked_at));
+  section(tr(locale,'Datos de comprobación','Evidence details','Dados de verificação', "Angaben zum Nachweis","მტკიცებულების მონაცემები"));
+  paragraph(tr(locale,'Firma electrónica recogida presencialmente. No es una firma cualificada ni un sello de tiempo certificado. La huella identifica el registro conservado en gymindex; no es una certificación de validez jurídica.','Electronic signature collected in person. It is not a qualified signature or certified timestamp. The fingerprint identifies the evidence stored in gymindex; it does not certify legal validity.','Assinatura eletrónica recolhida presencialmente. Não é uma assinatura qualificada nem um selo temporal certificado. A impressão identifica o registo conservado no gymindex; não certifica validade jurídica.', "Persönlich erfasste elektronische Unterschrift. Keine qualifizierte Signatur und kein zertifizierter Zeitstempel. Der Hashwert kennzeichnet den in gymindex gespeicherten Nachweis; er bestätigt keine rechtliche Gültigkeit.","ელექტრონული ხელმოწერა მიღებულია პირადი დასწრებით. ის არ არის კვალიფიციური ხელმოწერა ან სერტიფიცირებული დროის შტამპი. ჰეში განსაზღვრავს gymindex-ში შენახულ ჩანაწერს და არ ადასტურებს სამართლებრივ ნამდვილობას."),9,muted);
+  label(tr(locale,'Identificador del documento','Document identifier','Identificador do documento', "Dokumentkennung","დოკუმენტის იდენტიფიკატორი"),record.id);
   paragraph('SHA-256: '+record.record_hash,8,muted);
  }else{
-  section(tr(locale,'Cómo firmar','How to sign','Como assinar', "So unterschreiben Sie"));
-  paragraph(tr(locale,'Después de leer el documento, vuelve a gymindex y pulsa «Continuar a la firma». Comprueba la identidad con el responsable presente y dibuja la firma en la pantalla. Se generará una nueva copia con la fecha y la firma.','After reading, return to gymindex and select “Continue to signature”. Check identity with the staff witness and draw the signature on screen. A new copy will include the date and signature.','Depois de ler, volte ao gymindex e selecione «Continuar para a assinatura». Verifique a identidade com o responsável presente e desenhe a assinatura no ecrã. Será gerada uma nova cópia com a data e a assinatura.', "Kehren Sie nach dem Lesen zu gymindex zurück und wählen Sie „Weiter zur Unterschrift“. Lassen Sie Ihre Identität von der anwesenden bezeugenden Person prüfen und zeichnen Sie Ihre Unterschrift auf dem Bildschirm. Eine neue Kopie enthält Datum und Unterschrift."));
+  section(tr(locale,'Cómo firmar','How to sign','Como assinar', "So unterschreiben Sie","როგორ მოვაწეროთ ხელი"));
+  paragraph(tr(locale,'Después de leer el documento, vuelve a gymindex y pulsa «Continuar a la firma». Comprueba la identidad con el responsable presente y dibuja la firma en la pantalla. Se generará una nueva copia con la fecha y la firma.','After reading, return to gymindex and select “Continue to signature”. Check identity with the staff witness and draw the signature on screen. A new copy will include the date and signature.','Depois de ler, volte ao gymindex e selecione «Continuar para a assinatura». Verifique a identidade com o responsável presente e desenhe a assinatura no ecrã. Será gerada uma nova cópia com a data e a assinatura.', "Kehren Sie nach dem Lesen zu gymindex zurück und wählen Sie „Weiter zur Unterschrift“. Lassen Sie Ihre Identität von der anwesenden bezeugenden Person prüfen und zeichnen Sie Ihre Unterschrift auf dem Bildschirm. Eine neue Kopie enthält Datum und Unterschrift.","წაკითხვის შემდეგ დაბრუნდით gymindex-ში და აირჩიეთ „ხელმოწერაზე გადასვლა“. დამსწრე პასუხისმგებელ პირთან გადაამოწმეთ ვინაობა და ეკრანზე დახატეთ ხელმოწერა. ახალ ასლში თარიღი და ხელმოწერა იქნება.","Depois de ler, volte ao gymindex e selecione “Continuar para a assinatura”. Verifique sua identidade com o responsável presente e desenhe a assinatura na tela. Uma nova cópia terá a data e a assinatura."));
  }
  const pages=document.getPages();for(const [index,value] of pages.entries()){
   page=value;page.drawLine({start:{x:margin,y:43},end:{x:pageWidth-margin,y:43},thickness:.5,color:line});
-  draw(`gymindex / ${tr(locale,'Versión','Version','Versão', "Version")} ${p.version}`,margin,28,8,muted);
+  draw(`gymindex / ${tr(locale,'Versión','Version','Versão', "Version","ვერსია")} ${p.version}`,margin,28,8,muted);
   const text=`${index+1} / ${pages.length}`;draw(text,pageWidth-margin-width(text,8),28,8,muted);
  }
  return document.save();

@@ -5,6 +5,37 @@ import sharp from 'sharp';
 import {academy,login} from './fixtures';
 const terms='Condiciones sintéticas para pruebas locales. El reconocimiento de asistencia es opcional, con registro manual sin perjuicio. Las fotos se conservan 72 horas. El proveedor y los datos de este documento son ficticios. No autoriza publicidad.';
 
+for(const [country,language,read,proceed,submit,law] of [
+ ['PT','pt','Ler documento','Continuar para a assinatura','Assinar e guardar consentimento','Lei n.º 58/2019'],
+ ['BR','pt-BR','Ler documento','Continuar para a assinatura','Assinar e salvar consentimento','LGPD'],
+ ['GE','ka','დოკუმენტის წაკითხვა','ხელმოწერაზე გადასვლა','ხელმოწერა და თანხმობის შენახვა','State Audit Office of Georgia'],
+] as const)test(`${country} native document can be read signed and downloaded with immutable evidence`,async({page},info)=>{
+ const owner=await academy(),student=randomUUID(),errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ expect((await owner.db.rpc('save_student',{p_org:owner.org.id,p_location:owner.location,p_id:student,p_name:'Synthetic Student ბენიძე',p_discipline:'BJJ',p_grade:'White',p_active:true})).error).toBeNull();
+ await login(page,owner,`${owner.base}/recognition?location=${owner.location}#consent-policies`);
+ for(const [label,value] of [
+  ['Persona o empresa responsable de los datos','Synthetic controller'],['Dirección del responsable','Synthetic address 10'],['Correo para consultas de privacidad','privacy@example.test'],
+  ['Proveedor que reconocerá las caras','Synthetic provider, inactive'],['Países o regiones donde se procesarán y guardarán los datos','Synthetic test region'],['Cuándo se borrarán las referencias faciales','Synthetic reference retention'],
+  ['Otros destinatarios y para qué acceden','Synthetic recipients'],['Transferencias internacionales y garantías','Synthetic safeguards, no actual biometric transfer'],['Conservación de las asistencias confirmadas','Synthetic attendance retention'],['Copias de seguridad y borrado al restaurar','Synthetic backups'],['Delegado de protección de datos, si existe','Synthetic privacy contact'],['Meses de conservación del documento firmado','12']
+ ])await page.getByLabel(label,{exact:true}).fill(value);
+ await page.getByRole('combobox',{name:'País de esta sede',exact:true}).selectOption(country);await expect(page.getByRole('combobox',{name:'Idioma del documento',exact:true})).toHaveValue(language);
+ await page.getByRole('button',{name:'Generar texto del documento',exact:true}).click();await expect(page.getByRole('textbox',{name:'Documento para revisar',exact:true})).toHaveValue(new RegExp(law.replaceAll('.','\\.')));
+ if(country==='GE')await expect(page.getByRole('textbox',{name:'Documento para revisar',exact:true})).toHaveValue(/მე-9 მუხლი/);
+ await page.getByLabel('El responsable ha revisado el documento',{exact:false}).check();await page.getByRole('button',{name:'Guardar documento revisado',exact:true}).click();await expect(page.locator('#consent-policies')).toContainText('versión 1');
+ await page.goto(`${owner.base}/students/${student}`);await page.getByRole('button',{name:read,exact:true}).click();await expect(page.locator('.consent-document-text')).toHaveAttribute('lang',language);
+ const proceedButton=page.getByRole('button',{name:proceed,exact:true});await expect(proceedButton).toBeDisabled();await page.locator('.consent-reader-end').scrollIntoViewIfNeeded();await proceedButton.click();
+ await page.locator('input[name="identity"]').fill('123A');await page.locator('input[name="witness"]').fill('Synthetic Witness');await page.locator('input[name="checked"]').check();await page.locator('input[name="explicit"]').check();
+ const canvas=page.locator('.signature-field canvas');await canvas.scrollIntoViewIfNeeded();const box=(await canvas.boundingBox())!;
+ await page.mouse.move(box.x+20,box.y+30);await page.mouse.down();await page.mouse.move(box.x+100,box.y+65,{steps:8});await page.mouse.move(box.x+155,box.y+25,{steps:8});await page.mouse.up();
+ await page.getByRole('button',{name:submit,exact:true}).click();const consent=page.getByRole('region',{name:'Permiso de reconocimiento facial'});await expect(consent).toContainText('Firmado');await page.reload();await expect(consent).toContainText('Firmado');
+ const result=await owner.db.from('biometric_consents').select('id,snapshot,record_hash').eq('student_id',student).single();expect(result.error).toBeNull();expect(result.data!.snapshot).toMatchObject({policy:{country_code:country,locale:language}});
+ const response=await page.request.get(`/api/consent-document?record=${result.data!.id}&download=1`);expect(response.status()).toBe(200);expect(response.headers()['cache-control']).toContain('no-store');
+ mkdirSync('.local/consent-six',{recursive:true});writeFileSync(`.local/consent-six/${country}-${info.project.name}.pdf`,await response.body());
+ await page.goto(`${owner.base}/consents/${result.data!.id}`);await expect(page.locator('.consent-document-text')).toContainText(law);await page.screenshot({path:`.local/consent-six/${country}-${info.project.name}.png`,fullPage:true});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
+ if(country==='GE'&&info.project.name==='consent-desktop'){writeFileSync('.local/consent-six/qa.local.json',JSON.stringify({email:owner.email,password:owner.password,base:owner.base,student,location:owner.location}));await page.context().storageState({path:'.local/consent-six/state.local.json'});}
+ await owner.db.auth.signOut();
+});
+
 test('location country, language and authority guide drafting and a German signature persists on mobile',async({page},info)=>{
  const owner=await academy(),student=randomUUID();
  expect((await owner.db.rpc('save_student',{p_org:owner.org.id,p_location:owner.location,p_id:student,p_name:'Synthetic Student',p_discipline:'BJJ',p_grade:'White',p_active:true})).error).toBeNull();
