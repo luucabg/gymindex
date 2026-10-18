@@ -1,5 +1,20 @@
 # Entrega y reanudación
 
+## 18/10/2026. Resumen operativo de la academia
+
+Implementado un resumen con alumnos activos, cobros netos del mes, alumnos distintos con deuda vencida y asistencias de hoy. Los indicadores abren alumnos activos, informes del mes, cuotas vencidas y agenda, conservando la sede. Pasar lista es la acción principal. Próximas clases y accesos habituales preceden a las incidencias completas. El primer uso conserva pasos de configuración con estado explícito.
+
+Los importes incluyen cuotas y material registrados, menos las devoluciones realizadas ese mes, y reutilizan report_summary. No representan beneficio ni liquidación bancaria. La deuda conserva pagos parciales, devoluciones, disputas y bajas. La fecha de vencimiento y las clases de hoy respetan la zona de cada sede. RLS se ejecuta con el cliente del usuario y las funciones nuevas son security invoker. Los profesores no reciben indicadores económicos. La consulta no descarga alumnos ni pagos completos al navegador para agregarlos.
+
+Migración 62, compatible con argumentos anteriores de fee_balances y con filtro de vencidas antes de paginar. No modifica tablas ni registros de negocio. Los datos históricos de una sede no se excluyen al desactivarla. Decisiones y referencias públicas de 21st.dev en OVERVIEW_DESIGN.md. Sin dependencias nuevas ni recuperación de componentes de pago.
+
+Verificación local: 59 pruebas unitarias y 62 PostgreSQL aprobadas, incluidos pagos parciales, devoluciones, disputas, vencimientos futuros, alumnos inactivos, paginación y RLS. Catorce recorridos de navegador, tipos, lint y compilación aprobados. La regresión de navegación detectó un fallo de sincronización en el test de conexión: desconectaba la red al cambiar la URL, antes de que apareciera el selector. Se espera ahora a su montaje antes de simular el corte; se conservan todas las comprobaciones de recuperación.
+
+Comandos: npm test; npm run test:db; npm run db:types; npm run typecheck; npm run lint; npm run build; node scripts/local-v3.mjs test tests/integration/overview.spec.ts tests/integration/academy-view.spec.ts. Capturas y registros locales ignorados en .local/overview. Pruebas con datos ficticios en Supabase local y emulación de Chrome/WebKit; no son pruebas en teléfonos físicos ni cobros externos.
+
+Publicación y comprobación alojada de esta entrega: pendientes de registrar al terminar la verificación. Las cuentas y los pagos vigentes se conservan. Las autorizaciones de cobros de alumnos y de biometría siguen según PROJECT_STATUS.
+
+
 ## Conservación activada y respuesta visual del panel, 18/10/2026
 
 Política activada en principal el 18/10/2026 a las 16:21:34 UTC, exclusivamente para nuevos equipos. Las 511 cuentas SaaS anteriores permanecen sin cambios y sin inscripción retroactiva. Un equipo ficticio creado después recibió siete días de prueba y catorce de conservación. El proceso automático encoló y envió un aviso al correo autorizado; Resend confirmó su entrega. Con fechas aceleradas solo en esa prueba, los procesos alojados eliminaron sus dos objetos R2 y sus registros operativos. Se comprobó la ausencia física de los objetos, la conservación del usuario de acceso y la ausencia de modificaciones en las cuentas anteriores. Después se retiró la identidad ficticia.

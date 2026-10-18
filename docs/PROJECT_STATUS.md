@@ -6,6 +6,10 @@ Código publicado: 00c0995243e27e2043180be55c0bf3cdbc6d6966. Principal Ready dpl
 
 Sesenta y una migraciones en principal, staging y local, con copias previas y siete tablas de negocio conservadas al aplicar la 60. Principal tiene política SaaS live limitada a su cuenta y contratación habilitada. Cuotas de alumnos y biometría siguen desactivadas. Conservación y borrado activados por autorización expresa para equipos nuevos desde el 18/10/2026 a las 16:21:34 UTC. Las 511 cuentas anteriores quedan excluidas. La migración 61 corrige la comprobación del aviso final después de limpiar su contenido, conservando permisos y controles de eliminación.
 
+## Resumen operativo en preparación
+
+Indicadores reales de alumnos activos, cobros netos del mes, alumnos con cuotas vencidas y asistencias de hoy. Enlaces con filtros, sede conservada y permisos de profesor. Migración 62 de lectura y filtro compatible de cuotas. 59 pruebas unitarias y 62 PostgreSQL aprobadas; 14 recorridos de navegador aprobados; publicación en curso. Detalle en la sección más reciente de HANDOFF_LATEST.
+
 ## Verificación de esta entrega
 
 Política activada en principal el 18/10/2026 a las 16:21:34 UTC, exclusivamente para nuevos equipos. Las 511 cuentas SaaS anteriores permanecen sin cambios y sin inscripción retroactiva. Un equipo ficticio creado después recibió siete días de prueba y catorce de conservación. El proceso automático encoló y envió un aviso al correo autorizado; Resend confirmó su entrega. Con fechas aceleradas solo en esa prueba, los procesos alojados eliminaron sus dos objetos R2 y sus registros operativos. Se comprobó la ausencia física de los objetos, la conservación del usuario de acceso y la ausencia de modificaciones en las cuentas anteriores. Después se retiró la identidad ficticia.

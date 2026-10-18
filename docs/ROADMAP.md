@@ -12,6 +12,10 @@ Registro público real confirmado por el titular y por Auth. Regresión reproduc
 
 Implementados siete días de prueba, exportación de alumnos y registros, catorce días de conservación para nuevas altas y avisos con controles previos al borrado. Checkout respeta el fin original, incluso con menos de 48 horas pendientes. Verificación local aprobada, Stripe Sandbox con primera renovación mensual/anual y correo entregado. Código publicado en ambos entornos; detalle exacto en PROJECT_STATUS. La política de eliminación de principal está activada desde el 18/10/2026 a las 16:21:34 UTC solo para nuevos equipos; las 511 cuentas anteriores están excluidas. Aviso entregado y borrado automático de registros y objetos R2 comprobados con una nueva cuenta ficticia y fechas aceleradas. No se aplican eliminaciones retroactivas. Véase TRIAL_LIFECYCLE.md. La conservación y eliminación en R2 ya tienen diez comprobaciones externas y verificación del proceso automático en gymindex.app con archivos ficticios. La migración 57 corrige interrupciones y subidas tardías; detalle en R2_RETENTION.md.
 
+## Resumen operativo de academias
+
+Implementados indicadores económicos y operativos reales, enlaces a listas filtradas, acceso directo a pasar lista, agenda por sede y primer uso. Migración 62 de consultas, sin cambio del modelo de cobros. Verificación y publicación exactas en PROJECT_STATUS y HANDOFF_LATEST.
+
 ## Etapa A V5, operación y control
 
 Implementados: bandeja completa, actualización por cambios, limpieza con continuidad y reintentos, métricas protegidas, aviso SaaS, validación previa de staging, exportación controlada, CI y ensayo aislado de recuperación. Publicado db7b5fe con 53 migraciones y verificaciones de navegador aprobadas. Los criterios A07 y A13 conservan límites explícitos: pagos externos comprobados en Sandbox y restauración completa de servicios externos pendiente. La contratación SaaS real tiene la evidencia separada descrita arriba.

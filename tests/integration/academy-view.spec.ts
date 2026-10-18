@@ -126,6 +126,7 @@ test('location and team switches show the destination while loading, recover off
  await page.emulateMedia({reducedMotion:'reduce'});
  await login(page,a,a.base);
  const switcher=page.locator('.academy-switcher'),summary=switcher.locator('summary'),feedback=page.locator('.switcher-feedback');
+ await expect(summary).toBeVisible();
  await context.setOffline(true);await summary.click();await switcher.getByRole('link',{name:'Academia Cork',exact:true}).click();
  await expect(feedback).toContainText('Sin conexión');await expect(summary).toContainText('Vista general');
  await context.setOffline(false);

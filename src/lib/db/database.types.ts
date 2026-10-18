@@ -59,6 +59,7 @@ export type Database = { public: { Tables: {
 "students": { Row: {"id": string;"organization_id": string;"location_id": string;"name": string;"discipline": string;"grade": string;"active": boolean;"created_at": string}; Insert: never; Update: never; Relationships: [] };
 "trial_retention": { Row: {"organization_id": string;"trial_ends_at": string;"delete_after": string;"state": string;"hold_reason": string | null;"enrolled_at": string;"checked_at": string | null}; Insert: never; Update: never; Relationships: [] };
 }; Views: Record<string, never>; Functions: {
+"academy_overview": { Args: {"p_org"?: string | null;"p_location"?: string | null}; Returns: {"active_students":number;"classes_total":number;"classes_today":number;"attendances_today":number;"month_received":number;"month_refunded":number;"overdue_students":number;"overdue_amount":number}[] };
 "accept_invitation": { Args: {"p_token"?: string | null}; Returns: string };
 "acknowledge_billing_incident": { Args: {"p_id"?: string | null;"p_note"?: string | null}; Returns: undefined };
 "adjust_stock": { Args: {"p_id"?: string | null;"p_org"?: string | null;"p_location"?: string | null;"p_variant"?: string | null;"p_delta"?: number | null;"p_reason"?: string | null}; Returns: undefined };
@@ -124,7 +125,7 @@ export type Database = { public: { Tables: {
 "expire_saas_change": { Args: {"p_id"?: string | null;"p_invoice"?: string | null}; Returns: undefined };
 "export_organization_page": { Args: {"p_org"?: string | null;"p_table"?: string | null;"p_offset"?: number | null}; Returns: Json };
 "export_payments": { Args: {"p_org"?: string | null;"p_from"?: string | null;"p_to"?: string | null;"p_location"?: string | null}; Returns: {"paid_at":string;"amount":number;"currency":string;"method":string;"reference":string}[] };
-"fee_balances": { Args: {"p_org"?: string | null;"p_limit"?: number | null;"p_offset"?: number | null;"p_location"?: string | null}; Returns: {"id":string;"student_id":string;"student_name":string;"location_id":string;"concept":string;"amount":number;"due_on":string;"received":number;"refunded":number;"outstanding":number}[] };
+"fee_balances": { Args: {"p_org"?: string | null;"p_limit"?: number | null;"p_offset"?: number | null;"p_location"?: string | null;"p_overdue"?: boolean | null}; Returns: {"id":string;"student_id":string;"student_name":string;"location_id":string;"concept":string;"amount":number;"due_on":string;"received":number;"refunded":number;"outstanding":number}[] };
 "finish_billing_cycle": { Args: {"p_lease"?: string | null;"p_error"?: string | null}; Returns: undefined };
 "finish_email": { Args: {"p_id"?: string | null;"p_attempt"?: number | null;"p_sent"?: boolean | null;"p_provider"?: string | null;"p_error"?: string | null}; Returns: undefined };
 "finish_expired_file": { Args: {"p_id"?: string | null;"p_lease"?: string | null;"p_removed"?: boolean | null}; Returns: boolean };
