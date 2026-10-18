@@ -1,5 +1,11 @@
 # Roadmap vigente
 
+19/10/2026. Ficha simplificada y ascenso BJJ por grado/cinturón implementados y verificados localmente. Foto editable sobre imagen, confirmación y fecha del ascenso, representación de rayas/corales y rojo hasta 10 honorífico. Migración 71 solo local. Sin publicación ni cambios alojados. Cobertura y evidencia en UX_UI_AUDIT y HANDOFF_LATEST; no implica graduación automática, cambios de reglas infantiles ni certificación federativa.
+
+## Auditoría UX/UI local, 19/10/2026
+
+Primer bloque implementado y probado: recorrido completo de Alumnos, contexto de búsqueda, valores explícitos, recuperación de fallos, foco y adaptación a tablet/móvil; causas compartidas corregidas en formularios, fotos y diálogos. Cobertura y evidencias en UX_UI_AUDIT.md. Se conserva el diseño y el modelo de negocio. No publicado por la restricción expresa de este encargo. Pendientes: validación física y con usuarios, restauración duradera de borradores y recorridos marcados parciales. No confundir las verificaciones locales de este bloque con el funcionamiento publicado descrito debajo.
+
 18/10/2026. Fotos privadas de alumnos, alta en diálogo y lector del PDF exacto implementados y comprobados localmente. Migraciones 69 y 70 compatibles aplicadas con copia en ambos entornos. El reconocimiento real queda preparado para piloto aislado; AWS, medición de precisión y borrado externo siguen sin comprobar. No activar producción ni procesar fotos reales antes de completar FACIAL_PILOT.md. Publicado y verificado en ambos dominios. PDF alojado, control de indisponibilidad y R2 directo aprobados; la subida por interfaz alojada no se probó porque staging no tiene almacén. CI final 39167701497 aprobada. Detalle y evidencias en HANDOFF_LATEST.
 
 18/10/2026. Documentos ampliados a Portugal, Brasil y Georgia, con pt-BR y ka, revisión de leyes locales y migración 68 compatible. Verificación local y copias de ambos entornos completas. Publicado y verificado en ambos dominios. Tres recorridos de lectura, firma y PDF nativos completados en staging, con evidencias anteriores conservadas. CI aprobada, registrada en HANDOFF_LATEST. La revisión jurídica y lingüística de cada sede y la validación del motor facial siguen pendientes.

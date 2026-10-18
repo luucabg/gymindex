@@ -1,0 +1,107 @@
+PRUEBAS PARCIALES DE REVISION, NO SUITE COMPLETA
+Runtime: Node v22.16.0; el proyecto requiere Node 24.
+Credenciales: ninguna. Servicios externos: ninguno.
+Solo tests existentes que no requieren paquetes externos.
+
+TAP version 13
+# (node:722) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: development logs omit credentials in auth callbacks and encoded invitation destinations
+ok 1 - development logs omit credentials in auth callbacks and encoded invitation destinations
+  ---
+  duration_ms: 1.69834
+  type: 'test'
+  ...
+# Subtest: Auth email responses hide account existence without hiding delivery failures
+ok 2 - Auth email responses hide account existence without hiding delivery failures
+  ---
+  duration_ms: 0.333834
+  type: 'test'
+  ...
+# Subtest: auth callbacks only accept local application destinations in the selected locale
+ok 3 - auth callbacks only accept local application destinations in the selected locale
+  ---
+  duration_ms: 0.512723
+  type: 'test'
+  ...
+# (node:723) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: hosted configuration rejects local persistence, exposed credentials and unintended live integrations
+ok 4 - hosted configuration rejects local persistence, exposed credentials and unintended live integrations
+  ---
+  duration_ms: 1.697389
+  type: 'test'
+  ...
+# (node:724) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Local mail sink deduplicates and refuses non-fixture recipients
+ok 5 - Local mail sink deduplicates and refuses non-fixture recipients
+  ---
+  duration_ms: 14.569708
+  type: 'test'
+  ...
+# Subtest: Hosted mail fails closed without an allowlist and sends branded idempotent requests
+ok 6 - Hosted mail fails closed without an allowlist and sends branded idempotent requests
+  ---
+  duration_ms: 21.502552
+  type: 'test'
+  ...
+# (node:755) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: money uses exact cents and CSV neutralizes spreadsheet formulas
+ok 7 - money uses exact cents and CSV neutralizes spreadsheet formulas
+  ---
+  duration_ms: 1.428003
+  type: 'test'
+  ...
+# (node:756) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Proposed monthly and annual totals include the first location only once
+ok 8 - Proposed monthly and annual totals include the first location only once
+  ---
+  duration_ms: 21.032773
+  type: 'test'
+  ...
+# Subtest: Public translations have matching structure and respect editorial constraints
+ok 9 - Public translations have matching structure and respect editorial constraints
+  ---
+  duration_ms: 3.206194
+  type: 'test'
+  ...
+# (node:777) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: report ranges reject calendar overflow instead of normalizing it
+ok 10 - report ranges reject calendar overflow instead of normalizing it
+  ---
+  duration_ms: 1.334843
+  type: 'test'
+  ...
+# Subtest: report ranges support leap days and enforce chronological and size limits
+ok 11 - report ranges support leap days and enforce chronological and size limits
+  ---
+  duration_ms: 0.207883
+  type: 'test'
+  ...
+# (node:788) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Square synthetic contract: sandbox host, merchant scope, checkout variation and stable idempotency
+ok 12 - Square synthetic contract: sandbox host, merchant scope, checkout variation and stable idempotency
+  ---
+  duration_ms: 23.84966
+  type: 'test'
+  ...
+# Subtest: Square synthetic OAuth refresh and authentic raw-body signature; no body reserialization
+ok 13 - Square synthetic OAuth refresh and authentic raw-body signature; no body reserialization
+  ---
+  duration_ms: 1.692562
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 418.995371

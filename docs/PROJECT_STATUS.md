@@ -1,5 +1,21 @@
 # Estado vigente de gymindex
 
+## 19/10/2026. Ficha de alumno y ascensos BJJ, solo local
+
+Revisión visual adicional: rayas un 20 % más finas; negro con franja roja entre dos bandas blancas; coral con franja blanca, bordes plateados y marcas rojas; rojo con franja blanca, bordes dorados y marcas rojas. Guía oficial IBJJF descargada y dibujos de páginas 5/6 revisados. Detalle en BJJ_GRADUATION_DISPLAY.md. Cuatro recorridos de ascenso repetidos y aprobados en Chrome/WebKit tras el ajuste; los límites no se cuentan como grados.
+
+Eliminados los enlaces de salto de ficha. La imagen abre la selección de foto con lápiz visible por hover/foco o táctil; conserva cámara, confirmación, compresión y acceso privado. Sustituido el selector habitual de graduación BJJ por Siguiente grado/cinturón con destino, fecha local editable y confirmación. Correcciones históricas siguen disponibles. Se conserva historial, idempotencia y permisos. Blanco a marrón 0/4, negro 0/6, coral 7/8 y rojo 9/10, con aviso honorífico y sin avance al 11. Migración 71 aplicada únicamente en local, sin reescribir alumnos. BJJ Gi reconocido de forma coherente por cliente y base.
+
+Verificación de este bloque: 71 unitarias, 71 PostgreSQL, 12 recorridos de navegador distintos aprobados en Chrome y WebKit, tipos, lint y build. Incluyen selección real de archivo sintético, acceso privado, cancelación, reintento idéntico de ascenso, fecha e historial. Evidencia y fallos iniciales de preparación corregidos en UX_UI_AUDIT.md y .local/student-profile-ux. Sin push, publicación ni bases alojadas; la web pública todavía conserva la versión anterior. Se mantienen límites de dispositivos físicos y graduación infantil.
+
+## 19/10/2026. Auditoría UX/UI local, primer bloque integrado
+
+Encargo actual sin publicación: no se ha modificado producción ni staging, hecho push, ejecutado cargos o enviado correos a personas reales. Mapa, hallazgos, cobertura y límites en UX_UI_AUDIT.md. Se conserva el diálogo de alta existente y la ficha en página propia.
+
+Corregidos localmente el retorno con filtros/página, la elección accidental de la primera sede/deporte, la pérdida del formulario ante fallos de red, el mensaje de nacimiento inválido, la cinta de nivel vacío, el foco de diálogos y el desbordamiento de nombres largos. El listado usa tarjetas también en tablet. Se separan matrícula y acceso y se conserva el detalle según rol. Protección de borrador reutilizada con fotos, sin guardar datos personales en el navegador. No se modifican reglas financieras, RLS, precios ni integraciones.
+
+Verificación: 70 pruebas unitarias; 59 recorridos de navegador distintos aprobados y una cámara móvil omitida, con Chrome y WebKit emulado. Tipos, lint y build aislado aprobados. Pruebas de roles, importación, alta, clases, cobros manuales ficticios, inventario, onboarding, recuperación de contraseña con token local, plataforma con MFA y consentimiento. Capturas/mediciones ES/EN/PT y 320 a 1920 px en .local/ux-audit. No equivale a verificación física, WCAG ni a pagos externos. Pendientes precisos y comandos en el informe. Borradores limitados a la página: no se garantiza recuperación tras cerrar sesión o navegar Atrás en SPA. Sin migraciones nuevas.
+
 ## 18/10/2026. Fotos de alumnos, lector PDF y preparación facial
 
 Implementado: foto privada de cada alumno, comprimida a WebP de 256 por 256 y hasta 64 KiB, sin metadatos, con cámara o galería, sustitución y retirada. Visible en ficha, listado y clase. Añadir alumno abre un diálogo accesible, también desde enlaces de otras pantallas; en móvil ocupa la pantalla y conserva el borrador al cerrarlo. Selector de sede más compacto. Grappling ofrece nivel propio opcional, sin imponer el catálogo BJJ. BJJ mantiene sus cinturones y reglas.

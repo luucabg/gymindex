@@ -1,0 +1,26 @@
+GYMINDEX: SIGUIENTE ENTREGA DE COBROS V4
+
+Extrae el contenido en la raíz del proyecto, junto a AGENTS.md y package.json.
+No reemplaces la aplicación ni borres documentos anteriores.
+Este paquete solo añade un encargo y una revisión. No contiene código de aplicación
+nuevo, claves, fotos de alumnos ni configuraciones de servicios.
+
+Archivos:
+- PROMPT_SQUARE_V4.txt: encargo completo para Codex.
+- docs/SQUARE_V4_IMPLEMENTACION.md: alcance, fases y pruebas de aceptación.
+- docs/REVISION_APP2_PAGOS.md: hallazgos basados en gymindex app(2).zip.
+- docs/EVIDENCIA_REVISION_APP2.txt: resultado de 13 pruebas ejecutadas por separado.
+
+En Codex, abre el proyecto existente y pega el contenido de PROMPT_SQUARE_V4.txt,
+o indícale expresamente que lo lea y ejecute.
+
+La integración externa necesita una aplicación propia de GymIndex en Square
+Developer Console y vendedores Sandbox de España e Irlanda. No se presupone
+que exista una cuenta autorizada de Square ni que las credenciales estén listas.
+El agente debe avanzar en local cuando un acceso externo esté bloqueado y
+explicar qué no ha podido comprobar. No debe presentar mocks como integración.
+
+Importante: no vuelvas a comprimir la carpeta completa. El ZIP revisado contenía
+.env.local, .env.services.local, .local, volcados SQL y artefactos de navegador.
+Este encargo exige un exportador limpio por lista de inclusión y un plan de
+rotación controlada de las credenciales compartidas. No rota ninguna clave.

@@ -1,0 +1,30 @@
+# Representación de cinturones BJJ
+
+19/10/2026. El dibujo representa un registro, sin certificar aptitud o condición
+de profesor. No modifica edades ni permanencias para graduar.
+
+| Cinturón | Franja de graduación | Marcas |
+| --- | --- | --- |
+| Blanco, azul, morado y marrón | Negra | Hasta cuatro blancas |
+| Negro, grados 0 a 6 | Roja entre dos bandas blancas | Cero a seis blancas; las bandas límite no cuentan como grados |
+| Coral rojo/negro, grado 7 | Blanca con bordes plateados | Siete rojas |
+| Coral rojo/blanco, grado 8 | Blanca con bordes plateados | Ocho rojas |
+| Rojo, grados 9/10 | Blanca con bordes dorados | Nueve/diez rojas |
+
+El cuerpo del coral es segmentado y el del rojo liso. Las marcas se afinan un
+20 % respecto a la primera implementación, conservando posiciones y márgenes.
+La vista compacta utiliza el mismo criterio. El número acompaña siempre al dibujo,
+decorativo para lectores de pantalla. Infantiles y niveles propios conservan el
+sistema existente; Grappling no hereda estas franjas. La confirmación del 10.º
+explica su reserva a los pioneros del BJJ por IBJJF.
+
+Fuentes primarias:
+
+- [Sistema de graduación IBJJF](https://ibjjf.com/graduation-system), documento
+  enlazado 20260611_IBJJF_Graduacao_EN.pdf. Descargado y leído el 19/10/2026,
+  apartados 1.3.1/1.3.2 en página 5, 1.3.3/1.3.4/1.3.5 en página 6 y 4.1 en
+  página 10. Páginas 5 y 6 renderizadas con Poppler e inspeccionadas. Copia y
+  renderizados locales ignorados en .local/student-profile-ux.
+- [Uniforme IBJJF](https://ibjjf.com/uniform): admite punta roja o blanca en el
+  negro de competición. Se sigue el dibujo de graduación sin inferir una
+  credencial de instructor por el color de la franja.

@@ -21,13 +21,23 @@ export const bjjBelts:BeltPreset[]=[
  ]),
  belt('red-black','Red / Black','Rojo / negro','Vermelho / preto','#bd4141',[],'senior',7,7,'#242c36'),
  belt('red-white','Red / White','Rojo / blanco','Vermelho / branco','#bd4141',[],'senior',8,8,'#f4f5f7'),
- belt('red','Red','Rojo','Vermelho','#bd4141',['roja','vermelha'],'senior',9,9),
+ belt('red','Red','Rojo','Vermelho','#bd4141',['roja','vermelha'],'senior',10,9),
 ];
 export const normalizeBelt=(value:string)=>value.normalize('NFD').replace(/\p{Diacritic}/gu,'').trim().toLowerCase().replace(/[\s/\-]+/g,'-');
-export const isBjj=(discipline:string)=>['bjj','jiu-jitsu','jiujitsu','brazilian-jiu-jitsu','jiu-jitsu-brasileno','jiu-jitsu-brasileiro'].includes(normalizeBelt(discipline));
+export const isBjj=(discipline:string)=>['bjj','bjj-gi','jiu-jitsu','jiujitsu','brazilian-jiu-jitsu','jiu-jitsu-brasileno','jiu-jitsu-brasileiro'].includes(normalizeBelt(discipline));
 export function beltPreset(grade:string){const key=normalizeBelt(grade);return bjjBelts.find(b=>b.aliases.some(alias=>normalizeBelt(alias)===key));}
 export function beltName(grade:string,locale:Locale){return beltPreset(grade)?.[locale]||grade;}
 export function beltPaint(grade:string,custom?:string|null){return beltPreset(grade)?.color||(/^#[0-9a-f]{6}$/i.test(custom||'')?custom!:'#98a3b5');}
 export const isGrappling=(discipline:string)=>['grappling','no-gi','nogi','grappling-no-gi'].includes(normalizeBelt(discipline));
 export function beltOptions(discipline:string){return isGrappling(discipline)?[]:isBjj(discipline)?bjjBelts:bjjBelts.filter(b=>!b.accent&&b.group!=='senior').map(b=>({...b,min:0,max:20,group:'general' as const}));}
 export function degreeText(degrees:number,locale:Locale){return locale==='es'?`${degrees} ${degrees===1?'grado':'grados'}`:locale==='pt'?`${degrees} ${degrees===1?'grau':'graus'}`:`${degrees} ${degrees===1?'degree':'degrees'}`;}
+
+// This records an instructor's decision, never determines eligibility by attendance.
+export function nextBjjRank(grade:string,degrees:number){
+ const rank=beltPreset(grade);
+ if(!rank||rank.group==='kids'||!Number.isInteger(degrees)||degrees<rank.min||degrees>rank.max)return null;
+ if(degrees<rank.max)return {grade:rank.value,degrees:degrees+1};
+ const order=['white','blue','purple','brown','black','red-black','red-white','red'];
+ const next=bjjBelts.find(b=>b.key===order[order.indexOf(rank.key)+1]);
+ return next?{grade:next.value,degrees:next.min}:null;
+}

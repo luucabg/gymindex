@@ -5,6 +5,7 @@ import Link from "next/link";
 import {Menu, X, Smartphone} from "lucide-react";
 import {tr} from "@/content/private-app";
 import type {Locale} from "@/content/public-site";
+import {containDialogFocus} from './dialog-focus';
 
 export function AppNavigation({label,overview,shortcuts,children,locale}:{label:string;overview:ReactNode;shortcuts:ReactNode;children:ReactNode;locale:Locale}) {
  const dialog=useRef<HTMLDialogElement>(null),path=usePathname(),id=useId();
@@ -27,7 +28,7 @@ export function AppNavigation({label,overview,shortcuts,children,locale}:{label:
  return <>
   <nav className="desktop-app-nav" aria-label={label}>{overview}{children}</nav>
   <nav className="mobile-app-nav" aria-label={label}>{shortcuts}<button type="button" aria-haspopup="dialog" aria-controls={id} aria-expanded={open} aria-current={moreActive?"true":undefined} onClick={event=>{event.currentTarget.focus({preventScroll:true});dialog.current?.showModal();setOpen(true);}}><Menu size={21} aria-hidden="true"/><span>{tr(locale,"Más","More","Mais")}</span></button></nav>
-  <dialog ref={dialog} id={id} className="app-menu" aria-labelledby={`${id}-title`} onClose={()=>setOpen(false)} onClick={event=>{if(event.target===event.currentTarget)close();}}>
+  <dialog ref={dialog} id={id} className="app-menu" aria-labelledby={`${id}-title`} onKeyDown={containDialogFocus} onClose={()=>setOpen(false)} onClick={event=>{if(event.target===event.currentTarget)close();}}>
    <div className="app-menu-body">
     <header><h2 id={`${id}-title`}>{tr(locale,"Tu equipo","Your team","A sua equipa")}</h2><button type="button" autoFocus onClick={close} aria-label={tr(locale,"Cerrar menú","Close menu","Fechar menu")}><X size={22} aria-hidden="true"/></button></header>
     <nav aria-label={label} onClick={event=>{if((event.target as HTMLElement).closest("a"))close();}}>{overview}{children}</nav>

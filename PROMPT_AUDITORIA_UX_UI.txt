@@ -1,0 +1,65 @@
+Audita y mejora la UX/UI real de GymIndex sobre el proyecto existente.
+
+No quiero otro rediseño decorativo ni que te limites a los problemas que yo señalo. Quiero que detectes incoherencias de producto, pasos innecesarios, errores previsibles y dificultades de uso en los recorridos completos.
+
+Lee AGENTS.md, el estado vigente, las especificaciones funcionales aplicables y docs/UX_UI_RULES.md. Contrasta todo con el código y la aplicación actuales. Conserva marca, ES/EN/PT, precios, integraciones y funciones correctas. Añade a AGENTS.md una referencia breve a estas reglas sin reemplazar las instrucciones existentes ni duplicarlas enteras. Si existen reglas equivalentes, consolídalas sin perder requisitos y sin crear documentos contradictorios.
+
+1. COMPRUEBA EL ENTORNO
+
+Inspecciona Git y los scripts reales. No descartes cambios ajenos. Utiliza la versión de runtime y el gestor de paquetes del proyecto. Arranca un entorno local/de pruebas sin acceder a datos reales. No ejecutes escrituras de prueba contra producción.
+
+Usa las herramientas de navegador disponibles para operar la interfaz: no basta con leer JSX o tomar una captura de la landing. Si no puedes iniciar sesión, abrir un rol o ejecutar el navegador, registra el bloqueo y no afirmes haber probado esa parte. Continúa con las tareas independientes. No eludas permisos o MFA.
+
+2. CREA UN MAPA DE COBERTURA ANTES DE CAMBIAR
+
+Inventaría las pantallas existentes, rol, tarea principal y estados. Revisa propietario/administración de academia, recepción, profesor, alumno/pagador y administrador de GymIndex, según los roles realmente implementados.
+
+Incluye al menos: alta y acceso, onboarding, navegación y selección de sede, alumnos y fichas, importación, clases/asistencia, cuotas/cobros e incidencias, enlace/QR del pagador, inventario/ventas, informes, equipo, ajustes y panel de plataforma. Marca ausente, revisado o bloqueado. No inventes pantallas ni implementes un roadmap nuevo dentro de esta auditoría.
+
+Primero recorre para encontrar los problemas; después prioriza. No conviertas este mapa en excusa para no implementar ninguna mejora.
+
+3. REPRODUCE TAREAS Y EXCEPCIONES
+
+Utiliza datos ficticios representativos: organización vacía, listado pequeño y varios cientos de alumnos con paginación, nombres largos/parecidos, varias sedes, varias disciplinas, tutor que paga a dos alumnos y usuarios con permisos limitados.
+
+Prueba crear, cancelar sin cambios, salir con cambios, guardar, doble clic, error de validación, fallo de red, espera de confirmación, sesión caducada, volver atrás y recargar. Verifica persistencia y que no se pierda el contexto de búsqueda.
+
+En pagos no generes cargos reales ni cambies contratos. Usa exclusivamente sandbox autorizado o simulaciones claramente declaradas, sin atribuirles verificación externa.
+
+4. EMPIEZA POR ALUMNOS Y BUSCA LA MISMA CLASE DE PROBLEMA EN TODA LA APP
+
+En la captura hay una lista de alumnos y un formulario de alta permanente al final, al que conduce el botón superior. Verifica si sigue así. Para un alta breve, propongo panel lateral accesible en escritorio y formulario a pantalla completa en móvil. No metas una ficha extensa en un popup ni dupliques el formulario. Justifica otra solución si encaja mejor con la tarea real.
+
+No muestres automáticamente cinturones BJJ al seleccionar grappling u otra disciplina. El sistema de grados debe depender de la configuración correspondiente. "Sin asignar" no es "blanco". Revisa valores predeterminados, cambios de selección, guardado y representación, sin convertir datos históricos silenciosamente.
+
+Distingue "Activo" como estado administrativo de las incidencias de acceso/pago. Las alertas deben explicar el siguiente paso con el detalle permitido por el rol; no expongas importes a quien no esté autorizado.
+
+Amplía la búsqueda a formularios pegados al final de otras páginas, acciones redundantes, etiquetas ambiguas, rutas confusas, filtros que se pierden, botones sin efecto, diferencias entre módulos y mensajes que no permiten actuar. No inventes defectos porque un patrón no coincida con tu preferencia.
+
+5. REVISA INTERACCIÓN, LEGIBILIDAD Y ACCESIBILIDAD
+
+Inspecciona vistas reales de escritorio, tableta y móvil. Incluye 360/390, 768 y 1366/1920 píxeles CSS según la infraestructura de pruebas disponible, más zoom de texto y reflujo aplicables. No reduzcas la fuente para encajar el contenido.
+
+Comprueba teclado, foco, cierre de diálogos, retorno del foco, nombres accesibles, contraste medido, áreas táctiles, lectores de pantalla cuando puedas comprobarlos y reduced motion. Prueba el teclado virtual y navegadores reales cuando estén disponibles; no presentes emulación como prueba física de un iPhone.
+
+Reutiliza el sistema de componentes. Si existe Playwright/axe o equivalente, úsalo; no instales otra batería de herramientas sin necesidad ni autorización que corresponda. No declares conformidad WCAG ni usabilidad excelente a partir de un escáner.
+
+6. PRIORIZA Y CORRIGE POR BLOQUES
+
+Para cada hallazgo registra: ruta, rol, tarea, pasos, comportamiento observado, evidencia, efecto, prioridad, causa probable, propuesta y prueba de aceptación. Distingue hechos, hipótesis y preferencias. Da prioridad a bloqueos, pérdida de datos, errores de dinero/acceso, tareas frecuentes y barreras de accesibilidad; después consistencia y aspecto visual.
+
+Corrige primero Alumnos de principio a fin y luego las familias de problemas compartidos. Si la causa está en un componente común, corrígela ahí y prueba sus consumidores. No hagas una reescritura general ni cambies el modelo de negocio bajo la excusa de mejorar UX.
+
+No me preguntes por cada espaciado o solución reversible. Decide con criterio y documenta. Pregunta solo si falta una decisión que cambie permisos, dinero, contratos, datos persistentes o alcance de forma material. No repitas revisiones indefinidamente sin evidencia nueva.
+
+7. VERIFICA Y ENTREGA EVIDENCIAS
+
+Haz una pasada funcional, otra de coherencia de negocio/estados y otra de accesibilidad/visual. Son comprobaciones diferentes, no la misma opinión repetida tres veces.
+
+Ejecuta pruebas, corrige fallos y repite las afectadas. Añade regresiones para lo corregido, especialmente alta, filtros, disciplina/grado, teclado y errores. Usa interacciones observables por el usuario; no pases pruebas manipulando el DOM o saltándote el flujo real. No ocultes errores desactivando pruebas.
+
+Actualiza docs/UX_UI_AUDIT.md utilizando la plantilla adjunta, con cobertura real, antes/después, comandos y resultados, limitaciones y pendientes ordenados. Guarda capturas sin secretos en una ruta local ignorada por Git. No basta con decir "más limpio" o "más intuitivo": explica qué obstáculo se eliminó y cómo se comprobó.
+
+No despliegues, no hagas push, no contrates servicios, no cambies bases alojadas, no envíes emails a personas reales, no proceses fotografías biométricas reales y no toques Aimos. No utilices secretos del chat ni los imprimas. Si un paso necesita aprobación, déjalo identificado y continúa donde sea independiente.
+
+Empieza con la inspección y el mapa de cobertura. A continuación implementa el primer bloque y verifícalo; no cierres la tarea únicamente con recomendaciones.

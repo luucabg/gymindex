@@ -5,7 +5,8 @@ export function ContextFields({locale,org,operation,id}:{locale:Locale;org?:stri
   return <><input type="hidden" name="locale" value={locale}/><input type="hidden" name="operation" value={operation}/>{org&&<input type="hidden" name="organization_id" value={org}/>} {id&&<input type="hidden" name="id" value={id}/>}</>;
 }
 export function LocationField({locale,locations,value}:{locale:Locale;locations:Location[];value?:string}) {
-  return <label>{privateCopy[locale].location}<select name="location_id" defaultValue={value} required>{locations.map(l=><option key={l.id} value={l.id}>{l.name}</option>)}</select></label>;
+  const selected=locations.some(l=>l.id===value)?value:locations.length===1?locations[0].id:'';
+  return <label>{privateCopy[locale].location}<select name="location_id" defaultValue={selected} required>{locations.length!==1&&<option value="" disabled>{tr(locale,'Elige una sede','Choose a location','Escolha uma unidade')}</option>}{locations.map(l=><option key={l.id} value={l.id}>{l.name}</option>)}</select></label>;
 }
 const timezones:Record<string,[string,string,string]>={
  "Europe/Madrid":["España peninsular (Madrid)","Mainland Spain (Madrid)","Espanha continental (Madrid)"],

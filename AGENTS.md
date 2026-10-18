@@ -42,6 +42,10 @@ Antes de la primera implementación, lee también:
 
 Para cada módulo consulta solo las secciones relevantes de
 `docs/ACCEPTANCE_CRITERIA.md` y `docs/UX_GUIDELINES.md`.
+Para cambios de interfaz, aplicar `docs/UX_UI_RULES.md` y registrar cobertura y
+evidencias en `docs/UX_UI_AUDIT.md`. El 19/10/2026 el propietario autorizó publicar
+todos los cambios pendientes, incluida la auditoría, fotos y cinturones, y aplicar
+su migración. Sustituye el límite local anterior; verificar con datos ficticios.
 Las decisiones no resueltas se encuentran en `docs/PROJECT_STATUS.md`.
 Las referencias técnicas oficiales están en `docs/SOURCES.md`.
 

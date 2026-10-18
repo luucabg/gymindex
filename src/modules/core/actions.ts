@@ -5,6 +5,7 @@ import { requireUser } from "@/lib/auth/server";
 import { isLocale } from "@/content/public-site";
 import { privateCopy,tr } from "@/content/private-app";
 import type { FormState } from "@/components/private/action-form";
+import {studentListSearch} from '@/lib/academy-view';
 
 export async function coreAction(_:FormState, form:FormData):Promise<FormState> {
   const requested=String(form.get("locale")); const locale=isLocale(requested)?requested:"es";
@@ -29,12 +30,16 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
     case "revoke": result=await db.rpc("revoke_membership",{p_org:org,p_user:value("user_id")}); break;
     default: return {error:t.accessDenied};
   }
+  if(result.error?.message.includes('invalid_birth_date'))return {error:tr(locale,'Revisa la fecha de nacimiento: debe estar entre 1900 y hoy. Puedes dejarla vacía si no la conoces.','Check the date of birth: it must be between 1900 and today. Leave it empty if unknown.','Verifique a data de nascimento: deve estar entre 1900 e hoje. Pode deixar em branco se não a souber.')};
   if(result.error) return {error:result.error.message.includes("location_limit")?tr(locale,"Has alcanzado el número de sedes de tu suscripción. Revisa tu suscripción en Configuración antes de añadir otra.","You have reached your subscription's location limit. Review your subscription in Settings before adding another.","Atingiu o limite de locais da sua subscrição. Reveja a subscrição em Definições antes de adicionar outro."):result.error.message.includes("trial_expired")?t.expired:result.error.message.includes("invalid_dst_time")?tr(locale,"Esa hora no existe por el cambio de hora en esta sede. Elige otra hora.","That local time does not exist because the clocks change at this location. Choose another time.","Essa hora não existe devido à mudança de hora neste local. Escolha outra hora."):result.error.code==="42501"?t.accessDenied:t.error};
   revalidatePath(`/${locale}/app`,"layout");
   revalidatePath(`/${locale}/onboarding`);
   if(operation==="student"&&value("open")==="true"){
     const {data}=await db.from("organizations").select("slug").eq("id",org).single();
-    if(data)redirect(`/${locale}/app/o/${data.slug}/students/${result.data}`);
+    if(data){
+      const params=new URLSearchParams({location:value('location_id'),list:studentListSearch(value('list'))});
+      redirect(`/${locale}/app/o/${data.slug}/students/${result.data}?${params}`);
+    }
   }
   if(value("exit")==="true") {await db.auth.signOut();redirect(`/${locale}/login`);}
   if(operation==="organization"||(["location","organization-name"].includes(operation)&&value("onboarding")==="true"))redirect(`/${locale}/onboarding?step=2`);

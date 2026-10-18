@@ -1,4 +1,5 @@
 "use client";
+import {containDialogFocus} from './dialog-focus';
 import {useEffect,useRef,useState} from "react";
 import {Camera,X} from "lucide-react";
 import {tr} from "@/content/private-app";
@@ -35,7 +36,7 @@ export function CameraCapture({locale,onCapture,onClose,onFallback}:{locale:Loca
   const ctx=canvas.getContext("2d");if(!ctx){setFailed(true);setTaking(false);return;}ctx.drawImage(source,0,0);
   canvas.toBlob(blob=>{if(!active.current)return;if(blob){onCapture(new File([blob],"class-photo.jpg",{type:"image/jpeg"}));}else{setFailed(true);setTaking(false);}},"image/jpeg",.9);
  }
- return <dialog ref={dialog} className="camera-dialog" aria-labelledby="camera-title" onCancel={onClose} onClick={event=>{if(event.target===event.currentTarget)onClose();}}>
+ return <dialog ref={dialog} onKeyDown={containDialogFocus} className="camera-dialog" aria-labelledby="camera-title" onCancel={onClose} onClick={event=>{if(event.target===event.currentTarget)onClose();}}>
   <div className="camera-header"><h2 id="camera-title">{tr(locale,"Foto de la clase","Class photo","Fotografia da aula")}</h2><button type="button" onClick={onClose} aria-label={tr(locale,"Cerrar cámara","Close camera","Fechar câmara")}><X/></button></div>
   <video ref={video} autoPlay muted playsInline onLoadedData={()=>setReady(true)} aria-label={tr(locale,"Vista de la cámara","Camera view","Vista da câmara")}/>
   {failed?<p role="alert">{tr(locale,"No hemos podido abrir la cámara. Revisa el permiso del navegador o utiliza la cámara del dispositivo.","Could not open the camera. Check browser permissions or use the device camera.","Não foi possível abrir a câmara. Verifique a permissão do navegador ou use a câmara do dispositivo.")}</p>:<p>{tr(locale,"Revisa quién aparece antes de confirmar. No incluyas a personas que no hayan autorizado esta foto.","Check who appears before confirming. Do not include people who have not authorised this photograph.","Verifique quem aparece antes de confirmar. Não inclua pessoas que não tenham autorizado esta fotografia.")}</p>}

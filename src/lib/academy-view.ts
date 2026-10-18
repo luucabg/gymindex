@@ -8,3 +8,13 @@ export function academyHref(href:string,pathname:string,location:string|null){
  url.searchParams.set('location',location);
  return url.pathname+url.search+url.hash;
 }
+
+// Carry only list filters, never a caller-supplied redirect URL.
+export function studentListSearch(input:string|Record<string,string|undefined>){
+ const source=new URLSearchParams(typeof input==='string'?input:Object.entries(input).filter((entry):entry is [string,string]=>Boolean(entry[1]))),result=new URLSearchParams();
+ for(const key of ['q','location','discipline','status','page']){
+  const value=source.get(key);
+  if(value)result.set(key,value.slice(0,key==='q'?80:120));
+ }
+ return result.toString();
+}

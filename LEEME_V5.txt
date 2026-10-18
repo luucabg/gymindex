@@ -1,0 +1,22 @@
+GYMINDEX: REVISION DE PRODUCTO V5
+
+1. Extrae el contenido en C:\Users\skr\Desktop\gymindex app.
+   Solo se añaden documentos nuevos; no sustituyen código, configuración o credenciales.
+
+2. Lee docs/REVISION_PRODUCTO_V5.md. Distingue código observado, verificaciones
+   anteriores relatadas por el proyecto y recomendaciones nuevas.
+
+3. Para el siguiente encargo a Codex, utiliza PROMPT_PILOTO_V5.txt.
+   Está acotado a operación y control: no le ordena implementar toda la revisión
+   de una vez ni activar cobros reales.
+
+4. docs/ACEPTACION_PILOTO_V5.md recoge criterios para etapas sucesivas.
+   Ningún escenario nuevo figura como probado por esta revisión.
+
+5. Para enviar la siguiente copia, ejecuta desde el proyecto:
+   node scripts/export-review.mjs
+   Comparte únicamente el gymindex-review.zip que indique el script,
+   no toda tu carpeta. El exportador ya existía en la copia revisada.
+
+Este paquete no contiene código de tu aplicación, secretos, fotografías de alumnos
+ni sesiones. No conecta cuentas ni modifica tu ordenador por sí solo.

@@ -1,0 +1,23 @@
+GYMINDEX: AUDITORÍA UX/UI
+
+Este paquete contiene reglas y un encargo para tu agente. No modifica la aplicación, no conecta servicios y no representa una auditoría completa del repositorio actual.
+
+1. Extrae el contenido dentro de C:\Users\skr\Desktop\gymindex app
+2. No reemplaces AGENTS.md ni borres los documentos anteriores.
+3. Si existe alguno de estos archivos, compara y fusiona sus contenidos antes de sustituirlo.
+4. Pega el contenido de PROMPT_AUDITORIA_UX_UI.txt en Codex, con la carpeta del proyecto abierta.
+5. El prompt le pide incorporar esta referencia breve a AGENTS.md:
+
+Antes de modificar interfaz o recorridos, lee docs/UX_UI_RULES.md.
+Comprueba la tarea en el navegador y registra la cobertura y los resultados
+reales en docs/UX_UI_AUDIT.md. No declares terminado un cambio UX solo
+porque compile o pasen pruebas de código.
+
+No esperes que un archivo o la orden "revisa todo" garantice que detectará todos los defectos. Exige recorridos, evidencias y cobertura explícita. La validación posterior con personas reales sigue siendo necesaria.
+
+Archivos:
+- docs/UX_UI_RULES.md: criterios permanentes adaptados al producto.
+- docs/UX_UI_AUDIT_TEMPLATE.md: formato de evidencia y cobertura.
+- PROMPT_AUDITORIA_UX_UI.txt: encargo operativo para esta revisión.
+
+Fuentes oficiales y de UX: al final de UX_UI_RULES.md.

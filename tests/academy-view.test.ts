@@ -1,10 +1,15 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {academyHref} from '../src/lib/academy-view.ts';
+import {academyHref,studentListSearch} from '../src/lib/academy-view.ts';
 test('academy view follows internal links, leaves explicit and foreign destinations unchanged',()=>{
  const path='/es/app/o/atlas/students';
  assert.equal(academyHref('/es/app/o/atlas/classes#new',path,'cork'),'/es/app/o/atlas/classes?location=cork#new');
  assert.equal(academyHref('?page=2',path,'cork'),path+'?page=2&location=cork');
  for(const href of ['#billing','/es/app/o/other','/es/app/o/atlas-two','/es/platform','https://other.test/','/es/app/o/atlas?location=','/es/app/o/atlas?location=mislata'])assert.equal(academyHref(href,path,'cork'),href);
  assert.equal(academyHref('/es/app/o/atlas',path,null),'/es/app/o/atlas');
+});
+test('student list context retains filters and page without accepting redirect destinations',()=>{
+ assert.equal(studentListSearch({q:'Ana & José',status:'active',page:'2',location:undefined,next:'https://outside.test'}),'q=Ana+%26+Jos%C3%A9&status=active&page=2');
+ assert.equal(studentListSearch('list=recursive&next=%2F%2Fevil&location=north&discipline=Judo&page=1'),'location=north&discipline=Judo&page=1');
+ assert.equal(new URLSearchParams(studentListSearch({q:'a'.repeat(100)})).get('q')?.length,80);
 });

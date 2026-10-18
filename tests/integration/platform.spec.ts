@@ -56,7 +56,7 @@ test('platform MFA, pilot invitation, first location and administrator navigatio
   await page.getByLabel('Código del autenticador',{exact:true}).fill(totp(secret));
   await page.getByRole('button',{name:'Verificar',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Administración de gymindex',exact:true})).toBeVisible();
-  const operations=page.locator('section').filter({has:page.getByRole('heading',{name:'Procesos automáticos',exact:true})});await expect(operations.locator('tbody tr')).toHaveCount(3);await expect(operations).not.toContainText('Invalid Date');mkdirSync('.local/v5/screenshots',{recursive:true});await operations.screenshot({path:'.local/v5/screenshots/operations-platform.png'});
+  const operations=page.locator('section').filter({has:page.getByRole('heading',{name:'Procesos automáticos',exact:true})});await expect(operations.locator('tbody tr')).toHaveCount(4);for(const process of ['Correos','Archivos caducados','Conciliación de cobros','Reconocimiento y borrado facial'])await expect(operations.getByRole('cell',{name:process,exact:true})).toBeVisible();await expect(operations).not.toContainText('Invalid Date');mkdirSync('.local/v5/screenshots',{recursive:true});await operations.screenshot({path:'.local/v5/screenshots/operations-platform.png'});
   const recipient=await identity('pilot');
   const name=`Piloto sintético ${recipient.id.slice(0,8)}`;
   await page.getByLabel('Nombre',{exact:true}).fill(name);

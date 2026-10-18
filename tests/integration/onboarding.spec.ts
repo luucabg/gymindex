@@ -51,7 +51,7 @@ test('one team, two locations, save and resume, correct names and dashboard logo
  const base=new URL(page.url()).pathname;
  await page.goto(`${base}/settings`);await page.getByText('Cambiar el nombre del equipo',{exact:true}).click();
  await page.getByLabel('Nombre del equipo',{exact:true}).fill('Equipo definitivo sintético');
- await page.getByRole('button',{name:'Guardar nombre',exact:true}).click();await expect(page.getByRole('status')).toHaveText('Guardado');
+ await page.getByRole('button',{name:'Guardar nombre',exact:true}).click();await expect(page.locator('form').filter({has:page.getByRole('button',{name:'Guardar nombre',exact:true})}).getByRole('status')).toHaveText('Guardado');
  await page.reload();await expect(page.getByRole('heading',{name:'Equipo definitivo sintético',exact:true})).toBeVisible();
  await page.getByRole('link',{name:'gymindex, ir al resumen',exact:true}).click();await expect(page).toHaveURL(new RegExp(`${base}$`));
  const viewport=page.viewportSize()!;await page.setViewportSize({width:320,height:740});
@@ -74,6 +74,7 @@ test('legacy progress resumes safely, invalid step does not skip locations and a
  const actor=await identity('onboarding-legacy');
  const created=await actor.db.rpc('create_organization',{p_name:'Equipo anterior sintético',p_country:'ES',p_timezone:'Europe/Madrid',p_locale:'es',p_disciplines:['BJJ']});expect(created.error).toBeNull();const org=created.data;
  await login(page,actor);
+ await expect(page.getByRole('heading',{name:'Añadir sede 1',exact:true})).toBeVisible();
  for(const step of [1,2,3,4]){
   expect((await actor.db.rpc('save_onboarding',{p_org:org,p_step:step})).error).toBeNull();
   await page.goto('/es/onboarding?step=3');await expect(page.getByRole('heading',{name:'Añadir sede 1',exact:true})).toBeVisible();

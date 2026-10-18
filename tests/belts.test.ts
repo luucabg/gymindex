@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {bjjBelts,beltPreset,beltName,beltOptions,beltPaint,isBjj,degreeText} from '../src/lib/belts.ts';
+import {bjjBelts,beltPreset,beltName,beltOptions,beltPaint,isBjj,degreeText,nextBjjRank} from '../src/lib/belts.ts';
 test('belt catalogue uses one identity across languages and explicit custom values without guessing typos',()=>{
  for(const word of ['Blanco','branco','White',' branca '])assert.equal(beltPreset(word)?.key,'white');
  assert.equal(beltPreset('balnco'),undefined);assert.equal(beltName('white','pt'),'Branco');
@@ -13,4 +13,20 @@ test('belt catalogue uses one identity across languages and explicit custom valu
  assert.ok(isBjj('Jiu-jitsu brasileiro'));assert.ok(!isBjj('Japanese jiu-jitsu'));assert.equal(beltOptions('Judo').find(b=>b.key==='white')?.max,20);
  assert.deepEqual(beltOptions('Grappling'),[]);assert.deepEqual(beltOptions('No-Gi'),[]);
  assert.equal(degreeText(1,'es'),'1 grado');assert.equal(degreeText(1,'pt'),'1 grau');
+});
+
+test('BJJ promotion follows explicit stripes and senior colours, ending at honorary tenth degree',()=>{
+ for(const grade of ['white','Blue','Morado','marrom']){
+  for(let i=0;i<4;i++)assert.equal(nextBjjRank(grade,i)?.degrees,i+1);
+  assert.equal(nextBjjRank(grade,4)?.degrees,0);
+  assert.equal(nextBjjRank(grade,5),null);
+ }
+ assert.deepEqual(nextBjjRank('branco',4),{grade:'Blue',degrees:0});
+ assert.deepEqual(nextBjjRank('Black',5),{grade:'Black',degrees:6});
+ assert.deepEqual(nextBjjRank('negro',6),{grade:'Red / Black',degrees:7});
+ assert.deepEqual(nextBjjRank('Red / Black',7),{grade:'Red / White',degrees:8});
+ assert.deepEqual(nextBjjRank('Red / White',8),{grade:'Red',degrees:9});
+ assert.deepEqual(nextBjjRank('Red',9),{grade:'Red',degrees:10});
+ for(const [g,d] of [['Red',10],['Grey',2],['Custom',0],['',0],['White',-1],['White',1.5]] as const)assert.equal(nextBjjRank(g,d),null);
+ assert.equal(beltPreset('red')?.max,10);assert.equal(isBjj('BJJ Gi'),true);
 });

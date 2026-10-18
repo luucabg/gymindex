@@ -1,0 +1,73 @@
+Continúa el proyecto actual. No reinicies GymIndex ni vuelvas a implementar la V3.
+
+Lee AGENTS.md, docs/PROJECT_STATUS.md, la sección más reciente de
+HANDOFF_LATEST.md, docs/BILLING_V3.md y los nuevos documentos
+REVISION_APP2_PAGOS.md y SQUARE_V4_IMPLEMENTACION.md.
+Contrasta la revisión con los archivos actuales antes de cambiar nada:
+la carpeta local puede haber avanzado después del ZIP.
+
+OBJETIVO DE ESTA ENTREGA
+Completar y comprobar los cobros por tarjeta de las academias mediante Square,
+en sandbox, aprovechando los QR, contratos, períodos, incidencias y bajas de V3.
+Mantén Stripe como integración para la suscripción del SaaS. No elimines su código
+ni migres alumnos o suscripciones existentes. La elección de Square es la primera
+opción que debemos validar, no una integración ya comprobada.
+
+PRIMEROS PASOS
+1. Comprueba git status, rama y cambios del usuario. Prepara una rama de trabajo
+sin perder ni revertir nada. Sigue excluyendo Aimos de cualquier actuación.
+2. Haz un diagnóstico breve de las piezas V3 reutilizables y las que siguen
+acopladas a Stripe. No basta con cambiar PAYMENTS_PROVIDER ni añadir un botón.
+3. Implementa un exportador de revisión por lista de inclusión. Excluye entornos,
+.local, sesiones de navegador, volcados SQL, .git, builds y dependencias. No
+imprimas secretos ni los copies a documentación. Deja un plan de rotación que
+ejecutará el propietario con autorización, sin rotar ni revocar por tu cuenta.
+4. Implementa la entrega por los hitos del documento. Ejecuta trabajo real;
+no cierres la tarea entregando únicamente un plan o una pantalla de ejemplo.
+
+RECORRIDO EXIGIDO
+El responsable conecta Square → selecciona negocio/sede → crea alumno y plan →
+genera enlace/QR individual → el pagador usa un formulario seguro de Square →
+la aplicación confirma el pago mediante datos del proveedor → aplica el importe
+al alumno y período correctos → actualiza cobertura y avisos.
+Después prueba impago, recuperación, baja externa, reintentos y separación entre
+Mislata, Cork y otra academia. Una suscripción ACTIVE no equivale a estar al día.
+
+REQUISITOS CENTRALES
+- Separar facturación SaaS/Stripe de cobros de alumnos/Square. Ningún identificador
+Square se guarda fingiendo que es un stripe_subscription_id.
+- OAuth completo, credenciales cifradas en servidor, renovación, revocación y
+permisos mínimos. Cuenta, entorno, organización y sede validados en servidor.
+- Relacionar checkout, pedido, suscripción, factura y pago sin emparejar solo
+por correo, teléfono, nombre, importe o por ser el último evento recibido.
+- Conservar idempotencia, cola duradera, conciliación, avisos, cobertura, bajas
+y auditoría. La integración de un proveedor no debe bloquear al otro.
+- Conservar el canal de baja con justificante y fecha efectiva. No convertirlo
+en una aprobación indefinida del administrador. Detectar también bajas externas.
+- Usar migraciones nuevas; no reescribir las ya aplicadas ni reiniciar la base.
+- Mantener ES/EN/PT, diseño, precios SaaS, RLS, móvil, PWA, fotos privadas y stock.
+No rehagas la landing ni añadas animaciones o módulos ajenos a esta entrega.
+
+AUTORIZACIÓN Y LÍMITES
+Trabaja en local y con recursos sandbox de GymIndex expresamente identificados.
+Si no hay una cuenta Square autorizada o falta MFA, prepara lo independiente y
+anota el bloqueo; no uses la cuenta de Felipe ni otra por suposición. Puedes usar
+la configuración de desarrollo autorizada del entorno local sin mostrar secretos;
+no reutilices secretos extraídos de ZIP, copias o logs.
+No contrates planes, no actives pagos live, no toques Aimos, no proceses alumnos
+reales y no envíes correos a destinatarios no autorizados. No cambies el despliegue
+público, variables alojadas, DNS ni base compartida sin autorización específica.
+No supongas que una autorización histórica de despliegue cubre esta entrega.
+Puedes dejar commits locales seguros; no hagas push que active un despliegue.
+
+VERIFICACIÓN Y ENTREGA
+Usa las versiones del proyecto y documentación oficial. Distingue pruebas locales
+con mocks, integración contra Sandbox de Square, entrega de correo y operación
+real: una no demuestra las demás. No cambies a live para completar una prueba.
+Prueba los escenarios de SQUARE_V4_IMPLEMENTACION.md; corrige los fallos y repite
+las pruebas afectadas, sin bucles de revisión sin nueva evidencia.
+Al cerrar, deja comandos, resultados, capturas sin secretos, limitaciones del
+sandbox y pasos humanos pendientes. Actualiza PROJECT_STATUS, BILLING_V3 (como
+antecedente) y HANDOFF_LATEST con un resumen vigente que no contradiga el código.
+
+Empieza inspeccionando el código y después implementa el primer hito ejecutable.

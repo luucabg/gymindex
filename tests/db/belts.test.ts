@@ -15,7 +15,8 @@ test('catalogue aliases, real aggregation, authoritative degrees, custom colours
   const save=async(grade:string,degrees:number,color:string|null=null)=>{const row=(await db.query<{revision:number}>('select revision from public.student_disciplines where student_id=$1',[students[0]])).rows[0];return db.query("select public.save_student_discipline($1,'BJJ',$2,$3,null,true,$4,$5)",[students[0],grade,degrees,row.revision,color]);};
   for(const grade of ['Blanco','branco','White','Azul','Roxo','Marrón'])await assert.rejects(save(grade,5),/invalid_belt_degrees/);
   await save('White',4);await save('Black',6);await assert.rejects(save('Black',7),/invalid_belt_degrees/);
-  await save('Red / Black',7);await save('Red / White',8);await save('Red',9);await assert.rejects(save('Red',0),/invalid_belt_degrees/);
+  await save('Red / Black',7);await save('Red / White',8);await save('Red',9);await save('Red',10);await assert.rejects(save('Red',11),/invalid_belt_degrees/);await assert.rejects(save('Red',0),/invalid_belt_degrees/);
+  assert.equal((await db.query<{bjj:boolean}>("select public.is_bjj('BJJ Gi') bjj")).rows[0].bjj,true);
   await save('Grey / White',11);await assert.rejects(save('Grey / White',12),/invalid_belt_degrees/);
   await save('Custom academy',5,'#ca4099');assert.equal((await belts()).find(r=>r.grade==='custom academy')?.color,'#ca4099');
   await assert.rejects(save('Custom academy',5,'url(unsafe)'),/check constraint/);

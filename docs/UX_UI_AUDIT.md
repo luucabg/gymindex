@@ -1,0 +1,297 @@
+# Auditoría UX/UI de gymindex
+
+## Ampliación del 19/10/2026: ficha, foto y ascensos BJJ
+
+Implementada y comprobada solo en local, conservando el bloque anterior. Se
+eliminan los enlaces de salto Progreso/Cuota/Permiso facial/Datos personales.
+La foto es un botón con nombre accesible: abre el selector de archivo al pulsar,
+muestra el lápiz al pasar el ratón o recibir foco, y lo mantiene visible en táctil.
+Se conserva cámara, revisión previa, compresión, subida privada, sustitución y
+retirada. El desplegable Cambiar o quitar foto desaparece.
+
+BJJ muestra Siguiente grado o Siguiente cinturón según el nivel. Antes de guardar,
+presenta el destino y pide confirmar una fecha, por defecto el día local de la
+sede. Se reutiliza save_student_discipline, su revisión y su historial: no se
+duplica un ascenso al repetir exactamente la misma petición. Una corrección o
+incorporación histórica queda en Corregir/Asignar nivel actual. No se decide la
+aptitud por horas de asistencia ni se certifica una graduación federativa.
+Niños y niveles personalizados mantienen su editor; no se les impone la secuencia
+adulta. La opción BJJ Gi comparte validación con BJJ, sin convertir Grappling.
+
+Blanco, azul, morado y marrón conservan 0 a 4 grados. Negro mantiene 0 a 6 sobre
+franja roja; grados 7 y 8 usan rojo/negro y rojo/blanco, y 9/10 rojo entero. El 10
+lleva aviso de carácter honorífico reservado a los pioneros y no existe avance
+al 11. Rayas afinadas un 20 % con posiciones y márgenes conservados. Negro con
+franja roja y dos bandas blancas que no cuentan como grados. Coral con franja
+blanca, bordes plateados y marcas rojas; rojo, franja blanca con bordes dorados
+y marcas rojas. Fuente y dibujos en BJJ_GRADUATION_DISPLAY.md.
+La migración 71 amplía rojo a 10 y reconoce BJJ Gi;
+solo aplicada a PostgreSQL local, sin reescribir filas anteriores ni cambiar RLS.
+
+Pruebas ejecutadas de esta ampliación:
+
+- npm test: 71 aprobadas, incluido orden de ascenso, alias y casos sin avance.
+- npm run test:db: 71 aprobadas; límites de grados, aislamiento e historial.
+- npm run typecheck y npm run lint: aprobados.
+- node scripts/local-v3.mjs build --payments-disabled: aprobado.
+- Ejecutor local con playwright.ux.config.ts y student-profile-ux.spec.ts,
+  student-progress.spec.ts y student-photos.spec.ts: inicialmente 8 aprobadas y
+  4 fallidas por una revisión inicial equivocada en la nueva preparación. Corregida
+  de 0 a 1, con la aserción de revisión final correspondiente. Repetidos los dos
+  archivos de foto y ascenso, 6 aprobadas. Total 12 casos distintos aprobados,
+  sin retirar aserciones ni cambiar la protección contra conflictos. Tras añadir
+  las franjas según la guía oficial, student-profile-ux.spec.ts se repite en ambos
+  navegadores, cuatro casos aprobados. fringes-browser.log y nuevas capturas
+  documentan fondos, bordes y número de marcas, sin contar las bandas límite.
+
+Se abrieron selectores de archivo reales en navegador, con imágenes sintéticas.
+Comprobados cambio y retirada, restricción por suscripción y acceso ajeno.
+Ascensos blanco 3/4/azul, cancelación, fecha editable, reenvío idéntico sin otro
+ascenso, historial único, ES/EN/PT y recorrido 6/7/8/9/10. Capturas Chrome y WebKit
+en .local/student-profile-ux; script de Playwright CLI confirmation.js ejecuta
+alta, corrección y apertura de confirmación. Inspección a 390/768/1366 y confirmación
+a 390/1366 sin desbordamiento global. Detector en los tres componentes de foto,
+ascenso y cinturón: sin hallazgos. No equivale a prueba física ni a WCAG.
+
+Límites: sin publicación, base alojada, pagos ni fotos reales. No se ha cambiado
+la política de graduación infantil o de otras disciplinas. Fuente de referencia:
+[sistema de graduación IBJJF](https://ibjjf.com/graduation-system); las opciones
+registran decisiones del profesor y no verifican edades, permanencias ni certificados.
+
+## 1. Entorno y alcance
+
+18 y 19/10/2026. Base 84d46c4, rama codex/square-v4. Se conservan los documentos aportados sin versionar.
+Node 24.19.0, npm y lockfile existentes. Supabase aislado en Docker, API en
+127.0.0.1:54321 y aplicación en 127.0.0.1:3001 mediante
+`node scripts/local-v3.mjs dev --payments-disabled`.
+No se autoriza publicación ni acceso de prueba a producción en este encargo.
+
+## 2. Mapa previo a la implementación
+
+Inventario contrastado con rutas, AppShell y permisos existentes. Esta tabla
+inicial distingue el inventario de las comprobaciones posteriores. Recepción
+corresponde al rol manager limitado a sedes; no existe un rol llamado recepción.
+No existe un panel autenticado general del alumno: el pagador accede por enlace.
+
+| Ruta o módulo | Rol | Tarea | Estados que comprobar | Cobertura inicial |
+| --- | --- | --- | --- | --- |
+| /register, /auth/verify, /login, /forgot-password, /set-password | Anónimo, usuario | Alta, confirmación, acceso, recuperación | Validación, correo pendiente, sesión caducada | Pendiente |
+| /onboarding, /app | Propietario | Crear equipo y sedes, reanudar | Vacío, parcial, guardado | Pendiente |
+| /app/o/[slug], navegación compartida | Owner, admin, manager, instructor | Resumen, cambiar equipo/sede/idioma | General, sede, espera, cierre, historial | Pendiente |
+| /students, /students/[id] | Owner, admin, manager; instructor consulta | Buscar, filtrar, alta, ficha, editar, volver | Vacío, 300 registros, error, espera, borrador, persistencia | Primer bloque |
+| /students/import | Owner, admin, manager | Importar CSV | Archivo inválido, vista previa, resultado | Pendiente |
+| /classes, /classes/[id] | Roles de academia según permisos | Programar, pasar lista | Sin alumnos, guardar, duplicado, sin cobertura | Pendiente |
+| /payments, ficha de alumno | Owner, admin, manager | Revisar cuotas, incidencias y bajas | Pendiente, impago, proveedor desactivado | Pendiente |
+| /pay | Pagador con enlace | Identificar contrato, tarjeta y pago | Enlace inválido, dos hijos, proveedor pendiente | Pendiente; pagos externos fuera de esta ejecución |
+| /inventory | Owner, admin, manager | Existencias, registrar venta | Vacío, validación, stock insuficiente | Pendiente |
+| /reports | Owner, admin, manager | Consultar y exportar | Filtro, sin datos, descarga | Pendiente |
+| /team | Owner, admin | Sedes y personal | Alta, invitación, permisos | Pendiente |
+| /settings, /install | Roles según sección | Datos, suscripción, exportación, cuenta, PWA | Sin permisos, guardado, integración desactivada | Pendiente |
+| /recognition, /consents/[id] | Roles según sección | Revisar habilitación, documento y firma | Proveedor desactivado, documento pendiente | Pendiente; sin biometría real |
+| /platform | Administrador de plataforma con MFA | Supervisión y operación | Sin permiso, MFA, incidencias | Pendiente |
+
+### Cobertura final
+
+Chrome de escritorio y WebKit con emulación iPhone 13. Playwright CLI para
+exploración y capturas; Playwright Test para regresiones. Anchos CSS 360, 390,
+768, 1366 y 1920, más reflujo a 320. No equivale a dispositivos físicos.
+Datos: equipos vacíos, 55 alumnos en pruebas de paginación y 305 fichas para
+inspección; nombres largos/parecidos, dos sedes y BJJ/Judo/Grappling. Cuatro roles
+de academia, administrador de plataforma con MFA local y dos alumnos con un pagador.
+Revisado significa que se ejecutaron las tareas indicadas, no todas las combinaciones.
+
+| Módulo | Tareas y estados ejecutados | Evidencia | Resultado de cobertura |
+| --- | --- | --- | --- |
+| Registro, correo y acceso | ES/EN/PT, confirmación en otro navegador, correo local y prueba sin tarjeta | registration.spec.ts | Revisado localmente |
+| Recuperar/restablecer contraseña | Confirmación, cambio, revocación de sesiones y rechazo de reutilización; token sintético de Auth local | recovery.spec.ts | Parcial: petición/envío desde Olvidé mi contraseña no repetidos |
+| Onboarding | Dos sedes, guardar/salir/reanudar, idioma, horarios, edición y progreso antiguo | onboarding.spec.ts | Revisado |
+| Navegación | Sede/equipo, cierre, historial, idioma, espera, offline, marca y acceso limitado | academy-view.spec.ts | Revisado |
+| Alumnos | Lista, vacío, filtros, páginas, alta, error, doble envío, respuesta perdida, ficha, edición, vuelta, recarga y sesión caducada | ux-audit.spec.ts, student-progress.spec.ts | Revisado; límites de borrador abajo |
+| Importación | Plantilla, revisión, errores parciales, offline, corrección y deduplicación concurrente | student-import.spec.ts | Revisado |
+| Clases | Crear con sede explícita, error/reintento, asistencia y progreso por deporte | ux-audit.spec.ts, student-progress.spec.ts, billing-v3.spec.ts | Parcial: no todo el programador horario |
+| Cuotas/cobros | Registro manual ficticio, deuda por período, cobertura, incidencia y baja | billing-v3.spec.ts | Revisado localmente; proveedores desactivados |
+| Pagador | Enlace/QR, enlace inválido, cuota, baja con correo local y dos ofertas separadas | billing-v3.spec.ts, ux-audit.spec.ts | Revisado localmente; tarjeta externa fuera del encargo |
+| Panel general autenticado del alumno | No existe; no confundir con enlace de pagador | Rutas | No existente |
+| Inventario | Registro de pago, entrega, devolución, traslado, reservas concurrentes y sede explícita | inventory.spec.ts, ux-audit.spec.ts | Revisado con movimientos ficticios locales |
+| Informes | Apertura y adaptación a cinco anchos | surfaces.js | Parcial; exportaciones no repetidas |
+| Equipo | Editar sedes, piloto invitado y aceptación, restricciones de personal | onboarding.spec.ts, platform.spec.ts, academy-view.spec.ts | Parcial; no todas las invitaciones de personal |
+| Ajustes | Renombrar, marca de equipo/sede, navegación y disponibilidad | onboarding.spec.ts, academy-view.spec.ts, surfaces.js | Parcial; suscripción/exportación no repetidas |
+| Instalación PWA | Ruta y enlace inventariados | Navegación | Pendiente en dispositivo |
+| Consentimiento | Política, PDF, lectura, firma sintética, nueva versión, copia anterior y retirada | biometric-consent.spec.ts | Revisado localmente; reconocimiento externo bloqueado |
+| Fotos y cámara | Subida sintética, retirada, aislamiento y cámara Chrome con fuente ficticia | student-photos.spec.ts, biometric-consent.spec.ts | Parcial; cámara móvil física omitida |
+| Plataforma | MFA, cuatro procesos, invitación, aceptación, primera sede y navegación | platform.spec.ts | Revisado localmente; no acredita jobs externos |
+
+## 3. Hallazgos priorizados
+
+| ID | Ruta, rol y tarea | Pasos y comportamiento observado | Impacto/prioridad | Clasificación | Solución y estado |
+| --- | --- | --- | --- | --- | --- |
+| UX01 | Alta de alumno, administración | Interrumpir POST tras rellenar. La excepción desmontaba el formulario | Pérdida de trabajo y resultado desconocido, P1 | Error reproducido | ActionForm conserva entradas y devuelve estado recuperable. Corregido y probado también en Clases |
+| UX02 | Alumnos, consulta | Buscar, filtrar, ir a página 2, abrir ficha y volver: se perdía el contexto | Repetición de tarea frecuente, P2 | Error reproducido | Contexto limitado a filtros de lista, conservado por ficha, alta e importación |
+| UX03 | Alta y formularios con sede, administración | Vista general de dos sedes elige la primera; filtro Judo abría alta con BJJ | Registro en contexto no elegido, P2 | Predeterminados comprobados; riesgo humano, no incidente financiero observado | Elección explícita salvo contexto inequívoco; LocationField compartido |
+| UX04 | Alta, administración | Fecha de nacimiento de 2099 da mensaje genérico de datos/permisos | No explica la corrección, P2 | Error reproducido | Mensaje específico, fecha opcional y entradas conservadas |
+| UX05 | Lista/ficha, consulta | Nivel vacío dibuja cinta gris junto a Sin nivel asignado | Posible confusión con graduación, P2 | Cinta comprobada; confusión es hipótesis | No dibujar cinturón sin nivel; datos intactos |
+| UX06 | Diálogos | Shift+Tab inicial salía a controles de Chrome; WebKit no siempre devolvía foco al botón de alta | Secuencia de teclado interrumpida, P2 | Reproducido | Extremos de foco compartidos y foco explícito al abrir alta |
+| UX07 | Listado, consulta | Nombre largo a 768/1366 y encabezado oculto extendían el ancho del documento | Desplazamiento global y columnas comprimidas, P2 | Medido y reproducido | Tabla contenida, texto que envuelve y tarjetas hasta 1100 px |
+| UX08 | Listado, administración/profesor | Activo y Revisar en recepción bajo Estado, sin explicación | Ambigüedad potencial, P2 | Etiquetas comprobadas; dificultad humana no medida | Matrícula y acceso, explicación y enlace autorizado a cobros; reglas intactas |
+| UX09 | Alta, administración | Cerrar conserva borrador, pero salir por un enlace no avisaba | Descarte involuntario, P2 | Reproducible | Reutilizar protección de fotos para avisar al salir; cancelar conserva entradas |
+| UX10 | Listado, consulta | Sin acción específica de limpiar filtros; paginación Volver/Continuar | Más pasos y etiquetas ambiguas, P3 | Propuesta de usabilidad | Limpiar búsqueda/filtros y Página anterior/siguiente; conserva sede |
+
+La captura antigua ya no corresponde a la base actual: el alta ya tenía diálogo.
+Se conserva por ser breve y reutilizar el formulario; la ficha extensa sigue en
+página propia. Un panel lateral sería una preferencia, no una corrección demostrada.
+Clases y existencias conservan sus editores en contexto. No se convierten todos
+los formularios en modales.
+
+Grappling ya ofrecía nivel propio sin catálogo BJJ. Se conserva y se comprueba
+que pasar de BJJ azul a Grappling limpia la elección anterior. BJJ mantiene sus
+grados, colores y traducciones. No se convierten datos históricos.
+
+## 4. Evidencia de las correcciones
+
+### UX01, UX04 y UX09: errores y borradores
+
+Causa: ActionForm dejaba escapar excepciones de transporte. Ahora conserva valores
+y explica que el resultado no está confirmado. unstable_rethrow mantiene los
+controles y redirecciones de Next, según documentación oficial consultada mediante
+Context7. No se declara éxito ante un resultado desconocido.
+
+Archivos: action-form.tsx, student-create.tsx, use-unsaved-changes.ts,
+file-upload.tsx y modules/core/actions.ts. Se reutiliza la protección existente
+de fotos, sin persistir datos personales en localStorage.
+
+Antes: before-validation-mobile.png y before-network-mobile.png. Después:
+after-network-ux-desktop.png y after-network-ux-mobile.png. Regresiones:
+fecha inválida, offline, POST abortado, espera, Escape mientras guarda,
+doble envío y respuesta perdida después de guardar en servidor. En este último
+caso queda exactamente un alumno tras reintentar. La misma familia se comprueba
+creando una clase. La persistencia se verifica en Supabase local, no solo en un aviso.
+El borrador es temporal, con límites en la sección 7.
+
+### UX02, UX03 y UX10: contexto explícito
+
+Causas: retorno fijo a /students y primera opción HTML como valor implícito.
+Archivos: academy-view.ts, students-page.tsx, fields.tsx, belt-fields.tsx y
+core/actions.ts. Solo se transportan q/location/discipline/status/page, nunca
+una URL de redirección enviada por el cliente. No modifica permisos de servidor.
+
+Aceptación: vuelta y recarga conservan filtros/página; vista general requiere
+sede; sede filtrada y deporte explícito se conservan; guardar abre la ficha real
+aunque el alumno no cumpla la búsqueda; volver no borra filtros silenciosamente.
+Se comprueban también clase, existencias, onboarding y cobros manuales.
+Crear una ficha no asigna cuota ni cobra.
+
+### UX05 y UX08: significado de estados
+
+Archivos: belt.tsx y students-page.tsx. Antes: before-list.png. Después:
+final-students-390.png y final-students-768.png. Activo con incidencia sigue activo;
+instructor no recibe DNI, nacimiento, importes ni acciones administrativas;
+manager solo consulta su sede. No se dibuja cinturón vacío y los niveles persisten
+al recargar. No se cambian reglas de deuda/acceso para mejorar el aspecto.
+
+### UX06: teclado compartido
+
+Archivos: dialog-focus.ts, student-create.tsx, app-navigation.tsx,
+camera-capture.tsx y consent-flow.tsx. Dialog nativos, sin dependencias nuevas.
+Tab/Shift+Tab recorren controles visibles y habilitados. Escape funciona fuera
+del guardado pendiente; el documento conserva su lectura previa.
+
+Comprobados apertura, foco, extremos, cierre y retorno del alta; menú móvil;
+lectura/firma/retirada y cámara sintética con liberación de pistas. Capturas
+after-create-ux-desktop.png y after-create-ux-mobile.png. Se detienen animaciones
+solo al capturar para evitar imágenes a mitad de transición, no en el producto.
+No se ha probado un lector de pantalla humano.
+
+### UX07: ancho y lectura
+
+Archivos: private.css y students.css. app-table-wrap contiene el encabezado
+accesible situado fuera de pantalla. La tabla de alumnos deja de crecer por un
+nombre largo. A 768 px se aprovechan las tarjetas existentes por el espacio
+disponible tras la navegación lateral. Sin reducir fuentes para encajar.
+
+surfaces.log, a11y-final.log y final-visual.log registran mediciones. Las capturas
+final-students-390/768/1366.png muestran nombres largos sin desplazamiento global.
+También se comprobaron ES/EN/PT a 360/1920 y reflujo a 320.
+
+## 5. Aceptación, accesibilidad y coherencia
+
+Alta completa aprobada: abrir, seleccionar, validar, conservar entradas,
+confirmar un único registro, abrir ficha, recargar y volver. También editar,
+añadir deporte, graduar y comprobar horas. Importación mantiene revisión y
+deduplicación. Dos alumnos con un pagador reciben ofertas distintas, sin acceso
+administrativo. La baja manual conserva períodos cubiertos. Son verificaciones
+locales, no una nueva prueba externa de Stripe o Square.
+
+Se midieron seis estilos de texto en fondos efectivos de Alumnos: mínimo 5,42:1.
+No cubre todos los componentes ni estados de la app. Botones frecuentes de alta,
+cierre, filtros y retorno tienen áreas de unos 44 px o más. Los textos secundarios
+de 10/12 px no implican automáticamente incumplimiento; pendiente lectura en móvil físico.
+
+Reduced motion desactiva la animación del diálogo. Simulación CSS de texto al
+200 % a 768 px: listado sin desbordamiento global, pero la marca lateral invade
+espacio de cabecera al ampliar exclusivamente sus letras. Evidencia:
+final-text200-768.png. No se equipara al zoom nativo ni se declara superado todo
+el criterio de ampliación. No se certifica WCAG.
+
+Impeccable produjo 51 avisos de tokens: 10 colores, 31 tamaños y 10 radios,
+principalmente estilos existentes/cinturones fuera de la pequeña tabla DESIGN.md.
+Son recomendaciones de consistencia, no 51 defectos demostrados. No se rehízo
+el diseño para silenciarlos.
+
+## 6. Comandos y resultados
+
+Evidencia en `.local/ux-audit/`, ignorada. Credenciales/sesiones sintéticas fuera
+de Git. Sin servicios externos de cobro ni emails a personas reales.
+
+| Comando ejecutado | Resultado | Evidencia |
+| --- | --- | --- |
+| npm test | 70 aprobadas | unit.log |
+| npm run typecheck | Aprobado | types-final.log |
+| npm run lint | Aprobado | lint-final.log |
+| node scripts/local-v3.mjs build --payments-disabled | Aprobado | build-final.log |
+| node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.ux.config.ts ux-audit.spec.ts --payments-disabled | Primeros 10 casos aprobados | browser-final.log |
+| Mismo ejecutor, ux-audit.spec.ts --grep 'one payer\|closing keeps' | 4 aprobadas | additional.log; total 14 casos nuevos |
+| Mismo ejecutor, ux-audit.spec.ts --grep 'discipline defaults' | 2 repetidas y aprobadas | visual-recheck.log y capturas estables |
+| Mismo ejecutor y configuración UX, registration.spec.ts onboarding.spec.ts academy-view.spec.ts student-import.spec.ts inventory.spec.ts student-photos.spec.ts student-progress.spec.ts billing-v3.spec.ts platform.spec.ts | 33 aprobadas, 5 fallidas inicialmente | regression.log; repetición abajo |
+| Mismo ejecutor, onboarding.spec.ts platform.spec.ts | 6 aprobadas | regression-recheck.log; las 38 distintas quedan aprobadas |
+| Mismo ejecutor, recovery.spec.ts | 4 aprobadas | recovery.log; token real local generado para la prueba, sin envío SMTP |
+| node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.consent.config.ts biometric-consent.spec.ts --grep 'policy, witnessed\|camera captures' --payments-disabled | 3 aprobadas, 1 omitida | consent-regression.log; cámara móvil omitida |
+| Playwright CLI: before.js, errors-before.js, surfaces.js, a11y.js, final-visual.js | Interacción, mediciones y capturas revisadas | Scripts/artefactos locales |
+| git diff --check y revisión de cambios | Sin errores de espacios | Sin esquema/dependencias nuevas |
+
+Total de navegador sin contar repeticiones: 59 aprobadas y una omitida.
+Los cinco fallos iniciales eran dos selectores de status ambiguos, dos expectativas
+antiguas de tres procesos cuando hay cuatro y una carrera del test al navegar
+antes de acabar el acceso. Se acotó el status al formulario, se comprobaron los
+nombres de los cuatro procesos y se esperó la pantalla. No se retiraron aserciones
+válidas ni se atribuyeron estos errores al producto.
+
+Para repetir todo el bloque UX con Docker y servidor local activos:
+`node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.ux.config.ts --payments-disabled`.
+No se ejecutó esa invocación conjunta: los resultados proceden de los bloques
+anteriores. Las pruebas crean sus propias fichas locales. Las 305 fichas adicionales
+solo se usaron para inspección. No se repitió test:db al no cambiar esquema/RLS;
+las pruebas funcionales sí escribieron y leyeron Supabase local real.
+
+## 7. Pendientes y límites ordenados
+
+1. Borradores: se conservan al cerrar/reabrir y hay aviso en enlaces y descarga de
+   página. Atrás del navegador en SPA, cierre de sesión y sesión caducada no tienen
+   restauración duradera. No se afirma cobertura de esos casos. Definir retención
+   antes de almacenar datos personales fuera del formulario.
+2. iPhone/Android físicos, teclado virtual, zoom nativo y VoiceOver/equivalente.
+   Revisar marca con ampliación exclusiva de texto y lectura de tamaños secundarios.
+3. Petición de correo de recuperación, exportaciones y todos los estados del
+   programador horario: cobertura parcial o pendiente en esta auditoría.
+4. Pagos externos, biometría y publicación excluidos. Las pruebas anteriores de
+   otros entornos no cuentan como verificación de esta entrega.
+5. Un timeout PostgreSQL 57014 durante preparación masiva no se reprodujo en las
+   consultas autenticadas y navegaciones posteriores. No se ha demostrado una
+   regresión estable ni aplicado una optimización especulativa.
+
+## 8. Validación con usuarios
+
+Pendiente. No se realizó un estudio con Felipe ni recepción. Tareas propuestas:
+buscar un alumno desde móvil, dar de alta en la sede correcta, corregir una fecha,
+volver a la búsqueda y explicar Activo frente a un aviso de acceso. Para un
+pagador, identificar a cuál de sus dos hijos corresponde el enlace. Registrar
+detenciones, ayudas y errores sin guiar ni inventar métricas.
