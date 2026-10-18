@@ -1,5 +1,36 @@
 # Entrega y reanudación
 
+## Conservación activada y respuesta visual del panel, 18/10/2026
+
+Política activada en principal el 18/10/2026 a las 16:21:34 UTC, exclusivamente para nuevos equipos. Las 511 cuentas SaaS anteriores permanecen sin cambios y sin inscripción retroactiva. Un equipo ficticio creado después recibió siete días de prueba y catorce de conservación. El proceso automático encoló y envió un aviso al correo autorizado; Resend confirmó su entrega. Con fechas aceleradas solo en esa prueba, los procesos alojados eliminaron sus dos objetos R2 y sus registros operativos. Se comprobó la ausencia física de los objetos, la conservación del usuario de acceso y la ausencia de modificaciones en las cuentas anteriores. Después se retiró la identidad ficticia.
+
+La activación usa scripts/activate-new-trial-retention.sql. Bloquea brevemente las tablas implicadas, exige política desactivada y ausencia de inscripciones antiguas, comprueba que no cambian las cuentas y no realiza ningún backfill. Se guardaron copias de esquema, datos y roles en la carpeta local ignorada antes de activarla. Los avisos siguen las cuatro etapas existentes y la eliminación conserva los bloqueos por ausencia del aviso final, pagos, contratos y consentimientos. La identidad de acceso no se borra automáticamente.
+
+El ensayo publicado detectó un fallo no cubierto por la prueba anterior: finish_email elimina el payload al completar el envío, mientras la comprobación del aviso buscaba stage y delete_after dentro de ese contenido. La eliminación se detenía correctamente en held. La migración 61 usa la clave de deduplicación existente, generada en servidor y vinculada al equipo, al propietario y a la fecha exacta. No conserva el cuerpo del mensaje. La regresión ejecuta claim_email y finish_email, comprueba la limpieza del contenido, rechaza un aviso demasiado reciente o con otra fecha y verifica el borrado posterior. Falló antes del cambio y pasó después. Se repitieron las 60 pruebas PostgreSQL y las diez de R2. Los HTTP 503 iniciales quedan documentados; los últimos ciclos finalizaron sin errores.
+
+Interfaz: confirmación con 32 px antes del botón, icono, estado de verificación y acción de 50 px de alto. Selector de sede o equipo mediante transición de React y enlaces nativos de Next.js, sin desactivar prefetch. El indicador permanece visible cuando se cierra el menú y anuncia el destino. Incluye desconexión, teclado y movimiento reducido. Las consultas independientes del contexto se ejecutan en paralelo, con el mismo cliente autenticado y RLS. Onboarding informa de los 14 días y enlaza las condiciones; estas distinguen los equipos anteriores.
+
+59 pruebas unitarias, 60 PostgreSQL, 14 recorridos de navegador en Chrome y WebKit móvil y diez comprobaciones externas de R2 aprobados. Se repitieron los seis registros ES/EN/PT tras ajustar la captura de pantalla. Typecheck, lint y compilación local aprobados. CI 39145580399 aprobada. Doce comprobaciones HTTP después del despliegue; confirmación publicada a 390 px con 32 px de separación y sin desbordamiento.
+
+Comandos ejecutados:
+
+- npm test
+- npm run test:db
+- npm run typecheck
+- npm run lint
+- node scripts/local-v3.mjs build
+- node scripts/local-v3.mjs test registration.spec.ts academy-view.spec.ts --grep 'public signup|selector closes|scoped staff|pending feedback|location and team' --reporter=line
+- node scripts/local-v3.mjs test registration.spec.ts --reporter=line
+- node --experimental-strip-types scripts/test-r2-retention.mjs --env=.env.local --env=.env.services.local --bucket=gymindex-dev-private
+
+Arranque: Docker Desktop con Supabase local y node scripts/local-v3.mjs dev en el puerto 3001. El runner aísla credenciales y datos alojados. El test de R2 requiere las credenciales autorizadas y limita las operaciones a sus objetos ficticios. No ejecutar scripts/activate-new-trial-retention.sql otra vez: rechaza una política ya activada.
+
+Publicación: 00c0995243e27e2043180be55c0bf3cdbc6d6966. Principal dpl_5wT13ABS7uFmZTXiVVrXPUa79owL y staging dpl_7qYsbWeH5aSbLpkpd9HMgXjT8SuF, ambos Ready. Migración 61 aplicada en local, staging y principal. Copias previas y diez tablas de negocio comparadas sin cambios en cada entorno alojado. No hay nuevo precio, cargo ni integración activada. Se conservan Stripe, Square y los límites de biometría.
+
+Evidencia local ignorada: .local/retention-activation/activation.json, mail-evidence.json, automation-evidence.json, result.json, public-smoke.json y confirmation-mobile.png. Las copias y el archivo fixture.local.json son privados y no se versionan. El ensayo publicado se ejecutó con .local/activate-retention.mjs; no llamó manualmente a los ejecutores para simular su programación. Las fechas de conservación y envío se adelantaron solo para la prueba. La ventana de archivos se aceleró tras observar el estado purging creado por el ejecutor automático.
+
+Límites: los 21 días naturales y teléfonos físicos siguen sin ensayo. La prueba de correo local usa Mailpit; la del aviso de conservación publicado usa Resend y su evento firmado delivered. Las pruebas R2 usan almacenamiento real con PostgreSQL aislado; el ensayo alojado usa Supabase y R2 de principal con un equipo ficticio separado. Cuentas anteriores conservadas. No hace falta una acción del titular para esta entrega.
+
 ## Revisión del registro público y contratación normal, 18/10/2026
 
 El titular ha creado una cuenta nueva mediante el formulario público de gymindex.app, recibido y confirmado el correo y completado equipo y sede desde otro navegador. Auth confirma el usuario verificado; la base confirma onboarding terminado, una sede, siete días exactos de prueba y ninguna suscripción. Sus capturas muestran el plan de 49 EUR y el fin de prueba el 25 de octubre. El alta pública y el proveedor de correo están habilitados; se exige confirmación. La configuración SMTP alojada no presenta diferencias con la prevista. En producción, el correo comercial permite destinatarios normales aunque conserve la lista utilizada por staging; los destinatarios .test siguen excluidos.

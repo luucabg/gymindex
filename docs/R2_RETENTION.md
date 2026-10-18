@@ -6,7 +6,7 @@ Las URL de subida duran 120 segundos desde la creación de la reserva, incluso s
 
 Una foto de clase conserva su plazo de 72 horas. Los perfiles activos mantienen su política existente. Retirar una foto impide su lectura desde la aplicación y mantiene sus asistencias. Una URL de lectura ya emitida o una copia en caché privada mantiene su propia caducidad; no se promete borrar copias descargadas en dispositivos.
 
-El ejecutor confirma `deleted` solo cuando R2 acepta la eliminación de las dos claves. Una eliminación parcial conserva los metadatos y reintenta con espera creciente. El borrado de una prueba cerrada espera a que no queden archivos pendientes, además del aviso final y los controles económicos. La política de pruebas permanece desactivada en principal mientras no sea posible contratar.
+El ejecutor confirma `deleted` solo cuando R2 acepta la eliminación de las dos claves. Una eliminación parcial conserva los metadatos y reintenta con espera creciente. El borrado de una prueba cerrada espera a que no queden archivos pendientes, además del aviso final y los controles económicos. La política de pruebas está activada en principal desde el 18/10/2026 a las 16:21:34 UTC solo para nuevos equipos; las cuentas anteriores no se inscribieron. El ensayo posterior verificó aviso entregado y eliminación automática de dos objetos y los registros de un equipo ficticio.
 
 ## Verificación reproducible
 

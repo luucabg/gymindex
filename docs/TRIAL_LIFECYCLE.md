@@ -4,7 +4,7 @@ Decisión del propietario, 18 de octubre de 2026: siete días sin tarjeta desde 
 
 ## Activación y límites
 
-La migración 56 incorpora una política desactivada inicialmente. `configure_trial_policy(true)`, solo para el servicio, inscribe exclusivamente equipos creados después de activarla. No modifica plazos ni elimina cuentas anteriores. En gymindex.app debe permanecer desactivada mientras no sea posible contratar. No se activa Stripe live por esta entrega.
+La migración 56 incorpora una política desactivada inicialmente. `configure_trial_policy(true)`, solo para el servicio, inscribe exclusivamente equipos creados después de activarla. No modifica plazos ni elimina cuentas anteriores. La contratación ya está habilitada. Por autorización expresa del titular, gymindex.app activó esta política el 18/10/2026 a las 16:21:34 UTC; las 511 cuentas anteriores quedan excluidas. La activación es de conservación, sin cambios en Stripe. Se utilizó scripts/activate-new-trial-retention.sql, con copias previas, comprobación de cuentas y rechazo si existe una inscripción anterior. Desactivar la política detiene nuevas inscripciones y su avance; no equivale a retirar mensajes ya en cola ni a revertir eliminaciones ya iniciadas. Esos casos necesitan revisión operativa.
 
 Antes de habilitar nuevas pruebas con eliminación: comprobar contratación, correo y ejecutores en ese entorno; informar del plazo durante el alta; conservar evidencia de aceptación y de los avisos. El onboarding y Configuración explican el recorrido. La base fija `delete_after` en el fin de prueba más catorce días. No se prolonga por volver a entrar o reintentar Checkout.
 
@@ -19,6 +19,8 @@ Fuente oficial consultada: https://docs.stripe.com/payments/checkout/billing-cyc
 ## Avisos y eliminación
 
 El ejecutor existente de facturación revisa como máximo 25 pruebas por pasada. Encola un aviso por propietario y etapa: dos días antes del fin de prueba, al terminar, siete días antes del borrado y tres días antes. Una pasada tardía envía la etapa pertinente, sin acumular todos los avisos atrasados. La cola de correo conserva sus límites, reintentos y separación entre entornos. Antes de enviar se comprueba que el destinatario sigue siendo propietario y que no se ha contratado.
+
+La migración 61 comprueba el aviso final mediante su clave de deduplicación, vinculada al equipo, al propietario y a la fecha exacta. El envío limpia el contenido del mensaje; conservarlo no es necesario para acreditar esta comprobación. La regresión ejecuta la finalización real de la cola, verifica esa limpieza y rechaza avisos demasiado recientes o correspondientes a otra fecha.
 
 Al llegar la fecha, se exige un aviso final enviado al menos tres días antes y un destinatario sin supresión. Si falla, se suspende el borrado para revisión y se muestra la suspensión, sin fingir entrega. La lectura de correo no puede acreditarse. Una operación de Stripe, conexión de cobros, contrato deportivo, asiento económico o consentimiento firmado también detiene la eliminación automática. Esos casos requieren revisar obligaciones y relaciones externas; no se cancelan cuotas de alumnos ni se borran pruebas económicas por perder la suscripción a gymindex.
 
