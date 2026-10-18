@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 19/10/2026. Categoría Negro y grados
+
+Publicado y comprobado en ambos dominios sobre cfdf90bff129f74fe7635d25baa24cce2c7759c5, migración 72 compatible con copias. Selector Negro 0/10, nombre y dibujo según grado, gráfico agrupado y editor táctil con persistencia coherente. Referencias Arc/21st documentadas bajo Impeccable. CI 39177871389 aprobada; 16 casos locales distintos y tres recorridos alojados en iPhone/Android emulados. Pendientes: teléfonos físicos, cámara, lector de pantalla y validación con entrenadores. Se conservan las restricciones de biometría y cobros.
+
 ## 19/10/2026. Auditoría, fotos y cinturones publicados
 
 Entrega publicada en ambos dominios, con migración 71 y copias verificadas. Código funcional b1cc5f8d89256b97e11d709ca7488c1ed49d62c8. Auditoría de Alumnos, fotos privadas y ascensos comprobados en móvil emulado sobre producción; encuadre de retratos corregido tras revisar capturas. CI 39175263909 aprobada. Pendientes de esta entrega: teléfonos/cámara físicos, lector de pantalla y validación con entrenadores. Se conservan los límites de biometría y pagos. Los apartados siguientes registran la evolución previa; resultados completos en HANDOFF_LATEST.md.

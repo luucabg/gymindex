@@ -1,5 +1,13 @@
 # Estado vigente de gymindex
 
+## 19/10/2026. Categoría Negro y edición de grados publicadas
+
+Publicado en gymindex.app y staging.gymindex.app sobre cfdf90bff129f74fe7635d25baa24cce2c7759c5. Negro agrupa los grados 0 a 10 de BJJ y BJJ Gi. Nombre y dibujo cambian a Negro / Rojo en el 7, Rojo / blanco en el 8 y Rojo en el 9/10. Historial, fechas y cómputos mantienen el nivel exacto. El gráfico reúne esas apariencias antes del límite de categorías. Otras disciplinas conservan sus reglas.
+
+Botones de 48 px para ajustar grados, entrada numérica y teclado, límites y previsualización antes del guardado. Corregido el vaciado del selector tras guardar una edición, conservando la conducta de las altas y la recuperación ante errores. Referencias gratuitas de Arc y 21st consultadas y adaptadas bajo Impeccable, sin nuevas dependencias. Arc MCP respondió 401; se usó su catálogo y documentación públicos, sin afirmar una sesión autenticada. Detalles en UX_UI_AUDIT.md.
+
+Migración 72 aplicada en ambos entornos con copia de esquema, datos y roles. Las 21 tablas comparadas conservaron sus valores y las funciones mantuvieron sus permisos. CI 39177871389 aprobada: 73 unitarias, 71 PostgreSQL, tipos, lint, build y exportación. Dieciséis casos locales distintos de navegador aprobados, incluidos los reintentos de los fallidos. Tres recorridos alojados aprobados: iPhone/WebKit en staging y principal, y Android/Chrome en principal. Ascensos 6 a 10, corrección, guardado y recarga, ES/EN/PT, gráfico agrupado y rayas finas de derecha a izquierda, con datos ficticios. Sin prueba física de móvil, cámara o lector de pantalla, sin cobros ni activación facial. Evidencia detallada en HANDOFF_LATEST.md.
+
 ## 19/10/2026. Auditoría, fotos y cinturones publicados
 
 Publicado y comprobado en gymindex.app y staging.gymindex.app. Código funcional b1cc5f8d89256b97e11d709ca7488c1ed49d62c8; migración 71 aplicada con copias y comparación de 21 tablas, sin reescribir registros anteriores. Auditoría de Alumnos y componentes compartidos, fotos privadas y ascensos BJJ incluidos. Corregido también el encuadre de nuevas fotos para llenar el avatar conservando los logos.

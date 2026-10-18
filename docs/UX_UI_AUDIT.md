@@ -57,7 +57,7 @@ borrador, validación, desconexión, guardado incierto, reintentos y alta única
 El diagnóstico nativo confirmó que reset es cancelable y se cancela para la
 edición. Capturas y resultados en .local/black-category, sin secretos versionados.
 
-Publicación y comprobación alojada de este bloque pendientes en este punto.
+Publicado y comprobado en ambos dominios sobre cfdf90bff129f74fe7635d25baa24cce2c7759c5. CI 39177871389 aprobada. Tres recorridos alojados de editor, ascenso, recarga, idiomas y gráfico aprobados en iPhone/WebKit y Android/Chrome, con capturas reales revisadas y datos ficticios. Detalle en HANDOFF_LATEST.md.
 No se han hecho cargos, usado alumnos reales ni activado reconocimiento.
 
 ## 19/10/2026. Auditoría, fotos y cinturones publicados
