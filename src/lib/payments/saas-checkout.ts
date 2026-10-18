@@ -28,8 +28,10 @@ export async function saasCheckout(db:SupabaseClient<Database>,system:SupabaseCl
    }catch(error){
     // Reuse the EXACT parameters first: Stripe can recover a previously created
     // session from its idempotency cache even after the anchor has passed.
-    const failure=error as {type?:string;param?:string};
-    if(request.free_until&&request.free_until<Date.now()/1000&&failure.type==='StripeInvalidRequestError'&&failure.param==='subscription_data[billing_cycle_anchor]'){
+    const failure=error as {type?:string;param?:string;message?:string};
+    // Stripe currently omits `param` for this validation error.
+    const expiredAnchor=failure.param==='subscription_data[billing_cycle_anchor]'||failure.message==='The `billing_cycle_anchor` cannot be before the Checkout Session creation time.';
+    if(request.free_until&&request.free_until<Date.now()/1000&&failure.type==='StripeInvalidRequestError'&&expiredAnchor){
      const previous=await stripe.checkout.sessions.list({customer,limit:100}).autoPagingToArray({limit:1001});
      if(previous.length>1000)throw new Error('reconciliation_required');
      const existing=previous.find(s=>s.metadata?.gymindex_operation===op.id);

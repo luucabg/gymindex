@@ -23,6 +23,19 @@ test('Synthetic Stripe with real Auth/DB: parallel checkout retries, period repl
  expect(new Set(anchors).size).toBe(1);
 });
 
+test('An abandoned checkout across trial expiry recovers safely when Stripe omits its error param',async()=>{
+ const owner=await academy();Object.assign(process.env,{STRIPE_PRICE_MONTH_BASE:'price_month_base',STRIPE_PRICE_MONTH_EXTRA:'price_month_extra'});
+ const prepared=await owner.db.rpc('prepare_billing_operation',{p_org:owner.org.id,p_kind:'saas_checkout',p_target:owner.org.id,p_interval:'month'});expect(prepared.error).toBeNull();
+ maintenance(`update public.saas_accounts set trial_ends_at=now()-interval '1 minute' where organization_id='${owner.org.id}';update public.billing_operations set request=jsonb_set(request,'{free_until}',to_jsonb(floor(extract(epoch from now()-interval '1 minute'))::bigint)) where id='${prepared.data!.id}';`);
+ let calls=0;
+ const stripe={customers:{create:async()=>({id:'cus_'+owner.id.replaceAll('-','')})},prices:{retrieve:async(id:string)=>({id,active:true,livemode:false,currency:'eur',unit_amount:id.includes('extra')?2900:4900,recurring:{interval:'month',interval_count:1}})},checkout:{sessions:{
+  create:async(params:Stripe.Checkout.SessionCreateParams)=>{calls++;if(calls===1){expect(params.subscription_data?.billing_cycle_anchor).toBeLessThan(Date.now()/1000);throw Object.assign(new Error('The `billing_cycle_anchor` cannot be before the Checkout Session creation time.'),{type:'StripeInvalidRequestError'});}expect(params.subscription_data?.billing_cycle_anchor).toBeUndefined();return{id:'cs_test_expired_anchor',customer:params.customer,metadata:params.metadata,status:'open',livemode:false,url:'https://checkout.stripe.com/c/pay/expired-anchor'};},
+  list:()=>({autoPagingToArray:async()=>[]}),
+ }}} as unknown as Stripe;
+ expect(await saasCheckout(owner.db,owner.admin,stripe,owner.org.id,'month','http://127.0.0.1:3001')).toContain('expired-anchor');expect(calls).toBe(2);
+ const operations=await owner.admin.from('billing_operations').select('id,retired_at').eq('organization_id',owner.org.id);expect(operations.error).toBeNull();expect(operations.data?.filter(o=>!o.retired_at)).toHaveLength(1);expect(operations.data?.find(o=>o.id===prepared.data!.id)?.retired_at).toBeTruthy();
+});
+
 test('Expired trial: owner downloads CSV and the full export on mobile, interrupted exports recover',async({page})=>{
  const owner=await academy();const student=crypto.randomUUID();
  expect((await owner.db.rpc('save_student',{p_org:owner.org.id,p_location:owner.location,p_id:student,p_name:'Alumno de exportación',p_discipline:'BJJ',p_grade:'Blanco',p_active:true})).error).toBeNull();
