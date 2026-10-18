@@ -14,7 +14,7 @@ Implementados siete días de prueba, exportación de alumnos y registros, catorc
 
 ## Resumen operativo de academias
 
-Implementados indicadores económicos y operativos reales, enlaces a listas filtradas, acceso directo a pasar lista, agenda por sede y primer uso. Migración 62 de consultas, sin cambio del modelo de cobros. Verificación y publicación exactas en PROJECT_STATUS y HANDOFF_LATEST.
+Publicado el resumen económico y operativo: indicadores reales, enlaces a listas filtradas, acceso directo a pasar lista, agenda por sede y primer uso. Migración 62 compatible, con copias y registros de negocio conservados. 59 pruebas unitarias, 62 PostgreSQL y 14 recorridos de navegador aprobados, más comprobación externa con datos ficticios en staging. Verificación exacta en PROJECT_STATUS y HANDOFF_LATEST.
 
 ## Etapa A V5, operación y control
 
