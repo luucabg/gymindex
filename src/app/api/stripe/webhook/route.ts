@@ -11,6 +11,7 @@ export async function POST(request:Request){
   const db=systemClient(),platform=process.env.STRIPE_EXPECTED_ACCOUNT_ID!;
   if(!('id' in event.data.object))return Response.json({error:'invalid_event'},{status:400});
   if(live&&event.account&&event.account!==platform)return Response.json({error:'unknown_account'},{status:400});
+  if(event.type==='account.updated'&&(!event.account||event.account===platform)&&event.data.object.id===platform)return Response.json({ignored:true});
   const saved=live||event.type==='invoice.payment_action_required'&&(!event.account||event.account===platform)?await db.rpc('ingest_saas_stripe_event',{p_account:platform,p_environment:live?'live':'sandbox',p_event:event.id,p_type:event.type,p_object:event.data.object.id}):await db.rpc('ingest_stripe_event',{p_account:event.account||platform,p_platform:platform,p_event:event.id,p_type:event.type,p_object:event.data.object.id});
   if(saved.error)return Response.json({error:'event_not_persisted'},{status:saved.error.message.includes('unknown_account')?400:503});
   return Response.json({received:true});

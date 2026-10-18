@@ -7,6 +7,13 @@ import type Stripe from 'stripe';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import type {Database} from '../src/lib/db/database.types.ts';
 
+test('Own-account profile updates do not create billing failures or alter a connected account',async()=>{
+ const db={from:()=>{const query={select:()=>query,eq:()=>query,single:async()=>({data:{status:'processing',attempts:1,locked_at:new Date().toISOString()}})};return query;}} as unknown as SupabaseClient<Database>;
+ const job={id:'event',environment:'sandbox',account_id:'platform',event_type:'account.updated',object_id:'platform',attempts:1,checkpoint:{}} as Database['public']['Tables']['provider_events']['Row'];
+ assert.equal(await reconcileEvent(db,{} as Stripe,'platform',job),true);
+ await assert.rejects(reconcileEvent(db,{} as Stripe,'platform',{...job,object_id:'another_account'}),/invalid_account_event/);
+});
+
 test('Billing anchor preserves exact remaining time, including less than 48 hours, without prorated charges',()=>{
  for(const hours of [168,48,24,1]){const end=Math.ceil(Date.now()/1000)+hours*3600;assert.deepEqual(freePeriod(end),{billing_cycle_anchor:end,proration_behavior:'none'});}
  assert.deepEqual(freePeriod(undefined),{});assert.throws(()=>freePeriod(-1));

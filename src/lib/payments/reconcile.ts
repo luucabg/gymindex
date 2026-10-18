@@ -104,7 +104,8 @@ export async function reconcileEvent(db:SupabaseClient<Database>,stripe:Stripe,p
  try{
  await guard();
  if(job.event_type==='account.updated'){
-  if(job.account_id===platform)throw new Error('invalid_account_event');
+  // Updates to our own business profile are unrelated to Connect or a subscription.
+  if(job.account_id===platform){if(job.object_id!==platform)throw new Error('invalid_account_event');return true;}
   const mapping=await db.from('payment_connections').select('billing_entity_id').eq('account_id',job.account_id).single();if(mapping.error||!mapping.data||job.object_id!==job.account_id)throw new Error('unknown_account');
   const account=await stripe.accounts.retrieve(job.account_id);await guard();
   done(await db.rpc('bind_payment_connection',{p_entity:mapping.data.billing_entity_id,p_account:account.id,p_enabled:account.charges_enabled,p_submitted:account.details_submitted}));
