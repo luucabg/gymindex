@@ -20,13 +20,13 @@ Reunir alumnos, clases, asistencia, cuotas, cobros e inventario en una aplicaci�
 
 ## Capabilities and Constraints
 
-La aplicación privada conecta Auth, academias, sedes, alumnos, clases, asistencia manual, cuotas y correo. Las demos públicas siguen identificadas. Stripe y Square están comprobados en Sandbox local; pagos alojados y reconocimiento facial real están desactivados. V5 etapa A mejora operación e incidencias sin rehacer la interfaz.
+La aplicación privada conecta Auth, academias, sedes, alumnos, clases, asistencia manual, cuotas y correo. Las demos públicas siguen identificadas. La contratación SaaS con Stripe está habilitada en gymindex.app. Stripe y Square tienen comprobaciones externas en staging; los cobros reales de alumnos y el reconocimiento facial permanecen desactivados. La evidencia y los límites vigentes están en docs/PROJECT_STATUS.md.
 
-La propuesta comercial conversada es 49 EUR al mes por la primera sede, 29 EUR por sede adicional y 490 EUR al año por la primera sede; capacidad propuesta de 500 alumnos activos por sede. Por petición expresa del propietario, la página usa textos comerciales sin avisos de provisionalidad. Los importes siguen pendientes de confirmación contractual y la contratación no está habilitada.
+Los precios contratables son 49 EUR al mes o 490 EUR al año por la primera sede y 29 EUR al mes o 290 EUR al año por cada sede adicional. La prueba dura siete días desde la creación del equipo, sin tarjeta. La contratación conserva los días gratuitos restantes.
 
 ## Brand Commitments
 
-gymindex es provisional y se escribe siempre en minúsculas por indicación del propietario. Texto en español de España, inglés y portugués europeo. El usuario aporta seis capturas de SaaS con tipografía amplia, fondos claros, vistas de producto y animaciones, y solicita referencias de 21st.dev. El diseño debe vincularse con BJJ, judo y otras disciplinas.
+gymindex se escribe siempre en minúsculas por indicación del propietario. Texto en español de España, inglés y portugués europeo. El usuario aporta seis capturas de SaaS con tipografía amplia, fondos claros, vistas de producto y animaciones, y solicita referencias de 21st.dev. El diseño debe vincularse con BJJ, judo y otras disciplinas.
 
 ## Evidence on Hand
 

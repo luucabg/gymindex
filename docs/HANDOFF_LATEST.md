@@ -1,5 +1,28 @@
 # Entrega y reanudación
 
+## Revisión del registro público y contratación normal, 18/10/2026
+
+El titular ha creado una cuenta nueva mediante el formulario público de gymindex.app, recibido y confirmado el correo y llegado a Tu equipo desde otro navegador. La consulta independiente de Auth confirma el usuario verificado. El alta pública y el proveedor de correo están habilitados; se exige confirmación. La configuración SMTP alojada no presenta diferencias con la prevista. En producción, el correo comercial permite destinatarios normales aunque conserve la lista utilizada por staging; los destinatarios .test siguen excluidos.
+
+Se incorpora tests/integration/registration.spec.ts: enlace de prueba de la landing, formulario real, correo entregado a Mailpit, enlace que no se consume al abrir o recargar, confirmación desde otro contexto de navegador, equipo y sede, siete días de prueba sin cliente ni suscripción Stripe y persistencia al recargar. ES/EN/PT en Chrome de escritorio y WebKit móvil. La primera ejecución detectó que Supabase local usaba su plantilla predeterminada y no admitía el puerto 3001. Se corrigió supabase/config.toml para usar la plantilla de confirmación versionada y admitir ambos puertos locales. Se reinició la pila conservando sus datos. La configuración de Auth publicada ya era correcta y no se modificó.
+
+El onboarding prometía una fecha de borrado en Configuración basándose en que Stripe estaba habilitado, aunque la política de eliminación de principal sigue desactivada. Ahora informa de consulta y exportación al terminar y de que solo se paga al contratar. Los equipos inscritos en la política conservan su aviso específico con fecha. No se ha activado ni aplicado ningún borrado. README y PRODUCT se actualizan para distinguir contratación SaaS real de cobros deportivos y biometría pendientes.
+
+Comprobaciones ejecutadas:
+
+- `node scripts/local-v3.mjs test registration.spec.ts onboarding.spec.ts saas-billing.spec.ts`: 13 aprobadas. Auth, correo capturado, base y navegador reales locales. El transporte de Stripe está simulado en saas-billing.spec.ts.
+- `node scripts/local-v3.mjs test registration.spec.ts`: seis aprobadas tras añadir el acceso desde la landing. Capturas sin secretos en .local/v3-test-results, incluidas versiones de escritorio y móvil revisadas.
+- `npm test`: 59 aprobadas. `node --experimental-strip-types --test tests/db/saas*.test.ts tests/db/trial-lifecycle.test.ts`: nueve aprobadas en PostgreSQL/PGlite aislado.
+- `npm run typecheck`, `npm run lint`, `node scripts/local-v3.mjs build`: aprobados.
+- API Stripe Sandbox externa: dos sesiones normales nuevas, sin oferta privada, conservan 0 EUR iniciales durante la prueba y 49 EUR tras terminarla. Repetir cada petición devuelve la misma sesión. No se completaron estas dos sesiones en navegador: el control de navegador informó acceso desactivado incluso después del aviso del titular. Se vencieron solo esas sesiones ficticias sin completar, sin suscripciones ni cargos.
+- Consulta fresca de los Checkouts Sandbox anteriores completados: uno conserva el tramo de prueba y otro tiene factura pagada de 49 EUR; ambos asociados correctamente. No se presenta esta consulta como una nueva compra.
+- `node .local/stripe-launch/verify-hosted.mjs --runtime`: ES/EN/PT 200, acceso privado sin sesión redirigido y no-store, procesos de cobros y correo 200, sin pendientes ni fallos, peticiones anónimas 401 y webhook sin firma 400. Firma sintética ignorada 200 y once scripts públicos sin secretos configurados. Los procesos se invocaron manualmente en esta comprobación.
+- `node scripts/check-stripe-readiness.mjs --live`: 17 controles aprobados; verificación actual no disponible porque la API omite requirements. No acredita un cargo bancario ni una transferencia.
+
+No se hizo un cargo positivo real. Sigue pendiente comprobar el primer pago bancario cuando se produzca con autorización, revisar la apertura de la política de conservación solo para nuevas pruebas y configurar salida manual de soporte si se quiere responder con soporte@gymindex.app. El reconocimiento facial y los cobros reales a alumnos siguen fuera de la oferta operativa. Los teléfonos físicos y la recuperación completa de servicios externos conservan sus pendientes de PROJECT_STATUS.
+
+Publicación de esta revisión: pendiente de registrar el identificador verificado al completar el despliegue.
+
 ## Contratación bonificada al 100 %, 18/10/2026
 
 Contratación en e1a4ff48ca16921e95ad1476dfd1b6f59080b9a9 y encabezado en ee630439162740effb38f54dcbcb5bf20598f32a. Oferta privada asignable solo por operador, vinculada al cliente y equipo. Promoción permanente del 100 %, una contratación, sin tarjeta y total cero comprobado antes de redirigir. Checkout versión 3 conserva la promoción para reintentos y recuperación; las operaciones anteriores mantienen sus parámetros. Los precios públicos no cambian. La clave restringida live recibe solo dos permisos nuevos, Coupons y Promotion Codes, autorizados expresamente por el titular.

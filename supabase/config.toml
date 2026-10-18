@@ -161,7 +161,7 @@ site_url = "http://127.0.0.1:3000"
 # The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
 # external_url = ""
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-additional_redirect_urls = ["http://127.0.0.1:3000/*/auth/confirm", "http://127.0.0.1:3000/*/set-password"]
+additional_redirect_urls = ["http://127.0.0.1:3000/*/auth/confirm", "http://127.0.0.1:3000/*/set-password", "http://127.0.0.1:3001/*/auth/confirm", "http://127.0.0.1:3001/*/set-password"]
 # How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
 jwt_expiry = 3600
 # JWT issuer URL. If not set, defaults to auth.external_url.
@@ -243,6 +243,11 @@ otp_expiry = 3600
 # pass = "env(SENDGRID_API_KEY)"
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
+
+# Exercise the same confirmation link as hosted Auth, including the explicit confirmation screen.
+[auth.email.template.confirmation]
+subject = '{{ if eq .Data.locale "en" }}Confirm your email{{ else if eq .Data.locale "pt" }}Confirme o seu email{{ else }}Confirma tu correo{{ end }} | gymindex'
+content_path = "./supabase/templates/confirmation.html"
 
 # Uncomment to customize email template
 # [auth.email.template.invite]

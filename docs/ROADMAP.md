@@ -6,6 +6,8 @@ El estado comprobado por entorno está exclusivamente en PROJECT_STATUS.md. El h
 
 Contratación SaaS real publicada y habilitada, con aislamiento de cuenta y entorno, precios totales y soporte confirmado. Checkout bonificado al 100 % completado por el titular en producción, sin tarjeta ni cargo, además de los recorridos externos Sandbox. No acredita un cobro bancario ni una transferencia; no se exige una autocompra de 49 EUR. Square y cuotas de alumnos siguen en Sandbox. Evidencia exacta en PROJECT_STATUS.
 
+Registro público real confirmado por el titular y por Auth. Regresión reproducible de alta, correo, otro navegador, equipo, sede y siete días sin tarjeta en ES/EN/PT. Se verifican importes normales en la API Sandbox y la asociación de pagos anteriores; la nueva repetición visual de Checkout quedó limitada por el acceso al navegador. El primer cargo bancario conserva su verificación independiente.
+
 ## Prueba sin tarjeta y conservación
 
 Implementados siete días de prueba, exportación de alumnos y registros, catorce días de conservación para nuevas altas y avisos con controles previos al borrado. Checkout respeta el fin original, incluso con menos de 48 horas pendientes. Verificación local aprobada, Stripe Sandbox con primera renovación mensual/anual y correo entregado. Código publicado en ambos entornos; detalle exacto en PROJECT_STATUS. La política de eliminación de principal sigue desactivada hasta comprobar la primera contratación real. No se aplican eliminaciones retroactivas. Véase TRIAL_LIFECYCLE.md. La conservación y eliminación en R2 ya tienen diez comprobaciones externas y verificación del proceso automático en gymindex.app con archivos ficticios. La migración 57 corrige interrupciones y subidas tardías; detalle en R2_RETENTION.md.

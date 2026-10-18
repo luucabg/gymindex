@@ -61,7 +61,7 @@ Las pruebas de navegador usan Google Chrome instalado. La configuración puede a
 
 La página pública incluye ES/EN/PT, demos de alumnos y clases, revisión fotográfica simulada, calculadora de precios y preguntas frecuentes. Los cambios de las demos se pierden al recargar. El área privada utiliza Supabase y una prueba de siete días autorizada en servidor. No hay reconocimiento facial real habilitado.
 
-Las migraciones y la publicación vigente se registran en PROJECT_STATUS.md. Las tablas privadas están protegidas por RLS. Vercel sirve gymindex.app y R2 guarda archivos privados. Resend envía invitaciones y correos de acceso con logo en ES/EN/PT. La publicación y R2 fueron autorizados después del encargo inicial. El entorno separado staging.gymindex.app usa su propia base, datos sintéticos, noindex y altas públicas cerradas. Sus pagos Sandbox y correo limitado están habilitados. Los cobros de gymindex.app y el reconocimiento real continúan desactivados.
+Las migraciones y la publicación vigente se registran en PROJECT_STATUS.md. Las tablas privadas están protegidas por RLS. Vercel sirve gymindex.app y R2 guarda archivos privados. Resend envía invitaciones y correos de acceso con logo en ES/EN/PT. La publicación y R2 fueron autorizados después del encargo inicial. El entorno separado staging.gymindex.app usa su propia base, datos sintéticos, noindex y altas públicas cerradas. Sus pagos Sandbox y correo limitado están habilitados. La contratación SaaS de gymindex.app está habilitada. Los cobros reales de alumnos y el reconocimiento facial continúan desactivados.
 
 Diseño: `DESIGN.md`. Referencias: `docs/PUBLIC_SITE_DESIGN.md`. Evidencia y límites: `docs/PUBLIC_SITE_QA.md`. Activos: `docs/ASSETS.md`.
 
