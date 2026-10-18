@@ -50,7 +50,7 @@
 .belt-middle { position:absolute; left:0; right:0; top:9px; height:6px; background:var(--belt-accent); }
 .belt-segmented { background:repeating-linear-gradient(90deg,var(--belt-color) 0 24px,var(--belt-accent) 24px 48px); }
 .belt-segmented[style*="transparent"] { background:var(--belt-color); }
-.belt-degree-panel { display:flex; align-items:stretch; justify-content:flex-start; gap:3px; width:48px; flex:none; height:100%; padding:1px 4px; background:var(--belt-panel); position:relative; }
+.belt-degree-panel { display:flex; direction:ltr; align-items:stretch; justify-content:flex-start; gap:3px; width:48px; flex:none; height:100%; padding:1px 4px; background:var(--belt-panel); position:relative; }
 .belt-degree-panel i { display:block; width:calc((100% - (var(--belt-stripes) - 1)*3px)/var(--belt-stripes)); flex:none; height:100%; min-height:0; border:0; border-radius:0; background:var(--belt-marker); margin:0; transform:scaleX(.55); }
 .belt-panel-bounded{border-inline:3px solid var(--belt-panel-edge);width:54px}
 .belt-panel-master{width:74px}
