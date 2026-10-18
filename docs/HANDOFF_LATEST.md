@@ -1,5 +1,32 @@
 # Entrega y reanudación
 
+## Staging: cuota pagada, tarjeta, baja y cola resuelta, 18 de octubre de 2026
+
+Encargo completado en el entorno aislado con datos de alumno ficticios y el correo del titular expresamente autorizado. Código 5f057edff6ffe65b09964c5692378cc84cfc0dc1, CI 39080862576 aprobada sobre ese commit. Staging Ready dpl_7MWjVD8r1JZfWPap9SkLBigFA5bS. gymindex.app y www verificados Ready en dpl_FgNp6E7d2uXFSHUgk5neqkep3FDr, mismo commit.
+
+Se aplicó la migración 55 solo a Supabase staging. La base principal conserva 54 migraciones y sus proveedores de cobro desactivados. El nuevo código no llama a las funciones Square nuevas cuando el proveedor está desactivado; aplicar 55 en la base principal forma parte de una futura habilitación autorizada, no de esta prueba. No se cambió ninguna credencial, cuenta real, contrato comercial ni Aimos.
+
+Correcciones comprobadas:
+
+- Validación del correo antes de crear la operación de checkout, dentro de la transacción. Se admiten contactos de prueba con buzón real solo en el proyecto, origen, base y aplicación Sandbox autorizados, y solo desde la lista de destinatarios de correo configurada. Local continúa limitado a example.test. Usuarios de academia y anónimos no pueden invocar la función privilegiada ni ampliar la lista.
+- Los avisos sin vinculación consultan la referencia exacta del cliente en Square. Solo se clasifican como externos si el contrato no existe en esta base y tampoco existen cliente ni recurso vinculados localmente. Se conserva la evidencia y auditoría. Referencias ausentes, ambiguas o contratos conocidos siguen pendientes de conciliación; no se asocian por correo ni importe.
+- Se revisó la operación histórica rechazada antes de llamar al proveedor. La búsqueda exacta de su contrato en Square devolvió cero clientes; la base no tenía recursos, cuotas ni pagos. Reparación acotada y auditada en staging: intento expirado y baja cerrada sin inventar un pago. Los 14 avisos antiguos de España e Irlanda quedaron clasificados y conservados. El ciclo automático de las 23:57 UTC procesó 22 trabajos sin errores; cero solicitudes Square que requieran atención.
+
+Recorrido externo nuevo, contrato sintético 3a1c6376-f82b-46c7-bb32-b4ed6d35cf16:
+
+1. Cuota mensual de 12 EUR, formulario real de Square, Visa ficticia y desafío 3DS completados en el navegador normal. Suscripción 09259be6-37ff-4d09-a278-6c749a972b7a. API externa: factura PAID, pago COMPLETED, una suscripción y un solo pago. Conciliación automática, cobertura del 18 de octubre al 18 de noviembre exclusivo.
+2. Código enviado por Resend, estado Delivered y eventos firmados recibidos en staging. Se obtuvo del mensaje real, se introdujo en el navegador y se habilitó la gestión del pagador. No se usó un código extraído de la cola de la base.
+3. Sustitución por una Mastercard ficticia mediante el formulario. La API de Square confirmó otro card_id en la misma suscripción; factura, pago e importe permanecieron exactamente iguales. No se creó una segunda suscripción ni se saldó deuda mediante un cambio de tarjeta.
+4. Baja al final del período desde la página del pagador. Justificante con logo enviado por el programador alojado a las 00:00 UTC y entregado. El ciclo de conciliación de las 00:02 UTC procesó siete trabajos sin error; renews false y cancellation_sync_pending false. Square devuelve una acción CANCEL para el 17 de noviembre, último día activo, mientras el límite exclusivo del período de gymindex es el 18. La primera comprobación comparaba ambas fechas como si fueran equivalentes y falló; se contrastó la definición oficial y la acción programada. No se cambió la cobertura para hacer pasar esa comparación. Consulta con permisos normales: 17 de noviembre covered, 18 ended. No se adelantó el calendario del proveedor.
+
+Verificaciones: 46 pruebas unitarias, 52 PostgreSQL/PGlite, tipos, lint, generación de tipos y compilación aislada aprobadas. La CI exacta también incluye compilación y exportación. Las pruebas locales de transporte son simuladas y se distinguen de las consultas y cobros externos anteriores. Peticiones reales sin verificación rechazan cambio de tarjeta y baja; repetir el cargo devuelve confirmation_pending y conserva el único pago. Playwright CLI comprobó ES/EN/PT a 390 y 412 píxeles: sin desbordamiento, enlace privado retirado del fragmento y actualización de estado HTTP 200. Esto no acredita un teléfono físico. El error HTTP 400 al abrir /pay sin enlace en una sesión vacía corresponde al rechazo esperado de esa petición.
+
+Comprobación posterior a la publicación: ES/EN/PT HTTP 200, www 308, privado no-store, cron anónimo 401 y pagador inválido 400. Trece scripts públicos inspeccionados sin coincidencias de las credenciales privadas comprobadas. Vercel principal mantiene PAYMENTS_PROVIDER disabled y las variables específicas ausentes, cuyo valor efectivo es disabled; staging tiene únicamente los dos proveedores Sandbox. La primera comprobación de variables exigía una clave explícita y falló al estar ausente; se verificó el valor predeterminado en el código sin modificar configuración. Seis correos entregados y doce eventos en staging. Lectura de la base principal: conserva seis eventos históricos y no incorpora los cuatro nuevos de este recorrido. A las 00:07 UTC, conciliación sin fallos, sin eventos fallidos pendientes y cero operaciones Square que requieran atención.
+
+Delivered acredita aceptación por el servidor destinatario, no lectura en Gmail. Renovación de tokens, reembolso, disputa, teléfonos físicos y retorno automático normal de Stripe mantienen los límites anteriores; no son fallos nuevos ni se han presentado como ensayados aquí. No hace falta intervención adicional del propietario para esta entrega. Cobros reales siguen desactivados.
+
+Comandos y artefactos sin secretos en PAYMENT_STAGING.md. Los helpers que preparan o reparan fixtures no se ejecutan para comprobar estado.
+
 ## Staging: DNS, Irlanda y correo, 18 de octubre de 2026
 
 El acceso normal a staging.gymindex.app quedó comprobado a las 23:25 UTC del 17 de octubre, 01:25 del 18 en Madrid. Los registros de Namecheap ya eran correctos. Los dos resolutores del proveedor de Internet conservaban NXDOMAIN con un SOA anterior; tras caducar esa respuesta, DNS del sistema, HTTPS con validación TLS y navegador habitual funcionaron. Se vació la caché local. No se cambiaron DNS del PC, hosts ni controles de seguridad.
