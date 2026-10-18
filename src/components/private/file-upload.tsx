@@ -28,7 +28,7 @@ export function FileUpload({locale,organizationId,locationId,sessionId,studentId
  }
  async function selectPhoto(selected:File){
   const version=++selection.current;setPhase("preparing");setMessage("");setFailed(false);clear();
-  try{const prepared=await preparePhoto(selected,profile);if(version===selection.current){setFile(prepared);setPreview(URL.createObjectURL(prepared));}}
+  try{const prepared=await preparePhoto(selected,profile,purpose==='student_photo'?'cover':'contain');if(version===selection.current){setFile(prepared);setPreview(URL.createObjectURL(prepared));}}
   catch(error){if(version===selection.current){setFailed(true);setMessage(error instanceof Error&&error.message==="photo_heic"?tr(locale,"Este navegador no puede abrir esta foto HEIC. Haz una foto con la cámara o selecciona una copia JPEG.","This browser cannot open this HEIC photo. Take a camera photo or select a JPEG copy.","Este navegador não consegue abrir esta fotografia HEIC. Tire uma fotografia com a câmara ou selecione uma cópia JPEG."):tr(locale,"No se ha podido guardar. Selecciona una foto JPEG, PNG o WebP válida de hasta 30 MB.","Could not save the file. Select a valid JPEG, PNG or WebP photo up to 30 MB.","Não foi possível guardar. Selecione uma fotografia JPEG, PNG ou WebP válida até 30 MB."));}}
   finally{if(version===selection.current)setPhase("idle");}
  }

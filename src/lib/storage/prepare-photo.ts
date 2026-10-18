@@ -1,5 +1,5 @@
 // Browser-only preparation. The server still decodes and validates every upload.
-export async function preparePhoto(file: File, profile=false): Promise<File> {
+export async function preparePhoto(file: File, profile=false, fit:'contain'|'cover'='contain'): Promise<File> {
   if (!file.size || file.size > 30 * 1024 * 1024) throw new Error("photo_size");
   const supported = ["image/jpeg", "image/png", "image/webp"].includes(file.type);
   const heic = /^image\/hei[cf]$/.test(file.type) || /\.hei[cf]$/i.test(file.name);
@@ -15,7 +15,7 @@ export async function preparePhoto(file: File, profile=false): Promise<File> {
       canvas.width = canvas.height = 256;
       const context = canvas.getContext("2d");
       if (!context) throw new Error("photo_format");
-      const scale = 256 / Math.max(width, height), w = width * scale, h = height * scale;
+      const scale = 256 / (fit==='cover'?Math.min(width,height):Math.max(width,height)), w = width * scale, h = height * scale;
       context.drawImage(image, (256 - w) / 2, (256 - h) / 2, w, h);
       for (const type of ["image/webp", "image/jpeg"]) {
         if(type==="image/jpeg"){

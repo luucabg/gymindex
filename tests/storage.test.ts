@@ -53,6 +53,15 @@ test('profile images are small, square, metadata-free, and privately cacheable',
  assert.equal(url.searchParams.get('response-cache-control'),'private, max-age=300');
  assert.equal(url.searchParams.get('X-Amz-Expires'),'600');
 });
+
+test('student portraits fill the square while logos retain transparent margins',async()=>{
+ const input=await sharp({create:{width:1200,height:600,channels:3,background:'#426b72'}}).jpeg().toBuffer();
+ const portrait=await validateImage(input,true,'cover'),logo=await validateImage(input,true);
+ const pixels=async(bytes:Uint8Array)=>(await sharp(bytes).ensureAlpha().raw().toBuffer())[3];
+ assert.equal(await pixels(portrait.bytes),255);
+ assert.equal(await pixels(logo.bytes),0);
+ assert.equal(portrait.width,256);assert.equal(portrait.height,256);assert.ok(portrait.bytes.length<=65536);
+});
 test("local private objects cannot overwrite validated bytes or escape the storage root",async()=>{
  const root=await mkdtemp(path.join(os.tmpdir(),"gymindex-storage-"));try{
  const store=objectStore({provider:"local",root});const key=`private/${crypto.randomUUID()}/${crypto.randomUUID()}`;
