@@ -5,6 +5,7 @@
 .consent-setup-guide li{padding:18px;border:1px solid var(--line);border-radius:10px;background:white;min-width:0}
 .consent-setup-guide strong{font-size:14px}.consent-setup-guide p{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 0}
 .consent-policy-setup .app-form h3{font-size:18px;margin-top:18px}.consent-policy-setup>.button{margin-top:20px}
+.consent-policy-setup .app-details>label{display:flex;flex-direction:column;gap:8px;margin:18px 0;font-size:13px}.consent-policy-setup .app-details>summary{min-height:44px;cursor:pointer}.consent-policy-setup .app-details .field-hint{margin-block:12px}
 .consent-steps{display:flex;flex-wrap:wrap;gap:16px;list-style:none;padding:0;margin:24px 0}.consent-steps li{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
 .consent-steps li>span{display:grid;place-items:center;width:28px;height:28px;background:#eef1f7;border:1px solid var(--line);border-radius:50%;font-size:12px;flex:none}
 .consent-steps .current{color:var(--blue);font-weight:600}.consent-steps .current>span{background:#e9edff;border-color:#c4cfed;color:var(--blue)}.consent-steps .done>span{background:#eaf4ed;color:#286444}

@@ -1,5 +1,15 @@
 # Estado vigente de gymindex
 
+## 18/10/2026. Catálogo y revisión del consentimiento
+
+Código preparado para publicación. Migraciones 65 y 66 aplicadas en staging y principal, después de copias de esquema, datos y roles. Trece tablas de negocio y documentos conservan los mismos registros inmediatamente después en cada entorno. Los nuevos campos de color no reescriben niveles anteriores ni evidencias firmadas.
+
+Cinturones normalizados ES/EN/PT, opción personalizada con color, dibujo de rayas y límites BJJ comprobados en servidor. Gráficos agrupan traducciones conocidas. Valores ambiguos se conservan para que el profesor los corrija. Generador de consentimiento ampliado con datos de tratamiento exigidos, sin activar biometría ni certificar validez jurídica. Detalle en STUDENT_PROGRESS.md y CONSENT_REVIEW_2026_10_18.md.
+
+Verificado: 62 pruebas unitarias y 67 PostgreSQL, más nueve pruebas SQL afectadas repetidas tras la compatibilidad final. Typecheck, lint y compilación local aprobados. Seis recorridos de alumnos/gráficos en Chrome y WebKit móvil aprobados; cinco de firma/fotos/cámara sintética aprobados y una cámara móvil omitida. PDF de cuatro páginas renderizado y leído, idiomas y alfabeto georgiano comprobados. Playwright CLI usado para inspección interactiva a 390 px. No se han probado dispositivos físicos. Staging externo confirma agrupación de tres traducciones, rechazo de grados inválidos y persistencia de color con un nuevo equipo ficticio. El primer intento reutilizó una identidad con un equipo anterior y contaba un cuarto alumno; se corrigió el aislamiento de la prueba, no el criterio de agrupación.
+
+Pendiente en este punto: comprobar publicación del código y navegación alojada. La biometría real sigue bloqueada por sus controles técnicos y jurídicos, descritos en la revisión.
+
 18/10/2026. Contratación SaaS publicada y habilitada en gymindex.app con Stripe real de gymindex. Primera sede: 49 EUR totales al mes o 490 EUR al año; adicional: 29/290. Sin Stripe Tax ni recargos, por decisión del titular. Siete días sin tarjeta y contratación con los días gratuitos restantes. El titular ha completado un Checkout live privado con descuento permanente del 100 %, factura pagada de cero y sin tarjeta. Ningún cargo positivo realizado.
 
 Código funcional publicado: bba95eb8500d2aa947fac3b213a75bd9635a45c1. Principal Ready dpl_6aRim3LaaBiuHM4g7k6L6tgNfVVb, con gymindex.app y www; staging Ready dpl_qVyyTGvVeYTPKAd9qw62qVRxtU7S. CI 39152652026 aprobada: 60 pruebas unitarias, 65 PostgreSQL, tipos generados sin diferencias, typecheck, lint, build y exportación de revisión. Los commits posteriores de documentación no modifican el código funcional.

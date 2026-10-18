@@ -1,0 +1,29 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {database,identity,asUser,createOrg,location} from './harness.ts';
+import {bjjBelts} from '../../src/lib/belts.ts';
+
+test('catalogue aliases, real aggregation, authoritative degrees, custom colours and compatibility',async()=>{
+ const db=await database();try{
+  const owner=await identity(db,'belts-owner@example.test');await asUser(db,owner);const org=await createOrg(db,'Synthetic belts'),loc=await location(db,org,'Synthetic location');
+  for(const b of bjjBelts)for(const alias of b.aliases.flatMap(a=>[a,a.toUpperCase()]))assert.equal((await db.query<{k:string}>('select public.belt_key($1) k',[alias])).rows[0].k,b.key,alias);
+  const students:string[]=[];for(const grade of ['Blanco','branco','White','balnco']){const id=randomUUID();students.push(id);await db.query("select public.save_student($1,$2,$3,'Synthetic pupil','BJJ',$4,true)",[org,loc,id,grade]);}
+  type Row={grade:string;color:string|null;students:number};const belts=async()=>(await db.query<{x:{belts:Row[]}}>('select public.academy_insights($1) x',[org])).rows[0].x.belts;
+  assert.equal((await belts()).find(r=>r.grade==='white')?.students,3);assert.equal((await belts()).find(r=>r.grade==='balnco')?.students,1);
+  assert.equal((await db.query<{grade:string}>('select grade from public.students where id=$1',[students[1]])).rows[0].grade,'branco','reading charts never rewrites historical data');
+  const save=async(grade:string,degrees:number,color:string|null=null)=>{const row=(await db.query<{revision:number}>('select revision from public.student_disciplines where student_id=$1',[students[0]])).rows[0];return db.query("select public.save_student_discipline($1,'BJJ',$2,$3,null,true,$4,$5)",[students[0],grade,degrees,row.revision,color]);};
+  for(const grade of ['Blanco','branco','White','Azul','Roxo','Marrón'])await assert.rejects(save(grade,5),/invalid_belt_degrees/);
+  await save('White',4);await save('Black',6);await assert.rejects(save('Black',7),/invalid_belt_degrees/);
+  await save('Red / Black',7);await save('Red / White',8);await save('Red',9);await assert.rejects(save('Red',0),/invalid_belt_degrees/);
+  await save('Grey / White',11);await assert.rejects(save('Grey / White',12),/invalid_belt_degrees/);
+  await save('Custom academy',5,'#ca4099');assert.equal((await belts()).find(r=>r.grade==='custom academy')?.color,'#ca4099');
+  await assert.rejects(save('Custom academy',5,'url(unsafe)'),/check constraint/);
+  const history=(await db.query<{grade_color:string}>('select grade_color from public.student_grade_history where discipline_id=(select id from public.student_disciplines where student_id=$1) order by id desc limit 1',[students[0]])).rows[0];assert.equal(history.grade_color,'#ca4099');
+  const exported=(await db.query<{x:{grade_color:string}[]}>('select public.export_organization_page($1,\'student_disciplines\') x',[org])).rows[0].x;assert.ok(exported.some(r=>r.grade_color==='#ca4099'));
+  const senior=randomUUID();await db.query("select public.save_student_details($1,$2,$3,'Legacy caller','BJJ','Red / Black',true,null,'')",[org,loc,senior]);assert.equal((await db.query<{degrees:number}>('select degrees from public.student_disciplines where student_id=$1',[senior])).rows[0].degrees,7);
+  const fresh=randomUUID();await db.query("select public.save_student_details($1,$2,$3,'Synthetic custom','BJJ','Custom badge',true,null,'','#ab1234',3)",[org,loc,fresh]);
+  assert.equal((await db.query<{grade_color:string}>('select grade_color from public.student_disciplines where student_id=$1',[fresh])).rows[0].grade_color,'#ab1234');
+  await assert.rejects(db.query("select public.save_student_details($1,$2,$3,'Rejected','BJJ','white',true,null,'',null,5)",[org,loc,randomUUID()]),/invalid_belt_degrees/);
+ }finally{await db.close();}
+});

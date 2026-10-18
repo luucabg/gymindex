@@ -5,11 +5,11 @@ import Link from './academy-link';
 import type {Locale} from '@/content/public-site';
 import {tr} from '@/content/private-app';
 import {formatMoney} from '@/lib/payments/money';
-import {beltColor} from '@/lib/student-progress';
+import {beltName,beltPaint} from '@/lib/belts';
 
 type Month={month:string;fee_paid:number;stock_paid:number;refunded:number;net:number};
 type Movement={id:string;location_id:string;amount:number;method:string;occurred_at:string;kind:string;student_id:string|null;student_name:string|null;concept:string|null};
-type Belt={discipline:string;grade:string;students:number;other:boolean};
+type Belt={discipline:string;grade:string;color?:string|null;students:number;other:boolean};
 export type Insights={income:Month[]|null;movements:Movement[]|null;belts:Belt[]};
 
 function Income({months,locale,base}:{months:Month[];locale:Locale;base:string}){
@@ -34,13 +34,13 @@ function Income({months,locale,base}:{months:Month[];locale:Locale;base:string})
 function Belts({belts,locale,base}:{belts:Belt[];locale:Locale;base:string}){
  const sports=[...new Set(belts.map(b=>b.discipline))],id=useId(),[choice,setChoice]=useState(sports[0]||'');
  const selected=sports.includes(choice)?choice:sports[0],rows=belts.filter(b=>b.discipline===selected),total=rows.reduce((n,b)=>n+b.students,0);
- const stops=rows.map((row,i)=>{const start=rows.slice(0,i).reduce((n,r)=>n+r.students,0)/total*100,end=start+row.students/total*100;return `${row.other?'#afbac9':beltColor(row.grade)} ${start}% ${end}%`;});
- const name=(row:Belt)=>row.other?tr(locale,'Otros niveles','Other levels','Outros níveis'):row.grade||tr(locale,'Sin asignar','Unassigned','Por atribuir');
+ const stops=rows.map((row,i)=>{const start=rows.slice(0,i).reduce((n,r)=>n+r.students,0)/total*100,end=start+row.students/total*100;return `${row.other?'#afbac9':beltPaint(row.grade,row.color)} ${start}% ${end}%`;});
+ const name=(row:Belt)=>row.other?tr(locale,'Otros niveles','Other levels','Outros níveis'):beltName(row.grade,locale)||tr(locale,'Sin asignar','Unassigned','Por atribuir');
  return <section className="insight-panel belt-panel" aria-labelledby={id}>
   <div className="section-toolbar"><h2 id={id}>{tr(locale,'Alumnos por cinturón','Students by belt','Alunos por faixa')}</h2></div>
   {sports.length>0?<><label className="belt-sport-label" htmlFor={`${id}-sport`}>{tr(locale,'Disciplina','Discipline','Modalidade')}</label><select id={`${id}-sport`} value={selected} onChange={e=>setChoice(e.target.value)}>{sports.map(s=><option key={s}>{s}</option>)}</select>
    <div className="belt-distribution" aria-live="polite"><div className="belt-donut" style={{background:`conic-gradient(${stops.join(',')})`}} aria-hidden><div><strong>{total}</strong><span>{tr(locale,'activos','active','ativos')}</span></div></div>
-    <ul className="belt-legend" aria-label={`${selected}. ${total} ${tr(locale,'alumnos activos','active students','alunos ativos')}`}>{rows.map((row,i)=><li key={i}><span className="belt-swatch" aria-hidden style={{background:row.other?'#afbac9':beltColor(row.grade)}}/><span>{name(row)}</span><strong>{row.students}</strong></li>)}</ul>
+    <ul className="belt-legend" aria-label={`${selected}. ${total} ${tr(locale,'alumnos activos','active students','alunos ativos')}`}>{rows.map((row,i)=><li key={i}><span className="belt-swatch" aria-hidden style={{background:row.other?'#afbac9':beltPaint(row.grade,row.color)}}/><span>{name(row)}</span><strong>{row.students}</strong></li>)}</ul>
    </div><p className="insight-subtitle">{tr(locale,'Cada alumno se cuenta en los deportes que practica.','Each student is counted in the disciplines they practise.','Cada aluno é contado nas modalidades que pratica.')}</p>
    <Link className="insight-footer-link" href={`${base}/students?status=active&discipline=${encodeURIComponent(selected)}`}>{tr(locale,'Ver alumnos de esta disciplina','View students in this discipline','Ver alunos desta modalidade')}<ChevronRight size={16} aria-hidden/></Link>
   </>:<div className="insight-empty"><p>{tr(locale,'Añade alumnos y su cinturón para ver la distribución.','Add students and their belts to see the distribution.','Adicione alunos e as suas faixas para ver a distribuição.')}</p><Link href={`${base}/students`}>{tr(locale,'Ir a alumnos','Go to students','Ir para alunos')}</Link></div>}

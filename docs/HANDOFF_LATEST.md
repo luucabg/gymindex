@@ -1,5 +1,19 @@
 # Entrega y reanudación
 
+## 18/10/2026. Cinturones seleccionables y revisión del consentimiento
+
+Entrega en publicación, posterior a bba95eb. Catálogo BJJ de veinte opciones, niveles personalizados con color y grados visibles. Nombres canónicos para altas nuevas y agrupación de variantes históricas sin modificar las fichas. Blanco a marrón 0 a 4, negro 0 a 6, grados superiores 7/8/9 y variantes infantiles hasta 11 marcas. Judo conserva límites independientes. No se deducen ascensos ni se corrigen erratas por aproximación.
+
+El generador exige información concreta de destinatarios, transferencias, conservación, copias y delegado si existe. Se explica la alternativa manual, retirada, límites de las fotos, menores y ausencia de exención de responsabilidad. Nuevas evidencias incluyen identidad del alumno, sede, equipo, política y caducidad dentro del hash. Cambiar nombre o nacimiento exige renovar el permiso, sin alterar las condiciones antiguas. Se coordina firma con edición de ficha. La evaluación jurídica y sus límites están en CONSENT_REVIEW_2026_10_18.md.
+
+Evidencias locales: npm test, 62 aprobadas; npm run test:db, 67 aprobadas; repetición de tests/db/belts.test.ts y tests/db/biometric-consent.test.ts, nueve aprobadas. npm run db:types, npm run typecheck, npm run lint y node scripts/local-v3.mjs build --payments-disabled aprobados. node scripts/local-v3.mjs test student-progress.spec.ts, seis aprobadas. node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.consent.config.ts, cinco aprobadas y una omitida de cámara móvil. Firma, cambio de versión y retirada persistentes; ninguna prueba usa biometría real. Las pruebas de cámara usan imagen sintética.
+
+Inspección: Playwright CLI con sesión propia y datos locales ficticios, selector de cinturones, límites y móvil de 390 px sin desbordamiento ni errores de página. Capturas ignoradas en .local/belts/profile-v3-desktop.png, profile-v3-mobile.png y cli-mobile-editor.png. PDF sintético generado por el código de la aplicación, cuatro páginas revisadas con Poppler. Archivo y páginas en .local/belts/consent-signed.pdf y consent-page-*.png, fuera de Git.
+
+Migraciones 65 y 66 aplicadas en staging y principal. Copias privadas de esquema/datos/roles en .local/belts/publish/{stage,main}. Trece tablas comparadas inmediatamente antes y después, incluidos perfiles, políticas y firmas: sin cambios. Identidades y contextos verificados: GitHub luucabg, principal wittvlzhyhxenabconnd y staging qvwxeownfajlfqtkrdtr. Prueba autenticada de staging con equipo nuevo: tres variantes blancas forman un grupo, cinco grados en blanco se rechazan y color personalizado persiste. Un primer intento con la antigua identidad de pruebas obtuvo cuatro alumnos por reutilizar su equipo existente; se aisló la identidad y se repitió satisfactoriamente. Solo datos ficticios.
+
+No se activan servicios, pagos ni reconocimiento. No se retocan políticas ya publicadas para aparentar aceptación de cláusulas nuevas. Requiere revisión del responsable de cada sede antes de activar biometría. Falta registrar aquí el commit, despliegues y verificación final alojada.
+
 ## 18/10/2026. Gráficos, fichas por deporte y documento de consentimiento
 
 Publicado bba95eb8500d2aa947fac3b213a75bd9635a45c1. Principal Ready dpl_6aRim3LaaBiuHM4g7k6L6tgNfVVb y staging Ready dpl_qVyyTGvVeYTPKAd9qw62qVRxtU7S. CI 39152652026 aprobada. Conserva el resumen anterior y añade ingresos de seis meses, movimientos y niveles por disciplina con consultas invoker. La ficha admite varias inscripciones deportivas, grados, fecha del nivel y horas de clases confirmadas, sin estimar experiencia anterior. Datos personales en tabla separada con RLS; no se muestran a instructores. No se sustituyen ni se migran contratos de cobro.

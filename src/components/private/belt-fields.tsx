@@ -1,0 +1,35 @@
+'use client';
+import {useId,useState} from 'react';
+import {Belt} from './belt';
+import {beltOptions,beltPreset,isBjj} from '@/lib/belts';
+import {tr} from '@/content/private-app';
+import type {Locale} from '@/content/public-site';
+
+export function BeltFields({locale,discipline,disciplines,grade='',degrees=0,color,first=false}:{locale:Locale;discipline?:string;disciplines?:string[];grade?:string;degrees?:number;color?:string|null;first?:boolean}){
+ const [sport,setSport]=useState(discipline||disciplines?.[0]||'');
+ return <div className="belt-fields">
+  {disciplines&&<label>{first?tr(locale,'Primer deporte','First discipline','Primeira modalidade'):tr(locale,'Disciplina','Discipline','Modalidade')}<select name="discipline" value={sport} onChange={e=>setSport(e.target.value)}>{disciplines.map(d=><option key={d}>{d}</option>)}</select></label>}
+  <BeltSelection key={sport} locale={locale} sport={sport} grade={grade} degrees={degrees} color={color} first={first}/>
+ </div>;
+}
+function BeltSelection({locale,sport,grade,degrees,color,first}:{locale:Locale;sport:string;grade:string;degrees:number;color?:string|null;first:boolean}){
+ const options=beltOptions(sport),known=options.find(b=>b.key===beltPreset(grade)?.key);
+ const [selected,setSelected]=useState(known?.key||(grade?'custom':'')),[custom,setCustom]=useState(known?'':grade),[paint,setPaint]=useState(color||'#64748b'),[count,setCount]=useState(String(degrees));
+ const preset=options.find(b=>b.key===selected),customKnown=selected==='custom'?options.find(b=>b.key===beltPreset(custom)?.key):undefined,rule=preset||customKnown;
+ const value=selected==='custom'?custom:preset?.value||'',min=rule?.min||0,max=value?(rule?.max??20):0,hint=useId();
+ const choose=(key:string)=>{setSelected(key);const next=options.find(b=>b.key===key);setCount(String(next?.min||0));};
+ return <>
+  <label>{first?tr(locale,'Cinturón o nivel, si lo conoces','Belt or level, if known','Faixa ou nível, se o souber'):tr(locale,'Cinturón o nivel','Belt or level','Faixa ou nível')}<select value={selected} onChange={e=>choose(e.target.value)} aria-describedby={hint}>
+   <option value="">{tr(locale,'Sin asignar','Unassigned','Por atribuir')}</option>
+   {(['general','kids','senior'] as const).map(group=>options.some(b=>b.group===group)&&<optgroup key={group} label={group==='kids'?tr(locale,'Infantiles','Children','Infantis'):group==='senior'?tr(locale,'Grados superiores','Senior degrees','Graus superiores'):tr(locale,'Cinturones','Belts','Faixas')}>{options.filter(b=>b.group===group).map(b=><option key={b.key} value={b.key}>{b[locale]}</option>)}</optgroup>)}
+   <option value="custom">{tr(locale,'Personalizado','Custom','Personalizado')}</option>
+  </select></label>
+  <input type="hidden" name="grade" value={value}/><input type="hidden" name="grade_color" value={selected==='custom'&&!customKnown?paint:''}/>
+  {selected==='custom'&&<div className="form-row"><label>{tr(locale,'Nombre del cinturón o nivel','Custom belt or level name','Nome da faixa ou nível')}<input required maxLength={60} value={custom} onChange={e=>setCustom(e.target.value)}/></label><label>{tr(locale,'Color del cinturón','Belt colour','Cor da faixa')}<input type="color" value={paint} onChange={e=>setPaint(e.target.value)} disabled={Boolean(customKnown)}/></label></div>}
+  {selected==='custom'&&grade&&!known&&<p className="field-hint">{tr(locale,'Hemos conservado el nivel escrito anteriormente. Si corresponde a un cinturón de la lista, selecciónalo para agruparlo correctamente.','The previous level has been preserved. If it matches a listed belt, select it to group it correctly.','O nível anterior foi mantido. Se corresponder a uma faixa da lista, selecione-a para o agrupar corretamente.')}</p>}
+  {!first&&<label>{tr(locale,'Grados o rayas','Degrees or stripes','Graus')}<input name="degrees" type="number" min={min} max={max} required value={count} onChange={e=>setCount(e.target.value)} aria-describedby={hint}/></label>}
+  {first&&<input type="hidden" name="degrees" value={min}/>}
+  <p id={hint} className="field-hint">{isBjj(sport)?rule?.group==='kids'?tr(locale,'Sistema infantil: registra los grados que use tu academia.','Children’s system: record the degrees used by your academy.','Sistema infantil: registe os graus usados na academia.'):rule?.group==='senior'?tr(locale,`Este cinturón corresponde al grado ${min}.`,`This belt corresponds to degree ${min}.`,`Esta faixa corresponde ao grau ${min}.`):rule?.key==='black'?tr(locale,'Negro: de 0 a 6 grados. Para el 7.º, 8.º o 9.º, selecciona el cinturón correspondiente en Grados superiores.','Black: 0 to 6 degrees. For the 7th, 8th or 9th, choose the corresponding belt under Senior degrees.','Preto: 0 a 6 graus. Para o 7.º, 8.º ou 9.º, escolha a faixa em Graus superiores.'):tr(locale,'Blanco, azul, morado y marrón: de 0 a 4 grados. El profesor decide cuándo graduar.','White, blue, purple and brown: 0 to 4 degrees. The instructor decides when to promote.','Branco, azul, roxo e castanho: 0 a 4 graus. O professor decide quando graduar.'):tr(locale,'Selecciona un cinturón o personaliza el nivel que utiliza tu academia.','Choose a belt or customise the level used by your academy.','Escolha uma faixa ou personalize o nível usado na academia.')}</p>
+  {value&&<div className="belt-preview"><Belt grade={value} degrees={first?min:Number(count)||0} color={paint} discipline={sport} locale={locale}/></div>}
+ </>;
+}

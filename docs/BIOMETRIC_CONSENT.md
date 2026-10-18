@@ -61,3 +61,9 @@ También faltan confirmar cuenta y región del proveedor, alta y borrado de refe
 - [AEPD, bases para categorías especiales](https://www.aepd.es/preguntas-frecuentes/2-tus-obligaciones-como-responsable-del-tratamiento/5-bases-legitimadoras-del-tratamiento/FAQ-0215-cuales-son-las-bases-de-legitimacion-para-el-tratamiento-de-las-categorias-especiales-de-datos), consultada de nuevo el 18/10/2026.
 
 Estas fuentes informan el diseño. No constituyen una validación jurídica de la situación concreta de las academias.
+
+## Revisión ampliada del 18/10/2026
+
+El generador añade destinatarios, transferencias, conservación de asistencias, copias de seguridad y delegado si existe. Las nuevas evidencias identifican expresamente alumno, equipo, sede, política y caducidad. Cambiar el nombre, como ya ocurría con el nacimiento, exige renovar el permiso. Las evidencias históricas no se reescriben. La firma se coordina con las ediciones de ficha para evitar una copia de identidad obsoleta.
+
+El análisis, sus fuentes oficiales y los controles pendientes están en CONSENT_REVIEW_2026_10_18.md. La firma dibujada y el documento generado no certifican cumplimiento ni sustituyen la revisión jurídica del tratamiento concreto. Se mantiene desactivado el procesamiento facial real.

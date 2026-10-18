@@ -27,3 +27,15 @@ El alta abre la ficha guardada. Progreso, cuota, permiso facial y datos personal
 Las tres tablas nuevas están en la exportación completa del propietario, conservando su límite y paginación. Sus claves con borrado en cascada permiten que la eliminación autorizada de una academia alcance también los nuevos datos. No se alteran los bloqueos existentes para contratos, pagos o consentimientos que requieren revisión.
 
 Pendiente de otras entregas: persona compartida entre sedes, contactos/tutores reutilizables, importación de saldos o de varias inscripciones desde CSV y objetivos de graduación definidos por la academia. La importación actual sigue creando la disciplina principal.
+
+## Catálogo de cinturones y rayas
+
+Migración 65. Las nuevas selecciones utilizan valores estables, con nombre ES/EN/PT. El gráfico agrupa variantes conocidas como Blanco, branco y White sin reescribir la ficha anterior. Mayúsculas y acentos se normalizan. Los errores desconocidos, por ejemplo balnco, se conservan como personalizados hasta que el profesor elija el cinturón correcto; no se adivinan graduaciones.
+
+BJJ incluye blanco, azul, morado, marrón, negro, doce opciones infantiles y los superiores rojo/negro, rojo/blanco y rojo. Blanco a marrón admiten 0 a 4 grados, negro 0 a 6, y los superiores corresponden respectivamente a 7, 8 y 9. En infantiles se admite hasta 11 marcas para registrar el sistema mensual; el reglamento también contempla alternativas trimestrales y cuatrimestrales. La academia decide su sistema y cuándo graduar. La representación muestra el número de marcas registrado, sin declarar que reproduzca el código de colores de todos los sistemas infantiles.
+
+Fuente directa: [Sistema general de graduación de la IBJJF](https://ibjjf.com/graduation-system), PDF servido como 20260611_IBJJF_Graduacao_EN.pdf y portada versión 3.1, 2025. Consultado el 18/10/2026. No se aplican reglas de elegibilidad por edad o antigüedad ni ascensos automáticos.
+
+La opción Personalizado conserva nombre y color hexadecimal. El color queda en ficha, historial y exportación. Escribir en Personalizado un nombre reconocido no evita los límites de grados. La base valida igual que el formulario, incluidos reintentos y llamadas directas. Judo y otras disciplinas conservan su flexibilidad anterior y no heredan los límites BJJ. Las correcciones de color quedan registradas sin inventar un cambio de fecha de graduación.
+
+Los dibujos de cinturones usan CSS y texto accesible, sin imágenes descargables ni dependencias nuevas. La lista móvil presenta tarjetas y los formularios usan controles nativos. Persistencia, variantes ES/EN/PT y ausencia de desbordamiento se verifican con alumnos ficticios.

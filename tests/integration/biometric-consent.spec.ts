@@ -17,6 +17,12 @@ test('policy, witnessed signature, immutable copy, new version and withdrawal pe
  await page.getByLabel('Proveedor que reconocerá las caras',{exact:true}).fill('Proveedor ficticio para pruebas');
  await page.getByLabel('Países o regiones donde se procesarán y guardarán los datos',{exact:true}).fill('Unión Europea, entorno ficticio');
  await page.getByLabel('Cuándo se borrarán las referencias faciales',{exact:true}).fill('Retirada del permiso, condiciones sintéticas sin activación.');
+ await expect(page.getByRole('button',{name:'Generar texto del documento',exact:true})).toBeDisabled();
+ await page.getByLabel('Otros destinatarios y para qué acceden',{exact:true}).fill('Solo destinatarios ficticios para esta prueba.');
+ await page.getByLabel('Transferencias internacionales y garantías',{exact:true}).fill('Garantías ficticias. Copia disponible en el contacto de privacidad.');
+ await page.getByLabel('Conservación de las asistencias confirmadas',{exact:true}).fill('Plazo ficticio para la prueba.');
+ await page.getByLabel('Copias de seguridad y borrado al restaurar',{exact:true}).fill('Política ficticia de eliminación y restauración.');
+ await page.getByLabel('Delegado de protección de datos, si existe',{exact:true}).fill('Contacto ficticio de privacidad.');
  await page.getByRole('button',{name:'Generar texto del documento',exact:true}).click();
  await expect(page.getByRole('textbox',{name:'Documento para revisar',exact:true})).toHaveValue(/Proveedor ficticio para pruebas/);
  await page.getByLabel('Meses de conservación del documento firmado',{exact:true}).fill('12');

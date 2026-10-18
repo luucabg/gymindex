@@ -26,6 +26,7 @@ test('Consent is explicit, scoped, immutable, idempotent and does not enable rec
   await assert.rejects(sign(db,f.student,policy),/already_signed/);
   const saved=(await db.query<{snapshot:Record<string,unknown>;record_hash:string}>("select snapshot,record_hash from public.biometric_consents where id=$1",[id])).rows[0];
   assert.equal(saved.snapshot.student_name,'Synthetic Student');assert.equal(saved.record_hash.length,64);
+  assert.equal(saved.snapshot.student_id,f.student);assert.equal(saved.snapshot.organization_id,f.org);assert.equal(saved.snapshot.location_id,f.loc);assert.equal(saved.snapshot.policy_id,policy);assert.equal(saved.snapshot.evidence_format,2);assert.ok(saved.snapshot.expires_at);
   assert.equal((await db.query('select * from public.recognition_permissions')).rows.length,0);
   assert.equal((await db.query('select * from public.recognition_settings where enabled')).rows.length,0);
   await assert.rejects(db.query("update public.biometric_consents set signer_name='Tampered' where id=$1",[id]),/permission denied/);
@@ -39,6 +40,15 @@ test('Consent is explicit, scoped, immutable, idempotent and does not enable rec
   assert.equal((await db.query('select id from public.biometric_consents where id=$1',[id])).rows.length,0);
   await assert.rejects(sign(db,other.student,newer),/policy_changed/);
   await assert.rejects(db.query('select public.withdraw_biometric_consent($1)',[id]),/access_denied/);
+ }finally{await db.close();}
+});
+test('correcting a pupil name withdraws active permission while preserving the exact signed evidence',async()=>{
+ const db=await database();try{
+  const f=await setup(db),policy=await publish(db,f.loc),id=await sign(db,f.student,policy);
+  const before=(await db.query('select snapshot,record_hash from public.biometric_consents where id=$1',[id])).rows[0];
+  await db.query("select public.save_student($1,$2,$3,'Synthetic corrected name','Judo','White',true)",[f.org,f.loc,f.student]);
+  assert.deepEqual((await db.query('select snapshot,record_hash from public.biometric_consents where id=$1',[id])).rows[0],before);
+  assert.equal((await db.query('select id from public.biometric_consents where id=$1 and revoked_at is null',[id])).rows.length,0);
  }finally{await db.close();}
 });
 test('Withdrawing is available in read-only subscriptions and expiry purges evidence',async()=>{
