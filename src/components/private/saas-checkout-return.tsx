@@ -13,8 +13,10 @@ export function SaasCheckoutReturn({locale,active,children}:{locale:Locale;activ
    const url=new URL(window.location.href);url.searchParams.delete('checkout');
    router.replace(url.pathname+url.search+url.hash,{scroll:false});return;
   }
-  const timer=setInterval(()=>{if(document.visibilityState==='visible')router.refresh();},5000);
-  const timeout=setTimeout(()=>{clearInterval(timer);setExpired(true);},120000);
+  // Hosted reconciliation runs every five minutes. Allow one cycle plus its
+  // execution margin, with fewer refreshes and no requests from hidden tabs.
+  const timer=setInterval(()=>{if(document.visibilityState==='visible')router.refresh();},15000);
+  const timeout=setTimeout(()=>{clearInterval(timer);setExpired(true);},360000);
   return()=>{clearInterval(timer);clearTimeout(timeout);};
  },[returned,active,router]);
  if(!returned)return children;
