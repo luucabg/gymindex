@@ -3,8 +3,9 @@ import {apiUser,apiError,uuid} from "@/lib/auth/api";
 import {systemClient} from "@/lib/db/system";
 import {storage} from "@/lib/storage/runtime";
 import {validateImage} from "@/lib/storage/validation";
+export const maxDuration=30;
 export async function POST(request:NextRequest,{params}:{params:Promise<{id:string}>}){
- let finalKey:string|null=null;let claimed:string|null=null;
+ let claimed:string|null=null;
  try{
   const {db,user}=await apiUser(request);const {id}=await params;if(!uuid(id))throw new Error("invalid_input");
   const trusted=systemClient(),store=storage();
@@ -14,14 +15,15 @@ export async function POST(request:NextRequest,{params}:{params:Promise<{id:stri
   const claim=await db.rpc("claim_file",{p_id:id});if(claim.error||!claim.data)throw new Error("file_busy");claimed=id;
   const original=await store.get(object.staging_key);if(original.length>object.expected_bytes)throw new Error("invalid_size");
   const validated=await validateImage(original,["logo","team_logo"].includes(object.purpose));
-  finalKey=`private/${object.organization_id}/${crypto.randomUUID()}`;await store.put(finalKey,validated.bytes);
+  const finalKey=`private/${object.organization_id}/${id}`;await store.put(finalKey,validated.bytes);
   const completion=await trusted.rpc("complete_file",{p_id:id,p_actor:user.id,p_key:finalKey,p_bytes:validated.bytes.length,p_width:validated.width,p_height:validated.height,p_mime:validated.mime});
   if(completion.error)throw new Error("finalization_failed");
-  finalKey=null;claimed=null;await store.remove(object.staging_key).catch(()=>{});
+  claimed=null;await store.remove(object.staging_key).catch(()=>{});
   return Response.json({id,status:"ready"},{headers:{"Cache-Control":"private, no-store"}});
  }catch(error){
-  if(finalKey)await storage().remove(finalKey).catch(()=>{});
-  if(claimed)await systemClient().rpc("reject_file",{p_id:claimed});
+  // The destination is recorded before upload. Cleanup owns failed writes.
+  // A lost completion response must not delete an already validated image.
+  if(claimed)await systemClient().rpc("reject_file",{p_id:claimed}).then(()=>{},()=>{});
   return apiError(error);
  }
 }

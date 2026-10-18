@@ -41,6 +41,8 @@ test('V5 A05/A06/A10: real local bytes, 205 expired files, isolated failure, lea
   await store.put(key,new Uint8Array([1]));await store.put(final,new Uint8Array([2]));
   await db.query("insert into public.stored_objects(id,organization_id,location_id,uploaded_by,purpose,staging_key,final_key,expected_bytes,status,expires_at) values($1,$2,$3,$4,'logo',$5,$6,1,'ready',now()+$7::interval)",[id,org,loc,owner.id,key,final,i<205?'-1 day':'1 day']);
  }
+ // Existing expired uploads are beyond the upload safety window.
+ await db.query("update public.stored_objects set created_at=now()-interval '2 days' where organization_id=$1",[org]);
  // The adapter transports the real worker's RPCs to PostgreSQL. Only the single
  // storage error is injected; deletion, rows, lease guards and retries are real.
  const client={rpc:async(name:string,args:Record<string,unknown>)=>{

@@ -37,6 +37,9 @@ test('R2 upload signatures bind the reserved size and content type',async()=>{
  const signed=new URL(url);
  assert.equal(signed.searchParams.get('X-Amz-SignedHeaders'),'content-length;content-type;host');
  assert.equal(signed.searchParams.get('X-Amz-Expires'),'120');
+ const createdAt=new Date(Date.now()-60000), anchored=new URL((await store.putUrl(key,128,createdAt))!);
+ assert.equal(anchored.searchParams.get('X-Amz-Date'),createdAt.toISOString().replace(/[:-]|\.\d{3}/g,''));
+ await assert.rejects(store.putUrl(key,128,new Date(Date.now()-121000)),/upload_window_expired/);
  await assert.rejects(store.putUrl(key,MAX_FILE_BYTES+1),/invalid_size/);
  await assert.rejects(store.putUrl(key,0),/invalid_size/);
 });

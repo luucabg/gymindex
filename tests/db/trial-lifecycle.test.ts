@@ -58,6 +58,8 @@ test('Deletion waits for the final notice and storage, then removes only the eli
   assert.equal((await db.query<{state:string}>('select state from public.trial_retention where organization_id=$1',[org])).rows[0].state,'purging');
   assert.equal((await db.query('select id from public.organizations where id=$1',[org])).rows.length,1);
   await asUser(db,owner);await assert.rejects(db.query("select public.prepare_billing_operation($1,'saas_checkout',$1)",[org]),/account_closed/);await db.exec('reset role');
+  // Advance only the synthetic file beyond the physical-deletion safety window.
+  await db.query("update public.stored_objects set created_at=now()-interval '2 days',expires_at=now()-interval '2 minutes' where id=$1",[file]);
   const claimed=(await db.query<{id:string;lease:string}>('select * from public.claim_expired_files()')).rows.find(r=>r.id===file)!;
   await db.query('select public.finish_expired_file($1,$2,true)',[file,claimed.lease]);
   assert.equal((await db.query<{n:number}>('select public.purge_closed_trials() n')).rows[0].n,1);

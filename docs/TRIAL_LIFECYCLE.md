@@ -39,3 +39,5 @@ El JSON incluye fichas, horarios, clases, asistencias, cuotas, pagos, incidencia
 `node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test saas-billing.spec.ts --config=.local/review.playwright.config.ts --project=review-private --reporter=line`: Auth y base locales, CSV y JSON reales, fallo de red y recuperación, retorno sin permisos concedidos por URL y reintentos de Checkout con transporte simulado. La configuración local ignorada mantiene las pruebas separadas de gymindex.app.
 
 Las pruebas externas y la publicación efectiva se registran en HANDOFF_LATEST y PROJECT_STATUS. Estas instrucciones no acreditan por sí solas un envío, cobro o borrado alojado.
+
+La verificación externa de conservación y eliminación en R2, las ventanas de escritura y el comando reproducible se describen en R2_RETENTION.md. La migración 57 conserva el destino antes de escribir y evita confirmar una eliminación mientras la reserva aún admite nuevas subidas.
