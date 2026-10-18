@@ -1,7 +1,7 @@
 "use client";
 import {useState} from "react";
 import Image from "next/image";
-import {Building2,Shield} from "lucide-react";
+import {Building2} from "lucide-react";
 import {useRouter} from "next/navigation";
 import {tr} from "@/content/private-app";
 import type {Locale} from "@/content/public-site";
@@ -9,7 +9,7 @@ import {FileUpload} from "./file-upload";
 
 export function LocationPhoto({id,name,team=false,decorative=false}:{id?:string|null;name:string;team?:boolean;decorative?:boolean}) {
  const [failed,setFailed]=useState<string|null>(null);
- return <span className="location-photo" aria-hidden={decorative||undefined}>{id&&failed!==id?<Image src={`/api/files/${id}`} alt={decorative?"":name} width={64} height={64} unoptimized onError={()=>setFailed(id)}/>:team?<span className="team-logo-fallback"><Shield size={38} aria-hidden="true"/><b>{name.split(/\s+/).map(word=>word[0]).slice(0,2).join('').toUpperCase()}</b></span>:<Building2 size={24} aria-hidden="true"/>}</span>;
+ return <span className="location-photo" aria-hidden={decorative||undefined}>{id&&failed!==id?<Image src={`/api/files/${id}`} alt={decorative?"":name} width={64} height={64} unoptimized onError={()=>setFailed(id)}/>:team?<span className="team-logo-fallback"><b>{name.trim().split(/\s+/).map(word=>word[0]).slice(0,2).join('').toUpperCase()}</b></span>:<Building2 size={24} aria-hidden="true"/>}</span>;
 }
 
 export function LocationPhotoEditor({locale,organizationId,locationId,photoId,name,team=false}:{locale:Locale;organizationId:string;locationId?:string;team?:boolean;photoId?:string|null;name:string}) {

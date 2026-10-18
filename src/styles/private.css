@@ -122,11 +122,12 @@
 }
 .payer-page{max-width:620px;margin:0 auto;padding:32px 16px 80px;min-height:100dvh}.payer-brand{font-weight:750;font-size:24px;letter-spacing:-1px;margin-bottom:24px}.payer-page .app-section{padding:clamp(20px,5vw,36px)}.payer-page h1{font-size:clamp(30px,6vw,40px);margin:12px 0 24px}.payer-page .payer-price{font-size:32px;font-weight:650;margin:16px 0}.payer-price small{font-size:16px;font-weight:400}.payer-page .app-details{margin:24px 0}.payer-page .button{min-height:44px}.payer-page p{line-height:1.6}.payer-link{display:grid;justify-items:start;gap:12px;margin-top:20px}.payer-link label{width:100%}.payer-link input{width:100%}.payer-link img{max-width:100%;height:auto}.payer-page .app-alert{color:#a32b23;background:#fff1ef;padding:16px;border-radius:8px}
 .payer-link-controls{display:flex;flex-wrap:wrap;gap:12px}.payer-link input{min-height:44px;border:1px solid #d9dfe6;border-radius:8px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;color:#233342}.payer-link label{display:grid;gap:8px}
-.team-identity{margin-right:auto;display:inline-flex;border-radius:10px}
+.team-identity{margin-right:auto;display:inline-flex;align-items:center;gap:10px;min-width:0;flex:1;border-radius:10px;color:var(--ink)}
+.team-name{max-width:28ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:650;line-height:1.3}
 .team-identity .location-photo{width:44px;height:44px;border-radius:10px}
-.team-logo-fallback{display:grid;place-items:center;position:relative;width:100%;height:100%;background:var(--blue-soft)}
-.team-logo-fallback svg{width:86%;height:86%;opacity:.28;position:absolute}
-.team-logo-fallback b{font-size:12px;position:relative;letter-spacing:-.04em}
+.team-logo-fallback{display:grid;place-items:center;width:100%;height:100%;background:var(--blue-soft)}
+.team-logo-fallback b{font-size:16px;font-weight:700;letter-spacing:.01em}
+.app-topbar .app-languages,.app-topbar .account-avatar{flex-shrink:0}
 .team-identity:focus-visible,.academy-switcher summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .academy-switcher summary{min-height:64px;gap:9px}
 .academy-switcher summary>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.4}
@@ -162,6 +163,7 @@
  .academy-switcher>.academy-switcher-panel{right:0;left:auto}
  .app-sidebar .academy-switcher-panel a{font-size:13px;min-height:54px}
  .app-topbar .team-identity{margin-right:auto}
+ .team-name{font-size:12px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
  .app-sidebar .mobile-app-nav a .navigation-pending{margin:4px 0}
 }
 @media(prefers-reduced-motion:reduce){.navigation-pending,.route-loading>div{animation:none}.academy-switcher summary>svg{transition:none}}
