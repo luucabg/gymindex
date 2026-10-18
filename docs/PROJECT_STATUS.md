@@ -23,7 +23,7 @@ Se conservan V5, importación CSV, Square España e Irlanda y sus pruebas anteri
 
 ## Evidencia nueva
 
-Node 24.19.0. CI 39126133820 aprobada sobre 8321c45: 49 unitarias, 58 PostgreSQL/PGlite, tipos, lint, compilación y exportación. Diez comprobaciones R2, con siete objetos retirados al terminar; dos recorridos locales con Auth real en Chrome y Safari móvil emulado. Proceso publicado de archivos a 2026-10-18 12:18:02.095249+00: dos registros eliminados, tres objetos ausentes en R2, foto vigente conservada y HTTP 200. Fixtures publicados retirados después. Las fechas de conservación y el fallo parcial del ensayo aislado son artificiales. No se esperó el plazo natural de 21 días. Resultado exacto en HANDOFF_LATEST.
+Node 24.19.0. CI 39126133820 aprobada sobre 8321c45: 49 unitarias, 58 PostgreSQL/PGlite, tipos, lint, compilación y exportación. Diez comprobaciones R2, con siete objetos retirados al terminar; dos recorridos locales con Auth real en Chrome y Safari móvil emulado. Proceso publicado de archivos a 2026-10-18 12:18:02.095249+00: dos archivos marcados como eliminados, tres objetos ausentes en R2, foto vigente conservada y HTTP 200. Fixtures publicados retirados después. Las fechas de conservación y el fallo parcial del ensayo aislado son artificiales. No se esperó el plazo natural de 21 días. Resultado exacto en HANDOFF_LATEST.
 
 Se conserva la prueba previa de Stripe con días restantes, renovación mensual/anual en Test Clocks, aviso entregado por Resend y exportación alojada. Esos recorridos no se repitieron en esta entrega.
 
