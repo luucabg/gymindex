@@ -62,15 +62,19 @@ test('Checkout return does not grant access, bounds its wait and refreshes confi
  await expect(page.getByRole('button',{name:'Gestionar suscripción y facturas'})).toBeVisible();
 });
 
-test('Checkout return keeps checking through the five-minute hosted reconciliation window',async({page})=>{
- const owner=await academy();await page.clock.install();await login(page,owner,owner.base+'/settings?checkout=returned');
+test('Checkout return keeps checking through reconciliation and accepts a subscribed remaining trial',async({page})=>{
+ const owner=await academy();
+ maintenance(`insert into public.trial_retention(organization_id,trial_ends_at,delete_after)select organization_id,trial_ends_at,trial_ends_at+interval '14 days' from public.saas_accounts where organization_id='${owner.org.id}';`);
+ await page.clock.install();await login(page,owner,owner.base+'/settings?checkout=returned');
  await expect(page.getByRole('status')).toContainText('Estamos confirmando tu suscripción');
  await page.clock.fastForward(241000);
  await expect(page.getByRole('status')).toContainText('Estamos confirmando tu suscripción');
  await expect(page.getByRole('button',{name:'Abrir contratación de prueba'})).toHaveCount(0);
  // Synthetic DB settlement after four minutes, not an external Stripe payment.
- maintenance(`update public.saas_accounts set status='active',stripe_subscription_id='sub_delayed_${owner.id.replaceAll('-','')}',seat_limit=1 where organization_id='${owner.org.id}';`);
+ maintenance(`update public.saas_accounts set status='trialing',stripe_subscription_id='sub_delayed_${owner.id.replaceAll('-','')}',seat_limit=1 where organization_id='${owner.org.id}';`);
  await page.clock.fastForward(15000);
  await expect(page.getByText('Sedes contratadas: 1',{exact:true})).toBeVisible();
  await expect.poll(()=>new URL(page.url()).searchParams.has('checkout')).toBe(false);
+ await expect(page.getByText(/Activa tu suscripción antes del/)).toHaveCount(0);
+ await expect(page.getByText(/Puedes contratar ahora/)).toHaveCount(0);
 });
