@@ -14,6 +14,7 @@ export async function consentAction(_:FormState,form:FormData):Promise<FormState
    case "policy":result=await db.rpc("publish_biometric_policy",{p_id:value("id"),p_location:value("location_id"),p_locale:value("policy_locale"),p_controller:value("controller"),p_address:value("address"),p_email:value("email"),p_terms:value("terms"),p_months:Number(value("months")),p_reviewed:value("reviewed")==="on"});break;
    case "withdraw":result=await db.rpc("withdraw_biometric_consent",{p_id:value("id")});break;
    case "sign":{
+    if(value("read")!=="yes")throw new Error("read_required");
     const signature=value("signature");
     if(signature.length>22000||!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(signature))throw new Error("invalid_signature");
     const bytes=Buffer.from(signature.slice(22),"base64"),image=sharp(bytes,{limitInputPixels:180000});

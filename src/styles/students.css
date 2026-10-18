@@ -1,0 +1,81 @@
+.students-page { --student-surface:#fff; }
+.students-filters { display:flex; align-items:flex-end; flex-wrap:wrap; gap:12px; padding:20px; border:1px solid var(--line); border-radius:12px; background:white; }
+.students-filters>label { display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--muted); flex:1 1 140px; }
+.students-filters>.student-search { flex:2 1 240px; }
+.students-filters input,.students-filters select { width:100%; min-height:46px; background:white; border:1px solid #cfd5dd; border-radius:7px; padding:10px 12px; font:inherit; font-size:14px; color:var(--ink); }
+.student-search>span:last-child { position:relative; }
+.student-search svg { position:absolute; left:12px; top:14px; color:var(--muted); }
+.student-search input { padding-left:39px; }
+.student-status-tabs { display:flex; gap:8px; margin:18px 0; }
+.student-status-tabs a { display:flex; align-items:center; min-height:44px; padding:8px 18px; border-radius:8px; border:1px solid transparent; font-size:13px; }
+.student-status-tabs a[aria-current] { background:#e9edff; color:var(--blue); border-color:#cbd5f3; font-weight:650; }
+.student-table-wrap { border-radius:12px; background:white; }
+.student-table { width:100%; }
+.student-table td { vertical-align:middle; }
+.student-name { display:flex!important; gap:12px; align-items:center; color:var(--ink); }
+.student-name strong { font-size:14px; font-weight:600; overflow-wrap:anywhere; }
+.student-initials { display:grid; place-items:center; width:38px; height:38px; flex:none; border:1px solid #dce2ec; border-radius:50%; background:#f0f3fb; color:#425b9f; font-size:12px; font-weight:600; }
+.student-sports { display:flex; flex-wrap:wrap; gap:10px 16px; }
+.student-sports>span { display:flex; gap:8px; align-items:center; font-size:12px; }
+.student-sports i { display:block; width:6px; height:30px; border:1px solid #77849733; border-radius:3px; flex:none; }
+.student-sports small { font-size:11px; line-height:1.4; margin:2px 0 0; color:var(--muted); }
+.student-status>.status-pill { margin:3px; }
+.student-open a { gap:6px; font-size:12px; color:var(--blue); white-space:nowrap; }
+.student-empty { padding:36px 20px; display:flex; flex-direction:column; align-items:flex-start; gap:16px; border:1px dashed #cfd5dd; border-radius:12px; background:white; }
+.student-empty>svg { color:var(--blue); }
+.student-empty h2 { font-size:20px; }
+.student-empty p { color:var(--muted); max-width:46ch; }
+.student-profile-nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px; border-bottom:1px solid var(--line); padding-bottom:14px; }
+.student-profile-nav a { display:flex; align-items:center; gap:7px; min-height:44px; padding:8px 14px; border:1px solid var(--line); border-radius:8px; color:var(--blue); font-size:13px; background:white; }
+.student-progress { scroll-margin-top:24px; }
+.student-progress>.section-toolbar { flex-wrap:wrap; gap:12px; }
+.student-progress h2 { font-size:22px; }
+.student-progress>.field-hint { max-width:76ch; margin:12px 0 20px; }
+.student-progress-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.sport-progress { min-width:0; border:1px solid var(--line); border-radius:12px; padding:24px; background:white; }
+.sport-progress-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.sport-progress h3 { font-size:18px; margin:0; }
+.student-belt { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:16px 0; font-size:14px; }
+.student-belt>span:first-child { display:block; width:25px; height:9px; border-radius:2px; border:1px solid #52637c44; }
+.student-belt>span:last-child:not(:first-child) { font-size:12px; color:var(--muted); }
+.training-totals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:20px 0; }
+.training-totals dt { font-size:12px; color:var(--muted); min-height:36px; line-height:1.4; }
+.training-totals dd { margin:6px 0 0; font-size:28px; font-weight:650; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.training-totals dd small { font-size:14px; color:var(--muted); }
+.current-grade { display:flex; gap:10px; align-items:flex-start; background:#f4f6fc; border-radius:8px; padding:14px; min-height:82px; }
+.current-grade svg { flex:none; color:var(--blue); margin-top:3px; }
+.current-grade p { margin:0; font-size:12px; line-height:1.6; color:var(--muted); }
+.current-grade strong { font-size:14px; display:block; margin-top:4px; font-variant-numeric:tabular-nums; }
+.sport-edit { margin-bottom:0; border-bottom:0; }
+.sport-edit .app-form { margin-top:16px; }
+.student-progress summary,.student-attendance summary { display:flex; align-items:center; gap:8px; cursor:pointer; min-height:48px; color:var(--blue); }
+.grade-history { list-style:none; padding:0; margin:12px 0; }
+.grade-history li { display:grid; grid-template-columns:1fr 1fr; gap:5px 12px; padding:14px 0; border-bottom:1px solid var(--line); font-size:13px; }
+.grade-history li small { grid-column:1/-1; color:var(--muted); }
+.student-details-editor { scroll-margin-top:24px; }
+.student-attendance { margin-top:24px; }
+.student-attendance small { display:block; color:var(--muted); }
+@media(max-width:1000px) { .student-progress-grid { grid-template-columns:1fr; } }
+@media(max-width:720px) {
+ .students-filters { padding:16px; gap:12px; }
+ .students-filters input,.students-filters select { font-size:16px; }
+ .students-filters>.student-search { flex-basis:100%; }
+ .students-filters>.button { width:100%; }
+ .student-table-wrap { border:0; background:none; overflow:visible; }
+ .student-table { display:block; min-width:0; border:0; }
+ .student-table thead { display:none; }
+ .student-table tbody { display:grid; gap:12px; }
+ .student-table tr { display:grid; grid-template-columns:1fr auto; background:white; border:1px solid var(--line); border-radius:12px; padding:16px; gap:10px 12px; }
+ .student-table td { display:block; padding:0; border:0; white-space:normal; min-width:0; }
+ .student-table td:first-child { grid-column:1/-1; }
+ .student-table td:nth-child(2) { grid-column:1/-1; }
+ .student-table .student-location { grid-column:1/-1; color:var(--muted); font-size:12px; }
+ .student-table .student-status { align-self:center; }
+ .student-table .student-open { align-self:end; }
+ .student-open a { display:flex; align-items:center; min-height:44px; }
+ .student-progress-grid { gap:16px; }
+ .sport-progress { padding:20px 18px; }
+ .student-profile-nav { gap:8px; }
+ .student-profile-nav a { font-size:12px; flex:1 1 40%; justify-content:center; padding-inline:8px; }
+}
+@media(prefers-reduced-motion:no-preference) { .student-name,.student-open a { transition:color .16s; }.student-name:hover { color:var(--blue); } }

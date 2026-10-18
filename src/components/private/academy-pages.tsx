@@ -5,10 +5,9 @@ import { notFound } from "next/navigation";
 import { CalendarDays,Users,Plus,ScanFace } from "lucide-react";
 import type { Locale } from "@/content/public-site";
 import { privateCopy,tr,subscriptionStatuses } from "@/content/private-app";
-import {StudentBilling,AccessBadge} from "./student-billing";
+import {AccessBadge} from "./student-billing";
 import {SaasControls} from "./stripe-controls";
 import {PrivateFiles} from "./private-files";
-import {BiometricConsent} from "./biometric-consent";
 import { TeamMembers } from "./team-members";
 import { WeeklySchedule } from "./weekly-schedule";
 import { SessionPhoto } from "./session-photo";
@@ -16,7 +15,6 @@ import { ActionForm } from "./action-form";
 import { ContextFields,LocationField } from "./fields";
 import { OrganizationName } from "./organization-name";
 import {LocationPhotoEditor} from "./location-photo";
-import {StudentImport} from "./student-import";
 import { LocationSetup } from "./location-setup";
 import { coreAction } from "@/modules/core/actions";
 import { signOut } from "@/modules/auth/actions";
@@ -45,31 +43,7 @@ function Pagination({locale,query,page,count}:{locale:Locale;query:PageProps["qu
 function Filters({locale,context,query,students=false}:PageProps&{students?:boolean}){const t=privateCopy[locale];return <form className="filter-form">{query.view&&<input type="hidden" name="view" value={query.view}/>}<label>{t.search}<input name="q" defaultValue={query.q} maxLength={80} type="search"/></label><label>{t.location}<select name="location" defaultValue={query.location||""}><option value="">{t.allLocations}</option>{context.locations.map(l=><option key={l.id} value={l.id}>{l.name}</option>)}</select></label>{students&&<label>{t.status}<select name="status" defaultValue={['active','inactive'].includes(query.status||'')?query.status:''}><option value="">{tr(locale,"Todos","All","Todos")}</option><option value="active">{t.active}</option><option value="inactive">{t.inactive}</option></select></label>}<button className="button button-outline">{tr(locale,"Filtrar","Filter","Filtrar")}</button></form>;}
 export {Overview} from './overview-page';
 
-export async function Students(props:PageProps){
- const {locale,context,query,id}=props;const {db,org,locations,member,writable}=context;const t=privateCopy[locale];const base=basePath(props);const editable=member.role!=="instructor"&&writable;
- if(!locations.length&&!id)return <LocationRequired locale={locale} context={context} title={t.students}/>;
- if(id==="import"){
-  if(member.role==="instructor")notFound();
-  if(!locations.length)return <LocationRequired locale={locale} context={context} title={t.students}/>;
-  return <><Heading title={tr(locale,"Importar alumnos","Import students","Importar alunos")}/>{writable?<StudentImport key={query.location||"all"} locale={locale} slug={org.slug} locations={locations.map(l=>({id:l.id,name:l.name}))} disciplines={org.disciplines} location={query.location}/>:<p className="app-notice">{t.expired}</p>}<Link className="back-link" href={`${base}/students`}>{t.back}</Link></>;
- }
- const page=id?0:Math.max(0,Math.min(Math.floor(Number(query.page)||0),10000));
- let request=db.from("students").select("*",{count:"exact"}).eq("organization_id",org.id).order("name").order("id");
- if(query.location)request=request.eq("location_id",query.location);
- if(!id&&["active","inactive"].includes(query.status||""))request=request.eq("active",query.status==="active");
- if(id)request=request.eq("id",id); else{if(query.q)request=request.ilike("name",`%${query.q.slice(0,80).replace(/[%_]/g,"")}%`);}
- const response=await request.range(page*25,page*25+24).returns<Student[]>();const students=checked(response);if(id&&!students[0])notFound();const student=id?students[0]:undefined;
- const access=students.length?checked(await db.rpc("student_access_status",{p_org:org.id,p_students:students.map(s=>s.id)})):[];
- const history=student?checked(await db.rpc("student_attendance_history",{p_student:student.id})):[];
- return <><Heading title={student?.name||t.students} subtitle={student?locations.find(l=>l.id===student.location_id)?.name:tr(locale,"Conoce a quienes vuelven al tatami.","Keep track of everyone on the mat.","Acompanhe quem volta ao tatami.")}>{editable&&!student&&<div className="import-actions"><Link className="button button-outline" href={`${base}/students/import${query.location?`?location=${query.location}`:''}`}>{tr(locale,"Importar CSV","Import CSV","Importar CSV")}</Link><Link className="button button-blue" href="#new"><Plus size={16}/>{t.addStudent}</Link></div>}</Heading>
- {!student&&<><Filters {...props} students/>{students.length?<div className="app-table-wrap"><table className="app-table"><thead><tr><th>{t.name}</th><th>{t.discipline}</th><th>{t.grade}</th><th>{t.location}</th><th>{t.status}</th></tr></thead><tbody>{students.map(s=><tr key={s.id}><td><Link href={`${base}/students/${s.id}`}>{s.name}</Link></td><td>{s.discipline}</td><td>{s.grade||tr(locale,"Sin asignar","Unassigned","Por atribuir")}</td><td>{locations.find(l=>l.id===s.location_id)?.name}</td><td><span className={`status-pill ${s.active?"good":""}`}>{s.active?t.active:t.inactive}</span><AccessBadge locale={locale} status={access.find(a=>a.student_id===s.id)}/></td></tr>)}</tbody></table></div>:query.q||query.location||query.status?<p className="app-notice">{t.noResults} <Link href={`${base}/students`}>{t.reset}</Link></p>:<Empty title={t.emptyStudents} body={t.emptyStudentsBody} href="#new" label={t.addStudent} enabled={editable}/>}
- <Pagination locale={locale} query={query} page={page} count={response.count??0}/></>}
- {student&&<StudentBilling locale={locale} context={context} student={student}/>}
- {student&&<BiometricConsent locale={locale} context={context} student={student}/>}
- {student&&<section><dl className="app-stats"><div><dt>{t.discipline}</dt><dd style={{fontSize:22}}>{student.discipline}</dd></div><div><dt>{t.grade}</dt><dd style={{fontSize:22}}>{student.grade||tr(locale,"Sin asignar","Unassigned","Por atribuir")}</dd></div><div><dt>{tr(locale,"Presencias recientes","Recent attendances","Presenças recentes")}</dt><dd>{history.filter(a=>a.present).length}</dd><small>{tr(locale,"Últimos 30 registros","Last 30 records","Últimos 30 registos")}</small></div></dl><h2>{tr(locale,"Historial de asistencia","Attendance history","Histórico de presenças")}</h2><ul className="checklist">{history.map(a=><li key={a.session_id}><span className={`status-pill ${a.present?"good":""}`}>{a.present?t.present:t.absent}</span><Link href={`${base}/classes/${a.session_id}`}>{formatDate(a.starts_at,locale,locations.find(l=>l.id===student.location_id)?.timezone||org.timezone)}</Link></li>)}</ul>{!history.length&&<p className="app-notice">{t.noData}</p>}</section>}
- {editable&&<section id="new" className="app-editor"><h2>{student?t.edit:t.addStudent}</h2><ActionForm action={coreAction} label={t.save} locale={locale}><ContextFields locale={locale} org={org.id} operation="student" id={student?.id||crypto.randomUUID()}/><label>{t.name}<input name="name" required minLength={2} maxLength={120} defaultValue={student?.name}/></label>{student?<input type="hidden" name="location_id" value={student.location_id}/>:<LocationField locale={locale} locations={locations} value={query.location}/>}<div className="form-row"><label>{t.discipline}<select name="discipline" defaultValue={student?.discipline}>{org.disciplines.map(d=><option key={d}>{d}</option>)}</select></label><label>{t.grade}<input name="grade" maxLength={60} defaultValue={student?.grade}/></label></div>{student&&<label>{t.status}<select name="active" defaultValue={String(student.active)}><option value="true">{t.active}</option><option value="false">{t.inactive}</option></select></label>}</ActionForm></section>}
- {student&&<Link className="back-link" href={`${base}/students`}>{t.back}</Link>}</>;
-}
+export {Students} from './students-page';
 
 function SessionTable(props:PageProps&{sessions:Session[]}){const {locale,context,sessions}=props;const t=privateCopy[locale];const base=basePath(props);return <div className="app-table-wrap"><table className="app-table"><thead><tr><th>{t.classes}</th><th>{t.start}</th><th>{t.status}</th></tr></thead><tbody>{sessions.map(s=><tr key={s.id}><td><Link href={`${base}/classes/${s.id}`}>{s.title}</Link><small>{context.locations.find(l=>l.id===s.location_id)?.name} / {s.discipline}</small></td><td>{formatDate(s.starts_at,locale,context.locations.find(l=>l.id===s.location_id)?.timezone||context.org.timezone)}</td><td><span className={`status-pill ${s.status==="completed"?"good":""}`}>{t[s.status]}</span></td></tr>)}</tbody></table></div>;}
 export async function Classes(props:PageProps){

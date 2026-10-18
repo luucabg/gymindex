@@ -2,6 +2,7 @@ import {CalendarDays,CheckCircle2,Circle,ChevronRight,ClipboardCheck,Plus,Users,
 import Link from './academy-link';
 import {Heading,type PageProps} from './academy-pages';
 import {BillingAttention} from './student-billing';
+import {OverviewInsights,type Insights} from './overview-insights';
 import {checked,type Session} from '@/modules/core/data';
 import {privateCopy,tr} from '@/content/private-app';
 import {formatMoney} from '@/lib/payments/money';
@@ -11,9 +12,10 @@ export async function Overview({locale,context,query}:PageProps){
  const {db,org,locations,member,writable}=context,t=privateCopy[locale],base=`/${locale}/app/o/${org.slug}`;
  const selected=locations.find(l=>l.id===query.location),finance=member.role!=='instructor',now=new Date();
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:org.timezone}).format(now),from=today.slice(0,8)+'01';
- const [summaryResult,nextResult]=await Promise.all([
+ const [summaryResult,nextResult,insightsResult]=await Promise.all([
   db.rpc('academy_overview',{p_org:org.id,p_location:query.location||null}),
   db.from('class_sessions').select('*').eq('organization_id',org.id).in('location_id',query.location?[query.location]:locations.map(l=>l.id)).eq('status','scheduled').gte('starts_at',now.toISOString()).order('starts_at').order('id').limit(4).returns<Session[]>(),
+  db.rpc('academy_insights',{p_org:org.id,p_location:query.location||null}),
  ]);
  const summary=checked(summaryResult)[0],sessions=checked(nextResult);
  const received=summary.month_received??0,refunded=summary.month_refunded??0,overdueStudents=summary.overdue_students??0,overdueAmount=summary.overdue_amount??0;
@@ -45,6 +47,7 @@ export async function Overview({locale,context,query}:PageProps){
    </div>)}
   </dl>
   {finance&&<p className="overview-money-note">{tr(locale,'Los ingresos incluyen cuotas y material registrados, menos las devoluciones del mes.','Income includes recorded fees and equipment payments, less refunds made this month.','Os recebimentos incluem quotas e material registados, menos os reembolsos do mês.')}</p>}
+  <OverviewInsights key={query.location||'all'} data={checked(insightsResult) as unknown as Insights} locale={locale} base={base} locations={locations.map(l=>({id:l.id,name:l.name}))} timezone={org.timezone}/>
   <div className="overview-columns">
    <section className="overview-agenda" aria-labelledby="overview-agenda-title"><div className="section-toolbar"><h2 id="overview-agenda-title">{tr(locale,'Próximas clases','Upcoming classes','Próximas aulas')}</h2><Link href={`${base}/classes`}>{tr(locale,'Ver agenda','View agenda','Ver agenda')}<ChevronRight size={15} aria-hidden/></Link></div>
     {sessions.length?<ul className="overview-sessions">{sessions.map(session=>{const zone=locations.find(l=>l.id===session.location_id)?.timezone||org.timezone;return <li key={session.id}><Link href={`${base}/classes/${session.id}?location=${session.location_id}`}><time dateTime={session.starts_at}><strong>{new Intl.DateTimeFormat(locale,{hour:'2-digit',minute:'2-digit',timeZone:zone}).format(new Date(session.starts_at))}</strong><span>{new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',timeZone:zone}).format(new Date(session.starts_at))}</span></time><span className="overview-session-name"><strong>{session.title}</strong><small>{locations.find(l=>l.id===session.location_id)?.name} / {session.discipline}</small></span><ChevronRight size={18} aria-hidden/></Link></li>;})}</ul>:<div className="overview-empty"><CalendarDays size={27} aria-hidden/><h3>{tr(locale,'Sin próximas clases','No upcoming classes','Sem próximas aulas')}</h3><p>{tr(locale,'Configura tu horario para tener las clases preparadas cada semana.','Set up your timetable to have classes ready each week.','Configure o horário para ter as aulas preparadas todas as semanas.')}</p>{writable&&<Link className="button button-outline" href={`${base}/classes?view=week`}>{tr(locale,'Configurar horario','Set up timetable','Configurar horário')}</Link>}</div>}

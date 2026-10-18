@@ -16,6 +16,10 @@ Implementados siete días de prueba, exportación de alumnos y registros, catorc
 
 Publicado el resumen económico y operativo: indicadores reales, enlaces a listas filtradas, acceso directo a pasar lista, agenda por sede y primer uso. Migración 62 compatible, con copias y registros de negocio conservados. 59 pruebas unitarias, 62 PostgreSQL y 14 recorridos de navegador aprobados, más comprobación externa con datos ficticios en staging. Verificación exacta en PROJECT_STATUS y HANDOFF_LATEST.
 
+## Fichas por deporte y permisos
+
+Implementados y en verificación de publicación: varias inscripciones deportivas por ficha de sede, niveles y grados independientes, horas registradas completas y desde la fecha de graduación, lista adaptada a móvil y datos personales con acceso limitado. Documento de consentimiento generado y PDF firmado descargable, sin activar el reconocimiento facial. El resumen añade seis meses de ingresos, movimientos y distribución de niveles. Evidencia por entorno en PROJECT_STATUS y HANDOFF_LATEST. Las ampliaciones pendientes de importación y persona entre sedes se conservan en STAGE_B_PLAN.
+
 ## Etapa A V5, operación y control
 
 Implementados: bandeja completa, actualización por cambios, limpieza con continuidad y reintentos, métricas protegidas, aviso SaaS, validación previa de staging, exportación controlada, CI y ensayo aislado de recuperación. Publicado db7b5fe con 53 migraciones y verificaciones de navegador aprobadas. Los criterios A07 y A13 conservan límites explícitos: pagos externos comprobados en Sandbox y restauración completa de servicios externos pendiente. La contratación SaaS real tiene la evidencia separada descrita arriba.

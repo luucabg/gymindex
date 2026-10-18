@@ -14,12 +14,13 @@ Decisión del 17 de octubre de 2026. La firma se recoge por alumno y por sede. N
 
 ## Recorrido
 
-1. El propietario o administrador abre Configuración, Reconocimiento facial, y prepara el documento de cada sede. Indica idioma, responsable legal, dirección, contacto, condiciones revisadas y plazo justificado de conservación del justificante.
-2. En la ficha del alumno aparece el permiso. Sin política preparada no se recogen firmas. Las condiciones son texto aportado y revisado por el responsable, sin inventar proveedor, base jurídica ni garantías legales.
-3. Se muestra el documento completo. Puede firmar el alumno mayor de edad o su representante legal. El personal con permiso de gestión comprueba presencialmente la identidad y la representación, cuando proceda.
-4. Se guardan los últimos cuatro caracteres del documento, sin copia del DNI ni número completo. Se exige aceptación explícita, separada y sin premarcar. La firma admite ratón y puntero táctil. No se guardan velocidad, presión ni trayectoria de la firma.
-5. El servidor guarda fecha, actor, nombre del testigo, versión, texto aceptado, nombres de alumno/sede/equipo y píxeles de firma. El identificador permite reintentar la misma operación; dos solicitudes concurrentes no crean dos permisos vigentes.
-6. La copia autenticada se puede imprimir o guardar como PDF desde el navegador. No se envía correo automáticamente. El personal debe entregar la copia al interesado cuando corresponda.
+1. El propietario o administrador abre Configuración, Reconocimiento facial. La pantalla explica los tres pasos: configurar sede, abrir la ficha y firmar. Se piden responsable legal, dirección, contacto e idioma.
+2. gymindex genera un borrador a partir del proveedor real, países o regiones y criterio de eliminación de referencias faciales indicados por la academia. Es editable y requiere revisión del responsable. No inventa proveedores ni se presenta como documento jurídicamente aprobado. Los datos de cada alumno se completan automáticamente al abrirlo.
+3. La ficha muestra Leer documento y Descargar PDF. El lector web presenta el mismo contenido y la declaración, con un paso de continuación al llegar al final. Desplazarse no acredita comprensión ni sustituye la aceptación explícita. Se puede cerrar sin firmar. No se exige instalar un lector de PDF.
+4. Puede firmar el alumno mayor de edad o su representante. El personal comprueba presencialmente identidad y representación. El justificante guarda solo los últimos cuatro caracteres del documento comprobado, sin copia. La identificación completa opcional de matrícula se guarda por separado, con los permisos de student_profiles. Si la fecha de nacimiento registrada indica menos de 18 años, esta implementación exige representante y el servidor lo comprueba; no pretende resolver la capacidad legal de cada jurisdicción. Las condiciones deben revisarse para cada sede.
+5. Se exigen lectura completada en la interfaz, aceptación explícita sin premarcar, identidad comprobada y firma dibujada con ratón o puntero táctil. El servidor conserva fecha, actor, testigo, versión, texto, nombres, nacimiento conocido y píxeles. El identificador permite reintentos sin duplicar. No se guarda presión, velocidad ni trayectoria. Corregir el nacimiento revoca un permiso vigente y exige una nueva firma.
+6. El PDF real se genera en servidor a partir del documento vigente o del snapshot firmado, con numeración, fecha, firma y huella SHA-256. Se descarga desde una ruta autenticada, con RLS y no-store. No se vuelve a guardar en R2. Usa pdf-lib y fuentes Noto con licencia abierta, incluidas letras georgianas. La impresión web se conserva como alternativa. No se envía correo automático; el personal debe entregar la copia cuando corresponda.
+
 7. Retirar el permiso conserva el justificante hasta el plazo indicado, revoca el uso facial y cancela las revisiones pendientes. Sigue permitido con la suscripción en modo de consulta. La alternativa manual permanece disponible.
 8. Una nueva versión exige renovar el consentimiento. El documento anterior conserva exactamente el texto aceptado. Al caducar un justificante deja de ser accesible y de servir como permiso, incluso antes de la limpieza física.
 
@@ -27,7 +28,7 @@ Decisión del 17 de octubre de 2026. La firma se recoge por alumno y por sede. N
 
 La firma dibujada es evidencia electrónica ordinaria, no una firma cualificada, verificación remota de identidad ni sello de tiempo certificado. El hash SHA-256 facilita detectar cambios en el registro; no impide que un administrador de base de datos con privilegios lo altere y recalcule. El testigo declara una comprobación presencial; la aplicación no comprueba el DNI con una autoridad pública.
 
-Las firmas se conservan como PNG acotado en la base privada, con RLS por organización, sede y permiso de gestión de alumnos. No requieren objetos públicos, una nueva dependencia de firma ni un proveedor de pago. La aplicación normaliza y limita la imagen antes del RPC. Los instructores sin permiso de gestión no pueden consultar documentos ni firmas. Los clientes no pueden modificar tablas directamente. Los datos de consentimiento no se guardan en la caché PWA.
+Las firmas se conservan como PNG acotado en la base privada, con RLS por organización, sede y permiso de gestión de alumnos. No requieren objetos públicos ni un proveedor externo de firma. La biblioteca de PDF se ejecuta únicamente en servidor. La aplicación normaliza y limita la imagen antes del RPC. Los instructores sin permiso de gestión no pueden consultar documentos ni firmas. Los clientes no pueden modificar tablas directamente. Los datos de consentimiento no se guardan en la caché PWA.
 
 Las funciones de permiso real, finalización y revisión vuelven a comprobar la evidencia vigente. Los escenarios `fixture` se mantienen únicamente para pruebas sintéticas. La migración no habilita ninguna configuración facial ni añade fotografías de referencia.
 
@@ -35,7 +36,7 @@ La caducidad del justificante se calcula desde la firma con el número de meses 
 
 ## Operación
 
-- Migración: `supabase/migrations/202610170045_photo_retention_consent.sql`.
+- Migraciones: `202610170045_photo_retention_consent.sql` y `202610180063_student_progress.sql`.
 - Cron: `scripts/provision-file-cron.sql`, ejecución explícita tras publicar el endpoint. Reutiliza `gymindex_mail_cron` en Vault. No crea ni rota credenciales.
 - Endpoint: `/api/cron/files`, GET o POST con secreto existente. Elimina justificantes caducados antes de comprobar R2; la limpieza documental no depende de que el almacén de fotos esté operativo.
 - Seguimiento: comprobar `gymindex-file-expiry` en `cron.job_run_details`, respuestas HTTP en `net._http_response`, archivos caducados no borrados y justificantes pendientes. El éxito de `pg_cron` al encolar HTTP no demuestra por sí solo que el endpoint haya respondido correctamente.
@@ -56,5 +57,7 @@ También faltan confirmar cuenta y región del proveedor, alta y borrado de refe
 - [W3C, captura de medios HTML](https://www.w3.org/TR/html-media-capture/).
 - [MDN, getUserMedia](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia).
 - [Supabase, ejecución programada con pg_cron, pg_net y Vault](https://supabase.com/docs/guides/functions/schedule-functions).
+
+- [AEPD, bases para categorías especiales](https://www.aepd.es/preguntas-frecuentes/2-tus-obligaciones-como-responsable-del-tratamiento/5-bases-legitimadoras-del-tratamiento/FAQ-0215-cuales-son-las-bases-de-legitimacion-para-el-tratamiento-de-las-categorias-especiales-de-datos), consultada de nuevo el 18/10/2026.
 
 Estas fuentes informan el diseño. No constituyen una validación jurídica de la situación concreta de las academias.

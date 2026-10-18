@@ -65,7 +65,7 @@ test('team branding persists independently of each location, optimized without p
  const upload=async(color:string)=>{
   const previous=await page.locator('.team-identity img').count()?await page.locator('.team-identity img').getAttribute('src'):null;
   const bytes=await sharp({create:{width:1800,height:1200,channels:3,background:color}}).jpeg().withMetadata().toBuffer();
-  await editor.getByLabel('Imagen privada',{exact:true}).setInputFiles({name:'synthetic-team.jpg',mimeType:'image/jpeg',buffer:bytes});
+  await expect(editor.getByLabel('Imagen privada',{exact:true})).toBeEnabled();await editor.getByLabel('Imagen privada',{exact:true}).setInputFiles({name:'synthetic-team.jpg',mimeType:'image/jpeg',buffer:bytes});
   await editor.getByRole('button',{name:'Guardar logo',exact:true}).click();await expect(editor.getByRole('status')).toContainText('Logo guardado');
   await expect(page.locator('.team-identity img')).toBeVisible();
   if(previous)await expect.poll(async()=>new URL((await page.locator('.team-identity img').getAttribute('src'))!,page.url()).pathname).not.toBe(new URL(previous,page.url()).pathname);
@@ -78,7 +78,7 @@ test('team branding persists independently of each location, optimized without p
  await page.goto(`${a.base}/team?edit=${a.location}`);
  const locationEditor=page.getByRole('region',{name:'Foto de perfil de la sede',exact:true});
  const picture=await sharp({create:{width:700,height:700,channels:3,background:'#25874c'}}).png().toBuffer();
- await locationEditor.getByLabel('Imagen privada',{exact:true}).setInputFiles({name:'synthetic-location.png',mimeType:'image/png',buffer:picture});
+ await expect(locationEditor.getByLabel('Imagen privada',{exact:true})).toBeEnabled();await locationEditor.getByLabel('Imagen privada',{exact:true}).setInputFiles({name:'synthetic-location.png',mimeType:'image/png',buffer:picture});
  await locationEditor.getByRole('button',{name:'Guardar foto de perfil',exact:true}).click();await expect(locationEditor.getByRole('status')).toContainText('Foto guardada');
  const locImage=(await locationEditor.locator('.location-photo img').getAttribute('src'))!;
  await page.locator('.academy-switcher summary').click();

@@ -17,7 +17,7 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
     case "organization-name": result=await db.rpc("save_organization_name",{p_org:org,p_name:value("name")}); break;
     case "onboarding": result=await db.rpc("save_onboarding",{p_org:org,p_step:Number(value("step")),p_team:value("team_size")||null,p_students:value("student_range")||null,p_priorities:form.getAll("priorities").map(String)}); break;
     case "location": result=await db.rpc("save_location",{p_org:org,p_id:value("id"),p_name:value("name"),p_timezone:value("timezone")}); break;
-    case "student": result=await db.rpc("save_student",{p_org:org,p_location:value("location_id"),p_id:value("id"),p_name:value("name"),p_discipline:value("discipline"),p_grade:value("grade"),p_active:value("active")!=="false"}); break;
+    case "student": result=await db.rpc("save_student_details",{p_org:org,p_location:value("location_id"),p_id:value("id"),p_name:value("name"),p_discipline:value("discipline"),p_grade:value("grade"),p_active:value("active")!=="false",p_birth_date:value("birth_date")||null,p_identity:value("identity_number")}); break;
     case "session": result=await db.rpc("save_session",{p_org:org,p_location:value("location_id"),p_id:value("id"),p_title:value("title"),p_discipline:value("discipline"),p_local_start:value("starts_at"),p_duration:Number(value("duration_minutes")),p_status:value("status")||"scheduled"}); break;
     case "attendance": result=await db.rpc("record_attendance",{p_session:value("session_id"),p_student:value("student_id"),p_present:value("present")==="true"}); break;
     case "schedule": {
@@ -32,6 +32,10 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
   if(result.error) return {error:result.error.message.includes("location_limit")?tr(locale,"Has alcanzado el número de sedes de tu suscripción. Revisa tu suscripción en Configuración antes de añadir otra.","You have reached your subscription's location limit. Review your subscription in Settings before adding another.","Atingiu o limite de locais da sua subscrição. Reveja a subscrição em Definições antes de adicionar outro."):result.error.message.includes("trial_expired")?t.expired:result.error.message.includes("invalid_dst_time")?tr(locale,"Esa hora no existe por el cambio de hora en esta sede. Elige otra hora.","That local time does not exist because the clocks change at this location. Choose another time.","Essa hora não existe devido à mudança de hora neste local. Escolha outra hora."):result.error.code==="42501"?t.accessDenied:t.error};
   revalidatePath(`/${locale}/app`,"layout");
   revalidatePath(`/${locale}/onboarding`);
+  if(operation==="student"&&value("open")==="true"){
+    const {data}=await db.from("organizations").select("slug").eq("id",org).single();
+    if(data)redirect(`/${locale}/app/o/${data.slug}/students/${result.data}`);
+  }
   if(value("exit")==="true") {await db.auth.signOut();redirect(`/${locale}/login`);}
   if(operation==="organization"||(["location","organization-name"].includes(operation)&&value("onboarding")==="true"))redirect(`/${locale}/onboarding?step=2`);
   if(operation==="onboarding")redirect(Number(value("step"))===5?`/${locale}/app`:`/${locale}/onboarding?step=${Number(value("step"))===4?3:2}`);

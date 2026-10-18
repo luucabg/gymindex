@@ -24,3 +24,17 @@ Se ha utilizado la jerarquía de indicadores y enlaces de [Statistics Card 7](ht
 ## Criterios de verificación
 
 Las cifras deben coincidir con los registros y los informes, incluir todas las páginas y conservar RLS. Comprobar pagos parciales, devoluciones, disputas, cuotas de hoy y futuras, anulaciones y alumnos inactivos. En navegador, recorrer enlaces, cambiar sede, revisar ES/EN/PT, primer uso, permisos de profesor, foco, movimiento reducido y anchos de 320 y 390 px. Las capturas de pruebas solo contienen datos ficticios.
+
+## Ingresos, cinturones y movimientos
+
+La migración 64 entrega una única respuesta pequeña con seis meses naturales de ingresos, los diez movimientos más recientes y la distribución de niveles por deporte. Es una función invoker que conserva RLS. Un instructor recibe solo niveles, sin los datos económicos. El mes y los ingresos mantienen la definición de Informes; las devoluciones se restan en el mes en el que se registraron, incluso si el pago original era anterior. Puede existir un mes negativo.
+
+Las barras son botones nativos, con selección visible, importe y desglose de cuotas, material y devoluciones. La lista desplegable de cifras ofrece otra forma de consultar los seis meses. En pantallas estrechas el gráfico permite desplazamiento interior para mantener controles de al menos 44 px, sin ensanchar la página. No hay interacción exclusiva al pasar el ratón ni contadores que dificulten leer.
+
+El círculo presenta una disciplina cada vez. Se cuentan alumnos activos con inscripción activa en ese deporte. Cada persona puede estar en varios deportes; cada gráfico la cuenta una vez. Los grados o rayas no crean un segundo cinturón. Se conservan los nombres reales de nivel sin imponer equivalencias. Se muestran siete niveles y, si procede, un grupo de otros que conserva el total. Los colores solo ayudan a localizar: siempre hay etiqueta y cantidad.
+
+Los movimientos incluyen pagos y devoluciones de cuotas y material, con signo, concepto, alumno cuando corresponde, sede, medio y fecha. Cinco filas iniciales y ampliación a diez reducen el recorrido en móvil. El enlace abre la ficha y su cuota o Material. Ver pagos abre el listado existente. No se utilizan movimientos de Stripe SaaS como ingresos de alumnos.
+
+Referencias adicionales, consultadas en sus catálogos públicos sin recuperar código de pago: [Charts & KPI Cards](https://mcp.21st.dev/%40uvain/components/revenue-charts-kpi) y [gráficos de 21st.dev](https://mcp.21st.dev/community/components/s/chart). Se conservan CSS, React y Lucide existentes. La nueva dependencia PDF funciona exclusivamente en servidor; los gráficos no incorporan una biblioteca adicional.
+
+El detector de Impeccable no encontró antipatrones y produjo avisos de escala y paleta. Se mantiene la escala local documentada en esta pantalla, las superficies blancas y azules existentes y los tonos de cinturón con etiquetas explícitas. Las capturas de escritorio y móvil y los recorridos con teclado, toque y movimiento reducido completan esa comprobación; un detector sin errores no acredita por sí solo la experiencia.

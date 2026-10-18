@@ -1,5 +1,31 @@
 # Entrega y reanudación
 
+## 18/10/2026. Gráficos, fichas por deporte y documento de consentimiento
+
+Implementación local y verificación de publicación en curso. Conserva el resumen anterior y añade ingresos de seis meses, movimientos y niveles por disciplina con consultas invoker. La ficha admite varias inscripciones deportivas, grados, fecha del nivel y horas de clases confirmadas, sin estimar experiencia anterior. Datos personales en tabla separada con RLS; no se muestran a instructores. No se sustituyen ni se migran contratos de cobro.
+
+El documento se genera con los datos declarados de la sede y del alumno, se lee en un diálogo y se firma en presencia del responsable. Un PDF real se genera desde la versión vigente o la evidencia firmada. Se conserva el hash, testigo y fecha del servidor; no se acredita una firma cualificada. La firma no activa biometría ni certifica la licitud de su uso. Antes del motor real siguen pendientes los controles descritos en BIOMETRIC_CONSENT.md.
+
+Migraciones 63 y 64, compatibles con el código anterior. Backfill solo del nivel conocido, fechas desconocidas vacías. Exportación completa ampliada y nuevas tablas alcanzadas por el borrado del alumno en cascada, conservando los bloqueos de retención. La ficha personal no puede revertir una graduación guardada por otro usuario. Cambiar el nacimiento exige renovar un permiso firmado. Sin datos de estudiantes reales ni cargos externos.
+
+Verificado hasta aquí: 60 pruebas unitarias, 65 PostgreSQL, tipo, lint y build locales. Pruebas afectadas adicionales de historial completo, RLS, menores, exportación, eliminación y ediciones obsoletas aprobadas. Generación de PDF ES/EN/PT, acentos y nombres georgianos comprobada; PDF de tres páginas renderizado con Poppler y revisado visualmente. Detector Impeccable: cero antipatrones, avisos de escala y paleta documentados en OVERVIEW_DESIGN.md. Auditoría de dependencias de ejecución: cero vulnerabilidades notificadas. Las pruebas finales de navegador y los identificadores de despliegue se añadirán después de confirmarlos.
+
+Comandos reproducibles:
+
+- npm test
+- npm run test:db
+- npm run db:types
+- npm run typecheck
+- npm run lint
+- node scripts/local-v3.mjs build --payments-disabled
+- node scripts/local-v3.mjs test student-progress.spec.ts overview.spec.ts academy-view.spec.ts
+- node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.consent.config.ts
+
+Errores encontrados durante la verificación: una espera de prueba buscaba el texto íntegro de una etiqueta que contenía opciones o un textarea controlado. Se corrigió para usar el nombre accesible del control; no se relajaron las expectativas. En WebKit, cambiar las cookies de usuario con peticiones abiertas produjo errores de cancelación de red. La prueba de instructor utiliza ahora un contexto separado, conservando la comprobación de errores y de aislamiento. También se detectó que el selector de fotos podía recibir una selección antes de conectar sus eventos en un dispositivo lento. Se bloquea hasta estar listo, como los formularios existentes, y las pruebas esperan el control habilitado. Las pruebas se repitieron. Las primeras respuestas fallidas no se presentan como éxito.
+
+Publicación pendiente de completar. Copias y evidencia en .local/insights, fuera de Git. Staging ya tiene las migraciones y conserva sus registros previos. La migración de principal requiere la copia, la comprobación posterior y publicación autorizadas; no se restauran ni eliminan datos existentes. Puede volverse al despliegue anterior dejando las nuevas tablas, funciones y puentes compatibles.
+
+
 ## 18/10/2026. Resumen operativo de la academia
 
 Implementado un resumen con alumnos activos, cobros netos del mes, alumnos distintos con deuda vencida y asistencias de hoy. Los indicadores abren alumnos activos, informes del mes, cuotas vencidas y agenda, conservando la sede. Pasar lista es la acción principal. Próximas clases y accesos habituales preceden a las incidencias completas. El primer uso conserva pasos de configuración con estado explícito.

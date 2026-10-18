@@ -10,17 +10,22 @@ test('policy, witnessed signature, immutable copy, new version and withdrawal pe
  expect((await owner.db.rpc('save_student',{p_org:owner.org.id,p_location:owner.location,p_id:student,p_name:'Alumno sintético',p_discipline:'Judo',p_grade:'Blanco',p_active:true})).error).toBeNull();
  await login(page,owner,`${owner.base}/students/${student}`);
  const consent=page.getByRole('region',{name:'Permiso de reconocimiento facial'});
- await expect(consent).toContainText('Sin permiso firmado');await consent.getByRole('link',{name:'Preparar documento'}).click();
- await page.locator('#consent-policies summary').click();
- await page.getByLabel('Nombre legal del responsable',{exact:true}).fill('Responsable sintético');
+ await expect(consent).toContainText('Sin permiso firmado');await consent.getByRole('link',{name:'Configurar documento de esta sede'}).click();
+ await page.getByLabel('Persona o empresa responsable de los datos',{exact:true}).fill('Responsable sintético');
  await page.getByLabel('Dirección del responsable',{exact:true}).fill('Dirección sintética 10');
- await page.getByLabel('Correo para privacidad y retirada del permiso',{exact:true}).fill('privacy@example.test');
- await page.getByLabel('Condiciones revisadas para esta sede',{exact:true}).fill(terms);
- await page.getByLabel('Conservar el justificante firmado durante (meses)',{exact:true}).fill('12');
- await page.getByLabel('Confirmo que el responsable ha revisado',{exact:false}).check();
- await page.getByRole('button',{name:'Guardar condiciones revisadas',exact:true}).click();
+ await page.getByLabel('Correo para consultas de privacidad',{exact:true}).fill('privacy@example.test');
+ await page.getByLabel('Proveedor que reconocerá las caras',{exact:true}).fill('Proveedor ficticio para pruebas');
+ await page.getByLabel('Países o regiones donde se procesarán y guardarán los datos',{exact:true}).fill('Unión Europea, entorno ficticio');
+ await page.getByLabel('Cuándo se borrarán las referencias faciales',{exact:true}).fill('Retirada del permiso, condiciones sintéticas sin activación.');
+ await page.getByRole('button',{name:'Generar texto del documento',exact:true}).click();
+ await expect(page.getByRole('textbox',{name:'Documento para revisar',exact:true})).toHaveValue(/Proveedor ficticio para pruebas/);
+ await page.getByLabel('Meses de conservación del documento firmado',{exact:true}).fill('12');
+ await page.getByLabel('El responsable ha revisado el documento',{exact:false}).check();
+ await page.getByRole('button',{name:'Guardar documento revisado',exact:true}).click();
  await expect(page.locator('#consent-policies')).toContainText('versión 1');
- await page.goto(`${owner.base}/students/${student}`);await consent.getByText('Leer y firmar permiso',{exact:true}).click();
+ await page.goto(`${owner.base}/students/${student}`);await consent.getByRole('button',{name:'Leer documento',exact:true}).click();await expect(page.getByRole('button',{name:'Continuar a la firma'})).toBeDisabled();
+ await expect(page.locator('.consent-reader')).toHaveCSS('opacity','1');mkdirSync('.local/insights',{recursive:true});await page.screenshot({path:`.local/insights/reader-${info.project.name}.png`});
+ await page.locator('.consent-reader-end').scrollIntoViewIfNeeded();await page.getByRole('button',{name:'Continuar a la firma'}).click();
  await page.getByLabel('Documento de identidad: últimos 4 caracteres',{exact:true}).fill('123A');
  await page.getByLabel('Nombre del responsable que comprueba la identidad',{exact:true}).fill('Profesor sintético');
  await expect(page.getByLabel('He comprobado la identidad',{exact:false})).not.toBeChecked();
@@ -37,13 +42,14 @@ test('policy, witnessed signature, immutable copy, new version and withdrawal pe
  const saved=await owner.db.from('biometric_consents').select('*').eq('student_id',student).single();expect(saved.error).toBeNull();const record=saved.data!;
  expect(record.record_hash).toHaveLength(64);expect(record.signature.length).toBeLessThan(22000);expect(record.identity_last4).toBe('123A');
  await consent.getByRole('link',{name:/Ver documento/}).click();await expect(page.locator('.consent-document')).toContainText('Alumno sintético');
+ const pdf=await page.request.get(`/api/consent-document?record=${record.id}&download=1`);expect(pdf.status()).toBe(200);expect(pdf.headers()['content-type']).toContain('application/pdf');expect(pdf.headers()['cache-control']).toContain('no-store');expect((await pdf.body()).subarray(0,5).toString()).toBe('%PDF-');
  await expect(page.locator('.consent-signature')).toBeVisible();await expect(page.locator('.consent-document')).toContainText(record.record_hash);
  expect((await page.request.get(page.url())).headers()['cache-control']).toContain('no-store');
  await page.emulateMedia({media:'print'});await expect(page.locator('.app-sidebar')).toBeHidden();await expect(page.locator('.consent-print-actions')).toBeHidden();
  mkdirSync('.local/qa',{recursive:true});await page.screenshot({path:`.local/qa/consent-document-${info.project.name}.png`,fullPage:true});await page.emulateMedia({media:'screen'});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  const outsider=await academy(),other=await browser.newContext({baseURL:new URL(page.url()).origin});
- try{const otherPage=await other.newPage();await login(otherPage,outsider,outsider.base);await otherPage.goto(`${outsider.base}/consents/${record.id}`);await expect(otherPage.getByRole('heading',{name:'404',exact:true})).toBeVisible();await expect(otherPage.locator('.consent-document')).toHaveCount(0);expect((await outsider.db.from('biometric_consents').select('id').eq('id',record.id)).data).toEqual([]);}finally{await other.close();await outsider.db.auth.signOut();}
+ try{const otherPage=await other.newPage();await login(otherPage,outsider,outsider.base);await otherPage.goto(`${outsider.base}/consents/${record.id}`);await expect(otherPage.getByRole('heading',{name:'404',exact:true})).toBeVisible();await expect(otherPage.locator('.consent-document')).toHaveCount(0);expect((await otherPage.request.get(`/api/consent-document?record=${record.id}`)).status()).toBe(400);expect((await outsider.db.from('biometric_consents').select('id').eq('id',record.id)).data).toEqual([]);}finally{await other.close();await outsider.db.auth.signOut();}
  const second=await owner.db.rpc('publish_biometric_policy',{p_id:randomUUID(),p_location:owner.location,p_locale:'es',p_controller:'Otro responsable sintético',p_address:'Dirección sintética 10',p_email:'privacy@example.test',p_terms:terms+' Versión nueva.',p_months:6,p_reviewed:true});expect(second.error).toBeNull();
  await page.reload();await expect(page.locator('.consent-document')).toContainText('Responsable sintético');await expect(page.locator('.consent-document')).not.toContainText('Otro responsable');
  await page.goto(`${owner.base}/students/${student}`);await expect(consent).toContainText('Condiciones actualizadas');await consent.getByText('Retirar permiso',{exact:true}).click();
