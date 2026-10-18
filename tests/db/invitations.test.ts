@@ -10,7 +10,7 @@ test("PostgreSQL: invitation recipient, one-time use, revocation and scoped role
  await assert.rejects(db.query("select token_hash from public.organization_invitations"),/permission denied/);
  await assert.rejects(db.query("select payload from public.email_outbox"),/permission denied/);
  await db.exec("reset role");const token=(await db.query<{token:string}>("select payload->>'token' token from public.email_outbox where dedupe_key=$1",[id])).rows[0].token;
- await db.exec('set role service_role');const job=(await db.query<{id:string;attempts:number}>('select * from public.claim_email()')).rows[0];
+ await db.exec('set role service_role');const job=(await db.query<{id:string;attempts:number}>("select * from public.claim_email(p_provider=>'local')")).rows[0];
  assert.equal((await db.query<{valid:boolean}>('select * from public.email_job_context($1,$2)',[job.id,job.attempts])).rows[0].valid,true);
  await asUser(db,wrong);await assert.rejects(db.query("select public.accept_invitation($1)",[token]),/invitation_invalid/);
  await asUser(db,invitee);await db.query("select public.accept_invitation($1)",[token]);assert.equal((await db.query("select * from public.locations")).rows.length,1);
