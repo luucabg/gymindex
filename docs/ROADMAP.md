@@ -2,7 +2,7 @@
 
 ## Consentimiento por jurisdicción
 
-Implementados país explícito por sede e idioma independiente, base común RGPD y referencias ES/IE/DE, alemán para documento, firma y PDF, revisión de cambios de contexto y opción de texto local para otros países. Verificaciones locales y migración 67 completadas. Publicación en comprobación. No equivale a aprobación jurídica ni habilita biometría. Consultar CONSENT_JURISDICTIONS.md.
+Implementados país explícito por sede e idioma independiente, base común RGPD y referencias ES/IE/DE, alemán para documento, firma y PDF, revisión de cambios de contexto y opción de texto local para otros países. Verificaciones locales y migración 67 completadas. Publicado y comprobado en gymindex.app y staging.gymindex.app, con nueva firma alemana y copia anterior preservada en staging. No equivale a aprobación jurídica ni habilita biometría. Consultar CONSENT_JURISDICTIONS.md.
 
 ## Catálogo de niveles y consentimiento revisado
 
