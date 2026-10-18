@@ -27,7 +27,7 @@ Condiciones y privacidad en ES/EN/PT enlazadas desde registro, pie, Checkout y p
 - No se ha realizado un cargo real ni comprobado una transferencia bancaria.
 - Reembolsos y disputas SaaS se derivan a revisión operativa, sin resolución ni devolución automática.
 
-La publicación efectiva y su evidencia final figuran en HANDOFF_LATEST.md y PROJECT_STATUS.md.
+Código 7d2f9dd publicado en principal y staging, con migraciones 58 y 59. Contratación SaaS abierta en servidor y base principal. Comprobaciones HTTP, acceso privado, procesos, firma sintética y páginas legales aprobadas. La política de eliminación de academias de prueba permanece desactivada hasta comprobar la primera contratación real. Evidencia exacta en HANDOFF_LATEST.md y PROJECT_STATUS.md.
 
 ## Comprobaciones
 
@@ -45,4 +45,4 @@ Los comprobadores de Stripe solo consultan configuración. Los archivos de crede
 
 ## Paso humano pendiente
 
-Después de verificar el despliegue, acordar importe y pagador de la primera compra real. El titular introduce su tarjeta y completa la autenticación bancaria. Comprobar factura, aviso firmado, permisos, correo y posterior transferencia. Distinguir ese resultado de Sandbox.
+Acordar importe y pagador de la primera compra real. El titular introduce su tarjeta y completa la autenticación bancaria. Comprobar factura, aviso firmado, permisos, correo y posterior transferencia. Distinguir ese resultado de Sandbox.
