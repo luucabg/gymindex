@@ -15,8 +15,8 @@ El cuerpo del coral es segmentado y el del rojo liso. Las marcas se afinan un
 45 % respecto a la primera implementación, tras el segundo ajuste solicitado.
 Se conservan las posiciones reservadas y los márgenes de la franja. Se aplica
 también al listado compacto, al negro y a los cinturones superiores. El primer
-grado ocupa el extremo izquierdo de su franja y los siguientes avanzan hacia
-la derecha; el dibujo mantiene explícitamente este sentido en cualquier idioma.
+grado ocupa el extremo derecho de su franja y los siguientes avanzan hacia
+la izquierda; el dibujo mantiene explícitamente este sentido en cualquier idioma.
 La vista compacta utiliza el mismo criterio. El número acompaña siempre al dibujo,
 decorativo para lectores de pantalla. Infantiles y niveles propios conservan el
 sistema existente; Grappling no hereda estas franjas. La confirmación del 10.º
