@@ -43,7 +43,7 @@ export async function reconcileEvent(db:SupabaseClient<Database>,stripe:Stripe,p
   }
   const customer=objectId(sub.customer);if(!customer)throw new Error('missing_customer');
   await guard();done(await db.rpc('apply_subscription',{p_event:job.id,p_attempt:job.attempts,p_operation:op.data.id,p_account:job.account_id,p_platform:platform,p_subscription:sub.id,p_customer:customer,p_status:state,p_period_end:new Date(Math.min(...items.map(i=>i.current_period_end))*1000).toISOString(),p_seats:seats}));
-  if(job.account_id===platform&&(op.data.request as {checkout_version?:number}).checkout_version===2){
+  if(job.account_id===platform&&[2,3].includes((op.data.request as {checkout_version?:number}).checkout_version||0)){
    await guard();done(await db.rpc('apply_saas_cancellation',{p_event:job.id,p_attempt:job.attempts,p_subscription:sub.id,p_cancel:sub.cancel_at_period_end||!!sub.cancel_at}));
   }
   if(job.account_id!==platform){
