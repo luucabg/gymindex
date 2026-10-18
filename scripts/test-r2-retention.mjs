@@ -53,7 +53,11 @@ try{
  await db.exec('select public.advance_trial_retention()');
  assert.equal((await db.query('select state from public.trial_retention where organization_id=$1',[closing.org])).rows[0].state,'held');
  assert.deepEqual(await store.get(photo.final_key),bytes);record('missing final notice preserves both rows and R2 bytes');
- await db.query("update public.email_outbox set status='sent',sent_at=now()-interval '4 days' where organization_id=$1",[closing.org]);
+ const notice=(await db.query("select dedupe_key from public.email_outbox where organization_id=$1 and template='trial_notice'",[closing.org])).rows[0];
+ const mail=(await db.query("select * from public.claim_email(p_org=>$1,p_provider=>'local',p_message=>$2)",[closing.org,notice.dedupe_key])).rows[0];
+ await db.query("select public.finish_email($1,$2,true,'synthetic-r2-final-notice')",[mail.id,mail.attempts]);
+ assert.deepEqual((await db.query('select payload from public.email_outbox where id=$1',[mail.id])).rows[0].payload,{});
+ await db.query("update public.email_outbox set sent_at=now()-interval '4 days' where id=$1",[mail.id]);
  await db.exec('select public.advance_trial_retention()');
  assert.equal((await cleanupExpiredFiles(client,store)).processed,0);
  await db.query("update public.stored_objects set expires_at=now()-interval '2 minutes' where organization_id=$1",[closing.org]);

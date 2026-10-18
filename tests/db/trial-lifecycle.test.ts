@@ -61,8 +61,18 @@ test('Deletion waits for the final notice and storage, then removes only the eli
   const file=randomUUID();await db.query("insert into public.stored_objects(id,organization_id,location_id,uploaded_by,purpose,staging_key,expected_bytes,expires_at,status) values($1,$2,$3,$4,'logo','synthetic-file',100,now()+interval '30 days','ready')",[file,org,loc,owner.id]);
   await db.exec('select public.advance_trial_retention()');
   assert.equal((await db.query<{state:string}>('select state from public.trial_retention where organization_id=$1',[org])).rows[0].state,'held');
-  // Artificial delivery timestamps exercise the safety boundary, not external mail delivery.
-  await db.query("update public.email_outbox set status='sent',sent_at=now()-interval '4 days' where organization_id=$1",[org]);
+  const notice=(await db.query<{dedupe_key:string}>("select dedupe_key from public.email_outbox where organization_id=$1 and template='trial_notice'",[org])).rows[0];
+  const mail=(await db.query<{id:string;attempts:number}>("select * from public.claim_email(p_org=>$1,p_provider=>'local',p_message=>$2)",[org,notice.dedupe_key])).rows[0];
+  await db.query("select public.finish_email($1,$2,true,'synthetic-final-notice')",[mail.id,mail.attempts]);
+  assert.deepEqual((await db.query<{payload:object}>('select payload from public.email_outbox where id=$1',[mail.id])).rows[0].payload,{});
+  await db.exec('select public.advance_trial_retention()');
+  assert.equal((await db.query<{state:string}>('select state from public.trial_retention where organization_id=$1',[org])).rows[0].state,'held');
+  // Only the clock is artificial; the production mail completion/redaction function runs.
+  await db.query("update public.email_outbox set sent_at=now()-interval '4 days' where id=$1",[mail.id]);
+  await db.query("update public.trial_retention set delete_after=delete_after+interval '1 second' where organization_id=$1",[org]);
+  await db.exec('select public.advance_trial_retention()');
+  assert.equal((await db.query<{state:string}>('select state from public.trial_retention where organization_id=$1',[org])).rows[0].state,'held');
+  await db.query("update public.trial_retention set delete_after=delete_after-interval '1 second' where organization_id=$1",[org]);
   await db.exec('select public.advance_trial_retention();select public.purge_closed_trials()');
   assert.equal((await db.query<{state:string}>('select state from public.trial_retention where organization_id=$1',[org])).rows[0].state,'purging');
   assert.equal((await db.query('select id from public.organizations where id=$1',[org])).rows.length,1);
