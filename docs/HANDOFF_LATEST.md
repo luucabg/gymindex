@@ -1,5 +1,19 @@
 # Entrega y reanudación
 
+## Preparación para contratación Stripe real, 18 de octubre de 2026
+
+Solicitud: comprobar qué falta y preparar lo posible, sin activar pagos reales. Se inspeccionó la cuenta gymindex `acct_1URcU0L1q22tuLIq`: Stripe sigue mostrando la verificación del negocio. Se dejó el formulario independiente en España sin enviar identidad, banco ni datos fiscales y sin reutilizar Aimos. Captura sin esos datos en `.local/stripe-launch/business-verification.png`.
+
+Se añade `scripts/check-stripe-readiness.mjs`, de solo lectura, y `.env.stripe-live.example` vacía. Cuenta y entorno exactos antes de leer otros recursos, precios coherentes con el producto, marca, portal, webhook y comprobaciones adicionales del negocio para una futura auditoría live. No crea recursos, no cobra y no imprime secretos. Reporta explícitamente que solo comprueba configuración y no acredita el funcionamiento live de gymindex. No se ha modificado código de ejecución de pagos, ni aplicado migraciones, ni instalado credenciales nuevas.
+
+Verificado ahora: `node scripts/check-stripe-readiness.mjs --sandbox`, doce controles aprobados mediante API real de gymindex-dev. `--live` termina con configuration_file_missing sin peticiones. Cuatro pruebas nuevas con respuestas simuladas; `npm test`, 53 aprobadas; `npm run typecheck` y `npm run lint`, aprobados. No se repitieron compras, correo ni una transferencia bancaria. Las pruebas Sandbox de pagos anteriores siguen documentadas, sin atribuirlas a esta revisión.
+
+Lectura efectiva de Vercel: principal APP_ENV staging, pagos disabled y correo Resend limitado a dos destinatarios. Staging conserva stripe_sandbox y square_sandbox. Consulta agregada de la base principal: cero clientes y suscripciones SaaS Stripe, cero eventos y restricción provider_events_environment_check solo sandbox. Evidencia ignorada en `.local/stripe-launch/current-state.json`; helper de solo lectura `node .local/stripe-launch/current-state.mjs`.
+
+El bloqueo no es solo administrativo. Faltan un modo SaaS live con aislamiento en servidor y base, facturación fiscal, condiciones/contacto públicos y apertura comprobada del correo comercial. El Checkout actual no configura cálculo fiscal ni recogida explícita de identificación fiscal. La landing publica precios sin impuestos. No se ha elegido un tipo de IVA ni activado Stripe Tax. Antes de modificar parámetros de Checkout hay que versionarlos para conservar reintentos idempotentes de operaciones antiguas.
+
+El titular debe completar su verificación en Stripe con datos propios, definir con su asesor el tratamiento fiscal y aportar los datos comerciales publicables. Después, autorización explícita para instalar claves live y para una compra con importe acordado. STRIPE_LIVE_LAUNCH.md contiene el alcance, pasos técnicos y condiciones de aceptación. La política de borrado de pruebas en principal sigue desactivada hasta que contratar funcione. No se requiere habilitar Square ni biometría para la suscripción SaaS, pero la descripción comercial debe reflejar su disponibilidad real.
+
 
 ## Conservación y borrado en R2, 18 de octubre de 2026
 

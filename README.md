@@ -52,6 +52,7 @@ Abrir http://127.0.0.1:3000/es, http://127.0.0.1:3000/en o http://127.0.0.1:3000
 | `npm run lint` | Revisión estática. |
 | `npm run typecheck` | Generación de tipos de rutas y comprobación TypeScript. |
 | `npm test` | Precios, traducciones, redirecciones, dinero, correo, archivos y firmas. |
+| `node scripts/check-stripe-readiness.mjs --sandbox` | Auditoría de solo lectura de la configuración Stripe de staging. No acredita pagos reales. |
 | `npm run test:db` | Migraciones, permisos y transacciones en PostgreSQL/PGlite. |
 | `npm run test:private` | Pruebas privadas en Supabase dev, en escritorio y móvil. Requiere `E2E_PRIVATE_ENABLED=1` y CLI autenticada para el fixture de administración. |
 | `npm run test:e2e` | Recorridos de escritorio y móvil con Playwright. |
