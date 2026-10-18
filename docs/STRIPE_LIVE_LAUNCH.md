@@ -59,6 +59,8 @@ Sin ese archivo termina con `configuration_file_missing` y no hace peticiones. I
 
 Evidencia ignorada en `.local/stripe-launch`: `business-verification.png`, `current-state.json`, `unit.log`, `typecheck.log`, `lint.log`. El código público mantiene los bloqueos actuales y no hay migraciones nuevas. No se ha contratado un servicio ni cambiado facturación.
 
+Publicación: código `14228e2`, CI `39127954371` aprobada con 53 unitarias y 58 PostgreSQL, tipos, lint, compilación y exportación. gymindex.app y www en Ready `dpl_EHWJy1mYFtN4P7b2JyXGZnDXVDpm`. Comprobaciones posteriores HTTP y variables efectivas aprobadas, sin habilitar cobros. Detalle en HANDOFF_LATEST.md. Esta publicación distribuye la preparación, no una nueva modalidad de pago.
+
 ## Referencias directas
 
 - [Verificación del negocio y activación de Stripe](https://docs.stripe.com/get-started/account/set-up).

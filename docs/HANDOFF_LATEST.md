@@ -2,6 +2,8 @@
 
 ## Preparación para contratación Stripe real, 18 de octubre de 2026
 
+Publicación verificada: código 14228e28cb151b247dbf63ee14fef7bc48bf243f en main y codex/square-v4. CI 39127954371 aprobada: 53 unitarias, 58 PostgreSQL, tipos, lint, compilación y exportación. Vercel Ready dpl_EHWJy1mYFtN4P7b2JyXGZnDXVDpm con gymindex.app y www. ES/EN/PT HTTP 200, www 308, privado sin caché compartida, cron anónimo 401, pagador inválido 400 y trece scripts públicos sin coincidencias con las credenciales privadas comprobadas. Variables efectivas confirmadas tras publicar: principal disabled, staging solo Sandbox. No hay cambios funcionales de contratación ni migraciones en esta entrega. Staging conserva su despliegue anterior porque el cambio es una herramienta local y documentación.
+
 Solicitud: comprobar qué falta y preparar lo posible, sin activar pagos reales. Se inspeccionó la cuenta gymindex `acct_1URcU0L1q22tuLIq`: Stripe sigue mostrando la verificación del negocio. Se dejó el formulario independiente en España sin enviar identidad, banco ni datos fiscales y sin reutilizar Aimos. Captura sin esos datos en `.local/stripe-launch/business-verification.png`.
 
 Se añade `scripts/check-stripe-readiness.mjs`, de solo lectura, y `.env.stripe-live.example` vacía. Cuenta y entorno exactos antes de leer otros recursos, precios coherentes con el producto, marca, portal, webhook y comprobaciones adicionales del negocio para una futura auditoría live. No crea recursos, no cobra y no imprime secretos. Reporta explícitamente que solo comprueba configuración y no acredita el funcionamiento live de gymindex. No se ha modificado código de ejecución de pagos, ni aplicado migraciones, ni instalado credenciales nuevas.
