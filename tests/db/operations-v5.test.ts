@@ -69,6 +69,6 @@ test('V5: operation metrics are service-only, platform visibility requires MFA',
  const admin=await identity(db,'platform-v5@example.test');await db.query('insert into public.platform_roles(user_id) values($1)',[admin.id]);
  await asUser(db,admin);await assert.rejects(db.query('select public.platform_operations()'),/access_denied/);await assert.rejects(db.query("select public.record_operation('files',1,0)"),/permission denied/);
  await db.exec('reset role');await db.query("select public.record_operation('files',200,1,'tasks_failed')");await assert.rejects(db.query("select public.record_operation('files',1,0,'private email@example.test')"),/invalid_error_code/);
- await asUser(db,admin,'aal2');const rows=(await db.query<{v:Array<{task:string;processed:number}>}>('select public.platform_operations() v')).rows[0].v;assert.equal(rows.length,3);assert.equal(rows.find(r=>r.task==='files')?.processed,200);
+ await asUser(db,admin,'aal2');const rows=(await db.query<{v:Array<{task:string;processed:number}>}>('select public.platform_operations() v')).rows[0].v;assert.equal(rows.length,4);assert.ok(rows.some(r=>r.task==='recognition'));assert.equal(rows.find(r=>r.task==='files')?.processed,200);
  }finally{await db.close();}
 });

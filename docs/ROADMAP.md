@@ -1,5 +1,7 @@
 # Roadmap vigente
 
+18/10/2026. Fotos privadas de alumnos, alta en diálogo y lector del PDF exacto implementados y comprobados localmente. Migraciones 69 y 70 compatibles aplicadas con copia en ambos entornos. El reconocimiento real queda preparado para piloto aislado; AWS, medición de precisión y borrado externo siguen sin comprobar. No activar producción ni procesar fotos reales antes de completar FACIAL_PILOT.md. Publicación del código y comprobación externa en curso.
+
 18/10/2026. Documentos ampliados a Portugal, Brasil y Georgia, con pt-BR y ka, revisión de leyes locales y migración 68 compatible. Verificación local y copias de ambos entornos completas. Publicado y verificado en ambos dominios. Tres recorridos de lectura, firma y PDF nativos completados en staging, con evidencias anteriores conservadas. CI aprobada, registrada en HANDOFF_LATEST. La revisión jurídica y lingüística de cada sede y la validación del motor facial siguen pendientes.
 
 ## Consentimiento por jurisdicción

@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || '.next',
   devIndicators: false,
   poweredByHeader: false,
-  outputFileTracingIncludes: {'/api/consent-document':['./src/assets/fonts/*.ttf']},
+  outputFileTracingIncludes: {'/api/consent-document':['./src/assets/fonts/*.ttf'],'/api/pdf-worker':['./node_modules/pdfjs-dist/build/pdf.worker.min.mjs']},
   // Auth URLs can carry one-time credentials, including an encoded invitation in next.
   logging: { incomingRequests: { ignore: [/^\/(?:es|en|pt)\/(?:auth|invite|login|register|forgot-password|set-password)(?:\/|\?|$)/,/^\/api\/square\/oauth\//] } },
   async headers() {

@@ -1,3 +1,4 @@
+import {facialConfig} from '../src/modules/recognition/config.ts';
 import {businessDetails} from '../src/lib/business.mjs';
 import {pathToFileURL} from 'node:url';
 import {isPaymentStaging,stagingStripeReady,stagingSquareReady} from '../src/lib/payments/staging-policy.mjs';
@@ -19,7 +20,8 @@ export function deploymentErrors(env){
  if(env.MAIL_PROVIDER==='local')errors.push('Local mail delivery is unavailable on Vercel.');
  if(env.MAIL_PROVIDER==='resend'&&['RESEND_API_KEY','SUPABASE_SECRET_KEY','CRON_SECRET'].some(key=>!env[key]))errors.push('Transactional mail configuration is incomplete.');
  if(env.MAIL_PROVIDER==='resend'&&env.APP_ENV!=='production'&&!env.MAIL_ALLOWED_RECIPIENTS)errors.push('Non-production mail requires an explicit recipient allowlist.');
- if(env.PAYMENTS_PROVIDER!=='disabled'||env.FACIAL_RECOGNITION_ENABLED!=='false')errors.push('Legacy payments and facial recognition must stay disabled.');
+ if(env.PAYMENTS_PROVIDER!=='disabled')errors.push('Legacy payments must stay disabled.');
+ if(env.FACIAL_RECOGNITION_ENABLED!=='false'&&!(env.APP_ENV==='staging'&&facialConfig(env)))errors.push('Facial recognition requires an isolated staging pilot; production must stay disabled.');
  if(env.SAAS_PAYMENTS_PROVIDER==='stripe_live'&&env.SAAS_CHECKOUT_ENABLED==='true'&&!businessDetails(env))errors.push('Public merchant details and support are required before opening subscriptions.');
  const saas=env.SAAS_PAYMENTS_PROVIDER||'disabled',tuition=env.TUITION_PAYMENTS_PROVIDER||'disabled';
  if(saas!=='disabled'&&!stagingStripeReady(env)&&!liveStripeReady(env))errors.push('Stripe requires the approved SaaS production or isolated Sandbox installation.');

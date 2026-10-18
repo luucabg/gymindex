@@ -5,9 +5,9 @@ import { privateCopy,tr } from "@/content/private-app";
 
 export type FormState = { error?: string; success?: string };
 const subscribe = () => () => {};
-export function ActionForm({ action, children, label, locale, className = "", disabled = false,saveAndExit=false,pendingLabel }: {
+export function ActionForm({ action, children, label, locale, className = "", disabled = false,saveAndExit=false,pendingLabel,submitDisabled=false }: {
   action: (state: FormState, form: FormData) => Promise<FormState>;
-  children: React.ReactNode; label: string; locale: Locale; className?: string; disabled?: boolean;saveAndExit?:boolean;pendingLabel?:string;
+  children: React.ReactNode; label: string; locale: Locale; className?: string; disabled?: boolean;saveAndExit?:boolean;pendingLabel?:string;submitDisabled?:boolean;
 }) {
   const preserveValues = useRef(false);
   // Prevent early edits from being replaced when React attaches on a slow device.
@@ -27,7 +27,7 @@ export function ActionForm({ action, children, label, locale, className = "", di
   // React resets resolved form actions, including returned validation errors.
   return <form action={submit} aria-busy={pending} onReset={event=>{if(preserveValues.current)event.preventDefault();}} className={`app-form ${className}`}>
     <fieldset disabled={!ready || pending || disabled}>{children}
-      <button type="submit" className="button button-blue" disabled={pending || disabled}>{pending ? pendingLabel||privateCopy[locale].saving : label}</button>
+      <button type="submit" className="button button-blue" disabled={pending || disabled || submitDisabled}>{pending ? pendingLabel||privateCopy[locale].saving : label}</button>
       {saveAndExit&&<button type="submit" name="exit" value="true" className="button button-outline" disabled={pending||disabled}>{tr(locale,'Guardar y salir','Save and exit','Guardar e sair')}</button>}
     </fieldset>
     {!pending&&state.error && <p ref={feedback} tabIndex={-1} role="alert" className="form-message error">{state.error}</p>}

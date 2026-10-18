@@ -135,9 +135,9 @@
 .academy-switcher[open] summary>svg{transform:rotate(180deg)}
 .academy-switcher small{margin-top:3px;line-height:1.4}
 .academy-switcher .location-photo,.view-all-icon{width:34px;height:34px;flex-shrink:0;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:var(--blue-soft);color:var(--blue)}
-.academy-switcher>.academy-switcher-panel{top:calc(100% + 6px);width:280px;max-width:calc(100vw - 32px);right:auto;max-height:min(450px,65dvh);overflow:auto;overscroll-behavior:contain;padding:6px;z-index:40}
+.academy-switcher>.academy-switcher-panel{top:calc(100% + 6px);width:240px;max-width:calc(100vw - 32px);right:auto;max-height:min(450px,65dvh);overflow:auto;overscroll-behavior:contain;padding:6px;z-index:40}
 .app-sidebar .academy-switcher nav{display:flex;flex-direction:column;gap:3px;overflow:visible;margin:0;padding:0}
-.app-sidebar .academy-switcher-panel a{display:flex;align-items:center;gap:10px;min-height:52px;padding:9px;font-size:12px;white-space:normal;flex-shrink:1;border-radius:7px;color:var(--ink)}
+.app-sidebar .academy-switcher-panel a{display:flex;align-items:center;gap:10px;min-height:46px;padding:7px;font-size:12px;white-space:normal;flex-shrink:1;border-radius:7px;color:var(--ink)}
 .academy-switcher-panel a>span:nth-child(2){flex:1;overflow-wrap:anywhere;min-width:0}
 .academy-switcher-panel a>svg{flex-shrink:0;color:var(--blue)}
 .switcher-teams{margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
@@ -161,7 +161,7 @@
  .academy-switcher summary>span:nth-child(2){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  .academy-switcher summary small{display:none}
  .academy-switcher>.academy-switcher-panel{right:0;left:auto}
- .app-sidebar .academy-switcher-panel a{font-size:13px;min-height:54px}
+ .app-sidebar .academy-switcher-panel a{font-size:13px;min-height:48px}
  .app-topbar .team-identity{margin-right:auto}
  .team-name{font-size:12px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
  .app-sidebar .mobile-app-nav a .navigation-pending{margin:4px 0}

@@ -1,5 +1,17 @@
 # Estado vigente de gymindex
 
+## 18/10/2026. Fotos de alumnos, lector PDF y preparación facial
+
+Implementado: foto privada de cada alumno, comprimida a WebP de 256 por 256 y hasta 64 KiB, sin metadatos, con cámara o galería, sustitución y retirada. Visible en ficha, listado y clase. Añadir alumno abre un diálogo accesible, también desde enlaces de otras pantallas; en móvil ocupa la pantalla y conserva el borrador al cerrarlo. Selector de sede más compacto. Grappling ofrece nivel propio opcional, sin imponer el catálogo BJJ. BJJ mantiene sus cinturones y reglas.
+
+El lector abre el PDF exacto que se descarga, con texto ampliado accesible y firma después del final. Las ayudas explican que los cuatro caracteres incluyen la letra final y que el testigo es el entrenador o personal presente. El archivo aportado por el titular contiene literalmente una política antigua de prueba, no un PDF vacío. Se pide revisar los documentos antiguos sin país antes de nuevas firmas. No se alteran condiciones firmadas ni se inventan datos legales.
+
+Preparado, no activado: adaptador AWS Rekognition, referencias vinculadas a foto, alumno, sede y consentimiento vigente; revisión de caras desconocidas, confirmación manual y deduplicación; revocación y cola persistente de borrado, con recuperación de respuestas perdidas. Producción permanece bloqueada en código. No se ha creado ninguna colección, enviado imágenes a AWS ni medido precisión. El SDK se ha probado con transporte interceptado y la revisión usa candidatos sintéticos. Requisitos de cuenta, coste autorizado, región, uso de datos, piloto y privacidad en FACIAL_PILOT.md. El titular confirma adultos autorizados, pero todavía no ha indicado una sede piloto ni aportado archivos para la prueba.
+
+Migraciones 69 y 70 aplicadas en local, staging y principal. Copias privadas de esquema, datos y roles en .local/recognition-ready/publish. Quince tablas comparadas antes y después conservan sus valores existentes. Ninguna sede facial habilitada ni referencia externa creada. El programador facial de staging está preparado, sin instalar.
+
+Verificación local: 69 pruebas unitarias, 71 PostgreSQL, typecheck, lint y build. Veintitrés recorridos de navegador aprobados entre Chrome y WebKit móvil, con una prueba de cámara física no ejecutada. Incluyen fotos, rechazo de acceso ajeno, formulario, progreso por deporte, PDF completo, firma, retirada y asignación sintética. Playwright CLI confirma el diálogo a 390 px, foco, cierre con Escape y ausencia de desbordamiento. Se corrigieron esperas de refresco y selectores de pruebas; no se atribuyen esos fallos a la aplicación. La revisión detectó y corrigió la caducidad infinita al firmar enlaces temporales de R2. Prueba externa y publicación del código en curso.
+
 ## 18/10/2026. Portugal, Brasil y Georgia en documentos de consentimiento
 
 Implementación y verificación local terminadas. Se añaden PT, BR y GE a los países por sede, portugués de Brasil y georgiano al lector, firma y PDF, manteniendo ES/EN/PT/DE. Portugal usa RGPD, Lei 58/2019 y CNPD. Brasil sustituye fundamento y derechos por LGPD y ANPD. Georgia usa su ley de datos, consentimiento escrito, reglas de menores y State Audit Office vigente; advierte el requisito estricto de necesidad del artículo 9. La biometría sigue desactivada. Fuentes y límites en CONSENT_JURISDICTIONS.md. No es una validación jurídica de cada academia.

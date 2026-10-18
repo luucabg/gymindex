@@ -8,9 +8,9 @@ import type {Locale} from "@/content/public-site";
 import {preparePhoto} from "@/lib/storage/prepare-photo";
 import {CameraCapture} from "./camera-capture";
 const subscribe=()=>()=>{};
-export function FileUpload({locale,organizationId,locationId,sessionId,purpose}:{locale:Locale;organizationId:string;locationId?:string;sessionId?:string;purpose:"logo"|"team_logo"|"product"|"class_photo"}){
+export function FileUpload({locale,organizationId,locationId,sessionId,studentId,purpose}:{locale:Locale;organizationId:string;locationId?:string;sessionId?:string;studentId?:string;purpose:"logo"|"team_logo"|"product"|"class_photo"|"student_photo"}){
  const ready=useSyncExternalStore(subscribe,()=>true,()=>false);
- const profile=purpose==="logo"||purpose==="team_logo";
+ const profile=["logo","team_logo","student_photo"].includes(purpose);
  const [phase,setPhase]=useState<"idle"|"preparing"|"uploading"|"finalizing">("idle"),[message,setMessage]=useState(""),[failed,setFailed]=useState(false);
  const [file,setFile]=useState<File|null>(null),[preview,setPreview]=useState("");
  const [cameraOpen,setCameraOpen]=useState(false);
@@ -51,7 +51,7 @@ export function FileUpload({locale,organizationId,locationId,sessionId,purpose}:
   const timeout=window.setTimeout(()=>controller.current?.abort(),90000);
   try{
    if(!finalizeId.current){
-    const reservation=await fetch("/api/files/reserve",{method:"POST",signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({organization_id:organizationId,location_id:locationId,session_id:sessionId,purpose,size:file.size})});
+    const reservation=await fetch("/api/files/reserve",{method:"POST",signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({organization_id:organizationId,location_id:locationId,session_id:sessionId,student_id:studentId,purpose,size:file.size})});
     if(!reservation.ok)throw new Error("reserve");const {id:objectId,uploadUrl}=await reservation.json();
     const response=await fetch(uploadUrl,{method:"PUT",signal,headers:{"Content-Type":"application/octet-stream"},body:file});if(!response.ok)throw new Error("upload");
     // A lost finalization response must retry the same object, never duplicate it.
@@ -67,7 +67,7 @@ export function FileUpload({locale,organizationId,locationId,sessionId,purpose}:
  const progress=phase==="preparing"?tr(locale,"Preparando foto…","Preparing photo…","A preparar fotografia…"):phase==="finalizing"?tr(locale,"Guardando foto…","Saving photo…","A guardar fotografia…"):tr(locale,"Enviando foto…","Uploading photo…","A enviar fotografia…");
  return <form className={`app-form photo-upload ${profile?"profile-upload":""}`} aria-busy={busy} onSubmit={event=>{event.preventDefault();void upload();}}>
   <fieldset disabled={!ready||busy}><div className="photo-picker-actions">
-   {purpose==="class_photo"&&<button type="button" className="button button-blue" onClick={()=>setCameraOpen(true)}><Camera size={19}/>{tr(locale,"Usar cámara","Use camera","Usar câmara")}</button>}
+   {["class_photo","student_photo"].includes(purpose)&&<button type="button" className="button button-blue" onClick={()=>setCameraOpen(true)}><Camera size={19}/>{tr(locale,"Usar cámara","Use camera","Usar câmara")}</button>}
    <button type="button" className="button button-outline" onClick={()=>gallery.current?.click()}><ImagePlus size={19}/>{tr(locale,"Elegir de la galería","Choose from gallery","Escolher da galeria")}</button>
   </div>
   <input ref={gallery} type="file" name="file" hidden aria-label={tr(locale,"Imagen privada","Private image","Imagem privada")} accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={event=>void choose(event.currentTarget)}/>

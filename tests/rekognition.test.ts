@@ -1,0 +1,49 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import sharp from 'sharp';
+import type {RekognitionClient} from '@aws-sdk/client-rekognition';
+import type {STSClient} from '@aws-sdk/client-sts';
+import {facialConfig,type FacialConfig} from '../src/modules/recognition/config.ts';
+import {rekognition,normalizedBox} from '../src/modules/recognition/rekognition.ts';
+const config:FacialConfig={accountId:'123456789012',region:'eu-west-1',namespace:'gymindex-local',accessKeyId:'synthetic',secretAccessKey:'synthetic'};
+const collection='gymindex-local-'+randomUUID(),face=randomUUID(),student=randomUUID();
+const photo=()=>sharp({create:{width:256,height:256,channels:3,background:'#ddd'}}).webp().toBuffer();
+// These tests stub the SDK transport. They do not establish provider accuracy or external connectivity.
+const sdk=(send:(c:{constructor:{name:string};input:Record<string,unknown>})=>Promise<unknown>)=>({send}) as unknown as RekognitionClient;
+const identity=(account=config.accountId)=>({send:async()=>({Account:account})}) as unknown as STSClient;
+const refs=[{face,student,collection,region:config.region}];
+test('provider configuration fails closed outside the isolated approved environment',()=>{
+ const env={FACIAL_RECOGNITION_ENABLED:'true',FACIAL_PROVIDER:'rekognition',APP_ENV:'development',NEXT_PUBLIC_SUPABASE_URL:'http://127.0.0.1:54321',REKOGNITION_ACCOUNT_ID:config.accountId,REKOGNITION_REGION:config.region,REKOGNITION_ACCESS_KEY_ID:'synthetic',REKOGNITION_SECRET_ACCESS_KEY:'synthetic',REKOGNITION_DATA_USE_OPT_OUT_CONFIRMED:'true'};
+ assert.deepEqual(facialConfig(env),config);assert.equal(facialConfig({...env,APP_ENV:'production'}),null);assert.equal(facialConfig({...env,NEXT_PUBLIC_SUPABASE_URL:'https://wittvlzhyhxenabconnd.supabase.co'}),null);assert.equal(facialConfig({...env,REKOGNITION_DATA_USE_OPT_OUT_CONFIRMED:''}),null);assert.equal(facialConfig({...env,FACIAL_RECOGNITION_ENABLED:'false'}),null);
+});
+test('enrollment verifies context, converts WebP to JPEG and rejects a group portrait',async()=>{
+ let count=1;const commands:string[]=[];
+ const provider=rekognition(config,sdk(async c=>{commands.push(c.constructor.name);if(c.constructor.name==='DescribeCollectionCommand')return{CollectionARN:`arn:aws:rekognition:${config.region}:${config.accountId}:collection/${collection}`};if(c.constructor.name==='DetectFacesCommand'){const image=c.input.Image as {Bytes:Uint8Array};assert.equal((await sharp(image.Bytes).metadata()).format,'jpeg');return{FaceDetails:Array.from({length:count},()=>({}))};}return{FaceRecords:[{Face:{FaceId:face}}],FaceModelVersion:'test'};}),identity());
+ await provider.verify();assert.equal((await provider.enroll(await photo(),collection,randomUUID(),async()=>{})).face,face);count=2;
+ await assert.rejects(provider.enroll(await photo(),collection,randomUUID(),async()=>{}),/single_face_required/);assert.equal(commands.filter(n=>n==='IndexFacesCommand').length,1);
+ await assert.rejects(rekognition(config,sdk(async()=>({})),identity('000000000000')).verify(),/invalid_provider_context/);
+});
+test('each detected face is searched, unknowns remain unknown and duplicate suggestions are all cleared',async()=>{
+ let search=0,authorizations=0;
+ const provider=rekognition(config,sdk(async c=>{if(c.constructor.name==='DetectFacesCommand')return{FaceDetails:[0,.3,.6].map(Left=>({BoundingBox:{Left,Top:.1,Width:.2,Height:.3}}))};search++;return{FaceMatches:search===3?[]:[{Face:{FaceId:face},Similarity:99.5}],FaceModelVersion:'test'};}),identity());
+ const result=await provider.analyse(await photo(),99,async()=>{authorizations++;return refs;});assert.equal(search,3);assert.equal(authorizations,4);assert.deepEqual(result.candidates.map(c=>c.student_id),[null,null,null]);assert.equal(result.candidates[2].box.length,4);
+ assert.throws(()=>normalizedBox({Left:0,Top:0,Width:-1,Height:1}),/invalid_photo/);
+});
+test('revocation between face searches stops processing and deletion checks partial failures',async()=>{
+ let checks=0,calls=0;const provider=rekognition(config,sdk(async()=>{calls++;return{FaceDetails:[{BoundingBox:{Left:0,Top:0,Width:1,Height:1}}]};}),identity());
+ await assert.rejects(provider.analyse(await photo(),99,async()=>{if(++checks===2)throw Error('withdrawn');return refs;}),/withdrawn/);assert.equal(calls,1);
+ let deleted:unknown;const remover=rekognition(config,sdk(async c=>{if(c.constructor.name==='DescribeCollectionCommand')return{CollectionARN:`arn:aws:rekognition:${config.region}:${config.accountId}:collection/${collection}`};if(c.constructor.name==='ListFacesCommand')return{Faces:[{FaceId:face,ExternalImageId:'reference'}]};deleted=c.input.FaceIds;return{UnsuccessfulFaceDeletions:[{FaceId:face}]};}),identity());
+ await assert.rejects(remover.remove(collection,'reference',null),/deletion_incomplete/);assert.deepEqual(deleted,[face]);
+});
+
+test('a lost deletion acknowledgement is resolved only by verifying absence in the same collection',async()=>{
+ let present=false,verified=0;
+ const provider=rekognition(config,sdk(async c=>{
+  if(c.constructor.name==='DescribeCollectionCommand')return{CollectionARN:`arn:aws:rekognition:${config.region}:${config.accountId}:collection/${collection}`};
+  if(c.constructor.name==='DeleteFacesCommand')return{DeletedFaces:[],UnsuccessfulFaceDeletions:[{FaceId:face,Reasons:['FACE_NOT_FOUND']}]};
+  assert.equal(c.constructor.name,'ListFacesCommand');assert.deepEqual(c.input.FaceIds,[face]);verified++;return{Faces:present?[{FaceId:face}]:[]};
+ }),identity());
+ await provider.remove(collection,'reference',face);assert.equal(verified,1);present=true;
+ await assert.rejects(provider.remove(collection,'reference',face),/deletion_incomplete/);
+});

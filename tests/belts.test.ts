@@ -11,5 +11,6 @@ test('belt catalogue uses one identity across languages and explicit custom valu
  for(const key of ['white','blue','purple','brown'])assert.equal(beltPreset(key)?.max,4);
  assert.equal(beltPreset('black')?.max,6);assert.equal(beltPreset('red-black')?.min,7);assert.equal(beltPreset('red-white')?.min,8);assert.equal(beltPreset('red')?.min,9);
  assert.ok(isBjj('Jiu-jitsu brasileiro'));assert.ok(!isBjj('Japanese jiu-jitsu'));assert.equal(beltOptions('Judo').find(b=>b.key==='white')?.max,20);
+ assert.deepEqual(beltOptions('Grappling'),[]);assert.deepEqual(beltOptions('No-Gi'),[]);
  assert.equal(degreeText(1,'es'),'1 grado');assert.equal(degreeText(1,'pt'),'1 grau');
 });

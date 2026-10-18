@@ -1,0 +1,20 @@
+import {test,expect} from '@playwright/test';
+import {randomUUID} from 'node:crypto';
+import sharp from 'sharp';
+import {mkdirSync} from 'node:fs';
+import {academy,login,maintenance} from './fixtures';
+test('synthetic unknown face assignment requires an explicit decision and persists one attendance per student',async({page},info)=>{
+ const owner=await academy(),session=randomUUID(),ids=[randomUUID(),randomUUID()];
+ for(const [i,id] of ids.entries())expect((await owner.db.rpc('save_student',{p_org:owner.org.id,p_location:owner.location,p_id:id,p_name:`Synthetic ${i+1}`,p_discipline:'BJJ',p_grade:'White',p_active:true})).error).toBeNull();
+ expect((await owner.db.rpc('save_session',{p_org:owner.org.id,p_location:owner.location,p_id:session,p_title:'Synthetic class',p_discipline:'BJJ',p_local_start:'2026-10-18T18:00',p_duration:60,p_status:'scheduled'})).error).toBeNull();
+ maintenance(`insert into public.recognition_settings values('${owner.org.id}',true,'fixture',now())`);
+ for(const id of ids)expect((await owner.db.rpc('set_recognition_permission',{p_student:id,p_state:'granted',p_evidence:'Synthetic fixture permission'})).error).toBeNull();
+ await login(page,owner,`${owner.base}/classes/${session}`);
+ const photo=page.locator('#class-photos');await photo.getByLabel('Imagen privada',{exact:true}).setInputFiles({name:'synthetic.jpg',mimeType:'image/jpeg',buffer:await sharp({create:{width:1000,height:600,channels:3,background:'#abc'}}).jpeg().toBuffer()});await photo.getByRole('button',{name:'Subir imagen',exact:true}).click();await expect(photo.getByRole('status')).toContainText('Foto guardada');
+ const object=(await owner.db.from('stored_objects').select('id').eq('session_id',session).eq('status','ready').single()).data!;
+ const queued=await owner.db.rpc('queue_recognition',{p_object:object.id});expect(queued.error).toBeNull();expect((await owner.admin.rpc('claim_recognition',{p_provider:'fixture'})).error).toBeNull();expect((await owner.admin.rpc('finish_recognition',{p_job:queued.data,p_attempt:1,p_candidates:[{face_index:0,student_id:ids[0]},{face_index:1,student_id:null}]})).error).toBeNull();
+ maintenance(`update public.recognition_candidates set box='[0.1,0.1,0.2,0.3]' where job_id='${queued.data}' and face_index=0;update public.recognition_candidates set box='[0.6,0.1,0.2,0.3]' where job_id='${queued.data}' and face_index=1;`);
+ await page.goto(`${owner.base}/recognition?location=${owner.location}`);const save=page.getByRole('button',{name:'Confirmar y guardar asistencia',exact:true});await expect(save).toBeDisabled();const unknown=page.locator('.face-choice').nth(1);await expect(unknown).toContainText('¿Quién es?');await unknown.getByLabel('Buscar alumno',{exact:true}).fill('Synthetic 2');await expect(unknown.locator('select option')).toHaveCount(3);await unknown.getByRole('combobox',{name:'Asignar alumno',exact:true}).selectOption(ids[1]);await expect(save).toBeEnabled();
+ mkdirSync('.local/recognition-ready',{recursive:true});await page.locator('.face-review-list').scrollIntoViewIfNeeded();await page.screenshot({path:`.local/recognition-ready/review-${info.project.name}.png`});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await save.click();await expect(page.locator('.face-review-list')).toHaveCount(0);expect((await owner.db.from('attendance_records').select('student_id,method').eq('session_id',session)).data).toEqual(expect.arrayContaining(ids.map(student_id=>({student_id,method:'reviewed'}))));
+ await page.reload();const persisted=await owner.db.from('attendance_records').select('student_id',{count:'exact'}).eq('session_id',session);expect(persisted.error).toBeNull();expect(persisted.count).toBe(2);
+});

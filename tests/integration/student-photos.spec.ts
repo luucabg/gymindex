@@ -1,0 +1,22 @@
+import {test,expect} from '@playwright/test';
+import sharp from 'sharp';
+import {mkdirSync} from 'node:fs';
+import {academy,login,maintenance} from './fixtures';
+test('student modal, Grappling choice and private optimized profile photo work on touch screens',async({page,browser},info)=>{
+ const owner=await academy(),errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ maintenance(`update public.organizations set disciplines=array['BJJ','Judo','Grappling'] where id='${owner.org.id}'`);
+ await login(page,owner,`${owner.base}/students`);await expect(page.locator('#new')).not.toBeVisible();await page.getByRole('button',{name:'Añadir alumno',exact:true}).first().click();
+ const modal=page.getByRole('dialog',{name:'Añadir alumno',exact:true});await expect(modal).toBeVisible();await expect(modal.getByLabel('Nombre y apellidos',{exact:true})).toBeFocused();
+ await modal.getByLabel('Nombre y apellidos',{exact:true}).fill('Alumno Sintético Fotos');await page.keyboard.press('Escape');await expect(modal).not.toBeVisible();await page.goto(`${owner.base}/students#new`);await expect(modal).toBeVisible();await expect(modal.getByLabel('Nombre y apellidos',{exact:true})).toHaveValue('Alumno Sintético Fotos');
+ await modal.getByRole('combobox',{name:'Primer deporte',exact:true}).selectOption('Grappling');const belt=modal.getByRole('combobox',{name:'Cinturón o nivel, si lo conoces',exact:true});await expect(belt.locator('option')).toHaveCount(2);await expect(modal).toContainText('nivel propio de tu academia');await modal.getByRole('combobox',{name:'Primer deporte',exact:true}).selectOption('BJJ');await belt.selectOption('white');
+ mkdirSync('.local/recognition-ready',{recursive:true});await page.screenshot({path:`.local/recognition-ready/create-${info.project.name}.png`});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await modal.getByRole('button',{name:'Guardar y abrir ficha'}).click();await expect(page.getByRole('heading',{name:'Alumno Sintético Fotos',exact:true})).toBeVisible();
+ const editor=page.getByRole('region',{name:'Foto del alumno',exact:true});await editor.getByText('Añadir una foto',{exact:true}).click();
+ const upload=async(color:string)=>{const previous=await editor.locator('.student-initials img').count()?await editor.locator('.student-initials img').getAttribute('src'):null;await editor.getByLabel('Imagen privada',{exact:true}).setInputFiles({name:'synthetic.jpg',mimeType:'image/jpeg',buffer:await sharp({create:{width:2400,height:1800,channels:3,background:color}}).jpeg().withMetadata().toBuffer()});await editor.getByRole('button',{name:'Guardar foto de perfil',exact:true}).click();await expect(editor.getByRole('status')).toContainText('Foto guardada');await expect(editor.locator('.student-initials img')).toBeVisible();if(previous)await expect(editor.locator('.student-initials img')).not.toHaveAttribute('src',previous);return (await editor.locator('.student-initials img').getAttribute('src'))!;};
+ const first=await upload('#426b72'),response=await page.request.get(first);expect(response.status()).toBe(200);expect(response.headers()['cache-control']).toContain('no-store');const bytes=await response.body(),meta=await sharp(bytes).metadata();expect(bytes.length).toBeLessThanOrEqual(65536);expect(meta.width).toBe(256);expect(meta.exif).toBeUndefined();
+ await page.reload();await expect(editor.locator('.student-initials img')).toHaveAttribute('src',first);await editor.getByText('Cambiar o quitar foto',{exact:true}).click();
+ const second=await upload('#62548b');expect(second).not.toBe(first);expect((await page.request.get(first)).status()).toBe(400);
+ const other=await browser.newContext({baseURL:'http://127.0.0.1:3001'});try{expect((await other.request.get(second)).status()).toBe(401);const outsider=await academy();await login(await other.newPage(),outsider,outsider.base);expect((await other.request.get(second)).status()).toBe(400);}finally{await other.close();}
+ await editor.getByRole('button',{name:'Quitar foto',exact:true}).click();await expect(editor.locator('.student-initials img')).toHaveCount(0);expect((await page.request.get(second)).status()).toBe(400);
+ expect((await owner.db.from('recognition_permissions').select('student_id').eq('organization_id',owner.org.id)).data).toEqual([]);expect((await page.request.post('/api/recognition',{headers:{origin:'http://127.0.0.1:3001'},data:{kind:'enroll',id:'00000000-0000-4000-8000-000000000000'}})).status()).toBe(503);expect(errors).toEqual([]);
+});

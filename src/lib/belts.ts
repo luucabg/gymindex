@@ -28,5 +28,6 @@ export const isBjj=(discipline:string)=>['bjj','jiu-jitsu','jiujitsu','brazilian
 export function beltPreset(grade:string){const key=normalizeBelt(grade);return bjjBelts.find(b=>b.aliases.some(alias=>normalizeBelt(alias)===key));}
 export function beltName(grade:string,locale:Locale){return beltPreset(grade)?.[locale]||grade;}
 export function beltPaint(grade:string,custom?:string|null){return beltPreset(grade)?.color||(/^#[0-9a-f]{6}$/i.test(custom||'')?custom!:'#98a3b5');}
-export function beltOptions(discipline:string){return isBjj(discipline)?bjjBelts:bjjBelts.filter(b=>!b.accent&&b.group!=='senior').map(b=>({...b,min:0,max:20,group:'general' as const}));}
+export const isGrappling=(discipline:string)=>['grappling','no-gi','nogi','grappling-no-gi'].includes(normalizeBelt(discipline));
+export function beltOptions(discipline:string){return isGrappling(discipline)?[]:isBjj(discipline)?bjjBelts:bjjBelts.filter(b=>!b.accent&&b.group!=='senior').map(b=>({...b,min:0,max:20,group:'general' as const}));}
 export function degreeText(degrees:number,locale:Locale){return locale==='es'?`${degrees} ${degrees===1?'grado':'grados'}`:locale==='pt'?`${degrees} ${degrees===1?'grau':'graus'}`:`${degrees} ${degrees===1?'degree':'degrees'}`;}

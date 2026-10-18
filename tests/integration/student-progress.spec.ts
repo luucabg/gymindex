@@ -5,6 +5,7 @@ import {academy,identity,login,maintenance} from './fixtures';
 
 test('create a complete pupil profile, add another sport, promote and keep totals and private identity scoped',async({page,browser},info)=>{
  const owner=await academy(),errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await login(page,owner,`${owner.base}/students`);
+ await page.getByRole('button',{name:'Añadir alumno',exact:true}).first().click();
  const form=page.locator('#new form');await form.getByLabel('Nombre y apellidos',{exact:true}).fill('Alumno Multideporte');await form.getByRole('combobox',{name:'Cinturón o nivel, si lo conoces',exact:true}).selectOption('white');await form.getByLabel('Fecha de nacimiento',{exact:true}).fill('2000-01-01');await form.getByLabel('DNI, NIE o pasaporte (opcional)',{exact:true}).fill('SYN123A');
  await form.getByRole('button',{name:'Guardar y abrir ficha'}).click();await expect(page.getByRole('heading',{name:'Alumno Multideporte',exact:true})).toBeVisible();
  const student=(await owner.db.from('students').select('id').eq('organization_id',owner.org.id).eq('name','Alumno Multideporte').single()).data!.id;
@@ -42,6 +43,7 @@ test('income charts, distinct sport belts and latest movements support touch, lo
 
 test('custom colour persists and BJJ senior grades constrain the form in all supported locales',async({page},info)=>{
  const owner=await academy();await login(page,owner,`${owner.base}/students`);
+ await page.getByRole('button',{name:'Añadir alumno',exact:true}).first().click();
  const form=page.locator('#new form');await form.getByLabel('Nombre y apellidos',{exact:true}).fill('Alumno Cinturón Personalizado');await form.getByRole('combobox',{name:'Cinturón o nivel, si lo conoces',exact:true}).selectOption('custom');await form.getByLabel('Nombre del cinturón o nivel',{exact:true}).fill('Nivel turquesa');await form.getByLabel('Color del cinturón',{exact:true}).fill('#16a3a3');await form.getByRole('button',{name:'Guardar y abrir ficha',exact:true}).click();
  const card=page.locator('.sport-progress').first();await expect(card.locator('.student-belt')).toContainText('Nivel turquesa');await expect(card.locator('.student-belt .belt-ribbon')).toHaveCSS('--belt-color','#16a3a3');await page.reload();await expect(card.locator('.student-belt .belt-ribbon')).toHaveCSS('--belt-color','#16a3a3');
  await card.getByText('Actualizar cinturón o grado',{exact:true}).click();const belt=card.getByRole('combobox',{name:'Cinturón o nivel',exact:true}),degrees=card.getByLabel('Grados o rayas',{exact:true});
