@@ -17,6 +17,7 @@ test('student modal, Grappling choice and private optimized profile photo work o
  await page.reload();await expect(editor.locator('.student-initials img')).toHaveAttribute('src',first);await editor.getByText('Cambiar o quitar foto',{exact:true}).click();
  const second=await upload('#62548b');expect(second).not.toBe(first);expect((await page.request.get(first)).status()).toBe(400);
  const other=await browser.newContext({baseURL:'http://127.0.0.1:3001'});try{expect((await other.request.get(second)).status()).toBe(401);const outsider=await academy();await login(await other.newPage(),outsider,outsider.base);expect((await other.request.get(second)).status()).toBe(400);}finally{await other.close();}
+ maintenance(`update public.saas_accounts set trial_ends_at=now()-interval '1 hour' where organization_id='${owner.org.id}'`);await page.reload();await editor.getByText('Cambiar o quitar foto',{exact:true}).click();await expect(editor.getByLabel('Imagen privada',{exact:true})).toHaveCount(0);
  await editor.getByRole('button',{name:'Quitar foto',exact:true}).click();await expect(editor.locator('.student-initials img')).toHaveCount(0);expect((await page.request.get(second)).status()).toBe(400);
  expect((await owner.db.from('recognition_permissions').select('student_id').eq('organization_id',owner.org.id)).data).toEqual([]);expect((await page.request.post('/api/recognition',{headers:{origin:'http://127.0.0.1:3001'},data:{kind:'enroll',id:'00000000-0000-4000-8000-000000000000'}})).status()).toBe(503);expect(errors).toEqual([]);
 });

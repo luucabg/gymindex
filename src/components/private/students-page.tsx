@@ -1,3 +1,4 @@
+import {storageConfigured} from '@/lib/storage/runtime';
 import {Belt} from './belt';
 import {BeltFields} from './belt-fields';
 import {beltName,degreeText} from '@/lib/belts';
@@ -77,7 +78,7 @@ export async function Students(props:PageProps){
    {(page>0||(response.count??0)>(page+1)*25)&&<nav className="pagination" aria-label={tr(locale,'Páginas de alumnos','Student pages','Páginas de alunos')}>{page>0&&<Link href={`${filters({})}&page=${page-1}`}>{t.back}</Link>}{(response.count??0)>(page+1)*25&&<Link href={`${filters({})}&page=${page+1}`}>{t.next}</Link>}</nav>}
   </>}
   {student&&<>
-   <StudentPhotoEditor locale={locale} org={org.id} location={student.location_id} student={student.id} photo={student.photo_id} name={student.name} editable={editable}/>
+   <StudentPhotoEditor locale={locale} org={org.id} location={student.location_id} student={student.id} photo={student.photo_id} name={student.name} editable={member.role!=='instructor'} uploadEnabled={editable&&storageConfigured()}/>
    <nav className="student-profile-nav" aria-label={tr(locale,'Ficha del alumno','Student profile','Ficha do aluno')}><a href="#progress"><BookOpen size={16} aria-hidden/>{tr(locale,'Progreso','Progress','Progresso')}</a>{member.role!=='instructor'&&<><a href="#billing">{tr(locale,'Cuota','Membership','Quota')}</a><a href="#facial-consent"><FileCheck2 size={16} aria-hidden/>{tr(locale,'Permiso facial','Facial consent','Consentimento facial')}</a><a href="#new">{tr(locale,'Datos personales','Personal details','Dados pessoais')}</a></>}</nav>
    <section id="progress" className="student-progress"><div className="section-toolbar"><h2>{tr(locale,'Su progreso, por deporte','Progress in each discipline','O progresso em cada modalidade')}</h2>{editable&&unused.length>0&&<Link href="#add-discipline"><Plus size={16} aria-hidden/>{tr(locale,'Añadir deporte','Add discipline','Adicionar modalidade')}</Link>}</div>
     <p className="field-hint">{tr(locale,'Clases registradas en gymindex. Las horas corresponden a la duración de las clases a las que asistió; no incluyen ausencias ni clases canceladas.','Classes recorded in gymindex. Hours reflect the duration of attended classes and exclude absences and cancelled classes.','Aulas registadas no gymindex. As horas correspondem à duração das aulas frequentadas; não incluem faltas nem aulas canceladas.')}</p>
