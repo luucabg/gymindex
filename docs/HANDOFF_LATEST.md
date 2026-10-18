@@ -2,7 +2,7 @@
 
 ## Revisión del registro público y contratación normal, 18/10/2026
 
-El titular ha creado una cuenta nueva mediante el formulario público de gymindex.app, recibido y confirmado el correo y llegado a Tu equipo desde otro navegador. La consulta independiente de Auth confirma el usuario verificado. El alta pública y el proveedor de correo están habilitados; se exige confirmación. La configuración SMTP alojada no presenta diferencias con la prevista. En producción, el correo comercial permite destinatarios normales aunque conserve la lista utilizada por staging; los destinatarios .test siguen excluidos.
+El titular ha creado una cuenta nueva mediante el formulario público de gymindex.app, recibido y confirmado el correo y completado equipo y sede desde otro navegador. Auth confirma el usuario verificado; la base confirma onboarding terminado, una sede, siete días exactos de prueba y ninguna suscripción. Sus capturas muestran el plan de 49 EUR y el fin de prueba el 25 de octubre. El alta pública y el proveedor de correo están habilitados; se exige confirmación. La configuración SMTP alojada no presenta diferencias con la prevista. En producción, el correo comercial permite destinatarios normales aunque conserve la lista utilizada por staging; los destinatarios .test siguen excluidos.
 
 Se incorpora tests/integration/registration.spec.ts: enlace de prueba de la landing, formulario real, correo entregado a Mailpit, enlace que no se consume al abrir o recargar, confirmación desde otro contexto de navegador, equipo y sede, siete días de prueba sin cliente ni suscripción Stripe y persistencia al recargar. ES/EN/PT en Chrome de escritorio y WebKit móvil. La primera ejecución detectó que Supabase local usaba su plantilla predeterminada y no admitía el puerto 3001. Se corrigió supabase/config.toml para usar la plantilla de confirmación versionada y admitir ambos puertos locales. Se reinició la pila conservando sus datos. La configuración de Auth publicada ya era correcta y no se modificó.
 
@@ -21,7 +21,7 @@ Comprobaciones ejecutadas:
 
 No se hizo un cargo positivo real. Sigue pendiente comprobar el primer pago bancario cuando se produzca con autorización, revisar la apertura de la política de conservación solo para nuevas pruebas y configurar salida manual de soporte si se quiere responder con soporte@gymindex.app. El reconocimiento facial y los cobros reales a alumnos siguen fuera de la oferta operativa. Los teléfonos físicos y la recuperación completa de servicios externos conservan sus pendientes de PROJECT_STATUS.
 
-Publicación de esta revisión: pendiente de registrar el identificador verificado al completar el despliegue.
+Publicado ac1f484e5449a745d3f58fb62d5caa17816b9116. Principal Ready dpl_4wRrE7PqEzNcHJo1K37twYRyLNRH y staging Ready dpl_5aeCLG7nKoGRw66j17eqejzBonMj, con sus dominios comprobados. Los seis formularios de registro ES/EN/PT responden 200 después de publicar; esto acredita disponibilidad de las páginas, no apertura de altas en staging. No se modificó la base alojada ni sus políticas. CI 39142757207 aprobada: 59 pruebas unitarias, 60 PostgreSQL, tipos generados sin diferencias, typecheck, lint, build y exportación de revisión.
 
 ## Contratación bonificada al 100 %, 18/10/2026
 
