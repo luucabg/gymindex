@@ -4,7 +4,7 @@ El estado comprobado por entorno está exclusivamente en PROJECT_STATUS.md. El h
 
 ## Contratación SaaS real
 
-Contratación SaaS real publicada y habilitada, con aislamiento de cuenta y entorno, precios totales y soporte confirmado. Dos recorridos de Checkout externos Sandbox y cuatro entregas de correo comprobados. Primera compra real y transferencia pendientes de autorización y verificación. Square y cuotas de alumnos siguen en Sandbox. Evidencia exacta en PROJECT_STATUS.
+Contratación SaaS real publicada y habilitada, con aislamiento de cuenta y entorno, precios totales y soporte confirmado. Checkout bonificado al 100 % completado por el titular en producción, sin tarjeta ni cargo, además de los recorridos externos Sandbox. No acredita un cobro bancario ni una transferencia; no se exige una autocompra de 49 EUR. Square y cuotas de alumnos siguen en Sandbox. Evidencia exacta en PROJECT_STATUS.
 
 ## Prueba sin tarjeta y conservación
 
@@ -20,8 +20,8 @@ Importación CSV de fichas publicada en 25a3578, con revisión, errores y repeti
 
 ## Hitos comerciales separados
 
-Stripe SaaS live implementado y publicado. El titular completó la cuenta y autorizó credenciales y datos comerciales. Sin Stripe Tax; obligaciones y facturas gestionadas por el titular. Falta acordar y ejecutar una primera compra real, comprobar sus avisos y transferencia. Mantener Square y Stripe deportivo desactivados en principal. Procedimiento en STRIPE_LIVE_LAUNCH.md.
+Stripe SaaS live implementado y publicado. El titular completó la cuenta y autorizó credenciales, datos comerciales y la contratación privada de cero euros. Sin Stripe Tax; obligaciones y facturas gestionadas por el titular. Conservar la comprobación operativa de la primera operación bancaria cuando exista, sin exigir un cargo de prueba al titular. Mantener Square y Stripe deportivo desactivados en principal. Procedimiento en STRIPE_LIVE_LAUNCH.md.
 
-Staging de pagos accesible con DNS normal. Stripe mensual/anual y Square España e Irlanda comprobados, con webhooks y conciliación automática. Incidencias de pruebas antiguas resueltas con auditoría. Cuota pagada, código entregado, cambio de tarjeta y baja sin perder cobertura verificados en un recorrido alojado; una suscripción y un pago. También comprobados el retorno automático normal de Stripe, la renovación de las dos conexiones, devoluciones parcial y total y disputas abiertas, aceptadas como pérdida y ganadas. El resultado favorable recupera cobertura y cierra el aviso. La espera de confirmación Stripe se ajustó al ciclo alojado y tiene regresión local. Estado y comandos en PAYMENT_STAGING.md. Principal y staging tienen 59 migraciones. Para cuotas deportivas reales faltan autorización, vendedores correctos y prueba de compra acordada. Mantener la separación entre suscripción gymindex y cuotas deportivas.
+Staging de pagos accesible con DNS normal. Stripe mensual/anual y Square España e Irlanda comprobados, con webhooks y conciliación automática. Incidencias de pruebas antiguas resueltas con auditoría. Cuota pagada, código entregado, cambio de tarjeta y baja sin perder cobertura verificados en un recorrido alojado; una suscripción y un pago. También comprobados el retorno automático normal de Stripe, la renovación de las dos conexiones, devoluciones parcial y total y disputas abiertas, aceptadas como pérdida y ganadas. El resultado favorable recupera cobertura y cierra el aviso. La espera de confirmación Stripe se ajustó al ciclo alojado y tiene regresión local. Estado y comandos en PAYMENT_STAGING.md. Principal y staging tienen 60 migraciones. Para cuotas deportivas reales faltan autorización, vendedores correctos y prueba de compra acordada. Mantener la separación entre suscripción gymindex y cuotas deportivas.
 
 Biometría: proveedor real, revisión de políticas y documentos y piloto supervisado. La firma de consentimiento no activa por sí sola el motor. Conservar alternativa manual y retirada.
