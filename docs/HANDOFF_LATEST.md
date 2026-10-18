@@ -1,5 +1,13 @@
 # Entrega y reanudación
 
+## Prueba sin tarjeta y conservación, 18 de octubre de 2026, en verificación
+
+Implementados siete días de prueba desde la creación del equipo, catorce días posteriores de consulta y exportación para nuevas altas inscritas en la política, avisos deduplicados, retención protegida y Checkout que conserva el fin original mediante ancla de facturación sin prorrateo. No se alteran precios ni suscripciones existentes. Detalle y comandos reproducibles en TRIAL_LIFECYCLE.md.
+
+Verificado localmente: 49 unitarias, 56 PostgreSQL/PGlite, cuatro integraciones con Auth y base locales, CSV/JSON en móvil, error de red y recuperación, tipos, lint y compilación. Stripe y tiempos de esas pruebas son artificiales. El borrado se probó con fixtures y confirmación de archivos simulada. Migración 56 aplicada a staging con copia previa y comparación de siete tablas de negocio sin cambios. Principal pendiente de migración/publicación; la política permanecerá desactivada allí mientras no pueda contratarse.
+
+Stripe Sandbox: dos Checkout reales preparados, mensual con 24 horas restantes y anual con siete días. Ambos 0 EUR al abrir y reintento con la misma sesión. Falta completar ambos, comprobar conciliación alojada, avanzar el reloj de pruebas y verificar primera factura. Un primer diagnóstico esperaba `no_payment_required` en una sesión abierta; Stripe devuelve `unpaid` antes de completarla. No se ha presentado ese estado abierto como un pago fallido ni como una contratación completada. Pendiente un aviso real al correo autorizado.
+
 ## Staging: reembolsos, disputas, renovación y retorno Stripe, 18 de octubre de 2026
 
 Código 949fb2d150cbadce42efbe8b42a66d60fde18e19. CI 39082985125 aprobada sobre esa revisión: 46 unitarias, 52 PostgreSQL/PGlite, tipos generados, TypeScript, lint, compilación y exportación. Staging Ready dpl_3F95QaePBNdiFi2x7PPS9snruJCr. gymindex.app y www Ready dpl_91SKYrB3PtZuXjHyZJZAvLDTDvp9, mismo código. No se añadió ninguna migración: staging conserva 55 y principal 54.

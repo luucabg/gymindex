@@ -18,11 +18,15 @@ export async function reconcileEvent(db:SupabaseClient<Database>,stripe:Stripe,p
   const op=await db.from('billing_operations').select('*').eq('id',sub.metadata.gymindex_operation).single();
   if(op.error||!op.data)throw new Error('unmapped_operation');
   const invoice=typeof sub.latest_invoice==='object'?sub.latest_invoice:null;
-  const state=subscriptionStatus(sub.status,invoice?.status==='paid'||job.account_id===platform&&!!sub.pending_update&&sub.status==='active');
+  let state=subscriptionStatus(sub.status,invoice?.status==='paid'||job.account_id===platform&&!!sub.pending_update&&sub.status==='active');
   const items=sub.items.data;if(!items.length||items.length>2||sub.items.has_more)throw new Error('invalid_subscription_items');
   let seats=1;
   if(job.account_id===platform){
-   const request=op.data.request as {interval:'month'|'year';seats:number};const prices=await saasPrices(stripe,request.interval);
+   const request=op.data.request as {interval:'month'|'year';seats:number;free_until?:number};const prices=await saasPrices(stripe,request.interval);
+   if(request.free_until&&request.free_until>Date.now()/1000&&sub.status==='active'&&items.every(i=>i.current_period_start<request.free_until!)){
+    if(sub.billing_cycle_anchor!==request.free_until||(invoice&&(invoice.amount_due!==0||invoice.status!=='paid')))throw new Error('invalid_trial_invoice');
+    state='trialing';
+   }
    const base=items.find(i=>i.price.id===prices.base),extra=items.find(i=>i.price.id===prices.additional);
    if(base?.quantity!==1||items.some(i=>![prices.base,prices.additional].includes(i.price.id)))throw new Error('invalid_subscription_price');
    seats=1+(extra?.quantity||0);if(!Number.isInteger(seats)||seats<1||seats>10)throw new Error('invalid_subscription_quantity');

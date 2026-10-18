@@ -3,12 +3,13 @@ import type {SupabaseClient} from '@supabase/supabase-js';
 import type {Database} from '../db/database.types.ts';
 import {saasPrices} from './stripe.ts';
 import {checkoutDecision} from './checkout-lifecycle.ts';
+import {freePeriod} from './saas-trial.ts';
 
 export async function saasCheckout(db:SupabaseClient<Database>,system:SupabaseClient<Database>,stripe:Stripe,org:string,interval:string,origin:string){
  for(let attempt=0;attempt<3;attempt++){
   const prepared=await db.rpc('prepare_billing_operation',{p_org:org,p_kind:'saas_checkout',p_target:org,p_interval:interval});
   if(prepared.error||!prepared.data)throw new Error(prepared.error?.message||'operation_unavailable');
-  const op=prepared.data,request=op.request as {interval:'month'|'year';seats:number;email?:string};
+  const op=prepared.data,request=op.request as {interval:'month'|'year';seats:number;email?:string;free_until?:number};
   const [account,organization,locations]=await Promise.all([
    db.from('saas_accounts').select('stripe_customer_id').eq('organization_id',org).single(),
    db.from('organizations').select('slug,locale').eq('id',org).single(),
@@ -22,7 +23,23 @@ export async function saasCheckout(db:SupabaseClient<Database>,system:SupabaseCl
   else{
    const prices=await saasPrices(stripe,request.interval);
    const returnUrl=`${origin}/${organization.data.locale}/app/o/${organization.data.slug}/settings`;
-   session=await stripe.checkout.sessions.create({mode:'subscription',customer,allowed_payment_method_types:['card'],line_items:[{price:prices.base,quantity:1},...(request.seats>1?[{price:prices.additional,quantity:request.seats-1}]:[])],subscription_data:{metadata:{gymindex_operation:op.id}},metadata:{gymindex_operation:op.id},success_url:returnUrl+'?checkout=returned',cancel_url:returnUrl},{idempotencyKey:`gymindex-checkout-${op.id}`});
+   try{
+    session=await stripe.checkout.sessions.create({mode:'subscription',customer,allowed_payment_method_types:['card'],line_items:[{price:prices.base,quantity:1},...(request.seats>1?[{price:prices.additional,quantity:request.seats-1}]:[])],subscription_data:{metadata:{gymindex_operation:op.id},...freePeriod(request.free_until)},metadata:{gymindex_operation:op.id},success_url:returnUrl+'?checkout=returned',cancel_url:returnUrl},{idempotencyKey:`gymindex-checkout-${op.id}`});
+   }catch(error){
+    // Reuse the EXACT parameters first: Stripe can recover a previously created
+    // session from its idempotency cache even after the anchor has passed.
+    const failure=error as {type?:string;param?:string};
+    if(request.free_until&&request.free_until<Date.now()/1000&&failure.type==='StripeInvalidRequestError'&&failure.param==='subscription_data[billing_cycle_anchor]'){
+     const previous=await stripe.checkout.sessions.list({customer,limit:100}).autoPagingToArray({limit:1001});
+     if(previous.length>1000)throw new Error('reconciliation_required');
+     const existing=previous.find(s=>s.metadata?.gymindex_operation===op.id);
+     if(existing)session=existing;
+     else{
+      if((await system.rpc('retire_checkout',{p_id:op.id,p_external:null})).error)throw new Error('operation_conflict');
+      continue;
+     }
+    }else throw error;
+   }
    if(session.livemode||session.metadata?.gymindex_operation!==op.id)throw new Error('invalid_session');
    if((await system.rpc('complete_billing_operation',{p_id:op.id,p_external:session.id,p_url:session.url})).error)throw new Error('operation_conflict');
   }

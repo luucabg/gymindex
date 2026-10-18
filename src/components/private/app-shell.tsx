@@ -1,3 +1,4 @@
+import {TrialNotice} from "./trial-notice";
 import {AppLanguages} from "./app-languages";
 import {AppNavigation} from "./app-navigation";
 import {PhotoReminders} from "./photo-reminders";
@@ -29,5 +30,5 @@ export function AppShell({locale,context,children}:{locale:Locale;context:Organi
     </AppNavigation><div className="sidebar-bottom"><form action={signOut}><input type="hidden" name="locale" value={locale}/><button><LogOut size={17}/>{t.signout}</button></form></div></aside>
     <div className="app-workspace"><header className="app-topbar"><Link href={`${base}/settings#team-logo`} className="team-identity" aria-label={tr(locale,`Logo de ${org.name}`,`${org.name} logo`,`Logótipo de ${org.name}`)}><LocationPhoto id={org.logo_id} name={org.name} team/></Link><AppLanguages locale={locale}/><Link href={`${base}/settings`} className="account-avatar" aria-label={t.account}>{context.user.email?.slice(0,2).toUpperCase()}</Link></header>
     {!writable&&<p className="trial-banner">{saas.status==="trialing"?t.expired:saas.status==="past_due"?tr(locale,"La suscripción de gymindex tiene un pago pendiente. Puedes consultar tus datos y tramitar bajas. El propietario puede revisar el pago en Configuración.","Your gymindex subscription has an outstanding payment. You can view your data and record cancellations. The owner can review payment in Settings.","A subscrição gymindex tem um pagamento pendente. Pode consultar os dados e registar cancelamentos. O proprietário pode rever o pagamento nas Definições."):tr(locale,"Tu academia está en modo de consulta. Revisa tu suscripción en Configuración.","Your academy is in view-only mode. Review your subscription in Settings.","A sua academia está em modo de consulta. Consulte a subscrição nas Definições.")} <Link href={`${base}/settings`}>{t.settings}</Link></p>}
-    <main id="app-main" className="app-main">{writable&&<PhotoReminders org={org.id} base={base} locale={locale}/>} {children}</main></div></div>;
+    <main id="app-main" className="app-main">{!writable&&<TrialNotice context={context} locale={locale}/>}{writable&&<PhotoReminders org={org.id} base={base} locale={locale}/>} {children}</main></div></div>;
 }

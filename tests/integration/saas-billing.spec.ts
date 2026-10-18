@@ -6,9 +6,10 @@ import {saasCheckout} from '../../src/lib/payments/saas-checkout';
 test('Synthetic Stripe with real Auth/DB: parallel checkout retries, period replacement, 23h30 and a completed-payment race',async()=>{
  const owner=await academy();
  Object.assign(process.env,{STRIPE_PRICE_MONTH_BASE:'price_month_base',STRIPE_PRICE_MONTH_EXTRA:'price_month_extra',STRIPE_PRICE_YEAR_BASE:'price_year_base',STRIPE_PRICE_YEAR_EXTRA:'price_year_extra'});
- const sessions=new Map<string,Stripe.Checkout.Session>();let creations=0;
+ const sessions=new Map<string,Stripe.Checkout.Session>();let creations=0;const anchors:number[]=[];
  const stripe={customers:{create:async()=>({id:'cus_'+owner.id.replaceAll('-','')})},prices:{retrieve:async(id:string)=>({id,active:true,livemode:false,currency:'eur',unit_amount:id.includes('year')?(id.includes('extra')?29000:49000):(id.includes('extra')?2900:4900),recurring:{interval:id.includes('year')?'year':'month',interval_count:1}})},checkout:{sessions:{
   create:async(params:Stripe.Checkout.SessionCreateParams,options:Stripe.RequestOptions)=>{
+   expect(params.subscription_data?.proration_behavior).toBe('none');anchors.push(params.subscription_data!.billing_cycle_anchor!);
    const key=options.idempotencyKey!;let session=sessions.get(key);if(!session){creations++;session={id:`cs_test_${creations}`,metadata:params.metadata,customer:params.customer,status:'open',livemode:false,url:`https://checkout.stripe.com/c/pay/${creations}`} as unknown as Stripe.Checkout.Session;sessions.set(key,session);}return session;
   },retrieve:async(id:string)=>[...sessions.values()].find(s=>s.id===id)!,expire:async(id:string)=>{const session=[...sessions.values()].find(s=>s.id===id)!;session.status='expired';session.url=null;return session;},
  }}} as unknown as Stripe;
@@ -19,6 +20,26 @@ test('Synthetic Stripe with real Auth/DB: parallel checkout retries, period repl
  expect(await start('year')).toBe(annual);expect(creations).toBe(2);
  [...sessions.values()].find(s=>s.status==='open')!.status='complete';
  await expect(start('month')).rejects.toThrow('confirmation_pending');expect(creations).toBe(2);
+ expect(new Set(anchors).size).toBe(1);
+});
+
+test('Expired trial: owner downloads CSV and the full export on mobile, interrupted exports recover',async({page})=>{
+ const owner=await academy();const student=crypto.randomUUID();
+ expect((await owner.db.rpc('save_student',{p_org:owner.org.id,p_location:owner.location,p_id:student,p_name:'Alumno de exportación',p_discipline:'BJJ',p_grade:'Blanco',p_active:true})).error).toBeNull();
+ maintenance(`update public.saas_accounts set trial_ends_at=now()-interval '1 day' where organization_id='${owner.org.id}';insert into public.trial_retention(organization_id,trial_ends_at,delete_after) values('${owner.org.id}',now()-interval '1 day',now()+interval '13 days');`);
+ await page.setViewportSize({width:390,height:844});await login(page,owner,owner.base+'/settings');
+ await expect(page.getByText(/Después de la prueba tienes 14 días/).first()).toBeVisible();
+ const csvPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Alumnos en CSV',exact:true}).click();const csv=await csvPromise;
+ const csvPath=await csv.path();const {readFile}=await import('node:fs/promises');expect(await readFile(csvPath!,'utf8')).toContain('Alumno de exportación');
+ await page.route('**/api/organization-export?**',route=>new URL(route.request().url()).searchParams.has('table')?route.abort():route.continue());
+ await page.getByRole('button',{name:'Todos los registros',exact:true}).click();await expect(page.locator('#data-export').getByRole('alert')).toContainText('No se ha completado');
+ await page.unroute('**/api/organization-export?**');
+ const allPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Todos los registros',exact:true}).click();const all=await allPromise;
+ const exported=JSON.parse(await readFile((await all.path())!,'utf8'));expect(exported.complete).toBe(true);expect(exported.data.students).toHaveLength(1);expect(exported.data.students[0].id).toBe(student);expect(exported.data.organizations[0].id).toBe(owner.org.id);
+ expect(exported.data.email_outbox).toBeUndefined();expect(exported.data.square_connections).toBeUndefined();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+ await page.locator('#data-export').scrollIntoViewIfNeeded();await page.screenshot({path:'.local/trial-retention-mobile.png'});
+ await page.setViewportSize({width:1365,height:900});await page.screenshot({path:'.local/trial-retention-desktop.png'});
 });
 
 test('Checkout return does not grant access, bounds its wait and refreshes confirmed server state',async({page})=>{

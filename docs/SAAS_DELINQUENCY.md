@@ -6,6 +6,6 @@ El aviso del panel explica esa limitación y la vía de recuperación. No se añ
 
 Propuesta pendiente de decisión comercial: aviso al fallar la renovación, período de gracia explícito si se aprueba, suspensión de escrituras al agotarlo y posterior cierre conforme a condiciones aceptadas. Antes de implantarlo hay que aprobar duración, notificaciones, excepciones, conservación y exportación de salida. No deducir esos plazos de los reintentos de Stripe.
 
-La consulta y las exportaciones actualmente disponibles se conservan; no se afirma que exista ya una exportación integral de salida. El borrado o la desconexión de gymindex tampoco autoriza cancelar automáticamente las cuotas deportivas. Un impago del SaaS no equivale al impago de un alumno.
+La consulta y las exportaciones se conservan. Configuración permite descargar alumnos en CSV y los registros de todas las sedes en JSON; no incluye archivos binarios. La nueva política de pruebas, separada de los impagos de suscripciones pagadas, se documenta en TRIAL_LIFECYCLE.md: siete días sin tarjeta y catorce días de conservación, con controles antes de eliminar. El borrado o la desconexión de gymindex no autoriza cancelar automáticamente las cuotas deportivas. Un impago del SaaS no equivale al impago de un alumno.
 
 La prueba A12 cambia estados sintéticos en PostgreSQL y comprueba lectura, bloqueo de edición, baja permitida y recuperación sin alterar el contrato deportivo. El comportamiento externo de Stripe se apoya en la entrega Sandbox anterior, no en un pago nuevo de V5.

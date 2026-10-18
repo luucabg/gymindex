@@ -53,6 +53,13 @@ export async function drainBilling(db:SupabaseClient<Database>){
    const recovery=await db.rpc('claim_square_recovery');if(recovery.error)throw new Error('square_recovery_failed');
    if(recovery.data){try{await executeSquareCheckout(db,recovery.data as SquareCheckoutRequest&{encrypted_source:string},deadline-1000);processed++;}catch{failed++;}}
   }
+  // Retention never prevents provider reconciliation from running first.
+  if(Date.now()<deadline-5000){
+   const trials=await db.rpc('advance_trial_retention');
+   if(trials.error)error='trial_retention_failed';
+   else if((trials.data as {held:number}).held>0)error='trial_retention_requires_review';
+   if(Date.now()<deadline-2000){const purged=await db.rpc('purge_closed_trials');if(purged.error)error='trial_cleanup_failed';}
+  }
   const dead=await db.from('provider_events').select('id',{head:true,count:'exact'}).eq('status','failed').gte('failure_count',5);if(dead.error||dead.count||failed)error='events_require_attention';
   let unavailable=db.from('provider_events').select('id',{head:true,count:'exact'}).in('status',['pending','failed','processing']);
   if(providers.length)unavailable=unavailable.not('provider','in','('+providers.join(',')+')');

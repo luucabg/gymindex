@@ -2,6 +2,10 @@
 
 El estado comprobado por entorno está exclusivamente en PROJECT_STATUS.md. El historial resumido está en STATUS_HISTORY.md.
 
+## Prueba sin tarjeta y conservación
+
+Implementados siete días de prueba, exportación de alumnos y registros, catorce días de conservación para nuevas altas y avisos con controles previos al borrado. Checkout respeta el fin original, incluso con menos de 48 horas pendientes. Verificación local aprobada; validación externa y publicación en curso. La activación de la política en principal requiere que contratar esté disponible. No se aplican eliminaciones retroactivas. Véase TRIAL_LIFECYCLE.md.
+
 ## Etapa A V5, operación y control
 
 Implementados: bandeja completa, actualización por cambios, limpieza con continuidad y reintentos, métricas protegidas, aviso SaaS, validación previa de staging, exportación controlada, CI y ensayo aislado de recuperación. Publicado db7b5fe con 53 migraciones y verificaciones de navegador aprobadas. Los criterios A07 y A13 tienen límites explícitos: pagos alojados desactivados y restauración completa de servicios externos pendiente.

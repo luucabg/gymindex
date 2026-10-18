@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url';
 
 // Inclusion is deliberate. Gitignore is not an export boundary.
 const roots=['src','tests','scripts','supabase/migrations','public'];
-const documents=['README.md','AGENTS.md','docs/PROJECT_STATUS.md','docs/HANDOFF_LATEST.md','docs/ROADMAP.md','docs/BILLING_V3.md','docs/SQUARE_V4_IMPLEMENTACION.md','docs/SQUARE_V4_STATUS.md','docs/SECURITY_CREDENTIALS_REVIEW.md','PROMPT_PILOTO_V5.txt','docs/REVISION_PRODUCTO_V5.md','docs/ACEPTACION_PILOTO_V5.md','docs/OPERATIONS_V5.md','docs/SAAS_DELINQUENCY.md','docs/STAGE_B_PLAN.md','docs/STATUS_HISTORY.md'];
+const documents=['README.md','AGENTS.md','docs/PROJECT_STATUS.md','docs/HANDOFF_LATEST.md','docs/ROADMAP.md','docs/BILLING_V3.md','docs/SQUARE_V4_IMPLEMENTACION.md','docs/SQUARE_V4_STATUS.md','docs/SECURITY_CREDENTIALS_REVIEW.md','PROMPT_PILOTO_V5.txt','docs/REVISION_PRODUCTO_V5.md','docs/ACEPTACION_PILOTO_V5.md','docs/OPERATIONS_V5.md','docs/SAAS_DELINQUENCY.md','docs/TRIAL_LIFECYCLE.md','docs/STAGE_B_PLAN.md','docs/STATUS_HISTORY.md'];
 const configs=['vercel.json','.github/workflows/verify.yml','package.json','package-lock.json','tsconfig.json','next.config.ts','next-env.d.ts','eslint.config.mjs','supabase/config.toml','.env.example','playwright.config.ts','playwright.private.config.ts','playwright.pwa.config.ts','playwright.v3.config.ts','playwright.operations.config.ts'];
 const forbidden=/(^|\/)(?:\.[^/]+|node_modules|backups|uploads|sessions|credentials|test-results|playwright-report)(\/|$)|\.local(?:\.|$)|(?:^|\/)(?:backup|dump|secret|credentials)\.(?:json|sql|txt)|\.(?:pem|key|p12|pfx|zip|7z|db|sqlite|log)$/i;
 const textExtensions=/\.(?:ts|tsx|js|mjs|json|css|sql|md|toml|txt|svg|webmanifest|html|example|yml|yaml)$/i;

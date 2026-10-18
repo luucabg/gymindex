@@ -30,14 +30,15 @@ export const organizationContext=cache(async function organizationContext(locale
   if(!org) notFound();
   const member=optional(await db.from("organization_memberships").select("*").eq("organization_id",org.id).eq("user_id",user.id).eq("status","active").maybeSingle<Membership>());
   if(!member) notFound();
-  const [locations,subscription,organizations]=await Promise.all([
+  const [locations,subscription,organizations,retention]=await Promise.all([
     db.from("locations").select("*").eq("organization_id",org.id).eq("active",true).order("created_at").order("id").returns<Location[]>(),
     db.from("saas_accounts").select("status,trial_ends_at,current_period_end,pilot_ends_at").eq("organization_id",org.id).single<SaasAccount>(),
     memberOrganizations(db,user.id),
+    db.from('trial_retention').select('delete_after,state').eq('organization_id',org.id).maybeSingle(),
   ]);
   const saas=checked(subscription);
   const expiry=saas.status==="trialing"?saas.trial_ends_at:saas.status==="pilot"?saas.pilot_ends_at:saas.status==="active"?saas.current_period_end:null;
-  return {db,user,org,member,locations:checked(locations),organizations,saas,writable:Boolean(expiry&&new Date(expiry)>new Date())};
+  return {db,user,org,member,locations:checked(locations),organizations,saas,retention:optional(retention),writable:Boolean(expiry&&new Date(expiry)>new Date())};
 });
 export type OrganizationContext = Awaited<ReturnType<typeof organizationContext>>;
 
