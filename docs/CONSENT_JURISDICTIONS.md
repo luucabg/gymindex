@@ -43,3 +43,5 @@ Se mantiene la regla conservadora del producto de intervención del representant
 Antes de activar reconocimiento real, el responsable y su asesor deben confirmar la licitud del tratamiento, alternativas equivalentes, necesidad, evaluación de impacto, encargados, países y transferencias, plazos, menores, destinatarios y contacto de privacidad. También deben revisar la redacción y traducción que vayan a utilizar. La firma es electrónica ordinaria; no es cualificada ni garantiza ausencia de responsabilidad.
 
 La migración 67 añade metadatos sin reescribir políticas ni firmas existentes. Conserva la función anterior para clientes ya abiertos y añade publish_local_biometric_policy para el nuevo editor. Las copias históricas sin país no reciben un país supuesto. No se modifica ninguna academia real para adjudicarle una jurisdicción.
+
+La migración 68 amplía países e idiomas sin modificar datos existentes. Las nuevas firmas conservan su declaración exacta en pt-BR y ka. Aplicada en local, staging y principal con copias previas y comprobación de trece tablas; recorridos alojados sintéticos completados en los tres países.

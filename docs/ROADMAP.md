@@ -1,6 +1,6 @@
 # Roadmap vigente
 
-18/10/2026. Documentos ampliados a Portugal, Brasil y Georgia, con pt-BR y ka, revisión de leyes locales y migración 68 compatible. Verificación local y copias de ambos entornos completas. Publicación y prueba alojada en curso, registradas en HANDOFF_LATEST. La revisión jurídica y lingüística de cada sede y la validación del motor facial siguen pendientes.
+18/10/2026. Documentos ampliados a Portugal, Brasil y Georgia, con pt-BR y ka, revisión de leyes locales y migración 68 compatible. Verificación local y copias de ambos entornos completas. Publicado y verificado en ambos dominios. Tres recorridos de lectura, firma y PDF nativos completados en staging, con evidencias anteriores conservadas. CI aprobada, registrada en HANDOFF_LATEST. La revisión jurídica y lingüística de cada sede y la validación del motor facial siguen pendientes.
 
 ## Consentimiento por jurisdicción
 
