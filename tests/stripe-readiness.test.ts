@@ -47,13 +47,18 @@ test('Audit blocks incorrect prices, portal cancellation and missing or duplicat
  ]){const f=fixture();mutate(f);assert.equal((await stripeReadiness(f.stripe,f.env,'sandbox')).configurationPassed,false);}
 });
 
-test('Live configuration requires business verification, payouts and explicit tax treatment',async()=>{
+test('Live configuration requires business verification and payouts',async()=>{
  for(const mutate of [
   (f:ReturnType<typeof fixture>)=>{f.account.charges_enabled=false;},
   (f:ReturnType<typeof fixture>)=>{f.account.payouts_enabled=false;},
   (f:ReturnType<typeof fixture>)=>{f.account.details_submitted=false;},
   (f:ReturnType<typeof fixture>)=>{f.account.requirements={currently_due:['synthetic_requirement']};},
-  (f:ReturnType<typeof fixture>)=>{f.price.tax_behavior='unspecified';},
   (f:ReturnType<typeof fixture>)=>{f.portal.business_profile.terms_of_service_url='';},
  ]){const f=fixture(true);mutate(f);assert.equal((await stripeReadiness(f.stripe,f.env,'live')).configurationPassed,false);}
+});
+
+test('Own-account API can omit requirements; report unavailable rather than claiming verification',async()=>{
+ const f=fixture(true);f.account.requirements=undefined as unknown as typeof f.account.requirements;f.account.business_profile.url='gymindex.app';
+ const report=await stripeReadiness(f.stripe,f.env,'live');assert.equal(report.configurationPassed,false);
+ assert.equal(report.checks.find(c=>c.id==='verification_current')?.status,'unavailable');assert.equal(report.checks.find(c=>c.id==='public_business_profile')?.status,'passed');
 });

@@ -3,7 +3,7 @@ import {redirect} from 'next/navigation';
 import {revalidatePath} from 'next/cache';
 import {requireUser,appOrigin} from '@/lib/auth/server';
 import {systemClient} from '@/lib/db/system';
-import {sandboxStripe} from '@/lib/payments/stripe';
+import {sandboxStripe,saasStripe,saasCheckoutEnabled} from '@/lib/payments/stripe';
 import {saasCheckout} from '@/lib/payments/saas-checkout';
 import {parseAmount} from '@/lib/payments/money';
 import {checked,completed} from '@/modules/core/data';
@@ -70,9 +70,10 @@ export async function openBillingPortal(_:FormState,form:FormData):Promise<FormS
  try{
   const member=checked(await db.from('organization_memberships').select('role,status').eq('organization_id',org).eq('user_id',user.id).single());
   if(member.role!=='owner'||member.status!=='active')throw new Error('access_denied');
-  const saas=checked(await db.from('saas_accounts').select('stripe_customer_id').eq('organization_id',org).single()),organization=checked(await db.from('organizations').select('slug').eq('id',org).single());
+  const saas=checked(await db.from('saas_accounts').select('stripe_customer_id,stripe_account_id,stripe_environment').eq('organization_id',org).single()),organization=checked(await db.from('organizations').select('slug').eq('id',org).single());
   if(!saas.stripe_customer_id||!process.env.STRIPE_PORTAL_CONFIGURATION)throw new Error('portal_not_configured');
-  const {stripe}=await sandboxStripe();
+  const {stripe,platform,live}=await saasStripe();
+  if(saas.stripe_environment!==(live?'live':'sandbox')||saas.stripe_account_id&&saas.stripe_account_id!==platform||live&&!saas.stripe_account_id)throw new Error('provider_identity_mismatch');
   const session=await stripe.billingPortal.sessions.create({customer:saas.stripe_customer_id,configuration:process.env.STRIPE_PORTAL_CONFIGURATION,return_url:`${appOrigin()}/${locale}/app/o/${organization.slug}/settings`});destination=session.url;
   if(new URL(destination).hostname!=='billing.stripe.com')throw new Error('invalid_redirect');
  }catch{return{error:privateCopy[locale].error};}
@@ -82,7 +83,8 @@ export async function openBillingPortal(_:FormState,form:FormData):Promise<FormS
 export async function startSaasCheckout(_:FormState,form:FormData):Promise<FormState>{
  const raw=String(form.get('locale')),locale=isLocale(raw)?raw:'es';const {db}=await requireUser(locale);let url:string;
  try{
-  const {stripe}=await sandboxStripe();
+  if(!saasCheckoutEnabled())throw new Error('checkout_disabled');
+  const {stripe}=await saasStripe();
   url=await saasCheckout(db,systemClient(),stripe,String(form.get('organization_id')),String(form.get('interval')),appOrigin());
   const parsed=new URL(url);if(parsed.protocol!=='https:'||parsed.hostname!=='checkout.stripe.com')throw new Error('invalid_redirect');
  }catch(error){

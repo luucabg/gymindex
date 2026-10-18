@@ -42,7 +42,7 @@ export const copy = {
     },
     inventory: { title: "Y ese kimono, ¿está pagado?", body: "Controla el stock de kimonos y equipación, los pagos y las entregas pendientes.", product: "Kimono de entrenamiento", variant: "Azul / A2", stock: "En stock", unit: "unidades disponibles", sale: "Venta de kimono", paid: "Pagada", delivery: "Pendiente de entrega" },
     pricing: {
-      title: ["Una academia en orden.", "Un precio claro."], body: "Empieza con una sede. Añade más cuando tu equipo crezca.", monthly: "Mensual", annual: "Anual", annualSaving: "Ahorra 2 meses con el pago anual", plan: "Tu academia", periodMonth: "/mes", periodYear: "/año", tax: "Impuestos no incluidos", afterTrial: "Después de la prueba gratuita", sites: "Número de sedes", subtract: "Quitar una sede", add: "Añadir una sede", included: "Tu día a día, en un solo lugar", perSite: "Cada sede adicional", members: "alumnos activos incluidos", features: ["Alumnos, clases y seguimiento de grados", "Asistencia manual y fotos de clase", "Cuotas, pagos y renovaciones", "Inventario y gestión de varias sedes"], cta: "Empezar 7 días gratis", first: "Primera sede", additional: "Sedes adicionales", noAdditional: "Sin sedes adicionales", savings: "de ahorro al año", save: "Ahorras", savePotential: "Ahorra", discount: "menos", annualLabel: "Con el plan anual", compare: "frente al pago mensual", billed: "Facturación anual", annualTotal: "Total anual", note: "Las comisiones del proveedor de pagos se cobran aparte.",
+      title: ["Una academia en orden.", "Un precio claro."], body: "Empieza con una sede. Añade más cuando tu equipo crezca.", monthly: "Mensual", annual: "Anual", annualSaving: "Ahorra 2 meses con el pago anual", plan: "Tu academia", periodMonth: "/mes", periodYear: "/año", afterTrial: "Después de la prueba gratuita", sites: "Número de sedes", subtract: "Quitar una sede", add: "Añadir una sede", included: "Tu día a día, en un solo lugar", perSite: "Cada sede adicional", members: "alumnos activos incluidos", features: ["Alumnos, clases y seguimiento de grados", "Asistencia manual y fotos de clase", "Cuotas, pagos y renovaciones", "Inventario y gestión de varias sedes"], cta: "Empezar 7 días gratis", first: "Primera sede", additional: "Sedes adicionales", noAdditional: "Sin sedes adicionales", savings: "de ahorro al año", save: "Ahorras", savePotential: "Ahorra", discount: "menos", annualLabel: "Con el plan anual", compare: "frente al pago mensual", billed: "Facturación anual", annualTotal: "Total anual", note: "Las comisiones por cobrar a tus alumnos dependen de tu proveedor.",
     },
     faqTitle: "Resolvemos tus dudas.",
     faqs: [
@@ -51,7 +51,7 @@ export const copy = {
       { q: "¿gymindex decide cuándo subir un cinturón?", a: "La decisión es del profesor. El historial de clases, asistencias y grados te da contexto para valorar la constancia del alumno junto a su nivel técnico." },
       { q: "¿Puedo ver quién ha pagado y cuándo renueva?", a: "La ficha de cada alumno reúne su cuota, los pagos registrados y la próxima renovación. Desde cobros puedes localizar las cuotas pendientes sin revisar alumno por alumno." },
       { q: "¿Sirve para varias disciplinas o sedes?", a: "Sí. Puedes organizar BJJ, judo, Muay Thai, MMA, karate y otras actividades dentro de la misma academia, y consultar cada sede por separado." },
-      { q: "¿Cómo cambia el precio al añadir sedes?", a: "La primera sede cuesta 49 € al mes y cada sede adicional, 29 €. Con pago anual son 490 € y 290 €, respectivamente. Cada sede incluye 500 alumnos activos. Impuestos y comisiones de pago aparte." },
+      { q: "¿Cómo cambia el precio al añadir sedes?", a: "La primera sede cuesta 49 € al mes y cada sede adicional, 29 €. Con pago anual son 490 € y 290 €, respectivamente. Cada sede incluye 500 alumnos activos. Las comisiones por cobrar a tus alumnos dependen de tu proveedor." },
     ],
     final: ["La próxima clase", "merece toda tu atención."], finalBody: "Prueba gymindex gratis durante 7 días.", finalCta: "Empezar 7 días gratis", copyright: "gymindex. Todos los derechos reservados.",
   },
@@ -92,7 +92,7 @@ export const copy = {
     },
     inventory: { title: "Has that gi been paid for?", body: "Track gi and equipment stock, payments and pending deliveries.", product: "Training gi", variant: "Blue / A2", stock: "In stock", unit: "units available", sale: "Gi sale", paid: "Paid", delivery: "Awaiting delivery" },
     pricing: {
-      title: ["An organised academy.", "A clear price."], body: "Start with one location. Add more as your team grows.", monthly: "Monthly", annual: "Annual", annualSaving: "Save 2 months with annual billing", plan: "Your academy", periodMonth: "/month", periodYear: "/year", tax: "Taxes not included", afterTrial: "After your free trial", sites: "Number of locations", subtract: "Remove a location", add: "Add a location", included: "Your day to day, in one place", perSite: "Each additional location", members: "active students included", features: ["Students, classes and grade tracking", "Manual attendance and class photos", "Fees, payments and renewals", "Inventory and multiple locations"], cta: "Start 7 days free", first: "First location", additional: "Additional locations", noAdditional: "No additional locations", savings: "saved per year", save: "You save", savePotential: "Save", discount: "less", annualLabel: "With annual billing", compare: "compared with monthly billing", billed: "Billed annually", annualTotal: "Annual total", note: "Payment provider fees are charged separately.",
+      title: ["An organised academy.", "A clear price."], body: "Start with one location. Add more as your team grows.", monthly: "Monthly", annual: "Annual", annualSaving: "Save 2 months with annual billing", plan: "Your academy", periodMonth: "/month", periodYear: "/year", afterTrial: "After your free trial", sites: "Number of locations", subtract: "Remove a location", add: "Add a location", included: "Your day to day, in one place", perSite: "Each additional location", members: "active students included", features: ["Students, classes and grade tracking", "Manual attendance and class photos", "Fees, payments and renewals", "Inventory and multiple locations"], cta: "Start 7 days free", first: "First location", additional: "Additional locations", noAdditional: "No additional locations", savings: "saved per year", save: "You save", savePotential: "Save", discount: "less", annualLabel: "With annual billing", compare: "compared with monthly billing", billed: "Billed annually", annualTotal: "Annual total", note: "Fees for collecting student payments depend on your provider.",
     },
     faqTitle: "Your questions, answered.",
     faqs: [
@@ -101,7 +101,7 @@ export const copy = {
       { q: "Does gymindex decide when to promote a student?", a: "The coach makes that decision. Class, attendance and grade history give you context to assess consistency alongside technical ability." },
       { q: "Can I see who has paid and when they renew?", a: "Each student's record brings together their fee, recorded payments and next renewal. The payments view helps you find outstanding fees without checking every student individually." },
       { q: "Does it support multiple disciplines or locations?", a: "Yes. You can organise BJJ, judo, Muay Thai, MMA, karate and other activities within the same academy, and view each location separately." },
-      { q: "How does adding locations affect the price?", a: "The first location is €49 per month and each additional location is €29. Annual billing is €490 and €290 respectively. Each location includes 500 active students. Taxes and payment fees are separate." },
+      { q: "How does adding locations affect the price?", a: "The first location is €49 per month and each additional location is €29. Annual billing is €490 and €290 respectively. Each location includes 500 active students. Fees for collecting student payments depend on your provider." },
     ],
     final: ["Your next class", "deserves your full attention."], finalBody: "Try gymindex free for 7 days.", finalCta: "Start 7 days free", copyright: "gymindex. All rights reserved.",
   },
@@ -341,7 +341,6 @@ export const copy = {
       "plan": "A tua academia",
       "periodMonth": "/mês",
       "periodYear": "/ano",
-      "tax": "Impostos não incluídos",
       "afterTrial": "Após o período de teste gratuito",
       "sites": "Número de academias",
       "subtract": "Remover uma academia",
@@ -393,7 +392,7 @@ export const copy = {
       },
       {
         "q": "Como muda o preço ao adicionar academias?",
-        "a": "A primeira academia custa 49 € por mês e cada academia adicional, 29 €. Com pagamento anual são 490 € e 290 €, respetivamente. Cada academia inclui 500 alunos ativos. Impostos e comissões de pagamento à parte."
+        "a": "A primeira academia custa 49 € por mês e cada academia adicional, 29 €. Com pagamento anual são 490 € e 290 €, respetivamente. Cada academia inclui 500 alunos ativos. As comissões por cobrar aos alunos dependem do seu fornecedor."
       }
     ],
     "final": [

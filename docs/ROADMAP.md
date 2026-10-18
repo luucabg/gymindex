@@ -2,6 +2,10 @@
 
 El estado comprobado por entorno está exclusivamente en PROJECT_STATUS.md. El historial resumido está en STATUS_HISTORY.md.
 
+## Contratación SaaS real
+
+Integración y aislamiento implementados; recursos Stripe de gymindex y soporte configurados. Publicación y recorrido externo final en curso, según PROJECT_STATUS. No se realizan cargos reales sin permiso específico. Square y cobros de alumnos siguen en Sandbox.
+
 ## Prueba sin tarjeta y conservación
 
 Implementados siete días de prueba, exportación de alumnos y registros, catorce días de conservación para nuevas altas y avisos con controles previos al borrado. Checkout respeta el fin original, incluso con menos de 48 horas pendientes. Verificación local aprobada, Stripe Sandbox con primera renovación mensual/anual y correo entregado. Código publicado en ambos entornos; detalle exacto en PROJECT_STATUS. La activación de la política en principal requiere que contratar esté disponible. No se aplican eliminaciones retroactivas. Véase TRIAL_LIFECYCLE.md. La conservación y eliminación en R2 ya tienen diez comprobaciones externas y verificación del proceso automático en gymindex.app con archivos ficticios. La migración 57 corrige interrupciones y subidas tardías; detalle en R2_RETENTION.md.

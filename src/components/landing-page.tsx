@@ -7,6 +7,7 @@ import { ProductPreview } from "./product-preview";
 import { HeroHeadline } from "./hero-headline";
 import { PhotoDemo } from "./photo-demo";
 import { AcademyTabs } from "./academy-tabs";
+import { tr } from "@/content/private-app";
 import { Pricing } from "./pricing";
 
 export function LandingPage({ locale }: { locale: Locale }) {
@@ -51,7 +52,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
 
       <section className="final-section section-width" aria-labelledby="final-title"><div className="final-copy"><h2 id="final-title">{t.final[0]}<br/><span>{t.final[1]}</span></h2><p>{t.finalBody}</p><Link className="button button-light" href={`/${locale}/register`}>{t.finalCta}</Link></div><div className="final-mats" aria-hidden="true"><span/><span/><span/><span/></div></section>
     </main>
-    <footer className="site-footer section-width"><div className="footer-top"><Link href={`/${locale}`} aria-label="gymindex"><Brand/></Link><nav aria-label={t.labels.footer}>{t.nav.map((label, index) => <a key={label} href={`#${["producto", "academias", "planes", "preguntas"][index]}`}>{label}</a>)}</nav></div><div className="footer-bottom"><span>© 2026 {t.copyright}</span></div></footer>
+    <footer className="site-footer section-width"><div className="footer-top"><Link href={`/${locale}`} aria-label="gymindex"><Brand/></Link><nav aria-label={t.labels.footer}>{t.nav.map((label, index) => <a key={label} href={`#${["producto", "academias", "planes", "preguntas"][index]}`}>{label}</a>)}</nav></div><div className="footer-bottom"><span>© 2026 {t.copyright}</span><Link href={`/${locale}/legal/terms`}>{tr(locale,"Condiciones","Terms","Condições")}</Link><Link href={`/${locale}/legal/privacy`}>{tr(locale,"Privacidad","Privacy","Privacidade")}</Link><a href="mailto:soporte@gymindex.app">{tr(locale,"Contacto","Contact","Contacto")}</a></div></footer>
   </>;
 }
 

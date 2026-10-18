@@ -39,7 +39,7 @@ export function Pricing({ locale }: { locale: Locale }) {
       </div>
       <div className="location-counter"><span>{t.sites}</span><div><button type="button" disabled={locations === 1} aria-label={t.subtract} onClick={() => setLocations(value => value - 1)}><Minus size={16}/></button><output aria-label={t.sites}>{locations}</output><button type="button" disabled={locations === 10} aria-label={t.add} onClick={() => setLocations(value => value + 1)}><Plus size={16}/></button></div></div>
       <div className="price-breakdown"><span>{t.first}</span><span>{formatMoney(price.first, locale)}</span><span>{locations > 1 ? `${t.additional} (${locations - 1})` : t.noAdditional}</span><span>{formatMoney(price.additional, locale)}</span></div>
-      <a className="button button-blue" href={`/${locale}/register`}>{t.cta}</a><p className="billing-tax">{t.tax}</p>
+      <a className="button button-blue" href={`/${locale}/register`}>{t.cta}</a>
     </div>
     <div className="pricing-included"><h3>{t.included}</h3><p className="member-capacity"><Users size={21} aria-hidden="true"/><strong>{price.members.toLocaleString({ es: "es-ES", en: "en-IE", pt: "pt-PT" }[locale])}</strong><span>{t.members}</span></p><ul>{t.features.map(feature => <li key={feature}><Check size={16}/>{feature}</li>)}</ul><div className="extra-location"><span>{t.perSite}</span><strong>{formatMoney(annual ? 29000 : 2900, locale)}<small>{annual ? t.periodYear : t.periodMonth}</small></strong></div><p>{t.note}</p></div>
   </div>;

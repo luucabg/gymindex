@@ -1,5 +1,13 @@
 # Entrega y reanudación
 
+## Integración SaaS real, 18/10/2026, en verificación
+
+Modo real específico y separado de Square y Stripe de alumnos. Parámetros de Checkout versionados; webhook con firma y entorno; vinculación de cliente a cuenta y modo; conciliación periódica de suscripciones y primeras sesiones; avisos de activación, impago y baja. Condiciones y privacidad ES/EN/PT con datos autorizados fuera de Git. Sin Stripe Tax, sin cargos reales ejecutados.
+
+Cuenta Stripe real verificada por identidad exacta y capacidad de cobro/transferencia. Cuatro precios, portal y webhook creados; soporte, recibos y recordatorios configurados. El propietario confirmó la recepción del mensaje al alias de soporte. La API de cuenta propia no expone requirements: el auditor indica unavailable, no una verificación inventada. El estado de cuenta del Dashboard fue revisado sin tareas activas.
+
+Pruebas locales: npm test, npm run test:db, npm run typecheck, npm run lint, compilación de staging y cinco recorridos de tests/integration/saas-billing.spec.ts. Las pruebas de API Stripe Sandbox aceptan Checkout V2, importe inicial cero y reutilización de sesión. La migración 58 está en staging; backups locales ignorados en .local/stripe-launch. Falta comprobar la publicación y completar el nuevo Checkout en Sandbox antes de abrir principal.
+
 ## Preparación para contratación Stripe real, 18 de octubre de 2026
 
 Publicación verificada: código 14228e28cb151b247dbf63ee14fef7bc48bf243f en main y codex/square-v4. CI 39127954371 aprobada: 53 unitarias, 58 PostgreSQL, tipos, lint, compilación y exportación. Vercel Ready dpl_EHWJy1mYFtN4P7b2JyXGZnDXVDpm con gymindex.app y www. ES/EN/PT HTTP 200, www 308, privado sin caché compartida, cron anónimo 401, pagador inválido 400 y trece scripts públicos sin coincidencias con las credenciales privadas comprobadas. Variables efectivas confirmadas tras publicar: principal disabled, staging solo Sandbox. No hay cambios funcionales de contratación ni migraciones en esta entrega. Staging conserva su despliegue anterior porque el cambio es una herramienta local y documentación.

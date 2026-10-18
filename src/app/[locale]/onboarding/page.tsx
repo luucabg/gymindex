@@ -13,7 +13,7 @@ import { privateCopy, tr } from "@/content/private-app";
 import { requireUser } from "@/lib/auth/server";
 import { coreAction } from "@/modules/core/actions";
 import { signOut } from "@/modules/auth/actions";
-import {stripeConfigured} from '@/lib/payments/stripe';
+import {saasCheckoutEnabled} from '@/lib/payments/stripe';
 import { checked, optional, type Onboarding, type Organization, type Location } from "@/modules/core/data";
 import "@/styles/private.css";
 import "@/styles/location-setup.css";
@@ -60,7 +60,7 @@ export default async function Page({params,searchParams}:{params:Promise<{locale
     <div className="form-row"><label>{tr(locale,"País desde el que gestionas el equipo","Country you manage the team from","País onde gere a equipa")}<select name="country" defaultValue="ES">{["ES","IE","PT","BR","GB"].map(country=><option key={country} value={country}>{new Intl.DisplayNames([locale],{type:"region"}).of(country)}</option>)}</select></label><TimezoneField locale={locale} label={tr(locale,"Tu hora local","Your local time","A sua hora local")}/></div>
     <fieldset className="choice-group"><legend>{tr(locale,"¿Qué enseñáis?","What do you teach?","Que modalidades ensinam?")}</legend>{["BJJ","Judo","Muay Thai","MMA","Grappling","Karate","Taekwondo","Aikido","Boxing","Fitness"].map(discipline=><label key={discipline} className="choice"><input type="checkbox" name="disciplines" value={discipline} defaultChecked={discipline==="BJJ"}/>{discipline}</label>)}</fieldset>
     <p className="field-hint">{tr(locale,"7 días de prueba gratis. Sin tarjeta.","7-day free trial. No card required.","7 dias de teste grátis. Sem cartão.")}</p>
-    {stripeConfigured()&&<p className="field-hint">{tr(locale,'Si no continúas, tendrás 14 días más para consultar y exportar tus datos antes de su eliminación. Recibirás avisos y verás la fecha en Configuración.','If you do not continue, you will have 14 more days to view and export your data before deletion. You will receive reminders and see the date in Settings.','Se não continuar, terá mais 14 dias para consultar e exportar os dados antes da eliminação. Receberá avisos e verá a data nas Definições.')}</p>}
+    {saasCheckoutEnabled()&&<p className="field-hint">{tr(locale,'Si no continúas, tendrás 14 días más para consultar y exportar tus datos antes de su eliminación. Recibirás avisos y verás la fecha en Configuración.','If you do not continue, you will have 14 more days to view and export your data before deletion. You will receive reminders and see the date in Settings.','Se não continuar, terá mais 14 dias para consultar e exportar os dados antes da eliminação. Receberá avisos e verá a data nas Definições.')}</p>}
    </ActionForm>}
   </>}
   {step===2&&org&&<>

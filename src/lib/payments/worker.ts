@@ -1,6 +1,6 @@
 import type {SupabaseClient} from '@supabase/supabase-js';
 import type {Database} from '../db/database.types.ts';
-import {sandboxStripe,stripeConfigured} from './stripe.ts';
+import {saasStripe,saasStripeConfigured} from './stripe.ts';
 import {reconcileEvent} from './reconcile.ts';
 import {squareConfigured,squareConfig} from './square-config.ts';
 import {squareConnection} from './square-connection.ts';
@@ -14,14 +14,15 @@ export async function drainBilling(db:SupabaseClient<Database>){
  let processed=0,failed=0,error:string|null=null;
  try{
   const prepared=await db.rpc('prepare_billing_cycle',{p_lease:lease});if(prepared.error)throw new Error('billing_preparation_failed');
-  let stripeContext:Awaited<ReturnType<typeof sandboxStripe>>|undefined;
+  if(saasStripeConfigured()&&(await db.rpc('prepare_saas_reconciliation')).error)throw new Error('saas_reconciliation_failed');
+  let stripeContext:Awaited<ReturnType<typeof saasStripe>>|undefined;
   const squareContexts=new Map<string,ReturnType<typeof squareConnection>>();
   const connectSquare=(entity:string,location:string)=>{
    const key=entity+':'+location;let context=squareContexts.get(key);
    if(!context){context=squareConnection(db,entity,location,deadline-2000);squareContexts.set(key,context);}
    return context;
   };
-  const providers=['stripe','square'].filter(p=>p==='stripe'?stripeConfigured():squareConfigured());
+  const providers=['stripe','square'].filter(p=>p==='stripe'?saasStripeConfigured():squareConfigured());
   for(let turn=0;turn<30&&Date.now()<deadline-5000&&providers.length;turn++){
     const claimed=await db.rpc('claim_next_billing_event',{p_providers:providers});if(claimed.error)throw new Error('event_claim_failed');const job=claimed.data?.[0];if(!job)break;
     const provider=job.provider;
@@ -30,7 +31,7 @@ export async function drainBilling(db:SupabaseClient<Database>){
      const slice=Math.min(deadline-5000,Date.now()+14000);
      if(provider==='square')complete=await reconcileSquareEvent(db,connectSquare,job,slice);
      else{
-      stripeContext??=await sandboxStripe(process.env,{maxNetworkRetries:0,timeout:5000});
+      stripeContext??=await saasStripe(process.env,{maxNetworkRetries:0,timeout:5000});
       complete=await reconcileEvent(db,stripeContext.stripe,stripeContext.platform,job,slice);
      }
     }catch(e){problem=e instanceof Error&&/^[a-z_]+$/.test(e.message)?e.message:'provider_unavailable';failed++;}

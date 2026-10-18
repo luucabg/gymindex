@@ -42,7 +42,7 @@ export type Database = { public: { Tables: {
 "recognition_permissions": { Row: {"organization_id": string;"location_id": string;"student_id": string;"state": string;"evidence_ref": string;"updated_at": string;"updated_by": string}; Insert: never; Update: never; Relationships: [] };
 "recognition_settings": { Row: {"organization_id": string;"enabled": boolean;"provider": string;"reviewed_at": string | null}; Insert: never; Update: never; Relationships: [] };
 "refunds": { Row: {"id": string;"organization_id": string;"location_id": string;"payment_id": string;"amount": number;"reason": string;"provider_reference": string | null;"recorded_by": string | null;"created_at": string}; Insert: never; Update: never; Relationships: [] };
-"saas_accounts": { Row: {"organization_id": string;"status": string;"trial_ends_at": string;"pilot_ends_at": string | null;"stripe_customer_id": string | null;"stripe_subscription_id": string | null;"current_period_end": string | null;"updated_at": string;"seat_limit": number}; Insert: never; Update: never; Relationships: [] };
+"saas_accounts": { Row: {"organization_id": string;"status": string;"trial_ends_at": string;"pilot_ends_at": string | null;"stripe_customer_id": string | null;"stripe_subscription_id": string | null;"current_period_end": string | null;"updated_at": string;"seat_limit": number;"stripe_environment": string;"stripe_account_id": string | null;"stripe_synced_at": string | null;"cancel_at_period_end": boolean}; Insert: never; Update: never; Relationships: [] };
 "saas_changes": { Row: {"id": string;"organization_id": string;"actor_id": string;"subscription_id": string;"customer_id": string;"interval": string;"from_seats": number;"target_seats": number;"status": string;"quote_amount": number | null;"provider_invoice_id": string | null;"created_at": string;"submitted_at": string | null;"applied_at": string | null}; Insert: never; Update: never; Relationships: [] };
 "square_connections": { Row: {"billing_entity_id": string;"organization_id": string;"merchant_id": string;"environment": string;"country": string;"status": string;"locations": Json;"connected_at": string;"refreshed_at": string;"expires_at": string;"last_error": string | null}; Insert: never; Update: never; Relationships: [] };
 "square_contracts": { Row: {"contract_id": string;"organization_id": string;"location_id": string;"billing_entity_id": string;"merchant_id": string;"square_location_id": string;"customer_id": string | null;"card_id": string | null;"plan_id": string | null;"variation_id": string | null;"subscription_id": string | null;"order_id": string | null;"payment_id": string | null}; Insert: never; Update: never; Relationships: [] };
@@ -64,6 +64,7 @@ export type Database = { public: { Tables: {
 "adjust_stock": { Args: {"p_id"?: string | null;"p_org"?: string | null;"p_location"?: string | null;"p_variant"?: string | null;"p_delta"?: number | null;"p_reason"?: string | null}; Returns: undefined };
 "advance_trial_retention": { Args: Record<string, never>; Returns: Json };
 "apply_payment_dispute": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_account"?: string | null;"p_payment"?: string | null;"p_dispute"?: string | null;"p_amount"?: number | null;"p_status"?: string | null}; Returns: undefined };
+"apply_saas_cancellation": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_subscription"?: string | null;"p_cancel"?: boolean | null}; Returns: undefined };
 "apply_square_adjustment": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_merchant"?: string | null;"p_payment"?: string | null;"p_external"?: string | null;"p_amount"?: number | null;"p_kind"?: string | null;"p_status"?: string | null}; Returns: undefined };
 "apply_square_period": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_contract"?: string | null;"p_invoice"?: string | null;"p_amount"?: number | null;"p_due"?: string | null;"p_start"?: string | null;"p_end"?: string | null;"p_state"?: string | null;"p_voided"?: boolean | null;"p_payments"?: Json | null}; Returns: undefined };
 "apply_square_sync": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_contract"?: string | null;"p_status"?: string | null;"p_end"?: string | null;"p_cancel"?: string | null}; Returns: undefined };
@@ -81,6 +82,7 @@ export type Database = { public: { Tables: {
 "bind_payment_connection": { Args: {"p_entity"?: string | null;"p_account"?: string | null;"p_enabled"?: boolean | null;"p_submitted"?: boolean | null}; Returns: undefined };
 "bind_saas_change_invoice": { Args: {"p_id"?: string | null;"p_invoice"?: string | null}; Returns: undefined };
 "bind_saas_customer": { Args: {"p_org"?: string | null;"p_customer"?: string | null}; Returns: undefined };
+"bind_saas_identity": { Args: {"p_org"?: string | null;"p_customer"?: string | null;"p_account"?: string | null;"p_environment"?: string | null}; Returns: undefined };
 "bind_square_checkout_step": { Args: {"p_operation"?: string | null;"p_lease"?: string | null;"p_kind"?: string | null;"p_external"?: string | null}; Returns: undefined };
 "bind_square_resource": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_contract"?: string | null;"p_kind"?: string | null;"p_external"?: string | null}; Returns: undefined };
 "checkpoint_provider_event": { Args: {"p_id"?: string | null;"p_attempt"?: number | null;"p_invoices"?: string[] | null;"p_yield"?: boolean | null}; Returns: undefined };
@@ -105,6 +107,7 @@ export type Database = { public: { Tables: {
 "complete_file": { Args: {"p_id"?: string | null;"p_actor"?: string | null;"p_key"?: string | null;"p_bytes"?: number | null;"p_width"?: number | null;"p_height"?: number | null;"p_mime"?: string | null}; Returns: undefined };
 "complete_square_oauth": { Args: {"p_state"?: string | null;"p_merchant"?: string | null;"p_country"?: string | null;"p_locations"?: Json | null;"p_tokens"?: string | null;"p_expires"?: string | null}; Returns: undefined };
 "complete_square_oauth_v4": { Args: {"p_state"?: string | null;"p_merchant"?: string | null;"p_country"?: string | null;"p_locations"?: Json | null;"p_tokens"?: string | null;"p_expires"?: string | null}; Returns: undefined };
+"configure_saas_provider": { Args: {"p_environment"?: string | null;"p_account"?: string | null;"p_checkout"?: boolean | null}; Returns: undefined };
 "configure_trial_policy": { Args: {"p_enabled"?: boolean | null}; Returns: undefined };
 "consume_square_oauth": { Args: {"p_hash"?: string | null}; Returns: Json };
 "create_due": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_id"?: string | null;"p_student"?: string | null;"p_concept"?: string | null;"p_amount"?: number | null;"p_due"?: string | null}; Returns: string };
@@ -142,6 +145,7 @@ export type Database = { public: { Tables: {
 "guard_square_checkout": { Args: {"p_operation"?: string | null;"p_lease"?: string | null}; Returns: undefined };
 "guard_square_event": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_merchant"?: string | null}; Returns: undefined };
 "import_students": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_source"?: string | null;"p_rows"?: Json | null;"p_confirm"?: boolean | null;"p_names_reviewed"?: boolean | null}; Returns: Json };
+"ingest_saas_stripe_event": { Args: {"p_account"?: string | null;"p_environment"?: string | null;"p_event"?: string | null;"p_type"?: string | null;"p_object"?: string | null}; Returns: string };
 "ingest_square_event": { Args: {"p_merchant"?: string | null;"p_event"?: string | null;"p_type"?: string | null;"p_object"?: string | null}; Returns: string };
 "ingest_stripe_event": { Args: {"p_account"?: string | null;"p_platform"?: string | null;"p_event"?: string | null;"p_type"?: string | null;"p_object"?: string | null}; Returns: string };
 "invitation_delivery": { Args: {"p_org"?: string | null}; Returns: {"invitation_id":string;"delivery":string;"sent_at":string}[] };
@@ -162,6 +166,7 @@ export type Database = { public: { Tables: {
 "prepare_billing_operation": { Args: {"p_org"?: string | null;"p_kind"?: string | null;"p_target"?: string | null;"p_interval"?: string | null;"p_amount"?: number | null;"p_reason"?: string | null;"p_request_id"?: string | null}; Returns: Database['public']['Tables']["billing_operations"]['Row'] };
 "prepare_contract": { Args: {"p_id"?: string | null;"p_plan"?: string | null;"p_student"?: string | null;"p_payer_name"?: string | null;"p_payer_email"?: string | null}; Returns: Database['public']['Tables']["student_contracts"]['Row'] };
 "prepare_saas_change": { Args: {"p_org"?: string | null;"p_seats"?: number | null}; Returns: Database['public']['Tables']["saas_changes"]['Row'] };
+"prepare_saas_reconciliation": { Args: Record<string, never>; Returns: number };
 "prepare_square_card": { Args: {"p_hash"?: string | null;"p_challenge"?: string | null}; Returns: Json };
 "prepare_square_checkout": { Args: {"p_hash"?: string | null;"p_terms"?: string | null;"p_recurring"?: boolean | null;"p_allowed_payers"?: string[] | null}; Returns: Json };
 "prepare_square_checkout_before_preflight": { Args: {"p_hash"?: string | null;"p_terms"?: string | null;"p_recurring"?: boolean | null}; Returns: Json };

@@ -19,11 +19,11 @@ test('Reconciliation accepts a free initial period without an invoice, but never
  const original=keys.map(key=>process.env[key]);keys.forEach((key,i)=>{process.env[key]=i?'price_extra':'price_base';});
  t.after(()=>keys.forEach((key,i)=>{if(original[i]===undefined)delete process.env[key];else process.env[key]=original[i];}));
  const now=Math.floor(Date.now()/1000),end=now+3600,applied:string[]=[];
- const operation={id:'operation',organization_id:'organization',request:{interval:'month',seats:1,free_until:end}};
+ const operation={id:'operation',kind:'saas_checkout',organization_id:'organization',request:{interval:'month',seats:1,free_until:end}};
  const sub={id:'sub_test',customer:'cus_test',livemode:false,status:'active',metadata:{gymindex_operation:operation.id},billing_cycle_anchor:end,latest_invoice:null as null|{amount_due:number;status:string},items:{has_more:false,data:[{price:{id:'price_base'},quantity:1,current_period_start:now,current_period_end:end}]}};
  const db={from:(table:string)=>{const query={select:()=>query,eq:()=>query,single:async()=>({error:null,data:table==='provider_events'?{status:'processing',attempts:1,locked_at:new Date().toISOString()}:operation})};return query;},rpc:async(_name:string,args:{p_status:string})=>{applied.push(args.p_status);return{error:null};}} as unknown as SupabaseClient<Database>;
  const stripe={subscriptions:{retrieve:async()=>sub},prices:{retrieve:async(id:string)=>({livemode:false,active:true,currency:'eur',unit_amount:id==='price_base'?4900:2900,recurring:{interval:'month',interval_count:1}})}} as unknown as Stripe;
- const job={id:'event',account_id:'platform',event_type:'customer.subscription.updated',object_id:sub.id,attempts:1,checkpoint:{}} as Database['public']['Tables']['provider_events']['Row'];
+ const job={id:'event',environment:'sandbox',account_id:'platform',event_type:'customer.subscription.updated',object_id:sub.id,attempts:1,checkpoint:{}} as Database['public']['Tables']['provider_events']['Row'];
  await reconcileEvent(db,stripe,'platform',job);assert.equal(applied.pop(),'trialing');
  sub.billing_cycle_anchor++;await assert.rejects(reconcileEvent(db,stripe,'platform',job),/invalid_trial_invoice/);sub.billing_cycle_anchor=end;
  sub.latest_invoice={amount_due:4900,status:'paid'};await assert.rejects(reconcileEvent(db,stripe,'platform',job),/invalid_trial_invoice/);

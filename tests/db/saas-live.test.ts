@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {database,identity,asUser,createOrg,location} from './harness.ts';
+const platform='acct_1URcU0L1q22tuLIq';
+test('Live SaaS database isolates environments, freezes checkout parameters, preserves paid cancellation and queues verified owner mail once',async()=>{
+ const db=await database();try{
+  const owner=await identity(db,'live-synthetic@example.test');await asUser(db,owner);const org=await createOrg(db,'Live fixture');await location(db,org,'Synthetic');
+  await assert.rejects(db.query("select public.configure_saas_provider('live',$1,true)",[platform]),/permission denied/);
+  await db.exec('reset role;set role service_role');await db.query("select public.configure_saas_provider('live',$1,false)",[platform]);
+  await assert.rejects(db.query("select public.configure_saas_provider('live','acct_other',true)"),/invalid_provider/);
+  await asUser(db,owner);await assert.rejects(db.query("select public.prepare_billing_operation($1,'saas_checkout',$1,'month')",[org]),/checkout_disabled/);
+  await db.exec('reset role;set role service_role');await db.query("select public.configure_saas_provider('live',$1,true)",[platform]);
+  await asUser(db,owner);const op=(await db.query<{id:string;request:{checkout_version:number;free_until:number;environment:string}}>("select (public.prepare_billing_operation($1,'saas_checkout',$1,'month')).*",[org])).rows[0];
+  assert.equal(op.request.checkout_version,2);assert.equal(op.request.environment,'live');assert.ok(op.request.free_until>Date.now()/1000);
+  await db.exec('reset role;set role service_role');
+  await assert.rejects(db.query("select public.bind_saas_customer($1,'cus_test')",[org]),/provider_identity_required/);
+  await db.query("select public.bind_saas_identity($1,'cus_synthetic',$2,'live')",[org,platform]);
+  await assert.rejects(db.query("select public.bind_saas_identity($1,'cus_synthetic',$2,'sandbox')",[org,platform]),/provider_identity_mismatch/);
+  await assert.rejects(db.query("select public.configure_saas_provider('sandbox','acct_other',true)"),/provider_migration_forbidden/);
+  await db.query("select public.complete_billing_operation($1,'cs_synthetic','https://checkout.stripe.com/c/pay/synthetic')",[op.id]);
+  assert.equal((await db.query<{n:number}>('select public.prepare_saas_reconciliation() n')).rows[0].n,1);
+  await db.query('select public.prepare_saas_reconciliation()');
+  assert.equal((await db.query("select id from public.provider_events where object_id='cs_synthetic'")).rows.length,1);
+  const ingest=(mode:string,object='sub_synthetic')=>db.query<{id:string}>("select public.ingest_saas_stripe_event($1,$2,'evt_synthetic','customer.subscription.updated',$3) id",[platform,mode,object]);
+  await assert.rejects(ingest('sandbox'),/unknown_account/);const event=(await ingest('live')).rows[0].id;assert.equal((await ingest('live')).rows[0].id,event);await assert.rejects(ingest('live','sub_other'),/event_conflict/);
+  await db.query('select * from public.claim_provider_event_by_id($1)',[event]);
+  const apply=(id=event)=>db.query("select public.apply_subscription($1,$2,$2,'sub_synthetic','cus_synthetic','active',now()+interval '30 days',1,$3,1)",[op.id,platform,id]);
+  await apply();await apply();
+  await db.query("select public.apply_saas_cancellation($1,1,'sub_synthetic',true)",[event]);await db.query("select public.apply_saas_cancellation($1,1,'sub_synthetic',true)",[event]);
+  const account=(await db.query<{status:string;cancel_at_period_end:boolean;current_period_end:Date}>('select * from public.saas_accounts where organization_id=$1',[org])).rows[0];
+  assert.equal(account.status,'active');assert.equal(account.cancel_at_period_end,true);assert.ok(new Date(account.current_period_end)>new Date());
+  assert.equal((await db.query("select * from public.email_outbox where organization_id=$1 and template='saas_notice'",[org])).rows.length,2);
+  await db.query('select public.finish_provider_event($1,1)',[event]);
+  const falseEvent=(await db.query<{id:string}>("select public.ingest_stripe_event($1,$1,'evt_false','customer.subscription.updated','sub_synthetic') id",[platform])).rows[0].id;
+  await db.query('select * from public.claim_provider_event_by_id($1)',[falseEvent]);await assert.rejects(apply(falseEvent),/provider_identity_mismatch/);
+  await db.query("select public.configure_saas_provider('live',$1,false)",[platform]);
+  await db.query('select public.finish_provider_event($1,1)',[falseEvent]);
+  const next=(await db.query<{id:string}>("select public.ingest_saas_stripe_event($1,'live','evt_next','customer.subscription.updated','sub_synthetic') id",[platform])).rows[0].id;
+  await db.query('select * from public.claim_provider_event_by_id($1)',[next]);await apply(next);
+  await db.exec('reset role');await db.query("update public.saas_accounts set stripe_synced_at=now()-interval '8 hours' where organization_id=$1",[org]);await db.exec('set role service_role');
+  assert.equal((await db.query<{n:number}>('select public.prepare_saas_reconciliation() n')).rows[0].n,1);
+ }finally{await db.close();}
+});

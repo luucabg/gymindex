@@ -1,7 +1,7 @@
 import type Stripe from 'stripe';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import type {Database} from '../db/database.types.ts';
-import {objectId,saasPrices} from './stripe.ts';
+import {objectId,saasPrices,liveStripeReady} from './stripe.ts';
 type EventJob=Database['public']['Tables']['provider_events']['Row'];
 const done=(result:{error:unknown})=>{if(result.error)throw new Error('reconciliation_failed');};
 export function subscriptionStatus(status:string,paid:boolean){
@@ -9,14 +9,17 @@ export function subscriptionStatus(status:string,paid:boolean){
  return ['canceled','incomplete_expired'].includes(status)?'cancelled':'past_due';
 }
 export async function reconcileEvent(db:SupabaseClient<Database>,stripe:Stripe,platform:string,job:EventJob,deadline=Date.now()+35000){
+ const live=liveStripeReady();
+ if(job.environment!==(live?'live':'sandbox')||live&&job.account_id!==platform)throw new Error('provider_identity_mismatch');
  const finishedInvoices=new Set<string>((job.checkpoint as {invoices?:string[]})?.invoices||[]);
  const opts=job.account_id===platform?{}:{stripeAccount:job.account_id};
  const guard=async()=>{if(Date.now()>deadline)throw new Error('slice_exhausted');const check=await db.from('provider_events').select('status,attempts,locked_at').eq('id',job.id).single();if(check.error||!check.data||check.data.status!=='processing'||check.data.attempts!==job.attempts||Date.parse(check.data.locked_at||'')<Date.now()-240000)throw new Error('stale_job');};
  const subscription=async(id:string)=>{
   let sub=await stripe.subscriptions.retrieve(id,{expand:['latest_invoice']},opts);
-  if(sub.livemode||!sub.metadata.gymindex_operation)throw new Error('unmapped_subscription');
+  if(sub.livemode!==live||!sub.metadata.gymindex_operation)throw new Error('unmapped_subscription');
   const op=await db.from('billing_operations').select('*').eq('id',sub.metadata.gymindex_operation).single();
   if(op.error||!op.data)throw new Error('unmapped_operation');
+  if(job.account_id===platform&&(op.data.kind!=='saas_checkout'||live&&((op.data.request as {environment?:string;account_id?:string}).environment!=='live'||(op.data.request as {account_id?:string}).account_id!==platform)))throw new Error('unmapped_operation');
   const invoice=typeof sub.latest_invoice==='object'?sub.latest_invoice:null;
   let state=subscriptionStatus(sub.status,invoice?.status==='paid'||job.account_id===platform&&!!sub.pending_update&&sub.status==='active');
   const items=sub.items.data;if(!items.length||items.length>2||sub.items.has_more)throw new Error('invalid_subscription_items');
@@ -40,6 +43,9 @@ export async function reconcileEvent(db:SupabaseClient<Database>,stripe:Stripe,p
   }
   const customer=objectId(sub.customer);if(!customer)throw new Error('missing_customer');
   await guard();done(await db.rpc('apply_subscription',{p_event:job.id,p_attempt:job.attempts,p_operation:op.data.id,p_account:job.account_id,p_platform:platform,p_subscription:sub.id,p_customer:customer,p_status:state,p_period_end:new Date(Math.min(...items.map(i=>i.current_period_end))*1000).toISOString(),p_seats:seats}));
+  if(job.account_id===platform&&(op.data.request as {checkout_version?:number}).checkout_version===2){
+   await guard();done(await db.rpc('apply_saas_cancellation',{p_event:job.id,p_attempt:job.attempts,p_subscription:sub.id,p_cancel:sub.cancel_at_period_end||!!sub.cancel_at}));
+  }
   if(job.account_id!==platform){
    const contract=await db.from('student_contracts').select('id,location_id,cancellation_sync_pending').eq('id',op.data.target_id).single();if(contract.error||!contract.data)throw new Error('contract_missing');
    const location=await db.from('locations').select('timezone').eq('id',contract.data.location_id).single();if(location.error||!location.data)throw new Error('location_missing');
@@ -105,7 +111,7 @@ export async function reconcileEvent(db:SupabaseClient<Database>,stripe:Stripe,p
  }else if(job.event_type.startsWith('customer.subscription.')){return await subscription(job.object_id)!==false;
  }else if(job.event_type.startsWith('invoice.')){
   const invoice=await stripe.invoices.retrieve(job.object_id,{},opts);
-  if(invoice.livemode||invoice.currency!=='eur')throw new Error('invalid_invoice');
+  if(invoice.livemode!==live||invoice.currency!=='eur')throw new Error('invalid_invoice');
   const subId=objectId(invoice.parent?.subscription_details?.subscription);if(!subId)throw new Error('subscription_missing');
   return await subscription(subId)!==false;
  }else if(job.event_type.startsWith('refund.')){
@@ -117,7 +123,7 @@ export async function reconcileEvent(db:SupabaseClient<Database>,stripe:Stripe,p
   }
  }else if(job.event_type.startsWith('charge.dispute.')){if(job.account_id===platform)throw new Error('platform_dispute_requires_review');await applyDispute(await stripe.disputes.retrieve(job.object_id,{},opts));
  }else if(job.event_type.startsWith('checkout.session.')){
-  let session=await stripe.checkout.sessions.retrieve(job.object_id,{},opts);if(session.livemode)throw new Error('live_session_rejected');
+  let session=await stripe.checkout.sessions.retrieve(job.object_id,{},opts);if(session.livemode!==live)throw new Error('session_environment_mismatch');
   const op=session.metadata?.gymindex_operation;if(!op)throw new Error('unmapped_session');
   const operation=await db.from('billing_operations').select('request,kind,target_id').eq('id',op).single();if(operation.error||operation.data.kind!=='tuition_checkout'||(operation.data.request as {account_id?:string}).account_id!==job.account_id){if(job.account_id!==platform)throw new Error('checkout_assignment_conflict');}
   const attempt=await db.from('payer_checkout_attempts').select('id').eq('id',op).maybeSingle();if(attempt.error)throw new Error('checkout_lookup_failed');

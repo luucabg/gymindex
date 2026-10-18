@@ -34,8 +34,10 @@ export async function stripeReadiness(stripe,env,mode){
   check('business_submitted',account.details_submitted===true);
   check('charges_enabled',account.charges_enabled===true);
   check('payouts_enabled',account.payouts_enabled===true);
-  check('verification_current',Boolean(account.requirements)&&!account.requirements.disabled_reason&&!account.requirements.currently_due?.length&&!account.requirements.past_due?.length&&!account.requirements.pending_verification?.length);
-  check('public_business_profile',account.business_profile?.url===target.origin&&Boolean(account.business_profile?.support_email)&&Boolean(account.business_profile?.name));
+  if(account.requirements)check('verification_current',!account.requirements.disabled_reason&&!account.requirements.currently_due?.length&&!account.requirements.past_due?.length&&!account.requirements.pending_verification?.length);
+  else checks.push({id:'verification_current',status:'unavailable'});
+  let publicOrigin;try{const raw=account.business_profile?.url||'';publicOrigin=new URL(raw.startsWith('https://')?raw:'https://'+raw).origin;}catch{}
+  check('public_business_profile',publicOrigin===target.origin&&Boolean(account.business_profile?.support_email)&&Boolean(account.business_profile?.name));
  }
  check('branding_icon',Boolean(account.settings?.branding?.icon));
  for(const [name,interval,annual,extra] of [['MONTH_BASE','month',false,false],['MONTH_EXTRA','month',false,true],['YEAR_BASE','year',true,false],['YEAR_EXTRA','year',true,true]]){
@@ -44,9 +46,8 @@ export async function stripeReadiness(stripe,env,mode){
   const price=await stripe.prices.retrieve(id);
   const amount=extra?estimatePlan(2,annual).additional:estimatePlan(1,annual).first;
   check(`price_${name.toLowerCase()}`,price.livemode===live&&price.active&&price.currency==='eur'&&price.unit_amount===amount&&price.billing_scheme==='per_unit'&&!price.transform_quantity&&price.recurring?.interval===interval&&price.recurring.interval_count===1&&price.recurring.usage_type==='licensed'&&price.metadata?.application==='gymindex');
-  // Published prices explicitly exclude taxes. This checks the price setting,
-  // not the owner's tax registrations or the Checkout tax implementation.
-  if(live)check(`tax_behavior_${name.toLowerCase()}`,price.tax_behavior==='exclusive');
+  // Checkout explicitly disables tax calculation. The owner manages fiscal invoicing.
+  // A Price tax_behavior does not establish whether a sale is exempt.
  }
  const portalId=env.STRIPE_PORTAL_CONFIGURATION;
  if(!/^bpc_[A-Za-z0-9]+$/.test(portalId||''))check('customer_portal',false);
@@ -60,7 +61,7 @@ export async function stripeReadiness(stripe,env,mode){
  const matching=hooks.filter(h=>h.url===`${target.origin}/api/stripe/webhook`&&h.livemode===live&&h.status==='enabled');
  check('single_webhook',matching.length===1);
  check('webhook_api_version',matching.length===1&&matching[0].api_version===apiVersion);
- check('webhook_events',matching.length===1&&events.every(e=>matching[0].enabled_events.includes(e)||matching[0].enabled_events.includes('*')));
+ check('webhook_events',matching.length===1&&[...events,...(live?['invoice.payment_action_required']:[])].every(e=>matching[0].enabled_events.includes(e)||matching[0].enabled_events.includes('*')));
  check('webhook_signing_secret_present',/^whsec_/.test(env.STRIPE_WEBHOOK_SECRET||''));
  return {scope:'stripe_configuration_only',mode,account:account.id,origin:target.origin,checkedAt:new Date().toISOString(),configurationPassed:checks.every(c=>c.status==='passed'),checks,
   notVerified:['webhook_signature_delivery','application_live_runtime_and_database','customer_billing_details_and_tax_treatment','legal_pages_content_and_availability','public_registration_and_email','live_payment_and_bank_payout']};

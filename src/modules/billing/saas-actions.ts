@@ -2,7 +2,7 @@
 import {revalidatePath} from 'next/cache';
 import {requireUser} from '@/lib/auth/server';
 import {systemClient} from '@/lib/db/system';
-import {sandboxStripe} from '@/lib/payments/stripe';
+import {saasStripe} from '@/lib/payments/stripe';
 import {previewSaasChange,submitSaasChange} from '@/lib/payments/saas-change';
 import {reconcileEvent} from '@/lib/payments/reconcile';
 import {checked,completed} from '@/modules/core/data';
@@ -16,7 +16,9 @@ export async function changeSaasSeats(_:SaasChangeState,form:FormData):Promise<S
  const {db}=await requireUser(locale);
  if(form.get('operation')==='edit')return{};
  try{
-  const {stripe,platform}=await sandboxStripe(),system=systemClient();
+  const {stripe,platform,live}=await saasStripe(),system=systemClient();
+  const binding=checked(await db.from('saas_accounts').select('stripe_environment,stripe_account_id').eq('organization_id',org).single());
+  if(binding.stripe_environment!==(live?'live':'sandbox')||binding.stripe_account_id&&binding.stripe_account_id!==platform||live&&!binding.stripe_account_id)throw new Error('provider_identity_mismatch');
   if(form.get('operation')==='confirm'){
    let change=checked(await db.from('saas_changes').select('*').eq('id',String(form.get('quote_id'))).eq('organization_id',org).single());
    // Recheck the owner, current entitlement and the durable operation before any provider mutation.
@@ -29,7 +31,7 @@ export async function changeSaasSeats(_:SaasChangeState,form:FormData):Promise<S
      return{error:tr(locale,'El plazo de pago de la ampliación ha caducado. Puedes solicitar un nuevo importe. Tu suscripción actual no cambia.','The expansion payment window expired. You can request a new quote. Your current subscription stays unchanged.','O prazo de pagamento da ampliação expirou. Pode pedir um novo orçamento. A subscrição atual mantém-se.')};
     }
     completed(await system.rpc('bind_saas_change_invoice',{p_id:change.id,p_invoice:result.invoice}));
-    const event=checked(await system.rpc('ingest_stripe_event',{p_account:platform,p_platform:platform,p_event:`evt_gymindex_change_${change.id}_${result.paid?'paid':'pending'}`,p_type:'customer.subscription.updated',p_object:change.subscription_id}));
+    const event=checked(live?await system.rpc('ingest_saas_stripe_event',{p_account:platform,p_environment:'live',p_event:`evt_gymindex_change_${change.id}_${result.paid?'paid':'pending'}`,p_type:'customer.subscription.updated',p_object:change.subscription_id}):await system.rpc('ingest_stripe_event',{p_account:platform,p_platform:platform,p_event:`evt_gymindex_change_${change.id}_${result.paid?'paid':'pending'}`,p_type:'customer.subscription.updated',p_object:change.subscription_id}));
     const job=checked(await system.rpc('claim_provider_event_by_id',{p_id:event}))[0];
     if(job){
      let failure:string|null=null;
