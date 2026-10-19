@@ -2,7 +2,9 @@
 
 ## 19/10/2026. Revisión general, correos y aceptación contractual
 
-Cambios preparados para publicación: correos resistentes a nombres largos,
+Publicado en gymindex.app y staging.gymindex.app sobre b48cc9e. CI 39238599343
+aprobada y tres recorridos alojados de once pantallas aprobados. Corregida también
+la precarga indebida del CSV de Cobros. Cambios publicados: correos resistentes a nombres largos,
 fechas y avisos de prueba corregidos; cinco documentos legales ES/EN/PT con
 versiones e impresión; aceptación expresa en registro y creación de equipo.
 La migración 73 ya se ha aplicado en staging y principal tras copias de esquema,

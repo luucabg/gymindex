@@ -2,6 +2,30 @@
 
 ## 19/10/2026. Revisión general retomada después del apagado
 
+Publicado en gymindex.app y staging.gymindex.app. Código funcional final
+`b48cc9e6a8c5bf68e994f175b4922866149f66cc`. CI [39238599343](https://github.com/luucabg/gymindex/actions/runs/39238599343)
+aprobada: 77 pruebas unitarias, 73 PostgreSQL, tipos, lint, compilación y
+exportación de revisión. Despliegues `dpl_8fuhKxSY8dvUp8mH3HNegfRZBrCR` en principal y
+`dpl_8csQpfXd5gU9oVdbwPktZH9wPZcJ` en staging, Ready y alias verificados por identificador.
+
+Tres recorridos alojados aprobados con datos ficticios: iPhone y Android en
+principal, iPhone en staging. Once pantallas por recorrido, alta abierta/cerrada,
+cinturón de ocho grados y dirección de marcas, sin desbordamientos ni errores de
+página en esos estados. Descarga CSV real bajo petición en los tres recorridos,
+cero peticiones anticipadas y una al pulsar. La comprobación Android que antes
+quedaba pendiente pasa después de corregir el enlace. Sin cambios en alumnos
+reales ni cobros. Además, 32 grupos de comprobación pública legal/registro en
+los dos dominios y 12 de páginas públicas, redirecciones y API privada. La prueba
+pública se ejecutó sobre e25ea1f; la única modificación funcional posterior es
+el enlace de exportación de Cobros, verificado sobre b48cc9e.
+
+Capturas navegables: `.local/release-audit/index.html`. Evidencias alojadas en
+`.local/release-audit/hosted`, prueba de precarga en android-payments-fixed.log
+y logs de CI en ci-39237423541.log y ci-39238599343.log. Las capturas estables
+excluyen los fotogramas intermedios de animación; se comprobó opacidad final del
+diálogo antes de capturarlo. Los límites de dispositivos y revisión jurídica
+descritos debajo siguen pendientes.
+
 La revisión conserva la publicación anterior de cinturones, fotos y auditoría.
 Los nuevos cambios corrigen correo, añaden documentación y registran aceptación
 contractual. Las tarifas e integraciones permanecen iguales. El usuario autorizó

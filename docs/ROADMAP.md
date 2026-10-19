@@ -2,6 +2,7 @@
 
 ## 19/10/2026. Revisión general y contratación
 
+Publicación b48cc9e comprobada en ambos dominios, CI 39238599343 aprobada.
 Verificados correos, recorridos de alumnos y documentos ES/EN/PT. Migración 73
 aplicada en staging y principal sin cambiar datos anteriores. Aceptación expresa
 y conservación de 30 días solo para nuevos equipos. Publicación final registrada

@@ -2,6 +2,11 @@
 
 ## 19/10/2026. Revisión general y documentos contractuales
 
+Publicación verificada sobre b48cc9e, CI 39238599343 aprobada. Tres recorridos
+alojados de once pantallas, descarga bajo petición, 32 grupos públicos legales y
+12 de HTTP/redirección/API. Datos ficticios y capturas revisadas. Detalle de
+versiones, comandos, fallos previos y límites en HANDOFF_LATEST.md.
+
 Mapa previo de pantallas, roles, tareas y estados en `.local/release-audit/plan.md`.
 Cobertura ejecutada: web pública ES/EN/PT, acceso, registro, confirmación,
 recuperación por correo, onboarding y horarios; resumen y cambios de sede/equipo;
