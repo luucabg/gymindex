@@ -3,8 +3,11 @@
 ## 19/10/2026. Sedes adicionales y trayectoria del alumno
 
 Implementado el acceso directo a la ampliación desde Sedes y personal, con
-presupuesto de Stripe, confirmación y alta posterior de la sede. Validación final
-y publicación pendientes de registrar en HANDOFF_LATEST.
+presupuesto de Stripe, confirmación y alta posterior de la sede. Publicado en
+ambos dominios sobre 8e9326d, comprobado en cuatro recorridos alojados. Pruebas
+externas Sandbox, regresiones y límites registrados en HANDOFF_LATEST. La
+contratación que aún conserva días gratuitos mantiene el límite existente de
+ampliar después del primer cobro confirmado.
 
 Próxima decisión de producto: cuenta personal privada con varias academias e
 historial deportivo compartido por autorización. Alcance, identidad, procedencia

@@ -5,8 +5,15 @@
 La contratación adicional se muestra en «Sedes y personal» al agotar la capacidad.
 Reutiliza el prorrateo y la suscripción de Stripe existentes. Hay resumen del pago
 actual, tarifa por período, renovación conjunta y comprobación del pago pendiente.
-No requiere migraciones. Pruebas locales aprobadas tras corregir dos fallos de interfaz/fixture.
-Publicación de este bloque pendiente de comprobación alojada.
+Publicado en gymindex.app y staging.gymindex.app sobre 8e9326d, con alias
+verificados. No requiere migraciones. Catorce escenarios distintos verificados
+con Stripe Sandbox y datos ficticios, incluidos los reintentos tras corregir
+fallos. CI 39242224357 aprobada sobre 308ab97; los ajustes posteriores de estilo
+se comprobaron con compilación, tipos, lint y regresiones Chrome/WebKit.
+Cuatro recorridos alojados aprobados sobre la versión final: iPhone y Android
+en principal, iPhone y escritorio en staging, sin enviar pagos. Se corrigieron
+la selección perdida, las columnas heredadas del presupuesto y la ocultación
+del botón por la barra inferior móvil. Detalles y límites en HANDOFF_LATEST.
 
 Cuenta personal y trayectoria entre academias: propuesta documentada, no
 implementada, en STUDENT_ACCOUNT_PROPOSAL.md. No existe acceso cruzado nuevo.

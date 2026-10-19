@@ -2,8 +2,8 @@
 
 ## 19/10/2026. Contratación de sedes adicionales y cuenta del alumno
 
-Implementación y verificaciones locales terminadas. Publicación pendiente de
-registrar tras comprobar despliegues y alias. No requiere migración ni cambio de
+Publicado y comprobado en gymindex.app y staging.gymindex.app sobre
+`8e9326dc1f2dc6368312d0f6265690f949df5cf4`. No requiere migración ni cambio de
 credenciales. No se han realizado cargos reales.
 
 ### Cambios
@@ -43,6 +43,33 @@ permisos, verificación del emisor, menores y conservación individual.
 - La aserción de punto de pulsación móvil falló porque la navegación inferior tapaba el botón tras desplazarlo. Corregido el scroll-padding inferior compartido. Prueba antes en scroll-before.log; dos recorridos Chrome/WebKit aprobados después en scroll-after.log, con confirmación Sandbox a 0 euros. Compilación, tipos y lint repetidos tras el ajuste.
 - Capturas antes/después y revisiones en .local/location-expansion. Foco comprobado por aserción y capturas inspeccionadas. Emulación móvil, no dispositivos físicos.
 - Solo cuenta Sandbox `acct_1URcU7LTwBWJk28b`, tarjetas de prueba y correos example.test. Cada escenario cancela su propia suscripción ficticia y elimina su cliente al terminar. La prueba SCA verifica el estado pendiente y no completa el desafío externo.
+
+### Publicación y comprobaciones alojadas
+
+- CI [39242224357](https://github.com/luucabg/gymindex/actions/runs/39242224357)
+  aprobada sobre 308ab97: 77 unitarias, 73 PostgreSQL, tipos generados, tipos,
+  lint, compilación y exportación. Los cambios posteriores fueron estilos y
+  sus regresiones, comprobados con build, typecheck, lint y las pruebas de
+  Configuración indicadas arriba. No se atribuye esa CI al commit posterior.
+- Despliegues Ready y alias exactos comprobados con
+  `node .local/ux-release/vercel.mjs verify 8e9326dc1f2dc6368312d0f6265690f949df5cf4`:
+  principal `dpl_6dvNVHnuQnyMZd9sPQZ2MGZjrQhs`,
+  staging `dpl_BoyyKXtkDb5885HB4aUKLCXAJ7H1`.
+- `node .local/location-expansion/hosted.mjs <main|stage> <iphone|android|desktop> 8e9326dc1f2dc6368312d0f6265690f949df5cf4`:
+  main/iphone, main/android, stage/iphone y stage/desktop aprobados. Acceso con
+  usuarios ficticios, Equipo y Configuración sin errores de página ni
+  desbordamientos. En staging, presupuesto externo Sandbox, filas en una
+  columna, botón no tapado y vuelta al selector. No se envía el pago alojado.
+- Capturas y resultados en `.local/location-expansion/hosted-*`. Inspeccionada
+  la captura final `hosted-stage-iphone/quote-actions-viewport.png`, sin estilos
+  inyectados. La prueba exploratoria con estilo inyectado fue solo diagnóstico
+  y no se utiliza como evidencia de funcionamiento publicado.
+- Copia de revisión previa: `.local/review/2026-10-19T11-05-59-603Z/gymindex-review.zip`.
+  Commits y push comprobados sin secretos. No se modificaron datos reales,
+  contratos existentes, fechas de renovación, permisos ni precios.
+- Límites: móviles emulados, sin prueba física ni lector de pantalla; no se
+  completó el desafío SCA externo ni se hizo un cobro real. La cuenta personal
+  compartida sigue siendo una propuesta. No activa acceso entre academias.
 
 ## 19/10/2026. Revisión general retomada después del apagado
 

@@ -2,6 +2,13 @@
 
 ## 19/10/2026. Recorrido de sedes adicionales
 
+Publicado sobre 8e9326d en ambos dominios. Catorce escenarios locales distintos
+cubiertos con Stripe externo Sandbox, con reejecución de los fallidos después
+de corregirlos. Cuatro recorridos alojados de la versión final aprobados, sin
+confirmar pagos: iPhone/Android en principal e iPhone/escritorio en staging.
+Presupuesto, foco, punto de pulsación, retorno y capturas finales revisados.
+Comandos, historial de fallos y límites en HANDOFF_LATEST.md.
+
 Hallazgo comprobado: al agotar las sedes, la pantalla remitía a Configuración,
 con un enlace genérico y sin mostrar el precio. El cálculo prorrateado ya existía.
 El presupuesto aún contenía «Impuestos aparte», incompatible con el precio total
