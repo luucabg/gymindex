@@ -6,7 +6,8 @@ Implementada la primera fase privada para adultos: identidad única, múltiples
 academias, graduaciones con procedencia y profesor confirmado por el emisor,
 consulta temporal revocable, exportación y coexistencia con gestión. Reutiliza
 Supabase Auth y el historial de cada academia. Migración 74 y pruebas propias.
-Publicación en comprobación final, con evidencias en HANDOFF_LATEST.
+Publicado en ambos dominios sobre 0dc29e0, con CI aprobada y tres recorridos
+alojados verificados. Evidencias y límites en HANDOFF_LATEST.
 
 Quedan fuera de esta fase tutores/menores, perfiles públicos, mensajería,
 validación federativa y archivo personal independiente cuando el origen borra

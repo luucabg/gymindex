@@ -1,6 +1,6 @@
 # Cuenta de alumno
 
-Encargo autorizado el 19/10/2026. Implementada y verificada localmente. Publicación pendiente de las comprobaciones finales.
+Encargo autorizado el 19/10/2026. Implementada y publicada en ambos dominios sobre 0dc29e0. CI 39251188532 aprobada.
 
 ## Decisiones y límites
 
@@ -78,7 +78,9 @@ comprobada en los tres navegadores. Quince escenarios de regresión de navegaci�
 y ficha aprobados, con reejecución del caso WebKit de repetición de POST tras
 configurar el test para que el service worker no oculte la petición a Playwright.
 Las doce pruebas del área personal mantienen habilitado el service worker.
-Resultado alojado y comandos definitivos en HANDOFF_LATEST.md. Solo datos ficticios.
+Tres recorridos alojados aprobados: iPhone en principal y staging, Android en
+principal. Seis comprobaciones HTTP por dominio/idioma y dos exportaciones
+anónimas denegadas. Comandos definitivos en HANDOFF_LATEST.md. Solo datos ficticios.
 
 Límites: no prueba física de teléfonos ni lector de pantalla. Sin tutores/menores,
 perfiles públicos, conservación independiente del origen o homologación de

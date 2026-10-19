@@ -31,7 +31,10 @@ Capturas reales de escritorio, iPhone WebKit y Pixel Chrome en
 permisos, cuenta ES/EN/PT y correo de invitación a 390 px. Sin solapamiento ni
 desbordamiento horizontal en las comprobaciones. Playwright CLI se utilizó
 además para abrir el portal, cambiar a Mi cuenta e inspeccionar la vista móvil.
-Los resultados finales de navegador y publicación se registran en HANDOFF_LATEST.
+Doce escenarios nuevos y quince de regresión aprobados con reejecución del caso
+corregido. Publicación 0dc29e0, CI 39251188532 aprobada. Tres recorridos
+alojados con capturas revisadas, iPhone principal/staging y Android principal.
+Evidencias y fallos del script alojado corregidos en HANDOFF_LATEST.
 
 Límites: emulación, sin teléfono físico ni lector de pantalla; email nuevo con
 proveedor local y confirmación Auth en Mailpit, sin atribuir entrega externa.

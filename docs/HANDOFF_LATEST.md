@@ -2,8 +2,9 @@
 
 ## 19/10/2026. Cuenta única de alumno y varias academias
 
-Implementado; publicación y comprobación alojada en curso. Alcance y decisiones
-en STUDENT_ACCOUNTS.md. Datos ficticios exclusivamente, sin pagos ni Aimos.
+Publicado y comprobado en gymindex.app y staging.gymindex.app sobre
+`0dc29e084feef6ef2192563e6e22907f14aba175`. CI 39251188532 aprobada. Alcance y decisiones en
+STUDENT_ACCOUNTS.md. Datos ficticios exclusivamente, sin pagos ni Aimos.
 
 ### Recorrido
 
@@ -48,7 +49,35 @@ No se han ignorado errores de página para aprobar las pruebas.
 
 Copias de esquema/datos/roles en .local/release-audit/migration74. Migración 74
 aplicada en staging y principal, sin cambios en 23 tablas comparadas dentro de
-cada transacción. Commit, CI, alias y comprobaciones alojadas pendientes.
+cada transacción. Copias verificadas antes de aplicar, migración 74 registrada
+y permisos consultados después: ningún acceso anónimo al historial ni SELECT
+directo a los permisos de compartir. Ninguna cuenta se vinculó automáticamente.
+
+Commit funcional `0dc29e084feef6ef2192563e6e22907f14aba175` publicado mediante push a main.
+`npm run check:staged` revisó 46 rutas sin archivos excluidos ni patrones de
+credenciales. Diff sin errores; paquete de revisión exportado fuera de Git.
+Identidades verificadas: GitHub luucabg y proyectos Vercel gymindex/gymindex-staging.
+`gh workflow run verify.yml --ref main` produjo CI 39251188532 aprobada con
+unitarias, PostgreSQL, regeneración de tipos, TypeScript, lint, build y exportación.
+
+`node .local/ux-release/vercel.mjs verify 0dc29e084feef6ef2192563e6e22907f14aba175` confirmó estado READY y ambos
+alias asociados al commit exacto. Tres recorridos alojados aprobados:
+`node .local/student-accounts/hosted.mjs stage iphone 0dc29e084feef6ef2192563e6e22907f14aba175`,
+`node .local/student-accounts/hosted.mjs main android 0dc29e084feef6ef2192563e6e22907f14aba175` y
+`node .local/student-accounts/hosted.mjs main iphone 0dc29e084feef6ef2192563e6e22907f14aba175`.
+Cada uno comprueba dos academias, tres registros exportados, profesor confirmado,
+consulta concedida y retirada, retorno a gestión y ficha vinculada. Cero errores
+de página y sin desbordamiento horizontal en las capturas inspeccionadas.
+El primer intento de staging interrumpió una navegación administrativa todavía
+pendiente. Se corrigió la espera del script por la URL final y por las precargas
+antes de una navegación completa; se repitió sin ocultar errores.
+
+`node .local/student-accounts/http.mjs`: seis combinaciones dominio/idioma con
+documento, invitación inválida segura y redirección de acceso anónimo, además de
+dos exportaciones anónimas denegadas y cabeceras privadas. Capturas y resultados
+en .local/student-accounts/hosted-main, hosted-stage y http-results.json.
+Las dos academias por entorno son sintéticas y están identificadas como ficticias;
+no se usaron fichas reales ni se enviaron mensajes a dominios .test.
 
 Arranque local: Supabase CLI con Docker; guardar su salida local de status en
 .local/supabase.env sin versionarla. El wrapper .local/release-audit/local-env.mjs

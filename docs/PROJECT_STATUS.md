@@ -10,8 +10,11 @@ profesor y fecha de una graduación. No hay membresías administrativas automát
 
 Migración 74 aplicada en staging y principal tras copias de esquema, datos y
 roles; 23 tablas anteriores idénticas dentro de cada transacción y cero vínculos
-automáticos. Publicación pendiente de finalizar las comprobaciones. Pruebas
-locales registradas en STUDENT_ACCOUNTS.md; entrega vigente en HANDOFF_LATEST.
+automáticos. Publicado en ambos dominios sobre 0dc29e0 y CI 39251188532
+aprobada. 78 unitarias, 76 PostgreSQL y 27 escenarios locales distintos de
+navegador aprobados con reejecución del caso corregido. Tres recorridos alojados:
+iPhone en staging y principal, Android en principal. Entrega y límites en
+HANDOFF_LATEST.md y STUDENT_ACCOUNTS.md.
 
 Primera versión para adultos. El historial se consulta en la academia de origen:
 si se borra o se desvincula, deja de mostrarse en el área personal. Exportación
@@ -34,8 +37,8 @@ en principal, iPhone y escritorio en staging, sin enviar pagos. Se corrigieron
 la selección perdida, las columnas heredadas del presupuesto y la ocultación
 del botón por la barra inferior móvil. Detalles y límites en HANDOFF_LATEST.
 
-Cuenta personal y trayectoria entre academias: propuesta documentada, no
-implementada, en STUDENT_ACCOUNT_PROPOSAL.md. No existe acceso cruzado nuevo.
+En esa entrega la cuenta personal estaba solo propuesta. La implementación
+posterior, sus permisos y límites figuran en el apartado vigente superior.
 
 ## 19/10/2026. Revisión general, correos y aceptación contractual
 
