@@ -1,5 +1,22 @@
 # Estado vigente de gymindex
 
+## 19/10/2026. Incorporación con deuda y cobertura
+
+La importación añade un modo optativo para deuda vencida en EUR, plan de origen,
+fecha de corte y un período ya pagado. Revisión de totales, errores por fila,
+guardado atómico e idempotencia comprobados. No crea contratos ni pagos.
+La ficha mantiene acceso y deuda separados; impide solapar una nueva cuota y
+permite retirar una cobertura incorrecta con motivo. Exportación incluida.
+
+Seis pruebas dirigidas y 30 ejecuciones de navegador local aprobadas.
+Migración 82 aplicada en local y staging. Publicación pendiente de comprobación.
+La matriz vigente es RELEASE_READINESS.md y detalla los límites de importación.
+
+Siguiente trabajo: contactos y tutela reutilizables, reglas de acceso combinado,
+alertas externas, medición de capacidad y restauración completa. Para migrar una
+academia real falta validar el archivo de origen, el corte y el cese de sus
+renovaciones. Square live y biometría no quedan autorizados por esta entrega.
+
 ## 19/10/2026. Preparación del piloto, primer bloque
 
 La fuente única de preparación es `RELEASE_READINESS.md`. Registra por recorrido

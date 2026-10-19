@@ -195,6 +195,9 @@
 /* CSV import follows the existing form and table layout. */
 .import-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .student-import{max-width:960px}
+.student-import .import-mode{display:flex;align-items:center;gap:12px;min-height:48px;margin:20px 0;cursor:pointer}
+.student-import .import-mode input{width:20px;height:20px;accent-color:var(--blue)}
+.import-opening-row{display:grid;gap:4px;max-width:36ch;margin-top:8px;white-space:normal;overflow-wrap:anywhere}
 .student-import>.app-form,.student-import>section{margin-top:28px}
 .import-help{max-width:70ch;color:var(--muted);font-size:14px;line-height:1.6;margin:14px 0}
 .student-import .app-form .import-help{margin:0 0 8px}

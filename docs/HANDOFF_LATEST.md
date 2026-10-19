@@ -1,5 +1,39 @@
 # Entrega y reanudación
 
+## 19/10/2026. Situación inicial de alumnos para el piloto
+
+Implementada la importación optativa de deuda vencida, plan anterior, fecha de
+corte y período ya pagado. Se revisan filas y totales antes de guardar. El lote
+financiero es atómico; los reintentos no duplican fichas ni deuda. No crea pagos,
+contratos, pagadores ni operaciones de Stripe o Square.
+
+Conserva deuda y cobertura independientes. Impide que una cuota nueva solape
+el período importado. Retirar una cobertura incorrecta exige motivo, deja
+auditoría y conserva la deuda. La exportación completa incluye el registro inicial.
+El propietario debe confirmar que el sistema anterior ya no renovará las cuotas;
+gymindex no puede comprobarlo sin acceso a ese proveedor.
+
+Límites: EUR, deuda no negativa, una sede y disciplina principal por fila y un
+período continuo de hasta 366 días incluidos. No importa créditos, tarjetas,
+tutelas ni suscripciones externas. Un registro inicial aceptado no se sobrescribe
+con otro archivo. Las correcciones de deuda usan Cuotas y cobros.
+
+Seis pruebas dirigidas de parser y PostgreSQL aprobadas. Treinta ejecuciones de
+navegador con Auth local y proveedores desactivados, incluidos tres recorridos
+nuevos y 27 regresiones de fichas, importación, roles, familia e inventario.
+Probados reintentos sin red, concurrencia, límites de mes en Madrid y Dublín,
+solapamientos, retirada y aislamiento. Chrome escritorio, WebKit iPhone y Chrome
+Android. No equivale a teléfonos físicos ni a un pago externo.
+
+La primera puerta detectó un error de tipos en la prueba nueva, corregido y
+repetido. La revisión añadió una restricción que impide guardar solo una fecha
+del período; sus seis pruebas dirigidas volvieron a aprobar. Docker se recuperó
+tras intervención del propietario. Vercel renovó la sesión con la CLI existente.
+
+Migración 82 en local y staging, con copia de esquema, datos y roles y comparación
+de 70 tablas previas sin cambios. Publicación pendiente de la puerta y la
+comprobación alojada. Registros y capturas en .local/pilot-import, fuera de Git.
+
 ## 19/10/2026. Primer bloque de preparación del piloto
 
 Leer primero `RELEASE_READINESS.md` y `RELEASE_ACCEPTANCE.md`. Base 88fa333.

@@ -1,5 +1,15 @@
 # Roadmap vigente
 
+## 19/10/2026. Segundo bloque del piloto
+
+Situación inicial de alumnos implementada y probada localmente: procedencia,
+deuda vencida, plan anterior informativo, fecha de corte, cobertura y reintentos.
+Migración 82. Publicación y límites en RELEASE_READINESS y HANDOFF_LATEST.
+
+Siguiente bloque independiente: contactos y tutela, combinaciones de acceso,
+alertas externas y recuperación completa. Para el piloto real se conserva la
+validación del vendedor, del fichero de origen y del cese de renovaciones previas.
+
 ## 19/10/2026. Cierre por bloques del piloto
 
 La preparación vigente se mantiene en `RELEASE_READINESS.md`, con aceptación en

@@ -14,7 +14,7 @@ No cargar tarjetas reales ni ejecutar cargos positivos.
 | Búsqueda de academia fuera de las primeras 200, MFA | pilot-operation-links.test.ts y platform.spec.ts | 225 academias, nueve páginas, búsqueda literal y permisos aprobados |
 | Clase puntual, errores, guardado y vuelta con filtros | pilot-readiness.spec.ts | Aprobado en los tres navegadores; cambio de hora de Madrid rechazado sin perder borrador |
 | Padre con dos alumnos y contratos distintos | payer-access y Square; sin deducir tutela | SQL y enlaces individuales de navegador aprobados; evidencia Square histórica |
-| Importación repetida, conflictos y totales | student-import; financiera aún incompleta | SQL y navegador aprobados para fichas, errores por fila y concurrencia; financiera pendiente |
+| Importación repetida, conflictos y totales | student-import y student-opening | SQL y navegador local aprobados para fichas, deuda, cobertura, errores y concurrencia; EUR y un período por ficha |
 | Pago duplicado/retrasado, baja externa, renovación | Suites V3/V4 y evidencia externa por proveedor | Suites locales aprobadas; no se repitieron transacciones externas |
 | Corte de red, recuperación y borrador | Prueba navegador y worker con fallo inyectado | Aprobado local: red interrumpida, respuesta perdida, borrador y reintento sin duplicados |
 | Fin de mes, Madrid y Dublín, cambio de hora | coverage.test.ts y schedules.test.ts | Suites SQL aprobadas; no equivale a esperar una renovación real a fin de mes |
@@ -75,3 +75,26 @@ una prueba externa. Los fallos de esta sesión y su corrección figuran en la ma
 
 Anotar en cada paso si pudo terminar sin ayuda, en qué control se detuvo y qué
 esperaba que ocurriera. Un paso sin probar queda pendiente, no aprobado.
+
+## Incorporación con situación inicial
+
+Comandos ejecutados con servicios locales y datos ficticios:
+
+```powershell
+node --experimental-strip-types --test --test-concurrency=1 tests/db/student-opening.test.ts tests/student-import.test.ts
+node scripts/local-v3.mjs test --config playwright.pilot.config.ts student-opening.spec.ts --payments-disabled
+node scripts/local-v3.mjs test --config playwright.pilot.config.ts student-import.spec.ts ux-audit.spec.ts inventory.spec.ts --payments-disabled
+node scripts/local-v3.mjs verify --payments-disabled
+```
+
+Guion adicional para Felipe, solo con ejemplo ficticio:
+
+1. En Alumnos, Importar CSV, activar deuda y períodos pagados y descargar la plantilla.
+2. Preparar dos fichas, una con deuda de 25,50 EUR y cobertura hasta fin de mes.
+3. Comparar totales y confirmar fecha de corte y cese de renovación anterior.
+4. Repetir el archivo y comprobar que no se duplican fichas ni deuda.
+5. Abrir la ficha y comprobar que acceso pagado y deuda permanecen separados.
+6. Retirar una cobertura errónea con motivo y comprobar que se conserva la deuda.
+
+Antes de una migración real falta validar el fichero concreto de origen y el
+corte de sus renovaciones. No enviar datos personales por el chat.

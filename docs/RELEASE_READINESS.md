@@ -15,7 +15,7 @@ anterior. La verificación de esta entrega se registra por bloque más abajo.
 | Registro, correo, prueba y suscripción SaaS | Existente, Stripe separado de cobros deportivos | Evidencia histórica; pendiente repetición de aceptación | Historial en HANDOFF | Stripe live, contratación a 0 € documentada; no acredita cargo bancario | Validar contratación y soporte | No se autorizan cargos positivos de prueba en esta entrega | ba51e39 |
 | Plataforma, búsqueda y estado de servicios | RPC paginado sobre todas las academias; separa Stripe SaaS live, configuración y contratación habilitada | 225 academias sintéticas, búsqueda literal, paginación, MFA y aislamiento aprobados; navegador ES/EN/PT | No es una prueba de cobro | Migración 77 aplicada; interfaz ba51e39 comprobada | Administrador con MFA | tests/db/pilot-operation-links.test.ts y platform.spec.ts | ba51e39 |
 | Alumnos, filtros, ficha e historial personal | Existentes | Recorrido de ficha, filtros, borrador, roles y respuesta perdida repetido en tres navegadores | No corresponde a CRUD | Publicado previamente | Recepción y alumno | No confundir varias inscripciones deportivas con acceso contratado | ba51e39 |
-| Importación de fichas y situación inicial | Fichas con procedencia e idempotencia; saldos y cobertura pendientes | Suite student-import existente | No se crean cargos | Solo fichas | Confirmar corte y cese del sistema anterior | STAGE_B_PLAN, import-actions y migración 54; no hay importación financiera comprobada | ba51e39 |
+| Importación de fichas y situación inicial | Procedencia, deuda vencida EUR, plan anterior, corte y período pagado; guardado atómico e idempotente | Seis pruebas dirigidas, 30 ejecuciones de navegador; puerta con 84 unitarias y 88 DB aprobadas | No se llama al proveedor ni se acredita un cobro | Migración 82 en los tres entornos; publicación de interfaz pendiente | Validar CSV sintético del origen, totales, corte y cese del sistema anterior | Un período por ficha, sin créditos ni migración de contratos; student-opening.test.ts y student-opening.spec.ts | Migración 82, entrega local |
 | Contactos, pagadores y tutores | Contratos individuales y acceso de pagador existentes; modelo de contactos por contrastar | payer-access existente | Padre con dos contratos consta en SQUARE_V4_STATUS | No habilita cobros deportivos reales | Confirmar autoridad del tutor por alumno | Correo coincidente nunca acredita tutela | ba51e39 |
 | Clase puntual, horario y asistencia | Página propia de alta, disciplina explícita, conservación de filtros; horario existente | Guardado persistente, error de cambio de hora y retorno aprobados en los tres navegadores | No corresponde | ba51e39 comprobado | Profesor en móvil físico | academy-pages.tsx, core/actions.ts, pilot-readiness.spec.ts | ba51e39 |
 | Fotos de clase | Cámara/galería, R2 privado, permisos y limpieza existentes | Evidencia anterior con imágenes sintéticas | Sin reconocimiento externo | Carga y lectura verificadas en entrega anterior | Cámara en iPhone/Android físico | Biometría desactivada; AWS y validación correspondiente pendientes | ba51e39 |
@@ -172,3 +172,24 @@ requiere además conexión del vendedor autorizado de la sede y validación huma
 Solo los recorridos con evidencia vigente, entorno identificado y límites
 aceptados pueden formar parte del piloto. No se declara preparado el conjunto.
 Guion de validación y comprobaciones reproducibles: RELEASE_ACCEPTANCE.md.
+
+## Segundo bloque: situación inicial
+
+Implementación y límites en la entrada más reciente de HANDOFF_LATEST y
+STAGE_B_PLAN. No se crean pagos ni contratos. Deuda y cobertura son independientes.
+Corrección auditada de cobertura y exportación completa incluidas.
+
+84 pruebas unitarias, 88 de base, tipos, lint y compilación aprobados. Treinta
+ejecuciones de navegador con Auth local: tres del nuevo recorrido y 27 regresiones
+de fichas, importación, roles, familia e inventario. Seis pruebas dirigidas
+repetidas después de reforzar la integridad de ambas fechas. No hay pruebas
+externas de pasarela nuevas en este bloque.
+
+Migración 82 en local, staging y principal. Copias previas de esquema, datos y
+roles; comparación transaccional de las 70 tablas previas, sin alterar registros.
+El ajuste posterior de la restricción de fechas en staging solo cambió el esquema.
+La primera comprobación completa detectó un error de tipos de la prueba nueva;
+corregido y repetido. Una orden SQL local de ajuste fue rechazada por contener
+dos comandos; se ejecutó como una sola operación ALTER TABLE. No se borraron datos.
+
+Publicación de interfaz pendiente. Evidencias en .local/pilot-import, fuera de Git.

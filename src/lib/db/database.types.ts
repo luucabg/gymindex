@@ -66,6 +66,7 @@ export type Database = { public: { Tables: {
 "student_grade_history": { Row: {"id": number;"organization_id": string;"location_id": string;"discipline_id": string;"grade": string;"degrees": number;"effective_on": string | null;"recorded_at": string;"recorded_by": string | null;"grade_color": string | null}; Insert: never; Update: never; Relationships: [] };
 "student_history_shares": { Row: {"source_student": string;"target_student": string;"user_id": string;"granted_at": string;"expires_at": string}; Insert: never; Update: never; Relationships: [] };
 "student_import_rows": { Row: {"organization_id": string;"location_id": string;"source": string;"external_id": string;"student_id": string;"fingerprint": string;"batch_id": string;"created_at": string}; Insert: never; Update: never; Relationships: [] };
+"student_opening_positions": { Row: {"student_id": string;"organization_id": string;"location_id": string;"source": string;"external_id": string;"cutoff_on": string;"previous_plan": string;"currency": string;"overdue_amount": number;"paid_from": string | null;"paid_through": string | null;"discipline": string;"due_id": string | null;"fingerprint": string;"created_at": string;"recorded_by": string;"legacy_renewal_stopped_at": string;"coverage_revoked_at": string | null;"coverage_revocation_reason": string | null}; Insert: never; Update: never; Relationships: [] };
 "student_profiles": { Row: {"student_id": string;"organization_id": string;"location_id": string;"birth_date": string | null;"identity_number": string;"updated_at": string}; Insert: never; Update: never; Relationships: [] };
 "student_sports_archives": { Row: {"user_id": string;"student_id": string;"organization_id": string;"academy": string;"location": string;"accepted_version": string;"accepted_locale": string;"accepted_at": string;"frozen_at": string | null}; Insert: never; Update: never; Relationships: [] };
 "student_sports_records": { Row: {"user_id": string;"student_id": string;"id": number;"academy": string;"location": string;"discipline": string;"grade": string;"degrees": number;"color": string | null;"effective_on": string | null;"recorded_at": string;"professor": string | null;"confirmed_at": string | null;"withdrawn_at": string | null;"captured_at": string}; Insert: never; Update: never; Relationships: [] };
@@ -175,6 +176,7 @@ export type Database = { public: { Tables: {
 "grant_access_exception": { Args: {"p_id"?: string | null;"p_student"?: string | null;"p_start"?: string | null;"p_end"?: string | null;"p_kind"?: string | null;"p_reason"?: string | null}; Returns: string };
 "guard_square_checkout": { Args: {"p_operation"?: string | null;"p_lease"?: string | null}; Returns: undefined };
 "guard_square_event": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_merchant"?: string | null}; Returns: undefined };
+"import_student_opening": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_source"?: string | null;"p_cutoff"?: string | null;"p_rows"?: Json | null;"p_confirm"?: boolean | null;"p_names_reviewed"?: boolean | null;"p_legacy_stopped"?: boolean | null;"p_review_token"?: string | null}; Returns: Json };
 "import_students": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_source"?: string | null;"p_rows"?: Json | null;"p_confirm"?: boolean | null;"p_names_reviewed"?: boolean | null}; Returns: Json };
 "ingest_saas_stripe_event": { Args: {"p_account"?: string | null;"p_environment"?: string | null;"p_event"?: string | null;"p_type"?: string | null;"p_object"?: string | null}; Returns: string };
 "ingest_square_event": { Args: {"p_merchant"?: string | null;"p_event"?: string | null;"p_type"?: string | null;"p_object"?: string | null}; Returns: string };
@@ -246,6 +248,7 @@ export type Database = { public: { Tables: {
 "revoke_access_exception": { Args: {"p_id"?: string | null}; Returns: undefined };
 "revoke_invitation": { Args: {"p_id"?: string | null}; Returns: undefined };
 "revoke_membership": { Args: {"p_org"?: string | null;"p_user"?: string | null}; Returns: undefined };
+"revoke_opening_coverage": { Args: {"p_student"?: string | null;"p_reason"?: string | null}; Returns: undefined };
 "revoke_payer_links": { Args: {"p_contract"?: string | null}; Returns: undefined };
 "revoke_student_invitation": { Args: {"p_id"?: string | null}; Returns: undefined };
 "save_billing_entity": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_id"?: string | null;"p_name"?: string | null;"p_country"?: string | null}; Returns: string };

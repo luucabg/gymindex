@@ -15,3 +15,13 @@ test('student CSV refuses ambiguous, financial, malformed and excessive input',(
  assert.throws(()=>parseStudentCsv('external_id,name,discipline\n'+Array.from({length:251},(_,i)=>`${i},Alex,BJJ`).join('\n')),/row_limit/);
  assert.throws(()=>parseStudentCsv('external_id,name,discipline\n'),/empty_file/);
 });
+test('opening CSV is opt-in, parses exact cents and keeps invalid amounts for row review',()=>{
+ for(const locale of ['es','en','pt']){
+  const csv=studentCsvTemplate(locale,'BJJ',true);assert.throws(()=>parseStudentCsv(csv),/csv_columns/);
+  assert.equal(parseStudentCsv(csv,true)[0].overdue_amount,'0');
+ }
+ const csv='external_id;name;discipline;previous_plan;overdue_amount;paid_from;paid_through;currency\n1;Alex;BJJ;Mensual;10,25;2026-01-01;2026-01-31;EUR';
+ assert.equal(parseStudentCsv(csv,true)[0].overdue_amount,'1025');
+ for(const value of ['-10','1.234,50','=1+1','','NaN','12.345'])assert.equal(parseStudentCsv(csv.replace('10,25',value),true)[0].overdue_amount,'invalid');
+ assert.throws(()=>parseStudentCsv(studentCsvTemplate('es','BJJ'),true),/opening_columns/);
+});

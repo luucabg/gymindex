@@ -1,5 +1,20 @@
 # Auditoría UX/UI de gymindex
 
+## 19/10/2026. Importación con situación económica
+
+Se conserva la página de importación y se añade una opción explícita para deuda
+y cobertura. Plantilla ES/EN/PT, fecha de corte, totales, errores por fila,
+confirmación del cese anterior y resultado persistente. Sin rediseño ni dependencias.
+
+Tres recorridos nuevos y 27 regresiones aprobados en Chrome escritorio, WebKit
+iPhone y Chrome Android. Elegir otro archivo conserva sede, origen, modo y fecha.
+Una pérdida de conexión permite reintentar. La ficha distingue acceso y deuda.
+
+Captura previa alojada de staging y capturas locales de revisión y ficha en
+.local/pilot-import. La captura de página completa de WebKit muestra un artefacto
+del enlace de salto; queda contrastarlo con área visible y fuentes cargadas en
+la versión publicada. No acredita accesibilidad completa ni teléfonos físicos.
+
 ## 19/10/2026. Operación del piloto y cortesía SaaS
 
 Cobertura: reserva con alumno o venta sin ficha, búsqueda del comprador, errores
