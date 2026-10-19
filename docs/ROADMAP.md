@@ -7,7 +7,8 @@ ambos entornos, sin copiar datos de alumnos automáticamente. Conserva procedenc
 aceptación, confirmación de profesor y estado desconectado. Compartir, revocar,
 exportar y eliminar siguen bajo control del alumno. Pruebas locales y API de
 staging aprobadas. Publicado y verificado sobre 14bf3c3, con CI aprobada y tres
-recorridos alojados. Ajuste final de singular pendiente de publicación. Menores, perfiles públicos y homologación
+recorridos alojados. Publicación final 748c99d, con el ajuste de singular y el
+caso sin academias vinculadas comprobados. Menores, perfiles públicos y homologación
 federativa siguen fuera del alcance.
 
 

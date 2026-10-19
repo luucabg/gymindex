@@ -24,8 +24,13 @@ con CI 39255824773 aprobada. Tres recorridos alojados aprobados: iPhone en stagi
 y principal, Android en principal. Se verificaron eliminación del origen ficticio,
 retención, exportación, compartir, revocar y eliminar solo la copia personal.
 Seis combinaciones de dominio/idioma y dos exportaciones anónimas rechazadas.
-La revisión visual final corrige el singular «1 registro conservado»; ese ajuste
-está probado en los tres navegadores y pendiente de su publicación final.
+Publicación final verificada en ambos dominios sobre
+748c99def3b7219ad6da9f997776618790c30d30. Incluye la corrección del singular
+«1 registro conservado» y el caso sin academias vinculadas, comprobado en los tres
+navegadores. Relectura final de las tres páginas privadas, exportación en iPhone
+y controles HTTP en ambos dominios aprobados sobre esa versión. La CI citada
+corresponde a 14bf3c3, que contiene la implementación funcional; el ajuste posterior
+de texto se verificó con compilación, tipos, lint y sus pruebas de navegador.
 
 
 ## 19/10/2026. Cuenta personal de alumno implementada
@@ -44,11 +49,11 @@ navegador aprobados con reejecución del caso corregido. Tres recorridos alojado
 iPhone en staging y principal, Android en principal. Entrega y límites en
 HANDOFF_LATEST.md y STUDENT_ACCOUNTS.md.
 
-Primera versión para adultos. El historial se consulta en la academia de origen:
-si se borra o se desvincula, deja de mostrarse en el área personal. Exportación
-JSON disponible. No comparte pagos, identidad documental, contactos, notas,
-fotos ni biometría. No es una certificación federativa. Menores/tutores y archivo
-personal independiente del origen siguen pendientes.
+La versión 74 consultaba el origen y perdía visibilidad al borrarlo o desvincularlo.
+La conservación independiente se completa con la migración 75 descrita arriba.
+Se mantienen la exportación y los límites: mayores de 18 años, sin compartir
+pagos, identidad documental, contactos, notas, fotos o biometría. No acredita
+certificación federativa; menores y tutores requieren su propio recorrido.
 
 ## 19/10/2026. Ampliación de sedes y propuesta de cuenta personal
 

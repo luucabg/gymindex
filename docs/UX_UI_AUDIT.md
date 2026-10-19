@@ -24,7 +24,9 @@ rebajar la seguridad de la aplicación. Publicado sobre 14bf3c3 y comprobado en
 staging/iPhone y principal/iPhone/Android, con ES/EN/PT. Capturas en
 `.local/student-archive/hosted-main` y `hosted-stage`, sin solapamientos observados.
 La revisión de capturas detectó el plural «1 registros»; corregido y comprobado
-en los tres perfiles. No comprobado en dispositivos físicos ni lector de pantalla.
+en los tres perfiles. Publicación final 748c99d verificada en ambos dominios,
+con relectura de las tres páginas privadas en iPhone y controles HTTP. No
+comprobado en dispositivos físicos ni lector de pantalla.
 
 
 ## 19/10/2026. Cuenta personal de alumno

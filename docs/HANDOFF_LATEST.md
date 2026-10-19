@@ -24,8 +24,13 @@ con CI 39255824773 aprobada. Tres recorridos alojados aprobados: iPhone en stagi
 y principal, Android en principal. Se verificaron eliminación del origen ficticio,
 retención, exportación, compartir, revocar y eliminar solo la copia personal.
 Seis combinaciones de dominio/idioma y dos exportaciones anónimas rechazadas.
-La revisión visual final corrige el singular «1 registro conservado»; ese ajuste
-está probado en los tres navegadores y pendiente de su publicación final.
+Publicación final verificada en ambos dominios sobre
+748c99def3b7219ad6da9f997776618790c30d30. Incluye la corrección del singular
+«1 registro conservado» y el caso sin academias vinculadas, comprobado en los tres
+navegadores. Relectura final de las tres páginas privadas, exportación en iPhone
+y controles HTTP en ambos dominios aprobados sobre esa versión. La CI citada
+corresponde a 14bf3c3, que contiene la implementación funcional; el ajuste posterior
+de texto se verificó con compilación, tipos, lint y sus pruebas de navegador.
 
 
 ### Comandos y evidencias de esta revisión
@@ -52,7 +57,7 @@ está probado en los tres navegadores y pendiente de su publicación final.
   foco por teclado y controles principales de al menos 44 por 44 píxeles.
 
 Límites: navegadores reales con emulación móvil, no teléfonos físicos ni lector
- de pantalla. Los ascensos son registros de academia, no homologaciones federativas.
+de pantalla. Los ascensos son registros de academia, no homologaciones federativas.
 Las copias desconectadas indican que no se actualizan; una rectificación posterior
 sin academia disponible requiere revisión por soporte. Menores y tutores siguen
 fuera de este recorrido. No se usaron alumnos reales, cobros ni Aimos.

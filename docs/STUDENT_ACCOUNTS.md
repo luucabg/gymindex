@@ -1,8 +1,9 @@
 # Cuenta de alumno
 
 Encargo autorizado el 19/10/2026. Publicación inicial 0dc29e0. Conservación
-independiente publicada sobre 14bf3c3, CI 39255824773 aprobada. Estado final de
-publicación en HANDOFF_LATEST.md.
+independiente comprobada sobre 14bf3c3, CI 39255824773 aprobada. Publicación
+final 748c99d, con corrección de singular y pruebas del caso sin academias.
+Alias, páginas privadas y HTTP comprobados. Detalle en HANDOFF_LATEST.md.
 
 ## Decisiones y límites
 
@@ -106,8 +107,7 @@ principal. Seis comprobaciones HTTP por dominio/idioma y dos exportaciones
 anónimas denegadas. Comandos definitivos en HANDOFF_LATEST.md. Solo datos ficticios.
 
 Límites: no prueba física de teléfonos ni lector de pantalla. Sin tutores/menores,
-perfiles públicos, conservación independiente del origen o homologación de
-ascensos. Las condiciones explican el alcance; no sustituyen revisión jurídica.
+perfiles públicos u homologación de ascensos. Las condiciones explican el alcance; no sustituyen revisión jurídica.
 
 ## Verificación de conservación independiente
 
