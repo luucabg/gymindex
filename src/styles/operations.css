@@ -23,7 +23,7 @@
 .photo-class-icon{display:grid;place-items:center;width:44px;height:44px;background:var(--blue-soft);color:var(--blue);border-radius:10px}
 .photo-class-list h2{font-size:18px;line-height:1.5;margin:0 0 4px;overflow-wrap:anywhere}
 .photo-class-list p{font-size:13px;color:var(--muted);margin:3px 0;line-height:1.6}.photo-class-list .status-pill{margin-top:8px}
-.photo-class-context{margin:24px 0}.photo-class-context h2{font-size:24px}.photo-class-context p{color:var(--muted);line-height:1.6;margin:8px 0 18px}
+.class-photo-summary{margin:24px 0}.class-photo-summary h2{font-size:24px}.class-photo-summary p{color:var(--muted);line-height:1.6;margin:8px 0 18px}
 .photo-consent-link{margin-top:32px}.photo-consent-link a{display:inline-flex;align-items:center;min-height:44px}
 .operation-actions .button,.photo-class-list .button{transition:background .15s,border-color .15s}
 @keyframes operation-enter{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
