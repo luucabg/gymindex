@@ -131,6 +131,7 @@ export type Database = { public: { Tables: {
 "complete_square_oauth": { Args: {"p_state"?: string | null;"p_merchant"?: string | null;"p_country"?: string | null;"p_locations"?: Json | null;"p_tokens"?: string | null;"p_expires"?: string | null}; Returns: undefined };
 "complete_square_oauth_v4": { Args: {"p_state"?: string | null;"p_merchant"?: string | null;"p_country"?: string | null;"p_locations"?: Json | null;"p_tokens"?: string | null;"p_expires"?: string | null}; Returns: undefined };
 "configure_saas_provider": { Args: {"p_environment"?: string | null;"p_account"?: string | null;"p_checkout"?: boolean | null}; Returns: undefined };
+"configure_saas_sandbox_installation": { Args: {"p_installation"?: string | null}; Returns: undefined };
 "configure_trial_policy": { Args: {"p_enabled"?: boolean | null}; Returns: undefined };
 "consume_square_oauth": { Args: {"p_hash"?: string | null}; Returns: Json };
 "create_due": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_id"?: string | null;"p_student"?: string | null;"p_concept"?: string | null;"p_amount"?: number | null;"p_due"?: string | null}; Returns: string };
@@ -215,6 +216,7 @@ export type Database = { public: { Tables: {
 "recognition_roster": { Args: {"p_location"?: string | null;"p_search"?: string | null}; Returns: {"id":string;"name":string;"photo_id":string;"permitted":boolean}[] };
 "record_attendance": { Args: {"p_session"?: string | null;"p_student"?: string | null;"p_present"?: boolean | null}; Returns: undefined };
 "record_email_event": { Args: {"p_id"?: string | null;"p_provider"?: string | null;"p_status"?: string | null;"p_recipient"?: string | null;"p_occurred"?: string | null}; Returns: undefined };
+"record_external_sandbox_event": { Args: {"p_account"?: string | null;"p_event"?: string | null;"p_type"?: string | null;"p_object"?: string | null;"p_installation"?: string | null;"p_operation"?: string | null}; Returns: string };
 "record_operation": { Args: {"p_task"?: string | null;"p_processed"?: number | null;"p_failed"?: number | null;"p_error"?: string | null}; Returns: undefined };
 "record_payment": { Args: {"p_due"?: string | null;"p_id"?: string | null;"p_amount"?: number | null;"p_method"?: string | null;"p_paid_at"?: string | null;"p_reference"?: string | null}; Returns: string };
 "record_payment_on_date": { Args: {"p_due"?: string | null;"p_id"?: string | null;"p_amount"?: number | null;"p_method"?: string | null;"p_day"?: string | null;"p_reference"?: string | null}; Returns: string };

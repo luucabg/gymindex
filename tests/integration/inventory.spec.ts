@@ -66,6 +66,9 @@ test('inventory payment, delivery, material return, refund, transfer and concurr
  const orders = await owner.db.rpc('stock_order_balances', {p_org: owner.org.id});
  expect(orders.error).toBeNull();
  expect(orders.data[0]).toMatchObject({paid: 6000, returned: 1, state: 'delivered'});
+ await expect(order.locator('.sale-totals').getByText('Pendiente',{exact:true})).toHaveCount(0);
+ await expect(order.locator('.sale-totals').getByText('Unidades devueltas',{exact:true})).toBeVisible();
+ await expect(order.locator('.sale-totals')).toContainText('60,00');
  await page.getByRole('button',{name:'Mover a otra sede',exact:true}).click();
  const transfer=page.getByRole('dialog',{name:'Mover a otra sede',exact:true});
  await transfer.getByRole('combobox',{name:'Producto',exact:true}).selectOption({label:'Kimono sintético (A2 azul)'});

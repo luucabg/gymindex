@@ -62,12 +62,13 @@ test('discipline defaults, graduation, keyboard and close preserve explicit choi
 });
 
 test('shared location control prevents arbitrary class and inventory selection and handles failed save',async({page})=>{
- const a=await fixture();await login(page,a,`${a.base}/classes`);const form=page.locator('#new form');
- await expect(form.locator('[name=location_id]')).toHaveValue('');await form.locator('[name=title]').fill('Clase de prueba UX');await form.locator('[name=location_id]').selectOption(a.second);await form.locator('[name=starts_at]').fill('2026-10-20T18:00');
- await page.route('**/classes',route=>route.request().method()==='POST'?route.abort('failed'):route.continue());await form.getByRole('button',{name:'Guardar',exact:true}).click();await expect(form.getByRole('alert')).toContainText('No hemos podido confirmar');await expect(form.locator('[name=title]')).toHaveValue('Clase de prueba UX');await page.unrouteAll();
- await form.getByRole('button',{name:'Guardar',exact:true}).click();await expect(form.getByRole('status')).toBeVisible();expect((await a.db.from('class_sessions').select('id').eq('organization_id',a.org.id).eq('title','Clase de prueba UX')).data).toHaveLength(1);
- await page.goto(`${a.base}/inventory`);await page.getByText('Entrada o ajuste de existencias',{exact:true}).click();await expect(page.locator('details[open] select[name=location_id]')).toHaveValue('');
- await page.goto(`${a.base}/inventory?location=${a.second}`);await page.getByText('Entrada o ajuste de existencias',{exact:true}).click();await expect(page.locator('details[open] select[name=location_id]')).toHaveValue(a.second);
+ const a=await fixture();await login(page,a,`${a.base}/classes`);await page.getByRole('link',{name:'Crear clase',exact:true}).first().click();const form=page.locator('#class-form form');
+ await expect(form.locator('[name=location_id]')).toHaveValue('');await form.locator('[name=title]').fill('Clase de prueba UX');await form.locator('[name=location_id]').selectOption(a.second);await form.locator('[name=discipline]').selectOption('BJJ');await form.locator('[name=starts_at]').fill('2026-10-20T18:00');
+ await page.route('**/classes?**',route=>route.request().method()==='POST'?route.abort('failed'):route.continue());await form.getByRole('button',{name:'Guardar',exact:true}).click();await expect(form.getByRole('alert')).toContainText('No hemos podido confirmar');await expect(form.locator('[name=title]')).toHaveValue('Clase de prueba UX');await page.unrouteAll();
+ await form.getByRole('button',{name:'Guardar',exact:true}).click();await expect(page.locator('main h1')).toHaveText('Clase de prueba UX');expect((await a.db.from('class_sessions').select('id').eq('organization_id',a.org.id).eq('title','Clase de prueba UX')).data).toHaveLength(1);
+ expect((await a.db.rpc('create_stock_product',{p_org:a.org.id,p_id:randomUUID(),p_name:'Producto ficticio de ámbito',p_variant:'Standard',p_sku:'',p_price:100,p_location:a.location,p_quantity:1})).error).toBeNull();
+ await page.goto(`${a.base}/inventory`);await page.getByRole('button',{name:'Actualizar unidades',exact:true}).click();await expect(page.getByRole('dialog').locator('select[name=location_id]')).toHaveValue('');await page.getByRole('dialog').getByRole('button',{name:'Cerrar',exact:true}).click();
+ await page.goto(`${a.base}/inventory?location=${a.second}`);await page.getByRole('button',{name:'Actualizar unidades',exact:true}).click();await expect(page.getByRole('dialog').locator('select[name=location_id]')).toHaveValue(a.second);
 });
 
 test('limited roles keep enrolment separate from financial access and expired session returns to login',async({page})=>{

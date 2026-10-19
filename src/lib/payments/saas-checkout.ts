@@ -10,7 +10,7 @@ export async function saasCheckout(db:SupabaseClient<Database>,system:SupabaseCl
  for(let attempt=0;attempt<3;attempt++){
   const prepared=await db.rpc('prepare_billing_operation',{p_org:org,p_kind:'saas_checkout',p_target:org,p_interval:interval});
   if(prepared.error||!prepared.data)throw new Error(prepared.error?.message||'operation_unavailable');
-  const op=prepared.data,request=op.request as {interval:'month'|'year';seats:number;email?:string;free_until?:number;environment?:string;account_id?:string;checkout_version?:number;promotion_code?:string};
+  const op=prepared.data,request=op.request as {interval:'month'|'year';seats:number;email?:string;free_until?:number;environment?:string;account_id?:string;checkout_version?:number;promotion_code?:string;installation?:string};
   if((request.environment||'sandbox')!==(live?'live':'sandbox')||(request.account_id&&request.account_id!==process.env.STRIPE_EXPECTED_ACCOUNT_ID)||live&&![2,3].includes(request.checkout_version||0))throw new Error('provider_identity_mismatch');
   const [account,organization,locations]=await Promise.all([
    db.from('saas_accounts').select('stripe_customer_id').eq('organization_id',org).single(),
@@ -36,8 +36,9 @@ export async function saasCheckout(db:SupabaseClient<Database>,system:SupabaseCl
     if(promotion.livemode!==live||objectId(promotion.customer)!==customer||!coupon||typeof coupon==='string'||coupon.percent_off!==100||coupon.duration!=='forever'||coupon.applies_to?.products?.length)throw new Error('invalid_promotion');
     discount={discounts:[{promotion_code:request.promotion_code}],payment_method_collection:'if_required'};
    }
+   const metadata={gymindex_operation:op.id,...(request.installation?{gymindex_installation:request.installation}:{})};
    try{
-    session=await stripe.checkout.sessions.create({mode:'subscription',customer,allowed_payment_method_types:['card'],line_items:[{price:prices.base,quantity:1},...(request.seats>1?[{price:prices.additional,quantity:request.seats-1}]:[])],subscription_data:{metadata:{gymindex_operation:op.id},...freePeriod(request.free_until)},metadata:{gymindex_operation:op.id},success_url:returnUrl+'?checkout=returned',cancel_url:returnUrl,...([2,3].includes(request.checkout_version||0)?{billing_address_collection:'required' as const,customer_update:{address:'auto' as const,name:'auto' as const},consent_collection:{terms_of_service:'required' as const},automatic_tax:{enabled:false}}:{}),...discount},{idempotencyKey:`gymindex-checkout-${op.id}`});
+    session=await stripe.checkout.sessions.create({mode:'subscription',customer,allowed_payment_method_types:['card'],line_items:[{price:prices.base,quantity:1},...(request.seats>1?[{price:prices.additional,quantity:request.seats-1}]:[])],subscription_data:{metadata,...freePeriod(request.free_until)},metadata,success_url:returnUrl+'?checkout=returned',cancel_url:returnUrl,...([2,3].includes(request.checkout_version||0)?{billing_address_collection:'required' as const,customer_update:{address:'auto' as const,name:'auto' as const},consent_collection:{terms_of_service:'required' as const},automatic_tax:{enabled:false}}:{}),...discount},{idempotencyKey:`gymindex-checkout-${op.id}`});
    }catch(error){
     // Reuse the EXACT parameters first: Stripe can recover a previously created
     // session from its idempotency cache even after the anchor has passed.

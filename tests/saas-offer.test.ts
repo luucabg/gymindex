@@ -9,7 +9,7 @@ test('Private zero-price offer is customer-bound, permanent, frozen on retries a
  const keys=['STRIPE_PRICE_MONTH_BASE','STRIPE_PRICE_MONTH_EXTRA'];const old=keys.map(k=>process.env[k]);
  keys.forEach((k,i)=>process.env[k]=i?'price_extra':'price_base');
  t.after(()=>keys.forEach((k,i)=>{if(old[i]===undefined)delete process.env[k];else process.env[k]=old[i];}));
- const request={interval:'month',seats:1,checkout_version:3,promotion_code:'promo_private'};
+ const request={interval:'month',seats:1,checkout_version:3,promotion_code:'promo_private',installation:undefined as string|undefined};
  const op={id:'operation',request,external_id:null as string|null};let created=0;let parameters:Stripe.Checkout.SessionCreateParams|undefined;
  const promotion={livemode:false,customer:'cus_owner',promotion:{coupon:{percent_off:100,duration:'forever',applies_to:undefined as {products:string[]}|undefined}}};
  const session={id:'cs_private',customer:'cus_owner',livemode:false,amount_total:0,metadata:{gymindex_operation:op.id},status:'open',url:'https://checkout.stripe.com/c/pay/private'};
@@ -27,4 +27,6 @@ test('Private zero-price offer is customer-bound, permanent, frozen on retries a
  session.amount_total=1;await assert.rejects(run(),/invalid_promotion_total/);session.amount_total=0;
  // A previous version must keep exactly the original Stripe parameters.
  op.external_id=null;request.checkout_version=2;await run();assert.equal(parameters?.discounts,undefined);assert.equal(parameters?.payment_method_collection,undefined);
+ assert.deepEqual(parameters?.metadata,{gymindex_operation:op.id});
+ op.external_id=null;request.installation='local';await run();assert.deepEqual(parameters?.metadata,{gymindex_operation:op.id,gymindex_installation:'local'});assert.deepEqual(parameters?.subscription_data?.metadata,parameters?.metadata);
 });
