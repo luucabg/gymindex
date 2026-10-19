@@ -17,7 +17,9 @@ test('foreign Sandbox events remain auditable and idempotent, cannot hide local 
  await assert.rejects(run([...args.slice(0,5),op.id]),/operation_belongs_here/);
  await assert.rejects(run([...args.slice(0,4),'qvwxeownfajlfqtkrdtr',args[5]]),/sandbox_installation_conflict/);
  await assert.rejects(run([args[0],args[1],args[2],'in_changed',args[4],args[5]]),/event_conflict/);
- await db.query("update public.provider_events set status='failed',error_code='unmapped_operation',failure_count=5,checkpoint='{}'");await run();assert.equal((await db.query<{n:number}>("select count(*)::int n from public.provider_events where status='failed'")).rows[0].n,0);
+ await db.query("update public.provider_events set status='failed',error_code='unmapped_operation',failure_count=5,checkpoint='{\"previous_error\":\"unmapped_operation\"}'");await run();await run();
+ assert.equal((await db.query<{n:number}>("select count(*)::int n from public.provider_events where status='failed'")).rows[0].n,0);
+ assert.equal((await db.query<{checkpoint:{previous_error:string}}>('select checkpoint from public.provider_events')).rows[0].checkpoint.previous_error,'unmapped_operation');
  await db.exec("update private.saas_provider_policy set environment='live',account_id='acct_1URcU0L1q22tuLIq'");await assert.rejects(run(),/sandbox_installation_conflict/);
  assert.equal((await db.query<{n:number}>('select count(*)::int n from public.payments')).rows[0].n,0);
  }finally{await db.close();}
