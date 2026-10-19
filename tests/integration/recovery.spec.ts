@@ -2,6 +2,24 @@ import {test, expect} from '@playwright/test';
 import {randomBytes} from 'node:crypto';
 import {academy, client, login, maintenance} from './fixtures';
 
+test('forgot password delivers a local email and its actual link restores access',async({page,request},info)=>{
+ if(process.env.NEXT_PUBLIC_SUPABASE_URL!=='http://127.0.0.1:54321')throw new Error('Recovery email verification requires local Auth');
+ const owner=await academy();
+ await page.goto('/es/forgot-password');await page.getByLabel('Correo electrónico',{exact:true}).fill(owner.email);
+ await page.getByRole('button',{name:'Recuperar contraseña',exact:true}).click();await expect(page.locator('main').getByRole('status')).toBeVisible();
+ let messageId='';
+ await expect.poll(async()=>{const body=await(await request.get('http://127.0.0.1:54324/api/v1/messages')).json();messageId=body.messages.find((m:{ID:string;To:{Address:string}[]})=>m.To.some(to=>to.Address===owner.email))?.ID||'';return Boolean(messageId);}).toBe(true);
+ const mail=await(await request.get(`http://127.0.0.1:54324/api/v1/message/${messageId}`)).json();
+ const link=String(mail.HTML).match(/href="([^"]+)"/)?.[1]?.replaceAll('&amp;','&');
+ if(!link||new URL(link).origin!=='http://127.0.0.1:3001')throw new Error('Expected a local recovery callback');
+ await page.goto(link);await page.getByRole('button',{name:'Confirmar y continuar',exact:true}).click();
+ await expect.poll(()=>new URL(page.url()).pathname).toBe('/es/set-password');
+ await page.screenshot({path:info.outputPath('recovery-set-password.png'),fullPage:true});
+ const password=randomBytes(24).toString('base64url');await page.getByLabel('Contraseña',{exact:true}).fill(password);await page.getByRole('button',{name:'Guardar contraseña',exact:true}).click();
+ await expect.poll(()=>new URL(page.url()).pathname).toBe('/es/login');await expect(page.locator('.auth-panel').getByRole('status')).toContainText('Contraseña actualizada');
+ await login(page,{...owner,password},owner.base);await expect(page.locator('main h1')).toHaveText('Tu equipo, de un vistazo');
+});
+
 for(const prefixed of [false,true])test(`recovery ${prefixed?'PKCE':'legacy'} changes the password, revokes old sessions and rejects token reuse`, async ({page}) => {
  const owner = await academy();
  // generateLink creates a real Auth recovery token without delivering an email.

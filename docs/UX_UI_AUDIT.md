@@ -1,5 +1,73 @@
 # Auditoría UX/UI de gymindex
 
+## 19/10/2026. Revisión general y documentos contractuales
+
+Mapa previo de pantallas, roles, tareas y estados en `.local/release-audit/plan.md`.
+Cobertura ejecutada: web pública ES/EN/PT, acceso, registro, confirmación,
+recuperación por correo, onboarding y horarios; resumen y cambios de sede/equipo;
+alumnos, filtros, importación, alta, validación, ficha, fotos, varios deportes,
+ascenso BJJ e historial; clases, registro manual, cuotas, enlaces individuales,
+inventario, informes, exportaciones, equipo, invitaciones, configuración,
+plataforma con MFA y consentimiento PDF. Solo datos sintéticos.
+
+Hallazgos corregidos:
+
+- Los avisos enviados después del fin de prueba usaban tiempo futuro. Distinguen
+  ahora la prueba próxima a terminar del período de conservación y toman el número
+  de días de las fechas almacenadas, sin convertir cuentas antiguas a 30 días.
+- Un nombre de academia de 160 caracteres llevaba el correo hasta 3122 px a un
+  ancho de 320. Tabla fija y ajuste de palabras mantienen el ancho disponible.
+- Los saltos de línea de texto se convierten en HTML después de escapar el
+  contenido. La baja muestra una fecha localizada legible y conserva el mensaje
+  de períodos pagados. La reautenticación describe un código, no un enlace.
+- Registro y creación del equipo solo enlazaban condiciones. Ahora requieren
+  aceptación expresa y guardan evidencia privada e inmutable, sin atribuirla a
+  usuarios anteriores. La casilla tiene un área de etiqueta de al menos 44 px y
+  se corrigió su disposición vertical heredada en móvil.
+- Cinco documentos ES/EN/PT con índice, enlaces entre versiones y salida de
+  impresión. Se mantiene la versión publicada anterior. Límites jurídicos y
+  operativos en LEGAL_REVIEW_2026-10-19.md.
+
+Evidencia visual local: 71 estados antes, 142 capturas; 92 estados después,
+184 capturas principales y seis capturas adicionales de correos a 320 px.
+Incluyen 54 variantes de correo de aplicación y Auth. Medición a 320, 390, 768 y
+1366 px, sin desbordamiento global en la pasada final. No se certifica ausencia
+de todo posible defecto ni cumplimiento WCAG. La barra fija dentro de algunas
+capturas completas es un artefacto de composición al desplazarse; se contrastó
+con geometría y capturas de viewport. La captura llamada email-long-before fue
+sobrescrita y no se presenta como evidencia anterior; el ancho original quedó
+registrado en la ejecución.
+
+Documentos y registro adicionales: 54 capturas y comprobaciones a 320, 390 y
+1366 px en Chrome y WebKit; impresión de condiciones de cuatro páginas revisada
+con Poppler. Los datos del prestador en esas capturas son ficticios. Las hojas de
+contacto se corrigen para respetar la densidad de píxeles de iPhone; prevalecen las
+capturas originales. Índice navegable en `.local/release-audit/index.html`.
+
+Pruebas: 77 unitarias y 73 PostgreSQL aprobadas; tipos, lint y compilación
+aprobados. Antes del apagado, 70 de 74 casos privados pasaron: dos procesos se
+interrumpieron y dos casos no llegaron a ejecutarse. Se repitió el bloque afectado.
+La pasada compilada posterior tuvo 19 aprobados y nueve fallos: seis selectores
+de prueba ambiguos con el anunciador de rutas y tres fallos de red no inyectados
+por interferencia de Service Worker en WebKit. Corregidos los selectores dentro
+del formulario; seis registros reales locales ES/EN/PT pasaron. La inyección se
+aisló del Service Worker y los tres recorridos pasaron, manteniendo las mismas
+aserciones de error, borrador y ausencia de duplicados. PWA se prueba por separado
+con su worker real. No se ocultaron errores ni se modificó el comportamiento de
+la aplicación para hacer pasar esas pruebas.
+
+Otras verificaciones ejecutadas en esta revisión: 34 casos públicos; 17 de
+consentimiento/fotos aprobados y una cámara física omitida; nueve de PWA en
+Chrome, Pixel 7 y iPhone 13 emulados; cuatro de cuotas manuales y dos de informes
+y exportación, incluidos error de red y recuperación. Ninguna de estas pruebas
+equivale a pagos externos ni a reconocimiento biométrico real.
+
+Limitaciones: teléfonos físicos, cámaras físicas, lector de pantalla y clientes
+de correo nativos. Las capturas HTML de correo no demuestran su representación
+exacta en Outlook o Gmail. Pagos externos conservan su evidencia anterior; no se
+han repetido cargos. La biometría sigue desactivada. La auditoría no certifica
+cumplimiento jurídico. Estado de publicación definitivo en HANDOFF_LATEST.md.
+
 ## 19/10/2026. Categoría Negro y consulta de referencias
 
 Negro reúne los grados 0 a 10 en BJJ y BJJ Gi. El nombre y el dibujo muestran

@@ -20,6 +20,12 @@ test(`${locale}: public signup, delivered confirmation, scanner-safe link and se
  await expect(page.getByText(/7 (días|days|dias)|7-day/).first()).toBeVisible();
  await page.getByLabel(copy.email, {exact: true}).fill(email);
  await page.getByLabel(copy.password, {exact: true}).fill(password);
+ await expect(page.locator('[name="terms_accepted"]')).not.toBeChecked();
+ // Bypass native validation: the server must still reject absent acceptance.
+ await page.locator('form').first().evaluate(form=>(form as HTMLFormElement).noValidate=true);
+ await page.getByRole('button', {name: copy.register, exact: true}).click();
+ await expect(page.locator('form').first().getByRole('alert')).toContainText(/condiciones|terms|condições/);
+ await page.locator('[name="terms_accepted"]').check();
  await page.getByRole('button', {name: copy.register, exact: true}).click();
  await expect(page.getByRole('status')).toHaveText(copy.checkEmail);
  expect((await db.auth.signInWithPassword({email, password})).error?.code).toBe('email_not_confirmed');
@@ -62,12 +68,16 @@ test(`${locale}: public signup, delivered confirmation, scanner-safe link and se
   expect(await confirmed.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   if (locale === 'es') await confirmed.screenshot({path: testInfo.outputPath('onboarding.png'), fullPage: true});
   await confirmed.getByLabel(labels[2], {exact: true}).fill('Registro público sintético');
+  await confirmed.locator('[name="terms_accepted"]').check();
   await confirmed.getByRole('button', {name: labels[3], exact: true}).click();
   await confirmed.getByLabel(labels[4], {exact: true}).fill('Sede de prueba');
   await confirmed.getByRole('button', {name: labels[5], exact: true}).click();
   await confirmed.getByRole('button', {name: labels[6], exact: true}).click();
   await confirmed.getByRole('button', {name: labels[7], exact: true}).click();
   expect((await db.auth.signInWithPassword({email, password})).error).toBeNull();
+  const acceptances=await db.from('account_terms_acceptances').select('version,scope,locale,accepted_at');
+  expect(acceptances.error).toBeNull();expect(acceptances.data).toHaveLength(2);
+  for(const acceptance of acceptances.data!){expect(acceptance.version).toBe('2026-10-19');expect(acceptance.locale).toBe(locale);expect(Date.parse(acceptance.accepted_at)).toBeGreaterThan(Date.now()-120000);}
   const {data: account, error} = await db.from('saas_accounts').select('*').single();
   expect(error).toBeNull();
   expect(account.status).toBe('trialing');

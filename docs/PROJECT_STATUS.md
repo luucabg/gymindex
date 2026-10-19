@@ -1,5 +1,27 @@
 # Estado vigente de gymindex
 
+## 19/10/2026. Revisión general, correos y aceptación contractual
+
+Cambios preparados para publicación: correos resistentes a nombres largos,
+fechas y avisos de prueba corregidos; cinco documentos legales ES/EN/PT con
+versiones e impresión; aceptación expresa en registro y creación de equipo.
+La migración 73 ya se ha aplicado en staging y principal tras copias de esquema,
+datos y roles. Veintitrés tablas idénticas dentro de la transacción, sin
+aceptaciones atribuidas a usuarios anteriores. Solo los nuevos equipos inscritos
+reciben 30 días tras la prueba. Los existentes mantienen sus fechas y exclusiones.
+
+77 unitarias y 73 PostgreSQL aprobadas. Revisión de pantallas, roles, correos y
+capturas en UX_UI_AUDIT.md. Detalle de pruebas, publicación y límites en la nueva
+sección de HANDOFF_LATEST.md. Los seis templates de Auth de principal se han
+actualizado con comparación previa y comprobación de que el resto de ajustes no
+cambió. No se atribuye esa actualización a los templates de staging.
+
+Pendientes jurídicos y operativos: revisión profesional de los documentos y de
+contratos/transferencias de proveedores; recorrido automático de devolución de
+archivos y conservación específica durante cambio de proveedor. El plazo de
+30 días tras la prueba no sustituye por sí solo el Reglamento de Datos. Ver
+LEGAL_REVIEW_2026-10-19.md. No se activan biometría ni cobros de alumnos reales.
+
 ## 19/10/2026. Categoría Negro y edición de grados publicadas
 
 Publicado en gymindex.app y staging.gymindex.app sobre cfdf90bff129f74fe7635d25baa24cce2c7759c5. Negro agrupa los grados 0 a 10 de BJJ y BJJ Gi. Nombre y dibujo cambian a Negro / Rojo en el 7, Rojo / blanco en el 8 y Rojo en el 9/10. Historial, fechas y cómputos mantienen el nivel exacto. El gráfico reúne esas apariencias antes del límite de categorías. Otras disciplinas conservan sus reglas.

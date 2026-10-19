@@ -1,5 +1,15 @@
 # Roadmap vigente
 
+## 19/10/2026. Revisión general y contratación
+
+Verificados correos, recorridos de alumnos y documentos ES/EN/PT. Migración 73
+aplicada en staging y principal sin cambiar datos anteriores. Aceptación expresa
+y conservación de 30 días solo para nuevos equipos. Publicación final registrada
+en HANDOFF_LATEST. Siguiente trabajo: recuperación de archivos y conservación
+individual durante cambio de proveedor, revisión jurídica y de acuerdos de
+proveedores, validación con teléfonos físicos y lectores de pantalla. No habilitar
+biometría ni cobros de alumnos como efecto de esta entrega.
+
 ## 19/10/2026. Categoría Negro y grados
 
 Publicado y comprobado en ambos dominios sobre cfdf90bff129f74fe7635d25baa24cce2c7759c5, migración 72 compatible con copias. Selector Negro 0/10, nombre y dibujo según grado, gráfico agrupado y editor táctil con persistencia coherente. Referencias Arc/21st documentadas bajo Impeccable. CI 39177871389 aprobada; 16 casos locales distintos y tres recorridos alojados en iPhone/Android emulados. Pendientes: teléfonos físicos, cámara, lector de pantalla y validación con entrenadores. Se conservan las restricciones de biometría y cobros.

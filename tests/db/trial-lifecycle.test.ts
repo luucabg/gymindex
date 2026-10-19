@@ -21,7 +21,7 @@ test('Trial retention only enrolls new opted-in trials; expiry denies writes but
   const fresh=await identity(db,'fresh@example.test');await asUser(db,fresh);const org=await createOrg(db,'Trial academy'),loc=await location(db,org,'Location');
   await db.exec('reset role');
   await db.query("insert into public.students(organization_id,location_id,name,discipline) select $1,$2,'Student '||g,'BJJ' from generate_series(1,501) g",[org,loc]);
-  assert.equal((await db.query<{days:number}>("select (extract(epoch from(delete_after-trial_ends_at))/86400)::integer as days from public.trial_retention where organization_id=$1",[org])).rows[0].days,14);
+  assert.equal((await db.query<{days:number}>("select (extract(epoch from(delete_after-trial_ends_at))/86400)::integer as days from public.trial_retention where organization_id=$1",[org])).rows[0].days,30);
   await db.query("update public.saas_accounts set trial_ends_at=now()-interval '1 hour' where organization_id=$1",[org]);
   await asUser(db,fresh);
   await assert.rejects(location(db,org,'Forbidden'),/trial_expired/);

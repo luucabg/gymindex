@@ -2,6 +2,7 @@
 export type Json = string | number | boolean | null | { [key:string]: Json | undefined } | Json[];
 export type Database = { public: { Tables: {
 "access_exceptions": { Row: {"id": string;"organization_id": string;"location_id": string;"student_id": string;"starts_on": string;"ends_on": string;"discipline": string;"kind": string;"reason": string;"actor_id": string;"created_at": string;"revoked_at": string | null}; Insert: never; Update: never; Relationships: [] };
+"account_terms_acceptances": { Row: {"user_id": string;"version": string;"scope": string;"locale": string;"accepted_at": string}; Insert: never; Update: never; Relationships: [] };
 "attendance_access_checks": { Row: {"organization_id": string;"location_id": string;"session_id": string;"student_id": string;"decision": string;"reason": string;"checked_at": string;"valid_until": string | null}; Insert: never; Update: never; Relationships: [] };
 "attendance_records": { Row: {"organization_id": string;"location_id": string;"session_id": string;"student_id": string;"present": boolean;"method": string;"recorded_by": string;"updated_at": string}; Insert: never; Update: never; Relationships: [] };
 "audit_events": { Row: {"id": number;"organization_id": string | null;"actor_id": string | null;"action": string;"resource_id": string | null;"created_at": string}; Insert: never; Update: never; Relationships: [] };
@@ -66,6 +67,7 @@ export type Database = { public: { Tables: {
 }; Views: Record<string, never>; Functions: {
 "academy_insights": { Args: {"p_org"?: string | null;"p_location"?: string | null}; Returns: Json };
 "academy_overview": { Args: {"p_org"?: string | null;"p_location"?: string | null}; Returns: {"active_students":number;"classes_total":number;"classes_today":number;"attendances_today":number;"month_received":number;"month_refunded":number;"overdue_students":number;"overdue_amount":number}[] };
+"accept_academy_terms": { Args: {"p_version"?: string | null;"p_locale"?: string | null}; Returns: undefined };
 "accept_invitation": { Args: {"p_token"?: string | null}; Returns: string };
 "acknowledge_billing_incident": { Args: {"p_id"?: string | null;"p_note"?: string | null}; Returns: undefined };
 "adjust_stock": { Args: {"p_id"?: string | null;"p_org"?: string | null;"p_location"?: string | null;"p_variant"?: string | null;"p_delta"?: number | null;"p_reason"?: string | null}; Returns: undefined };

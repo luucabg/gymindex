@@ -1,5 +1,61 @@
 # Entrega y reanudación
 
+## 19/10/2026. Revisión general retomada después del apagado
+
+La revisión conserva la publicación anterior de cinturones, fotos y auditoría.
+Los nuevos cambios corrigen correo, añaden documentación y registran aceptación
+contractual. Las tarifas e integraciones permanecen iguales. El usuario autorizó
+30 días de conservación exclusivamente para nuevas academias.
+
+Migración 73 aplicada en staging y principal. Copias de esquema, datos y roles
+en `.local/release-audit/migration73/{stage,main}`. Comparación transaccional de
+23 tablas idénticas, cero aceptaciones retroactivas, biometría desactivada y sin
+permiso UPDATE de evidencias para usuarios. No cambió el plazo de cuentas antiguas.
+Registro local con Auth y Mailpit confirma que las aceptaciones reales nuevas
+guardan versión, idioma, fecha y ámbito, sin depender de metadatos modificables.
+
+Comandos y resultados antes de publicar:
+
+| Comando o prueba | Resultado |
+| --- | --- |
+| `npm test` | 77 aprobadas |
+| `npm run test:db` | 73 aprobadas |
+| `npm run db:types` | Tipos generados de las migraciones |
+| `npm run typecheck`, `npm run lint` | Aprobados |
+| `node .local/release-audit/local-env.mjs build --payments-disabled` | Compilación aislada aprobada |
+| `node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config playwright.ux.config.ts` | 70 aprobadas antes del apagado, dos interrumpidas y dos no ejecutadas; se repitieron los casos afectados |
+| Bloque compilado de onboarding, registro, horarios y UX | 19 aprobadas inicialmente; seis registros y tres fallos de red repetidos y aprobados tras corregir el montaje de pruebas |
+| Registro ES/EN/PT | Seis aprobados, Chrome/WebKit, correo local real, aceptación rechazada si falta, confirmación, prueba y persistencia |
+| Casos públicos | 34 aprobados |
+| Consentimiento y fotos | 17 aprobados; una cámara física omitida |
+| PWA compilada | Nueve aprobados, Chrome/Pixel/iPhone emulados |
+| Cuotas manuales, informes y exportaciones | Cuatro y dos aprobados |
+| Legal visual | 54 estados medidos en Chrome/WebKit; PDF de cuatro páginas revisado |
+
+Los logs y capturas quedan en `.local/release-audit`, fuera de Git. Consultar
+UX_UI_AUDIT para fallos iniciales y correcciones. El dev server sufrió recargas
+continuas al ejecutar compilación y capturas simultáneamente; las verificaciones
+afectadas se hicieron sobre el servidor compilado estable. No se atribuye ese
+fallo del entorno local a producción. La interceptación Playwright de fallos de
+red usa `serviceWorkers: block`, conforme a la documentación oficial; PWA mantiene
+sus propias pruebas con el worker habilitado.
+
+Auth publicado: se guardó la configuración y el HTML anterior de los seis correos
+de principal; se compararon exactamente los cambios y se aplicaron únicamente los
+templates. Segundo config push sin diferencias y config pull comparado con copia:
+resto de ajustes idénticos. No se reenvió correo a personas para comprobar el estilo.
+
+Arranque local habitual: Docker Desktop, Supabase local y
+`node scripts/local-v3.mjs dev --payments-disabled` en 127.0.0.1:3001. El archivo
+local-env.mjs de esta revisión añade una identidad comercial ficticia para las
+páginas legales; no carga ni publica esa identidad en los servicios alojados.
+
+Pendientes: asesoría jurídica del titular y comprobación efectiva de contratos de
+proveedores; exportación de archivos y retención específica para cambio de proveedor;
+teléfonos físicos, cámara, lector de pantalla y clientes nativos de correo. No se
+han ejecutado cobros, activado biometría ni tocado Aimos. Los documentos no equivalen
+a certificación legal universal. Véase LEGAL_REVIEW_2026-10-19.md.
+
 ## 19/10/2026. Negro 0 a 10, referencias y publicación
 
 Código funcional cfdf90bff129f74fe7635d25baa24cce2c7759c5, CI 39177871389 aprobada. Vercel principal dpl_7KjveQ7PF7ipvHtsahxWRYutFjWr y staging dpl_A9hgzSKRHAtGZFzTBshsctL2iz8t, Ready, con alias de dominio comprobados por identificador. Publicación autorizada por el titular. No cambia precios, proveedores, dinero, períodos o permisos.

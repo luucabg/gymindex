@@ -49,7 +49,7 @@ components:
 
 Una interfaz clara, luminosa y tranquila. La fotografía aporta el contexto deportivo; la agenda y los controles explican la gestión. El diseño público mantiene espacio entre mensajes y mayor densidad dentro de las demostraciones.
 
-Características: tipografía amplia, azul del tatami, blancos cálidos y controles con estados explícitos. Identidad provisional, elegida para esta entrega bajo la dirección delegada por el propietario.
+Características: tipografía amplia, azul del tatami, blancos cálidos y controles con estados explícitos. Se conserva la identidad de gymindex en la web, los paneles y los correos.
 
 ## Colors
 
@@ -61,13 +61,15 @@ Los estados añaden texto junto al color. Una cuota pendiente o un alumno pausad
 
 Manrope se sirve mediante fuentes locales generadas por Next.js. El titular principal usa dos líneas; los títulos de sección establecen una segunda voz en gris. Los párrafos explicativos tienen medida contenida y altura de línea amplia.
 
-Los controles y las notas de la demo usan al menos 12 px. En móvil, los campos de texto y selectores usan 16 px. La tabla de alumnos conserva su tamaño mediante desplazamiento horizontal accesible.
+Los correos usan Arial, Helvetica y sans-serif del sistema para no depender de fuentes externas. Conservan el logo, el azul principal, el tamaño legible y la separación entre texto y acción.
+
+Los controles y las notas de la demo usan al menos 12 px. En móvil, los campos de texto y selectores usan 16 px. El listado privado de alumnos utiliza tarjetas en móvil y tablet, y una tabla en escritorio.
 
 ## Layout
 
 Contenedor máximo de 1240 px, con márgenes laterales que se reducen en móvil. Puntos de adaptación observados: 1100, 800 y 540 px. El móvil muestra primero el equipo y después el producto; la navegación de la demo se convierte en una fila de cuatro controles con icono y texto.
 
-La página alterna composiciones amplias, panel de producto, proceso de revisión, calendario, inventario y precios. La jerarquía y la secuencia comercial de esta página se documentan en docs/PUBLIC_SITE_DESIGN.md, sin imponerlas al futuro panel de gestión.
+La página alterna composiciones amplias, panel de producto, proceso de revisión, calendario, inventario y precios. La jerarquía y la secuencia comercial se documentan en docs/PUBLIC_SITE_DESIGN.md. Los paneles privados priorizan la tarea, la sede seleccionada y los permisos del usuario.
 
 ## Elevation & Depth
 
@@ -83,7 +85,7 @@ Controles de esquinas moderadas y superficies algo más redondeadas. La marca ut
 - Navegación: enlaces reales, salto al contenido y menú móvil con cierre mediante Escape.
 - Pestañas: selección visible, estado ARIA y navegación con teclado. El contenido sigue disponible con movimiento reducido.
 - Demostraciones: un solo panel con etiqueta DEMO y datos sintéticos. El recorrido fotográfico usa la indicación Ejemplo de clase y una foto predefinida, sin permitir cargas reales. No se muestran notas de desarrollo por indicación del propietario.
-- Precios: periodo y número de sedes con importe animado, desglose estable y ahorro anual calculado. La propuesta comercial pendiente se conserva en los documentos internos. No hay contratación conectada.
+- Precios: periodo y número de sedes con importe animado, desglose estable y ahorro anual calculado. El registro permite probar siete días sin tarjeta. La contratación SaaS está conectada a Stripe y respeta los días de prueba restantes. Estado efectivo y límites en docs/PROJECT_STATUS.md.
 - Preguntas: elementos details y summary nativos, con respuesta expandida y foco visible.
 
 ## Do's and Don'ts

@@ -6,7 +6,7 @@ test('one team, two locations, save and resume, correct names and dashboard logo
  const actor=await identity('onboarding');await login(page,actor);
  await expect(page.getByRole('heading',{name:'Tu equipo',exact:true})).toBeVisible();
  await page.getByLabel('Nombre del equipo',{exact:true}).fill('Team FM sintético');
- await page.getByRole('button',{name:'Continuar a mis sedes',exact:true}).click();
+ await page.locator('input[name="terms_accepted"]').check();await page.getByRole('button',{name:'Continuar a mis sedes',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Añadir sede 1',exact:true})).toBeVisible();
  await expect(page.getByLabel('Nombre de la sede',{exact:true})).toHaveValue('');
  await page.getByLabel('Nombre de la sede',{exact:true}).fill('Barao Jiujitsu Cork sintético');

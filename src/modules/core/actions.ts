@@ -6,6 +6,7 @@ import { isLocale } from "@/content/public-site";
 import { privateCopy,tr } from "@/content/private-app";
 import type { FormState } from "@/components/private/action-form";
 import {studentListSearch} from '@/lib/academy-view';
+import {LEGAL_VERSION} from '@/content/legal/version';
 
 export async function coreAction(_:FormState, form:FormData):Promise<FormState> {
   const requested=String(form.get("locale")); const locale=isLocale(requested)?requested:"es";
@@ -14,7 +15,12 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
   const operation=value("operation"); const org=value("organization_id");
   let result:{data:unknown;error:{message:string;code?:string}|null};
   switch(operation) {
-    case "organization": result=await db.rpc("create_organization",{p_name:value("name"),p_country:value("country"),p_timezone:value("timezone"),p_locale:locale,p_disciplines:form.getAll("disciplines").map(String)}); break;
+    case "organization": {
+      if(value('terms_accepted')!=='on'||value('terms_version')!==LEGAL_VERSION)return {error:tr(locale,'Acepta las condiciones y el acuerdo de tratamiento de datos para crear el equipo.','Accept the terms and data processing agreement to create the team.','Aceite as condições e o acordo de tratamento de dados para criar a equipa.')};
+      const acceptance=await db.rpc('accept_academy_terms',{p_version:LEGAL_VERSION,p_locale:locale});
+      if(acceptance.error)return {error:t.error};
+      result=await db.rpc("create_organization",{p_name:value("name"),p_country:value("country"),p_timezone:value("timezone"),p_locale:locale,p_disciplines:form.getAll("disciplines").map(String)}); break;
+    }
     case "organization-name": result=await db.rpc("save_organization_name",{p_org:org,p_name:value("name")}); break;
     case "onboarding": result=await db.rpc("save_onboarding",{p_org:org,p_step:Number(value("step")),p_team:value("team_size")||null,p_students:value("student_range")||null,p_priorities:form.getAll("priorities").map(String)}); break;
     case "location": result=await db.rpc("save_location",{p_org:org,p_id:value("id"),p_name:value("name"),p_timezone:value("timezone")}); break;

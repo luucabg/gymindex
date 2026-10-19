@@ -3,6 +3,10 @@ import {randomUUID} from 'node:crypto';
 import {mkdirSync} from 'node:fs';
 import {academy,identity,login,maintenance} from './fixtures';
 
+// Route-based fault injection must intercept the request before a service worker.
+// The separate PWA suite verifies the actual worker and offline navigation.
+test.use({serviceWorkers:'block'});
+
 async function fixture(count=0){
  const a=await academy(),second=randomUUID();
  expect((await a.db.rpc('save_location',{p_org:a.org.id,p_id:second,p_name:'Sede Sur ficticia',p_timezone:'Europe/Dublin'})).error).toBeNull();
@@ -28,9 +32,9 @@ test('students preserve filters, draft, errors and confirmed single save through
  await expect(form.getByRole('alert')).toContainText('fecha de nacimiento');await expect(form.getByRole('alert')).toBeFocused();await expect(name).toHaveValue('Nueva ficha ficticia');
  await form.getByLabel('Fecha de nacimiento (opcional)',{exact:true}).fill('2000-05-02');
  await page.context().setOffline(true);await form.getByRole('button',{name:'Guardar y abrir ficha'}).click();await expect(form.getByRole('alert')).toContainText('Sin conexión');await page.context().setOffline(false);
- await page.route('**/students?**',route=>route.request().method()==='POST'?route.abort('failed'):route.continue());
+ let failedPosts=0;await page.route('**/students?**',route=>{if(route.request().method()==='POST'){failedPosts++;return route.abort('failed');}return route.continue();});
  await form.getByRole('button',{name:'Guardar y abrir ficha'}).click();await expect(form.getByRole('alert')).toContainText('No hemos podido confirmar');await expect(name).toHaveValue('Nueva ficha ficticia');await page.unrouteAll();
- await shot(page,`after-network-${info.project.name}`);
+ expect(failedPosts).toBe(1);await shot(page,`after-network-${info.project.name}`);
  let posts=0,release!:()=>void;const gate=new Promise<void>(resolve=>release=resolve);
  await page.route('**/students?**',async route=>{if(route.request().method()==='POST'){posts++;await gate;}await route.continue();});
  const save=form.getByRole('button',{name:'Guardar y abrir ficha'});await save.click();await expect(form).toHaveAttribute('aria-busy','true');await page.keyboard.press('Enter');await page.keyboard.press('Escape');await expect(dialog).toBeVisible();

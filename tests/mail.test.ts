@@ -4,7 +4,26 @@ import {mkdtemp,rm,readdir} from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {deliverMail,escapeHtml,invitationTemplate,mailConfig,recipientAllowed} from '../src/lib/mail/delivery.ts';
-import {billingTemplate} from '../src/lib/mail/template.ts';
+import {billingTemplate,emailLayout} from '../src/lib/mail/template.ts';
+
+test('Retention notices distinguish the approaching trial end from the conservation period',()=>{
+ const payload={academy:'Academia ficticia',trial_ends_at:'2026-10-20T12:00:00Z',delete_after:'2026-11-03T12:00:00Z',timezone:'Europe/Madrid',slug:'0123456789abcdef'};
+ for(const [locale,future,past] of [['es','Tu prueba termina el','Tu prueba terminó el'],['en','Your trial ends on','Your trial ended on'],['pt','O seu teste termina em','O seu teste terminou em']]){
+  const ending=billingTemplate('trial_notice',{...payload,locale,stage:'ending'},'https://gymindex.app');
+  assert.ok(ending.text.includes(future));
+  for(const stage of ['expired','final']){
+   const notice=billingTemplate('trial_notice',{...payload,locale,stage},'https://gymindex.app');
+   assert.ok(notice.text.includes(past));assert.ok(!notice.text.includes(future));
+   assert.ok(notice.html.includes(`/${locale}/app/o/${payload.slug}/settings#data-export`));
+  }
+ }
+});
+
+test('Mail line breaks preserve plain-text meaning while user content remains escaped',()=>{
+ const html=emailLayout({locale:'es',title:'<Academia>',body:'Primera línea\n\n<script>texto</script>',button:'Abrir',link:'https://gymindex.app/es/login',footer:'',origin:'https://gymindex.app'});
+ assert.ok(html.includes('Primera línea<br><br>&lt;script&gt;texto&lt;/script&gt;'));
+ assert.ok(!html.includes('<script>'));
+});
 test('Local mail sink deduplicates and refuses non-fixture recipients',async()=>{
  const directory=await mkdtemp(path.join(os.tmpdir(),'gymindex-mail-'));
  try{

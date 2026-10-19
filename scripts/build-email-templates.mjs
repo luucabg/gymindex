@@ -18,7 +18,8 @@ for(const [kind,translations] of Object.entries(copy)){
   const [title,body,button]=translations[locale];
   let link='LINK_PLACEHOLDER';
   if(kind==='reauthentication')link='https://gymindex.app/'+locale+'/login';
-  const rendered=emailLayout({locale,title,body,button,footer:footer[locale],link,origin:'https://gymindex.app'});
+  const note=kind==='reauthentication'?{es:'Este código es personal y solo puede utilizarse una vez. No lo compartas. Si no has solicitado este correo, puedes ignorarlo.',en:'This code is personal and can only be used once. Do not share it. If you did not request this email, ignore it.',pt:'Este código é pessoal e só pode ser utilizado uma vez. Não o partilhe. Se não pediu este email, ignore-o.'}[locale]:footer[locale];
+  const rendered=emailLayout({locale,title,body,button,footer:note,link,origin:'https://gymindex.app'});
   return(i===0?'{{ if eq .Data.locale "en" }}':i===1?'{{ else if eq .Data.locale "pt" }}':'{{ else }}')+rendered;
  }).join('')+'{{ end }}';
  const type=kind==='confirmation'?'email':kind==='magic_link'?'magiclink':kind;

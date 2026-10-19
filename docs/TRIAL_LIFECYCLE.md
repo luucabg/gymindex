@@ -1,12 +1,21 @@
 # Prueba, conservación y salida
 
-Decisión del propietario, 18 de octubre de 2026: siete días sin tarjeta desde la creación del equipo, seguidos de catorce días de consulta y exportación si no se contrata. Contratar antes conserva el fin original de la prueba. No cambia precios, contratos deportivos ni la política de impago de suscripciones ya pagadas.
+## Decisión vigente del 19/10/2026
+
+Autorización expresa del titular: siete días sin tarjeta y 30 días adicionales de
+consulta y exportación para las nuevas academias. Migración 73 sin actualizaciones
+retroactivas. Las fechas de cuentas actuales no cambian. El correo deriva el
+número de días de sus fechas; el panel conserva la fecha exacta. La recuperación
+por cambio de proveedor tiene requisitos adicionales que no se sustituyen por
+este plazo, detallados en LEGAL_REVIEW_2026-10-19.md.
+
+Antecedente del 18 de octubre de 2026: siete días sin tarjeta desde la creación del equipo, seguidos de catorce días de consulta y exportación si no se contrata. Contratar antes conserva el fin original de la prueba. No cambia precios, contratos deportivos ni la política de impago de suscripciones ya pagadas.
 
 ## Activación y límites
 
 La migración 56 incorpora una política desactivada inicialmente. `configure_trial_policy(true)`, solo para el servicio, inscribe exclusivamente equipos creados después de activarla. No modifica plazos ni elimina cuentas anteriores. La contratación ya está habilitada. Por autorización expresa del titular, gymindex.app activó esta política el 18/10/2026 a las 16:21:34 UTC; las 511 cuentas anteriores quedan excluidas. La activación es de conservación, sin cambios en Stripe. Se utilizó scripts/activate-new-trial-retention.sql, con copias previas, comprobación de cuentas y rechazo si existe una inscripción anterior. Desactivar la política detiene nuevas inscripciones y su avance; no equivale a retirar mensajes ya en cola ni a revertir eliminaciones ya iniciadas. Esos casos necesitan revisión operativa.
 
-Antes de habilitar nuevas pruebas con eliminación: comprobar contratación, correo y ejecutores en ese entorno; informar del plazo durante el alta; conservar evidencia de aceptación y de los avisos. El onboarding y Configuración explican el recorrido. La base fija `delete_after` en el fin de prueba más catorce días. No se prolonga por volver a entrar o reintentar Checkout.
+Antes de habilitar nuevas pruebas con eliminación: comprobar contratación, correo y ejecutores en ese entorno; informar del plazo durante el alta; conservar evidencia de aceptación y de los avisos. El onboarding y Configuración explican el recorrido. Desde la migración 73 la base fija `delete_after` en el fin de prueba más treinta días solo para nuevas inscripciones. Las anteriores conservan catorce días o su exclusión original. No se prolonga por volver a entrar o reintentar Checkout.
 
 ## Stripe
 

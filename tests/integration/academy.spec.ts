@@ -16,7 +16,7 @@ test('real identity, resumable onboarding, student, class, payments, panels and 
  await expect(page.getByRole('textbox',{name:'Correo electrónico',exact:true})).toHaveValue(email);
  await page.getByLabel('Contraseña',{exact:true}).fill(password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Tu equipo',exact:true})).toBeVisible();await expect(page).toHaveURL(/onboarding/);
- await page.getByLabel('Nombre del equipo',{exact:true}).fill(`Academia E2E ${tag}`);await page.getByRole('button',{name:'Continuar a mis sedes',exact:true}).click();
+ await page.getByLabel('Nombre del equipo',{exact:true}).fill(`Academia E2E ${tag}`);await page.locator('input[name="terms_accepted"]').check();await page.getByRole('button',{name:'Continuar a mis sedes',exact:true}).click();
  await page.goto('/es/onboarding?step=2.5');await expect(page.getByRole('heading',{name:'Tu equipo',exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Continuar a mis sedes',exact:true}).click();
  await page.getByRole('link',{name:'PT',exact:true}).click();await expect(page.getByRole('heading',{name:'Os seus locais',exact:true})).toBeVisible();

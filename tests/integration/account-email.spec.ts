@@ -9,7 +9,7 @@ test('Changing login email requires both mailboxes and retains the same team and
  await page.getByText('Cambiar correo de acceso',{exact:true}).click();
  await page.getByLabel('Nuevo correo de acceso',{exact:true}).fill(nextEmail);
  await page.getByRole('button',{name:'Enviar enlaces de confirmación',exact:true}).click();
- await expect(page.getByRole('status')).toContainText('Confirma ambos enlaces');
+ await expect(page.locator('main .app-details').filter({has:page.getByText('Cambiar correo de acceso',{exact:true})}).getByRole('status')).toContainText('Confirma ambos enlaces');
  const link=async(email:string)=>{
   let id:string|undefined;
   await expect.poll(async()=>{
