@@ -2,6 +2,8 @@
 
 ## 19/10/2026. Segundo bloque del piloto
 
+Publicado y comprobado: 668e33e7d43379aa460e0017fecdf54b906f6766 en gymindex.app y staging.gymindex.app. CI 39315446506 aprobada. Ambos despliegues ejecutaron la puerta de su propio commit, con 84 unitarias y 88 pruebas de base, tipos, lint y compilación.
+
 Situación inicial de alumnos implementada y probada localmente: procedencia,
 deuda vencida, plan anterior informativo, fecha de corte, cobertura y reintentos.
 Migración 82. Publicación y límites en RELEASE_READINESS y HANDOFF_LATEST.

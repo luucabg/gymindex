@@ -2,6 +2,8 @@
 
 ## 19/10/2026. Incorporación con deuda y cobertura
 
+Publicado y comprobado: 668e33e7d43379aa460e0017fecdf54b906f6766 en gymindex.app y staging.gymindex.app. CI 39315446506 aprobada. Ambos despliegues ejecutaron la puerta de su propio commit, con 84 unitarias y 88 pruebas de base, tipos, lint y compilación.
+
 La importación añade un modo optativo para deuda vencida en EUR, plan de origen,
 fecha de corte y un período ya pagado. Revisión de totales, errores por fila,
 guardado atómico e idempotencia comprobados. No crea contratos ni pagos.
@@ -9,7 +11,7 @@ La ficha mantiene acceso y deuda separados; impide solapar una nueva cuota y
 permite retirar una cobertura incorrecta con motivo. Exportación incluida.
 
 Seis pruebas dirigidas y 30 ejecuciones de navegador local aprobadas.
-Migración 82 aplicada en local y staging. Publicación pendiente de comprobación.
+Migración 82 aplicada y verificada en local, staging y principal.
 La matriz vigente es RELEASE_READINESS.md y detalla los límites de importación.
 
 Siguiente trabajo: contactos y tutela reutilizables, reglas de acceso combinado,

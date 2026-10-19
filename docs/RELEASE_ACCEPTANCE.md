@@ -98,3 +98,8 @@ Guion adicional para Felipe, solo con ejemplo ficticio:
 
 Antes de una migración real falta validar el fichero concreto de origen y el
 corte de sus renovaciones. No enviar datos personales por el chat.
+
+Verificación alojada de esta importación: 668e33e en principal y staging, con
+Android y WebKit iPhone emulados, persistencia, reintento, deuda, cobertura y
+retirada. No se crearon pagos, contratos ni operaciones externas. El ensayo
+adicional de conservación se ejecutó solo en PostgreSQL aislado.

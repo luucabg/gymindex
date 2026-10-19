@@ -15,7 +15,7 @@ anterior. La verificación de esta entrega se registra por bloque más abajo.
 | Registro, correo, prueba y suscripción SaaS | Existente, Stripe separado de cobros deportivos | Evidencia histórica; pendiente repetición de aceptación | Historial en HANDOFF | Stripe live, contratación a 0 € documentada; no acredita cargo bancario | Validar contratación y soporte | No se autorizan cargos positivos de prueba en esta entrega | ba51e39 |
 | Plataforma, búsqueda y estado de servicios | RPC paginado sobre todas las academias; separa Stripe SaaS live, configuración y contratación habilitada | 225 academias sintéticas, búsqueda literal, paginación, MFA y aislamiento aprobados; navegador ES/EN/PT | No es una prueba de cobro | Migración 77 aplicada; interfaz ba51e39 comprobada | Administrador con MFA | tests/db/pilot-operation-links.test.ts y platform.spec.ts | ba51e39 |
 | Alumnos, filtros, ficha e historial personal | Existentes | Recorrido de ficha, filtros, borrador, roles y respuesta perdida repetido en tres navegadores | No corresponde a CRUD | Publicado previamente | Recepción y alumno | No confundir varias inscripciones deportivas con acceso contratado | ba51e39 |
-| Importación de fichas y situación inicial | Procedencia, deuda vencida EUR, plan anterior, corte y período pagado; guardado atómico e idempotente | Seis pruebas dirigidas, 30 ejecuciones de navegador; puerta con 84 unitarias y 88 DB aprobadas | No se llama al proveedor ni se acredita un cobro | Migración 82 en los tres entornos; publicación de interfaz pendiente | Validar CSV sintético del origen, totales, corte y cese del sistema anterior | Un período por ficha, sin créditos ni migración de contratos; student-opening.test.ts y student-opening.spec.ts | Migración 82, entrega local |
+| Importación de fichas y situación inicial | Procedencia, deuda vencida EUR, plan anterior, corte y período pagado; guardado atómico e idempotente | Seis pruebas dirigidas, 30 ejecuciones de navegador; puerta con 84 unitarias y 88 DB aprobadas | No se llama al proveedor ni se acredita un cobro | Migración 82 y aplicación comprobadas en ambos dominios | Validar CSV sintético del origen, totales, corte y cese del sistema anterior | Un período por ficha, sin créditos ni migración de contratos; student-opening.test.ts y student-opening.spec.ts | 668e33e |
 | Contactos, pagadores y tutores | Contratos individuales y acceso de pagador existentes; modelo de contactos por contrastar | payer-access existente | Padre con dos contratos consta en SQUARE_V4_STATUS | No habilita cobros deportivos reales | Confirmar autoridad del tutor por alumno | Correo coincidente nunca acredita tutela | ba51e39 |
 | Clase puntual, horario y asistencia | Página propia de alta, disciplina explícita, conservación de filtros; horario existente | Guardado persistente, error de cambio de hora y retorno aprobados en los tres navegadores | No corresponde | ba51e39 comprobado | Profesor en móvil físico | academy-pages.tsx, core/actions.ts, pilot-readiness.spec.ts | ba51e39 |
 | Fotos de clase | Cámara/galería, R2 privado, permisos y limpieza existentes | Evidencia anterior con imágenes sintéticas | Sin reconocimiento externo | Carga y lectura verificadas en entrega anterior | Cámara en iPhone/Android físico | Biometría desactivada; AWS y validación correspondiente pendientes | ba51e39 |
@@ -192,4 +192,26 @@ La primera comprobación completa detectó un error de tipos de la prueba nueva;
 corregido y repetido. Una orden SQL local de ajuste fue rechazada por contener
 dos comandos; se ejecutó como una sola operación ALTER TABLE. No se borraron datos.
 
-Publicación de interfaz pendiente. Evidencias en .local/pilot-import, fuera de Git.
+Publicado y comprobado: 668e33e7d43379aa460e0017fecdf54b906f6766 en gymindex.app y staging.gymindex.app. CI 39315446506 aprobada. Ambos despliegues ejecutaron la puerta de su propio commit, con 84 unitarias y 88 pruebas de base, tipos, lint y compilación.
+
+Recorrido alojado aprobado en Android y WebKit iPhone emulados en producción,
+y WebKit iPhone emulado en staging. Cada caso importó una ficha ficticia, repitió
+el archivo sin duplicados, comprobó deuda y cobertura, y retiró esta última con
+motivo. No cambió el número de pagos, contratos ni operaciones del proveedor.
+Sin errores JavaScript ni desbordamiento horizontal. Capturas de área visible
+inspeccionadas, incluidas confirmación y ficha después de corregir cobertura.
+
+El primer intento alojado se detuvo en un selector de etiqueta de sede. Se
+contrastó el formulario y se usó su rol de lista desplegable; no hubo cambio
+de aplicación ni de criterios. Los tres recorridos posteriores aprobaron.
+
+Ensayo PostgreSQL adicional de conservación: la deuda importada exige revisión
+y una academia elegible sin deuda elimina la cobertura sin registros huérfanos.
+Se ajustaron las cuentas y fechas del ensayo para usar el proceso de borrado
+existente, tras rechazos esperados por integridad en la preparación inicial.
+No se ejecutó borrado en entornos alojados.
+
+En WebKit sobre Windows la tipografía se ve más fina que en Chrome. Ambos cargan
+Manrope y calculan peso 650 en títulos y botones. No se atribuye al código una
+causa sin comprobarla; queda contrastar legibilidad en Safari de un iPhone físico.
+Evidencias en .local/pilot-import, fuera de Git. No acredita cobros externos nuevos.

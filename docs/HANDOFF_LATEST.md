@@ -2,6 +2,8 @@
 
 ## 19/10/2026. Situación inicial de alumnos para el piloto
 
+Publicado y comprobado: 668e33e7d43379aa460e0017fecdf54b906f6766 en gymindex.app y staging.gymindex.app. CI 39315446506 aprobada. Ambos despliegues ejecutaron la puerta de su propio commit, con 84 unitarias y 88 pruebas de base, tipos, lint y compilación.
+
 Implementada la importación optativa de deuda vencida, plan anterior, fecha de
 corte y período ya pagado. Se revisan filas y totales antes de guardar. El lote
 financiero es atómico; los reintentos no duplican fichas ni deuda. No crea pagos,
@@ -30,9 +32,9 @@ repetido. La revisión añadió una restricción que impide guardar solo una fec
 del período; sus seis pruebas dirigidas volvieron a aprobar. Docker se recuperó
 tras intervención del propietario. Vercel renovó la sesión con la CLI existente.
 
-Migración 82 en local y staging, con copia de esquema, datos y roles y comparación
-de 70 tablas previas sin cambios. Publicación pendiente de la puerta y la
-comprobación alojada. Registros y capturas en .local/pilot-import, fuera de Git.
+Migración 82 en local, staging y principal, con copia de esquema, datos y roles
+y comparación de 70 tablas previas sin cambios. Registros y capturas en
+.local/pilot-import, fuera de Git.
 
 ## 19/10/2026. Primer bloque de preparación del piloto
 

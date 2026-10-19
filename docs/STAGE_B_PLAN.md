@@ -11,3 +11,8 @@ Ampliación del 18/10/2026: la migración 63 añade varias inscripciones deporti
 Los contactos y tutores reutilizables deben conservar relación y autoridad por alumno. Un padre puede pagar dos contratos independientes; usar el mismo correo no puede enlazar automáticamente identidades ni dar acceso administrativo. La ficha de recepción debe señalar el caso concreto y ofrecer revisión o excepción auditada, conservando la deuda.
 
 Criterios de salida: B01 a B06 de ACEPTACION_PILOTO_V5, comparación antes/después, repetición idempotente y un único sistema de renovación por contrato durante cualquier migración de proveedor. La entrega cubre fichas, procedencia, idempotencia y una situación financiera inicial limitada. No declara cubiertos íntegramente B02 a B06; contactos, tutela y combinaciones comerciales siguen pendientes. La nueva inscripción deportiva no modifica la asociación individual de contratos de cobro.
+
+El saldo inicial se conserva como una sola deuda, con vencimiento de registro
+el día anterior al corte. No reconstruye la antigüedad ni las facturas del
+sistema anterior. El ensayo local de conservación mantiene la revisión manual
+cuando existen deudas; no cambia la política de borrado vigente.

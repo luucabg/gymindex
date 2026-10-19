@@ -12,8 +12,12 @@ Una pérdida de conexión permite reintentar. La ficha distingue acceso y deuda.
 
 Captura previa alojada de staging y capturas locales de revisión y ficha en
 .local/pilot-import. La captura de página completa de WebKit muestra un artefacto
-del enlace de salto; queda contrastarlo con área visible y fuentes cargadas en
-la versión publicada. No acredita accesibilidad completa ni teléfonos físicos.
+del enlace de salto. Las capturas de área visible, con fuentes cargadas, no lo
+reproducen. Se revisaron Android y WebKit iPhone en producción y WebKit iPhone
+en staging. Sin desbordamiento horizontal ni errores JavaScript. La tipografía
+se ve más fina en WebKit Windows pese al mismo peso CSS y fuentes cargadas.
+Queda contrastar legibilidad en Safari de un iPhone físico. No acredita una
+auditoría completa de accesibilidad.
 
 ## 19/10/2026. Operación del piloto y cortesía SaaS
 
