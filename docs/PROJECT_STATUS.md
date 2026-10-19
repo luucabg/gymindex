@@ -1,5 +1,33 @@
 # Estado vigente de gymindex
 
+## 19/10/2026. Preparación del piloto, primer bloque
+
+La fuente única de preparación es `RELEASE_READINESS.md`. Registra por recorrido
+la implementación, pruebas, entorno y bloqueos. No se declara listo el conjunto.
+`RELEASE_ACCEPTANCE.md` contiene comandos reproducibles y el guion para Felipe.
+
+Implementados comprador en reservas, justificante de tarjeta cobrada externamente,
+búsqueda global paginada de academias, estado SaaS live separado de sandbox y alta
+de clase en página propia. Ejemplos de incorporación ficticios. Cortesía SaaS de
+72 horas elegida dentro de los dos o tres días autorizados por el propietario,
+con avisos y modo consulta al vencer. No reactiva cuentas anteriormente bloqueadas.
+
+Migraciones 77 a 79 aplicadas en local, staging y principal tras copia y comparación
+de 36 tablas sin cambios en sus registros previos. Despacho de correo principal
+corregido: el antiguo filtro de dos buzones impedía enviar avisos a clientes.
+Staging conserva su restricción de destinatarios. No se enviaron correos nuevos
+como parte de esa comprobación ni se hicieron cargos.
+
+81 pruebas unitarias, 84 de base de datos, 24 ejecuciones de piloto y nueve de
+navegación aprobadas. Tipos, lint y build aprobados. RPC alojados comprobados con
+datos ficticios. La nueva puerta de publicación ejecuta pruebas sobre el propio
+checkout de Vercel; pendiente confirmar su primera publicación alojada.
+
+Pendientes: importación financiera, contactos y tutela, alertas externas, medidas
+de capacidad y restauración completa con Auth y archivos. Staging mantiene 228
+eventos Stripe Sandbox sin asociación, no descartados. No activar Square live ni
+biometría por estas mejoras. La matriz distingue límites e hipótesis.
+
 ## 19/10/2026. Cobros, material y acceso a fotos
 
 Cobros se organiza en Cuotas, Pagos recibidos, Tarifas y Revisar. Crear cuota

@@ -9,9 +9,13 @@ import {containDialogFocus} from './dialog-focus';
 
 export function AppNavigation({label,overview,shortcuts,children,locale}:{label:string;overview:ReactNode;shortcuts:ReactNode;children:ReactNode;locale:Locale}) {
  const dialog=useRef<HTMLDialogElement>(null),path=usePathname(),id=useId();
+ const previousPath=useRef(path);
  const moreActive=!["overview","students","classes","photos"].includes(path.split("/")[5]||"overview");
  const [open,setOpen]=useState(false);
- useEffect(()=>{dialog.current?.close();},[path]);
+ useEffect(()=>{
+  // An early tap during hydration must not be undone by the initial effect.
+  if(previousPath.current!==path){dialog.current?.close();previousPath.current=path;}
+ },[path]);
  useEffect(()=>{
   const desktop=window.matchMedia("(min-width:721px)");
   const closeOnDesktop=()=>{if(desktop.matches)dialog.current?.close();};

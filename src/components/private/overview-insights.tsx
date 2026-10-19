@@ -50,7 +50,7 @@ function Belts({belts,locale,base}:{belts:Belt[];locale:Locale;base:string}){
 export function OverviewInsights({data,locale,base,locations,timezone}:{data:Insights;locale:Locale;base:string;locations:{id:string;name:string}[];timezone:string}){
  const [expanded,setExpanded]=useState(false),id=useId();
  const label=(kind:string)=>({fee_payment:tr(locale,'Pago de cuota','Fee payment','Pagamento de quota'),fee_refund:tr(locale,'Devolución de cuota','Fee refund','Reembolso de quota'),stock_payment:tr(locale,'Compra de material','Equipment purchase','Compra de material'),stock_refund:tr(locale,'Devolución de material','Equipment refund','Reembolso de material')}[kind]||kind);
- const methods:Record<string,string>={cash:tr(locale,'Efectivo','Cash','Dinheiro'),transfer:tr(locale,'Transferencia','Transfer','Transferência'),stripe:'Stripe',square:'Square'};
+ const methods:Record<string,string>={cash:tr(locale,'Efectivo','Cash','Dinheiro'),transfer:tr(locale,'Transferencia','Transfer','Transferência'),external_card:tr(locale,'Tarjeta externa','External card','Cartão externo'),stripe:'Stripe',square:'Square'};
  return <>
   <div className={`overview-insights ${!data.income?'operational-only':''}`}>{data.income&&<Income months={data.income} locale={locale} base={base}/>}<Belts belts={data.belts} locale={locale} base={base}/></div>
   {data.movements&&<section className="insight-panel recent-movements" aria-labelledby={id}><div className="section-toolbar"><h2 id={id}>{tr(locale,'Últimos movimientos','Latest payments','Últimos movimentos')}</h2><Link href={`${base}/payments#received-payments`}>{tr(locale,'Ver pagos','View payments','Ver pagamentos')}<ChevronRight size={15} aria-hidden/></Link></div>

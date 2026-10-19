@@ -1,5 +1,24 @@
 # Auditoría UX/UI de gymindex
 
+## 19/10/2026. Operación del piloto y cortesía SaaS
+
+Cobertura: reserva con alumno o venta sin ficha, búsqueda del comprador, errores
+y borrador de reserva; referencia de tarjeta externa; alta de clase, error de
+horario y retorno con filtros; plataforma con MFA y búsqueda fuera de la primera
+muestra; aviso SaaS durante cortesía, modo consulta y recuperación. ES/EN/PT,
+Chrome escritorio, WebKit iPhone y Chrome Android con datos ficticios.
+
+Corregidos: comprador omitido, confusión entre tarjeta registrada y cargo integrado,
+clase creada al final del listado y menú móvil que podía cerrarse tras un toque
+temprano durante la inicialización. La página de clase conserva el contexto;
+la reserva sigue siendo una tarea breve en diálogo. Se reutilizan los controles.
+
+24 ejecuciones de piloto y nueve de navegación aprobadas. Revisión de capturas
+previas y finales en `.local/pilot`; captura del área visible y geometría DOM
+descartaron un artefacto de página completa de WebKit. No acredita dispositivos
+físicos ni una prueba con entrenadores. Guion humano en `RELEASE_ACCEPTANCE.md`.
+No se rediseñó la marca ni se incorporaron bibliotecas visuales.
+
 ## 19/10/2026. Cobros, material y fotos de clase
 
 Cobertura real: propietario, instructor y navegación de responsable; vistas

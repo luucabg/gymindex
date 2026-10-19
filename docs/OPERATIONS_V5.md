@@ -1,6 +1,6 @@
 # Operación V5, etapa A
 
-La matriz vigente está en PROJECT_STATUS.md. Esta guía describe mecanismos y reproducción, no certifica por sí sola su ejecución.
+La matriz vigente está en RELEASE_READINESS.md. Esta guía describe mecanismos y reproducción, no certifica por sí sola su ejecución. El historial anterior se conserva en PROJECT_STATUS y HANDOFF_LATEST.
 
 ## Incidencias
 
@@ -21,6 +21,15 @@ Estas son cotas, no rendimiento garantizado. Si el proveedor tarda, se procesa m
 `operation_runs` conserva la última ejecución por cola, con contadores y código de error genérico. `operation_backlog` mide pendientes, fallidos y fecha más antigua. Solo el servicio tiene acceso directo. El panel de plataforma exige MFA y muestra los agregados, sin correos, tokens ni claves de archivos. Alerta por errores, trabajo de correo/conciliación de más de 15 minutos o archivos caducados de más de una hora. Son umbrales de operación, no plazos contractuales. No hay alertas externas nuevas ni garantía de respuesta humana permanente.
 
 ## Reproducción local
+
+El despacho de correo de producción se aprovisiona explícitamente con
+`scripts/provision-production-mail.sql`, tras verificar el proyecto principal.
+Requiere la política SaaS live de gymindex y la credencial ya existente en Vault.
+No crea claves y rechaza el Sandbox. El script de staging mantiene su lista de
+destinatarios; no sustituirlo por el de producción. Los destinatarios .test no
+provocan llamadas externas. Un latido antiguo con cola exclusivamente sintética
+no acredita una caída del correo: comprobar también elegibilidad y el resultado
+HTTP del último despacho real.
 
 Node 24.19.0, dependencias de package-lock.json. Docker y Supabase CLI local, sin base alojada ni credenciales externas:
 
@@ -72,7 +81,7 @@ Actualización del 18 de octubre: la autorización específica ha sido recibida.
 
 `check-payment-staging.mjs` valida un archivo local dedicado `.env.payment-staging.local` y un manifiesto autorizado `.local/payment-staging-approved.json` con origin, database, stripeAccount y squareApplication. Exige HTTPS, base distinta de gymindex.app, identidades esperadas, claves Sandbox y webhooks de ese origen. No activa nada y no modifica CSP. Un resultado correcto de configuración no prueba identidad API, entrega externa ni contratación.
 
-El entorno separado fue autorizado y publicado el 18 de octubre de 2026. Identidades, aislamiento, programador, pruebas externas y límites vigentes en PAYMENT_STAGING.md. Los pagos de gymindex.app continúan desactivados. La configuración de staging no autoriza live ni permite reutilizar su base para producción.
+El entorno separado fue autorizado y publicado el 18 de octubre de 2026. Identidades, aislamiento, programador, pruebas externas y límites en PAYMENT_STAGING.md. En gymindex.app está habilitada la suscripción SaaS Stripe; los cobros deportivos reales continúan desactivados. La configuración de staging no autoriza cobros deportivos live ni permite reutilizar su base para producción. Evidencia vigente por recorrido en RELEASE_READINESS.md.
 
 ## Importación de fichas
 

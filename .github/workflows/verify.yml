@@ -1,5 +1,7 @@
 name: Verify
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   pull_request:
     branches: [main]
@@ -24,10 +26,5 @@ jobs:
           node-version: '24.19.0'
           cache: npm
       - run: npm ci
-      - run: npm test
-      - run: npm run test:db
-      - run: npm run db:types && git diff --exit-code -- src/lib/db/database.types.ts
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm run build
+      - run: node scripts/verify-release.mjs
       - run: node scripts/export-review.mjs

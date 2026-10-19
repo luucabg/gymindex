@@ -42,6 +42,18 @@ export function billingTemplate(template:string,payload:Record<string,unknown>,o
   }else if(payload.state==='past_due'){
    title=['Revisa el pago de gymindex','Review your gymindex payment','Verifique o pagamento do gymindex'][index];
    body=['No hemos podido confirmar tu renovación. Abre Configuración para revisar la factura o actualizar la tarjeta. No vuelvas a contratar otra suscripción.','We could not confirm your renewal. Open Settings to review the invoice or update your card. Do not create another subscription.','Não foi possível confirmar a renovação. Abra as Definições para consultar a fatura ou atualizar o cartão. Não crie outra subscrição.'][index];
+   if(payload.grace_ends_at){
+    const until=new Date(String(payload.grace_ends_at));
+    if(!Number.isFinite(until.valueOf()))throw new Error('invalid_template');
+    const deadline=new Intl.DateTimeFormat(locale,{dateStyle:'long',timeStyle:'short',timeZone:String(payload.timezone||'UTC')}).format(until);
+    if(payload.grace_stage==='expired'){
+     title=['Tu equipo está en modo consulta','Your team has view-only access','A sua equipa está em modo de consulta'][index];
+     body+='\n\n'+[`El plazo de cortesía de tres días terminó el ${deadline}. Puedes consultar y exportar tus datos, gestionar tu suscripción y tramitar bajas de alumnos. Al confirmarse el pago se recupera el acceso habitual.`,`The three-day grace period ended on ${deadline}. You can view and export your data, manage your subscription and record student cancellations. Normal access resumes when payment is confirmed.`,`O prazo de tolerância de três dias terminou em ${deadline}. Pode consultar e exportar os dados, gerir a subscrição e registar cancelamentos de alunos. O acesso habitual é recuperado quando o pagamento for confirmado.`][index];
+    }else{
+     if(payload.grace_stage==='ending')title=['Tu plazo de cortesía termina pronto','Your grace period ends soon','O prazo de tolerância termina em breve'][index];
+     body+='\n\n'+[`Dispones de tres días de cortesía desde que detectamos el impago. Puedes seguir trabajando hasta el ${deadline}. Después conservarás el acceso para consultar, exportar y resolver el pago. Los reintentos no amplían este plazo.`,`You have a three-day grace period from when we detect the failed payment. You can keep working until ${deadline}. After that, you retain access to view, export and resolve payment. Retries do not extend this deadline.`,`Dispõe de três dias de tolerância desde a deteção do pagamento em falta. Pode continuar a trabalhar até ${deadline}. Depois mantém o acesso para consultar, exportar e resolver o pagamento. As novas tentativas não prolongam o prazo.`][index];
+    }
+   }
   }else if(payload.cancel===true){
    title=['Tu baja de gymindex está programada','Your gymindex cancellation is scheduled','O cancelamento do gymindex está agendado'][index];
    body=[`Conservas el acceso hasta el ${date}. No habrá una nueva renovación. Puedes consultar o cambiar tu decisión en Configuración.`,`Your access continues until ${date}. There will be no further renewal. You can review or change your decision in Settings.`,`Mantém o acesso até ${date}. Não haverá nova renovação. Pode consultar ou alterar a decisão nas Definições.`][index];

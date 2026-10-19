@@ -30,7 +30,7 @@ export function LocationSetup({locale,org,locations,href,editId,limit,writable=t
    <ActionForm action={coreAction} label={tr(locale,`Guardar sede ${number}`,`Save location ${number}`,`Guardar local ${number}`)} locale={locale} saveAndExit={onboarding}>
     <ContextFields locale={locale} org={org.id} operation="location" id={editing?.id||crypto.randomUUID()}/>
     {onboarding&&<input type="hidden" name="onboarding" value="true"/>}
-    <label>{tr(locale,"Nombre de la sede","Location name","Nome do local")}<input name="name" defaultValue={editing?.name||""} placeholder={number===1?"Barao Jiujitsu Cork":"Barao Jiujitsu Mislata"} required minLength={2} maxLength={100}/></label>
+    <label>{tr(locale,"Nombre de la sede","Location name","Nome do local")}<input name="name" defaultValue={editing?.name||""} placeholder={number===1?"Academia Horizonte Norte":"Academia Horizonte Centro"} required minLength={2} maxLength={100}/></label>
     <TimezoneField locale={locale} value={editing?.timezone||org.timezone} label={tr(locale,"Hora local de esta sede","This location’s local time","Hora local deste local")}/>
     <p className="field-hint">{tr(locale,"Las clases y los avisos seguirán esta hora, aunque otras sedes estén en otro país.","Classes and reminders will follow this time, even if other locations are in a different country.","As aulas e os avisos seguem esta hora, mesmo que outros locais estejam noutro país.")}</p>
    </ActionForm>

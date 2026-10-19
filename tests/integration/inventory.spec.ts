@@ -33,6 +33,7 @@ test('inventory payment, delivery, material return, refund, transfer and concurr
  await adjust.getByRole('button',{name:'Cerrar',exact:true}).click();
  await page.getByRole('button',{name:'Reservar material',exact:true}).click();
  const reserve=page.getByRole('dialog',{name:'Reservar material',exact:true});
+ await reserve.getByRole('combobox',{name:'¿Para quién es la reserva?',exact:true}).selectOption('walk_in');
  await reserve.getByRole('combobox',{name:'Producto',exact:true}).selectOption({label:'Kimono sintético (A2 azul)'});
  await reserve.getByRole('combobox', {name: 'Sede', exact: true}).selectOption(owner.location);
  await reserve.getByLabel('Unidades', {exact: true}).fill('2');

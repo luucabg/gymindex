@@ -17,29 +17,29 @@ test('real identity, resumable onboarding, student, class, payments, panels and 
  await page.getByLabel('Contraseña',{exact:true}).fill(password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Tu equipo',exact:true})).toBeVisible();await expect(page).toHaveURL(/onboarding/);
  await page.getByLabel('Nombre del equipo',{exact:true}).fill(`Academia E2E ${tag}`);await page.locator('input[name="terms_accepted"]').check();await page.getByRole('button',{name:'Continuar a mis sedes',exact:true}).click();
- await page.goto('/es/onboarding?step=2.5');await expect(page.getByRole('heading',{name:'Tu equipo',exact:true})).toBeVisible();
- await page.getByRole('button',{name:'Continuar a mis sedes',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Tus sedes',exact:true})).toBeVisible();
+ // An invalid step resumes the saved location stage instead of restarting.
+ await page.goto('/es/onboarding?step=2.5');await expect(page.getByRole('heading',{name:'Tus sedes',exact:true})).toBeVisible();
  await page.getByRole('link',{name:'PT',exact:true}).click();await expect(page.getByRole('heading',{name:'Os seus locais',exact:true})).toBeVisible();
  await page.getByRole('link',{name:'ES',exact:true}).click();await page.getByLabel('Nombre de la sede',{exact:true}).fill('Sede sintética');await page.getByRole('button',{name:'Guardar y salir',exact:true}).click();await expect(page).toHaveURL(/login/);
  await page.getByRole('textbox',{name:'Correo electrónico',exact:true}).fill(email);await page.getByLabel('Contraseña',{exact:true}).fill(password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Tus sedes',exact:true})).toBeVisible();await page.getByRole('button',{name:'Continuar a los horarios',exact:true}).click();await page.getByRole('button',{name:'Terminar y abrir mi panel',exact:true}).click();
  await expect(page).toHaveURL(/\/app\/o\//);const base=page.url();
- await page.goto(`${base}/students`);await page.locator('#new').getByLabel('Nombre',{exact:true}).fill('Alumno sintético');await page.locator('#new').getByLabel('Cinturón o grado').fill('Blanco');await page.locator('#new').getByRole('button',{name:'Guardar',exact:true}).click();await expect(page.getByRole('link',{name:'Alumno sintético',exact:true})).toBeVisible();await page.reload();await expect(page.getByRole('link',{name:'Alumno sintético',exact:true})).toBeVisible();
- await page.goto(`${base}/classes`);await page.getByLabel('Nombre de la clase',{exact:true}).fill('Clase sintética');await page.getByLabel('Fecha y hora',{exact:true}).fill('2026-10-20T18:00');await page.locator('#new').getByRole('button',{name:'Guardar',exact:true}).click();await page.getByRole('link',{name:'Clase sintética',exact:true}).click();await page.getByRole('button',{name:'Marcar presente',exact:true}).click();await expect(page.getByRole('button',{name:'Marcar ausente',exact:true})).toBeVisible();await page.reload();await expect(page.getByRole('button',{name:'Marcar ausente',exact:true})).toBeVisible();
+ await page.goto(`${base}/students`);await page.getByRole('button',{name:'Añadir alumno',exact:true}).first().click();const studentForm=page.getByRole('dialog');await studentForm.getByLabel('Nombre y apellidos',{exact:true}).fill('Alumno sintético');await studentForm.locator('select[name=discipline]').selectOption('BJJ');await studentForm.getByRole('button',{name:'Guardar y abrir ficha',exact:true}).click();await expect(page.getByRole('heading',{name:'Alumno sintético',exact:true})).toBeVisible();await page.reload();await expect(page.getByRole('heading',{name:'Alumno sintético',exact:true})).toBeVisible();
+ await page.goto(`${base}/classes?view=new`);await page.getByLabel('Nombre de la clase',{exact:true}).fill('Clase sintética');await page.getByLabel('Fecha y hora',{exact:true}).fill('2026-10-20T18:00');await page.locator('#class-form select[name=discipline]').selectOption('BJJ');await page.locator('#class-form').getByRole('button',{name:'Guardar',exact:true}).click();await expect(page.getByRole('heading',{name:'Clase sintética',exact:true})).toBeVisible();await page.getByRole('button',{name:'Marcar presente',exact:true}).click();await expect(page.getByRole('button',{name:'Marcar ausente',exact:true})).toBeVisible();await page.reload();await expect(page.getByRole('button',{name:'Marcar ausente',exact:true})).toBeVisible();
  await page.goto(`${base}/payments`);
- await page.getByRole('link',{name:'Configurar cobros',exact:true}).click();
+ await page.getByRole('link',{name:'Opciones de cobro',exact:true}).click();
  await page.getByLabel('Nombre del titular',{exact:true}).fill('Entidad sintética');await page.getByRole('combobox',{name:'País del titular',exact:true}).selectOption('ES');
  await page.getByRole('button',{name:'Guardar titular',exact:true}).click();await expect(page.getByRole('heading',{name:'Entidad sintética',exact:true})).toBeVisible();
  await page.goto(`${base}/payments`);
- const due=page.locator('details').filter({has:page.locator('input[name="concept"]')});
- await due.locator('summary').click();await due.getByLabel('Concepto',{exact:true}).fill('Cuota sintética');await due.getByLabel('Importe (EUR)',{exact:true}).fill('50');await due.getByLabel('Vencimiento',{exact:true}).fill('2026-10-20');await due.getByRole('button',{name:'Guardar',exact:true}).click();
- await expect(due.getByRole('status')).toHaveText('Guardado');
+ await page.getByRole('link',{name:'Crear cuota',exact:true}).click();const due=page.locator('form').filter({has:page.locator('input[name="concept"]')});await due.locator('select[name=student_id]').selectOption({label:'Alumno sintético (Sede sintética)'});await due.getByLabel('Concepto',{exact:true}).fill('Cuota sintética');await due.getByLabel('Importe (EUR)',{exact:true}).fill('50');await due.getByLabel('Vencimiento',{exact:true}).fill('2026-10-20');await due.getByRole('button',{name:'Guardar cuota',exact:true}).click();
+ await expect(due.getByRole('status')).toHaveText('Guardado');await page.getByRole('link',{name:'Volver a cuotas',exact:true}).click();
  await page.getByRole('row').filter({hasText:'Cuota sintética'}).getByRole('link',{name:'Alumno sintético',exact:true}).click();
- await page.locator('#payment').getByLabel('Importe (EUR)',{exact:true}).fill('50');await page.locator('#payment').getByLabel('Fecha del pago',{exact:true}).fill('2026-10-16');await page.getByRole('button',{name:'Confirmar registro',exact:true}).click();
+ await page.locator('#payment').getByLabel('Importe (EUR)',{exact:true}).fill('50');await page.getByRole('button',{name:'Confirmar registro',exact:true}).click();
  await expect(page.getByRole('cell',{name:'Pagado',exact:true})).toBeVisible();await page.reload();await expect(page.getByRole('cell',{name:'Pagado',exact:true})).toBeVisible();
- const refund=page.locator('details').filter({has:page.locator('input[value="refund"]')});
+ await page.getByRole('link',{name:'Pagos recibidos',exact:true}).click();const refund=page.locator('details').filter({has:page.locator('input[value="refund"]')});
  await refund.locator('summary').click();await refund.getByLabel('Importe (EUR)',{exact:true}).fill('10');await refund.getByLabel('Motivo',{exact:true}).fill('Devolución de prueba');await refund.getByRole('button',{name:'Confirmar devolución',exact:true}).click();await expect(refund.getByRole('status')).toHaveText('Guardado');
- await page.reload();await expect(page.getByRole('cell',{name:'Pendiente',exact:true})).toBeVisible();
+ await page.getByRole('link',{name:'Cuotas',exact:true}).click();await expect(page).toHaveURL(/view=fees/);await page.reload();await expect(page.getByRole('cell',{name:'Pendiente',exact:true})).toBeVisible();
  const csv=await page.request.get(`/api/reports?org=${new URL(base).pathname.split('/').at(-1)}&kind=payments&from=2026-10-01&to=2026-10-31`);
  expect(csv.status()).toBe(200);expect(csv.headers()['content-type']).toContain('text/csv');expect(await csv.text()).toContain('5000');
  mkdirSync('.local/qa',{recursive:true});
@@ -48,13 +48,16 @@ test('real identity, resumable onboarding, student, class, payments, panels and 
   const response=await page.goto(`${base}${section?`/${section}`:''}`);expect(response?.status()).toBe(200);
   await expect(page.locator('main h1')).toBeVisible();
   await expect(page.locator('main')).not.toContainText(/Entorno de desarrollo|Development environment|Ambiente de desenvolvimento/);
-  if(section==='settings')await expect(page.getByText('La contratación online aún no está disponible.',{exact:true})).toBeVisible();
+  if(section==='settings')await expect(page.getByText('La contratación online aún no está disponible.',{exact:false})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
-  await expect(page.locator('.desktop-app-nav [aria-current]')).toBeVisible();
-  await expect.poll(()=>page.locator('.desktop-app-nav').evaluate(nav=>{
+  if(await page.locator('.mobile-app-nav').isVisible())await page.getByRole('button',{name:'Más',exact:true}).click();
+  const navigation=await page.locator('.mobile-app-nav').isVisible()?page.locator('.app-menu nav'):page.locator('.desktop-app-nav');
+  await expect(navigation.locator('[aria-current]')).toBeVisible();
+  await expect.poll(()=>navigation.evaluate(nav=>{
    const active=nav.querySelector('[aria-current]')!.getBoundingClientRect(),bounds=nav.getBoundingClientRect();
    return active.left>=bounds.left-1&&active.right<=bounds.right+1;
   })).toBe(true);
+  if(await page.locator('.mobile-app-nav').isVisible())await page.getByRole('button',{name:'Cerrar menú',exact:true}).click();
  }
  await page.screenshot({path:`.local/qa/dashboard-${testInfo.project.name}.png`,fullPage:true,caret:'initial'});
  for(const locale of ['pt','en','es']){

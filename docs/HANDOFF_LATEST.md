@@ -1,5 +1,38 @@
 # Entrega y reanudación
 
+## 19/10/2026. Primer bloque de preparación del piloto
+
+Leer primero `RELEASE_READINESS.md` y `RELEASE_ACCEPTANCE.md`. Base 88fa333.
+Bloque 2 implementado y verificado localmente, con reservas por comprador,
+justificantes externos, alta de clase independiente, búsqueda global de plataforma
+y distinción entre configuración y verificación de Stripe. Cortesía de 72 horas
+para episodios nuevos de impago SaaS, con avisos inicial, final y de vencimiento.
+
+Comandos ejecutados: `node scripts/local-v3.mjs verify --payments-disabled`,
+suite `playwright.pilot.config.ts`, navegación privada y pruebas RPC alojadas.
+Resultado: 81 unitarias, 84 de base de datos, 24 ejecuciones de piloto y nueve de
+navegación aprobadas, además de tipos, lint y compilación. Capturas y registros
+sin publicar en `.local/pilot`. Las credenciales y copias permanecen ignoradas.
+Los fallos iniciales y sus correcciones están en la matriz, no se ocultaron.
+
+Migraciones 77 a 79 aplicadas a staging y principal tras copia de esquema, datos
+y roles y comparación de 36 tablas. Los registros anteriores permanecieron iguales.
+`scripts/provision-production-mail.sql` aplicado solo al principal: sustituye
+la antigua lista de dos destinatarios por exclusión de dominios .test, comprueba
+la instalación SaaS live y reutiliza Vault. Cron activo; despacho vacío sin HTTP.
+Su prueba SQL simula el transporte y no demuestra entrega externa de un correo.
+
+Publicación de código en curso. La nueva puerta de Vercel exige unitarias, base,
+tipos regenerados coherentes, TypeScript y lint antes de compilar su propio commit.
+No incluye las pruebas de navegador ni las de proveedores externos.
+
+La cola de staging tiene 228 eventos Stripe Sandbox `unmapped_operation`, con
+cinco intentos. No descartarlos sin aclarar procedencia. Principal sin eventos
+pendientes. Las colas de correo observadas eran íntegramente direcciones .test.
+No declarar completo el piloto: quedan los bloques independientes de importación
+financiera, personas, alertas, capacidad y recuperación completa. Las decisiones
+comerciales de pausa y cambios de plan siguen abiertas.
+
 ## 19/10/2026. Cobros, material y acceso a fotos
 
 Cobros se organiza en Cuotas, Pagos recibidos, Tarifas y Revisar. Crear cuota

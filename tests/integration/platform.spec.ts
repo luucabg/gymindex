@@ -104,16 +104,16 @@ test('platform MFA, pilot invitation, first location and administrator navigatio
    await pilot.reload();
    await expect(pilot.getByRole('heading',{name:'Sede piloto sintética',exact:true})).toBeVisible();
    await pilot.goto(`${base}/payments`);
-   await expect(pilot.locator('main h1')).toHaveText('Cobros');
+   await expect(pilot.locator('main h1')).toHaveText('Cuotas y cobros');
    await expect(pilot.getByRole('heading',{name:'Añade tu primera sede',exact:true})).toHaveCount(0);
-   const fee=pilot.locator('details').filter({has:pilot.locator('input[value="due"]')});
-   await fee.locator('summary').click();
-   await expect(fee.getByRole('button',{name:'Guardar',exact:true})).toBeDisabled();
-   await expect(fee.getByRole('link',{name:'Añade un alumno para crear su cuota.',exact:true})).toBeVisible();
-   await expect(fee.getByRole('link',{name:'Asigna el titular de los cobros de esta sede.',exact:true})).toBeVisible();
-   const plan=pilot.locator('details').filter({has:pilot.locator('input[value="plan"]')});
-   await plan.locator('summary').click();
-   await expect(plan.getByRole('button',{name:'Guardar',exact:true})).toBeDisabled();
+   await pilot.getByRole('link',{name:'Crear cuota',exact:true}).click();
+   await expect(pilot.getByRole('heading',{name:'Crear una cuota',exact:true})).toBeVisible();
+   await expect(pilot.getByRole('button',{name:'Guardar cuota',exact:true})).toHaveCount(0);
+   await expect(pilot.getByRole('link',{name:'Añade un alumno para crear su cuota.',exact:true})).toBeVisible();
+   await expect(pilot.getByRole('link',{name:'Asigna el titular de los cobros de esta sede.',exact:true})).toBeVisible();
+   await pilot.goto(`${base}/payments?view=plans`);
+   await pilot.getByRole('button',{name:'Añadir tarifa',exact:true}).click();
+   await expect(pilot.getByRole('dialog').getByRole('button',{name:'Guardar tarifa',exact:true})).toBeDisabled();
   }finally{await recipientContext.close();await recipient.db.auth.signOut();}
   await page.getByRole('searchbox',{name:'Buscar academia',exact:true}).fill(name);
   await page.getByRole('button',{name:'Buscar',exact:true}).click();

@@ -1,0 +1,58 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {randomUUID} from 'node:crypto';
+import {database,identity,asUser,createOrg,location} from './harness.ts';
+
+test('SaaS grace lasts 72 hours, preserves legacy accounts, scopes writes and deduplicates valid notices',async()=>{
+ const db=await database('202610190078');try{
+  const owner=await identity(db,'grace@example.test'),outsider=await identity(db,'grace-other@example.test');
+  await asUser(db,owner);const org=await createOrg(db,'Cortesía ficticia'),loc=await location(db,org,'Madrid'),legacy=await createOrg(db,'Impago anterior');
+  await db.exec('reset role');
+  await db.query("update public.saas_accounts set status='past_due' where organization_id=$1",[legacy]);
+  await db.exec(await readFile('supabase/migrations/202610190079_saas_payment_grace.sql','utf8'));
+  assert.equal((await db.query<{v:null}>('select payment_grace_ends_at v from public.saas_accounts where organization_id=$1',[legacy])).rows[0].v,null);
+  await db.query("update public.saas_accounts set status='active',current_period_end=now()+interval '1 day',stripe_subscription_id='sub_grace_synthetic',stripe_account_id='acct_grace_synthetic' where organization_id=$1",[org]);
+  await db.query("update public.saas_accounts set status='past_due',updated_at=clock_timestamp() where organization_id=$1",[org]);
+  const deadline=(await db.query<{v:Date}>('select payment_grace_ends_at v from public.saas_accounts where organization_id=$1',[org])).rows[0].v;
+  assert.ok(Math.abs(new Date(deadline).valueOf()-Date.now()-72*3600000)<5000);
+  await db.query("update public.saas_accounts set status='past_due',updated_at=clock_timestamp() where organization_id=$1",[org]);
+  assert.deepEqual((await db.query('select payment_grace_ends_at v from public.saas_accounts where organization_id=$1',[org])).rows,[{v:deadline}]);
+  await asUser(db,owner);
+  const student=randomUUID();await db.query("select public.save_student($1,$2,$3,'Alumno ficticio','BJJ','white',true)",[org,loc,student]);
+  await assert.rejects(db.query("update public.saas_accounts set payment_grace_ends_at=now()+interval '1 year' where organization_id=$1",[org]),/permission denied/);
+  await assert.rejects(db.query('select public.advance_saas_payment_grace()'),/permission denied/);
+  await asUser(db,outsider);assert.equal((await db.query('select id from public.students where id=$1',[student])).rows.length,0);
+  await db.exec('reset role');
+  const rule=randomUUID();await asUser(db,owner);
+  await db.query("select public.save_class_schedule($1,$2,$3,'Clase sintética','BJJ',array[1,2,3,4,5,6,7],'19:00',60,10)",[org,loc,rule]);
+  await db.exec('reset role');await db.query('update public.class_schedules set generated_through=null where id=$1',[rule]);
+  assert.equal((await db.query<{n:number}>('select private.refresh_class_schedules() n')).rows[0].n,1);
+  await db.query("update public.saas_accounts set payment_grace_ends_at=now()+interval '23 hours' where organization_id=$1",[org]);
+  await db.exec('set role service_role');
+  assert.equal((await db.query<{n:number}>('select public.advance_saas_payment_grace() n')).rows[0].n,1);
+  assert.equal((await db.query<{n:number}>('select public.advance_saas_payment_grace() n')).rows[0].n,0);
+  await db.exec('reset role');
+  const warning=(await db.query<{id:string}>("select id from public.email_outbox where organization_id=$1 and payload->>'grace_stage'='ending'",[org])).rows[0].id;
+  await db.query("update public.email_outbox set status='processing',attempts=1,locked_at=now() where id=$1",[warning]);
+  assert.equal((await db.query<{valid:boolean}>('select * from public.email_job_context($1,1)',[warning])).rows[0].valid,true);
+  await db.query("update public.saas_accounts set payment_grace_ends_at=now()-interval '1 second' where organization_id=$1",[org]);
+  assert.equal((await db.query<{valid:boolean}>('select * from public.email_job_context($1,1)',[warning])).rows[0].valid,false);
+  await asUser(db,owner);assert.equal((await db.query('select id from public.students where id=$1',[student])).rows.length,1);
+  await assert.rejects(db.query("select public.save_student($1,$2,$3,'Cambio','BJJ','white',true)",[org,loc,student]),/trial_expired/);
+  assert.ok((await db.query('select public.export_organization_page($1,\'students\',0)',[org])).rows.length);
+  await db.exec('reset role');await db.query('update public.class_schedules set generated_through=null where id=$1',[rule]);
+  assert.equal((await db.query<{n:number}>('select private.refresh_class_schedules() n')).rows[0].n,0);
+  await db.exec('set role service_role');
+  assert.equal((await db.query<{n:number}>('select public.advance_saas_payment_grace() n')).rows[0].n,1);
+  assert.equal((await db.query<{n:number}>('select public.advance_saas_payment_grace() n')).rows[0].n,0);
+  await db.exec('reset role');
+  const expired=(await db.query<{id:string}>("select id from public.email_outbox where organization_id=$1 and payload->>'grace_stage'='expired'",[org])).rows[0].id;
+  await db.query("update public.email_outbox set status='processing',attempts=1,locked_at=now() where id=$1",[expired]);
+  assert.equal((await db.query<{valid:boolean}>('select * from public.email_job_context($1,1)',[expired])).rows[0].valid,true);
+  await db.query("update public.saas_accounts set status='active',updated_at=clock_timestamp() where organization_id=$1",[org]);
+  assert.equal((await db.query<{valid:boolean}>('select * from public.email_job_context($1,1)',[expired])).rows[0].valid,false);
+  assert.equal((await db.query<{v:null}>('select payment_grace_ends_at v from public.saas_accounts where organization_id=$1',[org])).rows[0].v,null);
+  await asUser(db,owner);await db.query("select public.save_student($1,$2,$3,'Recuperado','BJJ','white',true)",[org,loc,student]);
+ }finally{await db.close();}
+});

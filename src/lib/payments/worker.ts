@@ -14,6 +14,7 @@ export async function drainBilling(db:SupabaseClient<Database>){
  let processed=0,failed=0,error:string|null=null;
  try{
   const prepared=await db.rpc('prepare_billing_cycle',{p_lease:lease});if(prepared.error)throw new Error('billing_preparation_failed');
+  if((await db.rpc('advance_saas_payment_grace')).error)throw new Error('saas_grace_notices_failed');
   if(saasStripeConfigured()&&(await db.rpc('prepare_saas_reconciliation')).error)throw new Error('saas_reconciliation_failed');
   let stripeContext:Awaited<ReturnType<typeof saasStripe>>|undefined;
   const squareContexts=new Map<string,ReturnType<typeof squareConnection>>();

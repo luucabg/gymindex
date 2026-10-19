@@ -18,3 +18,10 @@ export function studentListSearch(input:string|Record<string,string|undefined>){
  }
  return result.toString();
 }
+
+export function classListSearch(input:string|Record<string,string|undefined>){
+ const source=new URLSearchParams(typeof input==='string'?input:Object.entries(input).filter((entry):entry is [string,string]=>Boolean(entry[1]))),result=new URLSearchParams();
+ for(const key of ['q','location','page']){const value=source.get(key);if(value)result.set(key,value.slice(0,key==='q'?80:120));}
+ const view=source.get('view');if(view&&['history','pending'].includes(view))result.set('view',view);
+ return result.toString();
+}

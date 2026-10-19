@@ -30,8 +30,8 @@ test('modules lead to real pages, preserve detail selection and stay consistent 
  }
  for(const [path,label] of [[`students/${student}`,'Alumnos'],[`classes/${session}`,'Clases y asistencias']]){
   await (await navigation(page)).getByRole('link',{name:label,exact:true}).click();
-  await page.locator(`main a[href="${actor.base}/${path}${path.startsWith("students/")?"?list=":""}"]`).last().click();
-  await expect(page).toHaveURL(`${baseURL}${actor.base}/${path}${path.startsWith("students/")?"?list=":""}`);
+  await page.locator(`main a[href="${actor.base}/${path}?list="]`).last().click();
+  await expect(page).toHaveURL(`${baseURL}${actor.base}/${path}?list=`);
   await expect((await navigation(page)).locator('[aria-current="page"]')).toHaveText(label);
  }
  await (await navigation(page)).getByRole('link',{name:'Configuración',exact:true}).click();

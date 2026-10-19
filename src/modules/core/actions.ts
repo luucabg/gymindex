@@ -5,7 +5,7 @@ import { requireUser } from "@/lib/auth/server";
 import { isLocale } from "@/content/public-site";
 import { privateCopy,tr } from "@/content/private-app";
 import type { FormState } from "@/components/private/action-form";
-import {studentListSearch} from '@/lib/academy-view';
+import {studentListSearch,classListSearch} from '@/lib/academy-view';
 import {LEGAL_VERSION} from '@/content/legal/version';
 
 export async function coreAction(_:FormState, form:FormData):Promise<FormState> {
@@ -46,6 +46,10 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
       const params=new URLSearchParams({location:value('location_id'),list:studentListSearch(value('list'))});
       redirect(`/${locale}/app/o/${data.slug}/students/${result.data}?${params}`);
     }
+  }
+  if(operation==='session'&&value('open')==='true'){
+    const {data}=await db.from('organizations').select('slug').eq('id',org).single();
+    if(data)redirect('/'+locale+'/app/o/'+data.slug+'/classes/'+result.data+'?'+new URLSearchParams({list:classListSearch(value('list'))}));
   }
   if(value("exit")==="true") {await db.auth.signOut();redirect(`/${locale}/login`);}
   if(operation==="organization"||(["location","organization-name"].includes(operation)&&value("onboarding")==="true"))redirect(`/${locale}/onboarding?step=2`);

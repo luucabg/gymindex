@@ -2,7 +2,7 @@
 
 Web pública y aplicación privada publicadas en gymindex.app, con ES/EN/PT y PWA. La entrega V5 incluye operación, control e importación inicial de fichas de alumnos. Stripe SaaS y Square deportivo tienen pruebas externas en staging.gymindex.app, separado de la web principal. España e Irlanda, conciliación automática y correo transaccional tienen evidencia alojada. La contratación SaaS con Stripe real está habilitada en gymindex.app; el titular ha completado una suscripción bonificada al 100 %, sin tarjeta ni cargo. Esto no acredita un cobro bancario. Las cuotas de alumnos reales y la biometría permanecen desactivadas.
 
-El estado exacto por entorno está en [PROJECT_STATUS](docs/PROJECT_STATUS.md). Arranque, pruebas y pendientes en [HANDOFF_LATEST](docs/HANDOFF_LATEST.md). Procedimientos reproducibles y recuperación en [OPERATIONS_V5](docs/OPERATIONS_V5.md).
+La preparación del piloto por recorrido y entorno está en [RELEASE_READINESS](docs/RELEASE_READINESS.md), su fuente única vigente. [PROJECT_STATUS](docs/PROJECT_STATUS.md) y [HANDOFF_LATEST](docs/HANDOFF_LATEST.md) conservan la cronología. Pruebas y validación humana en [RELEASE_ACCEPTANCE](docs/RELEASE_ACCEPTANCE.md). Procedimientos de operación y recuperación en [OPERATIONS_V5](docs/OPERATIONS_V5.md).
 
 ## Producto
 
