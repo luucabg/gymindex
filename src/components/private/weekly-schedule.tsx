@@ -1,44 +1,30 @@
-import Link from "./academy-link";
-import { CalendarDays, Clock3 } from "lucide-react";
-import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "@/lib/db/database.types";
-import type { Locale } from "@/content/public-site";
-import { privateCopy, tr } from "@/content/private-app";
-import { checked, type Location, type Organization } from "@/modules/core/data";
-import { coreAction } from "@/modules/core/actions";
-import { ActionForm } from "./action-form";
-import { ContextFields, timezoneLabel } from "./fields";
-
-type Props = { locale:Locale; org:Organization; locations:Location[]; db:SupabaseClient<Database>; canManage:boolean; href:string; locationId?:string; editId?:string; onboarding?:boolean };
-export async function WeeklySchedule({locale,org,locations,db,canManage,href,locationId,editId,onboarding=false}:Props) {
- const t=privateCopy[locale],location=locations.find(l=>l.id===locationId)||locations[0];
- if(!location)return null;
- const rules=checked(await db.from("class_schedules").select("*").eq("organization_id",org.id).eq("location_id",location.id).order("start_time"));
- const edit=rules.find(r=>r.id===editId);
- const weekdays=Array.from({length:7},(_,i)=>new Intl.DateTimeFormat(locale,{weekday:"long",timeZone:"UTC"}).format(new Date(Date.UTC(2026,0,5+i))));
- const url=(id?:string)=>`${href}${href.includes("?")?"&":"?"}location=${location.id}${id?`&schedule=${id}#schedule-editor`:""}`;
- const endTime=(start:string,duration:number)=>{const [h,m]=start.split(":").map(Number),end=h*60+m+duration;return `${String(Math.floor(end/60)%24).padStart(2,"0")}:${String(end%60).padStart(2,"0")}${end>=1440?" (+1)":""}`;};
- return <section className="weekly-schedule" aria-label={tr(locale,"Horario semanal","Weekly timetable","Horário semanal")}>
-  <p className="schedule-intro">{tr(locale,"Añade tus clases habituales una vez. Cada semana tendrán su propia lista y un aviso para la foto.","Add your regular classes once. Each week gets its own register and photo reminder.","Adicione as aulas habituais uma vez. Cada semana terá a sua lista de presenças e um aviso para a fotografia.")}</p>
-  {locations.length>1&&<nav className="app-tab-links" aria-label={t.location}>{locations.map(l=><Link key={l.id} aria-current={l.id===location.id?"page":undefined} href={`${href}${href.includes("?")?"&":"?"}location=${l.id}`}>{l.name}</Link>)}</nav>}
-  <div className="section-toolbar"><h3>{location.name}</h3><span className="field-hint">{timezoneLabel(locale,location.timezone)}</span></div>
-  {rules.some(r=>r.active)?<div className="week-grid">{weekdays.map((day,i)=><section className="week-day" key={day}><h4>{day}</h4>{rules.filter(r=>r.active&&r.weekdays.includes(i+1)).map(r=><div className="week-class" key={r.id}>
-   <span><Clock3 size={14}/><time>{r.start_time.slice(0,5)} {tr(locale,"a","to","às")} {endTime(r.start_time,r.duration_minutes)}</time></span>
-   {canManage?<Link href={url(r.id)}>{r.title}</Link>:<strong>{r.title}</strong>}<small>{r.discipline}</small>
-   <small>{tr(locale,"Aviso","Reminder","Aviso")}: {r.reminder_minutes} {tr(locale,"min antes de acabar","min before the end","min antes de terminar")}</small>
-  </div>)}{!rules.some(r=>r.active&&r.weekdays.includes(i+1))&&<p className="week-free">{tr(locale,"Sin clases","No classes","Sem aulas")}</p>}</section>)}</div>:<div className="schedule-empty"><CalendarDays size={24}/><p>{tr(locale,"Empieza por una clase y marca los días en los que se repite.","Start with one class and select the days it repeats.","Comece por uma aula e selecione os dias em que se repete.")}</p></div>}
-  {rules.some(r=>!r.active)&&<details className="app-section"><summary>{tr(locale,"Clases pausadas","Paused classes","Aulas em pausa")}</summary><ul className="checklist">{rules.filter(r=>!r.active).map(r=><li key={r.id}>{canManage?<Link href={url(r.id)}>{r.title}</Link>:r.title}</li>)}</ul></details>}
-  {canManage&&<section id="schedule-editor" className="app-editor" key={edit?.id||"new"}><h3>{edit?tr(locale,"Editar clase semanal","Edit weekly class","Editar aula semanal"):tr(locale,"Añadir clase semanal","Add weekly class","Adicionar aula semanal")}</h3>
-   <ActionForm action={coreAction} locale={locale} label={edit?t.save:tr(locale,"Añadir al horario","Add to timetable","Adicionar ao horário")}>
-    <ContextFields locale={locale} org={org.id} operation="schedule" id={edit?.id||crypto.randomUUID()}/><input type="hidden" name="location_id" value={location.id}/>
-    <label>{t.sessionTitle}<input name="title" required minLength={2} maxLength={120} defaultValue={edit?.title} placeholder={tr(locale,"Por ejemplo, BJJ con kimono","For example, BJJ Gi","Por exemplo, BJJ com kimono")}/></label>
-    <fieldset className="choice-group"><legend>{tr(locale,"Se repite los","Repeats on","Repete-se à")}</legend>{weekdays.map((day,i)=><label key={day} className="choice"><input type="checkbox" name="weekdays" value={i+1} defaultChecked={edit?.weekdays.includes(i+1)??i===0}/>{day}</label>)}</fieldset>
-    <div className="form-row"><label>{tr(locale,"Hora de inicio","Start time","Hora de início")}<input type="time" name="start_time" required defaultValue={edit?.start_time.slice(0,5)||"19:00"}/></label><label>{t.duration}<input type="number" name="duration_minutes" min={15} max={360} required defaultValue={edit?.duration_minutes||60}/></label></div>
-    <div className="form-row"><label>{t.discipline}<select name="discipline" defaultValue={edit?.discipline}>{org.disciplines.map(d=><option key={d}>{d}</option>)}</select></label><label>{tr(locale,"Avisar antes de terminar","Remind before the end","Avisar antes de terminar")}<select name="reminder_minutes" defaultValue={edit?.reminder_minutes??10}>{[0,5,10,15,20,30].map(m=><option key={m} value={m}>{m===0?tr(locale,"Al terminar","At the end","Ao terminar"):`${m} min`}</option>)}</select></label></div>
-    {edit&&<><label>{t.status}<select name="active" defaultValue={String(edit.active)}><option value="true">{t.active}</option><option value="false">{tr(locale,"Pausada","Paused","Em pausa")}</option></select></label><p className="field-hint">{tr(locale,"Se actualizarán las próximas clases. Se conservan las clases empezadas y las que tengan cambios, asistencia o fotos.","Upcoming classes will be updated. Classes already started or with individual changes, attendance or photos are kept.","As próximas aulas serão atualizadas. As aulas iniciadas ou com alterações individuais, presenças ou fotografias são mantidas.")}</p></>}
-   </ActionForm>{edit&&<Link className="back-link" href={url()}>{tr(locale,"Añadir otra clase","Add another class","Adicionar outra aula")}</Link>}
-  </section>}
-  {!onboarding&&<p className="field-hint app-section">{tr(locale,"Para un festivo o un cambio puntual, abre la clase en la agenda. El resto de semanas se mantiene igual.","For a holiday or a one-off change, open the class in the agenda. Other weeks stay unchanged.","Para um feriado ou uma alteração pontual, abra a aula na agenda. As restantes semanas mantêm-se iguais.")}</p>}
-  <details className="schedule-timezone"><summary>{tr(locale,"Zona horaria y cambios de hora","Time zone and clock changes","Fuso horário e mudanças de hora")}</summary><p>{tr(locale,"El horario conserva la hora local de la sede. Si una hora no existe por el cambio de hora, ese día no se creará esa clase. Puedes añadirla a otra hora desde la agenda.","The timetable keeps the location’s local time. If a time does not exist when clocks change, that class will not be created on that date. You can add it at another time in the agenda.","O horário mantém a hora local. Se uma hora não existir devido à mudança de hora, essa aula não será criada nesse dia. Pode adicioná-la a outra hora na agenda.")}</p></details>
- </section>;
+import Link from './academy-link';
+import {CalendarDays,Plus,Pencil} from 'lucide-react';
+import {notFound} from 'next/navigation';
+import type {SupabaseClient} from '@supabase/supabase-js';
+import type {Database} from '@/lib/db/database.types';
+import type {Locale} from '@/content/public-site';
+import {privateCopy,tr} from '@/content/private-app';
+import {checked,type Location,type Organization} from '@/modules/core/data';
+import {timezoneLabel} from './fields';
+import {ClassProgramEditor} from './class-program-editor';
+import {TimetableGrid} from './timetable-grid';
+type Props={locale:Locale;org:Organization;locations:Location[];db:SupabaseClient<Database>;canManage:boolean;href:string;locationId?:string;editId?:string;onboarding?:boolean};
+export async function WeeklySchedule({locale,org,locations,db,canManage,href,locationId,editId,onboarding=false}:Props){
+ const location=locations.find(l=>l.id===locationId)||locations[0];if(!location)return null;
+ const [a,b]=await Promise.all([db.from('class_schedules').select('*').eq('organization_id',org.id).eq('location_id',location.id).order('start_time').order('id'),db.from('class_programs').select('*').eq('organization_id',org.id).eq('location_id',location.id).order('title')]);
+ const rules=checked(a),programs=checked(b),edit=programs.find(p=>p.id===editId||rules.some(r=>r.id===editId&&r.program_id===p.id));
+ const repeated=rules.some(a=>a.active&&rules.some(b=>b.id!==a.id&&b.program_id===a.program_id&&b.active&&b.start_time===a.start_time&&b.weekdays.some(d=>a.weekdays.includes(d))));
+ const url=(id?:string)=>`${href}${href.includes('?')?'&':'?'}location=${location.id}${id?'&schedule='+id:''}`;
+ if(editId&&editId!=='new'&&!edit)notFound();
+ if(editId){if(!canManage)notFound();return <ClassProgramEditor key={editId} locale={locale} org={org.id} location={location.id} disciplines={org.disciplines} program={edit||{id:crypto.randomUUID(),title:'',discipline:'',color:'blue',revision:0}} initialSlots={edit?rules.filter(r=>r.program_id===edit.id):[{id:crypto.randomUUID(),weekdays:[1],start_time:'19:00',duration_minutes:60,reminder_minutes:10,active:true}]} back={url()} onboarding={onboarding}/>;}
+ const localDate=new Intl.DateTimeFormat('en-CA',{timeZone:location.timezone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),initialDay=(new Date(localDate+'T12:00:00Z').getUTCDay()+6)%7;
+ return <section className="weekly-schedule" aria-label={tr(locale,'Horario semanal','Weekly timetable','Horário semanal')}><div className="schedule-actions"><p className="schedule-intro">{tr(locale,'Una clase, varios horarios. Cada sesión tendrá su lista de asistencia y su aviso para la foto.','One class, several time slots. Each session gets its own register and photo reminder.','Uma aula, vários horários. Cada sessão terá a sua lista de presenças e o aviso para a fotografia.')}</p>{canManage&&<Link className="button button-blue" href={url('new')}><Plus size={18} aria-hidden/>{tr(locale,'Añadir clase semanal','Add weekly class','Adicionar aula semanal')}</Link>}</div>
+ {locations.length>1&&<nav className="app-tab-links" aria-label={privateCopy[locale].location}>{locations.map(l=><Link key={l.id} aria-current={l.id===location.id?'page':undefined} href={`${href}${href.includes('?')?'&':'?'}location=${l.id}`}>{l.name}</Link>)}</nav>}
+ <div className="section-toolbar"><h2>{location.name}</h2><span className="field-hint">{timezoneLabel(locale,location.timezone)}</span></div>
+ {rules.some(r=>r.active)?<TimetableGrid locale={locale} initialDay={initialDay} items={rules.map(r=>({...r,color:programs.find(p=>p.id===r.program_id)?.color||'blue',href:canManage?url(r.program_id):undefined}))}/>:<div className="schedule-empty"><CalendarDays size={28} aria-hidden/><p>{tr(locale,'Añade tu primera clase y elige los días y horas en los que se repite.','Add your first class and choose its weekly days and times.','Adicione a primeira aula e escolha os dias e horas em que se repete.')}</p></div>}
+ {repeated&&<p className="notice warning" role="status">{tr(locale,'Hay horarios repetidos de una misma clase. Abre Editar horarios y quita el repetido. Se conserva el historial de las sesiones anteriores.','A class has duplicate time slots. Open Edit times and remove the duplicate. Past session history is preserved.','Uma aula tem horários repetidos. Abra Editar horários e retire o repetido. O histórico das sessões anteriores é mantido.')}</p>}
+ {!!programs.length&&<section className="program-list"><h2>{tr(locale,'Tus clases','Your classes','As suas aulas')}</h2><p className="field-hint">{tr(locale,'Edita una clase para añadir horarios o cambiar los que ya tiene.','Edit a class to add times or change its existing schedule.','Edite uma aula para adicionar ou alterar horários.')}</p><ul>{programs.filter(p=>rules.some(r=>r.program_id===p.id)).map(p=><li key={p.id}><span className={'program-dot color-'+p.color} aria-hidden/><div><strong>{p.title}</strong><small>{p.discipline} / {rules.some(r=>r.program_id===p.id&&r.active)?tr(locale,'Se repite cada semana','Repeats every week','Repete-se todas as semanas'):tr(locale,'Horarios pausados','Time slots paused','Horários em pausa')}</small></div>{canManage&&<Link className="button button-outline" href={url(p.id)} aria-label={tr(locale,`Editar horarios de ${p.title}`,`Edit times for ${p.title}`,`Editar horários de ${p.title}`)}><Pencil size={16} aria-hidden/>{tr(locale,'Editar horarios','Edit times','Editar horários')}</Link>}</li>)}</ul></section>}
+ {!onboarding&&<p className="field-hint app-section">{tr(locale,'Para pasar lista o cambiar solo una fecha, abre «Sesiones y asistencia».','To take attendance or change one date, open “Sessions and attendance”.','Para registar presenças ou alterar apenas uma data, abra «Sessões e presenças».')}</p>}
+ <details className="schedule-timezone"><summary>{tr(locale,'Zona horaria y cambios de hora','Time zone and clock changes','Fuso horário e mudanças de hora')}</summary><p>{tr(locale,'Se mantiene la hora local de la sede. Una hora que no exista por el cambio de hora no generará sesión; puedes crearla en otra hora desde Sesiones y asistencia.','The location’s local time is preserved. A time skipped by a clock change will not generate a session; you can create it at another time in Sessions and attendance.','Mantém-se a hora local. Uma hora inexistente na mudança de hora não gera sessão; pode criá-la noutra hora em Sessões e presenças.')}</p></details></section>;
 }

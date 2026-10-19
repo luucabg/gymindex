@@ -1,5 +1,19 @@
 # Preparación del piloto de gymindex
 
+## 19/10/2026. Actualización de horario y documentos
+
+| Recorrido | Implementación | Local | Sandbox externo | Publicado | Humano pendiente | Evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Clase con varios horarios | Identidad por sede, color, revisión y guardado atómico | 85 unitarias y 89 de base sin fallos; 21 recorridos en tres navegadores | No requiere proveedor de pagos | Pendiente de comprobar en esta entrada | Validar claridad en móvil físico | Migración 83, tests/db/class-programs.test.ts, tests/integration/timetable.spec.ts |
+| Fotos y asistencia | Búsqueda ascendente, filtros y retorno; sesión independiente | Fotos, recordatorio sin foto y lista manual persistente aprobados | Biometría no activada ni probada aquí | Pendiente de comprobar | Cámara física y posterior piloto biométrico autorizado | tests/integration/schedules.spec.ts |
+| Identificación pública | Datos completos solo en aviso legal; archivo histórico mantenido | Tres idiomas, escritorio e iPhone emulado | No corresponde | Pendiente de comprobar | Dirección alternativa válida si el titular desea sustituir la actual | LSSI art. 10; captura y comprobación local en .local/timetable |
+
+Límites: los horarios duplicados anteriores no se eliminan automáticamente.
+Se agrupan por título normalizado y disciplina de la misma sede. Cambios puntuales,
+asistencia y fotografías se conservan. No cambia dinero, acceso deportivo ni
+permisos de instructores. No se declara cerrado el conjunto del piloto.
+
+
 Fuente única de preparación vigente. PROJECT_STATUS y HANDOFF conservan la
 cronología; una entrada histórica no acredita la versión actual.
 

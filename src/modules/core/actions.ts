@@ -27,6 +27,10 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
     case "student": result=await db.rpc("save_student_details",{p_org:org,p_location:value("location_id"),p_id:value("id"),p_name:value("name"),p_discipline:value("discipline"),p_grade:value("grade"),p_active:value("active")!=="false",p_birth_date:value("birth_date")||null,p_identity:value("identity_number"),p_color:value("grade_color")||null,p_degrees:Number(value("degrees"))}); break;
     case "session": result=await db.rpc("save_session",{p_org:org,p_location:value("location_id"),p_id:value("id"),p_title:value("title"),p_discipline:value("discipline"),p_local_start:value("starts_at"),p_duration:Number(value("duration_minutes")),p_status:value("status")||"scheduled"}); break;
     case "attendance": result=await db.rpc("record_attendance",{p_session:value("session_id"),p_student:value("student_id"),p_present:value("present")==="true"}); break;
+    case "class-program": {
+      let slots;try{slots=JSON.parse(value('slots'));}catch{return {error:t.error};}
+      result=await db.rpc('save_class_program',{p_org:org,p_location:value('location_id'),p_id:value('id'),p_title:value('title'),p_discipline:value('discipline'),p_color:value('color'),p_slots:slots,p_revision:Number(value('revision')),p_request:value('request')});break;
+    }
     case "schedule": {
       const days=form.getAll("weekdays").map(Number),duration=Number(value("duration_minutes")),reminder=Number(value("reminder_minutes"));
       if(!days.length||days.some(day=>!Number.isInteger(day)||day<1||day>7)||!Number.isInteger(duration)||!Number.isInteger(reminder)||reminder>=duration)return {error:tr(locale,"Marca al menos un día y elige un aviso más corto que la duración de la clase.","Select at least one day and a reminder shorter than the class duration.","Selecione pelo menos um dia e um aviso inferior à duração da aula.")};
@@ -36,10 +40,19 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
     case "revoke": result=await db.rpc("revoke_membership",{p_org:org,p_user:value("user_id")}); break;
     default: return {error:t.accessDenied};
   }
+  if(result.error){
+    const errors:Record<string,[string,string,string]>={duplicate_schedule:['Esta clase tiene dos horarios a la misma hora y el mismo día. Quita el repetido o cambia sus días u hora.','This class has two slots at the same time on the same day. Remove the duplicate or change its days or time.','Esta aula tem dois horários à mesma hora no mesmo dia. Retire o repetido ou altere os dias ou a hora.'],class_exists:['Ya existe esta clase. Vuelve al horario y pulsa Editar horarios para añadirle otra hora.','This class already exists. Return to the timetable and choose Edit times to add another slot.','Esta aula já existe. Volte ao horário e escolha Editar horários para adicionar outra hora.'],schedule_changed:['El horario ha cambiado desde que lo abriste. Tus cambios siguen aquí; abre el horario en otra pestaña y comprueba la versión actual antes de volver a editar.','The timetable changed since you opened it. Your entries remain here; open the timetable in another tab and check the current version before editing again.','O horário mudou desde que o abriu. Os dados continuam aqui; abra o horário noutra janela e consulte a versão atual antes de voltar a editar.'],invalid_slots:['Revisa cada horario: marca al menos un día y elige un aviso más corto que la duración.','Check each time slot: select at least one day and a reminder shorter than its duration.','Reveja cada horário: selecione pelo menos um dia e um aviso inferior à duração.'],schedule_limit:['Esta sede ha alcanzado el límite de 100 horarios. Revisa los existentes antes de añadir más.','This location has reached the 100 time slot limit. Review existing slots before adding more.','Este local atingiu o limite de 100 horários. Reveja os existentes antes de adicionar mais.']};
+    const message=Object.entries(errors).find(([code])=>result.error!.message.includes(code))?.[1];if(message)return {error:tr(locale,...message)};
+  }
   if(result.error?.message.includes('invalid_birth_date'))return {error:tr(locale,'Revisa la fecha de nacimiento: debe estar entre 1900 y hoy. Puedes dejarla vacía si no la conoces.','Check the date of birth: it must be between 1900 and today. Leave it empty if unknown.','Verifique a data de nascimento: deve estar entre 1900 e hoje. Pode deixar em branco se não a souber.')};
   if(result.error) return {error:result.error.message.includes("location_limit")?tr(locale,"Has alcanzado el número de sedes de tu suscripción. Revisa tu suscripción en Configuración antes de añadir otra.","You have reached your subscription's location limit. Review your subscription in Settings before adding another.","Atingiu o limite de locais da sua subscrição. Reveja a subscrição em Definições antes de adicionar outro."):result.error.message.includes("trial_expired")?t.expired:result.error.message.includes("invalid_dst_time")?tr(locale,"Esa hora no existe por el cambio de hora en esta sede. Elige otra hora.","That local time does not exist because the clocks change at this location. Choose another time.","Essa hora não existe devido à mudança de hora neste local. Escolha outra hora."):result.error.code==="42501"?t.accessDenied:t.error};
   revalidatePath(`/${locale}/app`,"layout");
   revalidatePath(`/${locale}/onboarding`);
+  if(operation==='class-program'){
+    if(value('onboarding')==='true')redirect(`/${locale}/onboarding?step=3&location=${value('location_id')}&saved=1`);
+    const {data}=await db.from('organizations').select('slug').eq('id',org).single();
+    if(data)redirect(`/${locale}/app/o/${data.slug}/classes?view=week&location=${value('location_id')}&saved=1`);
+  }
   if(operation==="student"&&value("open")==="true"){
     const {data}=await db.from("organizations").select("slug").eq("id",org).single();
     if(data){

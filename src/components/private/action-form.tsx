@@ -26,7 +26,7 @@ export function ActionForm({ action, children, label, locale, className = "", di
       return {error:tr(locale,'No hemos podido confirmar el guardado. Conservamos tus datos en esta página. Comprueba la conexión y revisa el estado antes de reintentar.','We could not confirm the save. Your entries remain on this page. Check your connection and the current status before retrying.','Não foi possível confirmar a gravação. Os dados mantêm-se nesta página. Verifique a ligação e o estado antes de tentar novamente.')};
     }
     preserveValues.current=Boolean(result.error)||!resetOnSuccess;
-    if(result.success&&["photo","session","schedule","attendance"].includes(String(form.get("operation"))))window.dispatchEvent(new Event("gymindex:class-updated"));
+    if(result.success&&["photo","session","schedule","class-program","attendance"].includes(String(form.get("operation"))))window.dispatchEvent(new Event("gymindex:class-updated"));
     return result;
   }, {});
   useEffect(()=>{if(state.error&&!pending)feedback.current?.focus();},[state,pending]);

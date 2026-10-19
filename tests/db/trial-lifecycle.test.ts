@@ -54,7 +54,10 @@ test('Trial notices deduplicate, revalidate the current owner and stop after sub
 test('Deletion waits for the final notice and storage, then removes only the eligible academy',async()=>{
  const db=await database();try{
   await db.exec('select public.configure_trial_policy(true)');const owner=await identity(db,'purge@example.test');await asUser(db,owner);const org=await createOrg(db,'Purge academy'),loc=await location(db,org,'Location'),student=randomUUID();
-  await db.query("select public.save_student($1,$2,$3,'Synthetic Student','BJJ','White',true)",[org,loc,student]);await db.exec('reset role');
+  await db.query("select public.save_student($1,$2,$3,'Synthetic Student','BJJ','White',true)",[org,loc,student]);
+  await db.query("select public.save_class_schedule($1,$2,$3,'Synthetic class','BJJ',array[1],'19:00',60,10)",[org,loc,randomUUID()]);
+  assert.equal((await db.query('select id from public.class_programs where organization_id=$1',[org])).rows.length,1);
+  await db.exec('reset role');
   const other=await identity(db,'other@example.test');await asUser(db,other);const survivor=await createOrg(db,'Survives');await db.exec('reset role');
   await db.query("update public.saas_accounts set trial_ends_at=now()-interval '15 days' where organization_id=$1",[org]);
   await db.query("update public.trial_retention set trial_ends_at=now()-interval '15 days',delete_after=now()-interval '1 day' where organization_id=$1",[org]);
@@ -83,6 +86,8 @@ test('Deletion waits for the final notice and storage, then removes only the eli
   await db.query('select public.finish_expired_file($1,$2,true)',[file,claimed.lease]);
   assert.equal((await db.query<{n:number}>('select public.purge_closed_trials() n')).rows[0].n,1);
   assert.equal((await db.query('select id from public.students where organization_id=$1',[org])).rows.length,0);
+  assert.equal((await db.query('select id from public.class_programs where organization_id=$1',[org])).rows.length,0);
+  assert.equal((await db.query('select id from public.class_schedules where organization_id=$1',[org])).rows.length,0);
   assert.equal((await db.query('select id from public.organizations where id=$1',[survivor])).rows.length,1);
   assert.equal((await db.query('select id from auth.users where id=$1',[owner.id])).rows.length,1);
   assert.equal((await db.query<{n:number}>('select public.purge_closed_trials() n')).rows[0].n,0);

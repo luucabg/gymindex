@@ -1,5 +1,22 @@
 # Aceptación del piloto
 
+## 19/10/2026. Horarios y fotos
+
+Con Supabase local y datos ficticios, ejecutar:
+
+node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.pilot.config.ts schedules.spec.ts timetable.spec.ts pilot-readiness.spec.ts --payments-disabled
+
+Guion móvil para el profesor: abrir Clases y asistencias; añadir una clase con
+dos horas del lunes; comprobar ambas; añadir otra clase simultánea; cambiar un
+horario sin perder asistencia anterior; abrir Sesiones y asistencia y pasar
+lista; buscar una foto antigua y volver conservando el filtro. Un segundo
+horario idéntico debe mostrar el error sin vaciar lo escrito.
+
+Privacidad: no aparece el aviso de versión anterior ni el NIF/domicilio en su
+cabecera. El aviso legal mantiene la identificación y el contacto obligatorios.
+No se eliminan documentos asociados a aceptaciones previas.
+
+
 Estado de ejecución y bloqueos en RELEASE_READINESS.md. Usar exclusivamente
 academias, alumnos, compradores e imágenes ficticios en pruebas automáticas.
 No cargar tarjetas reales ni ejecutar cargos positivos.

@@ -1,5 +1,15 @@
 # Roadmap vigente
 
+## 19/10/2026. Horario semanal integrado
+
+Implementado y comprobado localmente: clase con varios horarios, colores,
+concurrencia, conservación de sesiones y fotografías. Búsqueda de fotos
+cronológica. Migración 83. Publicación pendiente de comprobación alojada.
+Pendiente humano: recorrer alta, dos horarios y clase simultánea en un teléfono
+real. Continúan los bloqueos de integración real y operación del piloto en la
+matriz RELEASE_READINESS; esta mejora no los declara resueltos.
+
+
 ## 19/10/2026. Segundo bloque del piloto
 
 Publicado y comprobado: 668e33e7d43379aa460e0017fecdf54b906f6766 en gymindex.app y staging.gymindex.app. CI 39315446506 aprobada. Ambos despliegues ejecutaron la puerta de su propio commit, con 84 unitarias y 88 pruebas de base, tipos, lint y compilación.

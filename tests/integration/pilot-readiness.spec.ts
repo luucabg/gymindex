@@ -45,7 +45,7 @@ test('reservation identifies its buyer, scopes search, preserves a draft and dis
 
 test('class creation has its own page, retains filters and handles a failed save without losing the draft',async({page},info)=>{
  const a=await academy(),base=a.base+'/classes';await login(page,a,base+'?view=history&q=BJJ&location='+a.location);
- await expect(page.locator('input[name=title]')).toHaveCount(0);await page.getByRole('link',{name:'Crear clase',exact:true}).click();
+ await expect(page.locator('input[name=title]')).toHaveCount(0);await page.getByRole('link',{name:'Añadir sesión puntual',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Crear clase',exact:true})).toBeVisible();await expect(page.locator('table')).toHaveCount(0);
  const form=page.locator('#class-form form');await form.getByLabel('Nombre de la clase',{exact:true}).fill('BJJ clase ficticia');await form.getByRole('combobox',{name:'Disciplina',exact:true}).selectOption('BJJ');
  // Madrid's spring clock change contains no 02:30. The SQL validation must reject it.

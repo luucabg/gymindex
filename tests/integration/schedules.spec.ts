@@ -8,23 +8,23 @@ test('onboarding saves a weekly timetable, repeats each class and preserves indi
  await page.getByLabel('Nombre del equipo',{exact:true}).fill('Academia de horarios sintética');await page.locator('input[name="terms_accepted"]').check();await page.getByRole('button',{name:'Continuar a mis sedes',exact:true}).click();
  await page.getByLabel('Nombre de la sede',{exact:true}).fill('Tatami sintético');await page.getByRole('button',{name:'Guardar sede 1',exact:true}).click();await page.getByRole('button',{name:'Continuar a los horarios',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Horarios',exact:true})).toBeVisible();
- const form=page.locator('#schedule-editor');
- await form.getByLabel('Nombre de la clase',{exact:true}).fill('Kimono sintético');await form.getByLabel('martes',{exact:true}).check();await form.getByRole('button',{name:'Añadir al horario',exact:true}).click();
- await expect(page.locator('.week-class').getByRole('link',{name:'Kimono sintético',exact:true})).toHaveCount(2);
- await page.reload();await expect(page.locator('.week-class').getByRole('link',{name:'Kimono sintético',exact:true})).toHaveCount(2);
- await form.getByLabel('Nombre de la clase',{exact:true}).fill('Básica sintética');await form.getByLabel('Hora de inicio',{exact:true}).fill('20:00');await form.getByRole('button',{name:'Añadir al horario',exact:true}).click();
- await expect(page.locator('.week-class').getByRole('link',{name:'Básica sintética',exact:true})).toHaveCount(1);
+ const form=page.locator('#schedule-editor');await page.getByRole('link',{name:'Añadir clase semanal',exact:true}).click();
+ await form.getByLabel('Nombre de la clase',{exact:true}).fill('Kimono sintético');await form.getByLabel('martes',{exact:true}).check();await form.getByRole('button',{name:'Guardar clase y horarios',exact:true}).click();
+ await expect(page.locator('.week-class').getByRole('link',{name:'Kimono sintético',exact:true,includeHidden:true})).toHaveCount(2);
+ await page.reload();await expect(page.locator('.week-class').getByRole('link',{name:'Kimono sintético',exact:true,includeHidden:true})).toHaveCount(2);
+ await page.getByRole('link',{name:'Añadir clase semanal',exact:true}).click();await form.getByLabel('Nombre de la clase',{exact:true}).fill('Básica sintética');await form.getByLabel('Hora de inicio',{exact:true}).fill('20:00');await form.getByRole('button',{name:'Guardar clase y horarios',exact:true}).click();
+ await expect(page.locator('.week-class').getByRole('link',{name:'Básica sintética',exact:true,includeHidden:true})).toHaveCount(1);
  await page.getByRole('button',{name:'Terminar y abrir mi panel',exact:true}).click();await expect(page).toHaveURL(/app\/o\//);const base=new URL(page.url()).pathname;
  const rules=await actor.db.from('class_schedules').select('*').order('start_time');expect(rules.error).toBeNull();expect(rules.data).toHaveLength(2);
  const sessions=await actor.db.from('class_sessions').select('id,schedule_id,starts_at,scheduled_date,reminder_minutes,duration_minutes,status').order('starts_at');expect(sessions.error).toBeNull();
  const gi=rules.data![0],basic=rules.data![1];const a=sessions.data!.find(s=>s.schedule_id===gi.id&&new Date(s.starts_at).getTime()>Date.now()+86400000)!;
  expect(new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'}).format(new Date(new Date(a.starts_at).getTime()+(a.duration_minutes-a.reminder_minutes)*60000))).toBe('19:50');
  const b=sessions.data!.find(s=>s.schedule_id===basic.id)!;expect(new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'}).format(new Date(new Date(b.starts_at).getTime()+(b.duration_minutes-b.reminder_minutes)*60000))).toBe('20:50');
- await page.goto(`${base}/classes/${a.id}`);await page.locator('#new').getByRole('combobox',{name:'Estado',exact:true}).selectOption('cancelled');await page.locator('#new').getByRole('button',{name:'Guardar',exact:true}).click();await expect(page.getByRole('heading',{name:'Cancelada',exact:true})).toBeVisible();
- await page.goto(`${base}/classes?view=week&schedule=${gi.id}`);await form.getByLabel('Hora de inicio',{exact:true}).fill('18:00');await form.getByRole('button',{name:'Guardar',exact:true}).click();await expect(form.getByRole('status')).toHaveText('Guardado');
+ await page.goto(`${base}/classes/${a.id}`);await page.locator('#class-form').getByRole('combobox',{name:'Estado',exact:true}).selectOption('cancelled');await page.locator('#class-form').getByRole('button',{name:'Guardar',exact:true}).click();await expect(page.getByRole('heading',{name:'Cancelada',exact:true})).toBeVisible();
+ await page.goto(`${base}/classes?view=week&schedule=${gi.id}`);await form.getByLabel('Hora de inicio',{exact:true}).fill('18:00');await form.getByRole('button',{name:'Guardar clase y horarios',exact:true}).click();await expect(page.getByRole('status').filter({hasText:'Clase y horarios guardados.'})).toBeVisible();
  expect((await actor.db.from('class_sessions').select('status').eq('id',a.id).single()).data?.status).toBe('cancelled');
  const count=(await actor.db.from('class_sessions').select('id')).data!.length;await page.reload();expect((await actor.db.from('class_sessions').select('id')).data).toHaveLength(count);
- for(const language of ['en','pt','es']){await page.getByRole('link',{name:language.toUpperCase(),exact:true}).click();await expect(page.locator('.week-grid')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
+ for(const language of ['en','pt','es']){await page.getByRole('link',{name:language.toUpperCase(),exact:true}).click();await expect.poll(()=>new URL(page.url()).pathname.startsWith('/'+language+'/')).toBe(true);await expect(page.locator('.week-grid')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
  mkdirSync('.local/qa',{recursive:true});await page.screenshot({path:`.local/qa/schedule-${testInfo.project.name}.png`,fullPage:true});await page.context().storageState({path:`.local/qa/schedule-${testInfo.project.name}.json`});
 });
 

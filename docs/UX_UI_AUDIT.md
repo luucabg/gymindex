@@ -1,5 +1,48 @@
 # Auditoría UX/UI de gymindex
 
+## 19/10/2026. Horario semanal, fotos y privacidad
+
+Cobertura: incorporación del equipo y horarios, consulta semanal, alta y edición
+de una clase con varias franjas, duplicados, clases simultáneas, sesión puntual,
+asistencia manual, búsqueda de fotos y páginas legales. No se declara auditado
+el resto de la aplicación en esta entrega.
+
+Defectos confirmados: el guardado anterior admitía dos reglas iguales. Edición
+de horas serializadas con segundos rechazaba el nuevo formulario; corregido.
+Hipótesis de usabilidad: dar prioridad al horario y agrupar horas bajo una clase
+reduce repeticiones. Falta validarlo con un entrenador, no se presenta como un
+estudio de usabilidad.
+
+Se mantiene una página para la edición extensa. Formulario bajo demanda,
+borrador conservado tras error, aviso de salida, resultado guardado y conflicto
+sin sobrescribir cambios de otro editor. Controles de día y color de 44 px,
+foco visible, etiquetas y movimiento reducido. El color es complementario al
+nombre. Fechas y zona horaria conservadas.
+
+Referencias consultadas con autenticación comprobada: Arc, búsqueda
+"weekly class schedule calendar event cards tabs", y documentación de Tabs.
+21st, búsqueda "weekly schedule calendar events". Se inspeccionó la imagen real
+de Calendar With Event List, id 25353 de shadcnspace; se adoptan agrupación,
+color suave y horas legibles. Meeting Booking Calendar, id 38035, descartado por
+su flujo de reservas. Sin instalar componentes ni añadir dependencias.
+Impeccable mantiene marca, espaciado y jerarquía existentes.
+
+Antes: captura de escritorio y duplicado reproducido con datos ficticios.
+La captura móvil inicial no es evidencia válida porque aún estaba cargando.
+Después: capturas de los tres navegadores, comprobación interactiva adicional
+con Playwright CLI, foco y botones de día, y dos pruebas finales dirigidas.
+La primera revisión visual detectó columnas estrechas y opciones de color en
+seis filas. Se corrigieron anchos por concurrencia y selector de color en dos
+filas. Capturas en .local/timetable/screenshots. En capturas completas WebKit
+Windows muestra la barra fija dentro de la página; las de área visible se
+revisan por separado. Pendiente Safari y cámara en dispositivo físico.
+
+Privacidad: se retira el rótulo de versión anterior. NIF y dirección se limitan
+al aviso legal. Archivo histórico conservado por trazabilidad de aceptaciones.
+Fuente oficial: https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a10.
+No se afirma que eliminar datos obligatorios pueda garantizar el cumplimiento.
+
+
 ## 19/10/2026. Importación con situación económica
 
 Se conserva la página de importación y se añade una opción explícita para deuda

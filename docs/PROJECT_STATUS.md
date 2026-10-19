@@ -1,5 +1,38 @@
 # Estado vigente de gymindex
 
+## 19/10/2026. Clases con varios horarios y privacidad
+
+Entrega de horario semanal, fotos y presentación de documentos legales. Una clase
+por sede reúne sus horarios, color y disciplina. Guardado atómico, reintentos,
+conflictos de edición y permisos en servidor. Las sesiones con historial no se
+reescriben. Los duplicados antiguos se señalan para revisión, sin borrarlos.
+
+Fotos de clase ordena la búsqueda de más antigua a más reciente. Horario semanal
+es la entrada principal; Sesiones y asistencia permite operar una fecha concreta.
+En móvil se elige un día y las clases simultáneas se muestran juntas.
+
+Privacidad y condiciones ya no repiten NIF ni dirección. Se conservan en Aviso
+legal, con nombre y correo en los demás documentos. No se suprimen textos
+históricos aceptados; se retira el aviso de versión anterior y el enlace público
+desde el documento actual. LSSI, artículo 10: identificación accesible del
+prestador. Ocultar completamente el domicilio necesita una alternativa válida,
+no sustituirlo por una localidad ficticia.
+
+Evidencia local: 85 pruebas unitarias, 89 de base y 21 recorridos de navegador
+aprobados. Dos comprobaciones dirigidas finales aprobadas. Auth y PostgreSQL
+locales reales; pagos desactivados. WebKit iPhone, Chrome Android y escritorio,
+ES/EN/PT, concurrencia, fotos, edición, conservación, exportación y borrado.
+Las páginas legales se recorrieron en tres idiomas y dos navegadores con datos
+de titular ficticios. No equivale a teléfonos físicos ni a una revisión jurídica.
+
+Migración 83 aplicada en staging y principal tras copias de esquema, datos y
+roles. Comparación de las 71 tablas previas aprobada, descontando solo la nueva
+referencia program_id. Tipos, lint y compilación final aprobados. Publicación de
+la interfaz y comprobación alojada pendientes en este registro inicial.
+No activa pagos deportivos, biometría ni servicios nuevos. Los demás bloqueos
+del piloto siguen en RELEASE_READINESS.
+
+
 ## 19/10/2026. Incorporación con deuda y cobertura
 
 Publicado y comprobado: 668e33e7d43379aa460e0017fecdf54b906f6766 en gymindex.app y staging.gymindex.app. CI 39315446506 aprobada. Ambos despliegues ejecutaron la puerta de su propio commit, con 84 unitarias y 88 pruebas de base, tipos, lint y compilación.
