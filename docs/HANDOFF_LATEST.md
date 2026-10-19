@@ -2,6 +2,12 @@
 
 ## 19/10/2026. Horario semanal y documentos públicos
 
+Comprobación final del 20/10/2026. Publicado y comprobado:
+297457ba20e9d35689f2a7dc7dd4b2ededbc9417 en gymindex.app y
+staging.gymindex.app. CI 39330998475 aprobada. Cada despliegue superó
+85 pruebas unitarias, 89 de base, tipos, lint y compilación. Migración 83 aplicada
+con copia y comparación de las 71 tablas previas.
+
 Entrega de horario semanal, fotos y presentación de documentos legales. Una clase
 por sede reúne sus horarios, color y disciplina. Guardado atómico, reintentos,
 conflictos de edición y permisos en servidor. Las sesiones con historial no se
@@ -27,8 +33,7 @@ de titular ficticios. No equivale a teléfonos físicos ni a una revisión jurí
 
 Migración 83 aplicada en staging y principal tras copias de esquema, datos y
 roles. Comparación de las 71 tablas previas aprobada, descontando solo la nueva
-referencia program_id. Tipos, lint y compilación final aprobados. Publicación de
-la interfaz y comprobación alojada pendientes en este registro inicial.
+referencia program_id. Tipos, lint y compilación final aprobados. Interfaz publicada y comprobada en ambos entornos.
 No activa pagos deportivos, biometría ni servicios nuevos. Los demás bloqueos
 del piloto siguen en RELEASE_READINESS.
 
@@ -53,6 +58,53 @@ migrations. No contienen alumnos reales; estados de sesión y copias no se suben
 Archivos principales: class-program-editor.tsx, weekly-schedule.tsx,
 timetable-grid.tsx, core/actions.ts y 202610190083_class_programs.sql.
 
+
+### Comprobación publicada
+
+WebKit iPhone en staging y principal, Chrome Android en principal: alta con dos
+horarios, error por duplicado sin pérdida de borrador, edición, persistencia tras
+recarga y páginas legales aprobados. No se detectaron errores de página en las
+ejecuciones finales. Capturas de área visible revisadas; controles también
+inspeccionados a 320 px localmente. Solo academias y clases ficticias; las clases
+creadas por esta comprobación quedan pausadas. Sin cargos ni alumnos reales.
+
+Los primeros intentos de WebKit detectaron lecturas interrumpidas al forzar
+recargas o saltos de documento. Una observación independiente de las páginas
+legales obtuvo respuestas 200 y ningún error. Un intento Android agotó la espera
+global de peticiones, sin errores de página; su repetición pasó sin cambiar las
+comprobaciones. La prueba final comprueba guardado, persistencia y respuesta
+completa de recordatorios. Antes de forzar una recarga espera también a terminar
+las precargas de rutas; excluirlas de esa espera reprodujo errores de cancelación
+en WebKit, registrados en main-iphone2.log. La espera admite hasta 60 segundos y
+no sustituye las aserciones de interfaz ni de datos persistidos.
+Utiliza el enlace real hacia Aviso legal y mantiene la aserción de errores vacíos.
+No se ocultan errores para aprobar. Se conservan los logs iniciales stage-iphone,
+stage-iphone2, stage-iphone3, stage-iphone5 y main-android1. Los resultados finales de esta
+versión están en hosted-stage/iphone-result.json y hosted-main/*-result.json.
+
+Limitación abierta: stage-iphone5 volvió a registrar cancelaciones de precargas
+en WebKit pese a la espera. La repetición instrumentada stage-iphone6 pasó con
+errores y peticiones fallidas vacíos, sin cambiar la aplicación ni sus aserciones.
+No demuestra que la incidencia intermitente esté resuelta. Los reportes públicos
+https://github.com/microsoft/playwright/issues/42823 y
+https://github.com/microsoft/playwright/issues/43120 describen casos similares
+al sustituir el documento. Sirven de referencia, no prueban la misma causa en
+gymindex. No se ha confirmado este comportamiento en Safari de un iPhone físico.
+
+La revisión de capturas detectó texto recortado en el selector del aviso de foto
+a 412 px. Se amplió su ancho mínimo, sin afectar otros formularios. Dos pruebas
+móviles locales adicionales y lint aprobados. Capturas de área visible a 320 y
+412 px confirman el texto completo y la ausencia de desbordamiento horizontal.
+La captura auxiliar inicial no encontró el selector de etiqueta exacta porque
+su texto incluía las opciones; se corrigió el selector de la comprobación, sin
+cambiar la interfaz para aparentar un resultado. Registros: mobile-spacing.log,
+spacing-view5.log y screenshots/reminder-*.png. El cambio visual es 297457b.
+
+Resultados principales: .local/timetable/hosted-main, gate-hosted-final.json,
+migrations/main/result.json y migrations/stage/result.json. La validación en
+teléfonos físicos y la revisión de un entrenador siguen pendientes. El NIF y el
+domicilio obligatorio continúan en Aviso legal; sustituir el domicilio actual
+requiere una dirección válida autorizada por el titular.
 
 ## 19/10/2026. Situación inicial de alumnos para el piloto
 

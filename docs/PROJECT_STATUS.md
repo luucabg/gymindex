@@ -2,6 +2,12 @@
 
 ## 19/10/2026. Clases con varios horarios y privacidad
 
+Comprobación final del 20/10/2026. Publicado y comprobado:
+297457ba20e9d35689f2a7dc7dd4b2ededbc9417 en gymindex.app y
+staging.gymindex.app. CI 39330998475 aprobada. Cada despliegue superó
+85 pruebas unitarias, 89 de base, tipos, lint y compilación. Migración 83 aplicada
+con copia y comparación de las 71 tablas previas.
+
 Entrega de horario semanal, fotos y presentación de documentos legales. Una clase
 por sede reúne sus horarios, color y disciplina. Guardado atómico, reintentos,
 conflictos de edición y permisos en servidor. Las sesiones con historial no se
@@ -27,8 +33,11 @@ de titular ficticios. No equivale a teléfonos físicos ni a una revisión jurí
 
 Migración 83 aplicada en staging y principal tras copias de esquema, datos y
 roles. Comparación de las 71 tablas previas aprobada, descontando solo la nueva
-referencia program_id. Tipos, lint y compilación final aprobados. Publicación de
-la interfaz y comprobación alojada pendientes en este registro inicial.
+referencia program_id. Tipos, lint y compilación final aprobados. Interfaz publicada
+y comprobada en ambos entornos. Los recorridos alojados finales de iPhone y
+Android aprobaron; persiste una incidencia intermitente de cancelación de
+precargas en WebKit de pruebas, documentada en UX_UI_AUDIT. Falta contrastarla
+con Safari en un iPhone físico.
 No activa pagos deportivos, biometría ni servicios nuevos. Los demás bloqueos
 del piloto siguen en RELEASE_READINESS.
 

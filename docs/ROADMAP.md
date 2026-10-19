@@ -2,9 +2,15 @@
 
 ## 19/10/2026. Horario semanal integrado
 
+Comprobación final del 20/10/2026. Publicado y comprobado:
+297457ba20e9d35689f2a7dc7dd4b2ededbc9417 en gymindex.app y
+staging.gymindex.app. CI 39330998475 aprobada. Cada despliegue superó
+85 pruebas unitarias, 89 de base, tipos, lint y compilación. Migración 83 aplicada
+con copia y comparación de las 71 tablas previas.
+
 Implementado y comprobado localmente: clase con varios horarios, colores,
 concurrencia, conservación de sesiones y fotografías. Búsqueda de fotos
-cronológica. Migración 83. Publicación pendiente de comprobación alojada.
+cronológica. Migración 83. Publicación comprobada en ambos dominios.
 Pendiente humano: recorrer alta, dos horarios y clase simultánea en un teléfono
 real. Continúan los bloqueos de integración real y operación del piloto en la
 matriz RELEASE_READINESS; esta mejora no los declara resueltos.

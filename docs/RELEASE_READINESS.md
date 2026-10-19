@@ -2,16 +2,28 @@
 
 ## 19/10/2026. Actualización de horario y documentos
 
+Comprobación final del 20/10/2026. Publicado y comprobado:
+297457ba20e9d35689f2a7dc7dd4b2ededbc9417 en gymindex.app y
+staging.gymindex.app. CI 39330998475 aprobada. Cada despliegue superó
+85 pruebas unitarias, 89 de base, tipos, lint y compilación. Migración 83 aplicada
+con copia y comparación de las 71 tablas previas.
+
 | Recorrido | Implementación | Local | Sandbox externo | Publicado | Humano pendiente | Evidencia y versión |
 | --- | --- | --- | --- | --- | --- | --- |
-| Clase con varios horarios | Identidad por sede, color, revisión y guardado atómico | 85 unitarias y 89 de base sin fallos; 21 recorridos en tres navegadores | No requiere proveedor de pagos | Pendiente de comprobar en esta entrada | Validar claridad en móvil físico | Migración 83, tests/db/class-programs.test.ts, tests/integration/timetable.spec.ts |
-| Fotos y asistencia | Búsqueda ascendente, filtros y retorno; sesión independiente | Fotos, recordatorio sin foto y lista manual persistente aprobados | Biometría no activada ni probada aquí | Pendiente de comprobar | Cámara física y posterior piloto biométrico autorizado | tests/integration/schedules.spec.ts |
-| Identificación pública | Datos completos solo en aviso legal; archivo histórico mantenido | Tres idiomas, escritorio e iPhone emulado | No corresponde | Pendiente de comprobar | Dirección alternativa válida si el titular desea sustituir la actual | LSSI art. 10; captura y comprobación local en .local/timetable |
+| Clase con varios horarios | Identidad por sede, color, revisión y guardado atómico | 85 unitarias y 89 de base sin fallos; 21 recorridos en tres navegadores | No requiere proveedor de pagos | Verificado en ambos dominios, 297457b | Validar claridad en móvil físico | Migración 83, tests/db/class-programs.test.ts, tests/integration/timetable.spec.ts |
+| Fotos y asistencia | Búsqueda ascendente, filtros y retorno; sesión independiente | Fotos, recordatorio sin foto y lista manual persistente aprobados | Biometría no activada ni probada aquí | Publicado en ambos dominios, 297457b; recorrido de fotos comprobado localmente | Cámara física y posterior piloto biométrico autorizado | tests/integration/schedules.spec.ts |
+| Identificación pública | Datos completos solo en aviso legal; archivo histórico mantenido | Tres idiomas, escritorio e iPhone emulado | No corresponde | Verificado en ambos dominios, 297457b | Dirección alternativa válida si el titular desea sustituir la actual | LSSI art. 10; captura y comprobación local en .local/timetable |
 
 Límites: los horarios duplicados anteriores no se eliminan automáticamente.
 Se agrupan por título normalizado y disciplina de la misma sede. Cambios puntuales,
 asistencia y fotografías se conservan. No cambia dinero, acceso deportivo ni
 permisos de instructores. No se declara cerrado el conjunto del piloto.
+
+Limitación de navegador: ejecuciones finales alojadas aprobadas, pero la prueba
+WebKit en Windows también registró errores intermitentes al cancelar precargas
+durante cambios de documento. No se declara resuelto por una repetición aprobada.
+UX_UI_AUDIT conserva los fallos y referencias; falta contrastarlo en Safari de
+un iPhone físico. El ajuste del aviso de foto se comprobó además a 320 y 412 px.
 
 
 Fuente única de preparación vigente. PROJECT_STATUS y HANDOFF conservan la
