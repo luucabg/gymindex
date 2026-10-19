@@ -10,7 +10,7 @@ import {sendInvitation} from '@/lib/mail/runtime';
 export async function studentAccountAction(_:FormState,form:FormData):Promise<FormState>{
  const raw=String(form.get('locale')),locale=isLocale(raw)?raw:'es',{db}=await requireUser(locale),v=(key:string)=>String(form.get(key)||'');
  const operation=v('operation');let result;
- const confirmation=['accept','share','disconnect','close','attest'].includes(operation);
+ const confirmation=['accept','share','disconnect','close','attest','retain','forget'].includes(operation);
  if(confirmation&&v('confirmed')!=='on')return{error:tr(locale,'Confirma lo que vas a autorizar antes de continuar.','Confirm what you are authorising before continuing.','Confirme o que vai autorizar antes de continuar.')};
  switch(operation){
   case 'invite':result=await db.rpc('invite_student_account',{p_student:v('student'),p_email:v('email').trim(),p_locale:locale});break;
@@ -19,6 +19,8 @@ export async function studentAccountAction(_:FormState,form:FormData):Promise<Fo
   case 'share':case 'unshare':result=await db.rpc('share_student_history',{p_source:v('source'),p_target:v('target'),p_revoke:operation==='unshare'});break;
   case 'disconnect':result=await db.rpc('disconnect_student_account',{p_student:v('student')});break;
   case 'close':result=await db.rpc('close_student_account');break;
+  case 'retain':result=await db.rpc('retain_student_history',{p_student:v('student'),p_version:'2026-10-19.2',p_locale:locale});break;
+  case 'forget':result=await db.rpc('forget_student_history',{p_student:v('student')});break;
   case 'attest':case 'withdraw-attestation':result=await db.rpc('attest_student_grade',{p_history:Number(v('history')),p_professor:v('professor'),p_revoke:operation==='withdraw-attestation'});break;
   default:return{error:privateCopy[locale].accessDenied};
  }
@@ -28,7 +30,7 @@ export async function studentAccountAction(_:FormState,form:FormData):Promise<Fo
   if(code.includes('rate_limited'))return{error:tr(locale,'Espera un minuto antes de reenviar. Si continúa, has alcanzado el límite de invitaciones.','Wait one minute before resending. If this continues, you have reached the invitation limit.','Aguarde um minuto antes de reenviar. Se continuar, atingiu o limite de convites.')};
   if(code.includes('student_invitation_invalid'))return{error:tr(locale,'Este enlace ha caducado, se ha retirado o pertenece a otro correo. Pide una nueva invitación a tu academia.','This link has expired, was withdrawn or belongs to another email. Ask your academy for a new invitation.','Esta ligação expirou, foi retirada ou pertence a outro email. Peça um novo convite à academia.')};
   if(code.includes('promotion_details_required'))return{error:tr(locale,'El nivel necesita una fecha de graduación y el nombre del profesor. Corrige esos datos antes de confirmar.','The rank needs a promotion date and the instructor’s name. Correct those details before confirming.','O nível precisa de uma data de graduação e do nome do professor. Corrija esses dados antes de confirmar.')};
-  if(code.includes('invalid_history_share'))return{error:tr(locale,'Elige dos fichas tuyas de academias distintas que sigan vinculadas a tu cuenta.','Choose two profiles of yours from different academies that are still linked to your account.','Escolha duas fichas suas de academias diferentes que continuem ligadas à sua conta.')};
+  if(code.includes('invalid_history_share'))return{error:tr(locale,'Elige un historial tuyo y una ficha vinculada de otra academia.','Choose a history of yours and a linked profile at another academy.','Escolha um histórico seu e uma ficha ligada de outra academia.')};
   return{error:privateCopy[locale].error};
  }
  revalidatePath(`/${locale}/app`,'layout');revalidatePath(`/${locale}/training`,'layout');

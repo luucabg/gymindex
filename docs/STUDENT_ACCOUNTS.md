@@ -9,14 +9,35 @@ Una invitación personal, con correo verificado y aceptación expresa, vincula u
 ficha existente. Primera versión para adultos con nacimiento informado; menores
 y tutores necesitan un recorrido propio y no se enlazan por ser pagadores.
 
-La consulta utiliza los registros de origen. No crea una segunda base histórica
-ni cambia la conservación del equipo. El alumno puede exportar su historial.
-Desvincular una ficha o borrar la academia deja de mostrar esos registros.
-Cerrar el área de alumno elimina vínculos y permisos, conserva el acceso de
-gestión que ya tuviera y no elimina las fichas operativas de las academias.
+La migración 75 añade una copia personal solicitada por el alumno. La revisión
+2026-10-19.2 de la invitación guarda la solicitud y la copia de forma atómica.
+Las fichas vinculadas bajo la revisión anterior requieren Conservar mi historial.
+No hay backfill. La cuenta personal es la propietaria de las copias; no hay FK
+con borrado en cascada hacia el alumno, disciplina o equipo de origen.
+
+Se conservan deporte, nivel, grados, fechas, academia, sede y confirmación de
+profesor. No se copian nombre del alumno, DNI, nacimiento, pagos, notas, fotos ni
+biometría. Mientras existe el vínculo, triggers transaccionales sincronizan
+altas de nivel, correcciones y retiradas de confirmación. Cambiar los datos de
+un ascenso confirmado invalida la confirmación anterior. No hay sincronización
+periódica ni peticiones adicionales a servicios externos.
+
+Desvincular o borrar el origen congela la copia y retira las concesiones de ese
+vínculo. La copia sigue visible y exportable aunque no quede ninguna academia.
+Se puede autorizar de nuevo a otra academia actual. Las copias desconectadas
+muestran la fecha desde la que no reciben actualizaciones. No prueban que una
+confirmación siga vigente después de esa fecha. Una corrección de nacimiento
+que impida acreditar mayoría de edad elimina las copias de esa ficha.
+
+Eliminar copia requiere confirmación, retira su permiso y detiene futuras copias.
+La ficha operativa sigue visible mientras esté vinculada. Cerrar el área elimina
+copias, enlaces y permisos mediante FK a la cuenta personal, sin borrar las
+fichas operativas ni el acceso administrativo. La corrección de una copia cuyo
+emisor ya no está disponible se solicita a soporte; no hay edición libre ni
+certificación ficticia por el alumno.
 
 Cada permiso conecta una ficha de origen con otra ficha del mismo alumno,
-en otra academia, durante 30 días. Compartir requiere una casilla explícita e
+en otra academia, durante 30 días. El origen también puede ser una copia de una academia anterior. Compartir requiere una casilla explícita e
 incluye futuros cambios durante ese plazo. Se puede retirar inmediatamente.
 El receptor consulta solo los deportes, niveles, fechas y procedencia. No recibe
 identidad documental, pagos, contactos, notas privadas, fotos o biometría.
@@ -85,3 +106,24 @@ anónimas denegadas. Comandos definitivos en HANDOFF_LATEST.md. Solo datos ficti
 Límites: no prueba física de teléfonos ni lector de pantalla. Sin tutores/menores,
 perfiles públicos, conservación independiente del origen o homologación de
 ascensos. Las condiciones explican el alcance; no sustituyen revisión jurídica.
+
+## Verificación de conservación independiente
+
+- `npm run test:db`: 78 aprobadas. Se migra de 74 a 75 con un vínculo existente
+  y se comprueba que no se copia sin solicitud. El borrado probado ejecuta
+  `purge_closed_trials()` real en PostgreSQL/PGlite, no una respuesta simulada.
+- `tests/db/student-archive.test.ts`: conservación tras purga completa,
+  exportación limitada, correcciones, confirmaciones retiradas, permisos ajenos,
+  caducidad, revocación, desconexión, reconexión sin duplicados, cierre y edad.
+- `playwright.student.config.ts`: 15 escenarios distintos en los tres perfiles.
+  El nuevo recorrido incluye aceptar conservación, desvincular, eliminar solo
+  el origen ficticio, exportar, compartir, comprobar la ficha receptora y borrar
+  únicamente la copia personal. La limpieza de la prueba usa mantenimiento
+  local; no se amplían permisos de DELETE de la API para hacerla pasar.
+- Capturas `.local/student-archive/{desktop,iphone,android}` inspeccionadas.
+  Son emulaciones, no teléfonos físicos. Se mantienen ES/EN/PT y la interfaz.
+- Fuente técnica consultada: PostgreSQL 17, `sql-createtrigger.html` y
+  `trigger-definition.html`, sobre disparadores en eliminaciones en cascada.
+  No se recupera historia al borrar: las copias ya existen por solicitud previa.
+- No se ha verificado una homologación deportiva, un proceso de tutela ni una
+  revisión jurídica externa de las condiciones. No se promete ninguno.

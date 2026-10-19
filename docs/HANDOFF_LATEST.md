@@ -1,5 +1,27 @@
 # Entrega y reanudación
 
+## 19/10/2026. Historial personal independiente de la academia
+
+El alumno puede conservar sus cinturones y ascensos aunque se desvincule o se
+elimine la academia. La copia contiene solo historial deportivo y procedencia.
+Nuevas invitaciones: solicitud expresa al aceptar la revisión 2. Fichas ya
+vinculadas: botón Conservar mi historial con aceptación; sin copia automática.
+Al desconectar, cesan actualizaciones y se revocan permisos relacionados.
+El alumno puede volver a compartir con otra academia vinculada durante 30 días,
+exportar o eliminar la copia. Los registros desconectados indican su fecha.
+Las correcciones y retiradas de confirmación se sincronizan mientras está
+vinculado. Cerrar el área elimina las copias, no las fichas de las academias.
+
+Migración 75 aplicada en staging y principal, con copias de esquema, datos y
+roles y comparación transaccional de 28 tablas previas sin cambios. Staging:
+retención, consulta autorizada y revocación comprobadas contra Supabase alojado.
+78 pruebas unitarias y 78 de base de datos aprobadas. Quince escenarios de
+navegador distintos verificados en local, con corrección y reejecución de la
+preparación del borrado ficticio. Incluyen Chrome de escritorio, WebKit iPhone y
+Chrome Android. Compilación, tipos y lint aprobados; publicación de interfaz y
+recorrido alojado de esta revisión pendientes en este punto.
+
+
 ## 19/10/2026. Cuenta única de alumno y varias academias
 
 Publicado y comprobado en gymindex.app y staging.gymindex.app sobre

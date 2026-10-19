@@ -42,7 +42,7 @@ test('student accounts require explicit verified invitations and isolate sports 
   await asUser(db,other);const shared=(await db.query<{v:{total:number;items:Record<string,unknown>[]}}>('select student_sports_history($1) v',[s2])).rows[0].v;
   assert.equal((await db.query<{v:unknown[]}>('select export_organization_page($1,$2) v',[org2,'student_grade_attestations'])).rows[0].v.length,0,'sharing cannot copy another academy attestation into a tenant export');
   assert.equal(shared.total,2);assert.equal(shared.items[0].professor,'Professor synthetic');
-  assert.deepEqual(Object.keys(shared.items[0]).sort(),['id','student_id','academy','location','discipline','grade','degrees','color','effective_on','recorded_at','professor','confirmed_at'].sort());
+  assert.deepEqual(Object.keys(shared.items[0]).sort(),['id','student_id','academy','location','discipline','grade','degrees','color','effective_on','recorded_at','professor','confirmed_at','captured_at','frozen_at','withdrawn_at'].sort());
   assert.ok(!JSON.stringify(shared).includes('SECRET'));await assert.rejects(db.query("select attest_student_grade($1,'Intruder')",[h]),/access_denied/);
   await asUser(db,outsider);await assert.rejects(db.query('select student_sports_history($1)',[s2]),/access_denied/);assert.equal((await db.query<{v:{total:number}}>('select student_sports_history() v')).rows[0].v.total,0);
   await asUser(db,owner);await db.query("select attest_student_grade($1,'',true)",[h]);await asUser(db,other);assert.equal((await db.query<{v:{items:{professor:string|null}[]}}>('select student_sports_history($1) v',[s2])).rows[0].v.items[0].professor,null);

@@ -18,3 +18,5 @@
 @media(prefers-reduced-motion:reduce){.training-loading div{animation:none}}
 
 .training-nav a{position:relative}.training-nav .navigation-pending{position:absolute;right:4px;top:8px}.training-nav a:has([data-pending=true]){background:#eef1fb;color:#2946cf}
+
+.personal-history-choice{border-top:1px solid #dce1e5;margin-top:24px;padding-top:20px}.personal-history-choice h4{font-size:17px;margin:0 0 10px}.personal-history-choice .app-form{margin-top:16px}.personal-history-status{color:#176653;font-size:14px;padding-top:16px;border-top:1px solid #edf0f3}

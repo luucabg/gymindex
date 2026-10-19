@@ -67,6 +67,8 @@ export type Database = { public: { Tables: {
 "student_history_shares": { Row: {"source_student": string;"target_student": string;"user_id": string;"granted_at": string;"expires_at": string}; Insert: never; Update: never; Relationships: [] };
 "student_import_rows": { Row: {"organization_id": string;"location_id": string;"source": string;"external_id": string;"student_id": string;"fingerprint": string;"batch_id": string;"created_at": string}; Insert: never; Update: never; Relationships: [] };
 "student_profiles": { Row: {"student_id": string;"organization_id": string;"location_id": string;"birth_date": string | null;"identity_number": string;"updated_at": string}; Insert: never; Update: never; Relationships: [] };
+"student_sports_archives": { Row: {"user_id": string;"student_id": string;"organization_id": string;"academy": string;"location": string;"accepted_version": string;"accepted_locale": string;"accepted_at": string;"frozen_at": string | null}; Insert: never; Update: never; Relationships: [] };
+"student_sports_records": { Row: {"user_id": string;"student_id": string;"id": number;"academy": string;"location": string;"discipline": string;"grade": string;"degrees": number;"color": string | null;"effective_on": string | null;"recorded_at": string;"professor": string | null;"confirmed_at": string | null;"withdrawn_at": string | null;"captured_at": string}; Insert: never; Update: never; Relationships: [] };
 "students": { Row: {"id": string;"organization_id": string;"location_id": string;"name": string;"discipline": string;"grade": string;"active": boolean;"created_at": string;"photo_id": string | null}; Insert: never; Update: never; Relationships: [] };
 "trial_retention": { Row: {"organization_id": string;"trial_ends_at": string;"delete_after": string;"state": string;"hold_reason": string | null;"enrolled_at": string;"checked_at": string | null}; Insert: never; Update: never; Relationships: [] };
 }; Views: Record<string, never>; Functions: {
@@ -165,6 +167,7 @@ export type Database = { public: { Tables: {
 "finish_square_refresh": { Args: {"p_entity"?: string | null;"p_lease"?: string | null;"p_tokens"?: string | null;"p_expires"?: string | null;"p_error"?: string | null}; Returns: undefined };
 "finish_square_refresh_v4": { Args: {"p_entity"?: string | null;"p_lease"?: string | null;"p_tokens"?: string | null;"p_expires"?: string | null;"p_error"?: string | null}; Returns: undefined };
 "finish_unstarted_cancellation": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_account"?: string | null;"p_operation"?: string | null}; Returns: undefined };
+"forget_student_history": { Args: {"p_student"?: string | null}; Returns: undefined };
 "fulfill_stock": { Args: {"p_order"?: string | null;"p_action"?: string | null}; Returns: undefined };
 "grant_access_exception": { Args: {"p_id"?: string | null;"p_student"?: string | null;"p_start"?: string | null;"p_end"?: string | null;"p_kind"?: string | null;"p_reason"?: string | null}; Returns: string };
 "guard_square_checkout": { Args: {"p_operation"?: string | null;"p_lease"?: string | null}; Returns: undefined };
@@ -230,6 +233,7 @@ export type Database = { public: { Tables: {
 "reserve_student_photo": { Args: {"p_student"?: string | null;"p_size"?: number | null}; Returns: Database['public']['Tables']["stored_objects"]['Row'] };
 "resolve_attendance_incident": { Args: {"p_id"?: string | null;"p_note"?: string | null}; Returns: undefined };
 "resolve_session_photo": { Args: {"p_session"?: string | null;"p_resolution"?: string | null}; Returns: undefined };
+"retain_student_history": { Args: {"p_student"?: string | null;"p_version"?: string | null;"p_locale"?: string | null}; Returns: undefined };
 "retire_checkout": { Args: {"p_id"?: string | null;"p_external"?: string | null}; Returns: undefined };
 "return_stock": { Args: {"p_id"?: string | null;"p_order"?: string | null;"p_quantity"?: number | null;"p_reason"?: string | null}; Returns: undefined };
 "review_recognition": { Args: {"p_job"?: string | null;"p_students"?: string[] | null}; Returns: undefined };

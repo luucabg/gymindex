@@ -1,5 +1,16 @@
 # Roadmap vigente
 
+## 19/10/2026. Conservación personal solicitada
+
+Implementada la copia independiente de cinturones y ascensos. Migración 75 en
+ambos entornos, sin copiar datos de alumnos automáticamente. Conserva procedencia,
+aceptación, confirmación de profesor y estado desconectado. Compartir, revocar,
+exportar y eliminar siguen bajo control del alumno. Pruebas locales y API de
+staging aprobadas; publicación de esta revisión pendiente de la verificación
+final descrita en HANDOFF_LATEST. Menores, perfiles públicos y homologación
+federativa siguen fuera del alcance.
+
+
 ## 19/10/2026. Área personal aprobada e implementada
 
 Implementada la primera fase privada para adultos: identidad única, múltiples

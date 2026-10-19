@@ -1,5 +1,28 @@
 # Auditoría UX/UI de gymindex
 
+## 19/10/2026. Copia personal del historial
+
+Cobertura: invitación con conservación, activación para vinculaciones anteriores,
+estado guardado, academias anteriores, exportación sin vínculo de origen,
+permisos de consulta y eliminación de copia. Se conserva la navegación actual.
+La ficha administrativa explica que desconectar no elimina una copia ya guardada.
+
+Corrección comprobada: el historial anterior desaparecía al borrar el origen.
+La migración 75 lo conserva sin dar acceso al equipo ni copiar datos operativos.
+Cada registro desconectado informa desde cuándo no recibe actualizaciones.
+Hipótesis de usabilidad: separar Mis academias y Academias anteriores ayuda a
+entender la situación sin mezclar matrícula actual con trayectoria. No se ha
+realizado un estudio con usuarios.
+
+Capturas reales locales antes y después de conservar y borrar el origen:
+`.local/student-archive/{desktop,iphone,android}`. Tres recorridos nuevos completos
+aprobados, además de los doce anteriores. Sin desbordamiento horizontal ni
+solapamientos observados. Una primera prueba de limpieza falló por permisos y
+referencias de incidencias; se corrigió el mantenimiento de datos ficticios, sin
+rebajar la seguridad de la aplicación. Publicación y comprobación alojada
+pendientes en este punto. No comprobado en dispositivos físicos.
+
+
 ## 19/10/2026. Cuenta personal de alumno
 
 Mapa de pantallas, tareas, roles y estados en STUDENT_ACCOUNTS.md. Alcance:
