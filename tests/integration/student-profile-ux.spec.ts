@@ -3,6 +3,10 @@ import {randomUUID} from 'node:crypto';
 import {mkdirSync} from 'node:fs';
 import {academy,login} from './fixtures';
 
+// These tests replay the exact POST through page.route. Service workers can hide
+// that request from Playwright; the student-account journeys keep them enabled.
+test.use({serviceWorkers:'block'});
+
 test('BJJ stepwise promotion confirms date, persists once, keeps history and cancels without edits',async({page},info)=>{
  const a=await academy(),student=randomUUID();
  expect((await a.db.rpc('save_student',{p_org:a.org.id,p_location:a.location,p_id:student,p_name:'Alumno de ascenso ficticio',p_discipline:'BJJ',p_grade:'White',p_active:true})).error).toBeNull();

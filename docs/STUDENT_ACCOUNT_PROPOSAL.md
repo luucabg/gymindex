@@ -1,6 +1,6 @@
 # Cuenta personal del alumno y trayectoria entre academias
 
-Propuesta de producto del 19/10/2026. No implementada ni habilitada. La mejora de contratación de sedes se entrega por separado.
+Propuesta histórica del 19/10/2026, aprobada posteriormente por el propietario. El alcance implementado, sus decisiones y la verificación vigente se encuentran en STUDENT_ACCOUNTS.md y HANDOFF_LATEST.md. Los apartados siguientes conservan el análisis anterior a la implementación.
 
 ## Lo que existe hoy
 

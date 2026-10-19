@@ -1,5 +1,24 @@
 # Estado vigente de gymindex
 
+## 19/10/2026. Cuenta personal de alumno implementada
+
+Una identidad puede combinar administración y área de alumno. Cada academia
+invita desde la ficha; el destinatario verifica el correo y acepta el vínculo.
+Varias academias, cinturones y promociones con procedencia, exportación y permisos
+privados de 30 días revocables. Los propietarios/administradores pueden confirmar
+profesor y fecha de una graduación. No hay membresías administrativas automáticas.
+
+Migración 74 aplicada en staging y principal tras copias de esquema, datos y
+roles; 23 tablas anteriores idénticas dentro de cada transacción y cero vínculos
+automáticos. Publicación pendiente de finalizar las comprobaciones. Pruebas
+locales registradas en STUDENT_ACCOUNTS.md; entrega vigente en HANDOFF_LATEST.
+
+Primera versión para adultos. El historial se consulta en la academia de origen:
+si se borra o se desvincula, deja de mostrarse en el área personal. Exportación
+JSON disponible. No comparte pagos, identidad documental, contactos, notas,
+fotos ni biometría. No es una certificación federativa. Menores/tutores y archivo
+personal independiente del origen siguen pendientes.
+
 ## 19/10/2026. Ampliación de sedes y propuesta de cuenta personal
 
 La contratación adicional se muestra en «Sedes y personal» al agotar la capacidad.

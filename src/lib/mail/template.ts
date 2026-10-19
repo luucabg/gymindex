@@ -1,5 +1,14 @@
 export const escapeHtml=(value:string)=>value.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]!);
 
+export function studentInvitationTemplate(locale:string,link:string,academy:string,expires:string){
+ const i=locale==='en'?1:locale==='pt'?2:0;
+ const title=['Tu academia te invita a gymindex','Your academy invites you to gymindex','A sua academia convida-o para o gymindex'][i];
+ const body=[`${academy} te invita a consultar tus deportes, cinturones e historial de graduaciones. Entra con el correo que ha recibido esta invitación. Si no tienes cuenta, elige tu propia contraseña.\n\nPuedes reunir varias academias en una cuenta. Tu historial solo se comparte con otra academia cuando tú lo autorizas. Este acceso de alumno no requiere contratar un plan.`,`${academy} invites you to view your sports, ranks and promotion history. Sign in with the email that received this invitation. If you do not have an account, choose your own password.\n\nYou can link several academies to one account. Your history is only shared with another academy when you authorise it. Student access does not require a subscription.`,`${academy} convida-o a consultar os seus desportos, cintos e histórico de graduações. Entre com o email que recebeu este convite. Se não tem conta, escolha a sua palavra-passe.\n\nPode reunir várias academias numa conta. O seu histórico só é partilhado com outra academia quando o autoriza. O acesso de aluno não exige subscrição.`][i];
+ const button=['Ver invitación','View invitation','Ver convite'][i],date=new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'UTC'}).format(new Date(expires));
+ const footer=[`Enlace personal, válido hasta el ${date}. Si no esperabas esta invitación, ignora el correo.`,`Personal link, valid until ${date}. If you were not expecting this invitation, ignore this email.`,`Ligação pessoal, válida até ${date}. Se não esperava este convite, ignore o email.`][i];
+ return{subject:title,text:`${title}\n\n${body}\n\n${button}: ${link}\n\n${footer}`,html:emailLayout({locale,title,body,button,link,footer,origin:new URL(link).origin})};
+}
+
 export function billingTemplate(template:string,payload:Record<string,unknown>,origin:string){
  const locale=payload.locale==='en'?'en':payload.locale==='pt'?'pt':'es',index=locale==='en'?1:locale==='pt'?2:0;
  let title:string,body:string;

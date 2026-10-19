@@ -1,3 +1,6 @@
+import {StudentAccess} from './student-access';
+import {GradeAttestation} from './grade-attestation';
+import '@/styles/student-account.css';
 import {storageConfigured} from '@/lib/storage/runtime';
 import {Belt} from './belt';
 import {BeltFields} from './belt-fields';
@@ -45,13 +48,14 @@ export async function Students(props:PageProps){
  }
  const response=await request.range(page*25,page*25+24).returns<Student[]>(),students=checked(response),student=id?students[0]:undefined;
  if(id&&!student)notFound();
- const [access,sports,profileResult,progress,history,grades]=await Promise.all([
+ const [access,sports,profileResult,progress,history,grades,confirmations]=await Promise.all([
   students.length?db.rpc('student_access_status',{p_org:org.id,p_students:students.map(s=>s.id)}).then(checked):Promise.resolve([]),
   students.length?db.from('student_disciplines').select('*').in('student_id',students.map(s=>s.id)).order('discipline').then(checked):Promise.resolve([]),
   student&&member.role!=='instructor'?db.from('student_profiles').select('birth_date,identity_number').eq('student_id',student.id).maybeSingle():Promise.resolve({data:null,error:null}),
   student?db.rpc('student_progress',{p_student:student.id}).then(checked):Promise.resolve([]),
   student?db.rpc('student_attendance_history',{p_student:student.id}).then(checked):Promise.resolve([]),
   student?db.from('student_grade_history').select('*,student_disciplines!inner(student_id,discipline)').eq('student_disciplines.student_id',student.id).order('recorded_at',{ascending:false}).order('id',{ascending:false}).limit(30).returns<{id:number;grade:string;degrees:number;effective_on:string|null;student_disciplines:{discipline:string}}[]>().then(checked):Promise.resolve([]),
+  student?db.rpc('student_grade_confirmation',{p_student:student.id}).then(checked):Promise.resolve([]),
  ]);
  if(profileResult.error)throw new Error('student_profile_unavailable');const profile=profileResult.data;
  const date=(d:string)=>new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
@@ -102,10 +106,10 @@ export async function Students(props:PageProps){
      </ActionForm></details>}
     </article>)}</div>
     {editable&&unused.length>0&&<details id="add-discipline" className="app-details"><summary><Plus size={16} aria-hidden/>{tr(locale,'Añadir otro deporte a este alumno','Add another discipline for this student','Adicionar outra modalidade a este aluno')}</summary><ActionForm locale={locale} action={studentDisciplineAction} label={tr(locale,'Añadir deporte','Add discipline','Adicionar modalidade')}><input type="hidden" name="locale" value={locale}/><input type="hidden" name="student_id" value={student.id}/><input type="hidden" name="revision" value="0"/><input type="hidden" name="active" value="true"/><BeltFields key={unused.join("|")} locale={locale} disciplines={unused}/><label>{tr(locale,'Fecha del nivel actual, si la conoces','Current level date, if known','Data do nível atual, se a souber')}<input name="since" type="date" min="1900-01-01"/></label></ActionForm></details>}
-    {grades.length>0&&<details className="app-details"><summary>{tr(locale,'Historial de niveles','Level history','Histórico de níveis')}</summary><ul className="grade-history">{grades.map(g=><li key={g.id}><strong>{g.student_disciplines.discipline}</strong><span>{beltName(g.grade,locale)||tr(locale,'Sin nivel asignado','Level unassigned','Nível por atribuir')} ({degreeText(g.degrees,locale)})</span><small>{g.effective_on?date(g.effective_on):tr(locale,'Fecha del nivel no indicada','Level date not provided','Data do nível não indicada')}</small></li>)}</ul><p className="field-hint">{tr(locale,'Últimos 30 cambios registrados.','Last 30 recorded changes.','Últimas 30 alterações registadas.')}</p></details>}
+    {grades.length>0&&<details className="app-details"><summary>{tr(locale,'Historial de niveles','Level history','Histórico de níveis')}</summary><ul className="grade-history">{grades.map(g=><li key={g.id}><strong>{g.student_disciplines.discipline}</strong><span>{beltName(g.grade,locale)||tr(locale,'Sin nivel asignado','Level unassigned','Nível por atribuir')} ({degreeText(g.degrees,locale)})</span><small>{g.effective_on?date(g.effective_on):tr(locale,'Fecha del nivel no indicada','Level date not provided','Data do nível não indicada')}</small><GradeAttestation locale={locale} id={g.id} date={g.effective_on} confirmation={confirmations.find(c=>c.history_id===g.id)} canConfirm={editable&&['owner','admin'].includes(member.role)}/></li>)}</ul><p className="field-hint">{tr(locale,'Últimos 30 cambios registrados.','Last 30 recorded changes.','Últimas 30 alterações registadas.')}</p></details>}
    </section>
    <section className="student-attendance"><details className="app-details"><summary>{tr(locale,'Últimas asistencias','Recent attendance','Últimas presenças')}</summary><ul className="checklist">{history.map(a=><li key={a.session_id}><span className={`status-pill ${a.present?'good':''}`}>{a.present?t.present:t.absent}</span><Link href={`${base}/classes/${a.session_id}`}>{a.title}<small>{new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short',timeZone:locations.find(l=>l.id===student.location_id)?.timezone||org.timezone}).format(new Date(a.starts_at))}</small></Link></li>)}</ul>{!history.length&&<p>{t.noData}</p>}<p className="field-hint">{tr(locale,'Últimos 30 registros. Los totales de progreso incluyen todo el historial.','Last 30 records. Progress totals include the complete history.','Últimos 30 registos. Os totais de progresso incluem todo o histórico.')}</p></details></section>
-   <StudentFaceEnrollment locale={locale} context={context} student={student}/><StudentBilling locale={locale} context={context} student={student}/><BiometricConsent locale={locale} context={context} student={student} birthDate={profile?.birth_date||null}/>
+   <StudentAccess locale={locale} context={context} student={student} href={profileHref(student.id)} page={Math.max(0,Math.min(10000,Math.floor(Number(query.history_page)||0)))}/><StudentFaceEnrollment locale={locale} context={context} student={student}/><StudentBilling locale={locale} context={context} student={student}/><BiometricConsent locale={locale} context={context} student={student} birthDate={profile?.birth_date||null}/>
   </>}
   {editable&&student&&editor}
   {student&&back}

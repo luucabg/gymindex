@@ -96,3 +96,15 @@ Controles de esquinas moderadas y superficies algo más redondeadas. La marca ut
 - No introducir testimonios, clientes, reconocimientos ni resultados comerciales sin evidencia.
 - No presentar una simulación como una función conectada.
 - No añadir movimiento continuo ni bloquear el desplazamiento del usuario.
+
+
+## Cuenta personal, 19/10/2026
+
+Impeccable mantiene la marca y los componentes existentes. Consulta real de Arc:
+`private profile timeline permissions sharing`; se revisó su referencia timeline.
+Consulta gratuita 21st: `student profile private sharing activity timeline`.
+Se adopta la secuencia cronológica con academia emisora y confirmación explícita.
+Se descartan estadísticas públicas, desplazamiento automático y nuevas librerías.
+Tres destinos móviles: Mi progreso, Compartir y Mi cuenta. Las acciones indican
+qué datos se comparten, con quién y durante cuánto tiempo. Las capturas de
+escritorio y móvil se guardan fuera de Git en .local/student-accounts.

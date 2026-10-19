@@ -34,4 +34,4 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/:locale/pay", "/:locale/login", "/:locale/register", "/:locale/forgot-password", "/:locale/set-password", "/:locale/auth/:path*", "/:locale/onboarding", "/:locale/invite", "/:locale/app/:path*", "/:locale/platform/:path*"] };
+export const config = { matcher: ["/:locale/pay", "/:locale/login", "/:locale/register", "/:locale/forgot-password", "/:locale/set-password", "/:locale/auth/:path*", "/:locale/onboarding", "/:locale/invite", "/:locale/student-invite", "/:locale/training/:path*", "/:locale/app/:path*", "/:locale/platform/:path*"] };

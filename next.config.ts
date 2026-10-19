@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   outputFileTracingIncludes: {'/api/consent-document':['./src/assets/fonts/*.ttf'],'/api/pdf-worker':['./node_modules/pdfjs-dist/build/pdf.worker.min.mjs']},
   // Auth URLs can carry one-time credentials, including an encoded invitation in next.
-  logging: { incomingRequests: { ignore: [/^\/(?:es|en|pt)\/(?:auth|invite|login|register|forgot-password|set-password)(?:\/|\?|$)/,/^\/api\/square\/oauth\//] } },
+  logging: { incomingRequests: { ignore: [/^\/(?:es|en|pt)\/(?:auth|invite|student-invite|login|register|forgot-password|set-password)(?:\/|\?|$)/,/^\/api\/square\/oauth\//] } },
   async headers() {
     return [{source:"/images/tatami-progress-:width(480|960)-v1.webp",headers:[
       {key:"Cache-Control",value:"public, max-age=31536000, immutable"},

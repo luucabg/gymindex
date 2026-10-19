@@ -4,7 +4,7 @@ import {mkdtemp,rm,readdir} from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {deliverMail,escapeHtml,invitationTemplate,mailConfig,recipientAllowed} from '../src/lib/mail/delivery.ts';
-import {billingTemplate,emailLayout} from '../src/lib/mail/template.ts';
+import {billingTemplate,emailLayout,studentInvitationTemplate} from '../src/lib/mail/template.ts';
 
 test('Retention notices distinguish the approaching trial end from the conservation period',()=>{
  const payload={academy:'Academia ficticia',trial_ends_at:'2026-10-20T12:00:00Z',delete_after:'2026-11-03T12:00:00Z',timezone:'Europe/Madrid',slug:'0123456789abcdef'};
@@ -78,4 +78,11 @@ test('Mail namespaces separate hosted projects even while both retain staging se
  assert.equal(mailConfig({...base,APP_ENV:'production',APP_URL:'https://staging.gymindex.app',MAIL_ALLOWED_RECIPIENTS:''}),null);
  assert.equal(recipientAllowed('notallowed@example.com',mailConfig({...base,APP_ENV:'production',APP_URL:'https://staging.gymindex.app'})!),false);
  for(const APP_URL of [undefined,'https://unknown.example','http://gymindex.app','https://gymindex.app.evil.test'])assert.equal(mailConfig({...base,APP_URL}),null);
+});
+
+test('Student invitations name the private scope, escape academy names and use all locales',()=>{
+ for(const locale of ['es','en','pt']){
+  const mail=studentInvitationTemplate(locale,'https://gymindex.app/'+locale+'/student-invite?token=synthetic','<script>Fake</script>','2026-12-01T12:00:00Z');
+  assert.ok(mail.html.includes('&lt;script&gt;Fake&lt;/script&gt;'));assert.ok(!mail.html.includes('<script>'));assert.ok(mail.html.includes('email-logo.png'));assert.ok(mail.text.includes('student-invite?token=synthetic'));assert.ok(mail.html.includes('lang="'+locale+'"'));
+ }
 });

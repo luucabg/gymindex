@@ -1,5 +1,43 @@
 # Auditoría UX/UI de gymindex
 
+## 19/10/2026. Cuenta personal de alumno
+
+Mapa de pantallas, tareas, roles y estados en STUDENT_ACCOUNTS.md. Alcance:
+invitación en ficha, alta y confirmación, Mi progreso, Compartir, Mi cuenta,
+selección entre gestión y alumno y consulta autorizada en la ficha receptora.
+No se ha auditado una red social ni un portal de pagos del alumno en este bloque.
+
+Decisiones de diseño: tres destinos móviles, sin menú administrativo duplicado;
+tarjetas separadas por academia; cinturones existentes; cronología con fecha y
+procedencia; confirmación de profesor diferenciada de una simple anotación.
+Compartir exige elegir receptor y confirmar datos y plazo de 30 días. Retirar
+permiso queda accesible junto a cada concesión. Se reutilizan ActionForm, Belt,
+idiomas y estados de carga. Referencias reales Arc/21st en DESIGN.md.
+
+Fallos comprobados y corregidos:
+- La precarga de enlaces desde Auth podía quedar abortada en WebKit al cambiar
+  de sesión. Desactivada para esas rutas y la navegación personal; no se ocultan
+  errores de JavaScript en las pruebas.
+- El foco de programa de WebKit hacía visible el salto al contenido en capturas
+  tras una acción. Se conserva con :focus-visible para navegación por teclado.
+- La paginación del historial compartido perdía sede y filtro de retorno.
+  SportsHistory recibe ahora la dirección de ficha que conserva ese contexto.
+- Dos expectativas antiguas de navegación no incluían el grupo Personal ni el
+  parámetro list ya existente. Se actualizaron, manteniendo las comprobaciones
+  de permisos y visibilidad real de cada módulo.
+
+Capturas reales de escritorio, iPhone WebKit y Pixel Chrome en
+.local/student-accounts. Revisadas progreso con dos academias, historial,
+permisos, cuenta ES/EN/PT y correo de invitación a 390 px. Sin solapamiento ni
+desbordamiento horizontal en las comprobaciones. Playwright CLI se utilizó
+además para abrir el portal, cambiar a Mi cuenta e inspeccionar la vista móvil.
+Los resultados finales de navegador y publicación se registran en HANDOFF_LATEST.
+
+Límites: emulación, sin teléfono físico ni lector de pantalla; email nuevo con
+proveedor local y confirmación Auth en Mailpit, sin atribuir entrega externa.
+Sin datos reales de alumnos. Menores, tutores y conservación histórica separada
+no están implementados.
+
 ## 19/10/2026. Recorrido de sedes adicionales
 
 Publicado sobre 8e9326d en ambos dominios. Catorce escenarios locales distintos

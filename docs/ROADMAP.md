@@ -1,5 +1,17 @@
 # Roadmap vigente
 
+## 19/10/2026. Área personal aprobada e implementada
+
+Implementada la primera fase privada para adultos: identidad única, múltiples
+academias, graduaciones con procedencia y profesor confirmado por el emisor,
+consulta temporal revocable, exportación y coexistencia con gestión. Reutiliza
+Supabase Auth y el historial de cada academia. Migración 74 y pruebas propias.
+Publicación en comprobación final, con evidencias en HANDOFF_LATEST.
+
+Quedan fuera de esta fase tutores/menores, perfiles públicos, mensajería,
+validación federativa y archivo personal independiente cuando el origen borra
+los datos. No cambia la conservación vigente de las academias.
+
 ## 19/10/2026. Sedes adicionales y trayectoria del alumno
 
 Implementado el acceso directo a la ampliación desde Sedes y personal, con

@@ -1,5 +1,68 @@
 # Entrega y reanudación
 
+## 19/10/2026. Cuenta única de alumno y varias academias
+
+Implementado; publicación y comprobación alojada en curso. Alcance y decisiones
+en STUDENT_ACCOUNTS.md. Datos ficticios exclusivamente, sin pagos ni Aimos.
+
+### Recorrido
+
+En Alumnos, la ficha de un adulto muestra Cuenta del alumno. El responsable
+comprueba el correo y envía la invitación. El enlace requiere correo verificado
+y aceptación explícita. El alumno reúne sus fichas sin crear equipos ni una
+suscripción de academia. Una persona que también administra equipos puede elegir
+qué área abrir. Mi progreso muestra niveles separados y procedencia histórica;
+Compartir concede 30 días a otra academia vinculada y permite retirar el acceso;
+Mi cuenta permite desvincular o cerrar el área personal.
+
+La confirmación del profesor es independiente de quien registró el cambio. Solo
+propietario/administrador del origen la confirma o retira, con evidencia auditada.
+La academia receptora no puede editar el historial de origen ni consultar pagos,
+DNI, contactos, notas, fotos o biometría mediante este permiso.
+
+### Verificación local
+
+- npm test: 78 aprobadas, incluidas plantilla nueva y rutas de retorno.
+- npm run test:db: 76 aprobadas. Tres escenarios extensos nuevos de identidad,
+  permisos, límites, repetición, proyección, exportación y caducidad/retirada.
+- node .local/release-audit/local-env.mjs build: compilación aprobada.
+- npm run typecheck y npm run lint: aprobados; repetidos tras el último ajuste.
+- node .local/release-audit/local-env.mjs script node_modules/@playwright/test/cli.js test --config playwright.student.config.ts: 12 aprobados en Chrome escritorio, WebKit iPhone
+  13 y Chrome Pixel 7, incluido historial paginado con vuelta al listado.
+- Regresiones de navigation.spec.ts y student-profile-ux.spec.ts con el mismo
+  servidor de compilación y los tres navegadores: 15 escenarios aprobados. La
+  ejecución completa aprobó 14; el restante pasó al bloquear service workers
+  solo en el archivo de pruebas que intercepta y repite el POST. Context7 y
+  documentación oficial Playwright confirman ese requisito de interceptación.
+  No cambia el service worker de la aplicación. Logs regression-final.log y
+  regression-retry.log en .local/student-accounts.
+- Correo de invitación procesado por el worker al proveedor local. Registro con
+  confirmación real de Supabase local en Mailpit. Captura de correo a 390 px.
+
+Los intentos anteriores detectaron un selector de prueba desactualizado, dos
+expectativas antiguas de navegación, precargas abortadas en WebKit y pérdida del
+contexto al paginar. Se corrigieron las causas y se repiten los casos afectados.
+No se han ignorado errores de página para aprobar las pruebas.
+
+### Datos y publicación
+
+Copias de esquema/datos/roles en .local/release-audit/migration74. Migración 74
+aplicada en staging y principal, sin cambios en 23 tablas comparadas dentro de
+cada transacción. Commit, CI, alias y comprobaciones alojadas pendientes.
+
+Arranque local: Supabase CLI con Docker; guardar su salida local de status en
+.local/supabase.env sin versionarla. El wrapper .local/release-audit/local-env.mjs
+usa exclusivamente ese Supabase y servidor 3001. Las pruebas reproducibles están
+en tests/db/student-accounts.test.ts y tests/integration/student-account.spec.ts;
+playwright.student.config.ts rechaza una base alojada. Configurar MAIL_PROVIDER
+local en desarrollo; producción usa el worker y Resend ya configurados.
+
+Límites: solo adultos, sin tutores ni homologación federativa; historial ligado
+a la conservación del origen y exportable, sin archivo personal permanente.
+No probado en teléfonos físicos ni lector de pantalla. La entrega externa de
+la nueva invitación no se afirma a partir del proveedor local. Las condiciones
+explican el recorrido y no sustituyen revisión jurídica profesional.
+
 ## 19/10/2026. Contratación de sedes adicionales y cuenta del alumno
 
 Publicado y comprobado en gymindex.app y staging.gymindex.app sobre

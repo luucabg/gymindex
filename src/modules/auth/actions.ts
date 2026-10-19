@@ -25,7 +25,7 @@ export async function authAction(_: FormState, form: FormData): Promise<FormStat
   const callback = `${appOrigin()}/${locale}/auth/confirm?next=${encodeURIComponent(next)}`;
   if (operation === "register" || operation === "recover" || operation === "resend") {
     const {error}=operation==='register'
-      ? await db.auth.signUp({ email, password, options: { emailRedirectTo: callback, data: { locale, terms_version:LEGAL_VERSION, terms_accepted:true } } })
+      ? await db.auth.signUp({ email, password, options: { emailRedirectTo: callback, data: { locale, student_access:/^\/(es|en|pt)\/(student-invite|training)(?:[/?]|$)/.test(next), terms_version:LEGAL_VERSION, terms_accepted:!/^\/(es|en|pt)\/(student-invite|training)(?:[/?]|$)/.test(next) } } })
       : operation==='recover'
         ? await db.auth.resetPasswordForEmail(email, { redirectTo: callback })
         : await db.auth.resend({ type: "signup", email, options: { emailRedirectTo: callback } });

@@ -57,9 +57,14 @@ export type Database = { public: { Tables: {
 "stock_orders": { Row: {"id": string;"organization_id": string;"location_id": string;"variant_id": string;"student_id": string | null;"quantity": number;"unit_price": number;"returned": number;"state": string;"expires_at": string;"created_at": string;"created_by": string}; Insert: never; Update: never; Relationships: [] };
 "stock_transactions": { Row: {"id": string;"organization_id": string;"location_id": string;"order_id": string;"kind": string;"amount": number;"method": string;"reason": string;"created_at": string;"actor_id": string}; Insert: never; Update: never; Relationships: [] };
 "stored_objects": { Row: {"id": string;"organization_id": string;"location_id": string | null;"session_id": string | null;"uploaded_by": string;"purpose": string;"staging_key": string;"final_key": string | null;"status": string;"expected_bytes": number;"bytes": number | null;"mime": string | null;"width": number | null;"height": number | null;"created_at": string;"expires_at": string;"cleanup_attempts": number;"cleanup_retry_at": string | null;"cleanup_lease": string | null;"cleanup_locked_until": string | null;"cleanup_error": string | null;"student_id": string | null}; Insert: never; Update: never; Relationships: [] };
+"student_account_invitations": { Row: {"id": string;"student_id": string;"email": string;"token_hash": string;"invited_by": string;"status": string;"accepted_by": string | null;"created_at": string;"expires_at": string}; Insert: never; Update: never; Relationships: [] };
+"student_account_links": { Row: {"student_id": string;"user_id": string;"linked_at": string}; Insert: never; Update: never; Relationships: [] };
+"student_accounts": { Row: {"user_id": string;"accepted_version": string;"accepted_locale": string;"accepted_at": string}; Insert: never; Update: never; Relationships: [] };
 "student_contracts": { Row: {"id": string;"organization_id": string;"location_id": string;"student_id": string;"plan_id": string;"payer_id": string;"amount": number;"currency": string;"status": string;"account_id": string;"stripe_customer_id": string | null;"stripe_subscription_id": string | null;"stripe_session_id": string | null;"created_at": string;"provider": string;"starts_on": string | null;"renews": boolean;"terms_version": string | null;"terms_text": string | null;"terms_accepted_at": string | null;"provider_status": string | null;"last_synced_at": string | null;"provider_period_end": string | null;"cancellation_received_at": string | null;"cancellation_effective_on": string | null;"cancellation_sync_pending": boolean;"discipline": string | null;"billing_kind": string}; Insert: never; Update: never; Relationships: [] };
 "student_disciplines": { Row: {"id": string;"organization_id": string;"location_id": string;"student_id": string;"discipline": string;"grade": string;"degrees": number;"grade_since": string | null;"active": boolean;"revision": number;"created_at": string;"updated_at": string;"grade_color": string | null}; Insert: never; Update: never; Relationships: [] };
+"student_grade_attestations": { Row: {"id": string;"history_id": number;"professor_name": string;"confirmed_by": string;"confirmed_at": string;"revoked_at": string | null;"revoked_by": string | null}; Insert: never; Update: never; Relationships: [] };
 "student_grade_history": { Row: {"id": number;"organization_id": string;"location_id": string;"discipline_id": string;"grade": string;"degrees": number;"effective_on": string | null;"recorded_at": string;"recorded_by": string | null;"grade_color": string | null}; Insert: never; Update: never; Relationships: [] };
+"student_history_shares": { Row: {"source_student": string;"target_student": string;"user_id": string;"granted_at": string;"expires_at": string}; Insert: never; Update: never; Relationships: [] };
 "student_import_rows": { Row: {"organization_id": string;"location_id": string;"source": string;"external_id": string;"student_id": string;"fingerprint": string;"batch_id": string;"created_at": string}; Insert: never; Update: never; Relationships: [] };
 "student_profiles": { Row: {"student_id": string;"organization_id": string;"location_id": string;"birth_date": string | null;"identity_number": string;"updated_at": string}; Insert: never; Update: never; Relationships: [] };
 "students": { Row: {"id": string;"organization_id": string;"location_id": string;"name": string;"discipline": string;"grade": string;"active": boolean;"created_at": string;"photo_id": string | null}; Insert: never; Update: never; Relationships: [] };
@@ -69,6 +74,7 @@ export type Database = { public: { Tables: {
 "academy_overview": { Args: {"p_org"?: string | null;"p_location"?: string | null}; Returns: {"active_students":number;"classes_total":number;"classes_today":number;"attendances_today":number;"month_received":number;"month_refunded":number;"overdue_students":number;"overdue_amount":number}[] };
 "accept_academy_terms": { Args: {"p_version"?: string | null;"p_locale"?: string | null}; Returns: undefined };
 "accept_invitation": { Args: {"p_token"?: string | null}; Returns: string };
+"accept_student_account": { Args: {"p_token"?: string | null;"p_version"?: string | null;"p_locale"?: string | null}; Returns: string };
 "acknowledge_billing_incident": { Args: {"p_id"?: string | null;"p_note"?: string | null}; Returns: undefined };
 "adjust_stock": { Args: {"p_id"?: string | null;"p_org"?: string | null;"p_location"?: string | null;"p_variant"?: string | null;"p_delta"?: number | null;"p_reason"?: string | null}; Returns: undefined };
 "advance_trial_retention": { Args: Record<string, never>; Returns: Json };
@@ -85,6 +91,7 @@ export type Database = { public: { Tables: {
 "apply_tuition_sync": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_contract"?: string | null;"p_account"?: string | null;"p_status"?: string | null;"p_end"?: string | null;"p_cancel"?: string | null}; Returns: undefined };
 "archive_plan": { Args: {"p_id"?: string | null}; Returns: undefined };
 "assign_square_location": { Args: {"p_location"?: string | null;"p_square_location"?: string | null}; Returns: undefined };
+"attest_student_grade": { Args: {"p_history"?: number | null;"p_professor"?: string | null;"p_revoke"?: boolean | null}; Returns: undefined };
 "belt_key": { Args: {"p_grade"?: string | null}; Returns: string };
 "billing_incident_page": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_kind"?: string | null;"p_status"?: string | null;"p_search"?: string | null;"p_age"?: string | null;"p_order"?: string | null;"p_page"?: number | null}; Returns: Json };
 "billing_worker_health": { Args: {"p_org"?: string | null}; Returns: Json };
@@ -114,6 +121,7 @@ export type Database = { public: { Tables: {
 "claim_square_checkout_v4": { Args: {"p_hash"?: string | null;"p_operation"?: string | null;"p_source"?: string | null}; Returns: Json };
 "claim_square_recovery": { Args: Record<string, never>; Returns: Json };
 "claim_square_refresh": { Args: {"p_entity"?: string | null;"p_revision"?: number | null}; Returns: string };
+"close_student_account": { Args: Record<string, never>; Returns: undefined };
 "communicate_cancellation": { Args: {"p_contract"?: string | null;"p_id"?: string | null;"p_kind"?: string | null;"p_effective"?: string | null;"p_reason"?: string | null}; Returns: Database['public']['Tables']["contract_notices"]['Row'] };
 "complete_billing_operation": { Args: {"p_id"?: string | null;"p_external"?: string | null;"p_url"?: string | null}; Returns: undefined };
 "complete_file": { Args: {"p_id"?: string | null;"p_actor"?: string | null;"p_key"?: string | null;"p_bytes"?: number | null;"p_width"?: number | null;"p_height"?: number | null;"p_mime"?: string | null}; Returns: undefined };
@@ -131,6 +139,7 @@ export type Database = { public: { Tables: {
 "create_service_due": { Args: {"p_id"?: string | null;"p_contract"?: string | null;"p_start"?: string | null;"p_end"?: string | null;"p_due"?: string | null}; Returns: string };
 "create_student_contract": { Args: {"p_id"?: string | null;"p_plan"?: string | null;"p_student"?: string | null;"p_payer_name"?: string | null;"p_payer_email"?: string | null;"p_start"?: string | null;"p_terms"?: string | null;"p_provider"?: string | null}; Returns: string };
 "create_variant": { Args: {"p_org"?: string | null;"p_id"?: string | null;"p_name"?: string | null;"p_variant"?: string | null;"p_sku"?: string | null;"p_price"?: number | null}; Returns: string };
+"disconnect_student_account": { Args: {"p_student"?: string | null}; Returns: undefined };
 "email_job_context": { Args: {"p_id"?: string | null;"p_attempt"?: number | null}; Returns: {"valid":boolean;"locale":string}[] };
 "email_job_context_before_trials": { Args: {"p_id"?: string | null;"p_attempt"?: number | null}; Returns: {"valid":boolean;"locale":string}[] };
 "expire_saas_change": { Args: {"p_id"?: string | null;"p_invoice"?: string | null}; Returns: undefined };
@@ -167,6 +176,7 @@ export type Database = { public: { Tables: {
 "invitation_delivery": { Args: {"p_org"?: string | null}; Returns: {"invitation_id":string;"delivery":string;"sent_at":string}[] };
 "invitation_email_job_context": { Args: {"p_id"?: string | null;"p_attempt"?: number | null}; Returns: {"valid":boolean;"locale":string}[] };
 "invite_member": { Args: {"p_org"?: string | null;"p_email"?: string | null;"p_role"?: string | null;"p_locations"?: string[] | null}; Returns: string };
+"invite_student_account": { Args: {"p_student"?: string | null;"p_email"?: string | null;"p_locale"?: string | null}; Returns: string };
 "is_bjj": { Args: {"p_discipline"?: string | null}; Returns: boolean };
 "issue_payer_link": { Args: {"p_contract"?: string | null;"p_hash"?: string | null}; Returns: string };
 "mark_square_revoked": { Args: {"p_event"?: string | null;"p_attempt"?: number | null}; Returns: undefined };
@@ -228,6 +238,7 @@ export type Database = { public: { Tables: {
 "revoke_invitation": { Args: {"p_id"?: string | null}; Returns: undefined };
 "revoke_membership": { Args: {"p_org"?: string | null;"p_user"?: string | null}; Returns: undefined };
 "revoke_payer_links": { Args: {"p_contract"?: string | null}; Returns: undefined };
+"revoke_student_invitation": { Args: {"p_id"?: string | null}; Returns: undefined };
 "save_billing_entity": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_id"?: string | null;"p_name"?: string | null;"p_country"?: string | null}; Returns: string };
 "save_class_schedule": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_id"?: string | null;"p_title"?: string | null;"p_discipline"?: string | null;"p_weekdays"?: number[] | null;"p_start"?: string | null;"p_duration"?: number | null;"p_reminder"?: number | null;"p_active"?: boolean | null}; Returns: string };
 "save_location": { Args: {"p_org"?: string | null;"p_id"?: string | null;"p_name"?: string | null;"p_timezone"?: string | null}; Returns: string };
@@ -241,6 +252,7 @@ export type Database = { public: { Tables: {
 "set_payment_grace": { Args: {"p_location"?: string | null;"p_days"?: number | null}; Returns: undefined };
 "set_recognition_permission": { Args: {"p_student"?: string | null;"p_state"?: string | null;"p_evidence"?: string | null}; Returns: undefined };
 "set_tuition_preference": { Args: {"p_entity"?: string | null;"p_provider"?: string | null}; Returns: undefined };
+"share_student_history": { Args: {"p_source"?: string | null;"p_target"?: string | null;"p_revoke"?: boolean | null}; Returns: undefined };
 "sign_biometric_consent": { Args: {"p_id"?: string | null;"p_student"?: string | null;"p_policy"?: string | null;"p_signer"?: string | null;"p_role"?: string | null;"p_identity"?: string | null;"p_witness"?: string | null;"p_signature"?: string | null;"p_explicit"?: boolean | null;"p_checked"?: boolean | null}; Returns: string };
 "square_checkout_attention": { Args: Record<string, never>; Returns: number };
 "square_connection_context": { Args: {"p_entity"?: string | null}; Returns: Json };
@@ -250,9 +262,14 @@ export type Database = { public: { Tables: {
 "stock_order_balances": { Args: {"p_org"?: string | null;"p_location"?: string | null}; Returns: {"id":string;"location_id":string;"variant_id":string;"quantity":number;"unit_price":number;"state":string;"returned":number;"paid":number;"expires_at":string}[] };
 "stock_payment": { Args: {"p_id"?: string | null;"p_order"?: string | null;"p_kind"?: string | null;"p_amount"?: number | null;"p_method"?: string | null;"p_reason"?: string | null}; Returns: undefined };
 "student_access_status": { Args: {"p_org"?: string | null;"p_students"?: string[] | null;"p_at"?: string | null;"p_discipline"?: string | null}; Returns: {"student_id":string;"decision":string;"reason":string;"valid_until":string;"cancellation_on":string}[] };
+"student_account_home": { Args: Record<string, never>; Returns: Json };
+"student_account_status": { Args: {"p_student"?: string | null}; Returns: Json };
 "student_attendance_history": { Args: {"p_student"?: string | null}; Returns: {"session_id":string;"title":string;"starts_at":string;"present":boolean}[] };
 "student_financial_position": { Args: {"p_student"?: string | null;"p_at"?: string | null}; Returns: Json };
+"student_grade_confirmation": { Args: {"p_student"?: string | null}; Returns: {"history_id":number;"professor":string;"confirmed_at":string}[] };
+"student_invitation_preview": { Args: {"p_token"?: string | null}; Returns: {"student_name":string;"academy_name":string;"location_name":string}[] };
 "student_progress": { Args: {"p_student"?: string | null}; Returns: {"id":string;"discipline":string;"grade":string;"degrees":number;"grade_since":string;"active":boolean;"revision":number;"classes":number;"minutes":number;"grade_classes":number;"grade_minutes":number}[] };
+"student_sports_history": { Args: {"p_target"?: string | null;"p_page"?: number | null}; Returns: Json };
 "submit_saas_change": { Args: {"p_id"?: string | null}; Returns: Database['public']['Tables']["saas_changes"]['Row'] };
 "team_directory": { Args: {"p_org"?: string | null}; Returns: {"user_id":string;"email":string;"role":string;"status":string}[] };
 "transfer_stock": { Args: {"p_id"?: string | null;"p_org"?: string | null;"p_from"?: string | null;"p_to"?: string | null;"p_variant"?: string | null;"p_quantity"?: number | null}; Returns: undefined };
