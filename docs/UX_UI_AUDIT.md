@@ -12,6 +12,12 @@ plataforma con MFA y consentimiento PDF. Solo datos sintéticos.
 
 Hallazgos corregidos:
 
+- En producción se reprodujo una descarga anticipada al abrir Cobros: el enlace
+  de CSV usaba navegación de Next.js y precargaba `/api/reports` sin pulsarlo.
+  Se usa ahora un enlace nativo, como el resto de descargas. La regresión falla
+  antes del cambio; se comprueban cero peticiones anticipadas y una descarga
+  correcta al pulsar. No se alteran datos ni reglas de cobro.
+
 - Los avisos enviados después del fin de prueba usaban tiempo futuro. Distinguen
   ahora la prueba próxima a terminar del período de conservación y toman el número
   de días de las fechas almacenadas, sin convertir cuentas antiguas a 30 días.
@@ -64,7 +70,10 @@ equivale a pagos externos ni a reconocimiento biométrico real.
 
 Limitaciones: teléfonos físicos, cámaras físicas, lector de pantalla y clientes
 de correo nativos. Las capturas HTML de correo no demuestran su representación
-exacta en Outlook o Gmail. Pagos externos conservan su evidencia anterior; no se
+exacta en Outlook o Gmail. Se observó distinto grosor tipográfico entre
+WebKit Windows y Chrome; la emulación no demuestra el resultado de Safari en un
+iPhone físico. Las capturas de diálogo se repitieron al terminar la transición,
+para no confundir su opacidad durante la animación con un solapamiento estable. Pagos externos conservan su evidencia anterior; no se
 han repetido cargos. La biometría sigue desactivada. La auditoría no certifica
 cumplimiento jurídico. Estado de publicación definitivo en HANDOFF_LATEST.md.
 

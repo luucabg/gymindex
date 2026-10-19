@@ -16,6 +16,16 @@ guardan versión, idioma, fecha y ámbito, sin depender de metadatos modificable
 
 Comandos y resultados antes de publicar:
 
+La revisión alojada detectó una precarga incorrecta de CSV en Cobros. Dos
+recorridos Android quedaron esperando `/api/reports`; la captura mostraba la
+página cargada. Se reprodujo en el servidor compilado local y se corrigió el
+enlace, sin relajar la prueba. Detalles en UX_UI_AUDIT.md.
+El bloque de exportación pasa en Chrome y WebKit tras aislar la inyección de
+fallos del Service Worker, como en la otra suite de red. La descarga conserva
+el contenido, la sede y la página actual. Registro del fallo previo y resultado
+en export-prefetch-before.log y export-prefetch-final.log.
+
+
 | Comando o prueba | Resultado |
 | --- | --- |
 | `npm test` | 77 aprobadas |
