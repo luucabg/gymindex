@@ -19,8 +19,8 @@ test('modules lead to real pages, preserve detail selection and stay consistent 
  await login(page,actor);
  const nav=await navigation(page);
  await expect(nav.getByRole('heading')).toHaveText(['Academia','Gestión','Equipo','Personal']);
- await expect(nav.getByRole('link')).toHaveText(['Resumen','Alumnos','Clases y asistencias','Cuotas y cobros','Material y ventas','Informes','Sedes y personal','Configuración','Mi progreso como alumno']);
- for(const [label,path] of [['Alumnos','students'],['Clases y asistencias','classes'],['Cuotas y cobros','payments'],['Material y ventas','inventory'],['Informes','reports'],['Sedes y personal','team'],['Configuración','settings'],['Resumen','']]){
+ await expect(nav.getByRole('link')).toHaveText(['Resumen','Alumnos','Clases y asistencias','Fotos de clase','Cuotas y cobros','Material y ventas','Informes','Sedes y personal','Configuración','Mi progreso como alumno']);
+ for(const [label,path] of [['Alumnos','students'],['Clases y asistencias','classes'],['Fotos de clase','photos'],['Cuotas y cobros','payments'],['Material y ventas','inventory'],['Informes','reports'],['Sedes y personal','team'],['Configuración','settings'],['Resumen','']]){
   await (await navigation(page)).getByRole('link',{name:label,exact:true}).click();
   await expect(page).toHaveURL(`${baseURL}${actor.base}${path?`/${path}`:''}`);
   await expect(page.locator('main h1')).toBeVisible();
@@ -41,8 +41,8 @@ test('modules lead to real pages, preserve detail selection and stay consistent 
  await (await navigation(page)).getByRole('link',{name:'Resumen',exact:true}).click();
  await expect(page).toHaveURL(`${baseURL}${actor.base}`);
  for(const [locale,groups,labels] of [
-  ['en',['Academy','Management','Team','Personal'],['Overview','Students','Classes and attendance','Fees and payments','Equipment and sales','Reports','Locations and staff','Settings','My progress as a student']],
-  ['pt',['Academia','Gestão','Equipa','Pessoal'],['Resumo','Alunos','Aulas e presenças','Quotas e pagamentos','Material e vendas','Relatórios','Locais e colaboradores','Definições','O meu progresso como aluno']],
+  ['en',['Academy','Management','Team','Personal'],['Overview','Students','Classes and attendance','Class photos','Fees and payments','Equipment and sales','Reports','Locations and staff','Settings','My progress as a student']],
+  ['pt',['Academia','Gestão','Equipa','Pessoal'],['Resumo','Alunos','Aulas e presenças','Fotografias de aula','Quotas e pagamentos','Material e vendas','Relatórios','Locais e colaboradores','Definições','O meu progresso como aluno']],
  ] as const){
   const language=page.locator('.app-topbar').getByRole('link',{name:locale.toUpperCase(),exact:true});
   await expect(language).toHaveAttribute('href',`/${locale}/app/o/${actor.org.slug}`);
@@ -111,7 +111,7 @@ test('instructor and manager menus match server permissions without empty module
   const nav=await navigation(page);
   await expect(nav.getByRole('heading')).toHaveText(role==='instructor'?['Academia','Equipo','Personal']:['Academia','Gestión','Equipo','Personal']);
   await expect(nav.getByRole('link',{name:'Sedes y personal',exact:true})).toHaveCount(0);
-  if(role==='instructor')await expect(nav.getByRole('link')).toHaveText(['Resumen','Alumnos','Clases y asistencias','Configuración','Mi progreso como alumno']);
+  if(role==='instructor')await expect(nav.getByRole('link')).toHaveText(['Resumen','Alumnos','Clases y asistencias','Fotos de clase','Configuración','Mi progreso como alumno']);
   else await expect(nav.getByRole('link',{name:'Cuotas y cobros',exact:true})).toBeVisible();
   for(const path of role==='instructor'?['payments','inventory','reports','team']:['team']){
    await page.goto(`${actor.base}/${path}`);

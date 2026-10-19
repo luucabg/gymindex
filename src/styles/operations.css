@@ -1,0 +1,53 @@
+/* Operational surfaces share the existing gymindex controls and type scale. */
+.operation-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 32px}
+.operation-empty{padding:40px 24px;border:1px dashed var(--line);border-radius:14px;background:white;max-width:760px;margin:24px 0}
+.operation-empty>svg{color:var(--blue);margin-bottom:16px}
+.operation-empty h2,.operation-empty h3{font-size:21px;margin:0 0 10px;letter-spacing:-.025em}
+.operation-empty p{color:var(--muted);max-width:60ch;line-height:1.65;margin:0 0 20px}
+.operation-empty p:last-child{margin-bottom:0}
+.operation-table{border:1px solid var(--line);border-radius:12px;background:white;margin-top:18px}
+.operation-table td,.operation-table th{vertical-align:top}
+.operation-table td strong{font-weight:650}.operation-table td small{display:block;line-height:1.65}
+.operation-table .button{font-size:12px;min-height:44px;padding:0 14px;white-space:nowrap}
+.optional-fields{border-top:1px solid var(--line);padding-top:14px}
+.optional-fields summary{cursor:pointer;min-height:44px;padding:8px 0;font-size:14px}
+.optional-fields[open] label{margin-top:12px}
+.optional-fields small{font-weight:400;color:var(--muted);line-height:1.5}
+.task-dialog .app-form{margin:0}.task-dialog .task-close{margin-top:16px;width:100%}
+.task-dialog{max-height:90dvh}.task-dialog[open]{animation:operation-enter .16s ease-out}
+.sale-totals{display:flex;flex-wrap:wrap;gap:24px;margin:24px 0}.sale-totals dt{font-size:13px;color:var(--muted)}.sale-totals dd{margin:4px 0 0;font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.operation-create{max-width:700px}.operation-create>.back-link{display:inline-flex;padding:12px 0;margin:6px 0 14px}
+.photo-availability{padding:14px 18px;border-radius:9px;background:var(--blue-soft);color:var(--ink);font-size:14px;line-height:1.65;margin-bottom:24px;max-width:850px}
+.photo-class-list{padding:0;list-style:none;display:grid;gap:14px;margin:24px 0}
+.photo-class-list>li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:18px;align-items:center;background:white;border:1px solid var(--line);border-radius:12px;padding:24px}
+.photo-class-icon{display:grid;place-items:center;width:44px;height:44px;background:var(--blue-soft);color:var(--blue);border-radius:10px}
+.photo-class-list h2{font-size:18px;line-height:1.5;margin:0 0 4px;overflow-wrap:anywhere}
+.photo-class-list p{font-size:13px;color:var(--muted);margin:3px 0;line-height:1.6}.photo-class-list .status-pill{margin-top:8px}
+.photo-class-context{margin:24px 0}.photo-class-context h2{font-size:24px}.photo-class-context p{color:var(--muted);line-height:1.6;margin:8px 0 18px}
+.photo-consent-link{margin-top:32px}.photo-consent-link a{display:inline-flex;align-items:center;min-height:44px}
+.operation-actions .button,.photo-class-list .button{transition:background .15s,border-color .15s}
+@keyframes operation-enter{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:720px){
+ .app-sidebar .mobile-app-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .app-main .app-page-heading:has(.task-dialog){flex-wrap:wrap}
+ .app-main .app-page-heading>.button{min-height:48px;font-size:14px;padding:0 16px}
+ .app-tab-links{flex-wrap:wrap;gap:6px}.app-tab-links>a{font-size:13px;min-height:44px}
+ .billing-tabs{display:grid;grid-template-columns:1fr 1fr}.billing-tabs>a{justify-content:center;text-align:center}
+ .operation-actions{display:grid;grid-template-columns:1fr;gap:10px}.operation-actions>.button{width:100%}
+ .operation-table{border:0;background:transparent;overflow:visible}
+ .operation-table table,.operation-table tbody{display:block;width:100%}
+ .operation-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .operation-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;background:white;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:12px}
+ .operation-table td{display:block;border:0;padding:0;overflow-wrap:anywhere;min-width:0;font-size:14px}
+ .operation-table td:first-child{grid-column:1/-1;font-size:16px;font-weight:600}
+ .operation-table td:has(.button){grid-column:1/-1}.operation-table td .button{width:100%}
+ .operation-table td[data-label]:before{content:attr(data-label);display:block;font-size:12px;font-weight:400;color:var(--muted);margin-bottom:4px}
+ .operation-table td:first-child:before{display:none}
+ .photo-class-list>li{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:18px}
+ .photo-class-icon{width:36px;height:36px}.photo-class-list>li>.button{grid-column:1/-1;width:100%;min-height:48px}
+ .photo-search{display:grid;grid-template-columns:1fr}.photo-search label{min-width:0}
+ .task-dialog{width:calc(100% - 20px);max-height:calc(100dvh - 28px);border-radius:16px}
+ .task-dialog header{padding:20px}.task-dialog .student-create-content{padding:20px;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+ .operation-empty{padding:28px 20px}.operation-empty h2,.operation-empty h3{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){.task-dialog[open]{animation:none}.operation-actions .button,.photo-class-list .button{transition:none}}

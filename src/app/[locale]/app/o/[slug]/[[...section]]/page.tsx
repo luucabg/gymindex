@@ -5,6 +5,7 @@ import { Overview,Students,Classes,Settings,Team } from "@/components/private/ac
 import { BillingPage } from "@/components/private/billing-page";
 import {InventoryPage} from "@/components/private/inventory-page";
 import {RecognitionPage} from "@/components/private/recognition-page";
+import {ClassPhotosPage} from "@/components/private/class-photos-page";
 import {ReportsPage} from "@/components/private/reports-page";
 import {ConsentDocumentPage} from "@/components/private/biometric-consent";
 import {uuid} from "@/lib/auth/api";
@@ -18,7 +19,7 @@ export default async function Page({params,searchParams}:{params:Promise<{locale
  if(key==="consents"&&!id)notFound();
  if(query.location&&(!uuid(query.location)||!context.locations.some(l=>l.id===query.location)))notFound();
  const props={locale,context,query,id};
- const pages={overview:Overview,students:Students,classes:Classes,settings:Settings,team:Team,payments:BillingPage,inventory:InventoryPage,recognition:RecognitionPage,reports:ReportsPage,consents:ConsentDocumentPage};
+ const pages={overview:Overview,students:Students,classes:Classes,photos:ClassPhotosPage,settings:Settings,team:Team,payments:BillingPage,inventory:InventoryPage,recognition:RecognitionPage,reports:ReportsPage,consents:ConsentDocumentPage};
  if(!Object.hasOwn(pages,key))notFound();
  const Page=pages[key as keyof typeof pages];
  return <Page {...props}/>;

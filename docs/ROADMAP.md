@@ -1,5 +1,16 @@
 # Roadmap vigente
 
+## 19/10/2026. Operación diaria simplificada
+
+Implementados recorridos por tarea para cobros y material, SKU opcional y alta
+atómica de existencias. Acceso Fotos de clase añadido a escritorio y móvil.
+Migración 76 aplicada y verificada sin modificar registros previos. Pruebas
+funcionales con datos ficticios y revisión visual completadas. Ver entrega
+vigente en HANDOFF_LATEST para publicación y límites de integración.
+El reconocimiento facial real continúa pendiente de configuración y validación
+del proveedor. No se habilita por mejorar su acceso en la interfaz.
+
+
 ## 19/10/2026. Conservación personal solicitada
 
 Implementada la copia independiente de cinturones y ascensos. Migración 75 en

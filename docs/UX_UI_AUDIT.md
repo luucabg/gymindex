@@ -1,5 +1,51 @@
 # Auditoría UX/UI de gymindex
 
+## 19/10/2026. Cobros, material y fotos de clase
+
+Cobertura real: propietario, instructor y navegación de responsable; vistas
+de una y varias sedes; ES/EN/PT; alta, error, espera, éxito y retorno. No se
+realizó una auditoría completa de módulos ajenos al encargo.
+
+Hallazgos comprobados y correcciones:
+- P1. El alta de producto estaba oculta en un desplegable y el vacío pedía
+  añadir sin acción visible. Botón Añadir producto y diálogo breve con foco.
+- P1. SKU obligatorio sin necesidad operativa. Campo opcional, con UUID como
+  identidad interna y conservación de los códigos existentes.
+- P1. Cobros mezclaba tareas y configuración. Vistas separadas y creación de
+  cuota contextual. Se conserva el aviso de que registrar no realiza cargos.
+- P1. La selección de varias sedes necesitaba un paso explícito antes de cargar
+  alumnos. Consulta válida sin sede, sin elegir silenciosamente la primera.
+- P2. La foto exigía buscar la clase dentro de otra sección. Acceso Fotos bajo
+  Clases y acceso móvil permanente, con listas y carga real reutilizada.
+- P2. Ayudas dentro de etiquetas alteraban el nombre accesible. Ayudas SKU y
+  ajuste de unidades separadas y enlazadas con aria-describedby.
+
+Decisiones de diseño: Impeccable, modo operativo, conserva marca y controles.
+Consulta real a Arc: dashboard empty state primary action product inventory,
+seguida de empty-state. Consulta gratuita a 21st.dev: dashboard inventory empty
+state action, tres resultados. Se inspeccionó Activity Empty State. Adoptada
+la orientación a la siguiente acción; rechazadas animaciones decorativas,
+instalaciones y tarjetas técnicas de actividad. No se añadieron dependencias.
+La revisión visual previa al detector consta en assessment-a.txt. Detector
+de cuatro componentes sin hallazgos. Revisión realizada por un único agente,
+sin evaluación independiente ni estudio con usuarios.
+
+Capturas: before-inventory, before-payments, product-form, products, received,
+prices, photos-list, photo-saved y dialog-validation bajo .local/operations-ux.
+Revisadas vistas de escritorio y móvil; sin desbordamiento observado. Menús,
+Escape, foco, borrador, validación, controles por rol y movimiento reducido
+probados. La captura de página completa muestra la barra fija a la altura del
+viewport; no significa que el contenido quede permanentemente inaccesible.
+
+Pruebas locales: alta sin SKU, stock inicial, reintento, aislamiento, reserva,
+cobro registrado, entrega, devolución, traslado y concurrencia; cuota, pago,
+tarifa e incidencias; foto sintética persistida y acceso a lista. Los primeros
+fallos de automatización fueron selectores exactos que incluían ayuda/opciones
+y el rechazo automático del aviso de borrador. Se ajustaron pruebas y etiquetas,
+sin eliminar comprobaciones ni debilitar permisos. Producción se registra en
+la entrega vigente después de verificar el despliegue.
+
+
 ## 19/10/2026. Copia personal del historial
 
 Cobertura: invitación con conservación, activación para vinculaciones anteriores,

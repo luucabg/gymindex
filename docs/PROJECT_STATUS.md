@@ -1,5 +1,32 @@
 # Estado vigente de gymindex
 
+## 19/10/2026. Cobros, material y acceso a fotos
+
+Cobros se organiza en Cuotas, Pagos recibidos, Tarifas y Revisar. Crear cuota
+es una página con selección explícita de sede. Los pagos manuales se registran
+desde la cuota y muestran el pendiente. Opciones de cobro conserva las conexiones
+existentes. No se cambian reglas de dinero ni se habilitan proveedores.
+
+Material incluye Añadir producto visible, SKU y variante opcionales y unidades
+iniciales guardadas junto al producto. Reservar abre la venta resultante.
+Actualizar unidades y mover entre sedes son acciones visibles con diálogos
+breves que conservan el borrador. Tablas adaptadas a tarjetas en móvil.
+
+Fotos de clase tiene ruta y accesos lateral y móvil. Muestra clases pendientes,
+permite buscar otra clase y abrir cámara, galería, archivos privados y lista.
+Reutiliza la carga, compresión, permisos y conservación de 72 horas existentes.
+El reconocimiento automático sigue desactivado y la pantalla lo explica.
+
+Migración 76 en staging y principal. Copias de esquema, datos y roles; comparación
+transaccional de 34 tablas sin alteración de sus registros. RPC alojado probado
+en ambos entornos con productos ficticios sin SKU y reintentos sin duplicados.
+78 pruebas unitarias y 79 de base de datos aprobadas. Quince escenarios de
+navegador comprobados en Chrome escritorio, WebKit iPhone y Chrome Android,
+con correcciones y reejecuciones de selectores y confirmación de borradores.
+Compilación, tipos y lint aprobados. Publicación y revisión alojada pendientes
+de completar en este punto; no confundir estas pruebas con cobros externos.
+
+
 ## 19/10/2026. Historial personal independiente de la academia
 
 El alumno puede conservar sus cinturones y ascensos aunque se desvincule o se

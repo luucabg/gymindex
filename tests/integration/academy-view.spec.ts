@@ -40,7 +40,7 @@ test('academy selector closes, scopes actual data and follows navigation, langua
  await summary.click();await switcher.getByRole('link',{name:'Academia Mislata',exact:true}).click();
  await expect(page).toHaveURL(new RegExp(`/students\\?location=${a.second}`));await expect(page.locator('.app-table')).toContainText('Alumno Mislata');
  await page.goBack();await expect(page.locator('main h1')).toHaveText('Alumno Cork');await expect(summary).toContainText('Academia Cork');
- await (await nav(page,'Cuotas y cobros')).click();await expect(page.locator('main h1')).toHaveText('Cobros');
+ await (await nav(page,'Cuotas y cobros')).click();await expect(page.locator('main h1')).toHaveText('Cuotas y cobros');
  await expect(page.locator('.app-table').first()).toContainText('Alumno Cork');await expect(page.locator('.app-table').first()).not.toContainText('Alumno Mislata');
  for(const locale of ['en','pt','es']){
   await page.locator('.app-topbar').getByRole('link',{name:locale.toUpperCase(),exact:true}).click();
