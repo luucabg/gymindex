@@ -1,0 +1,89 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CreateTaggedPilotCollections",
+      "Effect": "Allow",
+      "Action": "rekognition:CreateCollection",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-central-1",
+          "aws:RequestTag/Project": "gymindex",
+          "aws:RequestTag/Environment": "staging"
+        },
+        "ForAllValues:StringEquals": {
+          "aws:TagKeys": [
+            "Project",
+            "Environment"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "TagOnlyStagingCollections",
+      "Effect": "Allow",
+      "Action": "rekognition:TagResource",
+      "Resource": "arn:aws:rekognition:eu-central-1:__AWS_ACCOUNT_ID__:collection/gymindex-staging-*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-central-1",
+          "aws:RequestTag/Project": "gymindex",
+          "aws:RequestTag/Environment": "staging"
+        },
+        "ForAllValues:StringEquals": {
+          "aws:TagKeys": [
+            "Project",
+            "Environment"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "UseOnlyStagingCollections",
+      "Effect": "Allow",
+      "Action": [
+        "rekognition:IndexFaces",
+        "rekognition:SearchFacesByImage",
+        "rekognition:ListFaces",
+        "rekognition:DeleteFaces"
+      ],
+      "Resource": "arn:aws:rekognition:eu-central-1:__AWS_ACCOUNT_ID__:collection/gymindex-staging-*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-central-1",
+          "aws:ResourceTag/Project": "gymindex",
+          "aws:ResourceTag/Environment": "staging"
+        }
+      }
+    },
+    {
+      "Sid": "DetectFacesInFrankfurt",
+      "Effect": "Allow",
+      "Action": "rekognition:DetectFaces",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-central-1"
+        }
+      }
+    },
+    {
+      "Sid": "VerifyAccountIdentity",
+      "Effect": "Allow",
+      "Action": "sts:GetCallerIdentity",
+      "Resource": "*"
+    },
+    {
+      "Sid": "DescribeStagingIncludingMissingCollections",
+      "Effect": "Allow",
+      "Action": "rekognition:DescribeCollection",
+      "Resource": "arn:aws:rekognition:eu-central-1:__AWS_ACCOUNT_ID__:collection/gymindex-staging-*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-central-1"
+        }
+      }
+    }
+  ]
+}

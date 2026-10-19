@@ -24,6 +24,44 @@ test('enrollment verifies context, converts WebP to JPEG and rejects a group por
  await assert.rejects(provider.enroll(await photo(),collection,randomUUID(),async()=>{}),/single_face_required/);assert.equal(commands.filter(n=>n==='IndexFacesCommand').length,1);
  await assert.rejects(rekognition(config,sdk(async()=>({})),identity('000000000000')).verify(),/invalid_provider_context/);
 });
+test('new collections carry the required environment tags and concurrent creation is verified',async()=>{
+ for(const namespace of ['gymindex-local','gymindex-staging'])for(const concurrent of [false,true]){
+  const cfg={...config,namespace},id=namespace+'-'+randomUUID();let described=0,created=0,indexed=0;
+  const provider=rekognition(cfg,sdk(async c=>{
+   if(c.constructor.name==='DescribeCollectionCommand'){
+    if(++described===1)throw Object.assign(Error('missing'),{name:'ResourceNotFoundException'});
+    return{CollectionARN:`arn:aws:rekognition:${cfg.region}:${cfg.accountId}:collection/${id}`};
+   }
+   if(c.constructor.name==='CreateCollectionCommand'){
+    created++;assert.deepEqual(c.input,{CollectionId:id,Tags:{Project:'gymindex',Environment:namespace==='gymindex-staging'?'staging':'local'}});
+    if(concurrent)throw Object.assign(Error('created concurrently'),{name:'ResourceAlreadyExistsException'});
+    return{};
+   }
+   if(c.constructor.name==='DetectFacesCommand')return{FaceDetails:[{}]};
+   indexed++;return{FaceRecords:[{Face:{FaceId:face}}]};
+  }),identity());
+  await provider.enroll(await photo(),id,randomUUID(),async()=>{});
+  assert.equal(created,1);assert.equal(described,2);assert.equal(indexed,1);
+ }
+});
+
+test('collection creation failures and a mismatched ARN never send an image',async()=>{
+ for(const failure of ['AccessDeniedException','wrong-account']){
+  let described=0;const commands:string[]=[];
+  const provider=rekognition(config,sdk(async c=>{
+   commands.push(c.constructor.name);
+   if(c.constructor.name==='DescribeCollectionCommand'){
+    if(++described===1)throw Object.assign(Error('missing'),{name:'ResourceNotFoundException'});
+    return{CollectionARN:`arn:aws:rekognition:${config.region}:000000000000:collection/${collection}`};
+   }
+   if(failure==='AccessDeniedException')throw Object.assign(Error('access denied'),{name:failure});
+   throw Object.assign(Error('created concurrently'),{name:'ResourceAlreadyExistsException'});
+  }),identity());
+  await assert.rejects(provider.enroll(await photo(),collection,randomUUID(),async()=>{}),failure==='wrong-account'?/invalid_provider_context/:/access denied/);
+  assert.ok(commands.every(c=>c==='DescribeCollectionCommand'||c==='CreateCollectionCommand'));
+ }
+});
+
 test('each detected face is searched, unknowns remain unknown and duplicate suggestions are all cleared',async()=>{
  let search=0,authorizations=0;
  const provider=rekognition(config,sdk(async c=>{if(c.constructor.name==='DetectFacesCommand')return{FaceDetails:[0,.3,.6].map(Left=>({BoundingBox:{Left,Top:.1,Width:.2,Height:.3}}))};search++;return{FaceMatches:search===3?[]:[{Face:{FaceId:face},Similarity:99.5}],FaceModelVersion:'test'};}),identity());
