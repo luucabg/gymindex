@@ -10,22 +10,22 @@ anterior. La verificación de esta entrega se registra por bloque más abajo.
 
 ## Matriz
 
-| Recorrido y alcance | Implementación | Prueba local | Sandbox externo | Publicado | Validación humana | Bloqueo y evidencia |
-| --- | --- | --- | --- | --- | --- | --- |
-| Registro, correo, prueba y suscripción SaaS | Existente, Stripe separado de cobros deportivos | Evidencia histórica; pendiente repetición de aceptación | Historial en HANDOFF | Stripe live, contratación a 0 € documentada; no acredita cargo bancario | Validar contratación y soporte | No se autorizan cargos positivos de prueba en esta entrega |
-| Plataforma, búsqueda y estado de servicios | RPC paginado sobre todas las academias; separa Stripe SaaS live, configuración y contratación habilitada | 225 academias sintéticas, búsqueda literal, paginación, MFA y aislamiento aprobados; navegador ES/EN/PT | No es una prueba de cobro | Publicación de migración 77 pendiente al redactar | Administrador con MFA | tests/db/pilot-operation-links.test.ts y platform.spec.ts |
-| Alumnos, filtros, ficha e historial personal | Existentes | Evidencia histórica; no reevaluada aún | No corresponde a CRUD | Publicado previamente | Recepción y alumno | No confundir varias inscripciones deportivas con acceso contratado |
-| Importación de fichas y situación inicial | Fichas con procedencia e idempotencia; saldos y cobertura pendientes | Suite student-import existente | No se crean cargos | Solo fichas | Confirmar corte y cese del sistema anterior | STAGE_B_PLAN, import-actions y migración 54; no hay importación financiera comprobada |
-| Contactos, pagadores y tutores | Contratos individuales y acceso de pagador existentes; modelo de contactos por contrastar | payer-access existente | Padre con dos contratos consta en SQUARE_V4_STATUS | No habilita cobros deportivos reales | Confirmar autoridad del tutor por alumno | Correo coincidente nunca acredita tutela |
-| Clase puntual, horario y asistencia | Página propia de alta, disciplina explícita, conservación de filtros; horario existente | Guardado persistente, error de cambio de hora y retorno aprobados en los tres navegadores | No corresponde | Publicación pendiente | Profesor en móvil físico | academy-pages.tsx, core/actions.ts, pilot-readiness.spec.ts |
-| Fotos de clase | Cámara/galería, R2 privado, permisos y limpieza existentes | Evidencia anterior con imágenes sintéticas | Sin reconocimiento externo | Carga y lectura verificadas en entrega anterior | Cámara en iPhone/Android físico | Biometría desactivada; AWS y validación correspondiente pendientes |
-| Cuotas, impagos, bajas y cobertura | V3/V4 existentes; revisar matriz de combinaciones | Suites existentes, no ejecutadas en esta entrega aún | Evidencia histórica ES/IE | Proveedor deportivo live bloqueado | Reglas de pausa, matrícula y cambios de plan no se inventan | Comprobar casos y límites antes de ampliar el piloto |
-| Comprador, reserva y venta de material | Alumno de sede o venta sin ficha explícitos; tarjeta externa con referencia y movimientos trazables; entrega y devolución existentes | Comprador persistente, permisos, reintento, parcial, entrega, devolución y última unidad concurrente aprobados | No se llamó a una pasarela; registrar una tarjeta externa no la cobra | Migraciones 77 y 78 pendientes de publicar | Recepción valida venta, justificante, entrega y devolución | inventory.spec.ts, pilot-readiness.spec.ts, inventory-receipts.test.ts. Venta sin ficha no crea un contacto nominal. El listado reciente mantiene su límite de 200 |
-| Impago de gymindex y recuperación | Cortesía de 72 horas por episodio nuevo; aviso inicial, últimas 24 horas y vencimiento; panel y servidor coherentes | PostgreSQL, plantillas ES/EN/PT y Auth local aprobados; cuenta anterior sin reactivación | Esta política nueva aún no se ha provocado mediante un impago externo | Migración 79 pendiente de publicar | Validar comprensión del aviso | SAAS_DELINQUENCY.md. No cambia deuda deportiva ni programa borrado |
-| Square deportivo | Sandbox existente, controles de identidad y eventos | Suites existentes | Ver SQUARE_V4_STATUS por escenario | Solo staging sandbox | Vendedor real, sede y autorización específica | No activar live ni retirar guardas para aparentar compatibilidad |
-| Ejecutores, alertas, atrasos y recuperación | Cron y latidos existentes; filtro antiguo del correo de producción corregido | Prueba SQL del despacho aprobada con transporte simulado | Staging tiene 228 eventos Stripe Sandbox fallidos sin asociación; siguen visibles, no se descartan | Cron principal activo, conciliación reciente sin fallos ni cola; correo excluye direcciones .test | Contacto y validación de alertas externas | Medición de carga, alertas externas y resolución de eventos sin asociación pendientes |
-| Restauración completa | Ensayo PostgreSQL parcial existente | Auth era esquema ficticio, archivos por separado | No corresponde | No restaurar producción | Validar procedimiento de recuperación | scripts/restore-rehearsal.mjs no demuestra restauración completa |
-| Publicación del mismo commit probado | Vercel ejecuta verify-release sobre su propio checkout antes de compilar; CI también en push a main | Fallo real de tipos y fallo por artefactos generados detuvieron la compilación. Causas corregidas. Unit, DB, tipos, lint y build posteriores aprobados | No corresponde | Puerta pendiente de su primera ejecución alojada | Ninguna para controles gratuitos dentro de permisos | scripts/verify-release.mjs, verify.yml y vercel.json. Las pruebas de navegador y proveedores siguen siendo una comprobación separada, no parte del bloqueo automático |
+| Recorrido y alcance | Implementación | Prueba local | Sandbox externo | Publicado | Validación humana | Bloqueo y evidencia | Versión inspeccionada |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Registro, correo, prueba y suscripción SaaS | Existente, Stripe separado de cobros deportivos | Evidencia histórica; pendiente repetición de aceptación | Historial en HANDOFF | Stripe live, contratación a 0 € documentada; no acredita cargo bancario | Validar contratación y soporte | No se autorizan cargos positivos de prueba en esta entrega | ba51e39 |
+| Plataforma, búsqueda y estado de servicios | RPC paginado sobre todas las academias; separa Stripe SaaS live, configuración y contratación habilitada | 225 academias sintéticas, búsqueda literal, paginación, MFA y aislamiento aprobados; navegador ES/EN/PT | No es una prueba de cobro | Migración 77 aplicada; interfaz ba51e39 comprobada | Administrador con MFA | tests/db/pilot-operation-links.test.ts y platform.spec.ts | ba51e39 |
+| Alumnos, filtros, ficha e historial personal | Existentes | Recorrido de ficha, filtros, borrador, roles y respuesta perdida repetido en tres navegadores | No corresponde a CRUD | Publicado previamente | Recepción y alumno | No confundir varias inscripciones deportivas con acceso contratado | ba51e39 |
+| Importación de fichas y situación inicial | Fichas con procedencia e idempotencia; saldos y cobertura pendientes | Suite student-import existente | No se crean cargos | Solo fichas | Confirmar corte y cese del sistema anterior | STAGE_B_PLAN, import-actions y migración 54; no hay importación financiera comprobada | ba51e39 |
+| Contactos, pagadores y tutores | Contratos individuales y acceso de pagador existentes; modelo de contactos por contrastar | payer-access existente | Padre con dos contratos consta en SQUARE_V4_STATUS | No habilita cobros deportivos reales | Confirmar autoridad del tutor por alumno | Correo coincidente nunca acredita tutela | ba51e39 |
+| Clase puntual, horario y asistencia | Página propia de alta, disciplina explícita, conservación de filtros; horario existente | Guardado persistente, error de cambio de hora y retorno aprobados en los tres navegadores | No corresponde | ba51e39 comprobado | Profesor en móvil físico | academy-pages.tsx, core/actions.ts, pilot-readiness.spec.ts | ba51e39 |
+| Fotos de clase | Cámara/galería, R2 privado, permisos y limpieza existentes | Evidencia anterior con imágenes sintéticas | Sin reconocimiento externo | Carga y lectura verificadas en entrega anterior | Cámara en iPhone/Android físico | Biometría desactivada; AWS y validación correspondiente pendientes | ba51e39 |
+| Cuotas, impagos, bajas y cobertura | V3/V4 existentes; revisar matriz de combinaciones | Suites PostgreSQL y recorrido de pago parcial y devolución aprobados | Evidencia histórica ES/IE | Proveedor deportivo live bloqueado | Reglas de pausa, matrícula y cambios de plan no se inventan | Comprobar casos y límites antes de ampliar el piloto | ba51e39 |
+| Comprador, reserva y venta de material | Alumno de sede o venta sin ficha explícitos; tarjeta externa con referencia y movimientos trazables; entrega y devolución existentes | Comprador persistente, permisos, reintento, parcial, entrega, devolución y última unidad concurrente aprobados | No se llamó a una pasarela; registrar una tarjeta externa no la cobra | Migraciones aplicadas; comprador y justificante comprobados en ambos dominios | Recepción valida venta, justificante, entrega y devolución | inventory.spec.ts, pilot-readiness.spec.ts, inventory-receipts.test.ts. Venta sin ficha no crea un contacto nominal. El listado reciente mantiene su límite de 200 | ba51e39 |
+| Impago de gymindex y recuperación | Cortesía de 72 horas por episodio nuevo; aviso inicial, últimas 24 horas y vencimiento; panel y servidor coherentes | PostgreSQL, plantillas ES/EN/PT y Auth local aprobados; cuenta anterior sin reactivación | Esta política nueva aún no se ha provocado mediante un impago externo | Migración 79 y código publicados en ba51e39 | Validar comprensión del aviso | SAAS_DELINQUENCY.md. No cambia deuda deportiva ni programa borrado | ba51e39 |
+| Square deportivo | Sandbox existente, controles de identidad y eventos | Suites existentes | Ver SQUARE_V4_STATUS por escenario | Solo staging sandbox | Vendedor real, sede y autorización específica | No activar live ni retirar guardas para aparentar compatibilidad | ba51e39 |
+| Ejecutores, alertas, atrasos y recuperación | Cron y latidos existentes; filtro antiguo del correo de producción corregido | Prueba SQL del despacho aprobada con transporte simulado | 228 eventos de pruebas locales identificados y clasificados con evidencia; conservados sin efectos financieros | Cron principal activo, conciliación reciente sin fallos ni cola; correo excluye direcciones .test | Contacto y validación de alertas externas | Medición de carga y alertas externas pendientes; no equiparar esta conciliación con un ensayo de capacidad | ba51e39 |
+| Restauración completa | Ensayo PostgreSQL parcial existente | Auth era esquema ficticio, archivos por separado | No corresponde | No restaurar producción | Validar procedimiento de recuperación | scripts/restore-rehearsal.mjs no demuestra restauración completa | ba51e39 |
+| Publicación del mismo commit probado | Vercel ejecuta verify-release sobre su propio checkout antes de compilar; CI también en push a main | Fallo real de tipos y fallo por artefactos generados detuvieron la compilación. Causas corregidas. Unit, DB, tipos, lint y build posteriores aprobados | No corresponde | Puerta ejecutada con éxito en ambos proyectos para ba51e39 | Ninguna para controles gratuitos dentro de permisos | scripts/verify-release.mjs, verify.yml y vercel.json. Las pruebas de navegador y proveedores siguen siendo una comprobación separada, no parte del bloqueo automático | ba51e39 |
 
 ## Clasificación de hallazgos
 
@@ -42,20 +42,44 @@ Decisiones de negocio abiertas: reglas comerciales de pausas, cambios de plan,
 matrículas y accesos combinados. Conservar los controles actuales mientras se
 documentan; no aplicar nuevas condiciones a contratos existentes.
 
+## Combinaciones admitidas y límites contrastados
+
+| Caso | Comportamiento actual y límite |
+| --- | --- |
+| Una persona paga a dos alumnos | Contrato, enlace y operación separados por alumno. El correo puede coincidir, pero no une identidades ni da permisos administrativos. `create_student_contract` crea un registro de pagador para cada contrato; no existe aún una agenda reutilizable de contactos. |
+| Representación legal de un menor | El pagador no se convierte en tutor por pagar ni por compartir correo. No se acredita un recorrido completo de registro y comprobación de tutela. |
+| Un alumno practica BJJ y Judo | La ficha admite inscripciones y progreso separados. El contrato guarda una disciplina al crearse. El índice `active_contract` permite un contrato vigente no destinado a matrícula por ficha, no dos cuotas independientes simultáneas. |
+| Acceso a varias sedes | Los contratos y la cobertura están asociados a una sede. No se ofrece una tarifa conjunta entre sedes por el mero hecho de pertenecer al mismo equipo. El historial compartido del alumno tampoco concede ese acceso. |
+| Mensualidad y mes suelto | Existen tipos `month` y `once`. El mes suelto no renueva; los períodos tienen inicio incluido y final excluido. No se interpreta una deuda sin período como cobertura. |
+| Matrícula | Existe el tipo `enrolment`, independiente de la cobertura deportiva y excluido del índice de contrato activo ordinario. Su precio y condiciones deben fijarlos la academia; no se inventan reglas de cobro. |
+| Parcial, devolución y baja | Se conservan movimientos, deuda y períodos por separado. Una baja no borra deuda y devolver material no devuelve dinero automáticamente. Pruebas locales de inventario y V3 aprobadas; el Sandbox externo conserva su evidencia histórica por caso. |
+| Pausa, reanudación y cambio de tarifa | No se acredita todavía un recorrido integrado con el proveedor que conserve fecha, cobertura, saldo y aceptación de condiciones. No se presenta una excepción de acceso o un nuevo contrato como sustituto de ese recorrido. |
+
+Contraste: migraciones 18, 22 y 28, `src/modules/billing/actions.ts`,
+`src/modules/core/import-actions.ts`, pruebas `payer-access`, `coverage` e
+`inventory`. Los límites de una ficha de academia son independientes de la cuenta
+personal de alumno, que puede vincular varias academias con los permisos existentes.
+
 ## Bloques y evidencia de esta entrega
 
 Bloque 2 implementado, con las ampliaciones directamente relacionadas de
 justificantes externos de material, cortesía SaaS y control de publicación.
-Migraciones 77, 78 y 79 aplicadas en Supabase local. Publicación alojada pendiente
-de terminar los controles descritos en la entrega vigente.
+Migraciones 77 a 81 aplicadas en local, staging y principal. Versión final publicada
+en ambos dominios: ba51e39036347cb4b0bca2a0969cca176e86c057. CI 39285088465 aprobada.
 
-Pruebas de esta versión: 81 unitarias y 84 PostgreSQL aprobadas. Tipos, lint y
+Pruebas de esta versión: 83 unitarias y 85 PostgreSQL aprobadas. Tipos, lint y
 compilación aprobados. Suite de navegador con Supabase Auth local y pasarelas
 desactivadas: comprador, alta de clase, inventario, incorporación, MFA y cortesía
 SaaS, incluyendo escritorio, WebKit iPhone y Chrome Android. Los resultados
 definitivos de la repetición de academia completa se registran en HANDOFF.
 
 La repetición final aprobó 24 ejecuciones de piloto y nueve de navegación.
+Se añadieron 24 comprobaciones de fichas, importación, familia y recuperación:
+21 aprobadas inicialmente y tres corregidas y repetidas. Se repitieron también
+las tres ventas completas tras aclarar la presentación de devoluciones.
+Total de escenarios distintos ejecutados en los tres navegadores: 57.
+Los correos de cortesía se revisaron en ES/EN/PT, tres etapas y anchos 320, 390 y
+768, con 27 comprobaciones de diseño. Se renderizaron localmente, sin enviar correo.
 Se corrigió además un cierre prematuro del menú móvil durante la inicialización.
 Las migraciones 77 a 79 se aplicaron a staging y producción tras copia de esquema,
 datos y roles, con comparación transaccional de 36 tablas sin modificar sus
@@ -72,10 +96,57 @@ Su prueba PostgreSQL usa sustitutos de pg_net y cron; no acredita un correo nuev
 entregado. Los 137 correos pendientes de producción y 14 de staging observados
 eran íntegramente destinatarios sintéticos excluidos del envío externo.
 
-Los 228 eventos fallidos de staging son Stripe Sandbox, `unmapped_operation`,
-con cinco intentos. La falta de asociación está comprobada; su procedencia aún
-requiere conciliación de metadatos con las instalaciones de pruebas. No se
-marcaron completados ni se borraron. Producción no tenía eventos pendientes.
+Los 228 eventos fallidos se rastrearon con lecturas de Stripe Sandbox: 36
+suscripciones canceladas, todas asociadas a operaciones locales y ninguna a
+staging. Se conservaron como atendidos con disposición `other_sandbox_installation`,
+sin efectos financieros. La migración 80 y los metadatos congelados de procedencia
+separan los nuevos eventos. Los casos sin procedencia conocida siguen la
+conciliación normal. Live no admite esta clasificación. Las operaciones preparadas
+antes conservan sus parámetros originales para evitar conflictos de idempotencia.
+
+Comprobación externa repetida sobre ba51e39 en staging: se creó un Checkout desde
+la aplicación local con procedencia congelada y se expiró antes de completarlo.
+Stripe Sandbox entregó `checkout.session.expired` al webhook publicado; la firma
+y la clasificación automática se verificaron contra el evento persistido.
+No hubo tarjeta, suscripción ni cargo. Evidencia local sin secretos en
+`.local/pilot/origin-webhook-result.json`. Esta prueba no acredita una renovación
+pagada ni un impago bancario.
+
+Cinco casos adicionales de `saas-billing.spec.ts` aprobaron con Auth y base reales
+locales, proveedor simulado y configuración Sandbox en el servidor: reintentos
+paralelos, cambio de período, fecha de prueba vencida, exportación interrumpida y
+retorno con confirmación retrasada. Primer intento con pagos desactivados: tres
+aprobados y dos fallidos porque no se mostraba la contratación. Con la configuración
+correcta apareció un selector ambiguo entre el estado del menú y el del pago.
+Se acotó al contenido principal, sin eliminar comprobaciones. Repetición: cinco
+aprobados. No se atribuyen estos resultados al proveedor externo.
+
+La revisión de reintentos reprodujo un fallo adicional: un evento clasificado
+que conservaba un diagnóstico anterior rechazaba su siguiente entrega. La
+migración 81 compara la procedencia y la operación conservando el resto del
+diagnóstico. La prueba falló con la versión anterior y aprobó con la corrección.
+Se aplicó a ambos entornos tras nuevas copias, sin alterar registros de 37 tablas.
+En local, la migración 80 ya estaba aplicada, pero faltaba en el historial de la
+CLI. Tras verificar sus tres funciones, columna, procedencia y disparador, se
+registró esa versión y la CLI aplicó la 81. No se reinició ni vació la base.
+
+El alta de clase y la selección de sede también se probaron con un fallo de red.
+Se corrigieron selectores antiguos de pruebas y se creó el producto previo que
+requiere el ajuste de existencias. No se cambió la interfaz para acomodar una prueba.
+La revisión visual de material detectó un pendiente engañoso tras una devolución:
+en ventas entregadas se muestran cobrado neto y unidades devueltas, sin generar
+deuda nueva ni modificar los movimientos. Capturas alojadas de comprador,
+justificante y alta de clase revisadas en iPhone staging y Android principal.
+
+La puerta de Vercel compara cambios con el último despliegue correcto. Solo puede
+omitir un nuevo artefacto si cambian README o documentos Markdown de docs.
+Cambios en pruebas, código o configuración exigen la puerta completa. Sin historial
+fiable o al volver a desplegar el mismo commit también se compila. Los controles
+se ejecutaron en ambos proyectos de Vercel para ba51e39, con 83 unitarias y 85
+pruebas PostgreSQL aprobadas, tipos coherentes, lint y compilación. GitHub Actions
+39285088465 también aprobó ese commit. Las compilaciones intermedias de bf90b19 y
+b0af4f7 se cancelaron al quedar sustituidas; se conservó la versión publicada
+mientras la siguiente pasaba los controles.
 
 Fallos observados y corregidos: exportación del justificante buscaba una función
 en el esquema incorrecto; varias pruebas conservaban selectores de formularios

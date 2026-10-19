@@ -5,12 +5,15 @@
 La preparación vigente se mantiene en `RELEASE_READINESS.md`, con aceptación en
 `RELEASE_ACCEPTANCE.md`. Primer bloque implementado: conexiones de operación,
 reservas con comprador, recibos externos, cortesía SaaS de tres días y puerta de
-publicación del mismo commit. Migraciones 77 a 79 aplicadas con copia y verificación.
-Pruebas locales y RPC alojadas aprobadas; publicación de código en curso.
+publicación del mismo commit. Migraciones 77 a 81 aplicadas con copia y verificación.
+Pruebas locales y RPC alojadas aprobadas; ba51e39 publicado en ambos dominios,
+con CI 39285088465 aprobada. Incluye procedencia Sandbox, reintentos con diagnóstico
+conservado y corrección de la presentación de devoluciones.
 
 Siguiente trabajo independiente: situación económica de incorporación, contactos,
-validación de accesos, colas y alertas, restauración completa. Conciliar antes los
-228 eventos sin asociación de Stripe Sandbox en staging. No implica autorización
+validación de accesos, colas y alertas, restauración completa. Los 228 eventos de
+Stripe Sandbox se asociaron a pruebas locales canceladas y se conservaron con
+disposición explícita, sin efectos financieros. No implica autorización
 para cobrar alumnos reales, migrar contratos reales ni activar biometría.
 
 ## 19/10/2026. Operación diaria simplificada

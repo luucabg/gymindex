@@ -13,10 +13,24 @@ clase creada al final del listado y menú móvil que podía cerrarse tras un toq
 temprano durante la inicialización. La página de clase conserva el contexto;
 la reserva sigue siendo una tarea breve en diálogo. Se reutilizan los controles.
 
-24 ejecuciones de piloto y nueve de navegación aprobadas. Revisión de capturas
+24 ejecuciones de piloto, nueve de navegación y 24 de fichas e importación
+aprobadas, contando las reejecuciones de escenarios afectados. Se actualizó el
+selector duplicado de Crear clase y se añadió el producto previo necesario para
+probar su ajuste. La revisión visual detectó un pendiente engañoso tras devolver
+material: ahora se distingue cobrado neto y unidades devueltas en ventas entregadas,
+manteniendo separados dinero y existencias. Sus tres recorridos se repitieron.
+Revisión de capturas
 previas y finales en `.local/pilot`; captura del área visible y geometría DOM
 descartaron un artefacto de página completa de WebKit. No acredita dispositivos
-físicos ni una prueba con entrenadores. Guion humano en `RELEASE_ACCEPTANCE.md`.
+físicos ni una prueba con entrenadores. iPhone en staging y Android en principal
+comprobaron el bloque publicado ba51e39. Correos de cortesía: nueve variantes
+ES/EN/PT y tres anchos, 27 comprobaciones y capturas sin enviar mensajes.
+Guion humano en `RELEASE_ACCEPTANCE.md`.
+Repetición alojada en iPhone staging sobre ba51e39: comprador, referencia externa,
+estado de pago, alta de clase y retorno con filtros aprobados, sin errores de
+JavaScript ni desbordamiento horizontal. Capturas de comprador y justificante
+inspeccionadas. Cinco casos adicionales de retorno SaaS local aprobados; se acotó
+el selector de la prueba al aviso de contratación, separado del estado del menú.
 No se rediseñó la marca ni se incorporaron bibliotecas visuales.
 
 ## 19/10/2026. Cobros, material y fotos de clase

@@ -13,14 +13,16 @@ No cargar tarjetas reales ni ejecutar cargos positivos.
 | Dos compras concurrentes de la última unidad | inventory.spec.ts | Aprobado con dos peticiones concurrentes, solo una reserva |
 | Búsqueda de academia fuera de las primeras 200, MFA | pilot-operation-links.test.ts y platform.spec.ts | 225 academias, nueve páginas, búsqueda literal y permisos aprobados |
 | Clase puntual, errores, guardado y vuelta con filtros | pilot-readiness.spec.ts | Aprobado en los tres navegadores; cambio de hora de Madrid rechazado sin perder borrador |
-| Padre con dos alumnos y contratos distintos | payer-access y Square; sin deducir tutela | SQL aprobado; evidencia Square histórica, no repetida en esta entrega |
-| Importación repetida, conflictos y totales | student-import; financiera aún incompleta | SQL de fichas aprobado. Sigue pendiente importación financiera |
+| Padre con dos alumnos y contratos distintos | payer-access y Square; sin deducir tutela | SQL y enlaces individuales de navegador aprobados; evidencia Square histórica |
+| Importación repetida, conflictos y totales | student-import; financiera aún incompleta | SQL y navegador aprobados para fichas, errores por fila y concurrencia; financiera pendiente |
 | Pago duplicado/retrasado, baja externa, renovación | Suites V3/V4 y evidencia externa por proveedor | Suites locales aprobadas; no se repitieron transacciones externas |
-| Corte de red, recuperación y borrador | Prueba navegador y worker con fallo inyectado | Pendiente |
+| Corte de red, recuperación y borrador | Prueba navegador y worker con fallo inyectado | Aprobado local: red interrumpida, respuesta perdida, borrador y reintento sin duplicados |
 | Fin de mes, Madrid y Dublín, cambio de hora | coverage.test.ts y schedules.test.ts | Suites SQL aprobadas; no equivale a esperar una renovación real a fin de mes |
 | Restauración completa y cuarentena de colas | Ensayo aislado de DB/Auth/archivos/configuración | No acreditado por el ensayo parcial existente |
-| Publicar solo el commit que pasó controles | verify-release.mjs y release-gate.test.ts | Bloqueo local ante fallos comprobado; ejecución alojada pendiente |
+| Publicar solo el commit que pasó controles | verify-release.mjs y release-gate.test.ts | Bloqueo local y ejecución alojada del propio checkout comprobados en ba51e39; CI 39285088465 aprobada |
 | Cortesía SaaS, vencimiento y recuperación | saas-grace.test.ts y pilot-readiness.spec.ts | Aprobado local. No se provocó un impago bancario |
+| Retorno SaaS, reintentos y confirmación retrasada | saas-billing.spec.ts | Cinco casos aprobados con Auth local y proveedor simulado, tras corregir configuración y selector |
+| Separación de eventos de dos instalaciones Sandbox | Sandbox real y sandbox-origin.test.ts | Checkout local expirado sin pago; aviso firmado entregado a staging y clasificado automáticamente |
 
 ## Reproducir este bloque
 
@@ -38,6 +40,18 @@ node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/te
 node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config=playwright.operations-ux.config.ts navigation.spec.ts
 node scripts/local-v3.mjs verify --payments-disabled
 ```
+
+Para repetir los cinco casos del retorno SaaS, detener primero el servidor local
+y arrancarlo con `node scripts/local-v3.mjs dev`, sin `--payments-disabled`.
+Requiere la configuración Sandbox propia en `.env.stripe.local`; nunca credenciales
+live. En otro terminal ejecutar `node scripts/local-v3.mjs test saas-billing.spec.ts`.
+La suite sustituye el transporte de Stripe y no completa un pago externo. El
+servidor debe mostrar los controles de contratación para comprobar el retorno.
+
+Las 24 comprobaciones adicionales de fichas e importación se reproducen con
+`node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config=playwright.pilot.config.ts ux-audit.spec.ts student-import.spec.ts`.
+Los resultados observados, incluidos los intentos fallidos y las reejecuciones,
+figuran en la matriz y en los registros locales.
 
 La puerta ejecuta configuración, unitarias, PostgreSQL, generación de tipos,
 comprobación de tipos, lint y compilación. En Vercel se ejecuta sobre su propio

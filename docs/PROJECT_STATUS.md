@@ -18,15 +18,28 @@ corregido: el antiguo filtro de dos buzones impedía enviar avisos a clientes.
 Staging conserva su restricción de destinatarios. No se enviaron correos nuevos
 como parte de esa comprobación ni se hicieron cargos.
 
-81 pruebas unitarias, 84 de base de datos, 24 ejecuciones de piloto y nueve de
-navegación aprobadas. Tipos, lint y build aprobados. RPC alojados comprobados con
-datos ficticios. La nueva puerta de publicación ejecuta pruebas sobre el propio
-checkout de Vercel; pendiente confirmar su primera publicación alojada.
+83 pruebas unitarias y 85 de base de datos, con 57 escenarios de navegador
+aprobados entre las suites del piloto, navegación, fichas e importación y sus
+reejecuciones afectadas. Tipos, lint y build aprobados. RPC alojados comprobados
+con datos ficticios. Versión final ba51e39 publicada en ambos dominios. La puerta
+de Vercel ejecutó las pruebas del propio checkout; CI 39285088465 aprobada.
 
 Pendientes: importación financiera, contactos y tutela, alertas externas, medidas
-de capacidad y restauración completa con Auth y archivos. Staging mantiene 228
-eventos Stripe Sandbox sin asociación, no descartados. No activar Square live ni
-biometría por estas mejoras. La matriz distingue límites e hipótesis.
+de capacidad y restauración completa con Auth y archivos. Los 228 eventos de
+staging se asociaron mediante Stripe y la base local a 36 suscripciones ficticias
+locales canceladas. Se conservaron como eventos externos atendidos sin efectos
+financieros. Migración 80 aplicada y procedencia congelada para nuevas operaciones.
+Último código publicado: ba51e39. No activar Square live ni biometría por
+estas mejoras. La matriz distingue límites e hipótesis.
+
+Retorno SaaS: cinco casos adicionales aprobados con Auth local y Stripe simulado.
+Un Checkout real de Sandbox, expirado sin pagar, confirmó la entrega y clasificación
+automática de procedencia en staging. Son evidencias distintas y se registran
+por separado en la matriz.
+Migración 81 aplicada tras copia y comparación de 37 tablas: un aviso repetido
+conserva su diagnóstico anterior sin ser rechazado. Regresión comprobada antes
+y después. La entrega incluye 27 comprobaciones visuales de correos, sin envío
+nuevo de esas plantillas.
 
 ## 19/10/2026. Cobros, material y acceso a fotos
 

@@ -10,8 +10,8 @@ para episodios nuevos de impago SaaS, con avisos inicial, final y de vencimiento
 
 Comandos ejecutados: `node scripts/local-v3.mjs verify --payments-disabled`,
 suite `playwright.pilot.config.ts`, navegación privada y pruebas RPC alojadas.
-Resultado: 81 unitarias, 84 de base de datos, 24 ejecuciones de piloto y nueve de
-navegación aprobadas, además de tipos, lint y compilación. Capturas y registros
+Resultado: 83 unitarias, 85 de base de datos y 57 escenarios de navegador aprobados
+entre suites y reejecuciones afectadas, además de tipos, lint y compilación. Capturas y registros
 sin publicar en `.local/pilot`. Las credenciales y copias permanecen ignoradas.
 Los fallos iniciales y sus correcciones están en la matriz, no se ocultaron.
 
@@ -22,13 +22,37 @@ la antigua lista de dos destinatarios por exclusión de dominios .test, comprueb
 la instalación SaaS live y reutiliza Vault. Cron activo; despacho vacío sin HTTP.
 Su prueba SQL simula el transporte y no demuestra entrega externa de un correo.
 
-Publicación de código en curso. La nueva puerta de Vercel exige unitarias, base,
+ba51e39036347cb4b0bca2a0969cca176e86c057 publicado en ambos dominios. CI
+39285088465 aprobada. La puerta de Vercel exige unitarias, base,
 tipos regenerados coherentes, TypeScript y lint antes de compilar su propio commit.
-No incluye las pruebas de navegador ni las de proveedores externos.
+No incluye las pruebas de navegador ni las de proveedores externos. El paso de
+omisión compara contra la última publicación correcta; solo README y docs Markdown
+pueden conservar el artefacto anterior. Pruebas, código, configuración, historial
+desconocido o despliegue repetido del mismo commit exigen verificar y compilar.
+Repetición final alojada sobre ba51e39: iPhone WebKit en staging y Android Chrome
+en principal, con comprador, justificante, alta de clase, filtros y ES/EN/PT.
+Sin errores de JavaScript ni desbordamiento horizontal. Capturas inspeccionadas
+en `.local/pilot/hosted-stage` y `.local/pilot/hosted-main`. No acredita un teléfono
+físico. Los comprobantes de versión y puerta están en `.local/pilot/gate-hosted-final.json`.
 
-La cola de staging tiene 228 eventos Stripe Sandbox `unmapped_operation`, con
-cinco intentos. No descartarlos sin aclarar procedencia. Principal sin eventos
-pendientes. Las colas de correo observadas eran íntegramente direcciones .test.
+Los 228 eventos Stripe de staging se rastrearon en Sandbox y en las operaciones
+locales: 36 suscripciones locales canceladas, ninguna de staging. La migración 80
+conserva estos eventos con disposición `other_sandbox_installation`, sin aplicar
+efectos financieros. Solo los servicios pueden clasificar, con límites de cuenta,
+entorno y procedencia; una operación presente aquí nunca puede excluirse. Nuevos
+Checkouts congelan su procedencia sin cambiar parámetros de operaciones anteriores.
+Conciliación alojada posterior sin fallos ni pendientes en ambos entornos.
+Las colas de correo observadas eran íntegramente direcciones .test excluidas.
+Los correos de cortesía tienen 27 comprobaciones de diseño local, sin envío nuevo.
+Cinco casos adicionales de retorno SaaS aprobados tras corregir la configuración
+local y un selector ambiguo de estado. El transporte Stripe de esa suite es
+simulado. Separadamente, Stripe Sandbox entregó a ba51e39 en staging un evento
+real de Checkout local expirado y se clasificó automáticamente. No hubo pago.
+Comandos y límites de reproducción en RELEASE_ACCEPTANCE.
+Migración 81 aplicada en ambos entornos con nuevas copias y comparación de 37
+tablas. Corrige un reintento rechazado cuando el aviso conservaba diagnóstico
+previo. Prueba de regresión fallida antes y aprobada después. En local se reparó
+el historial de la versión 80, ya aplicada, tras verificar sus objetos.
 No declarar completo el piloto: quedan los bloques independientes de importación
 financiera, personas, alertas, capacidad y recuperación completa. Las decisiones
 comerciales de pausa y cambios de plan siguen abiertas.
