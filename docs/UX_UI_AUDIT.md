@@ -22,6 +22,10 @@ emita y pague la factura inicial ficticia. Después se reprodujo la pérdida de
 selección al volver del presupuesto en Chrome y WebKit. La selección pasa a
 formar parte del estado devuelto por la acción, que restaura el valor inicial
 del formulario. Resultados finales en HANDOFF_LATEST.
+La captura alojada de Configuración reveló que el dl heredaba dos columnas
+del contenedor settings-list. Una regresión nueva reprodujo la misma fila en
+WebKit. La regla se restringe dentro del componente para conservar una columna
+en ambos contenedores. No se modifica el resto de listas de datos.
 Capturas previas: .local/location-expansion/before-desktop.png y before-mobile.png.
 Capturas posteriores: .local/location-expansion/results. Detector Impeccable:
 avisos orientativos de escala frente a DESIGN.md, sin justificación para rehacer

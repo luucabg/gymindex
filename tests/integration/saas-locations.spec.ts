@@ -91,3 +91,15 @@ test('Additional card verification keeps the existing location active without a 
   await expansion.scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath('verification-required.png'),animations:'disabled'});
  }finally{await a.cleanup();}
 });
+
+test('Settings keeps the same single-column quote layout as Team, including on mobile',async({page},info)=>{
+ const a=await subscribed('month',true);
+ try{
+  await login(page,a,a.base+'/settings#subscription');const panel=page.getByRole('region',{name:'Añadir sedes a la suscripción'});
+  await panel.getByRole('button',{name:'Ver importe antes de confirmar'}).click();await expect(panel.getByText('A pagar hoy',{exact:true})).toBeVisible();
+  const rows=panel.locator('.saas-quote>div'),first=await rows.nth(0).boundingBox(),second=await rows.nth(1).boundingBox();expect(first).not.toBeNull();expect(second).not.toBeNull();expect(second!.y).toBeGreaterThanOrEqual(first!.y+first!.height);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await panel.getByRole('button',{name:/Confirmar y pagar/}).scrollIntoViewIfNeeded();await expect(panel.getByRole('button',{name:/Confirmar y pagar/})).toBeInViewport();await page.screenshot({path:info.outputPath('settings-quote.png'),animations:'disabled'});
+  await panel.getByRole('button',{name:'Volver',exact:true}).click();await expect(panel.getByLabel('¿Cuántas sedes quieres añadir?')).toHaveValue('2');
+  await panel.getByRole('button',{name:'Ver importe antes de confirmar'}).click();await panel.getByRole('button',{name:/Confirmar y pagar/}).click();await expect(panel.getByRole('link',{name:'Poner nombre a la nueva sede'})).toBeVisible();await page.screenshot({path:info.outputPath('settings-confirmed.png'),animations:'disabled'});
+ }finally{await a.cleanup();}
+});

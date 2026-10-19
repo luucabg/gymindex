@@ -10,6 +10,8 @@ Una identidad de acceso puede pertenecer a varios equipos administrativos median
 
 Una sola cuenta de acceso por persona. Tras iniciar sesión, «Mi entrenamiento» muestra sus academias y «Gestionar equipo» aparece únicamente cuando tiene un puesto administrativo. Una persona puede utilizar ambas áreas y pertenecer a varias academias sin crear otro correo ni compartir contraseñas.
 
+La invitación de alumno abre su espacio personal, sin obligarle a crear un equipo, recorrer el onboarding administrativo ni contratar una suscripción de academia. El QR de pagos del tutor o pagador no se reutiliza como prueba de identidad del alumno.
+
 Cada academia conserva su ficha operativa y su contrato. Vincular una ficha a la cuenta personal no mezcla alumnos, pagos ni permisos entre equipos. La vinculación parte de una invitación individual, de un solo uso, enviada por la academia y aceptada por el titular con correo verificado. Ni el nombre, el DNI, una cara ni la coincidencia de correo bastan para fusionar fichas automáticamente. El pagador de dos hijos sigue siendo distinto de los dos alumnos.
 
 El alumno tiene una trayectoria deportiva privada. Por disciplina muestra nivel actual, ascensos y su procedencia. Una promoción debe distinguir la persona que la registró, el profesor que la otorgó, la academia emisora y las fechas efectiva y de registro. Un dato importado o añadido por el alumno se identifica como «Declarado» hasta ser confirmado por su emisor. «Confirmado por la academia» no significa homologado por una federación.
@@ -27,6 +29,8 @@ Compartir no incluye DNI, fecha completa de nacimiento, pagos, deuda, notas inte
 ## Alcance inicial propuesto
 
 Primero, acceso personal privado para adultos con una o varias academias y consulta de su propio historial. Después, permisos de consulta entre academias y ascensos confirmados por el emisor. Tutores, menores, invitaciones delegadas y reclamaciones requieren un recorrido específico antes de incluirlos. No se ofrece una red social ni mensajería como parte de esta entrega.
+
+Si dos academias registran niveles distintos, se muestran con su procedencia. No se elige automáticamente el cinturón más alto como una verdad universal.
 
 Las horas de entrenamiento deben conservar disciplina, duración, procedencia y período. No sumar automáticamente clases solapadas de academias distintas. Los ascensos siguen siendo decisiones del profesor, no consecuencias automáticas del total de horas.
 
