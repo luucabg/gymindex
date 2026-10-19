@@ -1,5 +1,32 @@
 # Auditoría UX/UI de gymindex
 
+## 19/10/2026. Recorrido de sedes adicionales
+
+Hallazgo comprobado: al agotar las sedes, la pantalla remitía a Configuración,
+con un enlace genérico y sin mostrar el precio. El cálculo prorrateado ya existía.
+El presupuesto aún contenía «Impuestos aparte», incompatible con el precio total
+establecido. Al pasar a la confirmación, el foco saltaba fuera del formulario.
+
+Corregido en los componentes existentes: ampliación junto a las sedes, selección
+de nuevas sedes con total resultante, importe exacto de hoy, tarifa antes de
+descuentos, fecha de renovación conjunta, confirmación que nombra el importe,
+estado de verificación y alta posterior. Foco en el encabezado del presupuesto,
+selección conservada al volver, carga visible y movimiento reducido. Estados
+ES/EN/PT, capacidad máxima, administrador sin facultad de contratar, prueba
+sin tarjeta y contratación que todavía conserva días gratuitos diferenciados.
+
+La primera pasada de ocho recorridos Chrome/WebKit pasó. La segunda detectó un
+error de fixture en el caso parcial: una suscripción sin factura inicial se
+clasifica correctamente como pendiente. El fixture se corrige para que Stripe
+emita y pague la factura inicial ficticia. Después se reprodujo la pérdida de
+selección al volver del presupuesto en Chrome y WebKit. La selección pasa a
+formar parte del estado devuelto por la acción, que restaura el valor inicial
+del formulario. Resultados finales en HANDOFF_LATEST.
+Capturas previas: .local/location-expansion/before-desktop.png y before-mobile.png.
+Capturas posteriores: .local/location-expansion/results. Detector Impeccable:
+avisos orientativos de escala frente a DESIGN.md, sin justificación para rehacer
+los tamaños existentes. Esta entrega no rediseña el panel ni añade bibliotecas.
+
 ## 19/10/2026. Revisión general y documentos contractuales
 
 Publicación verificada sobre b48cc9e, CI 39238599343 aprobada. Tres recorridos

@@ -1,5 +1,16 @@
 # Roadmap vigente
 
+## 19/10/2026. Sedes adicionales y trayectoria del alumno
+
+Implementado el acceso directo a la ampliación desde Sedes y personal, con
+presupuesto de Stripe, confirmación y alta posterior de la sede. Validación final
+y publicación pendientes de registrar en HANDOFF_LATEST.
+
+Próxima decisión de producto: cuenta personal privada con varias academias e
+historial deportivo compartido por autorización. Alcance, identidad, procedencia
+de ascensos, menores y conservación en STUDENT_ACCOUNT_PROPOSAL.md. Sin cambios
+al aislamiento actual ni red social pública implementada.
+
 ## 19/10/2026. Revisión general y contratación
 
 Publicación b48cc9e comprobada en ambos dominios, CI 39238599343 aprobada.

@@ -9,7 +9,7 @@ import { coreAction } from "@/modules/core/actions";
 import { ActionForm } from "./action-form";
 import { ContextFields, TimezoneField, timezoneLabel } from "./fields";
 
-export function LocationSetup({locale,org,locations,href,editId,limit,writable=true,onboarding=false,children}:{locale:Locale;org:Organization;locations:Location[];href:string;editId?:string;limit:number;writable?:boolean;onboarding?:boolean;children?:React.ReactNode}) {
+export function LocationSetup({locale,org,locations,href,editId,limit,writable=true,onboarding=false,upgrade,children}:{locale:Locale;org:Organization;locations:Location[];href:string;editId?:string;limit:number;writable?:boolean;onboarding?:boolean;upgrade?:React.ReactNode;children?:React.ReactNode}) {
  const editing=locations.find(location=>location.id===editId);
  const adding=locations.length<limit&&(editId==="new"||locations.length===0);
  const showEditor=writable&&(Boolean(editing)||adding);
@@ -38,8 +38,7 @@ export function LocationSetup({locale,org,locations,href,editId,limit,writable=t
    {locations.length>0&&<Link className="back-link" href={href}>{editing?tr(locale,"Volver a sedes","Back to locations","Voltar aos locais"):tr(locale,"Cancelar","Cancel","Cancelar")}</Link>}
   </section>:<>
    {writable&&locations.length<limit&&<Link className="button button-outline add-location" href={editHref("new")}><Plus size={18}/>{tr(locale,`Añadir sede ${locations.length+1}`,`Add location ${locations.length+1}`,`Adicionar local ${locations.length+1}`)}</Link>}
-   {writable&&locations.length>=limit&&<p className="field-hint">{tr(locale,"Has añadido todas las sedes contratadas. Puedes ampliar tu suscripción desde Ajustes.","All subscribed locations have been added. You can expand your subscription in Settings.","Adicionou todos os locais contratados. Pode ampliar a subscrição nas Definições.")}</p>}
-   {writable&&locations.length>=limit&&!onboarding&&<Link className="button button-outline" href={`/${locale}/app/o/${org.slug}/settings`}>{tr(locale,'Gestionar sedes contratadas','Manage subscribed locations','Gerir locais contratados')}</Link>}{children}
+   {writable&&locations.length>=limit&&(upgrade||<><p className="field-hint">{limit>=10?tr(locale,'Has alcanzado el máximo de 10 sedes de este plan.','You have reached this plan’s limit of 10 locations.','Atingiu o limite de 10 locais deste plano.'):tr(locale,'Para añadir otra sede, revisa primero la suscripción de tu equipo.','To add another location, first review your team’s subscription.','Para adicionar outro local, consulte primeiro a subscrição da equipa.')}</p>{!onboarding&&<Link className="button button-outline" href={`/${locale}/app/o/${org.slug}/settings#subscription`}>{tr(locale,'Ver suscripción','View subscription','Ver subscrição')}</Link>}</>)}{children}
   </>}
  </div>;
 }

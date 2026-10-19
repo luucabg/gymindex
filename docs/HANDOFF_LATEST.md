@@ -1,5 +1,47 @@
 # Entrega y reanudación
 
+## 19/10/2026. Contratación de sedes adicionales y cuenta del alumno
+
+Implementación y verificaciones locales terminadas. Publicación pendiente de
+registrar tras comprobar despliegues y alias. No requiere migración ni cambio de
+credenciales. No se han realizado cargos reales.
+
+### Cambios
+
+La ampliación aparece junto a las sedes cuando no queda capacidad, y conserva
+el acceso desde Configuración. El propietario elige cuántas sedes nuevas quiere,
+consulta el importe de Stripe y confirma un botón con el importe exacto. Se
+mantienen la misma suscripción, el período mensual/anual y la fecha de renovación.
+La tarifa base del equipo se distingue del importe actual con descuentos. Se
+elimina el texto antiguo «Impuestos aparte». Si Stripe exige verificar la tarjeta,
+se conserva la suscripción actual y se puede comprobar el estado sin crear otra
+factura. Después del pago, el alta de la sede persiste en la base.
+
+La selección se conserva al volver o fallar, el presupuesto recibe foco y la
+espera tiene indicador con respeto a movimiento reducido. ES/EN/PT y móvil.
+Administrador y propietario mantienen sus permisos anteriores. La prueba sin
+contratar explica los precios; una suscripción contratada que aún conserva días
+gratuitos sigue sin admitir ampliación hasta confirmar su primera renovación.
+Es un límite existente que ahora se explica, no una función nueva verificada.
+
+STUDENT_ACCOUNT_PROPOSAL.md documenta una cuenta personal única, múltiples
+academias y un historial deportivo privado con procedencia y acceso autorizado.
+No implementado. recorded_by es quien anotó el ascenso, no prueba quién lo
+concedió. La propuesta no comparte pagos, DNI, notas privadas ni biometría, ni
+cambia RLS o conservación. La siguiente fase requiere aprobar su alcance de
+permisos, verificación del emisor, menores y conservación individual.
+
+### Evidencias locales
+
+- `npm test`: 77 aprobadas.
+- `node --experimental-strip-types --test tests/saas-change.test.ts tests/db/saas-lifecycle.test.ts`: cuatro aprobadas, incluidas tres de base de datos con permisos, capacidad, repetición y caducidad.
+- Compilación, `npm run typecheck` y `npm run lint` aprobados; logs en .local/location-expansion.
+- `node .local/release-audit/local-env.mjs script node_modules/@playwright/test/cli.js test --config playwright.saas.config.ts`: doce escenarios Chrome y WebKit con Stripe externo Sandbox dedicado y Supabase local. Diez pasaron en la ejecución completa; dos reprodujeron la pérdida de selección al volver. Tras corregir la devolución del estado, los dos afectados pasaron con `--grep 'real month Sandbox quote$' --output .local/location-expansion/selection-results`.
+- Casos cubiertos: mensual, anual, 100 % de descuento, 14 días restantes, administrador sin permiso de compra, alta de sede incluida, SCA pendiente, consulta sin factura, renovación sin cambio, una sola suscripción, una sola factura adicional, nombre de sede persistido, ES/EN/PT y ausencia de desbordamiento horizontal.
+- El primer fixture parcial usaba una suscripción sin factura inicial y se rechazó correctamente como pendiente. Se corrigió el fixture para pagar una primera factura ficticia. No se relajó el control de acceso.
+- Capturas antes/después y revisiones en .local/location-expansion. Foco comprobado por aserción y capturas inspeccionadas. Emulación móvil, no dispositivos físicos.
+- Solo cuenta Sandbox `acct_1URcU7LTwBWJk28b`, tarjetas de prueba y correos example.test. Cada escenario cancela su propia suscripción ficticia y elimina su cliente al terminar. La prueba SCA verifica el estado pendiente y no completa el desafío externo.
+
 ## 19/10/2026. Revisión general retomada después del apagado
 
 Publicado en gymindex.app y staging.gymindex.app. Código funcional final

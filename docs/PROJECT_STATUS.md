@@ -1,5 +1,16 @@
 # Estado vigente de gymindex
 
+## 19/10/2026. Ampliación de sedes y propuesta de cuenta personal
+
+La contratación adicional se muestra en «Sedes y personal» al agotar la capacidad.
+Reutiliza el prorrateo y la suscripción de Stripe existentes. Hay resumen del pago
+actual, tarifa por período, renovación conjunta y comprobación del pago pendiente.
+No requiere migraciones. Pruebas locales aprobadas tras corregir dos fallos de interfaz/fixture.
+Publicación de este bloque pendiente de comprobación alojada.
+
+Cuenta personal y trayectoria entre academias: propuesta documentada, no
+implementada, en STUDENT_ACCOUNT_PROPOSAL.md. No existe acceso cruzado nuevo.
+
 ## 19/10/2026. Revisión general, correos y aceptación contractual
 
 Publicado en gymindex.app y staging.gymindex.app sobre b48cc9e. CI 39238599343
