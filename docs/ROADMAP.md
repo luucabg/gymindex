@@ -1,5 +1,18 @@
 # Roadmap vigente
 
+## 20/10/2026. Preparación de AWS para reconocimiento
+
+Credencial exclusiva de staging, colección vacía y exclusión de uso de Rekognition
+comprobadas contra AWS. Código e709ca6 probado y publicado en producción, sin
+migración. Procesamiento desactivado y cero fotos enviadas.
+
+Avisos de gasto creados y destinatario verificado. R2 privado de staging preparado
+y probado con bytes sintéticos y recorrido de navegador publicado, sin acceso a
+producción. Subida, lectura y borrado físico comprobados. Siguiente paso: lote de fotos y sede con
+alcance de permiso confirmado, autorización de consumo, reconocimiento y borrado
+reales. Square propio requiere resolver la incorporación del vendedor; Sandbox
+permanece disponible. Evidencia vigente en RELEASE_READINESS y FACIAL_PILOT.
+
 ## 19/10/2026. Horario semanal integrado
 
 Comprobación final del 20/10/2026. Publicado y comprobado:

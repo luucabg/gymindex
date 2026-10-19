@@ -1,5 +1,46 @@
 # Estado vigente de gymindex
 
+## 20/10/2026. AWS preparado para piloto aislado
+
+Código funcional e709ca6a81ae6d25f977d182ec6873a7bf007a88. El adaptador crea
+colecciones etiquetadas y tolera la creación concurrente sin enviar imágenes a
+una colección de identidad incorrecta. No requiere migración.
+
+Verificado localmente: 87 pruebas unitarias, 89 PostgreSQL/PGlite, tipos, lint y
+compilación mediante scripts/verify-release.mjs. Siete pruebas del adaptador,
+con transporte AWS interceptado. No equivalen a reconocimiento real.
+
+AWS real: usuario exclusivo de staging, sin consola, MFA del titular confirmado,
+colección vacía en Frankfurt, identidad y ARN correctos, ListFaces vacío y rechazo
+de DescribeCollection fuera de prefijo o región. La exigencia de etiquetas para
+describir una colección inexistente falló realmente y se corrigió. Cero fotos
+enviadas. Organizations y exclusión solo de Rekognition creados con autorización;
+política efectiva optOut comprobada sin errores.
+
+Credenciales solo en archivo ignorado y Vercel gymindex-staging. Procesamiento
+desactivado; producción sin credencial de Rekognition. R2 de staging ya tiene
+bucket privado europeo y clave exclusiva, con acceso de producción denegado.
+Avisos AWS de 1 y 5 USD guardados con autorización y destinatario
+verificado en la consola; no son un límite automático ni se provocó gasto para
+comprobar su entrega. Faltan fotos, sede, alcance de autorización, límite
+de consumo, prueba de reconocimiento y borrado de vectores reales.
+
+R2 externo: seis comprobaciones de acceso y diez de conservación aprobadas. Los
+siete objetos de la prueba de conservación se eliminaron. SQL de esa prueba en
+PGlite aislado, fechas y avisos simulados, firma caducada tras plazo real. No
+equivale a comprobar el cron alojado ni a procesar caras.
+
+Square propio: sesión comprobada, vendedor pendiente de incorporación. El titular
+indica que no es autónomo ni empresa. No elegir una categoría falsa ni activar
+cobros; confirmar con Square la categoría aplicable. Sandbox sigue separado.
+No se ha accedido a la cuenta de Felipe ni a Aimos. Detalle en FACIAL_PILOT.md.
+
+e709ca6 publicado en gymindex.app, con CI 39338287579 y puerta del mismo commit
+aprobadas. Staging publicado con la configuración final de AWS y R2. Recorrido
+de navegador con imagen lisa ficticia aprobado: subida, lectura, fecha de
+caducidad, borrado y recarga. Ausencia física de ambos objetos comprobada en R2.
+No acredita reconocimiento ni cámara física. Evidencias en HANDOFF_LATEST.
+
 ## 19/10/2026. Clases con varios horarios y privacidad
 
 Comprobación final del 20/10/2026. Publicado y comprobado:

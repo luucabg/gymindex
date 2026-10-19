@@ -1,5 +1,99 @@
 # Entrega y reanudación
 
+## 20/10/2026. AWS staging y bloqueo de vendedor Square
+
+SHA funcional e709ca6a81ae6d25f977d182ec6873a7bf007a88, enviado a main.
+Cambios: src/modules/recognition/rekognition.ts, tests/rekognition.test.ts y
+docs/REKOGNITION_STAGING_POLICY.json. No hay migración. Mantiene bloqueado el
+procesamiento facial en producción.
+
+Comandos ejecutados:
+
+- node --experimental-strip-types --test tests/rekognition.test.ts: 7 aprobadas.
+- node scripts/verify-release.mjs con pagos y reconocimiento desactivados: 87
+  unitarias, 89 DB/PGlite, generación de tipos, tipos de rutas, TypeScript, lint
+  y build aprobados. Log .local/aws-pilot/verify-release.log.
+- node .local/aws-pilot/check-access.mjs --create-empty: AWS real, colección vacía,
+  identidad correcta, cero caras, denegación de Describe fuera de región/prefijo.
+  Repetir sin --create-empty para lectura. No llama a DetectFaces ni IndexFaces.
+- node .local/aws-pilot/configure-staging.mjs --apply: siete variables únicamente
+  en gymindex-staging, claves sensibles. FACIAL_RECOGNITION_ENABLED=false.
+- node .local/aws-pilot/configuration-audit.mjs: principal sin credencial AWS;
+  staging con las cuatro variables R2 necesarias tras configurar acceso separado.
+- node .local/aws-pilot/configure-r2.mjs --apply: cinco variables de almacenamiento
+  únicamente en gymindex-staging, credenciales sensibles y bucket privado EU.
+- node --experimental-strip-types .local/aws-pilot/check-r2-scope.mjs: seis
+  comprobaciones aprobadas contra R2. Subida firmada, bytes leídos, CORS, acceso
+  público y acceso a producción rechazados, objeto sintético borrado.
+- node --experimental-strip-types scripts/test-r2-retention.mjs
+  --env=.env.r2-staging.local --bucket=gymindex-staging-private: diez comprobaciones
+  aprobadas y siete objetos ficticios eliminados. R2 externo real y PGlite aislado;
+  fechas, entrega del aviso y fallos se simulan. Caducidad de firma de 120 segundos
+  comprobada esperando el plazo real. No sustituye la prueba del ejecutor alojado.
+  Resultado: .local/r2-release/external-retention.json.
+- git diff --check y control de secretos antes del commit: aprobados.
+
+La primera prueba real de DescribeCollection devolvió AccessDenied al exigir
+etiquetas a un recurso inexistente. Se conserva readonly-check.json con el fallo.
+La política IAM v2 separa Describe por ARN/región y mantiene las etiquetas para
+operaciones sobre referencias. access-check.json documenta el resultado posterior.
+
+AWS Organizations creado tras permiso expreso, incluido aviso de cambio de plan.
+No se añadieron cuentas. Política gymindex-rekognition-no-training asociada solo a
+la cuenta del titular, efectiva rekognition.opt_out_policy=optOut y sin problemas
+de validación. Captura rekognition-opt-out-effective.png y registro
+opt-out-verification.json en .local/aws-pilot. No copiar sus identificadores a
+configuración de otras cuentas. La variable de confirmación se puso en true tras
+esta evidencia. Despliegue dpl_2Cnbn3piE9uzg8zVckeorUxAitV6 READY y con
+alias de staging, puerta completa del mismo commit aprobada.
+
+Capturas adicionales sin secretos: iam-user-created.png, square-business-category.png
+y budget-alerts-prepared.png. Las claves permanecen en .env.rekognition.local y
+Vercel gymindex-staging; no están en Git ni en el chat.
+
+AWS Budgets gymindex-pilot-monthly creado con autorización. Presupuesto mensual
+de 5 USD para toda la cuenta, avisos al superar 1 y 5 USD, sin acciones automáticas.
+El correo del titular figuraba Pending; tras su intervención la consola confirma
+Verified en las dos alertas. Captura budget-email-verified.png. No se provocó
+gasto para probar la entrega del aviso.
+
+Almacenamiento privado R2 independiente creado con permiso para la credencial.
+No se copió ningún archivo real. El primer guardado de CORS conservó el ejemplo
+localhost del editor; la prueba externa lo detectó y se corrigió. La repetición
+aprueba el origen de staging y rechaza otro origen. Captura y resultado en
+.local/aws-pilot/r2-staging-cors-verified.png y r2-scope-check.json.
+
+Pendientes: fotos y sede concretas, autorización del tratamiento
+en AWS y consumo del lote, calibración, retirada y borrado contra AWS. No se
+instaló cron facial ni se habilitó ninguna sede. No ejecutar provisión facial hasta
+cerrar esos puntos. El presupuesto no garantiza un corte a 5 USD.
+
+Square muestra incorporación pendiente. El usuario no es autónomo ni empresa:
+no se seleccionó categoría, no se aceptaron condiciones ni se realizó cobro.
+Consultar clasificación con Square; no afecta a la cuenta de desarrollador Sandbox.
+
+Estado de publicación: CI 39338287579 aprobada. Producción
+dpl_DDJN4838pMHo4bHfg4gLPMTFMkr2 READY, alias gymindex.app, pruebas del mismo
+commit aprobadas. Staging dpl_3GUzN84T5UdR5zViFAyJ2oqbf25G READY, alias
+staging.gymindex.app, con opt-out confirmado y R2 separado. Ambos artefactos
+aprobaron 87 unitarias, 89 DB, tipos, lint y build del SHA e709ca6.
+
+Recorrido alojado comprobado en el navegador: crear clase ficticia, seleccionar
+PNG de color liso sin personas, confirmar subida, observar Foto guardada, leer
+WebP de 640 por 400 píxeles y caducidad de 72 horas. Eliminar desde la interfaz y
+recargar confirma su ausencia; HeadObject contra R2 devuelve 404 para el objeto
+final y el temporal. Sin errores de consola durante la subida. El clic de borrado
+agotó inicialmente la espera del controlador del navegador; se inspeccionó el
+estado posterior y se confirmó la eliminación, sin repetir la acción a ciegas.
+Sesión ficticia 58782064-0f81-47a4-9939-b058627bbf15, cerrada como cancelada.
+No se ha enviado ninguna imagen a AWS ni se ha habilitado reconocimiento.
+
+Evidencia privada sin secretos: .local/aws-pilot/staging-photo-uploaded.png,
+staging-photo-deleted.png, staging-photo-uploaded.json, r2-ui-check.json,
+deployments.json y build-evidence.json. Comandos adicionales:
+node .local/aws-pilot/check-r2-ui.mjs, el mismo con --deleted y
+node .local/aws-pilot/deployments.mjs verify, todos aprobados.
+
 ## 19/10/2026. Horario semanal y documentos públicos
 
 Comprobación final del 20/10/2026. Publicado y comprobado:
