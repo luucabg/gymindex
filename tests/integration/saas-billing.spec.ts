@@ -57,13 +57,13 @@ test('Expired trial: owner downloads CSV and the full export on mobile, interrup
 
 test('Checkout return does not grant access, bounds its wait and refreshes confirmed server state',async({page})=>{
  const owner=await academy();await page.clock.install();await login(page,owner,owner.base+'/settings?checkout=returned');
- await expect(page.getByRole('status')).toContainText('Estamos confirmando tu suscripción');
+ await expect(page.getByRole('main').getByRole('status')).toContainText('Estamos confirmando tu suscripción');
  await expect(page.getByRole('button',{name:'Abrir contratación de prueba'})).toHaveCount(0);
  expect((await owner.db.from('saas_accounts').select('status').eq('organization_id',owner.org.id).single()).data?.status).toBe('trialing');
  await page.clock.fastForward(121000);
- await expect(page.getByRole('status')).toContainText('Estamos confirmando tu suscripción');
+ await expect(page.getByRole('main').getByRole('status')).toContainText('Estamos confirmando tu suscripción');
  await page.clock.fastForward(241000);
- await expect(page.getByRole('status')).toContainText('No repitas el pago');
+ await expect(page.getByRole('main').getByRole('status')).toContainText('No repitas el pago');
  // Polling has stopped. Drain its final request before changing the DB so this
  // assertion exercises the manual retry rather than a response already in flight.
  await page.waitForLoadState('networkidle');
@@ -79,9 +79,9 @@ test('Checkout return keeps checking through reconciliation and accepts a subscr
  const owner=await academy();
  maintenance(`insert into public.trial_retention(organization_id,trial_ends_at,delete_after)select organization_id,trial_ends_at,trial_ends_at+interval '14 days' from public.saas_accounts where organization_id='${owner.org.id}';`);
  await page.clock.install();await login(page,owner,owner.base+'/settings?checkout=returned');
- await expect(page.getByRole('status')).toContainText('Estamos confirmando tu suscripción');
+ await expect(page.getByRole('main').getByRole('status')).toContainText('Estamos confirmando tu suscripción');
  await page.clock.fastForward(241000);
- await expect(page.getByRole('status')).toContainText('Estamos confirmando tu suscripción');
+ await expect(page.getByRole('main').getByRole('status')).toContainText('Estamos confirmando tu suscripción');
  await expect(page.getByRole('button',{name:'Abrir contratación de prueba'})).toHaveCount(0);
  // Synthetic DB settlement after four minutes, not an external Stripe payment.
  maintenance(`update public.saas_accounts set status='trialing',stripe_subscription_id='sub_delayed_${owner.id.replaceAll('-','')}',seat_limit=1 where organization_id='${owner.org.id}';`);
