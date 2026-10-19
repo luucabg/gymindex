@@ -46,6 +46,36 @@ sin eliminar comprobaciones ni debilitar permisos. Producción se registra en
 la entrega vigente después de verificar el despliegue.
 
 
+### Cierre publicado de este bloque
+
+Versión funcional 28b3969 en ambos dominios, con CI 39270221323 aprobada.
+Migración 76 con copia previa y 34 tablas existentes conservadas. Capturas
+alojadas en .local/operations-ux/hosted-main y hosted-stage, revisadas para
+pagos y fotos en móvil. El encabezado de fotos compartía un nombre de clase
+con la demo pública y quedaba estrecho en iPhone; se aisló su estilo y se añadió
+una comprobación de ancho y de imagen realmente cargada.
+
+La revisión estática Impeccable no encontró patrones en los cuatro componentes.
+La ejecución en una página local también señaló ayudas existentes de 10 px,
+longitud de línea, sombra y padding. Son avisos de criterio visual; no se presentan
+como una certificación de accesibilidad ni se cambió la marca para silenciarlos.
+
+Quince ejecuciones operativas y nueve de navegación aprobadas en local. En
+producción, Android completó el recorrido de alta, cobros, foto R2, asistencia
+e idiomas. WebKit completó staging y los pasos funcionales principales de
+producción. Las primeras pruebas alojadas con navegaciones forzadas informaron
+cancelaciones y errores de acceso en precargas. Se conservaron esos fallos;
+no se cambiaron CSP, permisos ni precarga para ocultarlos. La repetición por
+enlaces normales en WebKit, con espera de carga, terminó con cero errores y
+cero peticiones fallidas. Registro: hosted-main/webkit-network.json.
+No se ha verificado hardware físico ni explicado definitivamente el diagnóstico
+de las precargas canceladas en aquellas navegaciones automatizadas.
+
+Las pruebas alojadas contienen registros de pago ficticios en una organización
+ficticia y no llaman a proveedores de cobro. Staging no tiene R2 configurado;
+la carga alojada se verificó en el proyecto principal solo con imágenes sintéticas.
+La identificación biométrica automática continúa desactivada.
+
 ## 19/10/2026. Copia personal del historial
 
 Cobertura: invitación con conservación, activación para vinculaciones anteriores,

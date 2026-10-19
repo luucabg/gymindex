@@ -23,8 +23,21 @@ en ambos entornos con productos ficticios sin SKU y reintentos sin duplicados.
 78 pruebas unitarias y 79 de base de datos aprobadas. Quince escenarios de
 navegador comprobados en Chrome escritorio, WebKit iPhone y Chrome Android,
 con correcciones y reejecuciones de selectores y confirmación de borradores.
-Compilación, tipos y lint aprobados. Publicación y revisión alojada pendientes
-de completar en este punto; no confundir estas pruebas con cobros externos.
+Publicación final verificada en gymindex.app y staging.gymindex.app sobre
+28b3969fcc0e93906ff47999bd4f731cbaa52e48. CI 39270221323 aprobada. Incluye
+el nombre del alumno en los pagos recibidos y la corrección del conflicto de
+estilos entre la demo pública y el encabezado privado de fotos.
+Veinticuatro ejecuciones locales de navegador aprobadas tras las correcciones:
+cinco recorridos operativos y tres de navegación en tres navegadores. Las
+reejecuciones de pagos y fotos también pasan. Compilación, tipos y lint aprobados.
+En producción se verificaron altas ficticias, cobros registrados sin dinero real,
+lectura del alumno en pagos, carga y lectura privada en R2 y vista de asistencia.
+Android completó todo el recorrido alojado sin errores. iPhone completó el
+recorrido de staging sin almacenamiento, y se revisaron los pasos de producción
+con carga y visualización de imagen. La navegación normal repetida en WebKit
+principal terminó sin errores ni peticiones fallidas. Se comprobaron seis
+páginas públicas de acceso y dos rechazos de exportación anónima.
+No se han realizado cargos externos en estas pruebas.
 
 
 ## 19/10/2026. Historial personal independiente de la academia

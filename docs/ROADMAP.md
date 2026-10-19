@@ -5,8 +5,9 @@
 Implementados recorridos por tarea para cobros y material, SKU opcional y alta
 atómica de existencias. Acceso Fotos de clase añadido a escritorio y móvil.
 Migración 76 aplicada y verificada sin modificar registros previos. Pruebas
-funcionales con datos ficticios y revisión visual completadas. Ver entrega
-vigente en HANDOFF_LATEST para publicación y límites de integración.
+funcionales con datos ficticios y revisión visual completadas. Publicado sobre
+28b3969, con CI 39270221323 aprobada y verificación alojada en ambos dominios.
+Ver HANDOFF_LATEST para pruebas y límites de integración.
 El reconocimiento facial real continúa pendiente de configuración y validación
 del proveedor. No se habilita por mejorar su acceso en la interfaz.
 
