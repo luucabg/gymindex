@@ -1,5 +1,18 @@
 # Roadmap vigente
 
+## 20/10/2026. Prueba externa con personajes ficticios
+
+AWS Frankfurt y R2 de staging probados con seis caras ficticias. Cinco referencias,
+una desconocida, revisión desde navegador móvil, seis asistencias sin duplicados,
+retirada de permiso y borrado físico externo verificados. Aplicación, Auth y base
+locales; no equivale a ejecución alojada ni a precisión con personas reales.
+
+El adaptador incorpora reintentos acotados tras crear una colección y confirmación
+adicional de ausencia antes de cerrar su borrado. Puerta completa aprobada, con
+91 unitarias y 89 PostgreSQL/PGlite; publicación registrada en HANDOFF_LATEST.
+Producción y procesamiento general siguen desactivados. Siguiente paso: fotos
+independientes y validación de la sede, ejecución alojada y teléfonos físicos.
+
 ## 20/10/2026. Preparación de AWS para reconocimiento
 
 Credencial exclusiva de staging, colección vacía y exclusión de uso de Rekognition

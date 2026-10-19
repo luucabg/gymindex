@@ -1,6 +1,64 @@
 # Preparación del piloto facial
 
-Estado: acceso técnico de AWS configurado y comprobado con una colección vacía en Frankfurt. No se han enviado fotografías a Rekognition ni hay una medición de precisión. El procesamiento sigue desactivado. Las pruebas que interceptan el SDK y las coincidencias sintéticas no son una validación del reconocimiento.
+Estado: integración externa probada con la imagen de seis personajes ficticios aportada por el propietario. AWS Frankfurt y R2 de staging reales; aplicación, Auth y PostgreSQL locales. Cinco referencias identificadas correctamente y una cara sin referencia dejada como desconocida. Revisión humana, asistencia sin duplicados y borrado comprobados. El procesamiento general y el de producción siguen desactivados. No hay todavía una medición de precisión con fotografías independientes de personas reales.
+
+## Prueba externa con la fotografía ficticia, 20/10/2026
+
+El titular aporta `Six-Man Martial Arts Team Portrait.png`, confirma que sus
+personajes son ficticios y pide probarla. Se usa una academia ficticia local,
+sin datos de Felipe ni otras academias. Conserva el límite autorizado de 1 USD.
+
+Se detectan seis caras y se preparan cinco fotos de referencia, a 256 por 256,
+mediante recortes de esa misma imagen. Las llamadas pasan por el adaptador y el
+trabajador reales, almacenamiento R2 privado europeo y RPC con Supabase Auth y
+PostgreSQL locales. Las condiciones y firmas de las fichas son fixtures explícitos
+para personajes ficticios; no son consentimientos de personas reales.
+
+Resultados observados:
+
+- Seis caras detectadas; cinco coincidencias correctas y una desconocida a un
+  umbral de prueba de 99. Ese umbral no queda calibrado para personas reales.
+- Análisis del grupo en 1.823 ms, con siete operaciones de AWS. Medición de esta
+  única imagen, sin conclusión sobre capacidad general o precisión.
+- Alta repetida de referencia mantiene cinco vectores. Subir de nuevo la misma
+  foto a la misma clase se cancela por duplicado antes de otro análisis de pago.
+- Interfaz comprobada con Playwright en Chrome escritorio, WebKit iPhone 13 y
+  Chrome Pixel 7 emulados. Imagen cargada, seis recuadros, confirmación bloqueada
+  hasta decidir la cara desconocida, búsqueda y asignación en iPhone, seis
+  asistencias revisadas y sin duplicados al repetir la confirmación o recargar.
+  Capturas revisadas sin desbordamiento horizontal; no sustituye teléfonos reales.
+- Retirar un permiso elimina su vector y conserva la asistencia. La limpieza final
+  confirma cero vectores en AWS y ausencia física de ocho objetos en R2. El primer
+  intento fallido eliminó otro objeto. Se conserva el original del propietario.
+- Se contabilizaron 23 operaciones de análisis intentadas, incluidos diagnóstico
+  y rechazo inicial. Estimación conservadora: 0,0276 USD antes de almacenamiento
+  e impuestos; no es una factura emitida por AWS. El ejecutor tenía un tope de 80
+  operaciones y reintentos SDK desactivados. No se instaló el cron facial.
+
+El primer IndexFaces devolvió AccessDenied tras crear la colección; un nuevo
+intento con los mismos permisos funcionó. DescribeCollection devolvió además
+ausencia mientras ListFaces encontraba la colección. La propagación de metadatos
+y etiquetas es una explicación compatible con la documentación de AWS, no una
+causa interna confirmada por el proveedor. El adaptador incorpora hasta tres
+reintentos breves solo tras creación y solo para rechazos conocidos, comprueba
+otra vez el permiso del alumno y no reintenta respuestas de indexación inciertas.
+El borrado exige comprobar también ListFaces si Describe indica ausencia. Las
+restricciones IAM no se han ampliado ni eliminado.
+
+Regresión reproducida antes de corregir: dos pruebas fallaban. Después pasan las
+11 del adaptador, 91 unitarias y 89 PostgreSQL/PGlite de la puerta completa, tipos,
+lint y build. El primer intento de navegador tuvo una configuración de canal
+incorrecta, otro se interrumpió por recompilaciones del servidor dev y otro no
+desplazaba la foto de carga diferida a pantalla. Corregido el ejecutor, el recorrido
+real pasó contra la compilación de producción local en los tres navegadores.
+
+Evidencias privadas: `.local/aws-pilot/portrait/report.json`, `ui-report.json`,
+`attempt-1-report.json`, capturas y `verify-release.log`. La imagen, recortes,
+credenciales y respuestas con identificadores no se versionan. Comandos y
+publicación en HANDOFF_LATEST. Las referencias obtenidas de la misma foto prueban
+la conexión y el recorrido, pero no reconocimiento entre fotografías distintas.
+
+Fuente técnica: [consistencia de IAM y etiquetas](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot.html#troubleshoot_general_eventual-consistency).
 
 ## Preparación de AWS, 20/10/2026
 
@@ -108,9 +166,9 @@ Sandbox puede seguir utilizándose. No sustituir una venta por un autocobro web.
 
 ## Para comenzar la prueba con fotografías
 
-La cuenta AWS está autorizada y preparada para staging. El propietario indica que las fotos de prueba corresponden a adultos autorizados; todavía faltan la sede concreta, los archivos y comprobar que la autorización cubre este procesamiento en AWS. No subir fotos reales a Git ni al directorio público.
+La cuenta AWS está autorizada y preparada para staging. El 20/10/2026 el propietario confirma que la autorización de los adultos incluye esta prueba, la conservación temporal en R2 europeo y el procesamiento con AWS Rekognition en Frankfurt. Autoriza hasta 1 USD para el primer lote controlado, incluidas pruebas y eliminación de referencias. Esta confirmación no sustituye la evidencia individual ni la revisión exigida por los controles de la sede. No habilita procesamiento general ni producción.
 
-Antes de llamar al proveedor se necesita autorización de coste, con la tarifa vigente de la región y un límite de prueba. Una foto de grupo implica una detección y búsquedas por cara, además de indexación y almacenamiento de referencias. No asumir que hay cuota gratuita. Consultar [precios oficiales](https://aws.amazon.com/rekognition/pricing/).
+Faltan los archivos y concretar la sede o indicar que es una prueba privada independiente. Preparar un lote pequeño, con una foto individual por participante y fotos de grupo distintas, todas con adultos autorizados. No subir fotos reales a Git ni al directorio público. Antes de ejecutarlo, contar las llamadas máximas, incluidos reintentos, y mantener desactivada la cola abierta. El importe autorizado no es un corte automático de AWS. La tarifa regional se volvió a consultar el 20/10/2026 y mantiene 0,0012 USD por operación. No asumir cuota gratuita. Consultar [precios oficiales](https://aws.amazon.com/rekognition/pricing/).
 
 Configurar y comprobar la exclusión de uso para mejora de servicios de IA en AWS Organizations antes de procesar fotos. Marcar una variable no configura esa política. Revisar [FAQ de Rekognition](https://aws.amazon.com/rekognition/faqs/) y [políticas de exclusión](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html). No prometer que AWS nunca conserva entradas sin comprobar las condiciones reales de la cuenta y del servicio.
 

@@ -1,5 +1,25 @@
 # Estado vigente de gymindex
 
+## 20/10/2026. Primera foto ficticia procesada con AWS real
+
+Fotografía de seis personajes ficticios aportada por el propietario. AWS detectó
+las seis caras, reconoció cinco referencias y dejó la sexta sin asignar. Revisión
+en escritorio, WebKit iPhone y Chrome Android emulados, asignación manual y seis
+asistencias sin duplicados, con aplicación, Auth y PostgreSQL locales y R2 real de
+staging. No se habilitó procesamiento general ni producción.
+
+Corregidos el rechazo transitorio tras crear una colección y la aceptación de un
+borrado basada solo en DescribeCollection. Reintentos acotados y comprobación de
+ListFaces, sin ampliar permisos. Once pruebas del adaptador; puerta completa con
+91 unitarias, 89 PostgreSQL/PGlite, tipos, lint y build aprobada. Borrado externo
+confirmado: cero vectores y ocho objetos R2 del lote retirados, más el objeto del
+primer intento fallido. Coste de análisis estimado para 23 intentos: 0,0276 USD.
+
+La misma imagen se usó para referencias y búsqueda. Falta medir con fotos
+independientes, validar cada sede y completar cámara en teléfonos físicos y
+ejecución alojada del motor. Evidencia y publicación en HANDOFF_LATEST y matriz
+RELEASE_READINESS. No se presenta este resultado como precisión de un piloto real.
+
 ## 20/10/2026. AWS preparado para piloto aislado
 
 Código funcional e709ca6a81ae6d25f977d182ec6873a7bf007a88. El adaptador crea
@@ -22,8 +42,11 @@ desactivado; producción sin credencial de Rekognition. R2 de staging ya tiene
 bucket privado europeo y clave exclusiva, con acceso de producción denegado.
 Avisos AWS de 1 y 5 USD guardados con autorización y destinatario
 verificado en la consola; no son un límite automático ni se provocó gasto para
-comprobar su entrega. Faltan fotos, sede, alcance de autorización, límite
-de consumo, prueba de reconocimiento y borrado de vectores reales.
+comprobar su entrega. El propietario confirma el alcance de autorización para
+R2 europeo y Rekognition Frankfurt y autoriza hasta 1 USD para el primer lote
+controlado. Faltan fotos, sede o contexto privado, evidencia individual y prueba
+de reconocimiento y borrado de vectores reales. No habilita producción ni una
+cola abierta; el importe autorizado no configura un corte automático en AWS.
 
 R2 externo: seis comprobaciones de acceso y diez de conservación aprobadas. Los
 siete objetos de la prueba de conservación se eliminaron. SQL de esa prueba en

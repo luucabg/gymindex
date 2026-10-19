@@ -85,3 +85,64 @@ test('a lost deletion acknowledgement is resolved only by verifying absence in t
  await provider.remove(collection,'reference',face);assert.equal(verified,1);present=true;
  await assert.rejects(provider.remove(collection,'reference',face),/deletion_incomplete/);
 });
+
+test('new collection propagation retries only confirmed denials and rechecks consent',async()=>{
+ for(const revoked of [false,true]){
+  let described=0,indexed=0,checks=0;
+  const provider=rekognition(config,sdk(async c=>{
+   if(c.constructor.name==='DescribeCollectionCommand'){
+    if(++described===1)throw Object.assign(Error('missing'),{name:'ResourceNotFoundException'});
+    return{CollectionARN:`arn:aws:rekognition:${config.region}:${config.accountId}:collection/${collection}`};
+   }
+   if(c.constructor.name==='CreateCollectionCommand')return{};
+   if(c.constructor.name==='DetectFacesCommand')return{FaceDetails:[{}]};
+   if(++indexed===1)throw Object.assign(Error('tags not yet visible'),{name:'AccessDeniedException'});
+   return{FaceRecords:[{Face:{FaceId:face}}]};
+  }),identity());
+  const run=()=>provider.enroll(photoBytes,collection,randomUUID(),async()=>{checks++;if(revoked&&indexed)throw Error('withdrawn');});
+  const photoBytes=await photo();
+  if(revoked){await assert.rejects(run(),/withdrawn/);assert.equal(indexed,1);}
+  else{assert.equal((await run()).face,face);assert.equal(indexed,2);}
+  assert.ok(checks>=4);
+ }
+});
+
+test('an existing collection denial or uncertain indexing result is never retried',async()=>{
+ for(const failure of ['AccessDeniedException','TimeoutError']){
+  let indexed=0;const provider=rekognition(config,sdk(async c=>{
+   if(c.constructor.name==='DescribeCollectionCommand')return{CollectionARN:`arn:aws:rekognition:${config.region}:${config.accountId}:collection/${collection}`};
+   if(c.constructor.name==='DetectFacesCommand')return{FaceDetails:[{}]};
+   indexed++;throw Object.assign(Error('index failed'),{name:failure});
+  }),identity());
+  await assert.rejects(provider.enroll(await photo(),collection,randomUUID(),async()=>{}),/index failed/);assert.equal(indexed,1);
+ }
+});
+
+test('a missing collection description alone cannot acknowledge deletion',async()=>{
+ for(const actuallyMissing of [false,true]){
+  let listed=0;const provider=rekognition(config,sdk(async c=>{
+   if(c.constructor.name==='DescribeCollectionCommand')throw Object.assign(Error('not visible'),{name:'ResourceNotFoundException'});
+   assert.equal(c.constructor.name,'ListFacesCommand');listed++;
+   if(actuallyMissing)throw Object.assign(Error('missing'),{name:'ResourceNotFoundException'});
+   return{Faces:[{FaceId:face,ExternalImageId:'reference'}]};
+  }),identity());
+  if(actuallyMissing)await provider.remove(collection,'reference',face);
+  else await assert.rejects(provider.remove(collection,'reference',face),/deletion_incomplete/);
+  assert.equal(listed,1);
+ }
+});
+
+test('new collection denials have a fixed retry ceiling and metadata is verified after propagation',async()=>{
+ let described=0,indexed=0;
+ const provider=rekognition(config,sdk(async c=>{
+  if(c.constructor.name==='DescribeCollectionCommand'){
+   if(++described<=2)throw Object.assign(Error('not visible yet'),{name:'ResourceNotFoundException'});
+   return{CollectionARN:`arn:aws:rekognition:${config.region}:${config.accountId}:collection/${collection}`};
+  }
+  if(c.constructor.name==='CreateCollectionCommand')return{};
+  if(c.constructor.name==='DetectFacesCommand')return{FaceDetails:[{}]};
+  indexed++;throw Object.assign(Error('persistent denial'),{name:'AccessDeniedException'});
+ }),identity());
+ await assert.rejects(provider.enroll(await photo(),collection,randomUUID(),async()=>{}),/persistent denial/);
+ assert.equal(described,3);assert.equal(indexed,4);
+});

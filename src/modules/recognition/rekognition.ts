@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import {setTimeout as delay} from 'node:timers/promises';
 import {RekognitionClient,CreateCollectionCommand,DescribeCollectionCommand,DetectFacesCommand,IndexFacesCommand,SearchFacesByImageCommand,DeleteFacesCommand,ListFacesCommand} from '@aws-sdk/client-rekognition';
 import {STSClient,GetCallerIdentityCommand} from '@aws-sdk/client-sts';
 import type {FacialConfig} from './config.ts';
@@ -21,25 +22,43 @@ export function rekognition(config:FacialConfig,client=new RekognitionClient({re
  async function verify(){const account=await identity.send(new GetCallerIdentityCommand({}),{abortSignal:signal});if(account.Account!==config.accountId)throw Error('invalid_provider_context');}
  async function describe(id:string){collection(id);const d=await client.send(new DescribeCollectionCommand({CollectionId:id}),{abortSignal:signal});if(d.CollectionARN!==`arn:aws:rekognition:${config.region}:${config.accountId}:collection/${id}`)throw Error('invalid_provider_context');return d;}
  async function image(bytes:Uint8Array){return sharp(bytes,{limitInputPixels:24_000_000}).rotate().flatten({background:'#fff'}).jpeg({quality:92}).toBuffer();}
+ async function afterCreation<T>(operation:()=>Promise<T>,retryable:string[]):Promise<T>{
+  for(let attempt=0;;attempt++){
+   try{return await operation();}
+   catch(error){
+    if(!(error instanceof Error)||!retryable.includes(error.name)||attempt>=3)throw error;
+    // Resource metadata and ABAC tags may propagate after CreateCollection succeeds.
+    await delay([250,750,1500][attempt],undefined,{signal});
+   }
+  }
+ }
  return{
   verify,
   async enroll(bytes:Uint8Array,id:string,referenceId:string,authorize:()=>Promise<void>){
    collection(id);if(!/^[a-f0-9-]{36}$/.test(referenceId))throw Error('invalid_reference');await authorize();
+   let newlyCreated=false;
    try{await describe(id);}catch(error){
     if(!(error instanceof Error)||error.name!=='ResourceNotFoundException')throw error;
     try{await send(new CreateCollectionCommand({CollectionId:id,Tags:{Project:'gymindex',Environment:config.namespace==='gymindex-staging'?'staging':'local'}}));}
     catch(createError){if(!(createError instanceof Error)||createError.name!=='ResourceAlreadyExistsException')throw createError;}
     // Another enrollment may create the collection first; always verify its ARN.
-    await describe(id);
+    await afterCreation(()=>describe(id),['ResourceNotFoundException']);newlyCreated=true;
    }
    const jpeg=await image(bytes);await authorize();const faces=await client.send(new DetectFacesCommand({Image:{Bytes:jpeg},Attributes:['DEFAULT']}),{abortSignal:signal});
    if(faces.FaceDetails?.length!==1)throw Error('single_face_required');
-   await authorize();const result=await client.send(new IndexFacesCommand({CollectionId:id,Image:{Bytes:jpeg},ExternalImageId:referenceId,MaxFaces:1,QualityFilter:'AUTO',DetectionAttributes:['DEFAULT']}),{abortSignal:signal});
+   const index=async()=>{await authorize();return client.send(new IndexFacesCommand({CollectionId:id,Image:{Bytes:jpeg},ExternalImageId:referenceId,MaxFaces:1,QualityFilter:'AUTO',DetectionAttributes:['DEFAULT']}),{abortSignal:signal});};
+   const result=await (newlyCreated?afterCreation(index,['AccessDeniedException','ResourceNotFoundException']):index());
    const face=result.FaceRecords?.[0]?.Face?.FaceId;if(result.FaceRecords?.length!==1||!face)throw Error('face_quality');
    return{face,model:result.FaceModelVersion||''};
   },
   async remove(id:string,referenceId:string,faceId:string|null){
-   collection(id);try{await describe(id);}catch(error){if(error instanceof Error&&error.name==='ResourceNotFoundException')return;throw error;}
+   collection(id);try{await describe(id);}catch(error){
+    if(!(error instanceof Error)||error.name!=='ResourceNotFoundException')throw error;
+    // A newly created collection can briefly be missing from Describe but present in ListFaces.
+    try{await client.send(new ListFacesCommand({CollectionId:id,MaxResults:1}),{abortSignal:signal});}
+    catch(listError){if(listError instanceof Error&&listError.name==='ResourceNotFoundException')return;throw listError;}
+    throw Error('deletion_incomplete');
+   }
    const ids:string[]=[];
    if(faceId)ids.push(faceId);
    else{let token:string|undefined;for(let page=0;page<20;page++){

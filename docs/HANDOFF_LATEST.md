@@ -1,5 +1,68 @@
 # Entrega y reanudación
 
+## 20/10/2026. Imagen ficticia, reconocimiento externo y revisión móvil
+
+El propietario aporta Six-Man Martial Arts Team Portrait.png y confirma que sus
+seis personajes son ficticios. Se ejecuta el lote autorizado, con tope adicional
+de 80 llamadas de análisis en el ejecutor y sin cron. Aplicación/Auth/PostgreSQL
+locales, cuenta AWS de staging en Frankfurt y bucket R2 aislado real.
+
+Resultado: seis caras detectadas, cinco referencias reconocidas y una desconocida.
+Siete operaciones y 1.823 ms para analizar el grupo. Seis asistencias tras revisión
+desde WebKit iPhone, sin duplicados en reintento y recarga desde los tres navegadores.
+Foto repetida descartada antes de analizar otra vez. Retirada de un permiso borra
+su vector; limpieza final con cero vectores y ocho objetos R2 ausentes. El primer
+intento fallido borró su único objeto. Total de análisis intentados: 23; estimación
+conservadora 0,0276 USD, antes de almacenamiento e impuestos, sin factura AWS.
+
+Defectos observados: rechazo IndexFaces inmediato tras CreateCollection que no
+persiste con los mismos permisos, y DescribeCollection ausente mientras ListFaces
+sí ve el recurso. Corregidos con reintentos acotados tras creación, nueva comprobación
+del consentimiento y contraste del borrado. No ampliar IAM ni cambiar controles.
+La explicación de propagación de etiquetas es compatible con AWS, no confirmación
+de su causa interna. No se reintenta una indexación con resultado incierto.
+
+Comandos reales, desde la raíz del proyecto:
+
+- node scripts/local-v3.mjs script --experimental-strip-types .local/aws-pilot/portrait.mjs prepare --allow-paid-analysis "--photo=C:\Users\skr\Downloads\Six-Man Martial Arts Team Portrait.png" --payments-disabled
+- node scripts/local-v3.mjs script .local/aws-pilot/serve-portrait.mjs --payments-disabled
+- node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config .local/aws-pilot/portrait-ui.config.ts --payments-disabled: 1 recorrido aprobado, contiene escritorio, WebKit iPhone 13 y Chrome Pixel 7.
+- node scripts/local-v3.mjs script --experimental-strip-types .local/aws-pilot/portrait.mjs cleanup --payments-disabled: duplicado sin análisis, retirada y borrado aprobados.
+- node scripts/local-v3.mjs verify --payments-disabled: 91 unitarias, 89 PostgreSQL/PGlite, tipos, lint y build aprobados.
+
+Las pruebas nuevas del adaptador reprodujeron dos fallos antes de corregirlos.
+Ahora pasan las 11. Los intentos de navegador fallidos y su corrección del ejecutor
+se describen en FACIAL_PILOT. Capturas revisadas: desktop-real-candidates.png,
+iphone-real-candidates.png, android-real-candidates.png e iphone-unknown-assigned.png,
+en .local/aws-pilot/portrait. No hay solapamiento de recuadros ni desbordamiento
+horizontal en esta imagen y estos tamaños. No son teléfonos físicos.
+
+La fotografía se usa también para extraer las referencias. No demuestra precisión
+entre fotos distintas. Documentos y firmas de este lote son fixtures explícitos
+de personajes ficticios, no consentimientos reales. Producción y motor general
+siguen desactivados. No migración ni cambios de credenciales. Publicación de la
+corrección pendiente de comprobar al registrar esta evidencia.
+
+## 20/10/2026. Autorización del primer lote facial
+
+El propietario confirma autorización de los adultos para la prueba, almacenamiento
+temporal en R2 europeo y procesamiento en Rekognition Frankfurt. Autoriza hasta
+1 USD para el primer lote controlado y el borrado de referencias. No es un precio
+por foto ni un límite automático de AWS. No habilitar cron ni cola abierta.
+Faltan los archivos y precisar sede o contexto privado; no inventar firmas ni
+aprobaciones de una academia. Procesamiento todavía desactivado, sin fotos enviadas.
+
+Verificación dirigida del código e709ca6, sin cambios funcionales:
+
+- node --experimental-strip-types --test tests/rekognition.test.ts tests/db/recognition.test.ts tests/db/biometric-consent.test.ts: 21 aprobadas.
+- node --experimental-strip-types --test tests/db/face-preparation.test.ts: 1 aprobada.
+
+Transporte AWS interceptado y PostgreSQL/PGlite aislado. No acreditan precisión
+real. Tarifa Frankfurt consultada de nuevo: 0,0012 USD por detección, indexación o
+búsqueda; una foto con 20 caras requiere 21 operaciones, aproximadamente 0,0252
+USD, sin créditos ni impuestos. Preparar y contar un lote acotado cuando lleguen
+los archivos, conservar la revisión humana y comprobar el borrado posterior.
+
 ## 20/10/2026. AWS staging y bloqueo de vendedor Square
 
 SHA funcional e709ca6a81ae6d25f977d182ec6873a7bf007a88, enviado a main.
