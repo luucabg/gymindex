@@ -26,6 +26,13 @@ La captura alojada de Configuración reveló que el dl heredaba dos columnas
 del contenedor settings-list. Una regresión nueva reprodujo la misma fila en
 WebKit. La regla se restringe dentro del componente para conservar una columna
 en ambos contenedores. No se modifica el resto de listas de datos.
+Una comprobación posterior del punto de pulsación reprodujo otro defecto:
+la navegación inferior tapaba el botón después de un desplazamiento automático.
+La prueba falla antes del cambio. Se reserva el área inferior también con
+scroll-padding-bottom en el documento privado móvil, reutilizando el margen
+existente de 96 px y safe-area. Afecta al desplazamiento de todos los formularios,
+sin añadir espacios visuales ni modificar la web pública. Referencia:
+[MDN, scroll-padding-bottom](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scroll-padding-bottom).
 Capturas previas: .local/location-expansion/before-desktop.png y before-mobile.png.
 Capturas posteriores: .local/location-expansion/results. Detector Impeccable:
 avisos orientativos de escala frente a DESIGN.md, sin justificación para rehacer
