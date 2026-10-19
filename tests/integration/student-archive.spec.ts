@@ -3,6 +3,18 @@ import {academy,identity,invitation,login,maintenance} from './fixtures';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 
+test('student without any remaining academy still signs in to retained history instead of academy onboarding',async({page},info)=>{
+ const owner=await academy(),pupil=await identity('archive-only'),student=randomUUID();
+ expect((await owner.db.rpc('save_student_details',{p_org:owner.org.id,p_location:owner.location,p_id:student,p_name:'Única academia ficticia',p_discipline:'BJJ',p_grade:'White',p_active:true,p_birth_date:'2000-01-01',p_identity:''})).error).toBeNull();
+ expect((await owner.db.rpc('invite_student_account',{p_student:student,p_email:pupil.email,p_locale:'es'})).error).toBeNull();
+ expect((await pupil.db.rpc('accept_student_account',{p_token:await invitation(pupil),p_version:'2026-10-19.2'})).error).toBeNull();
+ expect((await owner.db.rpc('disconnect_student_account',{p_student:student})).error).toBeNull();
+ maintenance(`begin;delete from public.billing_incidents where organization_id='${owner.org.id}' and student_id='${student}';delete from public.students where organization_id='${owner.org.id}' and id='${student}';commit;`);
+ await login(page,pupil);await expect(page).toHaveURL(/\/es\/training$/);await expect(page.getByRole('heading',{name:'Academias anteriores'})).toBeVisible();await expect(page.locator('.sports-timeline>li')).toHaveCount(1);await expect(page.getByText('1 registro conservado',{exact:true})).toBeVisible();
+ const exported=await(await page.request.get('/api/student-history')).json();expect(exported.academies).toHaveLength(0);expect(exported.archives).toHaveLength(1);expect(exported.history).toHaveLength(1);
+ await page.waitForLoadState('networkidle');await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));const dir=`.local/student-archive/${info.project.name}`;await mkdir(dir,{recursive:true});await page.screenshot({path:`${dir}/05-no-linked-academies.png`,fullPage:true,scale:'css'});
+});
+
 test('personal history survives unlink and source deletion, then shares and erases independently',async({page,browser},info)=>{
  const source=await academy(),target=await academy(),pupil=await identity('archive'),a=randomUUID(),b=randomUUID(),errors:string[]=[];
  page.on('pageerror',e=>errors.push(e.message));

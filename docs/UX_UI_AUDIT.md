@@ -15,12 +15,16 @@ entender la situación sin mezclar matrícula actual con trayectoria. No se ha
 realizado un estudio con usuarios.
 
 Capturas reales locales antes y después de conservar y borrar el origen:
-`.local/student-archive/{desktop,iphone,android}`. Tres recorridos nuevos completos
-aprobados, además de los doce anteriores. Sin desbordamiento horizontal ni
+`.local/student-archive/{desktop,iphone,android}`. Seis recorridos nuevos completos
+aprobados, además de los doce anteriores. Incluye no tener ninguna academia
+vinculada y conservar el acceso, los registros y la exportación. Sin desbordamiento horizontal ni
 solapamientos observados. Una primera prueba de limpieza falló por permisos y
 referencias de incidencias; se corrigió el mantenimiento de datos ficticios, sin
-rebajar la seguridad de la aplicación. Publicación y comprobación alojada
-pendientes en este punto. No comprobado en dispositivos físicos.
+rebajar la seguridad de la aplicación. Publicado sobre 14bf3c3 y comprobado en
+staging/iPhone y principal/iPhone/Android, con ES/EN/PT. Capturas en
+`.local/student-archive/hosted-main` y `hosted-stage`, sin solapamientos observados.
+La revisión de capturas detectó el plural «1 registros»; corregido y comprobado
+en los tres perfiles. No comprobado en dispositivos físicos ni lector de pantalla.
 
 
 ## 19/10/2026. Cuenta personal de alumno

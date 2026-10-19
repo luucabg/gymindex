@@ -15,12 +15,47 @@ vinculado. Cerrar el área elimina las copias, no las fichas de las academias.
 Migración 75 aplicada en staging y principal, con copias de esquema, datos y
 roles y comparación transaccional de 28 tablas previas sin cambios. Staging:
 retención, consulta autorizada y revocación comprobadas contra Supabase alojado.
-78 pruebas unitarias y 78 de base de datos aprobadas. Quince escenarios de
+78 pruebas unitarias y 78 de base de datos aprobadas. Dieciocho escenarios de
 navegador distintos verificados en local, con corrección y reejecución de la
 preparación del borrado ficticio. Incluyen Chrome de escritorio, WebKit iPhone y
-Chrome Android. Compilación, tipos y lint aprobados; publicación de interfaz y
-recorrido alojado de esta revisión pendientes en este punto.
+Chrome Android, incluido el acceso cuando ya no queda ninguna academia vinculada.
+Compilación, tipos y lint aprobados. Publicado en ambos dominios sobre 14bf3c3,
+con CI 39255824773 aprobada. Tres recorridos alojados aprobados: iPhone en staging
+y principal, Android en principal. Se verificaron eliminación del origen ficticio,
+retención, exportación, compartir, revocar y eliminar solo la copia personal.
+Seis combinaciones de dominio/idioma y dos exportaciones anónimas rechazadas.
+La revisión visual final corrige el singular «1 registro conservado»; ese ajuste
+está probado en los tres navegadores y pendiente de su publicación final.
 
+
+### Comandos y evidencias de esta revisión
+
+- `npm test`: 78/78. `npm run test:db`: 78/78. Incluye actualizar una base 74 con
+  vínculos existentes y la ejecución de `purge_closed_trials()` sobre datos
+  ficticios. Sin cambios en las reglas de conservación o facturación del equipo.
+- `node .local/release-audit/local-env.mjs script node_modules/@playwright/test/cli.js test --config playwright.student.config.ts`:
+  doce casos anteriores aprobados; la preparación de los tres nuevos se corrigió
+  y se reejecutó. El caso adicional sin ninguna academia pasó en los tres perfiles.
+  Total de escenarios distintos comprobados: dieciocho.
+- `npm run typecheck`, `npm run lint`, compilación local de producción,
+  `git diff --check`, `npm run check:staged` y exportación sin secretos aprobados.
+- Migración: `.local/student-accounts/migration75.mjs`, modos `backup` y `apply`,
+  staging antes de principal. Copias y huellas en `.local/release-audit/migration75`.
+  28 tablas previas idénticas; ninguna retención automática de cuentas anteriores.
+- Publicación y alias verificados mediante `.local/ux-release/vercel.mjs`.
+  Recorridos externos en `.local/student-accounts/hosted75.mjs`. La prueba espera
+  el estado final de la retirada, no la desaparición momentánea del botón durante
+  el envío. Una primera ejecución se adelantó al guardado; no fue un permiso
+  persistente ni se cambió el código de permisos para hacerla pasar.
+- Capturas inspeccionadas y resultados sin claves en `.local/student-archive`,
+  con carpetas `hosted-main` y `hosted-stage`. En iPhone alojado se verificaron
+  foco por teclado y controles principales de al menos 44 por 44 píxeles.
+
+Límites: navegadores reales con emulación móvil, no teléfonos físicos ni lector
+ de pantalla. Los ascensos son registros de academia, no homologaciones federativas.
+Las copias desconectadas indican que no se actualizan; una rectificación posterior
+sin academia disponible requiere revisión por soporte. Menores y tutores siguen
+fuera de este recorrido. No se usaron alumnos reales, cobros ni Aimos.
 
 ## 19/10/2026. Cuenta única de alumno y varias academias
 

@@ -6,8 +6,8 @@ Implementada la copia independiente de cinturones y ascensos. Migración 75 en
 ambos entornos, sin copiar datos de alumnos automáticamente. Conserva procedencia,
 aceptación, confirmación de profesor y estado desconectado. Compartir, revocar,
 exportar y eliminar siguen bajo control del alumno. Pruebas locales y API de
-staging aprobadas; publicación de esta revisión pendiente de la verificación
-final descrita en HANDOFF_LATEST. Menores, perfiles públicos y homologación
+staging aprobadas. Publicado y verificado sobre 14bf3c3, con CI aprobada y tres
+recorridos alojados. Ajuste final de singular pendiente de publicación. Menores, perfiles públicos y homologación
 federativa siguen fuera del alcance.
 
 
@@ -21,8 +21,8 @@ Publicado en ambos dominios sobre 0dc29e0, con CI aprobada y tres recorridos
 alojados verificados. Evidencias y límites en HANDOFF_LATEST.
 
 Quedan fuera de esta fase tutores/menores, perfiles públicos, mensajería,
-validación federativa y archivo personal independiente cuando el origen borra
-los datos. No cambia la conservación vigente de las academias.
+validación federativa. La conservación independiente del origen se ha completado
+en la revisión posterior descrita arriba. No cambia los plazos de las academias.
 
 ## 19/10/2026. Sedes adicionales y trayectoria del alumno
 

@@ -1,6 +1,8 @@
 # Cuenta de alumno
 
-Encargo autorizado el 19/10/2026. Implementada y publicada en ambos dominios sobre 0dc29e0. CI 39251188532 aprobada.
+Encargo autorizado el 19/10/2026. Publicación inicial 0dc29e0. Conservación
+independiente publicada sobre 14bf3c3, CI 39255824773 aprobada. Estado final de
+publicación en HANDOFF_LATEST.md.
 
 ## Decisiones y límites
 
@@ -115,7 +117,7 @@ ascensos. Las condiciones explican el alcance; no sustituyen revisión jurídica
 - `tests/db/student-archive.test.ts`: conservación tras purga completa,
   exportación limitada, correcciones, confirmaciones retiradas, permisos ajenos,
   caducidad, revocación, desconexión, reconexión sin duplicados, cierre y edad.
-- `playwright.student.config.ts`: 15 escenarios distintos en los tres perfiles.
+- `playwright.student.config.ts`: 18 escenarios distintos en los tres perfiles.
   El nuevo recorrido incluye aceptar conservación, desvincular, eliminar solo
   el origen ficticio, exportar, compartir, comprobar la ficha receptora y borrar
   únicamente la copia personal. La limpieza de la prueba usa mantenimiento
@@ -127,3 +129,11 @@ ascensos. Las condiciones explican el alcance; no sustituyen revisión jurídica
   No se recupera historia al borrar: las copias ya existen por solicitud previa.
 - No se ha verificado una homologación deportiva, un proceso de tutela ni una
   revisión jurídica externa de las condiciones. No se promete ninguno.
+
+Recorridos alojados de la conservación: tres aprobados sobre 14bf3c3, iPhone en
+staging y principal, Android en principal. Se eliminó únicamente la ficha ficticia
+creada para cada ejecución, con comprobación de identificador, organización,
+nombre sintético y ausencia de relaciones financieras. La copia permaneció,
+pudo compartirse, revocarse y finalmente eliminarse desde la cuenta del alumno.
+No quedan esas copias de prueba. Se mantienen las identidades y fichas sintéticas
+previas para repetir las comprobaciones. No hubo cargos ni datos de alumnos reales.

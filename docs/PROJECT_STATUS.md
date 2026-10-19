@@ -15,11 +15,17 @@ vinculado. Cerrar el área elimina las copias, no las fichas de las academias.
 Migración 75 aplicada en staging y principal, con copias de esquema, datos y
 roles y comparación transaccional de 28 tablas previas sin cambios. Staging:
 retención, consulta autorizada y revocación comprobadas contra Supabase alojado.
-78 pruebas unitarias y 78 de base de datos aprobadas. Quince escenarios de
+78 pruebas unitarias y 78 de base de datos aprobadas. Dieciocho escenarios de
 navegador distintos verificados en local, con corrección y reejecución de la
 preparación del borrado ficticio. Incluyen Chrome de escritorio, WebKit iPhone y
-Chrome Android. Compilación, tipos y lint aprobados; publicación de interfaz y
-recorrido alojado de esta revisión pendientes en este punto.
+Chrome Android, incluido el acceso cuando ya no queda ninguna academia vinculada.
+Compilación, tipos y lint aprobados. Publicado en ambos dominios sobre 14bf3c3,
+con CI 39255824773 aprobada. Tres recorridos alojados aprobados: iPhone en staging
+y principal, Android en principal. Se verificaron eliminación del origen ficticio,
+retención, exportación, compartir, revocar y eliminar solo la copia personal.
+Seis combinaciones de dominio/idioma y dos exportaciones anónimas rechazadas.
+La revisión visual final corrige el singular «1 registro conservado»; ese ajuste
+está probado en los tres navegadores y pendiente de su publicación final.
 
 
 ## 19/10/2026. Cuenta personal de alumno implementada
