@@ -40,8 +40,18 @@ y [estado de conexión](https://developer.mozilla.org/en-US/docs/Web/API/Navigat
 La detección de conexión no acredita que un servidor esté disponible; se
 conservan los errores reales y la protección de datos de los formularios.
 
-Resultados finales y publicación: consultar la primera sección de
-RELEASE_READINESS.md y HANDOFF_LATEST.md.
+Producción: código 3e16d3c comprobado en WebKit iPhone y Chrome Android emulados.
+Instalación en ES/EN/PT sin desbordamiento, manifiesto, pantalla sin conexión y
+retorno al acceso aprobados, sin errores de página. Caché limitada a offline.html
+y el icono público de 192 px. Capturas hosted-install-gymindex.app-* revisadas y
+reporte hosted-gymindex.app.json. No se han escrito datos privados en producción.
+Staging: misma versión, acceso ficticio, aviso persistente con desplazamiento
+efectivo mayor de 200 px y menú móvil comprobados en ambos motores. Capturas
+hosted-private-offline-* revisadas. La última ejecución pasó sin errores de
+página ni filtros de excepciones; un intento previo registró un aviso de red
+intermitente de WebKit en el recorrido con desconexión forzada. No se declara corregido y queda
+incluido en la comprobación pendiente de Safari físico. Resultados completos
+y ajustes del guion en RELEASE_READINESS.md y HANDOFF_LATEST.md.
 
 ## 20/10/2026. Contraste alojado en staging
 

@@ -16,7 +16,14 @@ como ejecución de iOS físico. Capturas antes/después de siete pantallas y
 de instalación en ES/EN/PT hasta 320 px. No se amplía la caché privada.
 
 Sin migraciones, nuevos servicios ni activaciones de pagos o biometría.
-Publicación y regresiones finales se registran en RELEASE_READINESS y HANDOFF.
+Código 3e16d3c publicado en gymindex.app y staging.gymindex.app.
+CI 39421570637 aprobada. La comprobación alojada en WebKit iPhone y Chrome
+Android pasó instalación ES/EN/PT, manifiesto,
+recuperación sin conexión y exclusión de páginas privadas de la caché.
+Las 21 regresiones locales de navegación y operaciones también están aprobadas.
+Staging pasó también acceso ficticio, aviso después del desplazamiento y menú.
+Detalle de evidencias y aviso intermitente de WebKit en el recorrido sin conexión en
+RELEASE_READINESS y HANDOFF.
 Falta comprobar instalación, teclado y cámara en el iPhone físico del propietario.
 
 ## 20/10/2026. Preparación alojada sin fotografías de personas

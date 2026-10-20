@@ -32,10 +32,45 @@ de Clases es ahora el horario semanal. No se redujeron aserciones.
 
 Regresiones: 21 aprobadas en escritorio, WebKit iPhone y Chrome Android.
 Incluyen permisos de instructor y manager, menús, cuotas, material, fotos,
-conservación de borradores y varias sedes. Publicación pendiente de verificar.
+conservación de borradores y varias sedes.
+
+Código 3e16d3c242a622ff0e9bc9e58f24b2e9c7fed2c1 publicado y comprobado en
+gymindex.app y staging.gymindex.app. CI 39421570637 aprobada. Despliegues
+dpl_GdbYeBhCTL26KuRMBsEBauPtxFTQ y dpl_13jkPBdbqsD5aDU4vzSJ4C9FdMbX READY,
+con dominios asociados y puertas del mismo commit aprobadas.
+
+Comprobación alojada sin escrituras de datos de alumnos:
+
+```powershell
+node .local/pwa-polish/deployments.mjs verify 3e16d3c
+node .local/pwa-polish/hosted.mjs gymindex.app
+node .local/pwa-polish/hosted.mjs staging.gymindex.app
+```
+
+Ambos dominios pasaron instalación ES/EN/PT, manifiesto standalone, exclusión de
+páginas privadas de la caché y recuperación sin conexión en WebKit iPhone y Chrome
+Android emulados. Staging pasó además acceso con cuenta ficticia, configuración,
+aviso visible después de desplazarse y menú móvil. Capturas alojadas revisadas.
+Reportes hosted-gymindex.app.json y hosted-staging.gymindex.app.json, junto a
+deployments.json, en .local/pwa-polish. Estos scripts usan una cuenta ficticia
+local ignorada; no versionar sus credenciales.
+
+El guion alojado inicial seleccionaba también el correo oculto de reenvío y
+esperaba solo una redirección parcial del acceso. Se delimitó el formulario y la
+ruta final. La comprobación de desplazamiento se reforzó con posición efectiva
+mayor de 200 px, porque una captura precedía al final de la animación suave.
+Un intento posterior registró un aviso de red de WebKit sobre schedule/tasks
+en el recorrido con desconexión forzada; PhotoReminders captura el rechazo y la
+interfaz conservó el aviso y la navegación. La repetición instrumentada pasó sin
+filtrar excepciones. No se declara corregido ese comportamiento intermitente
+del motor ni se presenta como validación de Safari físico.
+
 Guion físico pendiente: instalar desde Safari, entrar con la cuenta habitual,
-abrir Añadir alumno y llegar a Guardar con teclado, cerrar/reabrir conservando
-el borrador, seleccionar una foto ficticia, perder conexión y reintentar.
+abrir Añadir alumno y llegar a Guardar con teclado. Intentar salir del formulario,
+cancelar el cierre y comprobar que conserva lo escrito. Seleccionar una foto
+ficticia, perder conexión y reintentar al recuperarla, sin recargar la página.
+La conservación del formulario en pantalla no promete recuperar un borrador
+después de cerrar la aplicación o de que el sistema descarte la pestaña.
 No hace falta activar biometría ni realizar pagos para estas comprobaciones.
 
 ## 20/10/2026. Cierre de preparación alojada sin fotos

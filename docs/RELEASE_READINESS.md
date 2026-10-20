@@ -4,13 +4,18 @@
 
 | Recorrido | Implementación | Prueba local | Externo | Publicado | Validación humana pendiente | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- |
-| Instalación y conexión | ES/EN/PT breve, aviso persistente, menú adaptado a instalación | PWA: 23 aprobadas, una omitida en escritorio; ocho comprobaciones finales de CSS | No necesita proveedor | Pendiente de verificar esta entrega | Instalar y reabrir en iPhone físico | tests/pwa; .local/pwa-polish/pwa-final.log y pwa-css-final.log |
-| Teclado y actualizaciones | Modal usa altura visual, protege borradores y fotos al actualizar | Geometría y ciclo de actualización simulados explícitamente; Auth y formularios reales locales | No necesita proveedor | Pendiente de verificar esta entrega | Teclado, giro y cámara físicos | mobile-experience.spec.ts, keyboard-*, before-* y after-* |
-| Navegación y operaciones | Componentes existentes y protección de formularios compartida | 21 aprobadas en escritorio, WebKit iPhone y Chrome Android; permisos de instructor y manager, cuotas, material y fotos | No se han repetido pagos externos | Pendiente de verificar esta entrega | Uso cotidiano por el entrenador | navigation.spec.ts, operations-ux.spec.ts, operations-final.log |
+| Instalación y conexión | ES/EN/PT breve, aviso persistente, menú adaptado a instalación | PWA: 23 aprobadas, una omitida en escritorio; ocho comprobaciones finales de CSS | No necesita proveedor | 3e16d3c en ambos dominios; instalación, manifiesto, pérdida de conexión y recuperación comprobados en WebKit y Chrome móviles | Instalar y reabrir en iPhone físico | tests/pwa; .local/pwa-polish/pwa-final.log, pwa-css-final.log y hosted-*.json |
+| Teclado y actualizaciones | Modal usa altura visual, protege borradores y fotos al actualizar | Geometría y ciclo de actualización simulados explícitamente; Auth y formularios reales locales | No necesita proveedor | Código 3e16d3c publicado; no se ha provocado una sustitución real del trabajador en dispositivos instalados | Teclado, giro, cámara y actualización físicos | mobile-experience.spec.ts, keyboard-*, before-* y after-* |
+| Navegación y operaciones | Componentes existentes y protección de formularios compartida | 21 aprobadas en escritorio, WebKit iPhone y Chrome Android; permisos de instructor y manager, cuotas, material y fotos | No se han repetido pagos externos | 3e16d3c en ambos dominios; sesión ficticia, configuración y menú comprobados en staging | Uso cotidiano por el entrenador | navigation.spec.ts, operations-ux.spec.ts, operations-final.log y hosted-staging.gymindex.app.json |
 
 Puerta local: 93 unitarias, 90 de base, tipos, lint y build aprobados. Sin
 migraciones ni cambios en permisos de negocio. Caché privada sin cambios.
 La emulación y las capturas no certifican compatibilidad con todos los móviles.
+CI 39421570637 aprobada para 3e16d3c242a622ff0e9bc9e58f24b2e9c7fed2c1.
+Ambos despliegues READY superaron también su propia puerta del mismo commit.
+La prueba alojada final pasó sin filtrar excepciones. Un intento anterior
+registró un error intermitente de red de WebKit en el recorrido sin conexión, sin pérdida
+de la interfaz; sigue pendiente contrastarlo en Safari físico. Detalle en HANDOFF.
 
 ## Actualización 20/10/2026. Preparación de staging sin caras
 
