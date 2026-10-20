@@ -1,5 +1,13 @@
 # Preparación del piloto de gymindex
 
+## Actualización 20/10/2026. Firma a distancia
+
+| Recorrido | Implementación | Prueba local | Sandbox externo | Publicado | Validación humana pendiente | Evidencia y bloqueo |
+| --- | --- | --- | --- | --- | --- | --- |
+| Enviar y firmar permiso sin cuenta | Enlace personal, PDF exacto, firma pendiente, revisión y retirada | Tres dispositivos emulados; aislamiento, edad, dos hijos, validación, pérdida de conexión y reintentos en DB y navegador | Preparadas tres identidades ficticias en staging; sin firmas de participantes reales | Migraciones compatibles 86 y 87; despliegue del código pendiente de contrastar | Academia comprueba identidad y tutela, revisa su documento; iPhone físico | REMOTE_BIOMETRIC_CONSENT.md y remote-consent-release |
+| Retirada repetida | No invalida un permiso posterior; panel y enlace | Dos fallos reproducidos con 86; ambos corregidos con 87; módulo de 19 casos aprobado | Sin análisis facial nuevo | Datos previos conservados mediante comparación transaccional | No sustituye el piloto facial | tests/db/remote-consent.test.ts |
+| Reconocer caras | Se conserva control previo y revisión humana; no se baja el umbral ni se aprende de una asignación automática | Regresiones existentes y preguntas de revisión | No se abren cupos para esta entrega | Continúa desactivado | Permisos reales, lote integrado en staging e iPhone | FACIAL_PILOT.md |
+
 ## Actualización 20/10/2026. Documento base
 
 | Recorrido | Implementación | Local | Sandbox externo | Entorno publicado | Validación humana pendiente | Bloqueo, evidencia y versión |

@@ -1,5 +1,41 @@
 # Estado vigente de gymindex
 
+## 20/10/2026. Firma por correo y revisión de identidad
+
+Implementado el envío desde la ficha a alumno adulto o representante, lectura
+del PDF exacto, firma sin cuenta y revisión posterior de identidad y representación.
+La recepción del correo y la firma pendiente no conceden biometría. La academia
+registra método, comprobación y fecha separados de la firma. Enlaces individuales
+de siete días, cancelación, retirada, limpieza alojada e idempotencia. No se
+convierten en representación legal los correos coincidentes o facilitados por menores.
+
+Plantillas actualizadas en seis idiomas para documentos nuevos; versiones y
+firmas anteriores intactas. Asignar una cara no genera una referencia automática.
+Las coincidencias preguntan por la propuesta; las desconocidas mantienen asignación
+manual o No registrar, sin bajar el umbral. Se exige permiso antes de analizar.
+
+Migraciones 86 y 87 aplicadas en local, staging y producción con copia previa.
+La 86 conserva las 72 tablas previas; la 87, las 73 resultantes, sin alterar datos.
+La 87 corrige una retirada repetida que podía invalidar la preparación de un permiso
+posterior, tanto por enlace como por el panel. Ambas regresiones fallan en 86 y
+pasan tras 87. Evidencia en .local/remote-consent-release/migration* y withdrawal-before.log.
+
+Verificación local: 98 unitarias, suite general de 98 DB y 19 pruebas de los módulos
+de permisos tras la corrección final. 18 recorridos de navegador aprobados con Auth
+local, Chrome y WebKit; una cámara sintética solo Chromium omitida en WebKit.
+Seis comprobaciones posteriores del flujo remoto y dos hijos también aprobadas en escritorio, iPhone y Android.
+Lint, tipos y compilación aprobados. Se comprueban envío, lectura, firma, revisión,
+retirada, conservación de la firma al perder conexión y bloqueo de origen externo.
+La revisión detectó un estilo compartido que faltaba importar y dos instrucciones
+presenciales incorrectas para firma remota en el PDF; corregidos antes de publicar.
+
+El WebKit de Windows ignora SameSite en una reproducción mínima HTTP y HTTPS.
+Se mantiene la cabecera Strict y se verifica rechazo de origen en el servidor con
+la credencial presente. Esto no acredita la política de cookies de Safari físico.
+Detalle en REMOTE_BIOMETRIC_CONSENT.md. No se habilita reconocimiento en producción,
+no se abren cupos AWS y no se firman documentos por los participantes reales.
+La publicación y el correo real de staging se confirman en el siguiente registro.
+
 ## 20/10/2026. Permiso continuado y archivo del justificante
 
 Encargo posterior implementado: los nuevos documentos proponen autorización

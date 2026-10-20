@@ -1,5 +1,20 @@
 # Aceptación del piloto
 
+## Firma por correo, 20/10/2026
+
+Criterios: el alumno o representante lee el PDF completo sin entrar en el panel;
+la firma queda pendiente; solo personal autorizado verifica identidad y tutela;
+no hay permiso por recibir correo o coincidir direcciones; dos hijos conservan
+documentos independientes; caducidad, cancelación, nueva versión y cambio de datos
+bloquean enlaces antiguos; no se pierden campos al fallar la red; no se duplican
+firmas; retirar un permiso antiguo de nuevo no altera uno posterior.
+
+Pruebas en tests/db/remote-consent.test.ts, tests/consent-signature.test.ts y
+tests/integration/remote-consent.spec.ts. Suite general local de 98 DB y 98 unitarias
+aprobada, seguida de 19 casos del módulo con la corrección de retirada. Navegador:
+18 aprobadas y una cámara omitida en WebKit. Comprobación externa y publicación
+registradas por separado al completarlas. Todos los firmantes son ficticios.
+
 ## Vigencia hasta retirada, 20/10/2026
 
 Criterios: un permiso nuevo no caduca por meses; retirada, condiciones nuevas y

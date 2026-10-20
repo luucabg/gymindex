@@ -220,3 +220,17 @@
 .timetable-grid.week-grid{grid-template-columns:var(--day-columns)}.class-time time,.class-time .class-end{white-space:nowrap}.program-editor .app-form .class-colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.program-editor .app-form label.class-color{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;font-size:13px;min-height:44px;width:auto;margin:0}.program-editor .app-form .class-color input{width:16px;min-height:16px;margin:0;flex-shrink:0}.program-editor .app-form .class-colors legend{grid-column:1/-1}.program-editor .app-form .slot-options label.choice{flex-direction:row}
 @media(max-width:1100px){.timetable-grid.week-grid{grid-template-columns:1fr}}
 .onboarding-panel .timetable-grid.week-grid{grid-template-columns:1fr}.onboarding-panel .week-day-picker button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--white);text-transform:capitalize;font-size:12px}.onboarding-panel .week-day-picker button[aria-pressed=true]{background:var(--blue);color:white}
+.remote-consent { margin-block: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line, #e3e5e1); }
+.remote-consent h3 { display: flex; align-items: center; gap: .6rem; }
+.remote-consent-request { margin-top: 1.5rem; padding-block: 1rem; border-top: 1px solid var(--line, #e3e5e1); }
+.remote-consent-request > p { overflow-wrap: anywhere; }
+.remote-consent-request .app-form { margin-top: 1.25rem; }
+.remote-consent-cancel .button-blue { background: transparent; color: var(--ink, #202a33); border: 1px solid var(--line, #e3e5e1); box-shadow: none; }
+.remote-consent-cancel .button-blue:hover { background: var(--paper, #fafaf7); }
+.remote-consent-page { padding-bottom: max(100px, calc(env(safe-area-inset-bottom) + 80px)); }
+.remote-consent-page .app-section { min-width: 0; }
+.remote-consent-page .app-section > h1 { font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.2; }
+.remote-consent-page .app-section > h2 { margin-top: 1.5rem; font-size: clamp(1.25rem, 4vw, 1.5rem); line-height: 1.3; overflow-wrap: anywhere; }
+.remote-consent-page .app-section > p { margin-block: .75rem; }
+.remote-consent-page .app-section > .button { margin-block: 1rem; }
+.remote-consent-page .field-hint a { overflow-wrap: anywhere; }

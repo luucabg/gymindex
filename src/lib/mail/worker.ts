@@ -1,7 +1,7 @@
 import type {SupabaseClient} from '@supabase/supabase-js';
 import type {Database} from '../db/database.types.ts';
 import {deliverMail,invitationTemplate,type MailConfig} from './delivery.ts';
-import {billingTemplate,studentInvitationTemplate} from './template.ts';
+import {billingTemplate,studentInvitationTemplate,biometricInvitationTemplate} from './template.ts';
 
 export async function drainMail(db:SupabaseClient<Database>,config:MailConfig,origin:string,org?:string,limit=3,invitation?:string,message?:string){
  const result={processed:0,accepted:0,failed:0};
@@ -14,7 +14,11 @@ export async function drainMail(db:SupabaseClient<Database>,config:MailConfig,or
    const context=await db.rpc('email_job_context',{p_id:job.id,p_attempt:job.attempts});
    if(context.error||!context.data?.[0]?.valid)throw new Error('invitation_inactive');
    const payload=job.payload as {token:string;locale:string;academy:string;role:string;expires:string};
-   if(job.template!=='invitation'&&job.template!=='student_invitation'){
+   if(job.template==='biometric_invitation'){
+    if(!/^[a-f0-9]{64}$/.test(payload.token))throw new Error('invalid_template');
+    const locale=['es','en','pt'].includes(payload.locale)?payload.locale:'es';
+    provider=await deliverMail({id:job.id,to:job.recipient,...biometricInvitationTemplate(locale,`${new URL(origin).origin}/${locale}/consent#${payload.token}`,payload.academy,payload.expires)},config);
+   }else if(job.template!=='invitation'&&job.template!=='student_invitation'){
     provider=await deliverMail({id:job.id,to:job.recipient,...billingTemplate(job.template,payload,origin)},config);
    }else{
    if(!/^[a-f0-9]{64}$/.test(payload.token))throw new Error('invalid_template');

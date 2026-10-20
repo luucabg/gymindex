@@ -1,5 +1,14 @@
 # Roadmap vigente
 
+## 20/10/2026. Recoger permiso a distancia
+
+Implementado envío, lectura, firma sin cuenta y comprobación de identidad y tutor
+antes del permiso. Se conservan firmas anteriores y la separación de foto, referencia
+y asistencia. Migraciones 86 y 87 compatibles, sin activar el motor facial. Pruebas
+locales aprobadas; publicación y correo real de staging se contrastan por separado.
+Siguiente paso del piloto: documentos y firmas auténticas, análisis integrado de
+las fotos autorizadas y verificación en iPhone físico. No solicitar nada a Felipe.
+
 ## 20/10/2026. Autorización continuada
 
 Implementado el permiso hasta retirada con archivo independiente, conservación

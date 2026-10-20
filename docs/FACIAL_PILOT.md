@@ -1,5 +1,17 @@
 # Preparación del piloto facial
 
+## 20/10/2026. Alternativa de firma por correo
+
+El profesor puede enviar el documento al alumno adulto o representante. Una firma
+remota no activa biometría por sí sola: la academia debe comprobar identidad y
+representación antes de aceptarla. No inferirlas de la dirección facilitada por un
+menor. Un alumno sin permiso queda fuera de la foto analizada y usa la lista manual.
+
+La preparación actual no modifica el equipo privado ni firma por sus nueve personas.
+Las pruebas nuevas usan otro equipo de staging con tres fichas ficticias. No se
+suben fotos, preparan referencias ni abren cupos AWS. Código y procedimientos en
+REMOTE_BIOMETRIC_CONSENT.md; resultados por entorno en RELEASE_READINESS.md.
+
 ## 20/10/2026. Vigencia y justificante independientes
 
 Nuevo modo de permiso hasta retirada implementado con migración 85. El

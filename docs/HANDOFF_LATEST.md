@@ -1,5 +1,37 @@
 # Entrega y reanudación
 
+## 20/10/2026. Permisos faciales por correo
+
+Alcance y decisiones en docs/REMOTE_BIOMETRIC_CONSENT.md. Nuevos enlaces para
+alumno adulto o tutor, sin cuenta administrativa. Firma pendiente hasta comprobar
+identidad y representación; no inferir tutela de un correo. Fecha de nacimiento
+necesaria para invitar. Las políticas anteriores no habilitan firma remota por defecto.
+Nuevas plantillas describen ambas formas y conservan la revisión del responsable.
+
+Archivos principales: remote-consent.tsx, remote-consent-page.tsx, consent-signature/route.ts,
+remote-consent-actions.ts, remote-consent-document.ts, firma compartida signature.ts,
+correo existente y migraciones 86 y 87. Sin dependencias nuevas. La 87 protege tanto
+withdraw_biometric_consent como withdraw_remote_biometric_consent de reintentos antiguos.
+
+Comandos ejecutados: npm test; npm run test:db; npm run lint; npm run typecheck;
+node scripts/local-v3.mjs build --payments-disabled; node scripts/migrate-local.mjs;
+node --experimental-strip-types --test --test-concurrency=1 tests/db/biometric-consent.test.ts tests/db/remote-consent.test.ts.
+Navegador: node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test
+--config .local/remote-consent.playwright.config.ts. 18 aprobadas y una cámara omitida.
+El control de firma se prueba con píxeles sintéticos, nunca firmas de personas reales.
+
+Inicialmente falló la etiqueta del selector. Se añadieron etiquetas explícitas.
+El lector remoto necesitaba consent.css, y su PDF no debía pedir presencia física.
+La selección del último alert en el test coincidía con el anunciador de Next;
+se corrigió el selector conservando la comprobación de error y de datos retenidos.
+La comprobación del PDF usa el control de texto ampliado, conservando las aserciones de contenido. El problema SameSite se reprodujo fuera de gymindex; se comprueban cabeceras y
+rechazo real de origen, sin reducir atributos de cookie ni filtrar errores de página.
+
+Evidencias ignoradas en .local/remote-consent-release, .local/remote-consent-*.log
+y .local/qa/remote-consent-*. Migraciones con copia, comparación transaccional de
+filas y huellas y control de permisos. Publicación y correo externo pendientes
+de verificar al crear este registro. No confundirlos con pruebas locales.
+
 ## 20/10/2026. Vigencia hasta retirada, migración 85
 
 Nueva petición del propietario implementada. El permiso continuado no caduca al

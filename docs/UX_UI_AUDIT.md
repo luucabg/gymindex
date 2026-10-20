@@ -1,5 +1,26 @@
 # Auditoría UX/UI de gymindex
 
+## 20/10/2026. Firma a distancia y caras pendientes
+
+Se mantiene la ficha y el lector existentes. Nueva alternativa Enviar documento
+por correo para quien no está presente; no abre otra cuenta ni el panel. Los
+estados Solicitud activa, Firma recibida pendiente de comprobar y Firmado describen
+operaciones distintas. La academia registra cómo comprobó identidad y tutela;
+la fecha de firma no se sustituye por la comprobación. Los errores conservan datos.
+La solicitud muestra su caducidad y los documentos antiguos no se reescriben.
+
+Misma validación de píxeles en firma presencial y remota. Se reutilizan lector,
+canvas y correo de marca. La revisión visual detectó la importación ausente de
+consent.css y una jerarquía tipográfica incorrecta. Corregidos; botones táctiles,
+lector, espacios y margen para el aviso de conexión conservan el sistema visual.
+No es un rediseño ni requiere nuevas referencias o bibliotecas.
+
+Dieciocho recorridos locales aprobados, incluido el flujo remoto completo en
+Chrome, WebKit iPhone y Android emulados. Una cámara sintética omitida en WebKit.
+Sin desbordamiento en las comprobaciones nuevas. Detector Impeccable sin hallazgos
+mecánicos. La limitación SameSite de WebKit Windows está documentada, con controles
+de origen probados. No equivale a validar Safari físico o una firma jurídicamente.
+
 ## 20/10/2026. Vigencia del permiso separada de su archivo
 
 Corrección funcional, sin rediseño: el formulario nuevo explica la autorización

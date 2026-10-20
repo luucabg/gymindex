@@ -1,5 +1,5 @@
 "use server";
-import sharp from "sharp";
+import {normalizeConsentSignature} from './signature';
 import {revalidatePath} from "next/cache";
 import {requireUser} from "@/lib/auth/server";
 import {isLocale} from "@/content/public-site";
@@ -16,25 +16,18 @@ export async function consentAction(_:FormState,form:FormData):Promise<FormState
    case "policy":{
     const language=value("policy_locale");
     if(value("context_current")!=="yes"||!Object.hasOwn(defaultDocumentLanguage,value("country_code"))||!isDocumentLanguage(language))throw new Error("policy_review_required");
-    result=await db.rpc("publish_biometric_policy_v2",{
+    result=await db.rpc("publish_biometric_policy_v3",{
      p_id:value("id"),p_location:value("location_id"),p_locale:language,
      p_country:value("country_code"),p_country_name:value("country_name"),p_authority:value("authority"),p_validity:value("validity_mode"),
      p_controller:value("controller"),p_address:value("address"),p_email:value("email"),
-     p_terms:consentTerms(language,value("terms"),value("validity_mode"),Number(value("months"))),p_months:Number(value("months")),p_reviewed:value("reviewed")==="on",
+     p_terms:consentTerms(language,value("terms"),value("validity_mode"),Number(value("months"))),p_months:Number(value("months")),p_reviewed:value("reviewed")==="on",p_remote:value('remote_signing')==='on',
     });break;
    }
    case "withdraw":result=await db.rpc("withdraw_biometric_consent",{p_id:value("id")});break;
    case "sign":{
     if(value("read")!=="yes")throw new Error("read_required");
-    const signature=value("signature");
-    if(signature.length>22000||!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(signature))throw new Error("invalid_signature");
-    const bytes=Buffer.from(signature.slice(22),"base64"),image=sharp(bytes,{limitInputPixels:180000});
-    const meta=await image.metadata();if(meta.format!=="png"||!meta.width||!meta.height||meta.width>600||meta.height>300)throw new Error("invalid_signature");
-    const stats=await image.clone().flatten({background:"white"}).stats();
-    if(stats.channels.every(c=>c.min===c.max))throw new Error("invalid_signature");
-    // Persist pixels only, never movement, pressure or timing data.
-    const normalized=await image.png().toBuffer();
-    result=await db.rpc("sign_biometric_consent",{p_id:value("id"),p_student:value("student_id"),p_policy:value("policy_id"),p_signer:value("signer"),p_role:value("signer_role"),p_identity:value("identity"),p_witness:value("witness"),p_signature:`data:image/png;base64,${normalized.toString("base64")}`,p_explicit:value("explicit")==="on",p_checked:value("checked")==="on"});break;
+    const signature=await normalizeConsentSignature(value('signature'));
+    result=await db.rpc("sign_biometric_consent",{p_id:value("id"),p_student:value("student_id"),p_policy:value("policy_id"),p_signer:value("signer"),p_role:value("signer_role"),p_identity:value("identity"),p_witness:value("witness"),p_signature:signature,p_explicit:value("explicit")==="on",p_checked:value("checked")==="on"});break;
    }
    default:throw new Error("invalid_operation");
   }

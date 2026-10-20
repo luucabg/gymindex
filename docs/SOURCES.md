@@ -1,5 +1,14 @@
 # Referencias y procedencia
 
+## Firma remota y permiso previo, revisión del 20/10/2026
+
+- [CEPD, directrices 3/2019, apartados 79 y 84 a 85](https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_guidelines_201903_video_devices_en_0.pdf): también las plantillas transitorias para identificar requieren base y excepción aplicables antes del análisis.
+- [DPC, protección de datos de menores](https://www.dataprotection.ie/sites/default/files/uploads/2021-12/Fundamentals%20for%20a%20Child-Oriented%20Approach%20to%20Data%20Processing_FINAL_EN.pdf): comprobación efectiva de edad y autorización parental en su ámbito; no inferir representación de una dirección de correo.
+- [Brasil, LGPD, artículos 8, 11 y 14](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) y [Georgia, ley de protección de datos, artículos 3, 7 y 9](https://www.matsne.gov.ge/en/document/view/5827307?publication=8): prueba del permiso y requisitos específicos. La firma simple no acredita por sí sola representación ni legitima cualquier uso biométrico.
+- Context7, `/vercel/next.js`: rutas y cookies de servidor, atributos HttpOnly, Secure y SameSite. Contraste con el código local de Next.js 16.4.2.
+
+Aplicación concreta, comprobaciones y límites en REMOTE_BIOMETRIC_CONSENT.md.
+
 ## Consentimiento y documento base, revisión del 20/10/2026
 
 - [RGPD, texto oficial del BOE](https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807): artículos 5, 7, 9, 13 y 82. El responsable debe demostrar el consentimiento, informar de su finalidad y mantener las demás obligaciones. Una cláusula genérica no elimina responsabilidades legales.

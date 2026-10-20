@@ -2,6 +2,13 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function proxy(request: NextRequest) {
+  if (/^\/(es|en|pt)\/consent$/.test(request.nextUrl.pathname)) {
+    const response=NextResponse.next();
+    response.headers.set('Cache-Control','private, no-store');
+    response.headers.set('Referrer-Policy','no-referrer');
+    response.headers.set('X-Frame-Options','DENY');
+    return response;
+  }
   if (/^\/(es|en|pt)\/pay$/.test(request.nextUrl.pathname)) {
     const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
     const csp = ["default-src 'self'", `script-src 'self' 'nonce-${nonce}' https://sandbox.web.squarecdn.com ${process.env.NODE_ENV === 'development' ? "'unsafe-eval'" : ''}`,
@@ -34,4 +41,4 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/:locale/pay", "/:locale/login", "/:locale/register", "/:locale/forgot-password", "/:locale/set-password", "/:locale/auth/:path*", "/:locale/onboarding", "/:locale/invite", "/:locale/student-invite", "/:locale/training/:path*", "/:locale/app/:path*", "/:locale/platform/:path*"] };
+export const config = { matcher: ["/:locale/consent", "/:locale/pay", "/:locale/login", "/:locale/register", "/:locale/forgot-password", "/:locale/set-password", "/:locale/auth/:path*", "/:locale/onboarding", "/:locale/invite", "/:locale/student-invite", "/:locale/training/:path*", "/:locale/app/:path*", "/:locale/platform/:path*"] };

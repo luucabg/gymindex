@@ -1,5 +1,13 @@
 export const escapeHtml=(value:string)=>value.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]!);
 
+export function biometricInvitationTemplate(locale:string,link:string,academy:string,expires:string){
+ const i=locale==='en'?1:locale==='pt'?2:0,date=new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'UTC'}).format(new Date(expires));
+ const title=['Tu academia solicita un permiso opcional','Your academy requests optional consent','A sua academia solicita um consentimento opcional'][i];
+ const body=[`${academy} te envía un documento para autorizar, si lo deseas, el reconocimiento facial para registrar asistencia. Puedes leerlo completo, descargarlo y firmarlo desde tu móvil. No necesitas crear una cuenta.\n\nSi firmas por un menor, debes ser su representante legal. La academia comprobará la identidad y representación antes de habilitar el permiso. No basta con recibir este correo. Puedes rechazarlo y utilizar la asistencia manual sin penalización.`,`${academy} sent a document to optionally authorise facial recognition for attendance. Read the full document, download it and sign on your phone. No account is needed.\n\nIf signing for a child, you must be their legal guardian. The academy will verify identity and authority before enabling consent. Receiving this email is not sufficient. You may decline and use manual attendance without penalty.`,`${academy} envia um documento para autorizar, se desejar, o reconhecimento facial para registar presenças. Pode ler o documento completo, descarregar e assinar no telemóvel. Não precisa de criar conta.\n\nSe assinar por um menor, deve ser o representante legal. A academia verificará identidade e representação antes de ativar o consentimento. Receber este email não é suficiente. Pode recusar e usar o registo manual sem penalização.`][i];
+ const button=['Leer documento','Read document','Ler documento'][i],footer=[`Enlace personal válido hasta el ${date}. No lo reenvíes. Si no esperabas este correo, ignóralo o contacta con la academia.`,`Personal link valid until ${date}. Do not forward it. If unexpected, ignore this email or contact your academy.`,`Ligação pessoal válida até ${date}. Não a reencaminhe. Se não esperava este email, ignore-o ou contacte a academia.`][i];
+ return{subject:title,text:`${title}\n\n${body}\n\n${button}: ${link}\n\n${footer}`,html:emailLayout({locale,title,body,button,link,footer,origin:new URL(link).origin})};
+}
+
 export function studentInvitationTemplate(locale:string,link:string,academy:string,expires:string){
  const i=locale==='en'?1:locale==='pt'?2:0;
  const title=['Tu academia te invita a gymindex','Your academy invites you to gymindex','A sua academia convida-o para o gymindex'][i];
