@@ -1,5 +1,20 @@
 # Aceptación del piloto
 
+## Vigencia hasta retirada, 20/10/2026
+
+Criterios: un permiso nuevo no caduca por meses; retirada, condiciones nuevas y
+baja del alumno lo detienen; reactivarlo exige nueva firma; el justificante se
+puede consultar durante el plazo de archivo; las copias firmadas y permisos
+anteriores mantienen sus datos. DB/PGlite: 94 pruebas aprobadas. Unitarias: 95.
+Navegador local: 15 aprobadas, una cámara sintética omitida. Incluye Chrome y
+WebKit iPhone con Auth real local. Comprobación alojada pendiente. No equivale a validación
+jurídica ni a un piloto biométrico con personas.
+
+Comprobación física: leer la cláusula hasta retirada en el iPhone, verificar
+que el plazo por meses solo describe el archivo del justificante, firmar por
+la propia persona y descargar su copia. Retirar el permiso y comprobar que
+continúa disponible el registro manual. No habilitar reconocimiento al firmar.
+
 ## Documento base, 20/10/2026
 
 Automatizado en Auth local con datos ficticios: guardar una política sin escribir

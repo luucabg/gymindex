@@ -25,10 +25,10 @@ test('a new academy saves the default document without writing legal or provider
  await section.getByText('Leer el documento completo',{exact:true}).click();await expect(section.locator('.consent-draft-preview')).toContainText('Responsable sintético');
  await page.screenshot({path:`.local/qa/consent-default-before-save-${info.project.name}.png`,fullPage:true});
  await reviewed.check();await section.getByRole('button',{name:'Guardar documento revisado',exact:true}).click();await expect(section).toContainText('versión 1');
- const stored=await owner.db.from('biometric_policies').select('*').eq('location_id',owner.location).eq('active',true).single();expect(stored.error).toBeNull();expect(stored.data).toMatchObject({controller_name:'Responsable sintético',controller_address:'Dirección sintética 11',country_code:'ES',locale:'es',evidence_months:12});expect(stored.data!.terms.replaceAll('\r\n','\n')).toBe(before);
+ const stored=await owner.db.from('biometric_policies').select('*').eq('location_id',owner.location).eq('active',true).single();expect(stored.error).toBeNull();expect(stored.data).toMatchObject({controller_name:'Responsable sintético',controller_address:'Dirección sintética 11',country_code:'ES',locale:'es',evidence_months:12,validity_mode:'until_withdrawn'});expect(stored.data!.terms.replaceAll('\r\n','\n')).toBe(before);
  await page.reload();await expect(section.getByLabel('Dirección del responsable',{exact:true})).toHaveValue('Dirección sintética 11');expect((await section.locator('input[name="terms"]').inputValue()).replaceAll('\r\n','\n')).toBe(before);
- await section.getByText('Personalizar documento (opcional)',{exact:true}).click();const editor=section.getByRole('textbox',{name:'Documento para revisar',exact:true});
- await editor.fill(before+'\n\nCondición sintética revisada para esta sede.');await reviewed.check();await country.selectOption('IE');await expect(reviewed).not.toBeChecked();await expect(section.locator('input[name="context_current"]')).toHaveValue('no');await expect(editor).toHaveValue(/Condición sintética revisada/);
+ await section.getByText('Personalizar documento (opcional)',{exact:true}).click();await expect(section.getByLabel('Vigencia del permiso',{exact:true})).toHaveValue('until_withdrawn');await reviewed.check();await section.getByLabel('Archivo del justificante después de finalizar el permiso (meses)',{exact:true}).fill('6');await expect(reviewed).not.toBeChecked();const editor=section.getByRole('textbox',{name:'Documento para revisar',exact:true});
+ await editor.fill((await editor.inputValue())+'\n\nCondición sintética revisada para esta sede.');await reviewed.check();await country.selectOption('IE');await expect(reviewed).not.toBeChecked();await expect(section.locator('input[name="context_current"]')).toHaveValue('no');await expect(editor).toHaveValue(/Condición sintética revisada/);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:`.local/qa/consent-default-custom-${info.project.name}.png`,fullPage:true});expect(errors).toEqual([]);
  await country.selectOption('ES');await expect(section.locator('input[name="context_current"]')).toHaveValue('yes');await reviewed.check();
  await section.getByRole('button',{name:'Guardar nueva versión revisada',exact:true}).click();await expect(section).toContainText('versión 2');
@@ -48,7 +48,7 @@ for(const [country,language,read,proceed,submit,law] of [
  for(const [label,value] of [
   ['Persona o empresa responsable de los datos','Synthetic controller'],['Dirección del responsable','Synthetic address 10'],['Correo para consultas de privacidad','privacy@example.test'],
   ['Proveedor que reconocerá las caras','Synthetic provider, inactive'],['Países o regiones donde se procesarán y guardarán los datos','Synthetic test region'],['Cuándo se borrarán las referencias faciales','Synthetic reference retention'],
-  ['Otros destinatarios y para qué acceden','Synthetic recipients'],['Transferencias internacionales y garantías','Synthetic safeguards, no actual biometric transfer'],['Conservación de las asistencias confirmadas','Synthetic attendance retention'],['Copias de seguridad y borrado al restaurar','Synthetic backups'],['Delegado de protección de datos, si existe','Synthetic privacy contact'],['Meses de conservación del documento firmado','12']
+  ['Otros destinatarios y para qué acceden','Synthetic recipients'],['Transferencias internacionales y garantías','Synthetic safeguards, no actual biometric transfer'],['Conservación de las asistencias confirmadas','Synthetic attendance retention'],['Copias de seguridad y borrado al restaurar','Synthetic backups'],['Delegado de protección de datos, si existe','Synthetic privacy contact'],['Archivo del justificante después de finalizar el permiso (meses)','12']
  ])await page.getByLabel(label,{exact:true}).fill(value);
  await page.getByRole('combobox',{name:'País de esta sede',exact:true}).selectOption(country);await expect(page.getByRole('combobox',{name:'Idioma del documento',exact:true})).toHaveValue(language);
  await page.getByRole('button',{name:'Usar texto base',exact:true}).click();await expect(page.getByRole('textbox',{name:'Documento para revisar',exact:true})).toHaveValue(new RegExp(law.replaceAll('.','\\.')));
@@ -60,7 +60,7 @@ for(const [country,language,read,proceed,submit,law] of [
  const canvas=page.locator('.signature-field canvas');await canvas.scrollIntoViewIfNeeded();const box=(await canvas.boundingBox())!;
  await page.mouse.move(box.x+20,box.y+30);await page.mouse.down();await page.mouse.move(box.x+100,box.y+65,{steps:8});await page.mouse.move(box.x+155,box.y+25,{steps:8});await page.mouse.up();
  await page.getByRole('button',{name:submit,exact:true}).click();const consent=page.getByRole('region',{name:'Permiso de reconocimiento facial'});await expect(consent).toContainText('Firmado');await page.reload();await expect(consent).toContainText('Firmado');
- const result=await owner.db.from('biometric_consents').select('id,snapshot,record_hash').eq('student_id',student).single();expect(result.error).toBeNull();expect(result.data!.snapshot).toMatchObject({policy:{country_code:country,locale:language}});
+ const result=await owner.db.from('biometric_consents').select('id,snapshot,record_hash,expires_at,valid_until').eq('student_id',student).single();expect(result.error).toBeNull();expect(result.data!.snapshot).toMatchObject({policy:{country_code:country,locale:language,validity_mode:'until_withdrawn'}});expect(result.data!.expires_at).toBeNull();expect(result.data!.valid_until).toBeNull();
  const response=await page.request.get(`/api/consent-document?record=${result.data!.id}&download=1`);expect(response.status()).toBe(200);expect(response.headers()['cache-control']).toContain('no-store');
  mkdirSync('.local/consent-six',{recursive:true});writeFileSync(`.local/consent-six/${country}-${info.project.name}.pdf`,await response.body());
  expect(documentPrefetches).toEqual([]);await consent.getByRole('link',{name:/^Ver documento \(/}).click();await expect(page.locator('.consent-document-text')).toContainText(law);await page.screenshot({path:`.local/consent-six/${country}-${info.project.name}.png`,fullPage:true});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
@@ -85,7 +85,7 @@ test('location country, language and authority guide drafting and a German signa
  await country.selectOption('OTHER');await expect(page.getByRole('button',{name:'Usar texto base',exact:true})).toBeHidden();await expect(page.getByLabel('Nombre del país',{exact:true})).toBeVisible();
  await country.selectOption('DE');await expect(language).toHaveValue('de');await expect(page.getByRole('button',{name:'Usar texto base',exact:true})).toBeDisabled();await page.getByLabel('Autoridad de protección de datos y su web',{exact:true}).fill('Fiktive Landesaufsicht, https://example.test');
  await language.selectOption('en');await page.getByRole('button',{name:'Usar texto base',exact:true}).click();await expect(editor).toHaveValue(/Bundesdatenschutzgesetz/);await expect(editor).toHaveValue(/1. Purpose/);
- await language.selectOption('de');await page.getByRole('button',{name:'Usar texto base',exact:true}).click();await expect(editor).toHaveValue(/1. Zweck/);await page.getByLabel('Meses de conservación del documento firmado',{exact:true}).fill('12');await page.getByLabel('El responsable ha revisado el documento',{exact:false}).check();
+ await language.selectOption('de');await page.getByRole('button',{name:'Usar texto base',exact:true}).click();await expect(editor).toHaveValue(/1. Zweck/);await page.getByLabel('Archivo del justificante después de finalizar el permiso (meses)',{exact:true}).fill('12');await page.getByLabel('El responsable ha revisado el documento',{exact:false}).check();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.getByRole('button',{name:'Guardar documento revisado',exact:true}).click();await expect(page.locator('#consent-policies')).toContainText('versión 1');
  await page.goto(`${owner.base}/students/${student}`);await page.getByRole('button',{name:'Dokument lesen',exact:true}).click();await expect(page.locator('.consent-flow')).toHaveAttribute('lang','de');await expect(page.locator('.consent-pdf-text, .consent-pdf-view .sr-only')).toContainText('Fiktive Landesaufsicht');await page.locator('.consent-reader-end').scrollIntoViewIfNeeded();await page.getByRole('button',{name:'Weiter zur Unterschrift'}).click();
@@ -120,7 +120,7 @@ test('policy, witnessed signature, immutable copy, new version and withdrawal pe
  await page.getByLabel('Delegado de protección de datos, si existe',{exact:true}).fill('Contacto ficticio de privacidad.');
  await page.getByRole('button',{name:'Usar texto base',exact:true}).click();
  await expect(page.getByRole('textbox',{name:'Documento para revisar',exact:true})).toHaveValue(/Proveedor ficticio para pruebas/);
- await page.getByLabel('Meses de conservación del documento firmado',{exact:true}).fill('12');
+ await page.getByLabel('Archivo del justificante después de finalizar el permiso (meses)',{exact:true}).fill('12');
  await page.getByLabel('El responsable ha revisado el documento',{exact:false}).check();
  await page.getByRole('button',{name:'Guardar documento revisado',exact:true}).click();
  await expect(page.locator('#consent-policies')).toContainText('versión 1');
@@ -141,9 +141,11 @@ test('policy, witnessed signature, immutable copy, new version and withdrawal pe
  await page.getByRole('button',{name:'Firmar y guardar permiso',exact:true}).click();await expect(consent).toContainText('Firmado');
  await page.reload();await expect(consent).toContainText('Firmado');
  const saved=await owner.db.from('biometric_consents').select('*').eq('student_id',student).single();expect(saved.error).toBeNull();const record=saved.data!;
- expect(record.record_hash).toHaveLength(64);expect(record.signature.length).toBeLessThan(22000);expect(record.identity_last4).toBe('123A');
+ expect(record.record_hash).toHaveLength(64);expect(record.signature.length).toBeLessThan(22000);expect(record.identity_last4).toBe('123A');expect(record.valid_until).toBeNull();expect(record.expires_at).toBeNull();
  await consent.getByRole('link',{name:/Ver documento/}).click();await expect(page.locator('.consent-document')).toContainText('Alumno sintético');
  const pdf=await page.request.get(`/api/consent-document?record=${record.id}&download=1`);expect(pdf.status()).toBe(200);expect(pdf.headers()['content-type']).toContain('application/pdf');expect(pdf.headers()['cache-control']).toContain('no-store');expect((await pdf.body()).subarray(0,5).toString()).toBe('%PDF-');
+ await expect(page.locator('.consent-document-text')).toContainText('Esta autorización seguirá siendo válida');await expect(page.locator('.consent-document-text')).toContainText('12 meses después de que finalice');await expect(page.locator('.consent-document')).not.toContainText('1970');
+ writeFileSync(`.local/qa/consent-continuing-${info.project.name}.pdf`,await pdf.body());
  await expect(page.locator('.consent-signature')).toBeVisible();await expect(page.locator('.consent-document')).toContainText(record.record_hash);
  expect((await page.request.get(page.url())).headers()['cache-control']).toContain('no-store');
  await page.emulateMedia({media:'print'});await expect(page.locator('.app-sidebar')).toBeHidden();await expect(page.locator('.consent-print-actions')).toBeHidden();
@@ -151,10 +153,18 @@ test('policy, witnessed signature, immutable copy, new version and withdrawal pe
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  const outsider=await academy(),other=await browser.newContext({baseURL:new URL(page.url()).origin});
  try{const otherPage=await other.newPage();await login(otherPage,outsider,outsider.base);await otherPage.goto(`${outsider.base}/consents/${record.id}`);await expect(otherPage.getByRole('heading',{name:'404',exact:true})).toBeVisible();await expect(otherPage.locator('.consent-document')).toHaveCount(0);expect((await otherPage.request.get(`/api/consent-document?record=${record.id}`)).status()).toBe(400);expect((await outsider.db.from('biometric_consents').select('id').eq('id',record.id)).data).toEqual([]);}finally{await other.close();await outsider.db.auth.signOut();}
+ for(const active of [false,true]){
+  expect((await owner.db.rpc('save_student',{p_org:owner.org.id,p_location:owner.location,p_id:student,p_name:'Alumno sintético',p_discipline:'Judo',p_grade:'Blanco',p_active:active})).error).toBeNull();
+  if(!active)await page.getByRole('link',{name:'Volver al alumno',exact:true}).click();else await page.reload();
+  await expect(consent.locator('.status-pill')).toHaveText('Permiso finalizado');
+ }
+ await expect(consent.getByRole('button',{name:'Leer documento',exact:true})).toBeVisible();await consent.getByRole('link',{name:/Ver documento/}).click();await expect(page.locator('.consent-document')).toContainText(record.record_hash);
  const second=await owner.db.rpc('publish_biometric_policy',{p_id:randomUUID(),p_location:owner.location,p_locale:'es',p_controller:'Otro responsable sintético',p_address:'Dirección sintética 10',p_email:'privacy@example.test',p_terms:terms+' Versión nueva.',p_months:6,p_reviewed:true});expect(second.error).toBeNull();
  await page.reload();await expect(page.locator('.consent-document')).toContainText('Responsable sintético');await expect(page.locator('.consent-document')).not.toContainText('Otro responsable');
  await page.goto(`${owner.base}/students/${student}`);await expect(consent).toContainText('Condiciones actualizadas');await consent.getByText('Retirar permiso',{exact:true}).click();
  await consent.getByRole('button',{name:'Confirmar retirada'}).click();await expect(consent.locator('.status-pill')).toHaveText('Retirado');
+ const withdrawn=await owner.db.from('biometric_consents').select('*').eq('id',record.id).single();expect(withdrawn.error).toBeNull();expect(withdrawn.data!.valid_until).toBeTruthy();expect(withdrawn.data!.expires_at).toBeTruthy();expect(withdrawn.data!.snapshot).toEqual(record.snapshot);expect(withdrawn.data!.record_hash).toBe(record.record_hash);
+ expect((await page.request.get(`/api/consent-document?record=${record.id}&download=1`)).status()).toBe(200);
  await page.reload();await expect(consent.locator('.status-pill')).toHaveText('Retirado');
  await consent.scrollIntoViewIfNeeded();await page.screenshot({path:`.local/qa/consent-card-${info.project.name}.png`});
  expect(errors).toEqual([]);

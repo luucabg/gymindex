@@ -1,5 +1,20 @@
 # Preparación del piloto facial
 
+## 20/10/2026. Vigencia y justificante independientes
+
+Nuevo modo de permiso hasta retirada implementado con migración 85. El
+justificante se conserva durante la vigencia y el plazo revisado después de
+su fin. La baja del alumno y el cambio de condiciones terminan el permiso;
+reactivarlo no lo renueva. El modo anterior por meses se conserva para las
+firmas existentes. 15 recorridos de navegador local aprobados; una cámara sintética omitida.
+Publicación del código y prueba alojada pendientes.
+
+El borrador privado no es una política aceptada. Su finalidad limitada a la
+prueba sigue siendo obligatoria; no convertirla en autorización abierta de
+cualquier academia o sede. La propuesta de archivo de un mes se revisará desde
+el fin del permiso si se elige el nuevo modo. No hay nuevas firmas, fotos,
+referencias, cupos ni llamadas AWS por este cambio.
+
 ## 20/10/2026. Documento base general y borrador privado
 
 La aplicación prepara un texto base para academias sin exigir redacción de

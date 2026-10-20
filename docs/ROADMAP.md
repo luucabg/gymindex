@@ -1,12 +1,19 @@
 # Roadmap vigente
 
+## 20/10/2026. Autorización continuada
+
+Implementado el permiso hasta retirada con archivo independiente, conservación
+de permisos existentes y migración 85 comprobada en ambos entornos. 95 unitarias,
+94 DB y compilación aprobadas. 15 recorridos locales de navegador aprobados,
+una cámara sintética omitida. Pendientes publicación y prueba alojada. El siguiente lote facial sigue necesitando revisión de su finalidad,
+firmas auténticas y comprobación física en iPhone; no se abren cupos AWS.
+
 ## 20/10/2026. Documento base de consentimiento
 
 Implementado y probado el documento inicial por sede, con edición opcional y
 revisión explícita. Conserva países y seis idiomas de documentos, historial,
 firmas y bloqueos de reconocimiento. 94 unitarias, 90 DB y 15 recorridos locales
-aprobados; una cámara sintética omitida en WebKit. Publicación pendiente de
-verificar en esta entrega. Siguiente paso del piloto: revisión del borrador
+aprobados; una cámara sintética omitida en WebKit. 92af25f publicado y contrastado en ambos dominios. Siguiente paso del piloto: revisión del borrador
 privado y firmas auténticas presenciales. Una autorización oral comunicada al
 administrador no crea evidencia firmada ni abre análisis.
 

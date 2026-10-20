@@ -1,5 +1,34 @@
 # Estado vigente de gymindex
 
+## 20/10/2026. Permiso continuado y archivo del justificante
+
+Encargo posterior implementado: los nuevos documentos proponen autorización
+hasta su retirada, mientras continúen la relación con esta sede, la finalidad
+y las condiciones aceptadas. Puede retirarla el alumno o su representante legal
+cuando corresponda. El archivo del justificante tiene un plazo separado después
+del fin del permiso; no autoriza continuar el reconocimiento. Las fotos mantienen
+su acceso máximo de 72 horas. No es un permiso para cualquier sede o finalidad.
+
+Migración 85 aplicada en local, staging y producción con copia previa de esquema,
+datos y roles. Comparación transaccional de las 72 tablas públicas: datos previos,
+firmas, huellas y fechas originales intactos. Los permisos existentes conservan
+su plazo finito. El nuevo modo usa valid_until para vigencia y expires_at para
+borrado del justificante. Retirada, condiciones nuevas o baja del alumno terminan
+la autorización continuada. Reactivar al alumno no la restaura.
+
+Las cláusulas de vigencia y archivo se guardan dentro del texto aceptado, no se
+reescriben al descargar una copia. Plantillas y PDF en seis idiomas. Edición
+avanzada conserva compatibilidad con permisos de plazo fijo. Preparar, firmar o
+publicar documentos no habilita análisis facial.
+
+Verificación: 95 unitarias y 94 DB/PGlite aprobadas; tipos, lint y compilación.
+15 recorridos de navegador aprobados con Auth local, Chrome y WebKit iPhone.
+Una cámara sintética Chromium se omite en WebKit. Publicación del código
+y prueba alojada pendientes en este punto.
+Dos incidencias detectadas: duplicación por CRLF del formulario y etiqueta del
+selector de vigencia. Corregidas sin retirar aserciones. Diagnósticos ignorados
+en .local/consent-lifetime-initial-failures. La matriz vigente es RELEASE_READINESS.
+
 ## 20/10/2026. Documento base por sede
 
 Preparación simplificada: texto base generado al abrir el formulario, país del
@@ -27,7 +56,7 @@ navegación. Se evita esa lectura anticipada del historial firmado, se usa el
 enlace real y se mantienen todas las comprobaciones de errores. Repetición
 completa aprobada; no se declara corregido el motor WebKit. Evidencias en
 .local/consent-default-final-browser.log, consent-default-db.log y .local/qa.
-Publicación de esta entrega pendiente de verificar. Sin migración ni nuevos
+92af25f publicado en ambos dominios, puertas de compilación verificadas. Esta fase no añadió migración ni nuevos
 proveedores, costes, permisos biométricos o activación de análisis.
 
 La autorización verbal comunicada no se registra como firma. El RGPD permite
@@ -35,6 +64,10 @@ declaraciones verbales en determinados casos, pero exige acreditar el permiso
 específico e informado. El piloto mantiene la firma auténtica en la app y la
 revisión del borrador privado antes del siguiente lote. No hay una plantilla
 que garantice legalidad universal o suprima responsabilidades.
+
+Consulta posterior: la propuesta de vigencia continuada dio lugar al encargo
+implementado en la migración 85, descrito al inicio. La propuesta inicial de
+12 meses correspondía al modo finito anterior, no a una obligación del RGPD.
 
 ## 20/10/2026. Recuperación de acceso y firma presencial del piloto
 

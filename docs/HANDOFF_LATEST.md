@@ -1,5 +1,42 @@
 # Entrega y reanudación
 
+## 20/10/2026. Vigencia hasta retirada, migración 85
+
+Nueva petición del propietario implementada. El permiso continuado no caduca al
+cumplir meses. Termina por retirada, nuevas condiciones o baja del alumno. La
+conservación del justificante empieza al terminar y no prolonga la autorización.
+Los contratos de permiso ya firmados mantienen contenido, huella y plazo original.
+
+Nueva migración 202610200085_continuing_biometric_consent.sql: RPC de publicación
+con modo explícito, vigencia separada del archivo, invalidación y lectura con
+fecha de archivo nullable. Reutiliza limpieza, bloqueos y comprobaciones existentes.
+Se incluyen campos nuevos en exportación. Copias y aplicación verificadas en
+ambos Supabase, 72 tablas sin cambios previos. Evidencia y copias privadas en
+.local/consent-lifetime-release/migration/{stage,main}, nunca en Git.
+
+Comandos ejecutados:
+
+- npm test: 95 aprobadas.
+- npm run test:db: 94 aprobadas.
+- npm run lint y npm run typecheck: aprobados.
+- node scripts/local-v3.mjs build --payments-disabled: aprobado.
+- node scripts/migrate-local.mjs: migración 85 aplicada.
+- node .local/consent-lifetime-release/migrate.mjs stage backup, stage apply, main backup, main apply: aprobados, sin activar cupos.
+
+Navegador final: 15 aprobadas, una cámara Chromium omitida en WebKit. Comando:
+node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config playwright.consent.config.ts biometric-consent.spec.ts --workers=2.
+Publicación y prueba alojada aún pendientes. El primer pase detectó una cláusula duplicada por saltos de línea del
+formulario; se normalizan antes de incorporar la cláusula. El segundo detectó
+nombre accesible incorrecto del selector; etiqueta explícita corregida. Se
+conservan los fallos y las pruebas, sin filtrar errores para aprobar. La ampliación
+del caso de baja detectó además una carrera del test al recargar antes de completar
+la navegación. Se espera el documento visible antes de cambiar las condiciones.
+
+El borrador privado de las personas reales sigue sin guardar ni revisar.
+Adaptar su finalidad específica al preparar las firmas. No sustituirlo por
+asistencia ordinaria ni generar firmas o comprobaciones de identidad. Sin
+análisis AWS nuevos ni biometría en producción.
+
 ## 20/10/2026. Documento preparado para cada academia
 
 Se incorpora consent-defaults.ts y se simplifica ConsentPolicyEditor. Tres
@@ -24,11 +61,15 @@ Tres avisos de precarga cancelada de WebKit en el primer pase quedan en
 navegación mediante el enlace visible y pase completo con cero pageerror.
 No se filtran errores ni se declara arreglado Safari.
 
-Pendiente en este punto: publicación y comprobación del commit. Sin migración.
+Fase publicada: 92af25f verificado en ambos dominios. Sin migración en esa fase.
 El borrador privado y sus datos siguen solo en signing-preparation.json ignorado.
 Al actualizar su pestaña, restaurar ese texto específico de prueba privada, no
 reemplazarlo por la finalidad ordinaria de asistencia de una academia. Revisión
 sin marcar; no firmar por participantes ni abrir cupos AWS por autorización oral.
+
+La consulta posterior sobre duración dio lugar a la migración 85 y al permiso
+continuado descritos al inicio. No interpretar los 12 meses de esta fase como
+un plazo legal general. 92af25f publicado y contrastado en ambos dominios.
 
 ## 20/10/2026. Recuperación real y piloto con firma presencial
 

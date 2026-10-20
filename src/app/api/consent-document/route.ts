@@ -6,7 +6,7 @@ export async function GET(request:NextRequest){try{
  const {db}=await apiUser(request,false),params=request.nextUrl.searchParams,recordId=params.get('record'),studentId=params.get('student');
  let input:ConsentPdfInput;
  if(recordId&&uuid(recordId)){
-  const {data:record,error}=await db.from('biometric_consents').select('*').eq('id',recordId).gt('expires_at',new Date().toISOString()).maybeSingle();
+  const {data:record,error}=await db.from('biometric_consents').select('*').eq('id',recordId).or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`).maybeSingle();
   if(error||!record||!record.record_hash)throw new Error('document_unavailable');
   const snapshot=record.snapshot as unknown as {policy:ConsentPdfInput['policy'];student_name:string;student_birth_date?:string|null;organization_name:string;location_name:string;declaration:string};
   input={policy:snapshot.policy,studentName:snapshot.student_name,birthDate:snapshot.student_birth_date,organizationName:snapshot.organization_name,locationName:snapshot.location_name,declaration:snapshot.declaration,record:{...record,record_hash:record.record_hash}};

@@ -1,5 +1,23 @@
 # Auditoría UX/UI de gymindex
 
+## 20/10/2026. Vigencia del permiso separada de su archivo
+
+Corrección funcional, sin rediseño: el formulario nuevo explica la autorización
+hasta retirada y deja el archivo del justificante en personalización opcional.
+El documento completo y el PDF contienen las mismas cláusulas guardadas. Las
+versiones previas mantienen su contenido y plazo. La ficha diferencia permiso
+firmado, condiciones actualizadas, permiso finalizado y retirada.
+
+Cobertura de DB: separación de fechas, idempotencia, baja y reactivación,
+retirada en modo consulta, exportación, permisos, copia inmutable y limpieza.
+95 unitarias y 94 pruebas DB aprobadas. Navegador final: 15 aprobadas y una cámara
+sintética omitida, en Chrome y WebKit iPhone. Comprobados alta, lectura, firma,
+descarga, baja, reactivación sin restaurar permiso y retirada. PDF español
+renderizado con Poppler; páginas de vigencia y firma revisadas sin solapamientos.
+Detectados y
+corregidos CRLF que duplicaba texto y etiqueta accesible del selector. Evidencias
+en .local/consent-lifetime-initial-failures; no se debilitan comprobaciones.
+
 ## 20/10/2026. Documento base sin redacción obligatoria
 
 Fricción comprobada: ocho apartados técnicos vacíos impedían generar el texto.
@@ -24,7 +42,7 @@ No acredita teclado virtual, lector de pantalla o Safari de un teléfono físico
 Tres errores iniciales de precarga cancelada conservados. Los documentos firmados
 se cargan al abrirlos; se mantiene la comprobación sin filtros de pageerror y el
 pase final completo pasa. No se declara resuelto un fallo del motor de WebKit.
-Publicación pendiente de contraste del commit en ambos dominios.
+Fase 92af25f publicada y contrastada en ambos dominios.
 
 ## 20/10/2026. Recuperación de acceso real
 

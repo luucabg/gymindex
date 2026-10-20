@@ -6,6 +6,20 @@ import {consentTemplate} from '../src/modules/recognition/consent-template.ts';
 import {beltColor,trainingHours} from '../src/lib/student-progress.ts';
 import {jurisdictionText,defaultDocumentLanguage,isDocumentLanguage} from '../src/modules/recognition/consent-jurisdiction.ts';
 import {consentCountry,defaultConsentDetails} from '../src/modules/recognition/consent-defaults.ts';
+import {consentDuration,consentTerms,editableConsentTerms} from '../src/modules/recognition/consent-text.ts';
+
+test('continuing consent separates withdrawal from evidence retention in all document languages',async()=>{
+ for(const language of ['es','en','pt','pt-BR','de','ka'] as const){
+  const duration=consentDuration(language,'until_withdrawn',2),fixed=consentDuration(language,undefined,12);
+  assert.ok(duration.validity.length>200);assert.doesNotMatch(duration.validity,/\d/);assert.match(duration.retention,/2/);assert.equal(fixed.validity,'');assert.match(fixed.retention,/12/);
+  const terms=consentTerms(language,'Synthetic conditions only.','until_withdrawn',2);
+  assert.equal(consentTerms(language,terms,'until_withdrawn',2),terms);assert.equal(editableConsentTerms(language,terms,'until_withdrawn',2),'Synthetic conditions only.');assert.equal(editableConsentTerms(language,'Custom text.','until_withdrawn',2),'Custom text.');assert.ok(terms.includes(duration.validity));assert.ok(terms.includes(duration.retention));
+  assert.equal(consentTerms(language,terms.replaceAll('\n','\r\n'),'until_withdrawn',2),terms);assert.equal(editableConsentTerms(language,terms.replaceAll('\n','\r\n'),'until_withdrawn',2),'Synthetic conditions only.');
+  const bytes=await consentPdf({policy:{id:'synthetic-continuing',version:1,locale:language,controller_name:'Synthetic controller',controller_address:'Synthetic address 10',contact_email:'privacy@example.test',terms,evidence_months:2,validity_mode:'until_withdrawn'},studentName:'Synthetic student',organizationName:'Synthetic team',locationName:'Synthetic location'});
+  assert.ok(bytes.length<150000);assert.ok((await PDFDocument.load(bytes)).getPageCount()>=1);
+ }
+ const es=consentDuration('es','until_withdrawn',2);assert.match(es.validity,/representante legal.*cualquier momento/);assert.match(es.validity,/nuevo permiso/);assert.match(es.retention,/después de que finalice/);
+});
 
 test('platform consent defaults are complete, localised and make missing deployment facts explicit',async()=>{
  assert.equal(consentCountry('es'),'ES');assert.equal(consentCountry('IE'),'IE');assert.equal(consentCountry('FR'),'OTHER');assert.equal(consentCountry(''),'OTHER');

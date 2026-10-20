@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
 import {database,identity,asUser,createOrg,location} from './harness.ts';
 import {consentDeclaration} from '../../src/modules/recognition/consent-text.ts';
 const terms='Synthetic conditions for database tests only. Optional attendance recognition, manual alternative, separate consent, deletion, rights and contact. Not an approved legal policy.';
@@ -18,6 +19,69 @@ async function publish(db:Awaited<ReturnType<typeof database>>,loc:string,id=ran
 async function sign(db:Awaited<ReturnType<typeof database>>,student:string,policy:string,id=randomUUID(),explicit=true){
  await db.query("select public.sign_biometric_consent($1,$2,$3,'Synthetic Student','adult','123A','Synthetic Witness',$4,$5,true)",[id,student,policy,signature,explicit]);return id;
 }
+async function continuing(db:Awaited<ReturnType<typeof database>>,loc:string,id=randomUUID(),mode='until_withdrawn'){
+ await db.query("select public.publish_biometric_policy_v2($1,$2,'es','Synthetic Controller','Synthetic Address 10','privacy@example.test',$3,2,true,'ES','','',$4)",[id,loc,terms,mode]);return id;
+}
+
+test('continuing-consent migration preserves old signed snapshots, hashes and fixed deadlines',async()=>{
+ const db=await database('202610200084');try{
+  const f=await setup(db),policy=await publish(db,f.loc),id=await sign(db,f.student,policy);
+  const before=(await db.query('select snapshot,record_hash,expires_at::text from public.biometric_consents where id=$1',[id])).rows[0];
+  await db.exec('reset role');await db.exec(await readFile('supabase/migrations/202610200085_continuing_biometric_consent.sql','utf8'));await asUser(db,f.user);
+  assert.deepEqual((await db.query('select snapshot,record_hash,expires_at::text from public.biometric_consents where id=$1',[id])).rows[0],before);
+  assert.equal((await db.query<{same:boolean}>('select valid_until=expires_at as same from public.biometric_consents where id=$1',[id])).rows[0].same,true);
+  assert.equal((await db.query<{mode:string}>('select validity_mode as mode from public.biometric_policies where id=$1',[policy])).rows[0].mode,'fixed');
+  await continuing(db,f.loc);await db.query('select public.withdraw_biometric_consent($1)',[id]);
+  assert.deepEqual((await db.query('select snapshot,record_hash,expires_at::text from public.biometric_consents where id=$1',[id])).rows[0],before);
+ }finally{await db.close();}
+});
+
+test('continuing consent has no monthly expiry, is scoped and starts evidence retention only after withdrawal',async()=>{
+ const db=await database();try{
+  const f=await setup(db),policy=await continuing(db,f.loc);await continuing(db,f.loc,policy);
+  await assert.rejects(continuing(db,f.loc,policy,'fixed'),/retry_conflict/);await assert.rejects(continuing(db,f.loc,randomUUID(),'unknown'),/consent_validity_required/);
+  const id=await sign(db,f.student,policy);await sign(db,f.student,policy,id);await assert.rejects(sign(db,f.student,policy),/already_signed/);
+  const signed=(await db.query<{snapshot:Record<string,unknown>;record_hash:string;expires_at:null;valid_until:null}>('select snapshot,record_hash,expires_at,valid_until from public.biometric_consents where id=$1',[id])).rows[0];
+  assert.equal(signed.expires_at,null);assert.equal(signed.valid_until,null);assert.equal(signed.snapshot.expires_at,null);assert.equal(signed.snapshot.valid_until,null);
+  assert.equal((signed.snapshot.policy as {validity_mode:string}).validity_mode,'until_withdrawn');
+  await db.exec('reset role');await db.query("insert into public.recognition_settings values($1,true,'rekognition',now())",[f.org]);await asUser(db,f.user);
+  await db.query("select public.set_recognition_permission($1,'granted','signed ongoing record')",[f.student]);
+  await assert.rejects(db.query('update public.biometric_consents set valid_until=now() where id=$1',[id]),/permission denied/);
+  await setup(db);assert.equal((await db.query('select id from public.biometric_consents where id=$1',[id])).rows.length,0);
+  await assert.rejects(db.query('select public.withdraw_biometric_consent($1)',[id]),/access_denied/);await assert.rejects(continuing(db,f.loc),/access_denied/);
+  await db.exec('reset role');await db.query("update public.saas_accounts set status='cancelled',trial_ends_at=now()-interval '1 day' where organization_id=$1",[f.org]);await asUser(db,f.user);
+  await db.query('select public.withdraw_biometric_consent($1)',[id]);
+  const ended=(await db.query<{snapshot:unknown;record_hash:string;valid_until:string;expires_at:string}>('select snapshot,record_hash,valid_until,expires_at from public.biometric_consents where id=$1',[id])).rows[0];
+  assert.deepEqual(ended.snapshot,signed.snapshot);assert.equal(ended.record_hash,signed.record_hash);assert.ok(ended.valid_until);assert.ok(ended.expires_at);
+  assert.equal((await db.query<{same:boolean}>("select expires_at=valid_until+interval '2 months' as same from public.biometric_consents where id=$1",[id])).rows[0].same,true);
+  await db.query('select public.withdraw_biometric_consent($1)',[id]);assert.deepEqual((await db.query('select snapshot,record_hash,valid_until,expires_at from public.biometric_consents where id=$1',[id])).rows[0],ended);
+  await db.exec('reset role');assert.equal((await db.query<{valid:boolean}>('select private.has_current_biometric_consent($1) as valid',[f.student])).rows[0].valid,false);
+  assert.equal((await db.query<{state:string}>('select state from public.recognition_permissions where student_id=$1',[f.student])).rows[0].state,'revoked');
+  await db.exec('set role service_role');assert.equal((await db.query<{n:number}>('select public.purge_expired_biometric_consents() n')).rows[0].n,0);
+  await db.exec('reset role');await db.query("update public.biometric_consents set expires_at=now()-interval '1 second' where id=$1",[id]);await db.exec('set role service_role');
+  assert.equal((await db.query<{n:number}>('select public.purge_expired_biometric_consents() n')).rows[0].n,1);
+  await asUser(db,f.user);assert.equal((await db.query('select id from public.biometric_consents where id=$1',[id])).rows.length,0);
+ }finally{await db.close();}
+});
+
+test('changed conditions and pupil departure end continuing consent without restoring it on reactivation',async()=>{
+ const db=await database();try{
+  const f=await setup(db),policy=await continuing(db,f.loc),id=await sign(db,f.student,policy);
+  const before=(await db.query('select snapshot,record_hash from public.biometric_consents where id=$1',[id])).rows[0];
+  const next=await continuing(db,f.loc);
+  assert.deepEqual((await db.query('select snapshot,record_hash from public.biometric_consents where id=$1',[id])).rows[0],before);
+  assert.equal((await db.query<{ended:boolean}>('select valid_until<=now() and expires_at>now() as ended from public.biometric_consents where id=$1',[id])).rows[0].ended,true);
+  await assert.rejects(sign(db,f.student,policy),/policy_changed/);const newId=await sign(db,f.student,next);
+  const snapshot=(await db.query('select snapshot,record_hash from public.biometric_consents where id=$1',[newId])).rows[0];
+  for(const active of [false,true])await db.query("select public.save_student($1,$2,$3,'Synthetic Student','Judo','White',$4)",[f.org,f.loc,f.student,active]);
+  assert.deepEqual((await db.query('select snapshot,record_hash from public.biometric_consents where id=$1',[newId])).rows[0],snapshot);
+  assert.equal((await db.query<{ended:boolean}>('select valid_until<=now() and expires_at>now() as ended from public.biometric_consents where id=$1',[newId])).rows[0].ended,true);
+  const exported=(await db.query<{data:Record<string,unknown>[]}>('select public.export_organization_page($1,$2) data',[f.org,'biometric_consents'])).rows[0].data;
+  assert.ok(exported.every(row=>Object.hasOwn(row,'valid_until')));
+  await db.exec('reset role');assert.equal((await db.query<{valid:boolean}>('select private.has_current_biometric_consent($1) valid',[f.student])).rows[0].valid,false);
+  await asUser(db,f.user);await sign(db,f.student,next);
+ }finally{await db.close();}
+});
 test('local policy binds country independently of language, validates authority and freezes the German signature',async()=>{
  const db=await database();try{
   const f=await setup(db);

@@ -2,12 +2,12 @@ import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {PDFDocument,rgb,type PDFFont} from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
-import {consentDeclaration} from './consent-text.ts';
+import {consentDeclaration,consentDuration} from './consent-text.ts';
 import {documentText as tr,isDocumentLanguage,documentCountryName} from './consent-jurisdiction.ts';
 
 
-export type ConsentPdfPolicy={id:string;version:number;locale:string;controller_name:string;controller_address:string;contact_email:string;terms:string;evidence_months:number;country_code?:string|null;country_name?:string|null;supervisory_authority?:string|null};
-export type ConsentPdfInput={policy:ConsentPdfPolicy;studentName:string;birthDate?:string|null;organizationName:string;locationName:string;declaration?:string;record?:{id:string;signer_name:string;signer_role:string;identity_last4:string;witness_name:string;signed_at:string;expires_at:string;signature:string;record_hash:string;revoked_at:string|null}};
+export type ConsentPdfPolicy={id:string;version:number;locale:string;controller_name:string;controller_address:string;contact_email:string;terms:string;evidence_months:number;validity_mode?:string;country_code?:string|null;country_name?:string|null;supervisory_authority?:string|null};
+export type ConsentPdfInput={policy:ConsentPdfPolicy;studentName:string;birthDate?:string|null;organizationName:string;locationName:string;declaration?:string;record?:{id:string;signer_name:string;signer_role:string;identity_last4:string;witness_name:string;signed_at:string;expires_at:string|null;valid_until?:string|null;signature:string;record_hash:string;revoked_at:string|null}};
 let fonts:Promise<Buffer[]>|undefined;
 
 export async function consentPdf(input:ConsentPdfInput){
@@ -55,7 +55,7 @@ export async function consentPdf(input:ConsentPdfInput){
  }
  section(tr(locale,'Declaración de consentimiento','Consent declaration','Declaração de consentimento', "Einwilligungserklärung","თანხმობის განცხადება"));
  paragraph(input.declaration||consentDeclaration(locale));
- paragraph(tr(locale,`Este justificante se conserva ${p.evidence_months} meses desde la firma. Al finalizar, se elimina y el permiso caduca.`,`This evidence is retained for ${p.evidence_months} months after signing. It is then deleted and consent expires.`,`Este comprovativo é conservado durante ${p.evidence_months} meses após a assinatura. No final é eliminado e o consentimento caduca.`, `Dieser Nachweis wird ${p.evidence_months} Monate nach der Unterschrift aufbewahrt. Danach wird er gelöscht und die Einwilligung läuft ab.`,`ეს ჩანაწერი ხელმოწერიდან ${p.evidence_months} თვის განმავლობაში ინახება. შემდეგ იშლება და ნებართვა იწურება.`));
+ if(p.validity_mode!=='until_withdrawn')paragraph(consentDuration(locale,p.validity_mode,p.evidence_months).retention);
  if(record){
   ensure(255);section(tr(locale,'Firma y registro','Signature and record','Assinatura e registo', "Unterschrift und Nachweis","ხელმოწერა და ჩანაწერი","Assinatura e registro"));
   label(tr(locale,'Firmante','Signatory','Signatário', "Unterzeichnende Person","ხელმომწერი"),`${record.signer_name} (${record.signer_role==='guardian'?tr(locale,'representante legal','legal guardian','representante legal', "Gesetzliche Vertretung","კანონიერი წარმომადგენელი"):tr(locale,'alumno mayor de edad','adult student','aluno maior de idade', "Volljähriges Mitglied","სრულწლოვანი მოსწავლე")})`);
@@ -64,7 +64,8 @@ export async function consentPdf(input:ConsentPdfInput){
   const image=await document.embedPng(record.signature),size=image.scaleToFit(260,115);ensure(size.height+24);
   page.drawImage(image,{x:margin,y:y-size.height,width:size.width,height:size.height});y-=size.height+12;
   label(tr(locale,'Fecha de firma','Signature date','Data da assinatura', "Datum der Unterschrift","ხელმოწერის თარიღი"),date(record.signed_at));
-  label(tr(locale,'Conservación hasta','Retained until','Conservação até', "Aufbewahrung bis","შენახვის ბოლო თარიღი"),date(record.expires_at));
+  if(p.validity_mode==='until_withdrawn'&&record.valid_until)label(tr(locale,'Fin de la vigencia del permiso','Consent validity ends','Fim da vigência do consentimento','Ende der Einwilligung','თანხმობის მოქმედების დასასრული'),date(record.valid_until));
+  if(record.expires_at)label(tr(locale,'Conservación hasta','Retained until','Conservação até', "Aufbewahrung bis","შენახვის ბოლო თარიღი"),date(record.expires_at));
   if(record.revoked_at)label(tr(locale,'Permiso retirado o sustituido','Consent withdrawn or superseded','Consentimento retirado ou substituído', "Einwilligung widerrufen oder ersetzt","თანხმობა გაწვეულია ან შეცვლილია","Consentimento revogado ou substituído"),date(record.revoked_at));
   section(tr(locale,'Datos de comprobación','Evidence details','Dados de verificação', "Angaben zum Nachweis","მტკიცებულების მონაცემები"));
   paragraph(tr(locale,'Firma electrónica recogida presencialmente. No es una firma cualificada ni un sello de tiempo certificado. La huella identifica el registro conservado en gymindex; no es una certificación de validez jurídica.','Electronic signature collected in person. It is not a qualified signature or certified timestamp. The fingerprint identifies the evidence stored in gymindex; it does not certify legal validity.','Assinatura eletrónica recolhida presencialmente. Não é uma assinatura qualificada nem um selo temporal certificado. A impressão identifica o registo conservado no gymindex; não certifica validade jurídica.', "Persönlich erfasste elektronische Unterschrift. Keine qualifizierte Signatur und kein zertifizierter Zeitstempel. Der Hashwert kennzeichnet den in gymindex gespeicherten Nachweis; er bestätigt keine rechtliche Gültigkeit.","ელექტრონული ხელმოწერა მიღებულია პირადი დასწრებით. ის არ არის კვალიფიციური ხელმოწერა ან სერტიფიცირებული დროის შტამპი. ჰეში განსაზღვრავს gymindex-ში შენახულ ჩანაწერს და არ ადასტურებს სამართლებრივ ნამდვილობას."),9,muted);

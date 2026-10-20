@@ -2,13 +2,13 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {database,identity,asUser,createOrg,location} from './harness.ts';
-test('facial preparation: consent, scoped photo enrollment, lost response deletion, matching and unknown assignment',async()=>{
+for(const validity of ['fixed','until_withdrawn'])test(`facial preparation with ${validity} consent: scoped photo enrollment, lost response deletion, matching and unknown assignment`,async()=>{
  const db=await database();try{
   const owner=await identity(db,'face-owner@example.test'),other=await identity(db,'face-other@example.test');await asUser(db,owner);
   const org=await createOrg(db,'Face synthetic'),loc=await location(db,org,'Synthetic'),student=randomUUID(),unknown=randomUUID(),session=randomUUID(),policy=randomUUID();
   for(const s of [student,unknown])await db.query("select public.save_student($1,$2,$3,'Synthetic Adult','BJJ','White',true)",[org,loc,s]);
   await assert.rejects(db.query('select public.request_face_enrollment($1)',[student]),/recognition_disabled/);
-  await db.query("select public.publish_local_biometric_policy($1,$2,'es','Synthetic Controller','Synthetic Address 10','privacy@example.test',$3,12,true,'ES','','')",[policy,loc,'Synthetic optional consent conditions for database tests. Not a legal document. Manual attendance, rights, withdrawal, retention and purpose.']);
+  await db.query("select public.publish_biometric_policy_v2($1,$2,'es','Synthetic Controller','Synthetic Address 10','privacy@example.test',$3,12,true,'ES','','',$4)",[policy,loc,'Synthetic optional consent conditions for database tests. Not a legal document. Manual attendance, rights, withdrawal, retention and purpose.',validity]);
   const consent=randomUUID();for(const s of [student,unknown])await db.query("select public.sign_biometric_consent($1,$2,$3,'Synthetic Adult','adult','123A','Synthetic Witness',$4,true,true)",[s===student?consent:randomUUID(),s,policy,'data:image/png;base64,'+'A'.repeat(100)]);
   await db.exec('reset role');await db.query("insert into public.recognition_settings values($1,true,'rekognition',now())",[org]);await db.query('insert into public.recognition_locations values($1,$2,true,99,now())',[loc,org]);await asUser(db,owner);
   await assert.rejects(db.query('select public.request_face_enrollment($1)',[student]),/student_photo_required/);
