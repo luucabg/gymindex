@@ -1,5 +1,25 @@
 # Estado vigente de gymindex
 
+## 20/10/2026. Contraste facial real con dos fotografías independientes
+
+El propietario aporta dos grupos autorizados, con permisos firmados fuera de
+gymindex. Prueba técnica con el adaptador 44328d4, AWS Frankfurt y R2 de staging
+reales, ejecutada desde un programa local controlado. Seis referencias de la
+primera foto; segunda foto con ocho caras: cinco coincidencias correctas, tres
+desconocidos, cero asignaciones falsas y referencia ausente sin asignar. Umbral
+99 prefijado, 21 llamadas de análisis, 1.610 ms para el segundo grupo.
+
+Borrado externo verificado: cero vectores y siete objetos R2 ausentes. Recortes
+locales derivados retirados; originales del propietario conservados. Cupos y
+sedes de staging cerrados, sin trabajos ni referencias activas. No se han creado
+firmas, permisos ni asistencias de personas reales dentro de la aplicación.
+
+Pendiente: registrar los consentimientos externos por una vía revisada y ejecutar
+el flujo alojado con esas personas; cámara física en iPhone. No equivale a una
+validación jurídica ni a precisión general. Sin cambios de código, migraciones
+o activación de producción. Evidencia privada y comandos en HANDOFF_LATEST;
+FACIAL_PILOT y RELEASE_READINESS son el alcance y la preparación por recorrido.
+
 ## 20/10/2026. Continuación facial sin fotografías
 
 El propietario confirma prueba privada de gymindex, separada de academias y sin

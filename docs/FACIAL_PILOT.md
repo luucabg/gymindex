@@ -1,6 +1,44 @@
 # Preparación del piloto facial
 
-## Próximo lote privado, confirmado el 20/10/2026
+## 20/10/2026. Dos grupos independientes, contraste técnico real
+
+El propietario aporta dos fotografías diferentes y su descripción, confirma
+autorización de todos los participantes y que los permisos están firmados fuera
+de gymindex. El encargo de dos grupos sustituye al lote inicial de cinco retratos.
+No se han visto ni importado los justificantes firmados ni validado su contenido.
+
+Seis referencias recortadas de la primera foto, con cabeza y hombros, y ocho
+personas en la segunda. Adaptador de producción 44328d4, AWS Rekognition real en
+Frankfurt y R2 europeo exclusivo de staging. Ejecución mediante programa local
+controlado, sin worker alojado ni datos de alumnos en la base. Las etiquetas
+aportadas se usan como resultado esperado independiente, no como respuesta del
+proveedor. No se generan firmas ni se retiran controles de consentimiento.
+
+Resultado con umbral prefijado de 99: ocho caras detectadas, cinco coincidencias
+correctas y tres personas sin referencia mantenidas como desconocidas. Cero
+asignaciones falsas, cero caras omitidas y ninguna asignación a la referencia
+ausente. Similitudes entre 99,932 y 99,989; no son probabilidades de exactitud.
+Análisis del segundo grupo: 1.610 ms, medición de esta imagen, sin conclusión
+sobre capacidad general. Veintiuna llamadas de análisis, sin fallos ni reintentos,
+frente a un techo de 25 con caducidad de 45 minutos. Contador acumulado: 45 de 80
+intentos previstos bajo el límite autorizado de 1 USD; no es factura de AWS.
+
+Cierre comprobado: seis vectores eliminados, colección vacía y siete archivos
+temporales borrados físicamente de R2, todos con 404. También se eliminan los
+recortes, hoja de referencias e imagen de diagnóstico locales generados. Se
+conservan los dos originales y el TXT aportados por el propietario, sin cambios.
+Informe privado con códigos, sin imágenes ni nombres reales añadidos a Git.
+Staging mantiene cero sedes habilitadas, cupos positivos, referencias activas y
+trabajos pendientes; producción facial continúa bloqueada.
+
+Falta probar estas fotos dentro del recorrido alojado de la aplicación con
+consentimientos válidos registrados. El flujo actual exige la firma interna;
+no existe una vía revisada para incorporar justificantes externos. Esta prueba
+técnica no equivale a haber superado ese flujo, revisión jurídica ni cámara física.
+No ampliar automáticamente los permisos ni marcar como firmado un consentimiento
+externo sin su evidencia. Detalle reproducible en HANDOFF_LATEST.
+
+## Plan inicial de cinco retratos, sustituido por los dos grupos
 
 Prueba privada de gymindex en staging, separada de academias y sin Felipe,
 confirmada por el propietario. Fotografías independientes todavía pendientes.

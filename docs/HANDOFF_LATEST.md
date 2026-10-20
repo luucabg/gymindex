@@ -1,5 +1,60 @@
 # Entrega y reanudación
 
+## 20/10/2026. Dos grupos autorizados y fotografías independientes
+
+Encargo vigente: el propietario deja dos fotos diferentes y un TXT con nombres
+en .local/facial-pilot-input. Confirma que todos autorizan la prueba y tienen
+permisos firmados fuera de gymindex. No se han recibido ni revisado justificantes.
+No usar las firmas de fixtures ni crear consentimientos internos ficticios.
+
+Alcance realizado: ensayo técnico con el adaptador 44328d4, AWS Frankfurt y R2
+de staging reales. Programa ejecutado localmente; no usa el worker alojado,
+no crea alumnos, firmas o asistencias de personas reales en la base. Cupo por
+programa de 25 llamadas y 45 minutos, con reserva previa persistida por intento,
+además del contador general autorizado de 1 USD. Sin repetir llamadas para ajustar
+el umbral o conseguir el resultado esperado.
+
+Seis recortes de cabeza y hombros de la primera fotografía. En la segunda,
+ocho caras detectadas, cinco coincidencias correctas y tres desconocidas según
+las etiquetas aportadas. Una referencia corresponde a una persona ausente:
+no se asigna a nadie. Cero asignaciones falsas, cero caras omitidas, umbral 99
+prefijado. Similitudes 99,932 a 99,989, sin convertirlas en probabilidades de
+exactitud. Análisis del grupo: 1.610 ms. Veintiuna llamadas, sin fallos ni
+reintentos. Contador acumulado 45 de 80 intentos previstos; no es factura.
+
+Antes de analizar: validación de archivos local aprobada, IAM verificado,
+Frankfurt autorizado y otra región y colección fuera de alcance rechazadas.
+Staging sin cupos, sedes habilitadas, referencias ni trabajos activos. Al terminar:
+seis referencias eliminadas, AWS ListFaces devuelve cero, siete claves R2 devuelven
+404. Recortes, hoja de contacto e imagen de diagnóstico locales generados retirados
+tras inspección visual. Originales y TXT del propietario conservados sin cambios.
+No se han subido imágenes ni nombres de este lote a Git. Ningún cambio en Aimos,
+precios, pasarelas, permisos de aplicación o configuración de producción.
+
+```powershell
+node .local/aws-pilot/hosted/readiness-current.mjs
+node .local/aws-pilot/check-access.mjs
+node .local/facial-pilot-input/prepare.mjs
+node .local/facial-pilot-input/pilot.mjs check
+node .local/facial-pilot-input/pilot.mjs run --authorized-private-staging
+```
+
+No repetir prepare o run: existe un lote ejecutado y borrado. El programa impide
+repetir run. cleanup permite resolver un borrado incompleto, no repite análisis.
+Evidencia privada: prepared/manifest.json, pilot-summary.json, pilot-report.json
+y pilot-state.json dentro de la carpeta de entrada. Todos ignorados. El manifiesto
+final usa solo códigos. El TXT original del propietario mantiene la correspondencia.
+Comprobación final de staging aprobada; cero habilitaciones y cupos, sin referencias
+activas ni trabajos pendientes. No se precisan migraciones ni nuevas suites de
+compilación: código de aplicación sin cambios, prueba externa efectivamente ejecutada.
+
+Bloqueo concreto del recorrido completo: la aplicación exige consentimiento
+interno vigente para referencia y asistencia revisada. No existe todavía una vía
+revisada para incorporar justificantes firmados externos. Pendiente su evidencia
+y esa incorporación, además del recorrido alojado y cámara física en iPhone.
+El ensayo técnico con autorización declarada no valida el contenido jurídico de
+los documentos ni permite activar biometría en producción.
+
 ## 20/10/2026. Piloto privado y recuperación de revisión facial
 
 Contexto confirmado: prueba privada de gymindex en staging, sin academia real ni

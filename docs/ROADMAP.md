@@ -1,5 +1,13 @@
 # Roadmap vigente
 
+## 20/10/2026. Contraste independiente real
+
+Dos grupos autorizados comprobados con AWS/R2 de staging desde programa local:
+cinco coincidencias correctas, tres desconocidos, cero falsas y referencia ausente
+sin asignar. Veintiuna llamadas, borrado de vectores y siete archivos verificado.
+Código de producto sin cambios. Después: incorporación revisada de permisos
+externos y recorrido alojado con cámara física; sin activar producción facial.
+
 ## 20/10/2026. Lote facial privado
 
 Recuperación de búsqueda y confirmación revisadas con nueve pruebas de navegador

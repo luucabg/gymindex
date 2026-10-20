@@ -1,5 +1,17 @@
 # Preparación del piloto de gymindex
 
+## Actualización 20/10/2026. Fotografías independientes autorizadas
+
+| Recorrido | Implementación | Local | Externo | Publicado | Validación humana pendiente | Evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Coincidencia entre dos grupos | Adaptador existente, umbral 99 | Recortes de referencia, etiquetas y comparación de resultados; programa local con techo de 25 llamadas | AWS Frankfurt y R2 de staging reales: seis referencias, ocho caras, cinco coincidencias correctas, tres desconocidos, cero falsas y ausente sin asignar; 21 llamadas | Código 44328d4 existente; este ensayo no usa el worker alojado | Más condiciones y poblaciones; no inferir precisión general | FACIAL_PILOT; .local/facial-pilot-input/pilot-summary.json y pilot-report.json |
+| Borrado del lote real | Adaptador y almacén existentes | Copias derivadas retiradas; originales del propietario conservados | Seis vectores retirados y colección vacía; siete objetos R2 con 404 | Sin habilitar sedes ni cupos de la aplicación | Ninguna para este cierre | pilot-state.json; .local/aws-pilot/hosted/readiness-current.json |
+| Permisos externos y asistencia alojada | Firma interna existente; incorporación de justificantes externos pendiente | No se fabrican firmas ni se saltan RLS o requisitos de consentimiento | Documentos firmados declarados por el propietario; contenido no revisado ni importado | Producción facial bloqueada | Evidencia externa, vía revisada de incorporación y recorrido real en móvil | Sin permisos ni asistencias de estas personas creados en la base |
+
+No se cambian código de producto, migraciones o configuración. La aceptación
+técnica de esta imagen no sustituye el flujo completo, la revisión jurídica ni
+la prueba de cámara física. El lote anterior de cinco retratos queda sustituido.
+
 ## Actualización 20/10/2026. Revisión facial y lote privado
 
 | Recorrido | Implementación | Prueba local | Externo | Publicado | Validación humana pendiente | Evidencia |
