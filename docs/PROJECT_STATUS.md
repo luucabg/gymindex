@@ -20,6 +20,10 @@ independientes, validar cada sede y completar cámara en teléfonos físicos y
 ejecución alojada del motor. Evidencia y publicación en HANDOFF_LATEST y matriz
 RELEASE_READINESS. No se presenta este resultado como precisión de un piloto real.
 
+Corrección publicada y comprobada en ambos dominios: e278119a79ab9741aa32eedf650edfb08946eb1d.
+CI 39344067198 y puertas de Vercel aprobadas para ese commit. Login accesible y
+rutas de reconocimiento protegidas. Motor facial general aún desactivado.
+
 ## 20/10/2026. AWS preparado para piloto aislado
 
 Código funcional e709ca6a81ae6d25f977d182ec6873a7bf007a88. El adaptador crea

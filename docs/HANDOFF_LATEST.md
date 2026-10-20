@@ -39,9 +39,20 @@ horizontal en esta imagen y estos tamaños. No son teléfonos físicos.
 
 La fotografía se usa también para extraer las referencias. No demuestra precisión
 entre fotos distintas. Documentos y firmas de este lote son fixtures explícitos
-de personajes ficticios, no consentimientos reales. Producción y motor general
-siguen desactivados. No migración ni cambios de credenciales. Publicación de la
-corrección pendiente de comprobar al registrar esta evidencia.
+de personajes ficticios, no consentimientos reales. El procesamiento facial general
+sigue desactivado en ambos entornos alojados. No migración ni cambios de credenciales.
+
+Publicación comprobada del código e278119a79ab9741aa32eedf650edfb08946eb1d:
+CI 39344067198 aprobada para ese mismo commit. Vercel READY en producción
+(dpl_GYud4kbYdTHRCHaGXQducJR5Hgyf) y staging (dpl_E6XtKwFBVeKiFbNA5vJaQFiyoDm6),
+con sus dominios gymindex.app y staging.gymindex.app asignados. Ambos despliegues
+ejecutaron y superaron 91 unitarias, 89 DB, tipos, lint y build. Comprobación HTTP
+posterior: login 200 y reconocimiento/cron sin autorización 401 en ambos dominios.
+Comandos: node .local/aws-pilot/portrait-deployments.mjs verify y
+node .local/aws-pilot/portrait-build-evidence.mjs. Evidencia ignorada en
+.local/aws-pilot/portrait/{deployments,build-evidence,published-smoke}.json.
+Se publica la corrección; el ensayo facial externo sigue siendo el recorrido
+local descrito arriba, no una activación del motor alojado.
 
 ## 20/10/2026. Autorización del primer lote facial
 
