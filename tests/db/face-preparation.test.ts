@@ -16,7 +16,10 @@ test('facial preparation: consent, scoped photo enrollment, lost response deleti
   const ref=(await db.query<{id:string}>('select public.request_face_enrollment($1) id',[student])).rows[0].id;assert.equal((await db.query<{id:string}>('select public.request_face_enrollment($1) id',[student])).rows[0].id,ref);
   await assert.rejects(db.query('select provider_face_id from public.face_references'),/permission denied/);await assert.rejects(db.query("select * from public.claim_face_reference('gymindex-local','eu-west-1')"),/permission denied/);
   await asUser(db,other);assert.equal((await db.query('select id from public.face_references')).rows.length,0);await assert.rejects(db.query('select public.request_face_enrollment($1)',[student]),/access_denied/);
-  await db.exec('reset role;set role service_role');let claimed=(await db.query<{lease:string;collection_id:string}>("select * from public.claim_face_reference('gymindex-local','eu-west-1')")).rows[0];assert.equal(claimed.collection_id,`gymindex-local-${loc}`);
+  await db.exec('reset role;set role service_role');
+  assert.equal((await db.query("select * from public.claim_face_reference('gymindex-local','eu-west-1')")).rows.length,0,'Unallocated pilots cannot index');
+  await db.exec('reset role');await db.query("update public.recognition_locations set analysis_remaining=10,analysis_expires_at=now()+interval '1 hour' where location_id=$1",[loc]);await db.exec('set role service_role');
+  let claimed=(await db.query<{lease:string;collection_id:string}>("select * from public.claim_face_reference('gymindex-local','eu-west-1')")).rows[0];assert.equal(claimed.collection_id,`gymindex-local-${loc}`);
   await db.query('select public.face_reference_input($1,$2)',[ref,claimed.lease]);
   // Simulate process loss after IndexFaces: retain the external identifier until deletion is acknowledged.
   await db.exec('reset role');await db.query("update public.face_references set locked_at=now()-interval '20 minutes' where id=$1",[ref]);await db.exec('set role service_role');const cleanup=(await db.query<{lease:string;status:string}>("select * from public.claim_face_reference('gymindex-local','eu-west-1')")).rows[0];assert.equal(cleanup.status,'deleting');
@@ -37,6 +40,21 @@ test('facial preparation: consent, scoped photo enrollment, lost response deleti
   await db.query('select public.review_recognition_faces($1,$2)',[job,JSON.stringify(assignments)]);await db.query('select public.review_recognition_faces($1,$2)',[job,JSON.stringify(assignments)]);assert.equal((await db.query('select * from public.attendance_records')).rows.length,2);
   await assert.rejects(db.query('select public.review_recognition_faces($1,$2)',[job,JSON.stringify([assignments[0],{face_index:1,student_id:null,decision:'ignored'}])]),/retry_conflict/);
   const duplicate=(await db.query<{id:string}>('select public.queue_class_recognition($1,true) id',[await upload()])).rows[0].id;await db.exec('reset role;set role service_role');await db.query("select * from public.claim_recognition('rekognition')");assert.equal((await db.query<{accepted:boolean}>('select public.claim_recognition_image($1,1,$2) accepted',[duplicate,'a'.repeat(64)])).rows[0].accepted,false);
+  const retry=(await db.query<{id:string}>('select public.queue_class_recognition($1,true) id',[await upload()])).rows[0].id;
+  await db.exec('reset role;set role service_role');
+  assert.equal((await db.query<{attempts:number}>("select * from public.claim_recognition('rekognition')")).rows[0].attempts,1);
+  await db.query("select public.fail_recognition($1,1,'provider_unavailable')",[retry]);
+  assert.equal((await db.query<{attempts:number}>("select * from public.claim_recognition('rekognition')")).rows[0].attempts,2);
+  await db.query("select public.fail_recognition($1,2,'analysis_paused')",[retry]);
+  await db.exec('reset role');await db.query('update public.recognition_locations set analysis_remaining=0 where location_id=$1',[loc]);await db.exec('set role service_role');
+  assert.equal((await db.query("select * from public.claim_recognition('rekognition')")).rows.length,0,'Paused work must keep its attempt count');
+  await db.exec('reset role');assert.equal((await db.query<{attempts:number}>('select attempts from public.recognition_jobs where id=$1',[retry])).rows[0].attempts,2);
+  await db.query('update public.recognition_locations set analysis_remaining=1 where location_id=$1',[loc]);await db.exec('set role service_role');
+  assert.equal((await db.query<{attempts:number}>("select * from public.claim_recognition('rekognition')")).rows[0].attempts,3);
+  await db.query("select public.fail_recognition($1,3,'provider_unavailable')",[retry]);
+  assert.equal((await db.query("select * from public.claim_recognition('rekognition')")).rows.length,0);
+  await db.exec('reset role');assert.equal((await db.query<{status:string}>('select status from public.recognition_jobs where id=$1',[retry])).rows[0].status,'failed');
+  await db.exec('reset role');await db.query("update public.recognition_locations set analysis_remaining=0,analysis_expires_at=now()-interval '1 second' where location_id=$1",[loc]);
   await asUser(db,owner);await db.query('select public.withdraw_biometric_consent($1)',[consent]);await db.exec('reset role;set role service_role');const revoked=(await db.query<{lease:string;status:string}>("select * from public.claim_face_reference('gymindex-local','eu-west-1')")).rows[0];assert.equal(revoked.status,'deleting');await assert.rejects(db.query('select public.face_reference_input($1,$2)',[ref,revoked.lease]),/reference_unavailable/);await db.query('select public.finish_face_reference($1,$2,null,null,null,true)',[ref,revoked.lease]);
   await db.exec('reset role');assert.equal((await db.query('select * from public.attendance_records')).rows.length,2);
   // Synthetic expiry: the external deletion queue must survive both consent and file expiry.

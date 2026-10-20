@@ -1,5 +1,31 @@
 # Preparación del piloto facial
 
+## Preparación alojada del 20/10/2026, sin fotos
+
+Asignación explícita por sede en recognition_locations: analysis_remaining y
+analysis_expires_at. De origen, cero. Solo administración de base autorizada
+puede asignarla. No exponer un botón público ni aumentar el cupo al reintentar.
+La reserva consume una unidad antes de cada llamada de análisis, incluso si
+AWS la rechaza. No es una factura ni limita otros servicios de la cuenta AWS.
+Nunca reutilizar la asignación de un lote acabado.
+
+Antes del próximo lote: comprobar staging, sede, autorización individual, fotos
+independientes, número de referencias y presupuesto restante. Asignar únicamente
+las operaciones necesarias con una caducidad corta. Al terminar, poner a cero,
+retirar referencias y fotos de prueba y confirmar ausencia en AWS y R2.
+Producción continúa bloqueada por configuración y por código.
+
+Se han preparado cron alojado, latidos, reserva atómica, recuperación de tareas
+y avisos de pausa. Validación y versión final en HANDOFF_LATEST y
+RELEASE_READINESS; no inferir instalación del cron solo por existir el SQL.
+
+Prueba pendiente de iPhone físico cuando estén las fotos: abrir staging,
+seleccionar la sede de prueba, tomar una foto individual y otra de clase,
+revisar coincidencias y caras desconocidas antes de guardar, recargar para
+comprobar persistencia y retirar el permiso para comprobar borrado.
+La cámara del navegador y la exactitud entre fotografías distintas no están
+validadas por las pruebas de escritorio ni por recortar una sola imagen.
+
 Estado: integración externa probada con la imagen de seis personajes ficticios aportada por el propietario. AWS Frankfurt y R2 de staging reales; aplicación, Auth y PostgreSQL locales. Cinco referencias identificadas correctamente y una cara sin referencia dejada como desconocida. Revisión humana, asistencia sin duplicados y borrado comprobados. El procesamiento general y el de producción siguen desactivados. No hay todavía una medición de precisión con fotografías independientes de personas reales.
 
 ## Prueba externa con la fotografía ficticia, 20/10/2026

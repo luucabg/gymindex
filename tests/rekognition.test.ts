@@ -5,14 +5,46 @@ import sharp from 'sharp';
 import type {RekognitionClient} from '@aws-sdk/client-rekognition';
 import type {STSClient} from '@aws-sdk/client-sts';
 import {facialConfig,type FacialConfig} from '../src/modules/recognition/config.ts';
-import {rekognition,normalizedBox} from '../src/modules/recognition/rekognition.ts';
+import {rekognition as guardedRekognition,normalizedBox} from '../src/modules/recognition/rekognition.ts';
 const config:FacialConfig={accountId:'123456789012',region:'eu-west-1',namespace:'gymindex-local',accessKeyId:'synthetic',secretAccessKey:'synthetic'};
 const collection='gymindex-local-'+randomUUID(),face=randomUUID(),student=randomUUID();
 const photo=()=>sharp({create:{width:256,height:256,channels:3,background:'#ddd'}}).webp().toBuffer();
 // These tests stub the SDK transport. They do not establish provider accuracy or external connectivity.
 const sdk=(send:(c:{constructor:{name:string};input:Record<string,unknown>})=>Promise<unknown>)=>({send}) as unknown as RekognitionClient;
 const identity=(account=config.accountId)=>({send:async()=>({Account:account})}) as unknown as STSClient;
+// Unit tests explicitly authorize the intercepted transport, never external AWS.
+const rekognition=(config:FacialConfig,client:RekognitionClient,sts:STSClient)=>guardedRekognition(config,client,sts,async()=>{});
 const refs=[{face,student,collection,region:config.region}];
+test('every paid attempt requires authorization, exhaustion stops searches and deletion still works',async()=>{
+ let paid=0,remaining=2,deleted=false;
+ const client=sdk(async c=>{
+  if(c.constructor.name==='DescribeCollectionCommand')return{CollectionARN:`arn:aws:rekognition:${config.region}:${config.accountId}:collection/${collection}`};
+  if(c.constructor.name==='DeleteFacesCommand'){deleted=true;return{DeletedFaces:[face]};}
+  paid++;
+  if(c.constructor.name==='DetectFacesCommand')return{FaceDetails:[0,.5].map(Left=>({BoundingBox:{Left,Top:.1,Width:.2,Height:.3}}))};
+  return{FaceMatches:[]};
+ });
+ await assert.rejects(guardedRekognition(config,client,identity()).analyse(await photo(),99,async()=>refs),/analysis_paused/);
+ assert.equal(paid,0);
+ const provider=guardedRekognition(config,client,identity(),async()=>{if(remaining--<=0)throw Error('analysis_paused');});
+ await assert.rejects(provider.analyse(await photo(),99,async()=>refs),/analysis_paused/);
+ assert.equal(paid,2);
+ await provider.remove(collection,randomUUID(),face);assert.equal(deleted,true);assert.equal(paid,2);
+});
+test('index retries each reserve budget and stop before another billable request when exhausted',async()=>{
+ let described=0,indexed=0,remaining=2,reservations=0;
+ const provider=guardedRekognition(config,sdk(async c=>{
+  if(c.constructor.name==='DescribeCollectionCommand'){
+   if(!described++)throw Object.assign(Error('missing'),{name:'ResourceNotFoundException'});
+   return{CollectionARN:`arn:aws:rekognition:${config.region}:${config.accountId}:collection/${collection}`};
+  }
+  if(c.constructor.name==='CreateCollectionCommand')return{};
+  if(c.constructor.name==='DetectFacesCommand')return{FaceDetails:[{}]};
+  indexed++;throw Object.assign(Error('not propagated'),{name:'AccessDeniedException'});
+ }),identity(),async()=>{reservations++;if(remaining--<=0)throw Error('analysis_paused');});
+ await assert.rejects(provider.enroll(await photo(),collection,randomUUID(),async()=>{}),/analysis_paused/);
+ assert.equal(indexed,1);assert.equal(reservations,3);
+});
 test('provider configuration fails closed outside the isolated approved environment',()=>{
  const env={FACIAL_RECOGNITION_ENABLED:'true',FACIAL_PROVIDER:'rekognition',APP_ENV:'development',NEXT_PUBLIC_SUPABASE_URL:'http://127.0.0.1:54321',REKOGNITION_ACCOUNT_ID:config.accountId,REKOGNITION_REGION:config.region,REKOGNITION_ACCESS_KEY_ID:'synthetic',REKOGNITION_SECRET_ACCESS_KEY:'synthetic',REKOGNITION_DATA_USE_OPT_OUT_CONFIRMED:'true'};
  assert.deepEqual(facialConfig(env),config);assert.equal(facialConfig({...env,APP_ENV:'production'}),null);assert.equal(facialConfig({...env,NEXT_PUBLIC_SUPABASE_URL:'https://wittvlzhyhxenabconnd.supabase.co'}),null);assert.equal(facialConfig({...env,REKOGNITION_DATA_USE_OPT_OUT_CONFIRMED:''}),null);assert.equal(facialConfig({...env,FACIAL_RECOGNITION_ENABLED:'false'}),null);

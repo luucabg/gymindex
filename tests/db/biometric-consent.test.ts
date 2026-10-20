@@ -148,8 +148,8 @@ test('Expired consent is rejected at worker completion and human review before c
   await db.query("insert into public.stored_objects(id,organization_id,location_id,session_id,uploaded_by,purpose,staging_key,final_key,status,expected_bytes,expires_at) values($1,$2,$3,$4,$5,'class_photo',$6,$7,'ready',100,now()+interval '1 day')",[object,f.org,f.loc,session,f.user.id,`staging/${f.org}/${object}`,`private/${f.org}/${object}`]);
   await asUser(db,f.user);await db.query("select public.set_recognition_permission($1,'granted','signed record')",[f.student]);
   const job=(await db.query<{id:string}>('select public.queue_recognition($1) id',[object])).rows[0].id;
-  await db.exec('reset role');await db.query('insert into public.recognition_locations values($1,$2,true,99,now())',[f.loc,f.org]);await db.query('update public.recognition_jobs set group_consent_confirmed_at=now() where id=$1',[job]);
-  await db.exec('reset role;set role service_role');await db.query("select * from public.claim_recognition('rekognition')");
+  await db.exec('reset role');await db.query("insert into public.recognition_locations(location_id,organization_id,enabled,match_threshold,reviewed_at,analysis_remaining,analysis_expires_at) values($1,$2,true,99,now(),10,now()+interval '1 hour')",[f.loc,f.org]);await db.query('update public.recognition_jobs set group_consent_confirmed_at=now() where id=$1',[job]);
+  await db.exec('reset role;set role service_role');assert.equal((await db.query("select * from public.claim_recognition('rekognition')")).rows.length,1);
   await db.exec('reset role');await db.query("update public.biometric_consents set expires_at=now()-interval '1 second' where id=$1",[id]);await db.exec('set role service_role');
   const candidates=JSON.stringify([{face_index:0,student_id:f.student,confidence:99}]);
   await assert.rejects(db.query('select public.finish_recognition($1,1,$2)',[job,candidates]),/invalid_candidate/);

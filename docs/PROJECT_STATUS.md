@@ -1,5 +1,28 @@
 # Estado vigente de gymindex
 
+## 20/10/2026. Preparación alojada sin fotografías de personas
+
+Migración 84: cupo persistente por sede y fecha, cerrado por defecto. Cada llamada
+de análisis, incluidos reintentos, reserva una unidad atómica. El usuario y la
+aplicación no pueden aumentar el cupo. El borrado no depende de él. Colas pausadas
+no gastan intentos; errores transitorios de clase permiten hasta tres intentos.
+Los estados de pausa y de error indican cómo continuar con asistencia manual.
+
+Verificación local: 93 pruebas unitarias, 90 PostgreSQL/PGlite, tipos, lint y build.
+Recorrido real de Auth y paneles en Chrome escritorio, WebKit iPhone y Chrome
+Android emulados con imágenes lisas y estados de error inducidos, sin llamadas
+AWS. Capturas revisadas y corregido un texto genérico que confundía un fallo del
+servicio con un problema de permisos del usuario.
+
+Staging PostgreSQL: tres reservas concurrentes con una sola unidad permiten
+exactamente una; fecha caducada rechazada. Migración aplicada en staging y
+producción con copias de esquema, datos y roles y comparación de 72 tablas sin
+alteración de datos previos. Producción sigue sin credencial AWS ni biometría.
+
+Pendiente en esta entrada: publicación de este código y comprobación de los
+ejecutores alojados. La evidencia final se registra en HANDOFF y RELEASE_READINESS.
+No se ha repetido la foto ficticia anterior ni utilizado fotografías de personas.
+
 ## 20/10/2026. Primera foto ficticia procesada con AWS real
 
 Fotografía de seis personajes ficticios aportada por el propietario. AWS detectó

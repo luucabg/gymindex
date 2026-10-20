@@ -1,4 +1,7 @@
 export type FacialConfig={accountId:string;region:string;namespace:string;accessKeyId:string;secretAccessKey:string};
+export function analysisAvailable(setting:{enabled:boolean;analysis_remaining:number;analysis_expires_at:string|null}|null|undefined){
+ return !!setting?.enabled&&setting.analysis_remaining>0&&new Date(setting.analysis_expires_at||'').getTime()>Date.now();
+}
 export function facialConfig(env:Partial<NodeJS.ProcessEnv>=process.env):FacialConfig|null{
  if(env.FACIAL_RECOGNITION_ENABLED!=='true'||env.FACIAL_PROVIDER!=='rekognition')return null;
  // Hosted production remains locked until the external pilot and deletion checks pass.

@@ -1,5 +1,16 @@
 # Preparación del piloto de gymindex
 
+## Actualización 20/10/2026. Preparación de staging sin caras
+
+| Recorrido | Implementación | Prueba local | Externo | Publicado | Validación humana pendiente | Evidencia |
+| --- | --- | --- | --- | --- | --- | --- |
+| Cupo facial y recuperación | Cerrado por defecto; reserva por llamada y caducidad; hasta tres intentos transitorios; borrado independiente | 93 unitarias, 90 DB, tipos, lint y build; SDK interceptado | Tres RPC concurrentes en PostgreSQL alojado, una sola reserva; cupo final cero | Migración 84 en ambos entornos; aplicación pendiente en esta entrada | Lote de fotos y contexto de permiso | facial-budget.test.ts, face-preparation.test.ts, rekognition.test.ts; .local/aws-pilot/hosted/budget-report.json |
+| Pausas y errores | Texto distinto para pausa, mala foto y fallo del servicio | Navegador con Auth real y errores inducidos; escritorio, iPhone y Android emulados; capturas sin desbordamiento | Sin análisis de caras | Pendiente de publicación de esta entrega | iPhone físico | .local/aws-pilot/hosted/ui-report.json |
+| Ejecución sin PC | SQL de cron facial con latido y limpieza preparados | Puerta local aprobada | Instalación y observación alojadas pendientes | No acreditado todavía | Ninguna para preparación técnica | scripts/provision-recognition-staging.sql |
+
+Las entradas anteriores conservan su alcance histórico. Una prueba con SDK
+interceptado o un estado de error inducido no acredita funcionamiento de AWS.
+
 ## 20/10/2026. Preparación facial con AWS
 
 | Alcance | Implementación | Prueba local | Proveedor externo | Publicado | Validación humana y bloqueo | Evidencia y versión |

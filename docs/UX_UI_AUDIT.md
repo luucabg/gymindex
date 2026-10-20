@@ -1,5 +1,21 @@
 # Auditoría UX/UI de gymindex
 
+## 20/10/2026. Reconocimiento pausado y recuperación
+
+Alcance: ficha del alumno, fotos de clase y resultado de reconocimiento.
+Nuevo aviso sin animación de proceso cuando el cupo está agotado o caducado;
+se mantiene navegación y asistencia manual. Las fotos y resultados previos
+siguen accesibles. Error de servicio separado de imagen sin caras.
+
+Comprobado contra compilación de producción local con Auth/PostgreSQL reales,
+imágenes lisas y fallos de tarea inducidos. Chrome escritorio, WebKit iPhone 13
+y Chrome Pixel 7 emulados, sin errores JS ni desbordamiento horizontal.
+Capturas .local/aws-pilot/hosted/*-paused.png e iphone-service-error.png.
+La revisión visual detectó el texto genérico de guardado y permisos en el
+estado fallido; sustituido por Análisis no completado y prueba repetida.
+Detector Impeccable sin hallazgos. No rediseño, componentes nuevos, Arc o 21st
+necesarios para esta corrección de estados. No se acredita cámara física.
+
 ## 19/10/2026. Horario semanal, fotos y privacidad
 
 Comprobación final del 20/10/2026. Publicado y comprobado:

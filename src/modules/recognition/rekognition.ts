@@ -15,7 +15,7 @@ export function discardDuplicateMatches(candidates:FaceCandidate[]){
  const counts=new Map<string,number>();for(const c of candidates)if(c.student_id)counts.set(c.student_id,(counts.get(c.student_id)||0)+1);
  return candidates.map(c=>c.student_id&&(counts.get(c.student_id)||0)>1?{...c,student_id:null,confidence:null}:c);
 }
-export function rekognition(config:FacialConfig,client=new RekognitionClient({region:config.region,credentials:{accessKeyId:config.accessKeyId,secretAccessKey:config.secretAccessKey},maxAttempts:1}),identity=new STSClient({region:config.region,credentials:{accessKeyId:config.accessKeyId,secretAccessKey:config.secretAccessKey},maxAttempts:1})){
+export function rekognition(config:FacialConfig,client=new RekognitionClient({region:config.region,credentials:{accessKeyId:config.accessKeyId,secretAccessKey:config.secretAccessKey},maxAttempts:1}),identity=new STSClient({region:config.region,credentials:{accessKeyId:config.accessKeyId,secretAccessKey:config.secretAccessKey},maxAttempts:1}),beforeAnalysis:()=>Promise<void>=async()=>{throw Error('analysis_paused');}){
  const signal=AbortSignal.timeout(40000);
  const send=<T>(command:T)=>client.send(command as Parameters<RekognitionClient['send']>[0],{abortSignal:signal});
  function collection(id:string){if(!new RegExp('^'+config.namespace+'-[a-f0-9-]{36}$').test(id))throw Error('invalid_provider_context');}
@@ -44,9 +44,9 @@ export function rekognition(config:FacialConfig,client=new RekognitionClient({re
     // Another enrollment may create the collection first; always verify its ARN.
     await afterCreation(()=>describe(id),['ResourceNotFoundException']);newlyCreated=true;
    }
-   const jpeg=await image(bytes);await authorize();const faces=await client.send(new DetectFacesCommand({Image:{Bytes:jpeg},Attributes:['DEFAULT']}),{abortSignal:signal});
+   const jpeg=await image(bytes);await authorize();await beforeAnalysis();const faces=await client.send(new DetectFacesCommand({Image:{Bytes:jpeg},Attributes:['DEFAULT']}),{abortSignal:signal});
    if(faces.FaceDetails?.length!==1)throw Error('single_face_required');
-   const index=async()=>{await authorize();return client.send(new IndexFacesCommand({CollectionId:id,Image:{Bytes:jpeg},ExternalImageId:referenceId,MaxFaces:1,QualityFilter:'AUTO',DetectionAttributes:['DEFAULT']}),{abortSignal:signal});};
+   const index=async()=>{await authorize();await beforeAnalysis();return client.send(new IndexFacesCommand({CollectionId:id,Image:{Bytes:jpeg},ExternalImageId:referenceId,MaxFaces:1,QualityFilter:'AUTO',DetectionAttributes:['DEFAULT']}),{abortSignal:signal});};
    const result=await (newlyCreated?afterCreation(index,['AccessDeniedException','ResourceNotFoundException']):index());
    const face=result.FaceRecords?.[0]?.Face?.FaceId;if(result.FaceRecords?.length!==1||!face)throw Error('face_quality');
    return{face,model:result.FaceModelVersion||''};
@@ -78,7 +78,7 @@ export function rekognition(config:FacialConfig,client=new RekognitionClient({re
   },
   async analyse(bytes:Uint8Array,threshold:number,authorize:()=>Promise<FaceReference[]>){
    if(!Number.isFinite(threshold)||threshold<0||threshold>100)throw Error('threshold_required');
-   const jpeg=await image(bytes),meta=await sharp(jpeg).metadata();await authorize();
+   const jpeg=await image(bytes),meta=await sharp(jpeg).metadata();await authorize();await beforeAnalysis();
    const result=await client.send(new DetectFacesCommand({Image:{Bytes:jpeg},Attributes:['DEFAULT']}),{abortSignal:signal});
    const faces=result.FaceDetails||[];if(!faces.length)throw Error('no_faces');if(faces.length>50)throw Error('too_many_faces');
    const candidates:FaceCandidate[]=[];let model='';
@@ -87,6 +87,7 @@ export function rekognition(config:FacialConfig,client=new RekognitionClient({re
     const id=refs[0].collection;collection(id);if(refs.some(r=>r.collection!==id||r.region!==config.region))throw Error('invalid_provider_context');
     const left=Math.floor(box[0]*meta.width!),top=Math.floor(box[1]*meta.height!),right=Math.min(meta.width!,Math.ceil((box[0]+box[2])*meta.width!)),bottom=Math.min(meta.height!,Math.ceil((box[1]+box[3])*meta.height!));
     const crop=await sharp(jpeg).extract({left,top,width:right-left,height:bottom-top}).jpeg().toBuffer();
+    await beforeAnalysis();
     let matches;try{matches=await client.send(new SearchFacesByImageCommand({CollectionId:id,Image:{Bytes:crop},FaceMatchThreshold:threshold,MaxFaces:2,QualityFilter:'AUTO'}),{abortSignal:signal});}
     catch(error){if(!(error instanceof Error)||error.name!=='InvalidParameterException')throw error;}
     model=matches?.FaceModelVersion||model;

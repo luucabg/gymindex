@@ -1,5 +1,51 @@
 # Entrega y reanudación
 
+## 20/10/2026. Staging preparado sin fotos de personas
+
+El propietario pide completar lo independiente de las fotografías. No se
+reutiliza su fotografía anterior. Los nuevos archivos son imágenes lisas de
+color, sin caras. Se mantiene la autorización de hasta 1 USD para el lote acotado.
+
+Código: migración 84; consume_recognition_operation solo para service_role,
+asignaciones cerradas de origen, caducidad y decremento atómico antes de cada
+DetectFaces, IndexFaces y SearchFacesByImage. Ni authenticated ni service_role
+pueden elevar la asignación. El cron facial preparado llama cada minuto solo
+si hay trabajo elegible, con latido de inactividad cada 15 minutos. La aplicación
+no contacta con AWS cuando no obtiene trabajo. Limpieza de referencias sigue
+funcionando con cupo agotado o permiso retirado. Errores transitorios de clase
+reintentan hasta tres veces; los definitivos muestran una explicación distinta.
+
+Comandos y resultados:
+
+- node scripts/local-v3.mjs verify --payments-disabled: 93 unitarias, 90 DB,
+  tipos, lint y build aprobados. Primer intento falló porque la prueba antigua
+  de consentimiento caducado no asignaba cupo. Se añadió una asignación ficticia
+  y una aserción de adquisición; se conserva el rechazo invalid_candidate.
+- node scripts/local-v3.mjs build --payments-disabled: aprobado tras ajustar
+  el mensaje final de error detectado en la captura móvil.
+- node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config .local/aws-pilot/hosted/ui.config.ts:
+  aprobado, incluye escritorio, WebKit iPhone 13 y Chrome Pixel 7; pausa sin
+  espera infinita, sin acción de análisis, navegación a la clase y errores
+  diferenciados. Auth y PostgreSQL locales reales. AWS ficticio, cero llamadas.
+- Detector Impeccable sobre los cuatro componentes modificados: sin hallazgos.
+- node .local/aws-pilot/hosted/prepare.mjs budget: PostgreSQL alojado, tres
+  peticiones HTTP concurrentes y una unidad; solo una se acepta. Caducidad
+  rechazada. Cero llamadas AWS y cupo final cero.
+- node .local/aws-pilot/hosted/migrate.mjs stage backup, stage apply, main backup,
+  main apply: aprobados; 72 tablas conservadas en cada entorno. Copias privadas
+  en .local/aws-pilot/hosted/migration. No incluirlas en Git.
+
+Fallos de preparación corregidos: imagen de ficha inicial mayor que 256 px,
+rechazada correctamente; intento de cola de clase sin referencias rechazado
+correctamente. Para comprobar el estado de error se insertó una tarea ficticia
+explícita. No constituye reconocimiento comprobado. El ejecutor WebKit heredó
+el canal Chrome; corregido a channel undefined. Token Vercel caducado renovado
+con la CLI existente y cuenta verificada, sin ampliar permisos.
+
+Publicación y comprobación alojada aún pendientes en esta entrada. Las
+credenciales, fixtures y capturas están fuera de Git. No activar producción
+facial ni subir fotografías personales hasta concretar el lote autorizado.
+
 ## 20/10/2026. Imagen ficticia, reconocimiento externo y revisión móvil
 
 El propietario aporta Six-Man Martial Arts Team Portrait.png y confirma que sus
