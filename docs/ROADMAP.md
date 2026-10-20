@@ -1,5 +1,13 @@
 # Roadmap vigente
 
+## 20/10/2026. Recuperación de conexión de la PWA
+
+Recordatorios pausados sin conexión o visibilidad, cancelación y petición única
+con recuperación comprobadas. Nueve casos nuevos de navegador; 32 PWA aprobadas,
+una omitida y tres recorridos de clase aprobados. Aviso nativo de WebKit aislado
+en reproductor sin aplicación, conservado como límite del motor. Publicación en
+RELEASE_READINESS. Después, ejecutar el guion físico de RELEASE_ACCEPTANCE.
+
 ## 20/10/2026. PWA y uso móvil
 
 Corregidos aviso de conexión fuera de vista y tamaño de campos de incidencias.

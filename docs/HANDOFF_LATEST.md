@@ -1,5 +1,53 @@
 # Entrega y reanudación
 
+## 20/10/2026. Red y recordatorios PWA
+
+Corrección limitada a PhotoReminders. No inicia consultas sin red, en documento
+oculto o después de pagehide. Cancela la petición al perder conexión, ocultarse o
+desmontarse; una respuesta cancelada no cambia los avisos. Online, visibilidad y
+pageshow recuperan la consulta. Solo una petición activa y una repetición agrupada
+si cambian clases durante ella. Conserva el intervalo de un minuto y los permisos.
+
+Diagnóstico ejecutado, no una hipótesis de CORS:
+
+```powershell
+node scripts/diagnose-webkit-navigation.mjs --expect-clean
+```
+
+Sale 1 en el WebKit instalado 27.2: control con respuesta 200 y una entrada al
+servidor; documento en reemplazo con TypeError capturado, cero entradas de API y
+el mensaje nativo due to access control checks. Window no registra excepciones
+ni rechazos sin gestionar. Es un diagnóstico del motor, no una prueba de producto
+aprobada. JSON en .local/pwa-network/engine-diagnostic.json. No accede a servicios,
+usuarios ni datos externos. Referencia contrastada con el código instalado de
+Playwright y [su incidencia oficial](https://github.com/microsoft/playwright/issues/43120).
+No se ha parcheado Playwright ni filtrado pageerror.
+
+Antes del cambio, las nuevas pruebas fallan: cinco consultas en vez de una al
+estar sin red; siete en vez de dos con avisos concurrentes; la cancelación de red
+no llegaba. Registros before-tests.log y before-concurrency.log.
+
+Comandos posteriores, desde Supabase local aislado y con pagos desactivados:
+
+```powershell
+node scripts/local-v3.mjs build --payments-disabled
+$env:PWA_BASE_URL='http://127.0.0.1:3001'
+node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config playwright.pwa.config.ts
+node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config playwright.pilot.config.ts schedules.spec.ts --grep 'due photo reminder'
+npm test
+npm run lint
+node scripts/local-v3.mjs script --payments-disabled node_modules/typescript/bin/tsc --noEmit
+```
+
+Resultados: 32 PWA aprobadas y una omitida en escritorio; nueve casos nuevos de
+red en Chrome escritorio, Chrome Android y WebKit iPhone. Tres recorridos reales
+de recordatorio, No hice foto, lista manual y persistencia aprobados. 93 unitarias,
+tipos, lint y build aprobados. Pruebas nuevas con Auth y base reales locales;
+intervalos, eventos de visibilidad y espera de respuesta controlados. No acreditan
+un iPhone físico ni una restauración real del historial del navegador.
+Capturas del aviso tras desplazamiento comprobable conservadas por la suite PWA.
+Publicación pendiente de comprobar; resultados en .local/pwa-network.
+
 ## 20/10/2026. PWA y uso móvil
 
 Entrega limitada a la experiencia existente. Aviso de conexión persistente,

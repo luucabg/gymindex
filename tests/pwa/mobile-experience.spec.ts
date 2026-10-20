@@ -8,7 +8,8 @@ test('connection notice stays visible after scrolling without losing form entrie
  await page.getByText('Cambiar el nombre del equipo',{exact:true}).click();
  const name=page.locator('input[name=name]');
  await name.fill('Academia borrador móvil');
- await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+ await page.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'instant'}));
+ await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeGreaterThan(200);
  await context.setOffline(true);
  const notice=page.locator('.pwa-status');
  await expect(notice).toContainText('Sin conexión. Vuelve a guardar cuando se restablezca.');

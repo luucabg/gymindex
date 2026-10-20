@@ -10,17 +10,32 @@ export function PhotoReminders({org,base,locale}:{org:string;base:string;locale:
  const location=useSearchParams().get("location")||"";
  const [result,setResult]=useState<{location:string;tasks:Task[]}>({location:"",tasks:[]}),[now,setNow]=useState(0);
  useEffect(()=>{
-  const controller=new AbortController();
+  let controller:AbortController|undefined,disposed=false,hidden=false,refreshAgain=false;
+  const cancel=()=>controller?.abort();
   const refresh=async()=>{
-   if(document.visibilityState!=="visible")return;
+   if(disposed||hidden||document.visibilityState!=="visible"||!navigator.onLine||(controller&&!controller.signal.aborted))return;
    setNow(Date.now());
-   try{const response=await fetch(`/api/schedule/tasks?org=${org}&location=${location}`,{cache:"no-store",signal:controller.signal});if(response.ok)setResult({location,tasks:await response.json()});else if(response.status===401||response.status===403)setResult({location,tasks:[]});}catch{/* A transient failure does not dismiss unresolved work. */}
+   const current=new AbortController();controller=current;
+   try{
+    const response=await fetch(`/api/schedule/tasks?org=${org}&location=${location}`,{cache:"no-store",signal:current.signal});
+    if(response.ok){const tasks=await response.json();if(!disposed&&!current.signal.aborted)setResult({location,tasks});}
+    else if(!disposed&&!current.signal.aborted&&(response.status===401||response.status===403))setResult({location,tasks:[]});
+   }catch{/* A transient failure does not dismiss unresolved work. */}
+   finally{if(controller===current){controller=undefined;if(refreshAgain){refreshAgain=false;void refresh();}}}
   };
+  const updated=()=>{if(controller&&!controller.signal.aborted)refreshAgain=true;else void refresh();};
+  const visibility=()=>{if(document.visibilityState==="visible")void refresh();else cancel();};
+  const hide=()=>{hidden=true;cancel();};
+  const show=()=>{hidden=false;void refresh();};
   void refresh();const timer=setInterval(refresh,60000);
   const clock=setInterval(()=>{if(document.visibilityState==="visible")setNow(Date.now());},15000);
-  document.addEventListener("visibilitychange",refresh);
-  window.addEventListener("gymindex:class-updated",refresh);
-  return()=>{clearInterval(timer);clearInterval(clock);controller.abort();document.removeEventListener("visibilitychange",refresh);window.removeEventListener("gymindex:class-updated",refresh);};
+  document.addEventListener("visibilitychange",visibility);
+  window.addEventListener("offline",cancel);
+  window.addEventListener("online",refresh);
+  window.addEventListener("pagehide",hide);
+  window.addEventListener("pageshow",show);
+  window.addEventListener("gymindex:class-updated",updated);
+  return()=>{disposed=true;clearInterval(timer);clearInterval(clock);cancel();document.removeEventListener("visibilitychange",visibility);window.removeEventListener("offline",cancel);window.removeEventListener("online",refresh);window.removeEventListener("pagehide",hide);window.removeEventListener("pageshow",show);window.removeEventListener("gymindex:class-updated",updated);};
  },[org,location]);
  const due=result.location===location?result.tasks.filter(t=>new Date(t.remind_at).getTime()<=now):[];
  if(!due.length)return null;

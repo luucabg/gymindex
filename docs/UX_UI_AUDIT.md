@@ -1,5 +1,25 @@
 # Auditoría UX/UI de gymindex
 
+## 20/10/2026. Pérdida de conexión y recordatorios
+
+Defectos comprobados en PhotoReminders: peticiones sin conexión, solapamientos y
+consulta pendiente sin cancelar al perder red. Corregidos sin cambiar interfaz,
+texto, marca o permisos. Se conserva el aviso de trabajo pendiente y se consulta
+al volver a la página o recuperar conexión. Cambios recibidos durante una consulta
+se agrupan para no perder una actualización ni lanzar peticiones simultáneas.
+
+32 PWA aprobadas y una omitida, tres flujos de clase reales locales aprobados.
+El test del aviso verifica ahora desplazamiento efectivo superior a 200 px,
+sin depender de que haya terminado el desplazamiento suave. Capturas del aviso
+y evidencia en .local/pwa-network y .local/pwa-polish.
+
+El aviso nativo se reproduce fuera de la aplicación en el WebKit instalado:
+documento en reemplazo, petición rechazada antes de salir y rechazo capturado.
+Coincide con [la incidencia de WebKit registrada en Playwright](https://github.com/microsoft/playwright/issues/43120).
+No se presenta una repetición aprobada como corrección del motor. No se añaden
+listeners de beforeunload a las consultas de fondo ni filtros de errores.
+Guion físico y resultados de publicación en RELEASE_ACCEPTANCE y HANDOFF.
+
 ## 20/10/2026. Uso cotidiano en PWA
 
 Alcance: acceso, instalación, navegación de propietario, resumen, alumnos, clases,

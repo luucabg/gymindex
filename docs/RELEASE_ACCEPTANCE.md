@@ -1,5 +1,42 @@
 # Aceptación del piloto
 
+## 20/10/2026. PWA en el iPhone del propietario
+
+Usar el equipo de pruebas y nombres ficticios. Esta prueba no requiere pagos ni
+reconocimiento facial. Anotar modelo de iPhone, versión de iOS y paso si falla.
+
+1. En Safari abrir https://gymindex.app/es/install. En Compartir, elegir Añadir
+   a pantalla de inicio. Si aparece Abrir como app web, dejarlo activado y añadir.
+   Si ya está instalada, guardar los cambios antes de cerrarla y reabrirla.
+2. Abrir desde el icono e iniciar sesión. Comprobar ventana independiente y entrar
+   en el equipo de pruebas. Recorrer Resumen, Alumnos, Clases, Fotos y Más; cambiar
+   de sede si hay dos, comprobando que el nombre y los datos corresponden.
+3. Abrir Añadir alumno, escribir Prueba iPhone y elegir una sede. Con el teclado
+   abierto, llegar a Guardar y abrir ficha y al cierre. Ambos deben ser accesibles
+   sin superponerse. Cancelar un intento de cierre y comprobar que queda lo escrito.
+4. Mantener el formulario abierto, activar modo avión y desactivar Wi-Fi. Volver a
+   Gymindex: debe aparecer Sin conexión. Desplazarse y pulsar guardar. Debe informar
+   que no se ha guardado y conservar los datos. No recargar ni cerrar la ventana.
+5. Recuperar Wi-Fi o datos móviles y volver a Gymindex. El aviso debe desaparecer
+   sin borrar el formulario. Pulsar guardar una vez; abrir la ficha y volver a la
+   lista. Debe existir una sola ficha Prueba iPhone.
+6. En Fotos abrir una clase ficticia de hoy. Si no existe, crear Prueba iPhone en
+   Clases. Probar cámara con un objeto o un dibujo y comprobar la vista previa.
+   Probar también una foto de la galería. Con una foto seleccionada, cortar la red
+   antes de subir; recuperar conexión y reintentar. Debe aparecer una sola foto
+   guardada que siga disponible al recargar con conexión.
+7. Con todo guardado, bloquear el teléfono unos 30 segundos y volver a Gymindex.
+   Navegar y comprobar que responde, que no queda un indicador de carga fijo y
+   que los avisos de fotos pendientes continúan si correspondían a esa clase.
+8. Con la red cortada y sin trabajo pendiente, recargar. Debe aparecer No podemos
+   conectar. Recuperar conexión y pulsar Volver a intentar. Debe volver a la página
+   o solicitar acceso si la sesión ha caducado, sin mostrar información de otra cuenta.
+
+La prueba de teclado y cámara sigue pendiente hasta ejecutarse en el teléfono.
+Cambiar de app no garantiza que iOS mantenga un borrador si descarta la página;
+guardar antes de cerrar forzosamente. Los pasos de instalación se contrastaron
+con [las instrucciones de Apple](https://support.apple.com/es-es/guide/iphone/iphea86e5236/ios).
+
 ## 20/10/2026. Staging facial antes de las fotos
 
 Código 6efe884: cuota, caducidad, permisos y reintentos en tests/rekognition.test.ts,

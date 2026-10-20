@@ -1,5 +1,24 @@
 # Estado vigente de gymindex
 
+## 20/10/2026. Diagnóstico de WebKit y consultas de recordatorios
+
+El aviso de acceso se reproduce en WebKit 27.2 sin Gymindex, Auth ni CORS:
+una petición del documento que está siendo reemplazado se rechaza antes de
+llegar al servidor. El rechazo está capturado y no dispara error ni rechazo sin
+gestionar en window. Playwright lo presenta como pageerror. Coincide con la
+incidencia oficial 43120; no se declara corregido el motor del navegador.
+
+PhotoReminders ahora pausa sin red o en segundo plano, cancela la petición
+pendiente, consulta al recuperar conexión o visibilidad y evita solapamientos.
+Conserva los avisos y agrupa cambios de clase en una sola consulta posterior.
+No añade beforeunload ni modifica permisos, CORS o cachés privadas.
+
+Local: 93 unitarias, tipos, lint y build aprobados; 32 pruebas PWA y una omitida
+en escritorio, incluidos nueve casos nuevos; tres recorridos de recordatorio y
+asistencia manual aprobados. Auth y PostgreSQL locales reales; tiempo, visibilidad
+y respuestas pendientes controlados expresamente. Publicación pendiente de
+verificar. Guion del iPhone en RELEASE_ACCEPTANCE; evidencia en HANDOFF.
+
 ## 20/10/2026. Optimización del uso móvil y PWA
 
 Aviso sin conexión visible al desplazarse, filtros de incidencias legibles en

@@ -1,5 +1,16 @@
 # Preparación del piloto de gymindex
 
+## Actualización 20/10/2026. Red de la PWA
+
+| Recorrido | Implementación | Local | Externo | Publicado | Validación humana y límite | Evidencia |
+| --- | --- | --- | --- | --- | --- | --- |
+| Recordatorios y conexión | Pausa, cancelación, petición única, recuperación y actualización agrupada | Nueve casos nuevos, dentro de 32 PWA aprobadas y una omitida; tres flujos de clase aprobados; 93 unitarias, tipos, lint y build | No requiere pagos ni AWS | Pendiente de esta entrega | iPhone físico, suspensión y retorno | photo-reminders.spec.ts; .local/pwa-network |
+| Diagnóstico del aviso WebKit | Reproductor local independiente de la aplicación | Control 200; navegación rechaza sin llegar al servidor y emite aviso nativo pese a catch | Incidencia oficial 43120 contrastada | No se sustituye el motor del teléfono | La corrección nativa sigue dependiendo de WebKit | scripts/diagnose-webkit-navigation.mjs; engine-diagnostic.json |
+
+No se declara eliminado todo aviso de WebKit. Se corrigen las consultas
+innecesarias y la recuperación del producto. No se relajan las comprobaciones
+de errores del navegador ni los controles de acceso.
+
 ## Actualización 20/10/2026. PWA y móvil
 
 | Recorrido | Implementación | Prueba local | Externo | Publicado | Validación humana pendiente | Evidencia |
