@@ -22,7 +22,7 @@ export async function authAction(_: FormState, form: FormData): Promise<FormStat
   if (["login", "register", "set-password"].includes(String(operation)) && (password.length < 10 || password.length > 128)) return { error: text.authError };
   if(operation==='register'&&(form.get('terms_accepted')!=='on'||form.get('terms_version')!==LEGAL_VERSION))return {error:tr(locale,'Lee y acepta las condiciones para crear tu cuenta.','Read and accept the terms to create your account.','Leia e aceite as condições para criar a conta.')};
   const db = await createClient();
-  const callback = `${appOrigin()}/${locale}/auth/confirm?next=${encodeURIComponent(next)}`;
+  const callback = `${appOrigin()}/${locale}/auth/confirm?next=${encodeURIComponent(next)}${operation==='recover'?'&type=recovery':''}`;
   if (operation === "register" || operation === "recover" || operation === "resend") {
     const {error}=operation==='register'
       ? await db.auth.signUp({ email, password, options: { emailRedirectTo: callback, data: { locale, student_access:/^\/(es|en|pt)\/(student-invite|training)(?:[/?]|$)/.test(next), terms_version:LEGAL_VERSION, terms_accepted:!/^\/(es|en|pt)\/(student-invite|training)(?:[/?]|$)/.test(next) } } })

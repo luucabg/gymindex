@@ -2,7 +2,7 @@ import {test, expect} from '@playwright/test';
 import {randomBytes} from 'node:crypto';
 import {academy, client, login, maintenance} from './fixtures';
 
-test('forgot password delivers a local email and its actual link restores access',async({page,request},info)=>{
+for(const transport of ['branded','provider-default'])test(`forgot password ${transport} email restores access through password selection`,async({page,request},info)=>{
  if(process.env.NEXT_PUBLIC_SUPABASE_URL!=='http://127.0.0.1:54321')throw new Error('Recovery email verification requires local Auth');
  const owner=await academy();
  await page.goto('/es/forgot-password');await page.getByLabel('Correo electrónico',{exact:true}).fill(owner.email);
@@ -12,7 +12,15 @@ test('forgot password delivers a local email and its actual link restores access
  const mail=await(await request.get(`http://127.0.0.1:54324/api/v1/message/${messageId}`)).json();
  const link=String(mail.HTML).match(/href="([^"]+)"/)?.[1]?.replaceAll('&amp;','&');
  if(!link||new URL(link).origin!=='http://127.0.0.1:3001')throw new Error('Expected a local recovery callback');
- await page.goto(link);await page.getByRole('button',{name:'Confirmar y continuar',exact:true}).click();
+ if(transport==='provider-default'){
+  // Reproduce the hosted provider's default ConfirmationURL, using the actual
+  // recovery token and redirect requested by the server action, including PKCE.
+  const target=new URL(link),token=target.searchParams.get('token_hash');expect(token).toBeTruthy();
+  const verify=new URL('/auth/v1/verify',process.env.NEXT_PUBLIC_SUPABASE_URL);
+  verify.searchParams.set('token',token!);verify.searchParams.set('type','recovery');
+  verify.searchParams.set('redirect_to',link.split('&token_hash=')[0]);
+  await page.goto(verify.href);
+ }else{await page.goto(link);await expect(page.getByRole('heading',{name:'Recupera tu acceso',exact:true})).toBeVisible();await page.getByRole('button',{name:'Elegir nueva contraseña',exact:true}).click();}
  await expect.poll(()=>new URL(page.url()).pathname).toBe('/es/set-password');
  await page.screenshot({path:info.outputPath('recovery-set-password.png'),fullPage:true});
  const password=randomBytes(24).toString('base64url');await page.getByLabel('Contraseña',{exact:true}).fill(password);await page.getByRole('button',{name:'Guardar contraseña',exact:true}).click();
@@ -31,10 +39,10 @@ for(const prefixed of [false,true])test(`recovery ${prefixed?'PKCE':'legacy'} ch
  const token=(prefixed?'pkce_':'')+generated.data.properties.hashed_token;
  const callback = `/es/auth/confirm?type=recovery&token_hash=${encodeURIComponent(token)}`;
  await page.goto(callback);
- await expect(page.getByRole('button',{name:'Confirmar y continuar',exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Elegir nueva contraseña',exact:true})).toBeVisible();
  // Link previews and reloads must not consume the token.
  await page.reload();
- await page.getByRole('button',{name:'Confirmar y continuar',exact:true}).click();
+ await page.getByRole('button',{name:'Elegir nueva contraseña',exact:true}).click();
  await expect.poll(()=>new URL(page.url()).pathname).toBe('/es/set-password');
  await expect(page.getByLabel('Contraseña', {exact: true})).toBeVisible();
  const password = randomBytes(24).toString('base64url');
@@ -50,7 +58,7 @@ for(const prefixed of [false,true])test(`recovery ${prefixed?'PKCE':'legacy'} ch
  await login(page, {...owner, password}, owner.base);
  await expect(page.locator('main h1')).toHaveText('Tu equipo, de un vistazo');
  await page.goto(callback);
- await page.getByRole('button',{name:'Confirmar y continuar',exact:true}).click();
+ await page.getByRole('button',{name:'Elegir nueva contraseña',exact:true}).click();
  await expect.poll(() => new URL(page.url()).pathname).toBe('/es/login');
  await expect(page.locator('main').getByRole('alert')).toBeVisible();
 });
