@@ -21,6 +21,15 @@ Sin desbordamiento en las comprobaciones nuevas. Detector Impeccable sin hallazg
 mecánicos. La limitación SameSite de WebKit Windows está documentada, con controles
 de origen probados. No equivale a validar Safari físico o una firma jurídicamente.
 
+Verificación publicada de 9cfde44: tres recorridos completos alojados en staging
+con correos recibidos y firmas ficticias, en escritorio y emulación móvil. Cero
+errores de página y desbordamientos. Revisadas capturas de lectura, firma y éxito,
+correo real a 390 px y páginas de los PDF pendiente y aceptado. Conservan márgenes
+y controles táctiles, sin solapamientos observados. No se retoca el diseño sin
+un defecto concreto. ES/EN/PT públicos comprobados también en producción.
+Evidencias ignoradas: .local/remote-consent-release/stage-*.png, hosted-*.png,
+delivered-mail-mobile.png, stage-browser.json y production-smoke.json.
+
 ## 20/10/2026. Vigencia del permiso separada de su archivo
 
 Corrección funcional, sin rediseño: el formulario nuevo explica la autorización

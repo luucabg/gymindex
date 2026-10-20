@@ -29,8 +29,30 @@ rechazo real de origen, sin reducir atributos de cookie ni filtrar errores de p�
 
 Evidencias ignoradas en .local/remote-consent-release, .local/remote-consent-*.log
 y .local/qa/remote-consent-*. Migraciones con copia, comparación transaccional de
-filas y huellas y control de permisos. Publicación y correo externo pendientes
-de verificar al crear este registro. No confundirlos con pruebas locales.
+filas y huellas y control de permisos.
+
+Cierre externo: 9cfde44c28d131a3b4a41a2e05de31c60d7673ec publicado y contrastado
+en ambos dominios. CI 39499619464 aprobada, 98 unitarias y 100 DB; ambas puertas
+del mismo código aprobadas. Producción dpl_5kyu8rCSdf5wnhaLMc3mQTwzxQPL y staging
+dpl_GKUS5f9Fir1uKxYLBurdnJ3RRrrA READY, alias correctos. Comandos adicionales:
+
+- node .local/remote-consent-release/deploy-status.mjs verify: ambos entornos verificados.
+- node .local/remote-consent-release/stage-browser.mjs: tres recorridos completos alojados, escritorio, WebKit iPhone y Chrome Android; Auth real y firmas ficticias, revisión y retirada; cero errores o desbordamiento.
+- Gmail del destinatario autorizado: tres correos recibidos en INBOX. Se utilizaron sus enlaces, vinculando cada documento a la solicitud esperada. Tokens solo en archivos ignorados.
+- node .local/remote-consent-release/evidence.mjs: tres eventos delivered en la base y correo móvil sin desbordamiento.
+- node .local/remote-consent-release/public-smoke.mjs: ES/EN/PT, PDF público sin credencial 404, documento interno anónimo 401, origen externo 403.
+- node .local/remote-consent-release/cleanup.mjs: endpoint alojado 200; solicitud vencida y secreto de correo borrados. Invocación controlada, no espera de un nuevo ciclo automático.
+- node .local/facial-pilot-input/check-signing-state.mjs: nueve fichas y cero políticas, permisos, objetos y referencias en el equipo privado.
+- Poppler: PDF aceptado de cinco páginas y pendiente de cuatro renderizados; contenido, firma, fechas, distinción pendiente y márgenes revisados visualmente.
+
+Un primer chequeo final del equipo privado falló porque dos herramientas de
+evidencia compartían query.sql al ejecutarse juntas. Repetido secuencialmente,
+aprobado con los recuentos esperados; no fue un fallo de la aplicación.
+Fixture remoto separado: tres alumnos de recorrido y una cuarta ficha para
+caducidad. Firmas sintéticas retiradas, justificantes sujetos al archivo de prueba.
+Pendientes: revisión y firmas auténticas de los participantes, prueba de Safari
+en el iPhone físico y lote facial integrado en staging. Sin AWS, cargos, cupos
+nuevos ni cambios en Aimos. Producción facial continúa cerrada.
 
 ## 20/10/2026. Vigencia hasta retirada, migración 85
 

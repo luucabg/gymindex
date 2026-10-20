@@ -8,9 +8,14 @@ representación antes de aceptarla. No inferirlas de la dirección facilitada po
 menor. Un alumno sin permiso queda fuera de la foto analizada y usa la lista manual.
 
 La preparación actual no modifica el equipo privado ni firma por sus nueve personas.
-Las pruebas nuevas usan otro equipo de staging con tres fichas ficticias. No se
-suben fotos, preparan referencias ni abren cupos AWS. Código y procedimientos en
-REMOTE_BIOMETRIC_CONSENT.md; resultados por entorno en RELEASE_READINESS.md.
+Las pruebas nuevas usan otro equipo de staging con tres fichas de recorrido y
+una cuarta ficha de caducidad, todas ficticias. Tres envíos reales recibidos,
+lectura del PDF, firma ficticia, revisión y retirada verificados en escritorio y
+emulación de iPhone y Android. Limpieza alojada de solicitud vencida comprobada.
+No se suben fotos, preparan referencias ni abren cupos AWS. 9cfde44 publicado
+en ambos dominios; producción facial cerrada. Recuento privado final: nueve
+fichas, cero políticas, permisos, objetos y referencias. Código y procedimientos
+en REMOTE_BIOMETRIC_CONSENT.md; resultados por entorno en RELEASE_READINESS.md.
 
 ## 20/10/2026. Vigencia y justificante independientes
 

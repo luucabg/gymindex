@@ -34,7 +34,26 @@ Se mantiene la cabecera Strict y se verifica rechazo de origen en el servidor co
 la credencial presente. Esto no acredita la política de cookies de Safari físico.
 Detalle en REMOTE_BIOMETRIC_CONSENT.md. No se habilita reconocimiento en producción,
 no se abren cupos AWS y no se firman documentos por los participantes reales.
-La publicación y el correo real de staging se confirman en el siguiente registro.
+Publicación verificada: 9cfde44c28d131a3b4a41a2e05de31c60d7673ec en gymindex.app y
+staging.gymindex.app, alias correctos y ambas puertas aprobadas. CI 39499619464
+del mismo commit aprobada con 98 unitarias y 100 DB, tipos, lint y compilación.
+Producción se comprueba sin escribir datos: páginas ES/EN/PT, sin desbordamiento
+ni errores de página, PDF anónimo rechazado y origen externo denegado.
+
+Staging: tres recorridos completos con Auth alojado y enlaces obtenidos de los
+correos realmente recibidos, en escritorio y emulación de iPhone y Android.
+Lectura del PDF, firma ficticia pendiente, revisión ficticia, descarga y retirada
+aprobadas; cero errores de página y ninguna referencia facial creada. Los tres
+envíos tienen evento delivered y llegaron a la bandeja de entrada autorizada.
+Correo móvil y páginas de los PDF revisados visualmente. No son firmas reales.
+
+Limpieza alojada invocada contra una cuarta ficha ficticia: endpoint 200,
+solicitud caducada eliminada y token del correo retirado. No acredita esperar
+un nuevo ciclo automático del cron. El equipo privado conserva sus nueve fichas
+y cero políticas, permisos, objetos y referencias, comprobados de nuevo.
+Evidencias en .local/remote-consent-release, sin secretos en Git. Pendientes:
+revisión y firmas auténticas del piloto, Safari físico y análisis integrado de
+sus fotos en staging. El reconocimiento en producción permanece desactivado.
 
 ## 20/10/2026. Permiso continuado y archivo del justificante
 

@@ -12,8 +12,25 @@ firmas; retirar un permiso antiguo de nuevo no altera uno posterior.
 Pruebas en tests/db/remote-consent.test.ts, tests/consent-signature.test.ts y
 tests/integration/remote-consent.spec.ts. Suite general local de 98 DB y 98 unitarias
 aprobada, seguida de 19 casos del módulo con la corrección de retirada. Navegador:
-18 aprobadas y una cámara omitida en WebKit. Comprobación externa y publicación
-registradas por separado al completarlas. Todos los firmantes son ficticios.
+18 aprobadas y una cámara omitida en WebKit. Seis comprobaciones posteriores del
+flujo remoto y dos hijos aprobadas. Todos los firmantes son ficticios.
+
+Código 9cfde44 publicado en ambos dominios, CI 39499619464 y puertas del mismo
+commit aprobadas, 98 unitarias y 100 DB. Staging: tres recorridos alojados en
+escritorio y emulación de iPhone y Android con enlaces obtenidos de los mensajes
+recibidos en Gmail. Los tres tienen evento delivered. Firma pendiente sin permiso,
+comprobación posterior, documento aceptado y retirada aprobados, sin errores de
+página ni desbordamiento. PDF y correo móvil revisados visualmente. Limpieza
+alojada de una solicitud caducada ficticia aprobada mediante invocación controlada.
+No se presenta como espera de un nuevo ciclo automático.
+
+Guion físico pendiente: desde la ficha ficticia enviar al representante; abrir
+en el iPhone sin sesión administrativa; leer todo el documento; firmar con el
+dedo; comprobar que sigue pendiente en la ficha; verificar identidad y tutela
+por una vía real y documentada antes de aceptar; descargar la copia y retirar.
+No enviar a un tercero real ni generar firmas o comprobaciones por él. No
+incluir en una foto analizada a quien no tenga permiso previo. La prueba técnica
+no certifica identidad, representación o adecuación jurídica de un caso real.
 
 ## Vigencia hasta retirada, 20/10/2026
 

@@ -74,6 +74,15 @@ Se conserva la revisión del responsable de cada sede y la evaluación aplicable
 
 ## Evidencia y verificaciones pendientes
 
+Código 9cfde44 publicado en ambos dominios; CI 39499619464 y ambas puertas del
+mismo commit aprobadas, con 98 unitarias y 100 DB. Tres recorridos alojados en
+staging con enlaces obtenidos del correo real, firmas ficticias, revisión y
+retirada aprobados en escritorio, WebKit iPhone y Chrome Android emulados.
+Los tres mensajes llegaron a INBOX y tienen evento delivered. PDF pendiente y
+aceptado y correo móvil revisados visualmente. Caducidad y borrado de token
+verificados mediante la ruta de limpieza alojada, con otra ficha ficticia.
+No se atribuye esa invocación a un nuevo ciclo automático observado.
+
 Los resultados por entorno se registran en RELEASE_READINESS.md. El navegador
 WebKit distribuido en Windows informa SameSite None e incluso envía esa cookie
 entre sitios en dos reproducciones mínimas ajenas a gymindex, HTTP y HTTPS.
