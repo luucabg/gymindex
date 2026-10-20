@@ -36,8 +36,40 @@ node scripts/local-v3.mjs build --payments-disabled
 ```
 
 Registros ignorados: .local/recognition-ready/review-browser.log, facial-targeted.log,
-unit-review.log, types-review.log, lint-review.log y build-review.log. Publicación
-de esta corrección todavía pendiente de verificar.
+unit-review.log, types-review.log, lint-review.log y build-review.log.
+
+Código 44328d48eb379e630275b5725524c9fcb58759af publicado en gymindex.app y
+staging.gymindex.app. CI 39434555061 y las dos puertas del mismo commit aprobadas:
+93 unitarias, 90 de base, tipos, lint y build. Ambos despliegues READY con dominio
+asignado; .local/recognition-ready/release-deployments.json y ci-release.log.
+
+Verificación adicional alojada en WebKit iPhone emulado: Auth y base reales,
+dos alumnos ficticios, imagen lisa en R2 y candidatos fixture, sin análisis AWS.
+Recuperación de búsqueda y foco, imagen privada cargada, pérdida inducida de la
+respuesta después del guardado y repetición: dos asistencias antes y después de
+recargar, cero errores de página y sin desbordamiento. Capturas alojadas revisadas.
+Al cerrar, permisos fixture revocados, ajustes deshabilitados, archivo eliminado
+y cada clave de R2 con 404. Cupos a cero, sin referencias activas ni tareas faciales
+pendientes. Producción facial permanece bloqueada. El umbral no se ha recalibrado.
+
+```powershell
+node .local/recognition-ready/release-deployments.mjs --verify
+node .local/recognition-ready/hosted-review.mjs prepare
+node .local/recognition-ready/hosted-review.mjs browser
+node .local/recognition-ready/hosted-review.mjs cleanup
+node .local/aws-pilot/hosted/readiness-current.mjs
+node .local/recognition-ready/published-smoke.mjs
+```
+
+No repetir prepare sobre el fixture existente. Imagen y credenciales fuera de
+Git. Registro hosted-review-result.json y cierre en hosted-review-fixture.json.
+Prueba pública aprobada en ambos dominios: acceso, manifiesto ES standalone y
+401 de cron sin credencial. El primer ejecutor alojado tenía un selector de correo
+ambiguo; se acotó al formulario de acceso. La prueba pública asumía erróneamente
+el texto del título y un manifiesto en raíz; se verificaron formulario y ruta
+real /es/manifest.webmanifest. No requirió cambios de producto. Una repetición
+local sin servidor por bloqueo del archivo de log falló por conexión; reiniciado
+el servidor con otro log, se repitieron las nueve pruebas completas y aprobaron.
 
 ## 20/10/2026. Red y recordatorios PWA
 

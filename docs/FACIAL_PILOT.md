@@ -39,6 +39,13 @@ ni nombres reales. Producción facial continúa bloqueada.
 
 ## Resultado vigente de staging, 20/10/2026
 
+Corrección de revisión 44328d4 publicada en ambos dominios y comprobada en WebKit
+alojado. Auth, PostgreSQL y R2 reales, con dos candidatos sintéticos y una imagen
+lisa; reintentar búsqueda y una confirmación con respuesta perdida mantiene dos
+asistencias, sin duplicados tras recargar. Archivo borrado y 404 físico en R2.
+Cero errores de página. No es una prueba de precisión ni un análisis AWS nuevo.
+Estado final: todas las sedes deshabilitadas, cupos a cero y sin referencias activas.
+
 Código 6efe884 y migración 84 publicados y comprobados en ambos dominios. El
 trabajador de staging está configurado; solo puede analizar con asignación
 explícita, limitada y con caducidad. Al terminar, todas las sedes están

@@ -12,8 +12,13 @@ duplicados, desconocido asignado o ignorado, permiso ausente, aislamiento de otr
 academia, guardado offline y respuesta perdida con reintento sin duplicar.
 Staging leído de nuevo: cron facial y limpieza activos, respuesta autorizada 200
 idle, cero sedes habilitadas, cupos positivos, referencias activas y trabajos
-faciales pendientes. Sin nuevos análisis AWS ni cambios de base alojada.
-Publicación de esta corrección pendiente; ver HANDOFF y RELEASE_READINESS.
+faciales pendientes al cerrar. Prueba adicional alojada con dos alumnos ficticios,
+imagen lisa y coincidencias fixture: búsqueda recuperada, respuesta perdida y
+reintento, dos asistencias sin duplicados; cero errores de página en WebKit.
+Archivo ficticio borrado y ausencia física en R2 comprobada. Sin nuevos análisis AWS.
+Código 44328d4 publicado en ambos dominios. CI 39434555061 y ambas puertas con
+93 unitarias, 90 DB, tipos, lint y build aprobados. Sin migraciones. Detalle en
+HANDOFF y RELEASE_READINESS. Fotos y cámara física siguen pendientes.
 
 ## 20/10/2026. Diagnóstico de WebKit y consultas de recordatorios
 

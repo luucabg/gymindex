@@ -13,6 +13,11 @@ bloqueado, asignación e ignorar, permiso ausente, aislamiento, corte de red y
 respuesta perdida. Capturas en .local/recognition-ready revisadas sin solapamientos
 ni desbordamiento horizontal. Detector Impeccable sin hallazgos. Pendiente cámara
 física y medición con fotografías independientes; no se presenta precisión real.
+Código 44328d4 comprobado en staging con WebKit: foto privada cargada, búsqueda
+recuperada y foco conservado, respuesta perdida seguida de confirmación repetida,
+dos asistencias persistidas una sola vez. Sin desbordamiento ni errores de página.
+Capturas hosted-review-error-iphone.png y hosted-review-saved-iphone.png revisadas.
+Coincidencias sintéticas explícitas; archivo retirado físicamente de R2 al cerrar.
 
 ## 20/10/2026. Pérdida de conexión y recordatorios
 

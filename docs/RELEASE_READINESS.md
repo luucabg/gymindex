@@ -4,13 +4,16 @@
 
 | Recorrido | Implementación | Prueba local | Externo | Publicado | Validación humana pendiente | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- |
-| Revisión y recuperación | Búsqueda reintentable, foco conservado y texto preciso sobre la asistencia | Nueve recorridos con Auth y PostgreSQL locales en escritorio, WebKit iPhone y Chrome Android; coincidencias sintéticas y fallos de red inducidos | Sin caras nuevas en AWS | Corrección pendiente de publicar | Fotos independientes y cámara física | face-review.spec.ts; .local/recognition-ready/review-browser.log y capturas |
-| Ejecución alojada | Ejecutores existentes y cupos cerrados | 19 pruebas dirigidas de adaptador y base aprobadas; SDK interceptado | Cron facial y limpieza activos, endpoint autorizado 200 idle, cero cupos positivos, sedes habilitadas, referencias activas y trabajos pendientes | Staging cb09c22 comprobado sin cambios de configuración | Ninguna para esta lectura | .local/aws-pilot/hosted/readiness-current.json |
+| Revisión y recuperación | Búsqueda reintentable, foco conservado y texto preciso sobre la asistencia | Nueve recorridos con Auth y PostgreSQL locales en escritorio, WebKit iPhone y Chrome Android; coincidencias sintéticas y fallos de red inducidos | WebKit alojado con Auth, base y R2 reales; recuperación de búsqueda y respuesta perdida inducidas; dos asistencias persistentes sin duplicados; cero errores de página | 44328d4 en ambos dominios, CI y puertas del mismo commit aprobadas | Fotos independientes y cámara física | face-review.spec.ts; .local/recognition-ready/review-browser.log, hosted-review-result.json y capturas |
+| Ejecución alojada | Ejecutores existentes y cupos cerrados | 19 pruebas dirigidas de adaptador y base aprobadas; SDK interceptado | Cron facial y limpieza activos, endpoint autorizado 200 idle; archivo adicional ficticio borrado y 404 en R2; cero cupos positivos, sedes habilitadas, referencias activas y trabajos pendientes al cerrar | Staging 44328d4 comprobado; sin habilitar análisis AWS | Ninguna para esta preparación técnica | .local/aws-pilot/hosted/readiness-current.json; hosted-review-fixture.json |
 | Lote privado | Contexto confirmado y cinco retratos con dos grupos definidos | Guion documentado | Sin ejecutar | Producción facial bloqueada | Fotos, permisos individuales reales y prueba física | FACIAL_PILOT.md; RELEASE_ACCEPTANCE.md |
 
 Interpretar los latidos según el ejecutor: reconocimiento ocioso llama como máximo
 cada 15 minutos; limpieza solo cuando vence un objeto o permiso. Ejecutar el cron
 SQL no acredita por sí solo un análisis facial. Las entradas siguientes son históricas.
+CI 39434555061 y ambas puertas: 93 unitarias, 90 de base, tipos, lint y build.
+Producción: acceso, manifiesto ES standalone y rechazo 401 de cron sin credencial
+comprobados. La coincidencia alojada es fixture explícito; no mide precisión AWS.
 
 ## Actualización 20/10/2026. Red de la PWA
 

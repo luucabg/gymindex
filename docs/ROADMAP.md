@@ -7,6 +7,8 @@ y 19 dirigidas de adaptador y base. Ejecutores alojados comprobados, sin abrir
 cupos ni procesar caras nuevas. Próximo paso: lote privado de cinco retratos y
 dos grupos, permisos reales y prueba de cámara en iPhone. Guion en FACIAL_PILOT y
 RELEASE_ACCEPTANCE. La precisión entre fotografías sigue sin medirse.
+Código 44328d4 publicado en ambos dominios, CI y puertas aprobadas. Recorrido
+alojado con coincidencias sintéticas, reintento y borrado físico de R2 aprobado.
 
 ## 20/10/2026. Recuperación de conexión de la PWA
 
