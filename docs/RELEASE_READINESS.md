@@ -1,5 +1,13 @@
 # Preparación del piloto de gymindex
 
+## Actualización 20/10/2026. Documento base
+
+| Recorrido | Implementación | Local | Sandbox externo | Entorno publicado | Validación humana pendiente | Bloqueo, evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Preparar el documento de una sede | Texto y condiciones técnicas precompletados; lectura y edición opcionales; datos reales del responsable y revisión requeridos | 94 unitarias, 90 DB, lint, tipos, build; 15 casos de navegador y una cámara omitida; CLI móvil sin desbordamiento | No se ejecutan análisis ni se crean firmas reales | Pendiente de verificar el commit de esta entrega | Verificar identidad del responsable, país, plazos y adecuación del uso; no hay aprobación jurídica universal | consent-defaults.ts, consent-policy-editor.tsx, biometric-consent.spec.ts; .local/consent-default-final-browser.log y .local/qa |
+| Leer y conservar documentos firmados | Texto guardado conservado; historial cargado al abrirlo; revisión se desmarca al cambiar datos | Firmas sintéticas, copia inmutable, nueva versión y retirada verificadas en Chrome y WebKit | Sin nuevo consumo externo | Sin migración ni modificación de consentimientos existentes | Prueba física de lectura y firma en iPhone | Primeros tres avisos WebKit conservados; repetición completa aprobada sin filtrar excepciones |
+| Siguiente lote privado | Continúan los controles actuales, sin cupos abiertos | No se repiten análisis | Autorización oral comunicada, no convertida en firma | Biometría de producción cerrada | Revisar documento privado y firmar cada participante presente antes de usar referencias | signing-preparation.json ignorado; ver FACIAL_PILOT |
+
 ## Actualización 20/10/2026. Acceso y preparación de firma presencial
 
 | Recorrido | Implementación | Local | Externo | Publicado | Validación humana y bloqueo | Evidencia y versión |

@@ -1,5 +1,41 @@
 # Estado vigente de gymindex
 
+## 20/10/2026. Documento base por sede
+
+Preparación simplificada: texto base generado al abrir el formulario, país del
+equipo como propuesta e idioma local independiente del idioma de la interfaz.
+Se confirman responsable, dirección y correo de privacidad una vez por sede.
+Proveedores y criterios técnicos vienen completados. Lectura y personalización
+opcionales, sin redactar obligatoriamente ocho apartados. Alemania conserva la
+autoridad local requerida; otros países sin plantilla requieren texto propio.
+
+Se conservan textos guardados y copias firmadas. Cambiar datos identificativos,
+plazo o condiciones desmarca la revisión. Propuesta de 12 meses solo para nuevos
+documentos, editable y sin presentarla como plazo legal. Una región facial no
+configurada aparece como pendiente; el documento no habilita el motor.
+
+Verificado: 94 unitarias, 90 DB/PGlite, lint, tipos y build; 15 recorridos de
+navegador aprobados en Chrome y WebKit iPhone con Auth local y datos ficticios.
+Una cámara sintética solo Chromium se omite en WebKit. Incluye guardar sin
+redactar, nueva versión personalizada, seis idiomas de PDF, firma sintética,
+aislamiento, retirada, foto y conservación de asistencia. Inspección adicional
+CLI a 390 px: sin desbordamiento, edición opcional cerrada y sin solapamiento
+del enlace de salto. No equivale a probar un iPhone físico.
+
+Primer intento: tres errores WebKit por precarga del documento al forzar una
+navegación. Se evita esa lectura anticipada del historial firmado, se usa el
+enlace real y se mantienen todas las comprobaciones de errores. Repetición
+completa aprobada; no se declara corregido el motor WebKit. Evidencias en
+.local/consent-default-final-browser.log, consent-default-db.log y .local/qa.
+Publicación de esta entrega pendiente de verificar. Sin migración ni nuevos
+proveedores, costes, permisos biométricos o activación de análisis.
+
+La autorización verbal comunicada no se registra como firma. El RGPD permite
+declaraciones verbales en determinados casos, pero exige acreditar el permiso
+específico e informado. El piloto mantiene la firma auténtica en la app y la
+revisión del borrador privado antes del siguiente lote. No hay una plantilla
+que garantice legalidad universal o suprima responsabilidades.
+
 ## 20/10/2026. Recuperación de acceso y firma presencial del piloto
 
 Código 97f9939 publicado en gymindex.app y staging.gymindex.app. Corregida la

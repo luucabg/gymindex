@@ -1,5 +1,35 @@
 # Entrega y reanudación
 
+## 20/10/2026. Documento preparado para cada academia
+
+Se incorpora consent-defaults.ts y se simplifica ConsentPolicyEditor. Tres
+datos del responsable, país/idioma y revisión; el texto técnico viene preparado.
+Personalizar es opcional. Se mantienen jurisdicciones, firmas, permisos de
+servidor y copias inmutables. Plazo inicial propuesto de 12 meses, modificable;
+ningún plazo existente se cambia. No se guarda automáticamente una política.
+
+Comandos ejecutados:
+
+- npm test: 94 aprobadas.
+- npm run test:db: 90 aprobadas, PGlite, sin confundirlo con Auth externo.
+- npm run lint y npm run typecheck: aprobados.
+- node scripts/local-v3.mjs build --payments-disabled: aprobado.
+- node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config playwright.consent.config.ts biometric-consent.spec.ts: 15 aprobadas y una omitida; Chrome y WebKit iPhone, Supabase local real, firmas y fotos sintéticas.
+- Playwright CLI, sesión consent-base: inspección a 390 px, texto base y edición cerrada; captura consent-default-mobile-viewport.png y medidas en consent-default-viewport.json. Sesión cerrada.
+
+Errores conservados: nombres de campos precompletados corregidos con etiquetas
+explícitas; comparación de saltos de línea respeta la normalización del formulario.
+Tres avisos de precarga cancelada de WebKit en el primer pase quedan en
+.local/consent-default-initial-failures. Historial firmado con prefetch false,
+navegación mediante el enlace visible y pase completo con cero pageerror.
+No se filtran errores ni se declara arreglado Safari.
+
+Pendiente en este punto: publicación y comprobación del commit. Sin migración.
+El borrador privado y sus datos siguen solo en signing-preparation.json ignorado.
+Al actualizar su pestaña, restaurar ese texto específico de prueba privada, no
+reemplazarlo por la finalidad ordinaria de asistencia de una academia. Revisión
+sin marcar; no firmar por participantes ni abrir cupos AWS por autorización oral.
+
 ## 20/10/2026. Recuperación real y piloto con firma presencial
 
 El titular estará presente. No construir firma remota ni exigir a Felipe. Se

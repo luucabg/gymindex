@@ -1,5 +1,20 @@
 # Preparación del piloto facial
 
+## 20/10/2026. Documento base general y borrador privado
+
+La aplicación prepara un texto base para academias sin exigir redacción de
+apartados técnicos. Se adapta al país e idioma disponibles y admite edición.
+No es una aprobación universal ni una exención de responsabilidades. La región
+no configurada y los datos desconocidos no se presentan como comprobados.
+
+Para este piloto se conserva el borrador específico de prueba privada, separado
+de la gestión de asistencia de una academia. Copia ignorada existente, plazo
+propuesto de un mes y revisión sin marcar. No guardar ni sustituir ese documento
+con una finalidad genérica por el hecho de publicar la mejora del editor.
+El propietario comunica autorización verbal de las personas. No se crea firma,
+fecha de aceptación o comprobación de identidad por esa declaración. El próximo
+lote sigue pendiente de revisión y de las firmas auténticas del recorrido actual.
+
 ## 20/10/2026. Vía vigente para las firmas
 
 El propietario estará presente con los participantes. Se usará la firma interna

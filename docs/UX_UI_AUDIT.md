@@ -1,5 +1,31 @@
 # Auditoría UX/UI de gymindex
 
+## 20/10/2026. Documento base sin redacción obligatoria
+
+Fricción comprobada: ocho apartados técnicos vacíos impedían generar el texto.
+Se completan con condiciones de la plataforma, se propone país e idioma y se
+separan lectura y personalización. Los datos reales del responsable siguen
+siendo necesarios. No se introduce una garantía jurídica ni una renuncia general
+de responsabilidad. Aplicación de Impeccable como aclaración del recorrido,
+conservando marca y componentes; sin rediseño ni dependencias.
+
+Verificación funcional: 15 recorridos aprobados y una cámara Chromium omitida en
+WebKit. Guardado base sin tocar textos técnicos, validación, persistencia,
+personalización de versión 2, cambio de país sin perder texto, firma, copia,
+retirada y aislamiento. La revisión se desmarca al cambiar identidad o plazo.
+Etiquetas explícitas para los textos precompletados.
+
+Capturas reales de Chrome y WebKit móvil en .local/qa/consent-default-*.png.
+La captura completa de WebKit muestra el artefacto conocido del enlace fijo de
+salto. Inspección adicional del viewport mediante CLI: 390 x 664, sin
+desbordamiento y con skipOverContent false. La captura del viewport fue revisada.
+No acredita teclado virtual, lector de pantalla o Safari de un teléfono físico.
+
+Tres errores iniciales de precarga cancelada conservados. Los documentos firmados
+se cargan al abrirlos; se mantiene la comprobación sin filtros de pageerror y el
+pase final completo pasa. No se declara resuelto un fallo del motor de WebKit.
+Publicación pendiente de contraste del commit en ambos dominios.
+
 ## 20/10/2026. Recuperación de acceso real
 
 Defecto confirmado y reproducido: el retorno PKCE del correo predeterminado

@@ -5,6 +5,29 @@ import {consentPdf} from '../src/modules/recognition/consent-pdf.ts';
 import {consentTemplate} from '../src/modules/recognition/consent-template.ts';
 import {beltColor,trainingHours} from '../src/lib/student-progress.ts';
 import {jurisdictionText,defaultDocumentLanguage,isDocumentLanguage} from '../src/modules/recognition/consent-jurisdiction.ts';
+import {consentCountry,defaultConsentDetails} from '../src/modules/recognition/consent-defaults.ts';
+
+test('platform consent defaults are complete, localised and make missing deployment facts explicit',async()=>{
+ assert.equal(consentCountry('es'),'ES');assert.equal(consentCountry('IE'),'IE');assert.equal(consentCountry('FR'),'OTHER');assert.equal(consentCountry(''),'OTHER');
+ for(const language of ['es','en','pt','pt-BR','de','ka'] as const){
+  const details=defaultConsentDetails(language,'Synthetic academy','eu-central-1');
+  assert.ok(Object.values(details).every(value=>value.trim()));assert.match(details.provider,/Rekognition/);
+  for(const country of ['ES','IE','DE','PT','BR','GE'] as const){
+   const terms=consentTemplate(language,details,{country,authority:'Synthetic state authority'});
+   assert.ok(terms.length<16000);assert.ok(terms.includes('Synthetic academy'));assert.ok(terms.includes('Cloudflare R2'));
+  }
+  const terms=consentTemplate(language,details,{country:'ES'});
+  const bytes=await consentPdf({policy:{id:'synthetic-default',version:1,locale:language,controller_name:'Synthetic controller',controller_address:'Synthetic address 10',contact_email:'privacy@example.test',terms,evidence_months:12},studentName:'Synthetic student',organizationName:'Synthetic team',locationName:details.location});
+  assert.ok(bytes.length<150000);assert.ok((await PDFDocument.load(bytes)).getPageCount()>=2);
+ }
+ assert.match(defaultConsentDetails('es','Synthetic').countries,/todavía no está configurada/);
+ assert.match(defaultConsentDetails('es','Synthetic','eu-central-1').countries,/Frankfurt, Alemania/);
+ assert.match(defaultConsentDetails('en','Synthetic','eu-west-1').countries,/Dublin, Ireland/);
+ assert.doesNotMatch(defaultConsentDetails('es','Synthetic','us-east-1').countries,/Frankfurt|Dublín/);
+ const es=consentTemplate('es',defaultConsentDetails('es','Synthetic'),{country:'ES'});
+ assert.match(es,/72 horas/);assert.match(es,/demoras/);assert.match(es,/no exime|ni exime/);
+ assert.doesNotMatch(es,/legalmente aprobado|validez universal|no nos hacemos responsables|región europea garantizada/);
+});
 
 test('consent PDFs support six document languages and Georgian names, paginate and remain small without extra storage',async()=>{
  for(const locale of ['es','en','pt','pt-BR','de','ka'] as const){

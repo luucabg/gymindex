@@ -1,5 +1,20 @@
 # Aceptación del piloto
 
+## Documento base, 20/10/2026
+
+Automatizado en Auth local con datos ficticios: guardar una política sin escribir
+condiciones técnicas, impedir el guardado sin completar datos y revisión, desmarcar
+revisión al cambiar datos, conservar texto al cambiar país y guardar una versión
+personalizada. Incluye los recorridos existentes de PDF, firma, copia inmutable,
+aislamiento, retirada, foto y asistencia. 15 aprobados; una cámara sintética de
+Chromium omitida en WebKit. No se usa una firma sintética como permiso real.
+
+Guion físico pendiente: abrir el documento de prueba privada en iPhone, comprobar
+responsable y finalidad, leer todas las páginas, firmar cada persona por sí misma,
+guardar y volver a descargar su copia. Retirar un permiso de prueba y comprobar
+que ya no permite crear referencias. El permiso para aparecer en fotografías no
+sustituye la autorización específica de identificación biométrica.
+
 ## Lote vigente con dos grupos y firmas presenciales, 20/10/2026
 
 Equipo privado y nueve fichas preparados en staging. Mapa de personas solo en

@@ -1,5 +1,14 @@
 # Referencias y procedencia
 
+## Consentimiento y documento base, revisión del 20/10/2026
+
+- [RGPD, texto oficial del BOE](https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807): artículos 5, 7, 9, 13 y 82. El responsable debe demostrar el consentimiento, informar de su finalidad y mantener las demás obligaciones. Una cláusula genérica no elimina responsabilidades legales.
+- [Directrices 05/2020 del EDPB](https://www.edpb.europa.eu/documents/guideline/guidelines-052020-on-consent-under-regulation-2016679_en), apartado 94: una declaración oral puede ser explícita, pero acreditar sus condiciones puede resultar difícil. No se afirma que toda autorización biométrica requiera necesariamente firma manuscrita. Gymindex conserva su recorrido de firma como evidencia y no convierte una declaración del administrador en una firma del alumno.
+- [Next.js, Link y prefetch](https://nextjs.org/docs/app/api-reference/components/link#prefetch), consultado también mediante Context7: false evita la precarga automática en App Router. Aplicado a los documentos firmados para que se soliciten al abrirlos, conservando navegación y aviso de espera.
+- [Incidencia WebKit en Playwright 43120](https://github.com/microsoft/playwright/issues/43120): antecedente del aviso de acceso al cancelar solicitudes durante el reemplazo de un documento. No equivale a una corrección de Safari. Las pruebas mantienen la comprobación de errores sin filtros.
+
+Los detalles predeterminados reutilizan los proveedores y criterios técnicos del código y del acuerdo de tratamiento vigente. No acreditan una revisión jurídica independiente de cada academia ni inventan destinos, ciclos de copias, autoridad alemana o datos del responsable. Los puntos no configurados se identifican como pendientes antes de activar el tratamiento.
+
 Los requisitos específicos proceden de la conversación del propietario. Las opciones
 de implementación y controles son propuestas de este paquete, no funciones vistas en
 las aplicaciones anteriores. No se ha utilizado su código ni bases de datos.

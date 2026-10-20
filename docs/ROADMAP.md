@@ -1,5 +1,15 @@
 # Roadmap vigente
 
+## 20/10/2026. Documento base de consentimiento
+
+Implementado y probado el documento inicial por sede, con edición opcional y
+revisión explícita. Conserva países y seis idiomas de documentos, historial,
+firmas y bloqueos de reconocimiento. 94 unitarias, 90 DB y 15 recorridos locales
+aprobados; una cámara sintética omitida en WebKit. Publicación pendiente de
+verificar en esta entrega. Siguiente paso del piloto: revisión del borrador
+privado y firmas auténticas presenciales. Una autorización oral comunicada al
+administrador no crea evidencia firmada ni abre análisis.
+
 ## 20/10/2026. Preparación presencial y recuperación
 
 97f9939 publicado y verificado en ambos dominios. Recuperación corregida y correo
