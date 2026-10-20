@@ -46,7 +46,32 @@ tipos, lint y build aprobados. Pruebas nuevas con Auth y base reales locales;
 intervalos, eventos de visibilidad y espera de respuesta controlados. No acreditan
 un iPhone físico ni una restauración real del historial del navegador.
 Capturas del aviso tras desplazamiento comprobable conservadas por la suite PWA.
-Publicación pendiente de comprobar; resultados en .local/pwa-network.
+Código cb09c22f78983ec6cf7db9240c992836be50cc31 publicado en ambos dominios.
+CI 39427974216 aprobada. Despliegues dpl_9EvQRjB7HXXarWU9GBXLFQEFfDHT y
+dpl_CUyb3fhfydpwE4AZJKWnyUzn6qPR READY con sus propias puertas aprobadas:
+93 unitarias, 90 DB, tipos, lint y build, contra el mismo commit.
+PWA pública en WebKit y Chrome móviles: instalación ES/EN/PT, manifiesto,
+exclusión de páginas privadas de caché y recuperación de conexión aprobados.
+
+Prueba privada en staging con Auth, API y trabajador PWA reales, sin interceptar
+respuestas: tres cortes y recuperaciones en WebKit iPhone y Chrome Android, cero
+consultas de recordatorios sin red y una sola recuperación con respuesta 200 por
+ciclo. API mantiene no-store, menú operable y aviso visible tras desplazarse.
+Sin errores de página ni filtros de excepciones. Capturas hosted-offline-*
+revisadas. La misma prueba en la versión anterior fallaba con tres peticiones
+sin conexión. Este contraste corrige el comportamiento de la aplicación y no
+convierte el diagnóstico nativo independiente en una prueba aprobada.
+
+```powershell
+node .local/pwa-polish/deployments.mjs verify cb09c22
+node .local/pwa-polish/hosted.mjs gymindex.app
+node .local/pwa-network/hosted-check.mjs
+```
+
+Resultados en .local/pwa-network: deployments.json, production-smoke.log,
+hosted-before.log, hosted-after.log y hosted.json. La cuenta ficticia del guion
+alojado permanece en archivo local ignorado; no copiar sus credenciales. Guion
+físico del propietario en la primera sección de RELEASE_ACCEPTANCE.
 
 ## 20/10/2026. PWA y uso móvil
 

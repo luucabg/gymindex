@@ -4,12 +4,15 @@
 
 | Recorrido | Implementación | Local | Externo | Publicado | Validación humana y límite | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- |
-| Recordatorios y conexión | Pausa, cancelación, petición única, recuperación y actualización agrupada | Nueve casos nuevos, dentro de 32 PWA aprobadas y una omitida; tres flujos de clase aprobados; 93 unitarias, tipos, lint y build | No requiere pagos ni AWS | Pendiente de esta entrega | iPhone físico, suspensión y retorno | photo-reminders.spec.ts; .local/pwa-network |
+| Recordatorios y conexión | Pausa, cancelación, petición única, recuperación y actualización agrupada | Nueve casos nuevos, dentro de 32 PWA aprobadas y una omitida; tres flujos de clase aprobados; 93 unitarias, tipos, lint y build | API y trabajador PWA reales en staging, tres cortes por motor sin consultas offline, recuperación 200 única; sin errores de página | cb09c22 en ambos dominios, CI y puertas aprobadas | iPhone físico, suspensión y retorno | photo-reminders.spec.ts; .local/pwa-network/hosted.json y deployments.json |
 | Diagnóstico del aviso WebKit | Reproductor local independiente de la aplicación | Control 200; navegación rechaza sin llegar al servidor y emite aviso nativo pese a catch | Incidencia oficial 43120 contrastada | No se sustituye el motor del teléfono | La corrección nativa sigue dependiendo de WebKit | scripts/diagnose-webkit-navigation.mjs; engine-diagnostic.json |
 
 No se declara eliminado todo aviso de WebKit. Se corrigen las consultas
 innecesarias y la recuperación del producto. No se relajan las comprobaciones
 de errores del navegador ni los controles de acceso.
+Código completo: cb09c22f78983ec6cf7db9240c992836be50cc31. CI 39427974216 y
+ambas puertas con 93 unitarias y 90 DB aprobadas. La prueba pública de producción
+pasó instalación, caché y recuperación en ambos motores. Sin migraciones.
 
 ## Actualización 20/10/2026. PWA y móvil
 

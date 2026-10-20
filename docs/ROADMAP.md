@@ -5,8 +5,10 @@
 Recordatorios pausados sin conexión o visibilidad, cancelación y petición única
 con recuperación comprobadas. Nueve casos nuevos de navegador; 32 PWA aprobadas,
 una omitida y tres recorridos de clase aprobados. Aviso nativo de WebKit aislado
-en reproductor sin aplicación, conservado como límite del motor. Publicación en
-RELEASE_READINESS. Después, ejecutar el guion físico de RELEASE_ACCEPTANCE.
+en reproductor sin aplicación, conservado como límite del motor. Código cb09c22
+publicado en ambos dominios. Seis ciclos alojados con API y PWA reales aprobados,
+sin consultas offline y con recuperación 200 única. Detalle en RELEASE_READINESS.
+Después, ejecutar el guion físico de RELEASE_ACCEPTANCE.
 
 ## 20/10/2026. PWA y uso móvil
 

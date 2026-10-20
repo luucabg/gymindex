@@ -11,9 +11,10 @@ reconocimiento facial. Anotar modelo de iPhone, versión de iOS y paso si falla.
 2. Abrir desde el icono e iniciar sesión. Comprobar ventana independiente y entrar
    en el equipo de pruebas. Recorrer Resumen, Alumnos, Clases, Fotos y Más; cambiar
    de sede si hay dos, comprobando que el nombre y los datos corresponden.
-3. Abrir Añadir alumno, escribir Prueba iPhone y elegir una sede. Con el teclado
+3. Abrir Añadir alumno, escribir Prueba iPhone y elegir sede y deporte. Con el teclado
    abierto, llegar a Guardar y abrir ficha y al cierre. Ambos deben ser accesibles
-   sin superponerse. Cancelar un intento de cierre y comprobar que queda lo escrito.
+   sin superponerse. Cerrar sin guardar, pulsar Añadir alumno de nuevo y comprobar
+   que queda lo escrito mientras se continúa en esa lista.
 4. Mantener el formulario abierto, activar modo avión y desactivar Wi-Fi. Volver a
    Gymindex: debe aparecer Sin conexión. Desplazarse y pulsar guardar. Debe informar
    que no se ha guardado y conservar los datos. No recargar ni cerrar la ventana.

@@ -19,6 +19,12 @@ Coincide con [la incidencia de WebKit registrada en Playwright](https://github.c
 No se presenta una repetición aprobada como corrección del motor. No se añaden
 listeners de beforeunload a las consultas de fondo ni filtros de errores.
 Guion físico y resultados de publicación en RELEASE_ACCEPTANCE y HANDOFF.
+Código cb09c22 publicado y comprobado en ambos dominios. Staging: seis ciclos
+alojados de pérdida de conexión y recuperación, trabajador PWA activo, cero
+consultas de recordatorios sin red, una respuesta 200 al recuperar cada ciclo,
+sin errores de página. Capturas hosted-offline-iphone.png y
+hosted-offline-android.png revisadas. Producción: instalación ES/EN/PT, caché y
+pantalla sin conexión comprobadas. No se declara ejecutada la prueba física.
 
 ## 20/10/2026. Uso cotidiano en PWA
 

@@ -16,8 +16,13 @@ No añade beforeunload ni modifica permisos, CORS o cachés privadas.
 Local: 93 unitarias, tipos, lint y build aprobados; 32 pruebas PWA y una omitida
 en escritorio, incluidos nueve casos nuevos; tres recorridos de recordatorio y
 asistencia manual aprobados. Auth y PostgreSQL locales reales; tiempo, visibilidad
-y respuestas pendientes controlados expresamente. Publicación pendiente de
-verificar. Guion del iPhone en RELEASE_ACCEPTANCE; evidencia en HANDOFF.
+y respuestas pendientes controlados expresamente. Código cb09c22 publicado en
+gymindex.app y staging.gymindex.app. CI 39427974216 y puertas de ambos despliegues
+aprobadas, con 93 unitarias y 90 DB por puerta. PWA pública comprobada en WebKit y
+Chrome móviles. Staging, con trabajador PWA real: tres cortes por navegador,
+cero consultas de recordatorios sin red y una recuperación con 200 por ciclo,
+sin errores de página. Sigue pendiente el iPhone físico. Guion en
+RELEASE_ACCEPTANCE; evidencia y límite nativo de WebKit en HANDOFF.
 
 ## 20/10/2026. Optimización del uso móvil y PWA
 
