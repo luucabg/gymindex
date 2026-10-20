@@ -1,5 +1,20 @@
 # Preparación del piloto de gymindex
 
+## Actualización 20/10/2026. Acceso y preparación de firma presencial
+
+| Recorrido | Implementación | Local | Externo | Publicado | Validación humana y bloqueo | Evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Recuperar contraseña | Conserva recovery en el retorno predeterminado y distingue el texto de confirmación | Fallo reproducido antes de corregir; 18 casos de Auth aprobados en escritorio y WebKit móvil, incluidos registro ES/EN/PT e invitación | Staging SMTP Resend y seis plantillas aplicados; correo nuevo delivered con marca y enlace directo; abierto hasta Guardar contraseña | 97f9939 en ambos dominios; seis comprobaciones ES/EN/PT, no-store, sin desbordamiento, acceso anónimo bloqueado | El titular introduce la contraseña; no se registra ni se afirma auditar su valor | recovery.spec.ts; .local/facial-pilot-input/published-recovery.json y capturas; CI 39444930992 |
+| Firma interna presencial | Flujo existente con PDF y copia vinculada a la versión | Dos recorridos completos con identidades ficticias, escritorio y WebKit iPhone | Titular autenticado; equipo y sede privados, nueve fichas creadas mediante RLS normal | Motor facial de producción cerrado; no hay firmas reales recogidas | Revisión del borrador privado, nombre completo y firma auténtica de cada persona, identidad comprobada por el titular presente | FACIAL_PILOT; signing-preparation.json ignorado; sin migración |
+| Análisis del próximo lote | Se mantienen el adaptador y los controles existentes | No se repite análisis para esta preparación | Cron y limpieza activos; cero sedes, cupos, referencias y trabajos activos | Sin activar AWS en la aplicación ni abrir producción facial | No abrir el lote hasta revisar condiciones y recoger permisos; cámara física pendiente | readiness-current.json; contador privado 45/80 |
+
+Ambos despliegues superan su puerta con 93 unitarias, 90 DB, tipos, lint y build.
+El primer correo tras configurar staging todavía llevaba el contenido anterior;
+se comprobó un segundo mensaje real y su destino antes de continuar. La ausencia
+de diferencias en configuración no se considera por sí sola prueba de correo.
+La importación de permisos externos queda como alternativa futura, no como
+dependencia de este piloto si se recogen las nuevas firmas internas.
+
 ## Actualización 20/10/2026. Fotografías independientes autorizadas
 
 | Recorrido | Implementación | Local | Externo | Publicado | Validación humana pendiente | Evidencia y versión |

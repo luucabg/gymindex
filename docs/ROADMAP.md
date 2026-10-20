@@ -1,5 +1,14 @@
 # Roadmap vigente
 
+## 20/10/2026. Preparación presencial y recuperación
+
+97f9939 publicado y verificado en ambos dominios. Recuperación corregida y correo
+de staging con marca contrastado en entrega real. Equipo privado, sede y nueve
+fichas preparados con la sesión del titular. Siguiente bloque: cerrar la revisión
+del borrador privado y recoger firmas auténticas presenciales antes del lote
+alojado y de la comprobación física en iPhone. No hace falta importar permisos
+externos para esta vía. Sin abrir cupos ni activar producción facial.
+
 ## 20/10/2026. Contraste independiente real
 
 Dos grupos autorizados comprobados con AWS/R2 de staging desde programa local:

@@ -1,5 +1,70 @@
 # Entrega y reanudación
 
+## 20/10/2026. Recuperación real y piloto con firma presencial
+
+El titular estará presente. No construir firma remota ni exigir a Felipe. Se
+reutiliza la firma interna; no generar firmas ni comprobaciones de identidad.
+Con aceptación expresa del titular se crea por UI el equipo privado y su sede.
+Nueve fichas mínimas mediante su sesión, sin servicios administrativos para
+eludir RLS. No se modifican los equipos sintéticos que ya tenía asociados.
+Enlace de acceso en signing-preparation.json, ignorado, junto al mapa de códigos.
+
+Incidencia reproducida: el correo predeterminado del proveedor emitía un retorno
+PKCE sin type=recovery. La acción autenticaba y enviaba al equipo en lugar de
+set-password. recovery.spec.ts reproduce el enlace predeterminado con un token
+real local y falló en /es/app/o/... antes de la corrección. La acción añade el
+tipo y la página de verificación usa textos de recuperación en ES/EN/PT.
+
+Configuración contrastada: staging sin SMTP propio ni seis plantillas de marca;
+principal ya correcto. Copias y planes en .local/facial-pilot-input/auth-stage y
+auth-main, sin secretos en Git. Aplicado solo SMTP Resend y plantillas de staging,
+con el acceso de envío existente. Altas públicas, permisos y principal intactos.
+La primera entrega aún usó contenido anterior pese a la comprobación sin drift.
+Se verificó además la configuración visible y un segundo mensaje delivered:
+asunto Elige una nueva contraseña, remitente gymindex, logo y botón al dominio de
+staging sin pie del proveedor. Abierto el enlace auténtico hasta Guardar contraseña.
+La nueva contraseña es intervención del titular y no se guarda en evidencias.
+
+Código 97f993930cac37477dffa61985a0056de6f94703. CI 39444930992 success.
+Producción dpl_4jCvnQg9vK5U263KKBHwrGMuJzgz y staging
+dpl_3jASRkvepsHcopuyt5tENSHUQh39 READY, dominios asignados y puerta comprobada
+en cada build: 93 unitarias, 90 DB, tipos, lint y compilación. Sin migración.
+
+```powershell
+node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config playwright.consent.config.ts --grep "policy, witnessed signature" --project consent-desktop --project consent-mobile
+node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config playwright.ux.config.ts recovery.spec.ts registration.spec.ts mail.spec.ts
+npm test
+npm run lint
+npm run typecheck
+node scripts/local-v3.mjs build --payments-disabled
+node .local/facial-pilot-input/verify-published-recovery.mjs
+node .local/facial-pilot-input/deploy-status.mjs verify
+node .local/aws-pilot/hosted/readiness-current.mjs
+```
+
+Resultados: dos consentimientos ficticios y 18 recorridos Auth, todos aprobados.
+Seis comprobaciones publicadas en WebKit móvil, ambos dominios y ES/EN/PT:
+textos, anchura, no-store y set-password anónimo bloqueado, cero pageerror.
+Capturas de recuperación y de firma inspeccionadas. Fallo inicial de la copia
+privada de preparación por columna full_name inexistente corregido a name;
+lectura posterior aprobada, sin escrituras SQL de participantes.
+
+Borrador privado sin publicar, preparado en la pestaña del titular. Copia exacta
+de 6.938 caracteres en .local/facial-pilot-input/signing-preparation.json y
+programa save-signing-preparation.mjs. Propone un mes de justificante, finalidad
+limitada y ningún efecto deportivo real. No se ha marcado revisado: antes de
+firmar falta cerrar la revisión de garantías y ciclos de recuperación, además
+de los nombres completos. No existe política activa ni consentimientos de estas
+personas. No confundir el borrador con una revisión jurídica terminada.
+
+Después de esa revisión: guardar documento revisado desde el flujo normal,
+recoger personalmente las nueve firmas con el titular presente y dejar copia a
+cada persona. Las tres personas sin referencia también aparecen en la foto y
+deben estar cubiertas por el permiso aplicable antes de procesarlas.
+No importar firmas externas si se elige esta vía nueva. No abrir aún cupo AWS:
+contador 45/80, cero habilitaciones, referencias o trabajos activos; cron y
+limpieza confirmados. Producción facial continúa cerrada. Sin cargos ni Aimos.
+
 ## 20/10/2026. Dos grupos autorizados y fotografías independientes
 
 Encargo vigente: el propietario deja dos fotos diferentes y un TXT con nombres

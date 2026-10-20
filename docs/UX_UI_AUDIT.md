@@ -1,5 +1,24 @@
 # Auditoría UX/UI de gymindex
 
+## 20/10/2026. Recuperación de acceso real
+
+Defecto confirmado y reproducido: el retorno PKCE del correo predeterminado
+abría los equipos y omitía la elección de contraseña. Se conserva explícitamente
+el tipo recovery. La pantalla diferencia recuperar acceso de confirmar un alta;
+marca, estructura, permisos y destinos existentes conservados. Impeccable aplicado
+como aclaración del recorrido, sin rediseño ni componentes nuevos.
+
+Configuración de staging contrastada con el correo efectivamente entregado:
+SMTP y seis plantillas personalizados; primer envío aún anterior, segundo con
+marca, logo, idioma y enlace propios, delivered y abierto hasta set-password.
+No usar únicamente un diff de configuración como evidencia de entrega.
+
+18 casos locales de Auth en escritorio y WebKit móvil, dos flujos de firma
+ficticia y seis comprobaciones públicas de recuperación ES/EN/PT en ambos
+dominios. Capturas inspeccionadas, sin desbordamiento ni solapamiento. Cero
+pageerror en las comprobaciones alojadas. Código 97f9939 publicado con puertas
+del mismo commit. No se ha verificado la firma real de participantes ni iOS físico.
+
 ## 20/10/2026. Revisión facial con problemas de red
 
 Fallo reproducido: sin recuperación directa tras fallar la búsqueda de alumno;

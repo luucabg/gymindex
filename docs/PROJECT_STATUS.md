@@ -1,5 +1,42 @@
 # Estado vigente de gymindex
 
+## 20/10/2026. Recuperación de acceso y firma presencial del piloto
+
+Código 97f9939 publicado en gymindex.app y staging.gymindex.app. Corregida la
+recuperación con enlaces predeterminados del proveedor: perdían el tipo recovery
+y abrían el selector de equipos sin ofrecer cambiar la contraseña. Reproducción
+roja en Auth local y regresión aprobada. Pantalla específica de recuperación en
+ES/EN/PT, sin modificar el registro o los destinos de invitación.
+
+Staging carecía de SMTP y plantillas personalizados. Configurados con el acceso
+Resend existente y copia previa, sin abrir altas públicas ni cambiar permisos.
+El primer envío tras aplicar todavía usó el contenido anterior; se contrastó con
+la configuración visible y se repitió. Segundo correo de gymindex con logo,
+asunto español y enlace directo al dominio correcto, delivered en Resend.
+Enlace real abierto hasta Guardar contraseña; contraseña reservada al titular.
+Producción ya tenía configuración de correo correcta y no se modificó su SMTP.
+
+Verificado: 18 recorridos de Auth locales en escritorio y WebKit móvil; dos
+recorridos de firma con identidades ficticias; 93 unitarias, tipos, lint y build.
+CI 39444930992 y ambas puertas del mismo commit aprobadas, con 90 pruebas DB.
+Seis comprobaciones publicadas, ambos dominios y ES/EN/PT, sin desbordamiento ni
+errores de página y sin acceso anónimo al cambio de contraseña.
+
+El titular confirma que estará presente al firmar y autoriza expresamente crear
+el equipo privado aceptando sus condiciones. Equipo, sede y nueve fichas mínimas
+creados por la interfaz con su sesión. Solo los nombres aportados, sin inventar
+identidad, nacimiento, cinturones o firmas. Borrador privado en el formulario,
+adaptado al lote y sin publicar. Propone un mes para el justificante; requiere
+revisión de condiciones, garantías y ciclos de recuperación antes de guardar.
+No es una política vigente ni una validación jurídica. Copia privada ignorada
+en .local/facial-pilot-input/signing-preparation.json.
+
+Siguiente paso: cerrar esa revisión, completar el nombre de cada firmante y
+recoger sus firmas auténticas presenciales. No hace falta incorporar los permisos
+externos si se usa esta vía interna. Después, recorrido alojado y cámara física.
+Sin nuevos análisis AWS: contador 45/80, sedes y cupos cerrados, sin referencias
+ni trabajos activos. No se ha activado biometría en producción.
+
 ## 20/10/2026. Contraste facial real con dos fotografías independientes
 
 El propietario aporta dos grupos autorizados, con permisos firmados fuera de

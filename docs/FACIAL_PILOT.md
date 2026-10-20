@@ -1,5 +1,34 @@
 # Preparación del piloto facial
 
+## 20/10/2026. Vía vigente para las firmas
+
+El propietario estará presente con los participantes. Se usará la firma interna
+existente; no hace falta un enlace remoto ni desarrollar importación de firmas
+externas para este lote. No se ha firmado ni comprobado identidad por nadie.
+
+Equipo privado y sede creados con la sesión del titular y su aceptación expresa
+de condiciones. Nueve fichas mínimas correspondientes al TXT, sin datos inventados,
+fotos, referencias o consentimientos. Correspondencia e identificadores solo en
+el archivo ignorado .local/facial-pilot-input/signing-preparation.json.
+
+Documento preparado como borrador del formulario, sin guardar ni marcar revisado.
+Finalidad adaptada a prueba privada, proveedor y región reales, borrado al cerrar
+el lote y propuesta de un mes para el justificante. Antes de recoger firmas debe
+cerrarse la revisión de condiciones, garantías y ciclos de recuperación. No
+presentar el borrador como documento aprobado. Tiene copia local para recuperar
+los campos si se pierde la pestaña.
+
+Dos recorridos completos aprobados en escritorio y WebKit iPhone con datos
+ficticios: PDF, lectura, firma vacía, firma de prueba, copia inmutable, aislamiento,
+versión nueva y retirada. No equivalen a las firmas de estas personas. Todas las
+personas de ambas fotos, incluidas las tres que no se indexarán, necesitan su
+permiso aplicable antes del análisis. El firmante completa su nombre real y tú
+compruebas su identidad; no enviar documentos de identidad por el chat.
+
+Quedan la revisión y firmas, el lote alojado con esas referencias y el iPhone
+físico. Sin nuevos análisis AWS en esta preparación, contador 45/80 y habilitación
+cerrada. La entrada siguiente conserva la evidencia técnica anterior.
+
 ## 20/10/2026. Dos grupos independientes, contraste técnico real
 
 El propietario aporta dos fotografías diferentes y su descripción, confirma

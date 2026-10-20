@@ -1,6 +1,38 @@
 # Aceptación del piloto
 
-## Lote facial privado pendiente de fotos, 20/10/2026
+## Lote vigente con dos grupos y firmas presenciales, 20/10/2026
+
+Equipo privado y nueve fichas preparados en staging. Mapa de personas solo en
+.local/facial-pilot-input/signing-preparation.json. El titular estará presente.
+No se requiere colaboración de una academia ni importar los permisos externos.
+
+1. Cerrar la revisión del borrador privado antes de guardarlo como documento
+   revisado. Confirmar destinatarios, garantías y conservación, incluidos los
+   ciclos de recuperación. La propuesta de un mes de justificante no está activa.
+2. Cada participante revisa su nombre completo, lee hasta el final y firma por
+   sí mismo. El titular comprueba el original de identidad en persona, registra
+   solo los cuatro caracteres finales y su propio nombre como testigo. Entregar
+   la copia firmada. Sin firmas ficticias para estas personas.
+3. Comprobar permisos de las nueve personas de las dos fotos, incluidas U01 a
+   U03, antes de cualquier análisis. Preparar referencias de P01 a P06 de la
+   primera foto, sin cambiar nombres o resultados para favorecer coincidencias.
+4. Solo entonces abrir un lote limitado y con caducidad en staging. Segunda
+   foto distinta: ocho caras, cinco conocidas, tres sin referencia y P05 ausente.
+   Revisar personas desconocidas sin asignarlas automáticamente. No atribuir
+   este resultado al worker alojado hasta ejecutarlo realmente.
+5. Guardar la revisión, comprobar reintento sin duplicar y retirar un permiso.
+   Los registros pertenecen únicamente a esta prueba, sin historial deportivo
+   real. Comprobar el borrado de vectores y archivos, cerrar cupos y habilitación.
+6. En el iPhone físico, comprobar lectura y descarga del PDF, firma con el dedo,
+   cámara, galería, permisos y recuperación de red. Las emulaciones aprobadas no
+   sustituyen este paso.
+
+No repetir el programa del primer ensayo ya ejecutado y borrado. Su estado y
+presupuesto se conservan. El siguiente ensayo usa el flujo de la aplicación,
+sin saltarse consentimiento ni abrir producción. Contador actual 45/80; no es
+una factura ni autorización para ampliar el presupuesto.
+
+## Plan inicial de cinco retratos, sustituido por el lote vigente
 
 Archivos y autorización en FACIAL_PILOT.md. Solo staging, separado de academias.
 Preparar P01 a P05 y permisos reales individuales antes de analizar; no sustituirlos
