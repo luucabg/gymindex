@@ -1,5 +1,44 @@
 # Entrega y reanudación
 
+## 20/10/2026. Piloto privado y recuperación de revisión facial
+
+Contexto confirmado: prueba privada de gymindex en staging, sin academia real ni
+Felipe. Lote de cinco retratos y dos grupos en FACIAL_PILOT; aceptación y cierre
+en RELEASE_ACCEPTANCE. Fotos, permisos individuales reales y cámara física pendientes.
+No se ha abierto cupo ni enviado fotos nuevas a AWS. Producción facial bloqueada.
+
+FaceChoice permite reintentar sin modificar búsqueda, devuelve foco al campo,
+explica espera inicial y descarta respuestas canceladas. El texto de revisión
+especifica que la asistencia se guarda al confirmar. Sin cambios de contratos,
+RLS, pasarelas o migraciones. Pruebas de esta entrada separan coincidencia fixture
+de AWS externo.
+
+Comprobación alojada: cron facial y limpieza activos, cron autorizado 200 idle,
+cero habilitaciones, cupos positivos, referencias activas y trabajos pendientes.
+Evidencia .local/aws-pilot/hosted/readiness-current.json. El primer diagnóstico
+exigía erróneamente latidos de diez minutos para ambos ejecutores: se contrastó
+con su implementación; facial ocioso espera 15 minutos y archivos solo despacha
+con vencimientos. No se cambió configuración para satisfacer esa suposición.
+
+Pruebas: nueve recorridos de revisión aprobados en los tres perfiles; 19 pruebas
+dirigidas de adaptador y base, 93 unitarias, tipos, lint y build aprobados.
+La regresión de búsqueda falló antes por ausencia del botón. Primeros intentos
+del ejecutor requirieron bloquear SW solo para inyectar red, acotar el alert al
+formulario, comprobar el atributo nativo disabled de option y consultar la clave
+student_id de asistencia. No se redujeron controles de persistencia. Un intento
+interrumpido se repitió completo. La suite PWA del SW permanece separada.
+
+```powershell
+node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config playwright.consent.config.ts face-review.spec.ts
+node --experimental-strip-types --test tests/rekognition.test.ts tests/db/facial-budget.test.ts tests/db/face-preparation.test.ts tests/db/recognition.test.ts
+npm test
+node scripts/local-v3.mjs build --payments-disabled
+```
+
+Registros ignorados: .local/recognition-ready/review-browser.log, facial-targeted.log,
+unit-review.log, types-review.log, lint-review.log y build-review.log. Publicación
+de esta corrección todavía pendiente de verificar.
+
 ## 20/10/2026. Red y recordatorios PWA
 
 Corrección limitada a PhotoReminders. No inicia consultas sin red, en documento

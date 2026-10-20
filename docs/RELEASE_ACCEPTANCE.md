@@ -1,5 +1,29 @@
 # Aceptación del piloto
 
+## Lote facial privado pendiente de fotos, 20/10/2026
+
+Archivos y autorización en FACIAL_PILOT.md. Solo staging, separado de academias.
+Preparar P01 a P05 y permisos reales individuales antes de analizar; no sustituirlos
+por las firmas sintéticas de las pruebas automatizadas.
+
+1. Incorporar referencias P01 a P04. P05 tiene permiso y ficha, sin referencia.
+   Comprobar referencias listas y cero asistencias creadas por subir retratos.
+2. Subir grupo A desde el iPhone. Comparar caras y propuestas con el orden aportado.
+   P05 debe quedar desconocido. Registrar una propuesta equivocada como fallo,
+   aunque después pueda corregirse manualmente.
+3. Comprobar cero asistencias antes de confirmar. Asignar P05 o elegir No registrar,
+   prevenir asignación duplicada y confirmar. Recargar y cotejar lo guardado.
+4. Incorporar referencia P05. Subir la toma independiente grupo B en otra clase.
+   Esperar P01, P02, P03 y P05; P04 no debe quedar marcado como presente.
+5. Cortar red antes de guardar, recuperarla y reintentar, conservando decisiones
+   mientras la página siga abierta. Comprobar una sola asistencia por alumno.
+6. Retirar un permiso, verificar borrado externo de referencia conservando asistencia.
+   Cerrar cupos, retirar fotos y referencias, comprobar ausencia en R2 y AWS.
+
+Registrar falsos positivos, caras no detectadas, desconocidos, calidad y duración.
+Dos grupos verifican este recorrido; no demuestran precisión general para todas
+las academias, condiciones de iluminación o poblaciones.
+
 ## 20/10/2026. PWA en el iPhone del propietario
 
 Usar el equipo de pruebas y nombres ficticios. Esta prueba no requiere pagos ni

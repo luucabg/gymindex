@@ -1,5 +1,13 @@
 # Roadmap vigente
 
+## 20/10/2026. Lote facial privado
+
+Recuperación de búsqueda y confirmación revisadas con nueve pruebas de navegador
+y 19 dirigidas de adaptador y base. Ejecutores alojados comprobados, sin abrir
+cupos ni procesar caras nuevas. Próximo paso: lote privado de cinco retratos y
+dos grupos, permisos reales y prueba de cámara en iPhone. Guion en FACIAL_PILOT y
+RELEASE_ACCEPTANCE. La precisión entre fotografías sigue sin medirse.
+
 ## 20/10/2026. Recuperación de conexión de la PWA
 
 Recordatorios pausados sin conexión o visibilidad, cancelación y petición única

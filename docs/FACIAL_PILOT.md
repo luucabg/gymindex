@@ -1,5 +1,42 @@
 # Preparación del piloto facial
 
+## Próximo lote privado, confirmado el 20/10/2026
+
+Prueba privada de gymindex en staging, separada de academias y sin Felipe,
+confirmada por el propietario. Fotografías independientes todavía pendientes.
+No usar consentimientos ni firmas ficticias para personas reales.
+
+| Archivo | Contenido | Uso previsto |
+| --- | --- | --- |
+| P01.jpg a P04.jpg | Un adulto autorizado por foto, cabeza y hombros completos | Cuatro referencias iniciales |
+| P05.jpg | Retrato de un quinto adulto autorizado | Sin indexar hasta revisar el grupo A |
+| grupo-A.jpg | P01, P02, P03, P04 y P05 | Cuatro referencias y una cara desconocida |
+| grupo-B.jpg | P01, P02, P03 y P05; P04 ausente | Cuatro referencias después de incorporar P05, sin asistencia falsa de P04 |
+
+Indicar el orden de izquierda a derecha en cada grupo mediante estos códigos.
+Las dos fotos de grupo deben ser tomas distintas entre sí y de los retratos;
+recortar o cambiar de tamaño una imagen no mide reconocimiento entre fotografías.
+No incluir personas sin autorización. No hacen falta DNI ni firmas por el chat.
+
+Fotos originales en color, nítidas, luz uniforme, ojos y cara visibles. Retratos
+de frente, sin filtros ni recortar solo la cara. Preferir JPEG o PNG, sin compresión
+de mensajería. HEIC depende del navegador y tiene alternativa JPEG explicada en
+la interfaz. La entrada admite hasta 30 MB y se prepara antes de subir. Criterio
+de calidad contrastado con la [guía de AWS](https://docs.aws.amazon.com/rekognition/latest/dg/recommendations-facial-input-images.html).
+
+Antes de analizar: permisos individuales reales dentro del flujo de staging,
+correspondencia entre códigos y fichas, R2 de staging, Frankfurt, presupuesto
+restante y ausencia de tareas ajenas. Plan sin ejecutar: 21 llamadas de análisis
+si no hay errores. Asignar como máximo 25 operaciones, con caducidad de 45 minutos,
+solo al comenzar el lote preparado. Agotamiento o caducidad pausa el trabajo;
+no ampliar automáticamente. No equivale a 25 fotos ni a un precio por fotografía.
+Se conserva el presupuesto total autorizado de 1 USD, sin activar uso general.
+
+Al terminar: revisar desconocido y ausente, reintento sin duplicados, retirada de
+permiso y referencia; cerrar cupos y habilitación, borrar el resto de referencias
+y fotos y comprobar ausencia física en AWS y R2. Conservar solo informe sin fotos
+ni nombres reales. Producción facial continúa bloqueada.
+
 ## Resultado vigente de staging, 20/10/2026
 
 Código 6efe884 y migración 84 publicados y comprobados en ambos dominios. El

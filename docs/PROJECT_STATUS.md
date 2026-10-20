@@ -1,5 +1,20 @@
 # Estado vigente de gymindex
 
+## 20/10/2026. Continuación facial sin fotografías
+
+El propietario confirma prueba privada de gymindex, separada de academias y sin
+Felipe. Lote y cierre definidos en FACIAL_PILOT y RELEASE_ACCEPTANCE. Pendientes
+las fotos independientes, permisos reales del flujo y cámara física.
+
+Corregida recuperación de búsqueda en revisión facial. Nueve recorridos con
+coincidencias sintéticas aprobados en escritorio, WebKit iPhone y Chrome Android:
+duplicados, desconocido asignado o ignorado, permiso ausente, aislamiento de otra
+academia, guardado offline y respuesta perdida con reintento sin duplicar.
+Staging leído de nuevo: cron facial y limpieza activos, respuesta autorizada 200
+idle, cero sedes habilitadas, cupos positivos, referencias activas y trabajos
+faciales pendientes. Sin nuevos análisis AWS ni cambios de base alojada.
+Publicación de esta corrección pendiente; ver HANDOFF y RELEASE_READINESS.
+
 ## 20/10/2026. Diagnóstico de WebKit y consultas de recordatorios
 
 El aviso de acceso se reproduce en WebKit 27.2 sin Gymindex, Auth ni CORS:

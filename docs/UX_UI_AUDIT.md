@@ -1,5 +1,19 @@
 # Auditoría UX/UI de gymindex
 
+## 20/10/2026. Revisión facial con problemas de red
+
+Fallo reproducido: sin recuperación directa tras fallar la búsqueda de alumno;
+el botón de reintento no existía. Añadido con foco de vuelta al campo, estado de
+carga inicial y descarte de respuestas canceladas. El texto ya distingue la foto
+subida de la asistencia pendiente de confirmar. Sin cambio de permisos ni diseño.
+
+Nueve recorridos aprobados con Auth y PostgreSQL locales, coincidencias sintéticas
+y errores de red inducidos. Escritorio, WebKit iPhone y Chrome Android; duplicado
+bloqueado, asignación e ignorar, permiso ausente, aislamiento, corte de red y
+respuesta perdida. Capturas en .local/recognition-ready revisadas sin solapamientos
+ni desbordamiento horizontal. Detector Impeccable sin hallazgos. Pendiente cámara
+física y medición con fotografías independientes; no se presenta precisión real.
+
 ## 20/10/2026. Pérdida de conexión y recordatorios
 
 Defectos comprobados en PhotoReminders: peticiones sin conexión, solapamientos y

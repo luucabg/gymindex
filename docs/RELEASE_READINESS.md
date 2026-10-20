@@ -1,5 +1,17 @@
 # Preparación del piloto de gymindex
 
+## Actualización 20/10/2026. Revisión facial y lote privado
+
+| Recorrido | Implementación | Prueba local | Externo | Publicado | Validación humana pendiente | Evidencia |
+| --- | --- | --- | --- | --- | --- | --- |
+| Revisión y recuperación | Búsqueda reintentable, foco conservado y texto preciso sobre la asistencia | Nueve recorridos con Auth y PostgreSQL locales en escritorio, WebKit iPhone y Chrome Android; coincidencias sintéticas y fallos de red inducidos | Sin caras nuevas en AWS | Corrección pendiente de publicar | Fotos independientes y cámara física | face-review.spec.ts; .local/recognition-ready/review-browser.log y capturas |
+| Ejecución alojada | Ejecutores existentes y cupos cerrados | 19 pruebas dirigidas de adaptador y base aprobadas; SDK interceptado | Cron facial y limpieza activos, endpoint autorizado 200 idle, cero cupos positivos, sedes habilitadas, referencias activas y trabajos pendientes | Staging cb09c22 comprobado sin cambios de configuración | Ninguna para esta lectura | .local/aws-pilot/hosted/readiness-current.json |
+| Lote privado | Contexto confirmado y cinco retratos con dos grupos definidos | Guion documentado | Sin ejecutar | Producción facial bloqueada | Fotos, permisos individuales reales y prueba física | FACIAL_PILOT.md; RELEASE_ACCEPTANCE.md |
+
+Interpretar los latidos según el ejecutor: reconocimiento ocioso llama como máximo
+cada 15 minutos; limpieza solo cuando vence un objeto o permiso. Ejecutar el cron
+SQL no acredita por sí solo un análisis facial. Las entradas siguientes son históricas.
+
 ## Actualización 20/10/2026. Red de la PWA
 
 | Recorrido | Implementación | Local | Externo | Publicado | Validación humana y límite | Evidencia |
