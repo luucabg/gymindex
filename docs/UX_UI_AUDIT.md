@@ -1,5 +1,20 @@
 # Auditoría UX/UI de gymindex
 
+## 20/10/2026. Contraste alojado en staging
+
+Código 6efe884: mismo recorrido en escritorio, WebKit iPhone y Chrome Android
+emulados. Subida real a R2 con imágenes lisas; lectura, pausa y persistencia
+comprobadas. Corte deliberado de red conserva la selección; reintento guarda.
+Capturas hosted-iphone-class.png y hosted-android-paused.png revisadas, sin
+desbordamiento horizontal ni solapamiento del contenido inspeccionado.
+
+Primeras ejecuciones fallan por mensajes WebKit de precarga cancelada durante
+navegación/cierre, incluso sin corte deliberado. Se conserva el fallo en
+hosted-ui-normal-report.json. Comparación esperando finalización de las
+peticiones: recorridos normal y sin conexión pasan sin filtrar excepciones.
+No se declara corregido un fallo de Safari ni verificado un teléfono físico.
+Evidencias en .local/aws-pilot/hosted. No se amplía la cobertura a otros módulos.
+
 ## 20/10/2026. Reconocimiento pausado y recuperación
 
 Alcance: ficha del alumno, fotos de clase y resultado de reconocimiento.

@@ -1,5 +1,19 @@
 # Preparación del piloto facial
 
+## Resultado vigente de staging, 20/10/2026
+
+Código 6efe884 y migración 84 publicados y comprobados en ambos dominios. El
+trabajador de staging está configurado; solo puede analizar con asignación
+explícita, limitada y con caducidad. Al terminar, todas las sedes están
+deshabilitadas y todos los cupos a cero. Producción facial sigue bloqueada.
+
+Ejecutor alojado, limpieza y latido comprobados con una imagen lisa sin caras,
+una sola llamada AWS y recuperación de tiempos inducidos. Seis archivos
+ficticios físicamente retirados de R2, cero vectores en AWS. Subida y reintento
+sin red verificados en navegador móvil emulado. No equivale a precisión entre
+fotografías independientes ni prueba de cámara en un teléfono físico.
+Comandos, errores iniciales y evidencia exacta en HANDOFF_LATEST.
+
 ## Preparación alojada del 20/10/2026, sin fotos
 
 Asignación explícita por sede en recognition_locations: analysis_remaining y

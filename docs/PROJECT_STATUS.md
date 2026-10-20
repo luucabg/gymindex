@@ -19,9 +19,18 @@ exactamente una; fecha caducada rechazada. Migración aplicada en staging y
 producción con copias de esquema, datos y roles y comparación de 72 tablas sin
 alteración de datos previos. Producción sigue sin credencial AWS ni biometría.
 
-Pendiente en esta entrada: publicación de este código y comprobación de los
-ejecutores alojados. La evidencia final se registra en HANDOFF y RELEASE_READINESS.
-No se ha repetido la foto ficticia anterior ni utilizado fotografías de personas.
+Publicado y comprobado en ambos dominios: 6efe88466d9c12e10e766e46cf07032a2454186d.
+CI 39414102335 y puertas de ambos despliegues aprobadas. Cron facial, latido,
+recuperación de una tarea interrumpida y limpieza R2 comprobados en staging.
+Una sola llamada AWS sobre una imagen lisa; seis archivos ficticios retirados y
+cero vectores confirmados. Cupos finales a cero; ninguna sede habilitada.
+
+Navegador alojado: subida real, imagen privada, persistencia, pérdida de conexión
+y reintento aprobados en escritorio, WebKit iPhone y Chrome Android emulados.
+Los primeros intentos registraron errores WebKit de precarga al interrumpir
+peticiones durante navegación o cierre. Dejando terminar la red, los recorridos
+normal y sin conexión pasan, sin filtrar excepciones. No demuestra ausencia de
+ese comportamiento en un iPhone físico. Evidencia y límites en HANDOFF.
 
 ## 20/10/2026. Primera foto ficticia procesada con AWS real
 

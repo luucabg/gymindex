@@ -5,9 +5,11 @@
 Cupo atómico con caducidad, pausas explicadas, reintentos acotados y limpieza
 independiente implementados. Puerta local con 93 unitarias y 90 pruebas de base
 aprobada. Tres navegadores verificados con archivos sin caras. Migración 84
-aplicada con copias y conservación de los datos. Publicación y cron alojado
-pendientes de la evidencia final en HANDOFF. Después: fotos independientes,
-identidad de la sede o prueba privada, permisos y cámara en iPhone físico.
+aplicada con copias y conservación de los datos. Código 6efe884 publicado y
+comprobado en ambos dominios. Staging ejecuta cron, recuperación, latidos y borrado
+real en R2 sin trabajador local. Cupos finales a cero. Después: fotos
+independientes, identidad de la sede o prueba privada, permisos y cámara en iPhone
+físico. No se ha habilitado biometría de producción.
 
 ## 20/10/2026. Prueba externa con personajes ficticios
 

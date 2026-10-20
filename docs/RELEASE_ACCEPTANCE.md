@@ -1,5 +1,29 @@
 # Aceptación del piloto
 
+## 20/10/2026. Staging facial antes de las fotos
+
+Código 6efe884: cuota, caducidad, permisos y reintentos en tests/rekognition.test.ts,
+tests/db/facial-budget.test.ts, face-preparation.test.ts y biometric-consent.test.ts.
+Puerta de publicación: 93 unitarias, 90 DB, tipos, lint y build. Evidencia
+alojada y comandos en HANDOFF_LATEST; SDK interceptado separado de AWS real.
+
+Guion para el iPhone del propietario, pendiente de aportar el lote autorizado:
+
+1. Entrar en staging.gymindex.app y comprobar el nombre de la sede de prueba.
+2. Preparar fotos individuales y permisos de cada participante. Utilizar una
+   foto de clase diferente para comprobar coincidencias entre fotografías.
+3. Desde Fotos de clase, abrir la sesión y probar cámara y galería. Confirmar
+   la vista previa antes de subir; verificar fecha de caducidad.
+4. Reconocer con el cupo temporal asignado al lote. Revisar cada coincidencia,
+   asignar o descartar desconocidos y confirmar una sola vez.
+5. Recargar y comprobar asistentes sin duplicados. Retirar un permiso y
+   comprobar el borrado externo de su referencia.
+6. Cortar la conexión antes de subir una imagen y reintentar después. La
+   selección debe conservarse y el guardado no debe duplicarse.
+
+Esta preparación no habilita reconocimiento general ni producción. No se
+necesitan credenciales ni intervención de Felipe para la prueba privada.
+
 ## 19/10/2026. Horarios y fotos
 
 Con Supabase local y datos ficticios, ejecutar:

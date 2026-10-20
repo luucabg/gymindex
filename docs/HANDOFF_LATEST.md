@@ -1,5 +1,71 @@
 # Entrega y reanudación
 
+## 20/10/2026. Cierre de preparación alojada sin fotos
+
+Código publicado: 6efe88466d9c12e10e766e46cf07032a2454186d, en gymindex.app y
+staging.gymindex.app. CI 39414102335 aprobada. Despliegues
+dpl_43ozD5JFa2PQeZ277Q4k3bQoHi8Z y dpl_Fzw5c2JF4jT7554gMub8VTUhhmKK READY,
+dominios asociados y cada puerta con 93 unitarias, 90 DB, tipos, lint y build.
+Los cambios documentales posteriores no alteran ese código publicado.
+
+Staging: FACIAL_RECOGNITION_ENABLED=true habilita el trabajador, sujeto al cupo
+atómico por sede. Al cierre todas las asignaciones están a cero o caducadas y
+todas las sedes y ajustes de reconocimiento deshabilitados. Producción conserva
+el bloqueo de configuración y código y carece de credencial AWS.
+
+Pruebas alojadas ejecutadas desde la raíz del proyecto. En los comandos
+abreviados siguientes, anteponer .local/aws-pilot/hosted/ al nombre del script:
+
+- node deployments.mjs verify: versión, dominio y puertas del mismo commit.
+- node browser.mjs --settled y node browser.mjs --offline --settled: aprobados;
+  Chrome escritorio, WebKit iPhone 13 y Chrome Pixel 7 contra Auth, aplicación y
+  R2 reales de staging. Solo imágenes lisas. Subida, lectura privada, fecha de
+  caducidad, pausa, selección conservada sin red, reintento y persistencia.
+- node prepare.mjs schedulers: cron facial cada minuto, latido sin trabajo
+  cada 15 minutos, limpieza de archivos cada cinco minutos y retención de
+  historiales de cron. Se conserva el resto de tareas.
+- node check.mjs cron: 401 sin credencial y 200 idle con la de staging. Hash
+  de la credencial Vault contrastado con el servidor, sin imprimir secretos.
+- node check.mjs allow-blank, confirm-blank: una única llamada DetectFaces
+  real de AWS Frankfurt sobre color liso. Cron la recoge, devuelve
+  single_face_required y el siguiente turno confirma limpieza. Respuestas
+  HTTP de pg_net y estado persistido registrados. No mide reconocimiento.
+- node check.mjs recovery, confirm-recovery: bloqueo interrumpido y antigüedad
+  inducidos en una referencia ficticia; cron confirma borrado con cupo cero.
+  ListFaces externo confirma cero vectores.
+- node check.mjs heartbeat, confirm-heartbeat: latido envejecido de forma
+  explícita; cron lo renueva con idle, cero procesados y cero fallos.
+- node check.mjs expire, confirm-files: caducidad y fecha de subida adelantadas
+  únicamente para los seis archivos ficticios. El cron alojado, sin llamada
+  manual al ejecutor de archivos, los marca borrados. R2 responde 404 para
+  cada clave provisional y final. Se retira el consentimiento ficticio.
+
+Evidencias: hosted-report.json, budget-report.json, deployments.json,
+published-smoke.json, hosted-ui-normal-settled-report.json,
+hosted-ui-offline-settled-report.json y capturas hosted-*.png. Solo agregados en
+Git; fixtures, credenciales, imágenes y respuestas con identificadores privadas.
+Los ficheros locales de esta prueba también se retiraron.
+
+Fallos observados: los primeros recorridos alojados completaron las acciones
+pero fallaron la aserción de ausencia de errores JS por mensajes WebKit de
+precargas canceladas. También sucedió sin cortar la red. Al esperar que terminen
+las peticiones antes de navegar o cerrar el contexto, ambos recorridos pasan.
+Se conservan el intento fallido y la comparación; no se filtraron excepciones,
+no se tocaron permisos ni se presenta como corrección de Safari. El teléfono
+físico sigue pendiente. Las primeras comprobaciones HTTP también asumían un
+redirect no transmitido y omitían Origin; las rutas de escritura rechazan esa
+petición con 403. Con Origin correcto y sin sesión devuelven 401.
+
+El único nuevo análisis está dentro del lote autorizado de hasta 1 USD y consume
+una unidad. No se ha hecho cargo de prueba, usado personas reales, abierto
+procesamiento general ni modificado Aimos.
+
+Siguiente intervención del propietario: aportar una foto individual por
+participante y una foto de grupo independiente, confirmar la sede o prueba
+privada y el alcance del permiso. Después se asignará un cupo corto al lote y se
+probarán cámara, revisión de desconocidos y retirada desde su iPhone. No pedir
+acceso a Felipe ni activar biometría de producción por esta preparación.
+
 ## 20/10/2026. Staging preparado sin fotos de personas
 
 El propietario pide completar lo independiente de las fotografías. No se
@@ -42,9 +108,10 @@ explícita. No constituye reconocimiento comprobado. El ejecutor WebKit heredó
 el canal Chrome; corregido a channel undefined. Token Vercel caducado renovado
 con la CLI existente y cuenta verificada, sin ampliar permisos.
 
-Publicación y comprobación alojada aún pendientes en esta entrada. Las
-credenciales, fixtures y capturas están fuera de Git. No activar producción
-facial ni subir fotografías personales hasta concretar el lote autorizado.
+La publicación y comprobación alojada se completan en la entrada de cierre
+inmediatamente anterior. Las credenciales, fixtures y capturas están fuera de
+Git. No activar producción facial ni subir fotografías personales hasta
+concretar el lote autorizado.
 
 ## 20/10/2026. Imagen ficticia, reconocimiento externo y revisión móvil
 
