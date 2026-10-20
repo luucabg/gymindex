@@ -7,7 +7,11 @@ baja del alumno lo detienen; reactivarlo exige nueva firma; el justificante se
 puede consultar durante el plazo de archivo; las copias firmadas y permisos
 anteriores mantienen sus datos. DB/PGlite: 94 pruebas aprobadas. Unitarias: 95.
 Navegador local: 15 aprobadas, una cámara sintética omitida. Incluye Chrome y
-WebKit iPhone con Auth real local. Comprobación alojada pendiente. No equivale a validación
+WebKit iPhone con Auth real local. Código 931c92d publicado en ambos dominios,
+con CI y puertas aprobadas. Staging real: tres recorridos completos de documento,
+firma, PDF y retirada aprobados con datos ficticios en escritorio y emulación
+de iPhone/Android. Evidencia, archivo, copia inmutable y cero errores comprobados.
+Producción: control anónimo de documentos y acceso ES/EN/PT, solo lectura. No equivale a validación
 jurídica ni a un piloto biométrico con personas.
 
 Comprobación física: leer la cláusula hasta retirada en el iPhone, verificar

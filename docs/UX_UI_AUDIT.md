@@ -18,6 +18,15 @@ Detectados y
 corregidos CRLF que duplicaba texto y etiqueta accesible del selector. Evidencias
 en .local/consent-lifetime-initial-failures; no se debilitan comprobaciones.
 
+Código 931c92d publicado en ambos dominios, migración 85. Recorrido alojado de
+staging aprobado en Chrome escritorio, WebKit iPhone y Chrome Android con datos
+ficticios, sin errores de página ni desbordamiento. Creación, lectura, firma,
+descarga y retirada; copia y huella conservadas. Capturas reales en
+.local/consent-lifetime-release/stage-*.png. No acredita un teléfono físico.
+El primer intento del control público coincidía con el campo de recuperación;
+se acota la prueba al formulario de acceso. Repetición ES/EN/PT aprobada.
+
+
 ## 20/10/2026. Documento base sin redacción obligatoria
 
 Fricción comprobada: ocho apartados técnicos vacíos impedían generar el texto.

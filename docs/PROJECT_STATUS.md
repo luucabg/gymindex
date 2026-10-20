@@ -23,8 +23,20 @@ publicar documentos no habilita análisis facial.
 
 Verificación: 95 unitarias y 94 DB/PGlite aprobadas; tipos, lint y compilación.
 15 recorridos de navegador aprobados con Auth local, Chrome y WebKit iPhone.
-Una cámara sintética Chromium se omite en WebKit. Publicación del código
-y prueba alojada pendientes en este punto.
+Una cámara sintética Chromium se omite en WebKit.
+
+Publicación contrastada: código 931c92d y migración 85 en gymindex.app y
+staging.gymindex.app. CI 39483643164 aprobada y ambas puertas del mismo commit
+aprobadas. Staging real, con Auth y datos ficticios: escritorio, WebKit iPhone y
+Chrome Android completan documento base, lectura, firma, PDF y retirada. La
+vigencia no caduca por meses y el archivo empieza al finalizar. Texto y huella
+inmutables después de retirar. Cero errores de página y sin desbordamiento.
+Producción: acceso ES/EN/PT y PDF anónimo rechazado con 401 y no-store, solo lectura.
+Evidencias en .local/consent-lifetime-release: deployments.json, stage-browser.json,
+production-smoke.json, copias, logs y capturas. No equivale a teléfonos físicos,
+validación jurídica ni análisis facial. El piloto real conserva nueve fichas,
+cero políticas, permisos, fotos y referencias; no se ha firmado por esas personas.
+
 Dos incidencias detectadas: duplicación por CRLF del formulario y etiqueta del
 selector de vigencia. Corregidas sin retirar aserciones. Diagnósticos ignorados
 en .local/consent-lifetime-initial-failures. La matriz vigente es RELEASE_READINESS.

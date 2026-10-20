@@ -7,7 +7,10 @@ justificante se conserva durante la vigencia y el plazo revisado después de
 su fin. La baja del alumno y el cambio de condiciones terminan el permiso;
 reactivarlo no lo renueva. El modo anterior por meses se conserva para las
 firmas existentes. 15 recorridos de navegador local aprobados; una cámara sintética omitida.
-Publicación del código y prueba alojada pendientes.
+Código 931c92d publicado y contrastado en ambos dominios. Tres recorridos de
+firma alojada con datos ficticios aprobados en escritorio y emulación móvil.
+No son firmas de los participantes reales. Estos mantienen nueve fichas y cero
+políticas, permisos, objetos y referencias al cerrar la entrega.
 
 El borrador privado no es una política aceptada. Su finalidad limitada a la
 prueba sigue siendo obligatoria; no convertirla en autorización abierta de

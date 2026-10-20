@@ -5,7 +5,9 @@
 Implementado el permiso hasta retirada con archivo independiente, conservación
 de permisos existentes y migración 85 comprobada en ambos entornos. 95 unitarias,
 94 DB y compilación aprobadas. 15 recorridos locales de navegador aprobados,
-una cámara sintética omitida. Pendientes publicación y prueba alojada. El siguiente lote facial sigue necesitando revisión de su finalidad,
+una cámara sintética omitida. Código 931c92d publicado en ambos dominios y tres
+recorridos alojados aprobados en escritorio, iPhone y Android emulados. CI y
+puertas del mismo commit aprobadas. El siguiente lote facial sigue necesitando revisión de su finalidad,
 firmas auténticas y comprobación física en iPhone; no se abren cupos AWS.
 
 ## 20/10/2026. Documento base de consentimiento

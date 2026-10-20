@@ -25,7 +25,19 @@ Comandos ejecutados:
 
 Navegador final: 15 aprobadas, una cámara Chromium omitida en WebKit. Comando:
 node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config playwright.consent.config.ts biometric-consent.spec.ts --workers=2.
-Publicación y prueba alojada aún pendientes. El primer pase detectó una cláusula duplicada por saltos de línea del
+Publicación y prueba alojada aprobadas, código 931c92d. CI 39483643164 y dos
+puertas de publicación del mismo commit aprobadas. Comandos adicionales:
+
+- node .local/consent-lifetime-release/deploy-status.mjs verify: ambos dominios READY, alias y puerta contrastados.
+- node .local/consent-lifetime-release/stage-consent.mjs verify: tres navegadores, alta del documento, lectura, firma, PDF, retirada, archivo e integridad de copia aprobados con identidades ficticias.
+- node .local/consent-lifetime-release/public-smoke.mjs: ES/EN/PT, sin desbordamiento ni errores, documento anónimo denegado con 401 y no-store.
+- node .local/facial-pilot-input/check-signing-state.mjs: nueve fichas reales del piloto, cero políticas, permisos, objetos y referencias; no se firman ni habilitan.
+
+Evidencias alojadas en .local/consent-lifetime-release, sin secretos en Git.
+Pendientes humanos: revisión del borrador privado, firmas auténticas y teléfono
+físico. No hay nuevo análisis facial ni cobro. Un 403 de Vercel por sesión caducada
+se resolvió renovando la sesión existente con CLI 64.4.0 whoami y global-config
+.local/vercel-auth; no se ampliaron accesos. El primer pase detectó una cláusula duplicada por saltos de línea del
 formulario; se normalizan antes de incorporar la cláusula. El segundo detectó
 nombre accesible incorrecto del selector; etiqueta explícita corregida. Se
 conservan los fallos y las pruebas, sin filtrar errores para aprobar. La ampliación
