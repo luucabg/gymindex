@@ -1,5 +1,43 @@
 # Entrega y reanudación
 
+## 20/10/2026. PWA y uso móvil
+
+Entrega limitada a la experiencia existente. Aviso de conexión persistente,
+campos móviles de incidencias a 16 px, texto de instalación breve, menú de PWA
+sin instalar de nuevo, adaptación al teclado visual y protección de borradores
+y fotos antes de una actualización. Sin nuevas dependencias ni migraciones.
+
+Comandos ejecutados con Supabase local aislado y pagos desactivados:
+
+```powershell
+node scripts/local-v3.mjs verify --payments-disabled
+node scripts/local-v3.mjs build --payments-disabled
+$env:PWA_BASE_URL='http://127.0.0.1:3001'
+node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config playwright.pwa.config.ts
+node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config playwright.operations-ux.config.ts navigation.spec.ts operations-ux.spec.ts
+```
+
+La puerta local pasó 93 unitarias, 90 de base, tipos, lint y compilación.
+PWA: 23 aprobadas, una omitida en escritorio. Repetición de casos afectados
+por el CSS final: ocho aprobadas y una omitida. Geometría de teclado y oferta de
+actualización simuladas; Auth, guardados y subidas locales reales con datos
+ficticios. Antes/después y registros en .local/pwa-polish.
+
+Primer intento de teclado falló porque WebKit Windows informa cero puntos
+táctiles. La prueba declara explícitamente esa geometría. Una ejecución de
+regresión coincidió con la reconstrucción del servidor local y quedó esperando
+la hidratación: se interrumpió y se repitió tras reiniciar el build estable.
+Se ajustó además la navegación de prueba al Historial, porque la vista inicial
+de Clases es ahora el horario semanal. No se redujeron aserciones.
+
+Regresiones: 21 aprobadas en escritorio, WebKit iPhone y Chrome Android.
+Incluyen permisos de instructor y manager, menús, cuotas, material, fotos,
+conservación de borradores y varias sedes. Publicación pendiente de verificar.
+Guion físico pendiente: instalar desde Safari, entrar con la cuenta habitual,
+abrir Añadir alumno y llegar a Guardar con teclado, cerrar/reabrir conservando
+el borrador, seleccionar una foto ficticia, perder conexión y reintentar.
+No hace falta activar biometría ni realizar pagos para estas comprobaciones.
+
 ## 20/10/2026. Cierre de preparación alojada sin fotos
 
 Código publicado: 6efe88466d9c12e10e766e46cf07032a2454186d, en gymindex.app y

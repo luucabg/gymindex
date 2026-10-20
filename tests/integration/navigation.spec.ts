@@ -30,8 +30,11 @@ test('modules lead to real pages, preserve detail selection and stay consistent 
  }
  for(const [path,label] of [[`students/${student}`,'Alumnos'],[`classes/${session}`,'Clases y asistencias']]){
   await (await navigation(page)).getByRole('link',{name:label,exact:true}).click();
-  await page.locator(`main a[href="${actor.base}/${path}?list="]`).last().click();
-  await expect(page).toHaveURL(`${baseURL}${actor.base}/${path}?list=`);
+  const list=path.startsWith('classes/')?'view=history':'';
+  if(list)await page.getByRole('link',{name:'Historial',exact:true}).click();
+  const href=`${actor.base}/${path}?${new URLSearchParams({list})}`;
+  await page.locator(`main a[href="${href}"]`).last().click();
+  await expect(page).toHaveURL(`${baseURL}${href}`);
   await expect((await navigation(page)).locator('[aria-current="page"]')).toHaveText(label);
  }
  await (await navigation(page)).getByRole('link',{name:'Configuración',exact:true}).click();

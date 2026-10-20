@@ -1,5 +1,13 @@
 # Roadmap vigente
 
+## 20/10/2026. PWA y uso móvil
+
+Corregidos aviso de conexión fuera de vista y tamaño de campos de incidencias.
+Instalación más breve, actualización protegida y formulario adaptado al teclado.
+Verificación automatizada y visual local registrada en UX_UI_AUDIT. Sin nuevas
+funciones comerciales. Falta validación de teclado, cámara e instalación real
+en el iPhone; estado de publicación en RELEASE_READINESS.
+
 ## 20/10/2026. Ejecución alojada del piloto
 
 Cupo atómico con caducidad, pausas explicadas, reintentos acotados y limpieza

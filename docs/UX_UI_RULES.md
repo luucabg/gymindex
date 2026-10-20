@@ -112,6 +112,17 @@ No inventar incidencias para completar una cuota. Separar error observado, riesg
 
 No afirmar que se revisó "todo" sin un inventario de pantallas, roles y recorridos con cobertura explícita. Si una parte no es accesible, marcarla bloqueada y continuar con las independientes.
 
+## 10. Uso cotidiano en PWA
+
+- Dar una instrucción breve que permita actuar. Reservar las explicaciones extensas para el momento en que ayudan a decidir.
+- Comprobar el aviso de conexión después de desplazarse. No anunciar sincronización automática si el usuario debe volver a guardar.
+- Una actualización no debe descartar borradores ni interrumpir subidas. No recargar automáticamente al volver del segundo plano.
+- Con teclado virtual, mantener accesibles el campo, el cierre y el guardado. No confundir ampliar la pantalla con abrir el teclado; conservar el zoom.
+- Usar al menos 16 px en campos móviles y áreas táctiles cómodas. Revisar también filtros y controles secundarios.
+- No insistir en instalar cuando la web ya se abre desde su icono. Conservar la cuenta existente y los mismos permisos.
+- Mantener fuera de la caché PWA datos privados, fotos, Auth, API y operaciones. La pantalla sin conexión no debe mostrar datos de una sesión anterior.
+- Distinguir emulación de móvil, geometría simulada del teclado y prueba en teléfono físico. Ninguna sustituye a las otras.
+
 ## Referencias consultadas
 
 Las propuestas concretas para GymIndex son decisiones de diseño a validar, no reglas universales. Principios y procedimientos de referencia:

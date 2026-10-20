@@ -6,10 +6,12 @@ import {Menu, X, Smartphone} from "lucide-react";
 import {tr} from "@/content/private-app";
 import type {Locale} from "@/content/public-site";
 import {containDialogFocus} from './dialog-focus';
+import {usePwa} from '../pwa/pwa-provider';
 
 export function AppNavigation({label,overview,shortcuts,children,locale}:{label:string;overview:ReactNode;shortcuts:ReactNode;children:ReactNode;locale:Locale}) {
  const dialog=useRef<HTMLDialogElement>(null),path=usePathname(),id=useId();
  const previousPath=useRef(path);
+ const {installed}=usePwa();
  const moreActive=!["overview","students","classes","photos"].includes(path.split("/")[5]||"overview");
  const [open,setOpen]=useState(false);
  useEffect(()=>{
@@ -36,7 +38,7 @@ export function AppNavigation({label,overview,shortcuts,children,locale}:{label:
    <div className="app-menu-body">
     <header><h2 id={`${id}-title`}>{tr(locale,"Tu equipo","Your team","A sua equipa")}</h2><button type="button" autoFocus onClick={close} aria-label={tr(locale,"Cerrar menú","Close menu","Fechar menu")}><X size={22} aria-hidden="true"/></button></header>
     <nav aria-label={label} onClick={event=>{if((event.target as HTMLElement).closest("a"))close();}}>{overview}{children}</nav>
-    <Link className="app-menu-install" href={`/${locale}/install`} onClick={close}><Smartphone size={19} aria-hidden="true"/><span>{tr(locale,"Instalar gymindex","Install gymindex","Instalar gymindex")}</span></Link>
+    {!installed&&<Link className="app-menu-install" href={`/${locale}/install`} onClick={close}><Smartphone size={19} aria-hidden="true"/><span>{tr(locale,"Instalar gymindex","Install gymindex","Instalar gymindex")}</span></Link>}
    </div>
   </dialog>
  </>;

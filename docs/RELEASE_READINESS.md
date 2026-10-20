@@ -1,5 +1,17 @@
 # Preparación del piloto de gymindex
 
+## Actualización 20/10/2026. PWA y móvil
+
+| Recorrido | Implementación | Prueba local | Externo | Publicado | Validación humana pendiente | Evidencia |
+| --- | --- | --- | --- | --- | --- | --- |
+| Instalación y conexión | ES/EN/PT breve, aviso persistente, menú adaptado a instalación | PWA: 23 aprobadas, una omitida en escritorio; ocho comprobaciones finales de CSS | No necesita proveedor | Pendiente de verificar esta entrega | Instalar y reabrir en iPhone físico | tests/pwa; .local/pwa-polish/pwa-final.log y pwa-css-final.log |
+| Teclado y actualizaciones | Modal usa altura visual, protege borradores y fotos al actualizar | Geometría y ciclo de actualización simulados explícitamente; Auth y formularios reales locales | No necesita proveedor | Pendiente de verificar esta entrega | Teclado, giro y cámara físicos | mobile-experience.spec.ts, keyboard-*, before-* y after-* |
+| Navegación y operaciones | Componentes existentes y protección de formularios compartida | 21 aprobadas en escritorio, WebKit iPhone y Chrome Android; permisos de instructor y manager, cuotas, material y fotos | No se han repetido pagos externos | Pendiente de verificar esta entrega | Uso cotidiano por el entrenador | navigation.spec.ts, operations-ux.spec.ts, operations-final.log |
+
+Puerta local: 93 unitarias, 90 de base, tipos, lint y build aprobados. Sin
+migraciones ni cambios en permisos de negocio. Caché privada sin cambios.
+La emulación y las capturas no certifican compatibilidad con todos los móviles.
+
 ## Actualización 20/10/2026. Preparación de staging sin caras
 
 | Recorrido | Implementación | Prueba local | Externo | Publicado | Validación humana pendiente | Evidencia |

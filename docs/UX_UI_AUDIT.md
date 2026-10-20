@@ -1,5 +1,48 @@
 # Auditoría UX/UI de gymindex
 
+## 20/10/2026. Uso cotidiano en PWA
+
+Alcance: acceso, instalación, navegación de propietario, resumen, alumnos, clases,
+fotos, cuotas, material y configuración. Capturas antes/después en escritorio,
+WebKit con perfil iPhone y Chrome con perfil Android. Solo datos ficticios.
+No se han auditado de nuevo reglas de cobro, consentimiento ni precisión facial.
+
+Defectos reproducidos: aviso sin conexión fuera de pantalla al desplazarse
+(top -88 px en WebKit y -1254 px en Android); filtros de incidencias a 13 px en
+móvil. Corregidos con aviso persistente y campos a 16 px. Las siete pantallas
+inspeccionadas no presentaron desbordamiento horizontal antes ni después.
+
+Mejoras de prevención: actualizar queda bloqueado ante un formulario editado,
+una operación pendiente o una foto seleccionada. Se conserva la confirmación
+de recarga. Se espacian las consultas de actualización al volver a la ventana
+(como máximo una por minuto). El menú no ofrece instalar dentro de la PWA.
+Texto de instalación más breve en ES/EN/PT, sin pedir otra cuenta.
+
+Adaptación de teclado: el formulario modal usa la altura visual disponible y
+oculta la navegación inferior mientras se escribe con teclado en pantalla.
+No se aplica al zoom ni al teclado físico. La prueba controla las métricas de
+VisualViewport: Windows WebKit informa cero puntos táctiles, por lo que se
+introduce explícitamente ese dato en la simulación. No es evidencia de un iPhone
+físico. Primer intento: 19 pruebas aprobadas, una omitida y ese caso fallido.
+
+Evidencias en .local/pwa-polish: before-*, after-*, offline-*, keyboard-*,
+pwa-tests.log, keyboard-debug.log y visual-after.log. Las capturas de teclado
+muestran el área útil simulada; no una captura del teclado de iOS.
+La revisión visual mantiene la marca y los componentes actuales. No procede
+recuperar componentes de Arc o 21st para estas correcciones compartidas.
+Impeccable señala colores y medidas heredados como avisos de documentación;
+no se ha introducido una nueva paleta ni una dependencia.
+
+Referencias técnicas consultadas mediante Context7:
+[VisualViewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport),
+[caché PWA](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Caching)
+y [estado de conexión](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine).
+La detección de conexión no acredita que un servidor esté disponible; se
+conservan los errores reales y la protección de datos de los formularios.
+
+Resultados finales y publicación: consultar la primera sección de
+RELEASE_READINESS.md y HANDOFF_LATEST.md.
+
 ## 20/10/2026. Contraste alojado en staging
 
 Código 6efe884: mismo recorrido en escritorio, WebKit iPhone y Chrome Android

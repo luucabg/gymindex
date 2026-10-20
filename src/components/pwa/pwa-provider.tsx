@@ -19,7 +19,44 @@ export function PwaProvider({ children, locale }: { children: React.ReactNode; l
   const [installed, setInstalled] = useState(false);
   const [offline, setOffline] = useState(false);
   const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
+  const [updateBlocked, setUpdateBlocked] = useState(false);
   const updating = useRef(false);
+
+  useEffect(() => {
+    // The on-screen keyboard shrinks the visual viewport, not always the layout.
+    // Do not treat pinch zoom or a hardware keyboard as an on-screen keyboard.
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const root = document.documentElement;
+    const resize = () => {
+      const input = document.activeElement;
+      const editing = input instanceof HTMLTextAreaElement ||
+        (input instanceof HTMLInputElement && !['checkbox', 'radio', 'button', 'submit', 'file', 'range', 'color', 'hidden'].includes(input.type));
+      const keyboard = editing && navigator.maxTouchPoints > 0 &&
+        viewport.scale === 1 && window.innerHeight - viewport.height > 120;
+      root.toggleAttribute('data-keyboard-open', keyboard);
+      if (keyboard) {
+        root.style.setProperty('--app-viewport-height', `${viewport.height}px`);
+        root.style.setProperty('--app-viewport-top', `${viewport.offsetTop}px`);
+      } else {
+        root.style.removeProperty('--app-viewport-height');
+        root.style.removeProperty('--app-viewport-top');
+      }
+    };
+    viewport.addEventListener('resize', resize);
+    viewport.addEventListener('scroll', resize);
+    document.addEventListener('focusin', resize);
+    document.addEventListener('focusout', resize);
+    return () => {
+      viewport.removeEventListener('resize', resize);
+      viewport.removeEventListener('scroll', resize);
+      document.removeEventListener('focusin', resize);
+      document.removeEventListener('focusout', resize);
+      root.removeAttribute('data-keyboard-open');
+      root.style.removeProperty('--app-viewport-height');
+      root.style.removeProperty('--app-viewport-top');
+    };
+  }, []);
 
   useEffect(() => {
     const media = matchMedia("(display-mode: standalone)");
@@ -49,7 +86,13 @@ export function PwaProvider({ children, locale }: { children: React.ReactNode; l
     const check = () => { if (!disposed) setWaiting(navigator.serviceWorker.controller ? registration?.waiting ?? null : null); };
     const found = () => registration?.installing?.addEventListener("statechange", check);
     const changed = () => { check(); if (updating.current) window.location.reload(); };
-    const checkOnReturn = () => { if (document.visibilityState === "visible") registration?.update().catch(() => {}); };
+    let checkedAt = Date.now();
+    const checkOnReturn = () => {
+      if (document.visibilityState === "visible" && navigator.onLine && Date.now() - checkedAt > 60000) {
+        checkedAt = Date.now();
+        registration?.update().catch(() => {});
+      }
+    };
     navigator.serviceWorker.addEventListener("controllerchange", changed);
     document.addEventListener("visibilitychange", checkOnReturn);
     navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).then(value => {
@@ -71,8 +114,14 @@ export function PwaProvider({ children, locale }: { children: React.ReactNode; l
   }
 
   return <PwaContext.Provider value={{ installed, canInstall: Boolean(prompt), install }}>
-    {offline && <div className="pwa-status" role="status"><WifiOff size={18}/><span>{tr(locale, "Sin conexión. Los cambios no se enviarán hasta que vuelvas a intentarlo con conexión.", "Offline. Changes will only be sent when you try again with a connection.", "Sem ligação. As alterações só serão enviadas quando tentar novamente com ligação.")}</span></div>}
-    {!offline && waiting && <div className="pwa-status" role="status"><RefreshCw size={18}/><span>{tr(locale,"Hay una actualización disponible.","An update is available.","Está disponível uma atualização.")}</span><button type="button" onClick={() => {
+    {offline && <div className="pwa-status" role="status"><WifiOff size={18} aria-hidden/><span>{tr(locale, "Sin conexión. Vuelve a guardar cuando se restablezca.", "Offline. Save again when your connection returns.", "Sem ligação. Volte a guardar quando a ligação regressar.")}</span></div>}
+    {!offline && waiting && <div className="pwa-status" role="status"><RefreshCw size={18} aria-hidden/><span>{updateBlocked?tr(locale,"Guarda tus cambios y termina las subidas antes de actualizar.","Save your changes and finish uploads before updating.","Guarde as alterações e termine os envios antes de atualizar."):tr(locale,"Hay una actualización disponible.","An update is available.","Está disponível uma atualização.")}</span><button type="button" onClick={() => {
+      const allowed = window.dispatchEvent(new Event('gymindex:before-update', {cancelable:true}));
+      if (!allowed || document.querySelector('form[data-unsaved="true"], form[aria-busy="true"]')) {
+        setUpdateBlocked(true);
+        return;
+      }
+      setUpdateBlocked(false);
       if (window.confirm(tr(locale, "Se recargará gymindex. Guarda tus cambios y termina las subidas de fotos antes de continuar.", "gymindex will reload. Save your changes and finish photo uploads before continuing.", "O gymindex será recarregado. Guarde as alterações e termine o envio de fotografias antes de continuar."))) {
         updating.current = true; waiting.postMessage("ACTIVATE_UPDATE");
       }

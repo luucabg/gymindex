@@ -1,5 +1,24 @@
 # Estado vigente de gymindex
 
+## 20/10/2026. Optimización del uso móvil y PWA
+
+Aviso sin conexión visible al desplazarse, filtros de incidencias legibles en
+móvil, instalación breve en tres idiomas y menú sin invitación redundante a
+instalar dentro de la PWA. Los formularios se ajustan al espacio disponible
+cuando aparece el teclado. Una actualización solicitada comprueba formularios,
+operaciones y fotografías pendientes antes de permitir recargar.
+
+Verificación local: 93 unitarias, 90 de base, tipos, lint y build. PWA:
+23 aprobadas y una omitida en escritorio; ocho comprobaciones adicionales
+de geometría, conexión e instalación aprobadas tras el ajuste final de CSS.
+Teclado y oferta de actualización controlados en pruebas, sin presentarlos
+como ejecución de iOS físico. Capturas antes/después de siete pantallas y
+de instalación en ES/EN/PT hasta 320 px. No se amplía la caché privada.
+
+Sin migraciones, nuevos servicios ni activaciones de pagos o biometría.
+Publicación y regresiones finales se registran en RELEASE_READINESS y HANDOFF.
+Falta comprobar instalación, teclado y cámara en el iPhone físico del propietario.
+
 ## 20/10/2026. Preparación alojada sin fotografías de personas
 
 Migración 84: cupo persistente por sede y fecha, cerrado por defecto. Cada llamada
