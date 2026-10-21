@@ -1,5 +1,41 @@
 # Entrega y reanudación
 
+## 21/10/2026. Preparación de documentos del lote privado
+
+Petición: dejar los documentos para que los participantes firmen presencialmente
+con el titular y dar los pasos para iPhone. Sin cambios de código ni migraciones.
+Se conserva la base funcional de 9cfde44. El titular aprobó expresamente el PDF y
+el borrador en esta conversación. La sesión real de staging guardó versión 1 con
+RLS normal; no se escribe la política mediante cliente privilegiado. Texto privado
+adaptado al lote, adultos, firma presencial, fin de permiso al cerrar el lote y
+archivo de evidencia durante un mes después. No se marca ninguna firma por ellos.
+
+Comprobaciones realmente ejecutadas:
+
+- node --experimental-strip-types .local/facial-pilot-input/prepare-signing-documents.mjs: PDF base de cuatro páginas, sin firmas ni análisis; estado y datos solo en archivos ignorados.
+- node .local/facial-pilot-input/documents/verify-prepared.mjs: política persistida idéntica al texto aprobado, versión 1, nueve fichas, firma remota desactivada en esta política y cero permisos, objetos o referencias.
+- Navegador de la sesión del titular: las nueve fichas ofrecen documento y descarga; PDF individual descargado desde la UI, sin firma. Lector completo, texto ampliado, botón bloqueado antes del final y formulario posterior comprobados en 390 px, sin desbordamiento.
+- Poppler pdfinfo y pdftoppm: cuatro páginas renderizadas y revisadas. Python pypdf del runtime: contenido del PDF individual servido, finalidad privada, adultos, contacto y estado pendiente contrastados.
+- node .local/aws-pilot/hosted/readiness-current.mjs: dos ejecutores activos, latidos recientes, cero sedes, cupos, referencias activas y trabajos faciales pendientes.
+
+El inspector histórico check-signing-state.mjs esperaba cero políticas y falló
+tras el guardado autorizado. No se debilita: el nuevo inspector exige exactamente
+la política aprobada y mantiene cero firmas y referencias. Una consulta auxiliar
+usó inicialmente birth_date en students; el dato pertenece a student_profiles.
+Se retiró esa lectura innecesaria. pdftotext no está instalado en este runtime;
+la extracción se comprobó con pypdf ya incluido. No son fallos de la aplicación.
+
+La pestaña conservada muestra las nueve fichas. El usuario debe entrar en Safari
+en staging con su cuenta, completar nombres y apellidos reales antes de firmar,
+mostrar el documento a cada adulto, comprobar su identidad y dejar que firme él.
+El nombre adulto de la firma es de solo lectura y procede de la ficha; no dejar
+los nombres cortos actuales como identidad definitiva. Nunca solicitar DNI o
+firmas por el chat. No confundir los latidos con un lote AWS completado.
+
+Siguiente paso: nueve firmas auténticas y comprobación física en iPhone; después
+revisar las condiciones de ejecución y ensayar el lote integrado en staging.
+Mantener los cupos cerrados hasta entonces y producción facial desactivada.
+
 ## 20/10/2026. Permisos faciales por correo
 
 Alcance y decisiones en docs/REMOTE_BIOMETRIC_CONSENT.md. Nuevos enlaces para

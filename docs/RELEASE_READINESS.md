@@ -1,5 +1,12 @@
 # Preparación del piloto de gymindex
 
+## Actualización 21/10/2026. Firmas del piloto privado
+
+| Recorrido | Implementación | Prueba local | Entorno externo | Publicado | Validación humana pendiente | Evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Documento privado para los nueve participantes | Se reutiliza el flujo existente; titular autoriza versión 1, presencial y archivo de un mes tras finalizar | PDF base de cuatro páginas renderizado y revisado; sin cambio de código | Guardado con sesión y RLS normales; texto persistido contrastado; nueve fichas ofrecen documento y PDF, una copia alojada descargada; lector, bloqueo y formulario comprobados a 390 px | Documento solo en staging privado; base funcional 9cfde44, sin migración ni activación facial | Completar nombre y apellidos, comprobar identidad real y recoger cada firma; Safari físico; condiciones aplicables antes del análisis | .local/facial-pilot-input/documents; cero permisos, fotos y referencias individuales |
+| Preparación del siguiente análisis | Ejecutores y límites existentes conservados | Sin nuevas llamadas AWS ni pruebas de precisión | Latidos recientes, cero sedes habilitadas, cupos positivos, referencias activas o trabajos pendientes | Producción facial cerrada | Nueve permisos reales, comprobación de requisitos y lote alojado supervisado | FACIAL_PILOT.md; readiness-current.json |
+
 ## Actualización 20/10/2026. Firma a distancia
 
 | Recorrido | Implementación | Prueba local | Sandbox externo | Publicado | Validación humana pendiente | Evidencia y bloqueo |

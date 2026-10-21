@@ -1,5 +1,14 @@
 # Roadmap vigente
 
+## 21/10/2026. Documentos listos para recoger firmas del lote
+
+Versión 1 del documento privado guardada tras revisión y aprobación del titular.
+Nueve fichas y acceso individual comprobados; PDF y lector móvil revisados.
+Pendientes nombres completos, comprobación presencial y firmas auténticas,
+Safari físico y condiciones aplicables antes del análisis. Después se ensaya
+el lote alojado en staging con límites cerrados hasta su inicio. No se añade
+código, migra base ni habilita producción facial en esta preparación.
+
 ## 20/10/2026. Recoger permiso a distancia
 
 Implementado envío, lectura, firma sin cuenta y comprobación de identidad y tutor

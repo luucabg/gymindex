@@ -1,5 +1,30 @@
 # Estado vigente de gymindex
 
+## 21/10/2026. Documento del piloto privado preparado para firmas
+
+El titular ha revisado y autorizado expresamente el documento limitado al lote
+privado con adultos. Guardado mediante su sesión normal de staging, versión 1,
+firma presencial y archivo del justificante durante un mes tras finalizar el
+permiso. El cierre de la prueba termina su finalidad. No habilita otras pruebas
+ni academias, publicidad, publicación o entrenamiento de modelos. No se interpreta
+la aprobación del documento como evaluación jurídica externa o firma individual.
+
+Verificación fresca: texto guardado idéntico al autorizado, nueve fichas con
+acceso a Leer documento y Descargar PDF, copia individual alojada descargada y
+contrastada, PDF base de cuatro páginas revisado visualmente. En vista de 390 px,
+sin desbordamiento; el lector bloquea Continuar a la firma hasta llegar al final.
+Se abre el formulario sin completar ni enviar firmas. Cero permisos individuales,
+objetos o referencias en el equipo privado; sedes, cupos y trabajos faciales
+desactivados. Ejecutores alojados con latidos recientes. Sin nuevas llamadas AWS.
+
+Pendiente humano: completar nombre y apellidos reales en Datos personales antes
+de leer y firmar; las fichas actuales contienen nombres cortos y el nombre adulto
+de la firma se toma de ellas. Comprobar identidad presencialmente y recoger las
+nueve firmas auténticas, incluidas las personas previstas como desconocidas.
+Después contrastar permisos y condiciones de ejecución antes del lote integrado.
+Safari físico sigue pendiente. No hay cambios de código ni migraciones por esta
+preparación. Archivos personales y capturas solo en .local/facial-pilot-input/documents.
+
 ## 20/10/2026. Firma por correo y revisión de identidad
 
 Implementado el envío desde la ficha a alumno adulto o representante, lectura

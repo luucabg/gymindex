@@ -1,5 +1,26 @@
 # Aceptación del piloto
 
+## Firma presencial del lote privado en iPhone, 21/10/2026
+
+Documento versión 1 guardado tras aprobación explícita del titular. Nueve fichas
+comprobadas, PDF real descargado y comparado, lector y formulario a 390 px sin
+desbordamiento. No se ha firmado por las personas ni probado Safari físico.
+
+Guion pendiente con participantes presentes:
+
+1. Abrir staging.gymindex.app en Safari y entrar con la cuenta del titular del piloto privado.
+2. Elegir Piloto privado de gymindex y Prueba privada, España; abrir Alumnos.
+3. En cada ficha completar nombre y apellidos reales en Datos personales y guardar antes de leer el documento. No introducir el DNI completo para esta prueba.
+4. En Permiso de reconocimiento facial abrir Leer documento, dejar leer todas las páginas y pulsar Continuar a la firma. Texto ampliado facilita la lectura.
+5. Elegir el alumno mayor de edad, comprobar el documento original y escribir sus últimos cuatro caracteres, incluida la letra si corresponde. El nombre del responsable es el de quien comprueba presencialmente, no el de un entrenador ausente.
+6. El responsable marca su comprobación solo cuando la ha realizado. El participante decide si consiente, marca su propia autorización y dibuja su firma con el dedo. Guardar con Firmar y guardar permiso.
+7. Esperar Firmado y descargar la copia. En Safari, Compartir y Guardar en Archivos permite conservarla y entregarla al firmante.
+8. Repetir con las nueve personas, incluidas las previstas como desconocidas. Si una no autoriza, no analizar una foto que la incluya. Avisar al terminar sin compartir firmas o documentos por el chat.
+
+Al validar el lote, cerrar permisos, referencias, fotos y registros técnicos de
+prueba conforme al documento; comprobar borrado y conservar el informe sin datos
+personales. No interpretar la firma como habilitación automática del motor.
+
 ## Firma por correo, 20/10/2026
 
 Criterios: el alumno o representante lee el PDF completo sin entrar en el panel;

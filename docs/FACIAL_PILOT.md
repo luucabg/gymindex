@@ -1,5 +1,33 @@
 # Preparación del piloto facial
 
+## 21/10/2026. Documento vigente y firma presencial en iPhone
+
+Versión 1 guardada en la sede privada de staging tras la aprobación expresa del
+titular sobre el PDF y el borrador. Finalidad limitada a las dos fotos del lote
+de adultos; comparación supervisada de coincidencias, desconocidos y ausencias.
+Firma presencial, cierre del permiso al terminar el lote y archivo del justificante
+un mes después. Firma por correo desactivada únicamente en esta política privada.
+La capacidad remota general de otras sedes permanece intacta.
+
+Comprobados los nueve accesos individuales, el PDF servido por la aplicación,
+texto ampliado, bloqueo hasta el final del documento y formulario en 390 px.
+Todas las fichas continúan sin firma; no se inventa identidad ni se crea permiso.
+Nombres completos pendientes de completar presencialmente en Datos personales:
+el formulario de firma adulta los toma de la ficha. No hace falta introducir el
+DNI completo en esa ficha para firmar; se comprueba el original y se conserva
+solo la referencia de cuatro caracteres en el justificante.
+
+Estado técnico: cero fotos subidas, referencias y permisos individuales; ninguna
+sede o cupo facial habilitado, trabajos pendientes cero y ejecutores con latido
+reciente. Sin análisis nuevos. No ejecutar el próximo lote hasta contrastar las
+nueve autorizaciones, responsables y condiciones aplicables. Producción facial
+permanece cerrada. Safari físico y firmas auténticas son comprobaciones pendientes.
+
+Evidencias privadas en .local/facial-pilot-input/documents: prepared.local.json,
+saved-policy.local.json, browser-checks.local.json, PDF base y copia descargada,
+capturas del PDF y de la vista móvil. Los estados anteriores sin política se
+conservan como histórico, sustituidos por esta versión revisada.
+
 ## 20/10/2026. Alternativa de firma por correo
 
 El profesor puede enviar el documento al alumno adulto o representante. Una firma
