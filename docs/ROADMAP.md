@@ -12,6 +12,11 @@ los nueve permisos entregada, sin firmas ni análisis nuevos. Pendientes Safari
 físico, firmas auténticas y lote facial supervisado. Migración compatible en
 ambas bases, sin habilitación de cobros reales. Evidencia en RELEASE_READINESS.
 
+Publicado c6bd064 en gymindex.app y staging.gymindex.app con CI y puertas de la
+misma versión aprobadas; alias y controles posteriores contrastados. Siguiente
+paso humano: cuota de prueba en iPhone y nueve firmas presenciales. El análisis
+facial continúa cerrado hasta revisar los permisos y preparar el lote supervisado.
+
 ## 21/10/2026. Documentos listos para recoger firmas del lote
 
 Versión 1 del documento privado guardada tras revisión y aprobación del titular.

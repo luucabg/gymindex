@@ -2,6 +2,13 @@
 
 ## Square en iPhone, 22/10/2026
 
+Ensayo automatizado independiente comprobado: pago, tarjeta distinta y baja en
+Square Sandbox, un contrato, una suscripción, factura y pago. La baja se ejecutó
+automáticamente a las 20:42 UTC tras corregir con migración 88 la colisión con
+una revisión horaria ya completada. Período pagado hasta el 22/11 conservado.
+98 unitarias, 101 DB, lint, tipos, build y publicación de c6bd064 aprobados.
+WebKit posterior aprobado; iPhone físico y firmas auténticas siguen pendientes.
+
 Guía y enlace personal enviados al correo autorizado del titular. Nueva cuota
 ficticia de 12 EUR mensuales, separada de la comprobación automatizada y todavía
 sin pagar. Abrirla en Safari; no entrar en la cuenta Square ni usar tarjeta real.

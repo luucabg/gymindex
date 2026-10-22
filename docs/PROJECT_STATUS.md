@@ -44,7 +44,9 @@ Evidencia privada en .local/payment-staging/iphone-* y documentos del piloto.
 Único cambio funcional: cola de bajas Square. Migración 88 aplicada con copia de
 la función anterior y permisos; comparación transaccional de las 73 tablas de
 cada base sin cambios de datos. Configuración de pagos y biometría intacta.
-La publicación del código y sus puertas se registra en la entrega vigente.
+Publicado c6bd064 en ambos dominios, con CI 39851757559 y puertas del mismo
+commit aprobadas. Alias y estado Ready contrastados en el navegador; controles
+HTTP y WebKit posteriores aprobados. Detalles y limitaciones en la entrega vigente.
 
 ## 21/10/2026. Documento del piloto privado preparado para firmas
 

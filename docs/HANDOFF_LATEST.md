@@ -2,6 +2,19 @@
 
 ## 22/10/2026. Preparación de Square para iPhone y firmas del piloto
 
+Cierre de publicación: c6bd06426d836b1d2097827166216aa9a077e8cf en main,
+CI 39851757559 aprobada y ambos despliegues Vercel Ready. Se comprobaron desde
+el navegador el commit, las puertas aprobadas y los alias gymindex.app y
+staging.gymindex.app. La credencial local de consulta Vercel devolvió 403;
+se usaron la sesión vigente del navegador y los estados de GitHub, sin crear
+credenciales ni ampliar acceso. Evidencia en .local/square-iphone-release.
+
+Tras la publicación: cuota sin consumir y baja confirmada revisadas en WebKit;
+ES/EN/PT de producción responden 200, sin desbordamiento ni errores de página,
+documentos anónimos 401/404 y origen ajeno 403. Último estado alojado a las
+21:03 UTC: cuota manual sin factura, pago, suscripción o baja; cero firmas del
+piloto; cuota automática no renueva, conciliación cerrada y justificante delivered.
+
 Se conserva la interfaz publicada. Única corrección funcional: cola de bajas
 Square, migración 88 y regresión. Sin cambios de claves, permisos o activaciones.
 Dos cuotas ficticias
