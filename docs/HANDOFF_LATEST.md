@@ -1,5 +1,66 @@
 # Entrega y reanudación
 
+## 22/10/2026. Preparación de Square para iPhone y firmas del piloto
+
+Se conserva la interfaz publicada. Única corrección funcional: cola de bajas
+Square, migración 88 y regresión. Sin cambios de claves, permisos o activaciones.
+Dos cuotas ficticias
+creadas con el propietario normal y RLS en la sede sintética ES ya conectada a
+Square Sandbox. Una se reserva al teléfono del titular y sigue sin efectos de pago.
+La otra prueba SDK, verificación bancaria, correo, cambio de tarjeta y baja.
+
+Verificaciones ejecutadas:
+
+- node .local/payment-staging/prepare-iphone.mjs: dos cuotas nuevas mediante RPC del propietario y consulta por la API pública del pagador; los secretos permanecen ignorados.
+- node .local/payment-staging/iphone-browser.mjs pay: SDK y 3DS Sandbox completados, cobertura persistida; la aserción final de cero errores de página falló. No repetir el cargo en esta cuota pagada.
+- node --experimental-strip-types .local/payment-staging/check-iphone.mjs --baseline y --after-card: identidad de aplicación y vendedor comprobadas contra Square; asociación de cliente, suscripción, factura, pedido y pago inequívoca. Una factura PAID, un pago COMPLETED, un período y una suscripción; cambio real de tarjeta Sandbox sin duplicarlos.
+- iphone-browser.mjs change: código obtenido del mensaje real en Gmail, actualización terminada. Se registró TypeError en api.squareupsandbox.com/tds-ds-acs-sim/acs/challenge. El guion también falló por buscar con coincidencia exacta una etiqueta que envuelve las opciones del selector. No se atribuye ese fallo al guardado de la baja.
+- iphone-browser.mjs cancel: código nuevo del correo real y comunicación de baja desde la UI; aprobado, cero errores de página y desbordamiento. No se repite el cambio de tarjeta.
+- iphone-browser.mjs preview y preview --webkit: cuota del titular sin consumir, tres autorizaciones y enlace retirado de la URL; 390 por 844, sin desbordamiento ni errores de página. No es Safari físico ni prueba de Apple Pay.
+- node --experimental-strip-types --test tests/payment-staging.test.ts tests/payment-staging-runtime.test.ts tests/square-contract.test.ts tests/square-journey.test.ts tests/square-event-scope.test.ts tests/mail.test.ts: 20 aprobadas. Después npm test, 98 aprobadas; npm run test:db, 101 aprobadas. Tipos generados sin cambios, typecheck, lint y build con pagos desactivados aprobados. Los transportes simulados se distinguen de las operaciones externas.
+- square-cancellation-queue.test.ts falla antes de la migración 88 y pasa después, junto con OAuth, ledger y turnos del worker. Prueba intención posterior a revisión horaria, reintento, fecha efectiva anterior y permisos.
+- check-iphone.mjs --after-card --cancelled: factura PAID, pago COMPLETED, una suscripción, cuota y pago; acción CANCEL y fecha 22/11 en Square, renovación detenida y cobertura conservada. La espera previa de seis minutos falló por el defecto; tras la migración el cron lo completó a las 20:42 UTC, sin invocarlo manualmente.
+- iphone-browser.mjs confirmed --webkit: baja y cobertura devueltas por la API real, renovación false, nuevo pago rechazado; pantalla móvil sin desbordamiento ni errores de página.
+- node .local/payment-staging/iphone-hosted-status.mjs: dos guías y justificante entregados, un intento de correo de baja; cuota manual intacta y cero firmas. El conector Gmail limitó consultas posteriores; la entrega se contrasta con eventos firmados.
+- verify-prepared.mjs: versión aprobada conservada, nueve participantes, cero permisos, fotos y referencias. Lector real abierto, cuatro páginas y botón inicialmente bloqueado comprobados sin firmar.
+- readiness-current.mjs: ejecutores faciales activos y con latidos recientes, cero sedes, cupos, referencias y trabajos pendientes. Sin llamadas AWS.
+
+Los primeros fallos del auxiliar fueron de suposición del guion: payer_offer es
+solo de servicio y se verificó por la API, estado inicial unconfirmed, carga y
+etiquetas españolas del SDK. Se mantienen esos controles; no se amplían permisos.
+La baja llegó después de una conciliación de la misma hora; el identificador
+horario ya completado impedía crear el trabajo. La migración 88 utiliza la fecha
+de recepción y la fecha efectiva como intención durable distinta de la revisión
+periódica. Repite la misma intención sin duplicarla y conserva cursor y lote.
+También falló una aserción auxiliar que restaba un día a canceled_date basándose
+en una prueba antigua. Se contrastó la documentación oficial: CancelSubscription
+programa CANCEL al fin del ciclo. Esta cuota devuelve 22/11 y se exige esa fecha
+exacta, charged_through_date y la acción; no se acepta una ventana aproximada.
+
+Migración 88 aplicada en staging y base principal: copia de la función exacta y
+su ACL, comprobación de owner, security definer, search_path y permisos, y huellas
+de las 73 tablas públicas idénticas dentro de la transacción. Docker no arrancó
+para pg_dump; no se presenta una copia completa como realizada. La copia usada
+es de la única función reemplazada, suficiente para restaurar este cambio sin DML.
+El inspector heredado esperaba cero solicitudes remotas; había tres fixtures
+previas en staging. La transacción conserva sus huellas, y la verificación
+posterior confirma versión 88 y permisos intactos. No se borra ninguna solicitud.
+
+Correos del titular: guía Square a su dirección principal; guía de las nueve
+firmas a la dirección con la que administra el piloto. Enlaces con capacidad,
+códigos y datos personales solo en archivos ignorados o esos correos. Pestaña
+entregada: primera ficha, sección Permiso de reconocimiento facial. Antes de
+firmar, completar nombre y apellidos en Datos personales y guardar; no hace
+falta llenar el DNI completo opcional. Cada adulto introduce los cuatro últimos
+caracteres, incluida letra, y firma él. El titular comprueba identidad presente.
+
+Pendientes humanos: iPhone real, firmas y análisis facial posterior autorizado.
+La cuota manual tiene inicio 22/10; si se prueba después, actualizar la fixture
+antes de pagar. El enlace de siete días no amplía la fecha de contratación.
+El cierre futuro afecta al equipo privado y sus datos, no a la cuenta del titular
+ni a otros equipos. Retirar permisos y referencias al cerrar; respetar un mes de
+archivo de justificantes según el documento aprobado. No se ha borrado nada ahora.
+
 ## 21/10/2026. Preparación de documentos del lote privado
 
 Petición: dejar los documentos para que los participantes firmen presencialmente

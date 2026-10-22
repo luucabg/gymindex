@@ -1,5 +1,51 @@
 # Estado vigente de gymindex
 
+## 22/10/2026. Prueba de Square y accesos a las firmas
+
+Preparadas dos cuotas nuevas y ficticias de 12 EUR mensuales en el staging aislado.
+Una queda reservada al iPhone del titular, todavía sin pago, factura, suscripción
+Square ni comunicación de baja. Su enlace personal y las tarjetas oficiales de
+Sandbox se han enviado al correo autorizado. Una segunda cuota permite verificar
+el recorrido sin consumir la prueba manual. No se activan cobros reales.
+
+Comprobado en esta sesión: SDK Sandbox y desafío 3DS, pago COMPLETED, factura
+PAID, un contrato, una suscripción y un período hasta el 22/11/2026. El cambio
+de tarjeta conserva exactamente la suscripción, factura y pago anteriores.
+Código obtenido del mensaje realmente recibido, rechazo antes de verificar al
+pagador y comunicación de baja desde la interfaz móvil comprobados. Las 98
+unitarias, 101 pruebas DB, tipos, lint y compilación pasan. Pantalla inicial
+comprobada en Chromium y WebKit a 390 px, sin errores de página ni desbordamiento.
+
+Se reprodujo un defecto: la clave de conciliación horaria ya completada impedía
+encolar una baja posterior de la misma hora. La migración 88 separa cada intención
+de baja sin duplicar reintentos; una fecha efectiva anterior genera otro trabajo.
+La regresión falla antes de la corrección y pasa después. A las 20:42 UTC el
+ejecutor alojado confirmó la baja en Square sin intervención manual. Renovación
+detenida, acción CANCEL al 22/11 y período pagado conservado. WebKit confirma la
+pantalla final y el rechazo de un nuevo pago, sin errores ni desbordamiento.
+El simulador
+3DS externo emite un TypeError en su propia ruta acs/challenge aunque completa
+la operación. Se conserva ese fallo y no se afirma un recorrido de tarjeta sin
+errores JavaScript. No se modifica la aplicación para ocultarlo.
+
+Las nueve fichas del piloto mantienen su documento aprobado y cero firmas.
+Correo con accesos individuales entregado; primera ficha abierta en la sesión
+del titular. Completar nombre y apellidos, comprobar identidad presente y recoger
+las firmas auténticas con los cuatro últimos caracteres del documento, incluida
+la letra. No se pide DNI completo ni se firma por nadie. Ejecutores faciales
+activos, pero cero sedes, cupos, referencias y trabajos habilitados. Sin llamadas AWS.
+
+Pendientes: Safari físico, firmas reales y posterior lote facial supervisado.
+La cuota manual comienza el 22/10; si se prueba otro día hay que preparar una
+fecha vigente antes del pago, conservando el control de fecha de contratación.
+No borrar ahora la cuenta del titular, que contiene otros equipos. Al cerrar,
+retirar solo los datos del piloto y respetar el mes de archivo del justificante.
+Evidencia privada en .local/payment-staging/iphone-* y documentos del piloto.
+Único cambio funcional: cola de bajas Square. Migración 88 aplicada con copia de
+la función anterior y permisos; comparación transaccional de las 73 tablas de
+cada base sin cambios de datos. Configuración de pagos y biometría intacta.
+La publicación del código y sus puertas se registra en la entrega vigente.
+
 ## 21/10/2026. Documento del piloto privado preparado para firmas
 
 El titular ha revisado y autorizado expresamente el documento limitado al lote

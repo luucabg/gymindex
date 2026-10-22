@@ -1,5 +1,32 @@
 # Aceptación del piloto
 
+## Square en iPhone, 22/10/2026
+
+Guía y enlace personal enviados al correo autorizado del titular. Nueva cuota
+ficticia de 12 EUR mensuales, separada de la comprobación automatizada y todavía
+sin pagar. Abrirla en Safari; no entrar en la cuenta Square ni usar tarjeta real.
+
+1. Abrir el correo «gymindex: prueba Square en iPhone» y tocar el botón de la cuota.
+2. Aceptar las tres autorizaciones y continuar al pago seguro.
+3. Usar Visa de Sandbox 4310 0000 0020 1019, caducidad 12/30, CVV 111 y código postal 46920. Confirmar; el desafío Square usa 123456.
+4. Actualizar estado hasta ver acceso autorizado. No repetir el pago si está pendiente; registrar cualquier demora superior a seis minutos.
+5. Abrir Gestionar mi cuota, enviar el código y volver a la misma pestaña. El código de Gmail es distinto del código fijo del simulador Square.
+6. Actualizar tarjeta con Mastercard de Sandbox 5500 0000 0020 1016 y los demás datos anteriores. Autorizar, guardar y completar el desafío; esperar Tarjeta actualizada.
+7. Elegir No renovar al terminar el período y confirmar comunicación. Esperar Baja recibida y justificante por correo. Comprobar después en Square que no renueva y que conserva el período ya pagado.
+8. Comunicar resultado y errores sin enviar números de tarjeta real, códigos del correo, enlaces personales, documentos o firmas por el chat.
+
+Tarjetas contrastadas con la documentación oficial de Square Sandbox. Prueba
+preparada para el 22/10; si la fecha de inicio ha pasado, actualizar la fixture
+sin saltarse su control antes de pagar. El enlace personal no requiere contraseña.
+La nueva apertura se comprobó en Chromium y WebKit emulados. El recorrido externo
+automatizado es otra cuota, no la comprobación física del titular. Su diagnóstico
+conserva el TypeError del simulador 3DS y los fallos del guion descritos en HANDOFF.
+
+Para las firmas, usar el correo «gymindex: firmas del piloto privado» o la lista
+del equipo privado de staging. Se conserva el guion presencial siguiente. No
+borrar la cuenta del titular al terminar: delimitar los datos de prueba y respetar
+el mes de archivo de justificantes antes de su eliminación definitiva.
+
 ## Firma presencial del lote privado en iPhone, 21/10/2026
 
 Documento versión 1 guardado tras aprobación explícita del titular. Nueve fichas

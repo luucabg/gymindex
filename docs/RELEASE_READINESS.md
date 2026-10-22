@@ -1,5 +1,20 @@
 # Preparación del piloto de gymindex
 
+## Actualización 22/10/2026. Square en iPhone y recogida de firmas
+
+| Recorrido | Implementación | Prueba local | Sandbox externo | Entorno publicado | Validación humana pendiente | Bloqueo, evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Nueva cuota de prueba para iPhone | Flujo de pagador existente, 12 EUR ficticios, separado del ensayo automatizado | 20 casos dirigidos aprobados; apertura móvil Chromium y WebKit sin desbordamiento ni errores | Enlace personal enviado y evento delivered; cero pagos, facturas, suscripciones y bajas en esta cuota | Solo datos ficticios en staging, aplicación 9cfde44 sin cambios | Pagar con tarjeta Sandbox, cambiarla y pedir no renovar en Safari físico | Correo privado y .local/payment-staging/iphone-20261022.local.json; inicio 22/10, actualizar fixture si se prueba más tarde |
+| Comprobación independiente de pago y cambio de tarjeta | Controles y asociación de contrato existentes | Permiso previo rechazado antes de verificar; número de tarjeta ausente de peticiones de la aplicación | SDK y 3DS reales de Sandbox; COMPLETED, PAID, una suscripción, factura y pago; tarjeta nueva sin duplicados; baja sincronizada automáticamente y justificante delivered | Staging; sin cobros reales | Teléfono físico; el simulador 3DS emite un TypeError propio, conservado en evidencia | iphone-before-card.local.json, iphone-current.local.json, capturas y diagnóstico privado; CANCEL al 22/11, período pagado conservado |
+| Baja tras una revisión de la misma hora | Migración 88 separa la intención de baja del trabajo horario completado; reintentos reutilizan su trabajo | Regresión reproducida antes del cambio y aprobada después; suite completa 101 DB y 98 unitarias, lint, tipos y build aprobados | Rechazo del límite de seis minutos antes del arreglo; baja conciliada por el ejecutor a las 20:42 UTC tras migrar, sin llamada manual al cron; pantalla final WebKit aprobada | Migración 88 en ambas bases, 73 tablas y permisos previos intactos; publicación Git pendiente de contrastar | iPhone físico; sin activar Square real | square-cancellation-queue.test.ts; .local/square-iphone-release/migration88 y evidencia de la cuota automática |
+| Acceso a nueve firmas presenciales | Política aprobada conservada; fichas y lector existentes | PDF de cuatro páginas y bloqueo de lectura contrastados en navegador actual; no nuevas firmas sintéticas | Correo con enlaces individuales delivered; cero permisos, archivos y referencias en el piloto | Staging privado, sin nueva migración; producción facial cerrada | Nombre completo, comprobación presencial y firma auténtica de cada adulto | Documentos privados, ready-to-sign-20261022.png y estado alojado; conservar justificantes un mes tras el cierre |
+
+La lectura del correo Square se confirmó también en Gmail. El conector limitó
+consultas posteriores; la entrega de las dos guías y del justificante se acredita
+además mediante los eventos firmados del proveedor. No confundir delivered con
+lectura humana. Los fallos de los primeros selectores del guion se conservaron
+como fallos de prueba; no se cambiaron reglas de negocio ni permisos para aprobar.
+
 ## Actualización 21/10/2026. Firmas del piloto privado
 
 | Recorrido | Implementación | Prueba local | Entorno externo | Publicado | Validación humana pendiente | Evidencia y versión |

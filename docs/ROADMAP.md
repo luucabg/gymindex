@@ -1,5 +1,17 @@
 # Roadmap vigente
 
+## 22/10/2026. Prueba manual de Square y firmas accesibles
+
+Nueva cuota ficticia reservada al iPhone y guía privada entregada. Otra cuota
+verifica pago, cambio de tarjeta y baja en Square Sandbox, sin duplicados;
+justificante entregado y conciliación automática comprobada. Se corrigió la
+colisión de la baja con una revisión horaria completada mediante migración 88.
+Regresión nueva, 98 unitarias y 101 DB, tipos, lint y build aprobados; apertura
+y resultado móvil Chromium/WebKit revisados. Guía de
+los nueve permisos entregada, sin firmas ni análisis nuevos. Pendientes Safari
+físico, firmas auténticas y lote facial supervisado. Migración compatible en
+ambas bases, sin habilitación de cobros reales. Evidencia en RELEASE_READINESS.
+
 ## 21/10/2026. Documentos listos para recoger firmas del lote
 
 Versión 1 del documento privado guardada tras revisión y aprobación del titular.
