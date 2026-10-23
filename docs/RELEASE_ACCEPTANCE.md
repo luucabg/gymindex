@@ -1,14 +1,30 @@
 # Aceptación del piloto
 
-## 24/10/2026. Aceptación de matrícula inicial
+## 24/10/2026. Mensualidad y matrícula inicial
 
-- Crear tarifa de 75 EUR con matrícula única de 30 EUR. Primer importe 105 EUR y siguientes 75 EUR.
-- Asignar a alumno anterior con exención explícita: 75 EUR desde el primer mes. La decisión queda registrada.
-- Repetir solicitud y asignar dos alumnos al mismo pagador: una suscripción y pago por contrato, sin mezclar alumnos.
-- Una matrícula pendiente o pagada impide otra; cancelar conserva deuda y períodos pagados.
-- Alta el 31 de enero: primer fin de período 28 de febrero, siguiente 31 de marzo. Madrid y Dublín.
-- tests/db/initial-enrolment.test.ts, tests/square-evidence.test.ts, tests/square-journey.test.ts y tests/integration/initial-enrolment.spec.ts. Transporte simulado distinguido de API Square Sandbox real.
-- Pendiente de cierre: publicación alojada, conciliación y Safari físico.
+Aceptación ejecutada sobre b5bce56, migración 202610240089:
+- Nueva tarifa 75 EUR al mes y matrícula 30 EUR: primer recibo 105 EUR; siguientes períodos 75 EUR.
+- Alumno anterior o matrícula pagada fuera de gymindex: primer recibo 75 EUR y excepción registrada. Cuotas existentes intactas.
+- Un mismo pagador con dos alumnos: una suscripción y pago por contrato, sin mezclar identidades. Reintentos sin duplicados.
+- Una matrícula pendiente o pagada impide otra. Baja conserva la deuda y el período pagado. Cuatro bajas registradas por cron y acción CANCEL confirmada en Square Sandbox. La igualdad de fecha de baja externa con fin pagado falla: 23/11 frente a 24/11; se mantiene abierta antes de activar cobro real.
+- Alta el 31 de enero: fin de período 28 de febrero y siguiente 31 de marzo. Madrid y Dublín. No ciclos fijos de 30 días.
+- Tarifa, asignación y pagador móvil: Chrome y WebKit; ES/EN/PT, 320/390 px según recorrido. Producción pública, mismo commit que staging y puertas propias aprobadas.
+
+Pruebas: initial-enrolment.test.ts, square-evidence.test.ts,
+square-journey.test.ts y initial-enrolment.spec.ts. CI 40034326572: 100 unitarias,
+103 DB, tipos, lint y compilación. Simulaciones locales separadas de cuatro pagos
+ficticios externos de Square. Dos recorridos SDK/3DS completaron la contratación,
+pero fallaron la expectativa de cero errores por el TypeError del simulador de
+Square, conservado en .local/enrolment/diagnostic-errors.local.json. Las lecturas
+anticipadas de baja pendiente y el fallo inicial de compatibilidad se documentan
+en HANDOFF_LATEST. No se ha esperado la renovación del mes siguiente.
+
+Guion breve de revisión humana, todavía pendiente, con datos ficticios en staging:
+1. En Cuotas y cobros, Tarifas, Añadir tarifa: elegir mensual desde el alta, poner 75 EUR y matrícula inicial 30 EUR. Comprobar primer pago 105 EUR y después 75 EUR.
+2. En la ficha, Cuota y acceso, Asignar una cuota: escoger nueva alta y revisar inicio, renovación y total antes de guardar.
+3. Repetir con otro alumno y elegir Sin matrícula por alta anterior. Debe mostrar 75 EUR desde el primer pago.
+4. Abrir el enlace del pagador en iPhone, leer el desglose y las condiciones. Usar exclusivamente la tarjeta Sandbox del guion privado, nunca una tarjeta real.
+5. Tras confirmarse el pago, pedir baja. Debe detener la renovación conservando el acceso hasta finalizar el período pagado. No volver a cobrar matrícula al reasignar una ficha que ya la tiene registrada.
 
 ## Guion vigente para iPhone, 23/10/2026
 

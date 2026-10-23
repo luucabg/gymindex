@@ -1,11 +1,19 @@
 # Roadmap vigente
 
-## 24/10/2026. Mensualidad y matrícula
+## 24/10/2026. Mensualidad y matrícula publicada
 
-Implementada matrícula opcional inicial y exención expresa de alumnos anteriores,
-sin migrar cuotas existentes. Pruebas locales y API Square Sandbox 105/75 aprobadas.
-En curso: conciliación alojada, publicación verificada y revisión final móvil.
-Los cobros deportivos reales siguen desactivados.
+b5bce56 y migración 89 publicados en gymindex.app y staging. Tarifa mensual desde
+el alta con matrícula opcional única, exención expresa y desglose para profesor
+y pagador. Cuotas actuales preservadas. CI completa y controles de cada despliegue
+aprobados. Cuatro pagos ficticios Square y sus bajas conciliados automáticamente;
+la cuota manual incluyó la matrícula. La fecha de baja externa difiere un día
+del fin pagado, con cobertura íntegra conservada. Es pendiente de contraste del
+proveedor antes de habilitar cobros deportivos reales. UI móvil comprobada en Chrome y WebKit.
+
+Pendientes: Safari físico, aceptación del entrenador y observación de renovación
+futura, cuya configuración y cálculo sí están probados. Error del simulador
+3DS de Square documentado; no se activa cobro deportivo real ni cambia el piloto
+facial. RELEASE_READINESS conserva la matriz de alcance y límites.
 
 ## 23/10/2026. Validación física de los pilotos
 

@@ -1,10 +1,12 @@
 # Preparación del piloto de gymindex
 
-## 24/10/2026. Matrícula mensual, publicación en curso
+## 24/10/2026. Mensualidad desde el alta y matrícula única
 
-| Alcance | Implementación | Local | Sandbox externo | Publicado | Humano pendiente | Evidencia y bloqueo |
+| Alcance | Implementación | Prueba local | Sandbox externo | Entorno publicado | Humano pendiente | Evidencia, versión y límites |
 | --- | --- | --- | --- | --- | --- | --- |
-| Mensualidad con matrícula y exención | Tarifa opcional, elección registrada, cobro inicial y renovación diferenciados | 100 unitarias; compatibilidad corregida y dirigida aprobada; Chrome/WebKit ES/EN/PT | Square PAID/COMPLETED 105 y 75; una suscripción por alumno y fases reales | Migración solo staging, código aún pendiente | Safari físico y validación comercial del entrenador | .local/enrolment; no activación live; falta conciliación alojada y publicación |
+| Tarifa y asignación con matrícula | Importe opcional, decisión expresa, exención registrada y primer recibo desglosado | 100 unitarias, 103 DB, tipos, lint y build; Chrome y WebKit móvil ES/EN/PT, conservación de cuotas anteriores | 105 EUR con matrícula y 75 EUR exento; mismo pagador y alumnos separados; fases reales de una sola suscripción | b5bce56, migración 89 y controles propios aprobados en ambos entornos | Safari físico y comprensión del entrenador | .local/enrolment; no se modifican cuotas existentes ni se activa Square real |
+| Cobro inicial y baja | Matrícula una vez, reintentos sin duplicado, baja conserva cobertura y deuda | Períodos de fin de mes Madrid/Dublín, aislamiento y duplicados | Cuatro contratos, una factura y pago por contrato; ejecutor concilia el pago y la baja, cobertura hasta 24/11. Square devuelve baja 23/11; diferencia pendiente | Staging Sandbox. Producción contiene el código con cobro deportivo desactivado | Renovación futura no esperada; Safari físico y contraste de fecha de baja Square pendientes | square-inspected-cancellation.local.json; dos contratos vía API y dos por SDK/3DS. El simulador 3DS emite TypeError propio, ensayo de cero errores fallido y documentado |
+| Publicación compatible | Copia acotada de tablas y funciones; comparación de 11 tablas | CI 40034326572 sobre b5bce56 y controles de cada despliegue | UI privada en staging; ningún alumno real utilizado | gymindex.app y staging Ready; acceso público móvil ES/EN/PT y protección de rutas principal comprobados | Sesión administrativa en producción no probada | production-smoke.json; no es ensayo completo de restauración ni validación global del piloto |
 
 ## Actualización 23/10/2026. Ensayo físico listo para el titular
 

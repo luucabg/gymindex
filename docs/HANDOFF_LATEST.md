@@ -2,43 +2,91 @@
 
 ## 24/10/2026. Mensualidad desde el alta y matrícula inicial
 
-Implementación nueva con matrícula opcional en la tarifa mensual. El profesor
-elige expresamente nueva alta, exención por alta anterior o matrícula pagada
-fuera de gymindex. La exención se conserva por ficha de alumno; no se deduce
-parentesco ni antigüedad por correo o fecha de importación. Los contratos
-existentes conservan sus importes, fechas y condiciones. Una matrícula pendiente
-también impide crear otra. La baja no borra deuda ni cobertura pagada.
+Cambio b5bce56. Una tarifa mensual puede incluir matrícula única opcional. Al
+asignarla, el profesor elige nueva alta, exención por alta anterior o matrícula
+pagada fuera de gymindex. La decisión queda en el contrato; no se deduce por
+correo ni fecha de importación. Una matrícula pendiente también impide otra.
+Para 75 EUR al mes y 30 EUR de matrícula: primer pago 105 EUR; siguientes 75 EUR.
+El alumno anterior exento paga 75 EUR desde el inicio. Los importes son ejemplos
+de staging, no tarifas impuestas a las academias. Las cuotas actuales no cambian.
 
-Un solo contrato y una suscripción Square: primera fase 105 EUR durante un mes,
-fase siguiente 75 EUR al mes, para el ejemplo 75 más 30. Las fechas siguen el día
-de alta y ajustan fin de mes; no son ciclos fijos de 30 días. La matrícula queda
-desglosada en el primer recibo y no se añade en las renovaciones.
+La mensualidad sigue el día de alta, con ajuste al último día si el mes carece
+de esa fecha. No son ciclos fijos de 30 días. Square utiliza una sola suscripción:
+primera fase mensual con matrícula y siguientes fases sin ella. La baja conserva
+la deuda y el período pagado. Stripe SaaS y las integraciones anteriores se mantienen.
 
-Evidencia previa a publicación: 100 pruebas unitarias; 102 de 103 pruebas de
-base aprobadas inicialmente. La restante detectó la columna nueva en la copia
-de compatibilidad: se exige valor cero y se siguen comparando todos los datos
-anteriores. Repetición dirigida de compatibilidad, matrícula y tipos de plan,
-aprobada. Chrome y WebKit móvil: alta de tarifa, elección obligatoria, guardado,
-exención, cuotas anteriores intactas, fin de mes, ES/EN/PT y sin desbordamiento.
-Dos fallos iniciales de selectores y expectativa de texto del test se corrigieron
-contra el estado real, sin modificar requisitos.
+Comprobado:
 
-Staging: migración 202610240089, copia privada de tablas afectadas y funciones,
-comparación transaccional de 11 tablas sin cambios previos. API Square Sandbox
-real confirma PAID y COMPLETED por 105 y 75 EUR, una suscripción por alumno,
-y fases 105 una vez y 75 recurrente. Ambas fichas comparten pagador ficticio.
-Se utilizó el token oficial Sandbox; no es una prueba nueva de tarjeta física.
-La aplicación alojada anterior aún no concilia los 105 EUR: pendiente publicar
-el código verificado primero en staging y comprobar ejecución automática.
+- CI 40034326572 del commit b5bce56: 100 pruebas unitarias, 103 de base de datos,
+  tipos, lint y build aprobados. La publicación vuelve a ejecutar sus controles
+  en su propio checkout. El primer ensayo DB obtuvo 102/103: se actualizó la
+  comparación de compatibilidad para exigir la nueva columna a cero y conservar
+  la comparación de todos los datos anteriores. La repetición completa aprobó.
+- Aplicación local y staging: initial-enrolment.spec.ts, dos pruebas por entorno,
+  Chrome y WebKit móvil. Alta de tarifa, elección obligatoria, guardado, exención,
+  cuotas anteriores intactas, ES/EN/PT y fin de mes. Dos errores iniciales del
+  guion se corrigieron contra la interfaz real. No se relajaron reglas.
+- Pagador alojado: Chrome y WebKit a 320 y 390 px, importes y cobertura correctos,
+  sin desbordamiento ni errores de página. Capturas reales revisadas.
+- Square Sandbox externo: dos alumnos con el mismo pagador ficticio; primer pago
+  105 y 75 EUR, facturas PAID y pagos COMPLETED, una suscripción y pago por alumno.
+  Fases externas 105 una vez y 75 recurrente; exento 75 recurrente. Estas dos
+  pruebas usaron el token oficial Sandbox mediante API, no una tarjeta física.
+- Otras dos cuotas ficticias de 105 EUR se contrataron mediante el SDK alojado y
+  desafío 3DS. Square y la base confirman un único pago, recibo y cobertura por
+  contrato. Ambos guiones fallaron su comprobación de cero errores por un
+  TypeError en /tds-ds-acs-sim/acs/challenge de Square Sandbox: setAttribute sobre
+  null. No se oculta ni se presenta el ensayo como libre de errores. Ya se había
+  observado este error del simulador el 22/10. No se modificó el SDK externo.
+- El ejecutor alojado concilió las cuatro cuotas sin llamada manual. Los fallos
+  de conciliación mientras staging aún servía la versión anterior se recuperaron
+  después de publicar b5bce56. La cuota manual generó 105 EUR con matrícula 30 EUR
+  a los 430 segundos. Es una medición de este caso, no un límite garantizado.
+- Migración 202610240089 en staging y principal: copia privada de las 11 tablas
+  afectadas y funciones, comparación transaccional sin cambios en filas previas,
+  funciones sin acceso anónimo. Es copia acotada, no ensayo de restauración total.
 
-Pendiente de esta entrega: controles del commit, conciliación alojada, baja de
-las fixtures, publicación principal y comprobación posterior. No se activa
-Square real, no se modifican cuotas actuales ni se migra al vendedor de Felipe.
-La renovación futura de 75 EUR se verifica por fases externas y pruebas locales;
-no se afirma haber esperado al siguiente mes ni probado Safari físico.
+Publicado el commit b5bce56 en gymindex.app y staging.gymindex.app. Despliegues
+Ready: producción dpl_7vW7eYXWiYGZqrWGYJSac4RCP8ih y staging
+dpl_A3eKquhvvYje1psnamgK8yXAz2U2. Ambos ejecutaron y aprobaron los controles del
+mismo checkout. En producción se comprobó el acceso público móvil ES/EN/PT con
+Chrome y WebKit, redirección anónima al login y rechazo de origen ajeno en payer.
+El recorrido privado alojado se verificó en staging, no con una sesión de producción.
+La navegación rápida de WebKit emitió access control checks sin esperar al
+controlador de sw.js. Se conserva el guion fallido. Con espera
+explícita de formulario habilitado y service worker controlador, los seis
+recorridos públicos pasan sin filtrar errores. No acredita Safari físico ni
+resuelve por sí sola la incidencia nativa histórica del motor.
 
-Evidencias privadas: .local/enrolment, enrolment-unit.log,
-enrolment-db-full.log y enrolment-build.log. Los datos y claves quedan fuera de Git.
+Las definiciones de nueve funciones coinciden entre staging y principal. La
+comparación estricta de permisos detectó service_role adicional en cuatro
+funciones de staging; esa diferencia de permisos ya existía en create_enrolment
+antes de esta migración. No se amplían permisos en producción. Las funciones
+expuestas a usuarios siguen comprobando identidad y organización.
+
+Las cuatro bajas ficticias se sincronizaron automáticamente con Square. Acción
+CANCEL al 23/11/2026 verificada en su API, renovación detenida, un recibo y
+pago por contrato y cobertura pagada conservada. Las lecturas previas al ciclo
+programado aún mostraban baja pendiente; no se borraron esos fallos ni se invocó
+el cron manualmente. La cuota manual también queda sin renovación.
+
+Hallazgo pendiente antes de cobro deportivo real: Square devuelve canceled_date
+23/11 y charged_through_date 24/11. La prueba de igualdad entre la fecha de baja
+externa y el fin pagado falla y se conserva. Las cuatro cuotas muestran esa
+diferencia, tanto con matrícula como sin ella. La factura usa UTC y la suscripción
+Europe/Madrid, pero no se da por demostrada la causa horaria. Gymindex conserva
+la cobertura acordada hasta el 24/11 y no genera otro pago. La [documentación oficial](https://developer.squareup.com/docs/subscriptions-api/pause-resume-cancel-subscriptions) confirma CancelSubscription al final del ciclo, pero no aclara esta
+diferencia. No se modificaron fechas ni importes del proveedor para ocultarla.
+
+Límites: no se habilita Square real, no se migran contratos existentes, no se
+cobran importes reales ni se modifica el piloto facial. La renovación futura de
+75 EUR se comprueba con fases externas y pruebas de períodos; no se ha esperado
+al mes siguiente. Pendientes Safari físico y validación comercial del entrenador.
+
+Evidencias privadas en .local/enrolment. Comandos: test-hosted.mjs,
+payer-browser.mjs after, check-square.mjs, check-browser-square.mjs,
+check-diagnostic-square.mjs, check-hosted.mjs, check-browser-hosted.mjs,
+worker-state.mjs y migrate.mjs. Las claves y las fichas ficticias quedan fuera de Git.
 
 ## 23/10/2026. Continuación del iPhone y pilotos de staging
 

@@ -1,17 +1,33 @@
 # Auditoría UX/UI de gymindex
 
-## 24/10/2026. Asignación de mensualidad y matrícula
+## 24/10/2026. Mensualidad y matrícula: cobertura verificada
 
-Impeccable, ajuste del formulario existente sin rediseño. Tarifa con matrícula
-opcional y desglose antes de guardar; asignación con elección obligatoria de
-matrícula o exención, fecha de inicio y primera renovación. El pagador recibe
-primer importe y mensualidades posteriores. No se cambia el plan de alumnos actuales.
-Chrome y WebKit 390 px, ES/EN/PT: guardado y persistencia, estado inicial sin elegir,
-31 de enero con renovación 28 de febrero, sin desbordamiento. Capturas reales
-price-iphone-webkit.png y contract-charge-iphone-webkit.png revisadas.
-Detector Impeccable sin hallazgos en los tres componentes revisados. Sidecar de
-diseño previo desactualizado; se sigue DESIGN.md, sin regeneración ajena al alcance.
-Pendiente: revisar el pagador en la versión alojada y Safari físico.
+Se conserva el diálogo de tarifa y el formulario de asignación. Matrícula opcional
+con precio visible, selección obligatoria de nueva alta o exención y resumen de
+primer pago, mensualidad posterior y renovación. El pagador recibe el mismo desglose.
+La excepción se explica sin alterar deudas anteriores. No se requiere crear dos
+tarifas para diferenciar a los alumnos antiguos.
+
+Impeccable: revisión dirigida, sin rediseño ni nueva dependencia. Detector sin
+hallazgos en tres componentes. Se mantuvo DESIGN.md frente al sidecar previo
+inconsistente. La revisión de captura detectó el checkbox separado de su texto;
+se corrigió solo esa etiqueta con alineación, área táctil y adaptación a pantalla.
+
+Comprobaciones: tests/integration/initial-enrolment.spec.ts, 2/2 en aplicación local
+y 2/2 en staging alojado, Chrome y WebKit móvil. Elección obligatoria, guardado,
+exención, fin de mes, datos anteriores, ES/EN/PT y ausencia de desbordamiento.
+Pagador contratado en Chrome/WebKit a 320 y 390 px, sin errores de página.
+Capturas revisadas: price-iphone-webkit-hosted.png,
+contract-charge-iphone-webkit-hosted.png y payer-after-new-webkit-320.png, en
+.local/enrolment. Publicado b5bce56; login principal ES/EN/PT comprobado en ambos
+motores. No se abrió una sesión administrativa en producción.
+
+Límite: el SDK de tarjeta completa el pago Sandbox, pero el simulador externo de
+3DS emite TypeError en setAttribute. Ambos guiones conservan ese fallo; no se
+presentan como libres de errores. Square y el ejecutor alojado verifican el pago.
+Safari físico, incluida su tipografía, sigue pendiente. La fecha de baja externa de Square
+23/11 no coincide con el fin pagado 24/11; la interfaz conserva este último.
+La discrepancia de proveedor queda abierta en RELEASE_READINESS.
 
 ## 23/10/2026. Uso cotidiano del entrenador
 
