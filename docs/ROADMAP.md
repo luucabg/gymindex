@@ -5,7 +5,9 @@
 Implementada la jerarquía de tareas en Resumen, avisos compactos, ajustes por tema,
 enlaces directos fiables y cambio de sede que conserva el módulo. Sin nuevas
 funciones comerciales. Pruebas de interfaz y permisos ejecutadas con datos ficticios,
-además de 98 unitarias y 101 DB. Publicación pendiente de las puertas del commit.
+además de 98 unitarias y 101 DB. Publicado d43cc8c en producción y staging con CI
+aprobada. Recorrido móvil alojado en Chrome y WebKit comprobado; accesos públicos
+ES/EN/PT de producción correctos. Sin migraciones.
 Siguiente comprobación humana: localizar foto, lista, alumno y cuenta desde Safari.
 No sustituye las firmas pendientes ni autoriza activar reconocimiento o Square real.
 

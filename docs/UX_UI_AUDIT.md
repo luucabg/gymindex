@@ -50,7 +50,9 @@ Pruebas y límites:
 
 98 unitarias y 101 DB aprobadas; tipos, lint de fuentes y compilación aprobados.
 Lint inicial incluyó por error el directorio generado .next-admin-ux; se repitió
-excluyendo exclusivamente ese artefacto local. No se desactivaron reglas de código.
+excluyendo exclusivamente ese artefacto local. Después se archivó el directorio
+generado y npm run lint completo pasó sin exclusiones. No se desactivaron reglas
+de código.
 El detector Impeccable se ejecutó una vez y devolvió 216 avisos orientativos de
 escalas literales en los CSS existentes, sin hallazgos bloqueantes. Se conserva
 la escala visual del panel y no se cambian archivos ajenos por estos avisos.
@@ -69,7 +71,7 @@ No se ha filtrado ni silenciado ningún error en el producto o en la aserción.
 
 Ejecución en .local/admin-ux: journeys-built.log, verified-journeys.log,
 export-check.log, roles.log, final-journeys.log, unit-final.log, db.log,
-lint-final.log, types-final.log y build-final.log. Los registros de las primeras
+lint-final.log, lint-clean.log, types-final.log y build-final.log. Los registros de las primeras
 iteraciones contienen fallos; consultar el resultado posterior del caso corregido.
 Chrome y WebKit utilizan Auth y base de staging con identidades nuevas ficticias.
 Docker no responde; no se afirma Supabase local. Para repetir en el entorno local
@@ -83,8 +85,21 @@ before-mobile, settings-before-mobile, overview-final-desktop,
 overview-final-mobile, settings-final-mobile y account-final-mobile. Sin
 solapamientos observados en esas pantallas. Menú y controles táctiles conservan
 su espacio; no se alteran precios, condiciones ni proveedores.
-Publicación pendiente de puertas y comprobación posterior. Safari físico y
-comprensión real del entrenador pendientes.
+Publicación comprobada: d43cc8c en gymindex.app y staging.gymindex.app, CI
+39875718148 aprobada y despliegues Ready. 16 escenarios distintos aprobados en
+las suites dirigidas de interfaz. published-smoke.mjs comprobó después el recorrido
+alojado de staging en Chrome y WebKit a 390 px, sin errores de página, más el acceso
+público de producción en ES/EN/PT. Capturas staging-chrome-overview,
+staging-chrome-settings, staging-webkit-overview y staging-webkit-settings revisadas.
+Safari físico y comprensión real del entrenador pendientes. No se atribuye esta
+verificación privada de staging a una sesión autenticada de producción.
+
+Limitación visual observada al revisar las capturas alojadas: WebKit en Windows
+muestra Manrope variable con pesos más finos que Chrome, incluso en títulos. Es
+compatible con la incidencia abierta del motor de pruebas, no demuestra un fallo
+en Safari de iPhone. Fuente: https://github.com/microsoft/playwright/issues/43004.
+No se cambia la fuente de marca para compensar el simulador; contrastar pesos y
+legibilidad en el teléfono físico. No se atribuye igualdad visual entre motores.
 
 ## 20/10/2026. Firma a distancia y caras pendientes
 

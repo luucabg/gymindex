@@ -6,6 +6,10 @@ Pruebas de datos ficticios en Chrome y WebKit: accesos diarios, selección de se
 avisos reales del fixture, ajustes plegados, borrador de correo conservado,
 enlaces de equipo/cuenta/suscripción/exportación, teclado y permisos de personal.
 La descarga CSV funciona también después de caducar la prueba del fixture.
+Publicado d43cc8c tras CI 39875718148. Comprobación alojada a 390 px en Chrome y
+WebKit: foto, lista, apertura y cierre del alta, cambio de sede, cuenta y equipo,
+sin errores de página ni desbordamiento. Producción: acceso público ES/EN/PT con
+respuesta 200. Las pruebas de interfaz no realizan cobros ni envían fotos.
 
 Guion breve para el entrenador en móvil, sin cobros ni fotos reales:
 

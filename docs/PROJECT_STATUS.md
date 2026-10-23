@@ -20,7 +20,10 @@ local y proveedores desactivados. Propietario, encargado e instructor, ES/EN/PT,
 320 a 1280 px, Chrome y WebKit. Exportación CSV después de caducar la prueba
 comprobada. Detalle y fallos de iteración en UX_UI_AUDIT.
 
-Publicación de esta entrega pendiente de las puertas de su commit. No requiere
+Publicado el commit d43cc8c en gymindex.app y staging.gymindex.app. CI 39875718148
+aprobada para ese mismo commit y ambos despliegues Ready. Comprobación alojada:
+recorrido móvil en Chrome y WebKit de staging, sin errores de página; acceso público
+en ES/EN/PT en producción con respuesta 200 y sin desbordamiento. No requiere
 migración. Sin cambios de precio, condiciones, permisos o activación de proveedores.
 Safari físico y comprensión por un entrenador siguen siendo validaciones humanas.
 Los pendientes del piloto facial y Square de la entrega anterior se conservan.

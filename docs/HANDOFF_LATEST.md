@@ -16,12 +16,21 @@ explícito comprobando su project-ref. Se utilizó solo para datos ficticios nue
 no se otorgaron privilegios nuevos a service_role.
 
 Evidencias privadas en .local/admin-ux. Comandos ejecutados: npm test (98), npm run
-test:db (101), npx tsc --noEmit, npm run lint -- --ignore-pattern '.next-admin-ux/**',
+test:db (101), npx tsc --noEmit y npm run lint,
 node .local/admin-ux/serve.mjs build y node .local/admin-ux/test.mjs con los filtros
 registrados en UX_UI_AUDIT. Capturas antes y después revisadas. Sin migración.
 No incluir .local, credenciales ni cambios automáticos next-env/tsconfig en Git.
 
-Pendiente de esta entrega: registrar commit, CI y despliegues tras publicar.
+Publicado d43cc8c51aa1562155589942c4273aeef6217ee5. CI aprobada:
+https://github.com/luucabg/gymindex/actions/runs/39875718148.
+Producción Ready: https://vercel.com/lucabenidze10-6756s-projects/gymindex/DmsVgtYxTM7UFH6pS5jyGCGLqsQ1.
+Staging Ready: https://vercel.com/lucabenidze10-6756s-projects/gymindex-staging/GpnRKznb4QaCXnqXkwmBzHxvnN4u.
+node .local/admin-ux/published-smoke.mjs aprobado: dos navegadores móviles en staging
+y tres accesos públicos de producción. Resultados en published-smoke.json; capturas
+staging-chrome y staging-webkit de resumen y ajustes revisadas. 16 escenarios
+distintos de interfaz aprobados durante la iteración; no se repitió toda la suite
+privada ni los recorridos externos de pagos. La compilación local se archivó en
+.local/admin-ux/build-verification y el lint final sin exclusiones pasó.
 Conservar firmas y cuota manual del piloto; no se han consumido en esta revisión.
 
 ## 22/10/2026. Preparación de Square para iPhone y firmas del piloto
