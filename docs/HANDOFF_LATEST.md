@@ -1,5 +1,29 @@
 # Entrega y reanudación
 
+## 23/10/2026. Simplificación del panel administrativo
+
+Cambios en overview-page, student-billing, academy-pages, settings-sections,
+academy-link, academy-switcher, app-navigation, app-shell y class-photos-page.
+Se mantiene el diseño de marca y los controles existentes. No nuevas dependencias.
+La prueba nueva es tests/integration/admin-clarity.spec.ts. Las pruebas existentes
+usan ahora Menú y los anclajes de Ajustes; las aserciones funcionales se conservan.
+playwright.private.config.ts incluye la regresión de ajustes en WebKit.
+
+Entorno: app compilada en 127.0.0.1:3101, Auth/base staging qvwxeownfajlfqtkrdtr,
+proveedores de pagos, correo y biometría desactivados en esa app. Docker no responde;
+no se afirma ejecución de Supabase local. El soporte de fixtures admite un workdir
+explícito comprobando su project-ref. Se utilizó solo para datos ficticios nuevos;
+no se otorgaron privilegios nuevos a service_role.
+
+Evidencias privadas en .local/admin-ux. Comandos ejecutados: npm test (98), npm run
+test:db (101), npx tsc --noEmit, npm run lint -- --ignore-pattern '.next-admin-ux/**',
+node .local/admin-ux/serve.mjs build y node .local/admin-ux/test.mjs con los filtros
+registrados en UX_UI_AUDIT. Capturas antes y después revisadas. Sin migración.
+No incluir .local, credenciales ni cambios automáticos next-env/tsconfig en Git.
+
+Pendiente de esta entrega: registrar commit, CI y despliegues tras publicar.
+Conservar firmas y cuota manual del piloto; no se han consumido en esta revisión.
+
 ## 22/10/2026. Preparación de Square para iPhone y firmas del piloto
 
 Cierre de publicación: c6bd06426d836b1d2097827166216aa9a077e8cf en main,

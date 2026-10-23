@@ -5,7 +5,7 @@ import {academy,client,login} from './fixtures';
 test('Changing login email requires both mailboxes and retains the same team and password',async({page,request})=>{
  if(process.env.NEXT_PUBLIC_SUPABASE_URL!=='http://127.0.0.1:54321')throw new Error('Email change verification is local only');
  const owner=await academy(),nextEmail=`changed-${randomUUID()}@example.test`;
- await login(page,owner,`${owner.base}/settings`);
+ await login(page,owner,`${owner.base}/settings#account`);
  await page.getByText('Cambiar correo de acceso',{exact:true}).click();
  await page.getByLabel('Nuevo correo de acceso',{exact:true}).fill(nextEmail);
  await page.getByRole('button',{name:'Enviar enlaces de confirmación',exact:true}).click();

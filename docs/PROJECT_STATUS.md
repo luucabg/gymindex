@@ -1,5 +1,30 @@
 # Estado vigente de gymindex
 
+## 23/10/2026. Panel más sencillo para recepción y entrenadores
+
+Resumen centrado en Foto de clase, Pasar lista y Añadir alumno. Próximas clases y
+primeros pasos pendientes aparecen antes de las cifras. Los avisos se resumen con
+su número real y abren el detalle de cobros. Se conservan gráficos e historial.
+Configuración se divide en equipo, suscripción, fotos, cuenta y exportación.
+Las secciones se abren desde sus enlaces y conservan lo escrito al plegarlas.
+Menú móvil explícito; cambiar de sede conserva Fotos, Reconocimiento y Ajustes.
+
+Corregidos dos defectos reproducidos: Pasar lista abría el horario semanal y los
+enlaces internos podían dejar ajustes cerrados. AcademyLink conserva la navegación
+nativa por fragmentos dentro de la misma página; las otras rutas mantienen Next.
+El acceso al equipo funciona también sin permiso para editar el logo.
+
+Comprobaciones: 98 unitarias y 101 DB aprobadas; tipos, lint y build aprobados.
+Navegación real con Auth y base de staging, actores ficticios, aplicación compilada
+local y proveedores desactivados. Propietario, encargado e instructor, ES/EN/PT,
+320 a 1280 px, Chrome y WebKit. Exportación CSV después de caducar la prueba
+comprobada. Detalle y fallos de iteración en UX_UI_AUDIT.
+
+Publicación de esta entrega pendiente de las puertas de su commit. No requiere
+migración. Sin cambios de precio, condiciones, permisos o activación de proveedores.
+Safari físico y comprensión por un entrenador siguen siendo validaciones humanas.
+Los pendientes del piloto facial y Square de la entrega anterior se conservan.
+
 ## 22/10/2026. Prueba de Square y accesos a las firmas
 
 Preparadas dos cuotas nuevas y ficticias de 12 EUR mensuales en el staging aislado.

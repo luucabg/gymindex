@@ -18,8 +18,8 @@ export function academyNavigation(locale:Locale){
    settings:{icon:Settings,label:t.settings},
   },
   groups:[
-   {label:tr(locale,"Academia","Academy","Academia"),keys:["students","classes","photos"]},
-   {label:tr(locale,"Gestión","Management","Gestão"),keys:["payments","inventory","reports"]},
+   {label:tr(locale,"Día a día","Day to day","Dia a dia"),keys:["students","classes","photos"]},
+   {label:tr(locale,"Administración","Administration","Administração"),keys:["payments","inventory","reports"]},
    {label:tr(locale,"Equipo","Team","Equipa"),keys:["team","settings"]},
   ] as const,
  };

@@ -18,7 +18,7 @@ test('modules lead to real pages, preserve detail selection and stay consistent 
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await login(page,actor);
  const nav=await navigation(page);
- await expect(nav.getByRole('heading')).toHaveText(['Academia','Gestión','Equipo','Personal']);
+ await expect(nav.getByRole('heading')).toHaveText(['Día a día','Administración','Equipo','Personal']);
  await expect(nav.getByRole('link')).toHaveText(['Resumen','Alumnos','Clases y asistencias','Fotos de clase','Cuotas y cobros','Material y ventas','Informes','Sedes y personal','Configuración','Mi progreso como alumno']);
  for(const [label,path] of [['Alumnos','students'],['Clases y asistencias','classes'],['Fotos de clase','photos'],['Cuotas y cobros','payments'],['Material y ventas','inventory'],['Informes','reports'],['Sedes y personal','team'],['Configuración','settings'],['Resumen','']]){
   await (await navigation(page)).getByRole('link',{name:label,exact:true}).click();
@@ -38,14 +38,14 @@ test('modules lead to real pages, preserve detail selection and stay consistent 
   await expect((await navigation(page)).locator('[aria-current="page"]')).toHaveText(label);
  }
  await (await navigation(page)).getByRole('link',{name:'Configuración',exact:true}).click();
- await page.getByRole('link',{name:'Ver estado y revisiones',exact:true}).click();
+ await page.locator('.settings-group>summary').filter({hasText:'Fotos y reconocimiento'}).click();await page.getByRole('link',{name:'Ver estado y revisiones',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Procesamiento facial desactivado'})).toBeVisible();
  await expect((await navigation(page)).locator('[aria-current="location"]')).toHaveText('Configuración');
  await (await navigation(page)).getByRole('link',{name:'Resumen',exact:true}).click();
  await expect(page).toHaveURL(`${baseURL}${actor.base}`);
  for(const [locale,groups,labels] of [
-  ['en',['Academy','Management','Team','Personal'],['Overview','Students','Classes and attendance','Class photos','Fees and payments','Equipment and sales','Reports','Locations and staff','Settings','My progress as a student']],
-  ['pt',['Academia','Gestão','Equipa','Pessoal'],['Resumo','Alunos','Aulas e presenças','Fotografias de aula','Quotas e pagamentos','Material e vendas','Relatórios','Locais e colaboradores','Definições','O meu progresso como aluno']],
+  ['en',['Day to day','Administration','Team','Personal'],['Overview','Students','Classes and attendance','Class photos','Fees and payments','Equipment and sales','Reports','Locations and staff','Settings','My progress as a student']],
+  ['pt',['Dia a dia','Administração','Equipa','Pessoal'],['Resumo','Alunos','Aulas e presenças','Fotografias de aula','Quotas e pagamentos','Material e vendas','Relatórios','Locais e colaboradores','Definições','O meu progresso como aluno']],
  ] as const){
   const language=page.locator('.app-topbar').getByRole('link',{name:locale.toUpperCase(),exact:true});
   await expect(language).toHaveAttribute('href',`/${locale}/app/o/${actor.org.slug}`);
@@ -67,7 +67,7 @@ test('modules lead to real pages, preserve detail selection and stay consistent 
 test('mobile menu traps focus, restores scrolling and remains usable on small screens',async({page,baseURL})=>{
  await page.setViewportSize({width:390,height:844});
  const actor=await academy();await login(page,actor);
- const more=page.getByRole('button',{name:'Más',exact:true}),dialog=page.getByRole('dialog');
+ const more=page.getByRole('button',{name:'Menú',exact:true}),dialog=page.getByRole('dialog');
  await more.click();await expect(more).toHaveAttribute('aria-expanded','true');
  await expect(dialog.getByRole('button',{name:'Cerrar menú'})).toBeFocused();
  // A scrollable native dialog can itself receive focus before its links.
@@ -112,7 +112,7 @@ test('instructor and manager menus match server permissions without empty module
   maintenance(`insert into public.organization_memberships(organization_id,user_id,role) values('${actor.org.id}','${staff.id}','${role}'); insert into public.staff_location_scopes values('${actor.org.id}','${staff.id}','${actor.location}');`);
   await login(page,staff,actor.base);
   const nav=await navigation(page);
-  await expect(nav.getByRole('heading')).toHaveText(role==='instructor'?['Academia','Equipo','Personal']:['Academia','Gestión','Equipo','Personal']);
+  await expect(nav.getByRole('heading')).toHaveText(role==='instructor'?['Día a día','Equipo','Personal']:['Día a día','Administración','Equipo','Personal']);
   await expect(nav.getByRole('link',{name:'Sedes y personal',exact:true})).toHaveCount(0);
   if(role==='instructor')await expect(nav.getByRole('link')).toHaveText(['Resumen','Alumnos','Clases y asistencias','Fotos de clase','Configuración','Mi progreso como alumno']);
   else await expect(nav.getByRole('link',{name:'Cuotas y cobros',exact:true})).toBeVisible();
@@ -124,7 +124,7 @@ test('instructor and manager menus match server permissions without empty module
    await expect(page.locator('.app-shell #app-main table, .app-shell #app-main form')).toHaveCount(0);
    await expect(page.locator('main h1')).toHaveText('404');
   }
-  await page.goto(`${actor.base}/settings`);
+  await page.goto(`${actor.base}/settings#account`);
   await page.locator('.settings-list').getByRole('button',{name:'Cerrar sesión',exact:true}).click();
   await expect(page).toHaveURL(/\/es\/login$/);
  }

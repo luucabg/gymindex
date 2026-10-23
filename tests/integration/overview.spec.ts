@@ -53,7 +53,7 @@ test('overview shows real scoped totals and each action opens the matching recor
 
 test('overview first use is actionable and instructors receive no financial figures',async({page})=>{
  const a=await academy();await login(page,a,a.base);
- await expect(page.locator('.overview-stat-value')).toHaveText(['0','0,00 €','0','0']);await expect(page.getByRole('heading',{name:'Prepara tu academia'})).toBeVisible();
+ await expect(page.locator('.overview-stat-value')).toHaveText(['0','0,00 €','0','0']);await expect(page.getByRole('heading',{name:'Para empezar'})).toBeVisible();
  await page.locator('.overview-empty').getByRole('link',{name:'Configurar horario'}).click();await expect(page).toHaveURL(/classes\?view=week/);
  const teacher=await identity('overview-teacher');maintenance(`insert into public.organization_memberships(organization_id,user_id,role) values('${a.org.id}','${teacher.id}','instructor');insert into public.staff_location_scopes values('${a.org.id}','${teacher.id}','${a.location}');`);
  await page.context().clearCookies();await login(page,teacher,a.base);

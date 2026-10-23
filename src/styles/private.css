@@ -62,6 +62,21 @@
 }
 .billing-attention { padding-block: 20px; border-block: 1px solid var(--line, #e3e5e1); }
 .tuition-settings { scroll-margin-top: 28px; border-top: 1px solid var(--line); padding-top: 32px; }
+.photo-permissions-link { display:inline-flex; align-items:center; min-height:44px; margin:-12px 0 12px; color:var(--blue); font-size:13px; text-decoration:underline; text-underline-offset:4px; }
+.settings-group { border-bottom:1px solid var(--line); }
+.settings-group:first-child { border-top:1px solid var(--line); }
+.settings-group>summary { position:relative; padding:22px 32px 22px 0; cursor:pointer; list-style:none; }
+.settings-group>summary::-webkit-details-marker { display:none; }
+.settings-group>summary::after { content:""; position:absolute; right:6px; top:30px; width:8px; height:8px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); }
+.settings-group[open]>summary::after { transform:rotate(225deg); }
+.settings-group>summary h2 { margin:0 0 6px; font-size:17px; }
+.settings-group>summary span { display:block; font-size:13px; line-height:1.5; color:var(--muted); overflow-wrap:anywhere; }
+.settings-group-content { padding:0 0 24px; scroll-margin-top:24px; }
+.settings-group-content dl { margin:0 0 20px; }
+.settings-group-content .photo-upload { margin-top:24px; }
+.settings-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.settings-group>summary:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+@media(max-width:540px) { .settings-actions { align-items:stretch; flex-direction:column; }.settings-actions .button { width:100%; } }
 .billing-heading-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .tuition-intro { margin: 10px 0; max-width: 65ch; color: var(--muted); }
 .tuition-test-note { font-size: 12px; color: #59636f; margin-bottom: 24px; }

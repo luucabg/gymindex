@@ -34,7 +34,7 @@ export function AccessBadge({locale,status}:{locale:Locale;status?:Access}){
 }
 function displayEnd(exclusive:string,locale:Locale){const date=new Date(`${exclusive}T12:00:00Z`);date.setUTCDate(date.getUTCDate()-1);return new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeZone:'UTC'}).format(date);}
 
-export async function BillingAttention({locale,context,locationId,query={},basePath}:{locale:Locale;context:OrganizationContext;locationId?:string;query?:Record<string,string|undefined>;basePath:string}){
+export async function BillingAttention({locale,context,locationId,query={},basePath,compact=false}:{locale:Locale;context:OrganizationContext;locationId?:string;query?:Record<string,string|undefined>;basePath:string;compact?:boolean}){
  if(context.member.role==='instructor'||!context.locations.length)return null;
  const {db,org,locations}=context,location=locations.find(l=>l.id===locationId);
  const option=(key:string,allowed:string[],fallback:string)=>allowed.includes(query[key]||'')?query[key]!:fallback;
@@ -42,6 +42,10 @@ export async function BillingAttention({locale,context,locationId,query={},baseP
  const health=checked(await db.rpc('billing_worker_health',{p_org:org.id})) as {delayed:boolean;failed:boolean};
  const result=checked(await db.rpc('billing_incident_page',{p_org:org.id,p_location:location?.id,p_kind:kind,p_status:status,p_search:search,p_age:age,p_order:order,p_page:Math.min(1000000,Math.max(1,Number.parseInt(query.incident_page||'1')||1))})) as {total:number;page:number;items:Array<{id:string;student_id:string;student_name:string;location_id:string;kind:string;opened_at:string;acknowledged_at:string|null;resolved_at:string|null;contact_note:string|null}>};
  const rows=result.items,pages=Math.max(1,Math.ceil(result.total/30));
+ if(compact){
+  if(!result.total&&!health.delayed&&!health.failed)return null;
+  return <section className="overview-attention" aria-labelledby="overview-attention-title"><AlertCircle size={22} aria-hidden/><div><h2 id="overview-attention-title">{result.total?tr(locale,`${result.total} ${result.total===1?'aviso pendiente':'avisos pendientes'}`,`${result.total} ${result.total===1?'item needs':'items need'} attention`,`${result.total} ${result.total===1?'aviso pendente':'avisos pendentes'}`):tr(locale,'Revisa el estado de los cobros','Check payment status','Verifique o estado dos pagamentos')}</h2><p>{health.delayed||health.failed?tr(locale,'La revisión automática de cobros necesita atención.','Automatic payment checks need attention.','A revisão automática dos pagamentos precisa de atenção.'):tr(locale,'Consulta el motivo y qué alumno necesita atención.','See the reason and the student who needs attention.','Consulte o motivo e o aluno que precisa de atenção.')}</p></div><Link className="button button-outline" href={`/${locale}/app/o/${org.slug}/payments?view=attention`}>{tr(locale,'Revisar avisos','Review items','Rever avisos')}</Link></section>;
+ }
  const pageHref=(page:number)=>{const params=new URLSearchParams(Object.entries(query).filter((entry):entry is [string,string]=>entry[1]!==undefined));params.set('incident_page',String(page));return `${basePath}?${params}#billing-attention-title`;};
  return <section className="billing-attention app-section" aria-labelledby="billing-attention-title"><div className="section-toolbar"><h2 id="billing-attention-title">{tr(locale,'Requiere atención','Needs attention','Requer atenção')}</h2><span>{result.total} {tr(locale,'resultados','results','resultados')}</span></div>
  <form className="incident-filters" action={`${basePath}#billing-attention-title`} method="get">

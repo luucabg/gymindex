@@ -15,7 +15,7 @@ test('SaaS grace banner, editing, expiry, exports and recovery agree with databa
  await page.reload();await expect(page.locator('.trial-banner')).toContainText('Puedes consultar tus datos');
  await expect(page.getByRole('button',{name:'Añadir alumno',exact:true})).toHaveCount(0);
  const blocked=await a.db.rpc('save_student',{p_org:a.org.id,p_location:a.location,p_id:randomUUID(),p_name:'Alumno bloqueado ficticio',p_discipline:'BJJ',p_grade:'',p_active:true});expect(blocked.error?.message).toContain('trial_expired');
- await page.goto(a.base+'/settings');await expect(page.getByRole('button',{name:'Alumnos en CSV',exact:true})).toBeVisible();
+ await page.goto(a.base+'/settings#data-export');await expect(page.getByRole('button',{name:'Alumnos en CSV',exact:true})).toBeVisible();
  maintenance(`update public.saas_accounts set status='active' where organization_id='${a.org.id}';`);
  await page.goto(a.base+'/students');await expect(page.locator('.trial-banner')).toHaveCount(0);await expect(page.getByRole('button',{name:'Añadir alumno',exact:true}).first()).toBeVisible();
 });

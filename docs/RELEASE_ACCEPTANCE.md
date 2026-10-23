@@ -1,5 +1,24 @@
 # Aceptación del piloto
 
+## Panel administrativo, 23/10/2026
+
+Pruebas de datos ficticios en Chrome y WebKit: accesos diarios, selección de sede,
+avisos reales del fixture, ajustes plegados, borrador de correo conservado,
+enlaces de equipo/cuenta/suscripción/exportación, teclado y permisos de personal.
+La descarga CSV funciona también después de caducar la prueba del fixture.
+
+Guion breve para el entrenador en móvil, sin cobros ni fotos reales:
+
+1. Abrir Resumen y localizar Foto de clase, Pasar lista y Añadir alumno.
+2. Entrar en Pasar lista y comprobar que muestra las clases para registrar asistencia.
+3. Abrir Fotos, cambiar de sede y comprobar que permanece en Fotos.
+4. Abrir un aviso del resumen y localizar al alumno y el motivo.
+5. Abrir Menú, Configuración y Mi cuenta. Plegar y volver a abrir un borrador.
+6. Volver al resumen y localizar sus cifras. Anotar cualquier paso que requiera ayuda.
+
+No se afirma validación de comprensión por una persona con bajo perfil técnico.
+La recogida de firmas y la prueba Square en iPhone siguen siendo tareas separadas.
+
 ## Square en iPhone, 22/10/2026
 
 Ensayo automatizado independiente comprobado: pago, tarjeta distinta y baja en

@@ -60,7 +60,7 @@ test('academy selector closes, scopes actual data and follows navigation, langua
 });
 
 test('team branding persists independently of each location, optimized without public access',async({page,browser},info)=>{
- const a=await fixture();await login(page,a,`${a.base}/settings`);
+ const a=await fixture();await login(page,a,`${a.base}/settings#team-logo`);
  const editor=page.getByRole('region',{name:'Logo del equipo',exact:true});
  const upload=async(color:string)=>{
   const previous=await page.locator('.team-identity img').count()?await page.locator('.team-identity img').getAttribute('src'):null;
@@ -85,7 +85,7 @@ test('team branding persists independently of each location, optimized without p
  await expect(page.locator('.academy-switcher').getByRole('link',{name:'Academia Cork',exact:true}).locator('img')).toHaveAttribute('src',locImage);
  await expect(page.locator('.academy-switcher').getByRole('link',{name:'Academia Mislata',exact:true}).locator('svg').first()).toBeVisible();
  await expect(page.locator('.team-identity img')).toHaveAttribute('src',first);
- await page.goto(`${a.base}/settings`);const second=await upload('#a83835');expect(second).not.toBe(first);expect((await page.request.get(first)).status()).toBe(400);
+ await page.goto(`${a.base}/settings#team-logo`);const second=await upload('#a83835');expect(second).not.toBe(first);expect((await page.request.get(first)).status()).toBe(400);
  await expect(page.locator('.team-identity img')).toHaveAttribute('src',second);
  mkdirSync('.local/evidence',{recursive:true});await editor.screenshot({path:`.local/evidence/team-logo-${info.project.name}.png`});
  await editor.getByRole('button',{name:'Quitar foto actual',exact:true}).click();await expect(page.locator('.team-identity img')).toHaveCount(0);await expect(page.locator('.team-identity .team-logo-fallback')).toBeVisible();
@@ -99,7 +99,7 @@ test('scoped staff cannot select another academy or alter team branding',async({
  await login(page,staff,a.base);await page.locator('.academy-switcher summary').click();
  await expect(page.locator('.academy-switcher').getByRole('link',{name:'Academia Mislata',exact:true})).toHaveCount(0);
  await page.goto(`${a.base}/students?location=${a.second}`);await expect(page.locator('h1')).toHaveText('404');await expect(page.getByText('Alumno Mislata',{exact:true})).toHaveCount(0);
- await page.goto(`${a.base}/settings`);await expect(page.getByRole('region',{name:'Logo del equipo',exact:true})).toHaveCount(0);
+ await page.goto(`${a.base}/settings#team-logo`);await expect(page.getByRole('region',{name:'Logo del equipo',exact:true})).toHaveCount(0);
  const response=await page.request.post('/api/files/reserve',{headers:{origin:'http://127.0.0.1:3001'},data:{organization_id:a.org.id,purpose:'team_logo',size:1000}});expect(response.ok()).toBe(false);
 });
 

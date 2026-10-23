@@ -1,5 +1,91 @@
 # Auditoría UX/UI de gymindex
 
+## 23/10/2026. Uso cotidiano del entrenador
+
+Refinamiento del panel existente, sin rediseño general. Impeccable en modo Operate.
+Revisión y ejecución por un único agente según la instrucción del titular.
+
+| Pantalla | Rol y tarea | Estados comprobados | Cobertura |
+| --- | --- | --- | --- |
+| Resumen | Propietario e instructor: foto, lista, alumno, aviso | Academia vacía, con clase, con incidencias y solo consulta | Navegador, enlaces y datos reales del fixture |
+| Configuración | Propietario: equipo, cuenta, plan y exportación | Plegado, abierto, borrador, enlaces directos, retorno, caducidad | Chrome y WebKit; CSV descargado y leído |
+| Menú y selector | Propietario, encargado e instructor | Foco, Escape, toque exterior, módulos prohibidos, varias sedes | ES/EN/PT y anchos 320, 390, 720 y 1280 |
+| Fotos y clases | Entrar desde tarea y cambiar de sede | Lista de clases, sin foto, horario y navegación de detalle | Navegador, sin subir fotos ni activar reconocimiento |
+| Alta de equipo | Propietario | Dos sedes, reanudación, cambio de nombre y retorno al panel | Suite onboarding, Chrome y WebKit |
+| Alumnos, cuotas, material e informes | Entrar y regresar | Ruta, título, selección y desbordamiento | Navegación; no repetir aquí todos sus procesos comerciales |
+
+Hallazgos confirmados y correcciones:
+
+- Pasar lista abría Horario semanal. Ahora abre la vista de sesiones.
+- Cambiar de sede en Fotos regresaba al resumen. Se conserva el módulo, también
+  en Reconocimiento y Configuración; se descartan detalles de otra sede.
+- Los enlaces a ajustes cerrados no abrían el contenido. Se abre el grupo y se
+  conserva la navegación nativa por anclas en AcademyLink. Funciona al repetir
+  el mismo enlace y al entrar desde otra pantalla. El equipo tiene destino propio
+  aunque el rol no pueda editar su logo.
+- Se mantiene el aviso compacto con el total real. El detalle y sus acciones
+  siguen en Cuotas y cobros; los enlaces antiguos de incidencias aún funcionan.
+
+Hipótesis de usabilidad, todavía sin ensayo con entrenador: priorizar foto y lista,
+mostrar únicamente los primeros pasos incompletos, separar ajustes por tema y
+llamar Menú al menú móvil reducirá búsquedas y lectura. La posición anterior de
+las gráficas y la longitud de Ajustes se comprobaron visualmente. No se atribuye
+una mejora porcentual ni una medida de velocidad no realizada.
+
+Referencias consultadas:
+
+- Arc: búsqueda autenticada dashboard/sidebar/actions y bloque command-palette.
+  Se descarta instalarlo por añadir una búsqueda oculta para tareas que necesitan
+  botones visibles. Referencia: https://uiarc.dev/components/blocks/command-palette.
+- 21st CLI: dos búsquedas gratuitas, admin dashboard quick actions mobile navigation
+  y dashboard sidebar. Ambas fallan con catalog search failed y UV_HANDLE_CLOSING.
+  Catálogo público consultado en https://21st.dev/community/components; no se
+  afirma consulta autenticada correcta ni adopción de código. Sin compras.
+- https://www.nngroup.com/articles/progressive-disclosure/ como referencia de
+  agrupación progresiva, sin convertir una recomendación en prueba con usuarios.
+- Next Link onNavigate y useLinkStatus contrastados mediante Context7. Se conservan
+  precarga y espera existentes; navegación nativa solo para anclas de la página.
+
+Pruebas y límites:
+
+98 unitarias y 101 DB aprobadas; tipos, lint de fuentes y compilación aprobados.
+Lint inicial incluyó por error el directorio generado .next-admin-ux; se repitió
+excluyendo exclusivamente ese artefacto local. No se desactivaron reglas de código.
+El detector Impeccable se ejecutó una vez y devolvió 216 avisos orientativos de
+escalas literales en los CSS existentes, sin hallazgos bloqueantes. Se conserva
+la escala visual del panel y no se cambian archivos ajenos por estos avisos.
+
+Primera regresión: anclas de Ajustes fallaron en Chrome y WebKit. Corregidas y
+repetidas. El primer fixture asumía una incidencia, pero el alta ya generaba otra;
+la aserción ahora contrasta el total con la RPC. El fixture caducado no podía
+escribir saas_accounts mediante service_role; usa el mantenimiento de pruebas
+con proyecto explícito, sin conceder permisos nuevos. Descarga CSV aprobada.
+
+WebKit emitió un error de acceso al endpoint de desarrollo y otro durante una
+navegación completa del guion que interrumpía solicitudes RSC. Se conservan los
+registros. El recorrido diario se verifica sobre la compilación, pulsando los
+accesos reales de la aplicación, y mantiene la aserción de cero errores de página.
+No se ha filtrado ni silenciado ningún error en el producto o en la aserción.
+
+Ejecución en .local/admin-ux: journeys-built.log, verified-journeys.log,
+export-check.log, roles.log, final-journeys.log, unit-final.log, db.log,
+lint-final.log, types-final.log y build-final.log. Los registros de las primeras
+iteraciones contienen fallos; consultar el resultado posterior del caso corregido.
+Chrome y WebKit utilizan Auth y base de staging con identidades nuevas ficticias.
+Docker no responde; no se afirma Supabase local. Para repetir en el entorno local
+completo: npm run test:private -- tests/integration/admin-clarity.spec.ts
+ tests/integration/navigation.spec.ts tests/integration/onboarding.spec.ts.
+El ejecutor alojado de pruebas necesita SUPABASE_TEST_WORKDIR y project-ref
+coincidentes; sus secretos nunca entran en Git.
+
+Capturas antes/después inspeccionadas en .local/admin-ux: before-desktop,
+before-mobile, settings-before-mobile, overview-final-desktop,
+overview-final-mobile, settings-final-mobile y account-final-mobile. Sin
+solapamientos observados en esas pantallas. Menú y controles táctiles conservan
+su espacio; no se alteran precios, condiciones ni proveedores.
+Publicación pendiente de puertas y comprobación posterior. Safari físico y
+comprensión real del entrenador pendientes.
+
 ## 20/10/2026. Firma a distancia y caras pendientes
 
 Se mantiene la ficha y el lector existentes. Nueva alternativa Enviar documento

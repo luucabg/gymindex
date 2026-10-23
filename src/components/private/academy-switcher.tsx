@@ -29,7 +29,7 @@ export function AcademySwitcher({locale,base,locations,teams,teamId}:{locale:Loc
  const general=tr(locale,'Vista general','All locations','Vista geral');
  // Switching views leaves detail/filter state behind instead of showing a pupil from another location.
  const section=path.slice(base.length).split('/')[1];
- const destination=base+(['students','classes','payments','inventory','reports'].includes(section)?'/'+section:'');
+ const destination=base+(['students','classes','photos','payments','inventory','reports','recognition','settings'].includes(section)?'/'+section:'');
  const locationHref=(location?:Choice)=>destination+(location?'?location='+location.id:'?location=');
  const option=(location?:Choice)=><Link key={location?.id||'all'} href={locationHref(location)} preserveLocation={false} onNavigate={event=>navigate(event,locationHref(location),location?.name||general)} aria-current={selected?.id===location?.id?'true':undefined}>
   {location?<LocationPhoto decorative id={location.profile_photo_id} name={location.name}/>:<span className="view-all-icon"><Layers size={20} aria-hidden/></span>}<span>{location?.name||general}{!location&&<small>{tr(locale,'Todas tus sedes','Every location','Todos os seus locais')}</small>}</span>{selected?.id===location?.id&&<Check size={16} aria-hidden/>}

@@ -97,6 +97,15 @@
 .overview-stat a:focus-visible { outline:none; }
 .overview-money-note { font-size:12px; color:var(--muted); line-height:1.6; margin:12px 0 28px; }
 .overview-columns { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(240px,1fr); gap:24px; margin-top:28px; }
+.overview-daily { margin:0 0 32px; }
+.overview-summary-title { margin:36px 0 18px; font-size:21px; }
+.overview-heading-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.academy-overview>.app-page-heading { flex-wrap:wrap; }
+.overview-attention { display:flex; align-items:center; gap:16px; padding:20px; margin:24px 0; border:1px solid #e8d5b0; border-radius:12px; background:#fffcf5; }
+.overview-attention>svg { color:#875116; flex:none; }
+.overview-attention>div { flex:1; min-width:0; }
+.overview-attention h2 { font-size:16px; margin:0 0 5px; }
+.overview-attention p { font-size:13px; line-height:1.6; color:var(--muted); margin:0; }
 .overview-columns>section { min-width:0; background:white; border:1px solid var(--line); border-radius:12px; padding:24px; }
 .overview-columns .section-toolbar { margin-bottom:12px; }
 .overview-columns .section-toolbar>a { display:inline-flex; align-items:center; gap:4px; min-height:44px; white-space:nowrap; }
@@ -133,7 +142,11 @@
 @media(max-width:540px) {
  .academy-overview .app-page-heading { gap:20px; }
  .overview-heading-actions { width:100%; }
- .overview-heading-actions .button { flex:1; padding-inline:10px; min-height:46px; font-size:12px; }
+ .overview-heading-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+ .overview-heading-actions .button { padding-inline:10px; min-height:48px; font-size:13px; white-space:normal; text-align:center; }
+ .overview-heading-actions .button-blue { grid-column:1/-1; }
+ .overview-attention { display:grid; grid-template-columns:auto minmax(0,1fr); padding:18px; }
+ .overview-attention .button { grid-column:1/-1; }
  .app-stats.overview-stats { gap:10px; }
  .overview-stats>.overview-stat { padding:16px 14px 10px; }
  .overview-stat dt { font-size:12px; gap:8px; min-height:50px; }

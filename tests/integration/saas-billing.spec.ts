@@ -40,7 +40,7 @@ test('Expired trial: owner downloads CSV and the full export on mobile, interrup
  const owner=await academy();const student=crypto.randomUUID();
  expect((await owner.db.rpc('save_student',{p_org:owner.org.id,p_location:owner.location,p_id:student,p_name:'Alumno de exportación',p_discipline:'BJJ',p_grade:'Blanco',p_active:true})).error).toBeNull();
  maintenance(`update public.saas_accounts set trial_ends_at=now()-interval '1 day' where organization_id='${owner.org.id}';insert into public.trial_retention(organization_id,trial_ends_at,delete_after) values('${owner.org.id}',now()-interval '1 day',now()+interval '13 days');`);
- await page.setViewportSize({width:390,height:844});await login(page,owner,owner.base+'/settings');
+ await page.setViewportSize({width:390,height:844});await login(page,owner,owner.base+'/settings#data-export');
  await expect(page.getByText(/Después de la prueba tienes 14 días/).first()).toBeVisible();
  const csvPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Alumnos en CSV',exact:true}).click();const csv=await csvPromise;
  const csvPath=await csv.path();const {readFile}=await import('node:fs/promises');expect(await readFile(csvPath!,'utf8')).toContain('Alumno de exportación');

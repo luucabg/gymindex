@@ -1,5 +1,16 @@
 # Preparación del piloto de gymindex
 
+## Actualización 23/10/2026. Claridad del panel
+
+| Recorrido y alcance | Implementación | Prueba local | Sandbox externo | Entorno publicado | Validación humana pendiente | Evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Inicio, foto, lista y avisos | Acciones primero; clases antes de informes; aviso abre detalle real | App compilada, Chrome y WebKit, Auth/base staging ficticia; contador contrastado con RPC y sede conservada | No se realizan operaciones Square o Stripe | Pendiente de puertas de esta entrega | Comprensión por entrenador en iPhone | admin-clarity.spec.ts; .local/admin-ux |
+| Ajustes, cuenta y exportación | Apartados nativos; anclas abren su contenido sin borrar borradores | Apertura, reapertura, teclado, retorno de Checkout sin cobro y descarga CSV con prueba caducada aprobados | Ninguna contratación nueva | Pendiente de publicación | Safari físico | settings-sections, academy-link; export-check.log |
+| Menú y roles | Día a día, Administración, Equipo; Menú móvil explícito | ES/EN/PT, foco, cierre, 320/390/720/1280 px; propietario, instructor y encargado; denegación de módulos verificada | Auth y RLS de staging reales, identidades ficticias | Pendiente de publicación | Tareas reales sin asistencia del desarrollador | navigation.spec.ts; roles.log |
+
+Versión de trabajo: entrega de claridad del panel del 23/10/2026. Base inicial
+92ed878. Esta sección no acredita cobros, biometría ni Safari físico. No migración.
+
 ## Actualización 22/10/2026. Square en iPhone y recogida de firmas
 
 | Recorrido | Implementación | Prueba local | Sandbox externo | Entorno publicado | Validación humana pendiente | Bloqueo, evidencia y versión |

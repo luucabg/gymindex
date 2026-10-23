@@ -48,9 +48,9 @@ test('real identity, resumable onboarding, student, class, payments, panels and 
   const response=await page.goto(`${base}${section?`/${section}`:''}`);expect(response?.status()).toBe(200);
   await expect(page.locator('main h1')).toBeVisible();
   await expect(page.locator('main')).not.toContainText(/Entorno de desarrollo|Development environment|Ambiente de desenvolvimento/);
-  if(section==='settings')await expect(page.getByText('La contratación online aún no está disponible.',{exact:false})).toBeVisible();
+  if(section==='settings'){await page.locator('.settings-group>summary').filter({hasText:'Suscripción a gymindex'}).click();await expect(page.getByText('La contratación online aún no está disponible.',{exact:false})).toBeVisible();}
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
-  if(await page.locator('.mobile-app-nav').isVisible())await page.getByRole('button',{name:'Más',exact:true}).click();
+  if(await page.locator('.mobile-app-nav').isVisible())await page.getByRole('button',{name:'Menú',exact:true}).click();
   const navigation=await page.locator('.mobile-app-nav').isVisible()?page.locator('.app-menu nav'):page.locator('.desktop-app-nav');
   await expect(navigation.locator('[aria-current]')).toBeVisible();
   await expect.poll(()=>navigation.evaluate(nav=>{

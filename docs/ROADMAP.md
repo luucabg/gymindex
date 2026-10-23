@@ -1,5 +1,14 @@
 # Roadmap vigente
 
+## 23/10/2026. Simplificar el uso diario
+
+Implementada la jerarquía de tareas en Resumen, avisos compactos, ajustes por tema,
+enlaces directos fiables y cambio de sede que conserva el módulo. Sin nuevas
+funciones comerciales. Pruebas de interfaz y permisos ejecutadas con datos ficticios,
+además de 98 unitarias y 101 DB. Publicación pendiente de las puertas del commit.
+Siguiente comprobación humana: localizar foto, lista, alumno y cuenta desde Safari.
+No sustituye las firmas pendientes ni autoriza activar reconocimiento o Square real.
+
 ## 22/10/2026. Prueba manual de Square y firmas accesibles
 
 Nueva cuota ficticia reservada al iPhone y guía privada entregada. Otra cuota
