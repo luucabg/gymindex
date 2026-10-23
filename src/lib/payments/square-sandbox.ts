@@ -65,8 +65,11 @@ export class SquareSandbox {
   const result=await this.request('/v2/catalog/object','POST',{idempotency_key:squareIdempotency(operation,'plan'),object:{type:'SUBSCRIPTION_PLAN',id:'#plan',subscription_plan_data:{name,all_items:true}}});
   if(result.catalog_object?.type!=='SUBSCRIPTION_PLAN'||!result.catalog_object.id)throw new Error('square_plan_mismatch');return result.catalog_object.id as string;
  }
- async createVariation(operation:string,plan:string,name:string,amount:number){
-  const result=await this.request('/v2/catalog/object','POST',{idempotency_key:squareIdempotency(operation,'variation'),object:{type:'SUBSCRIPTION_PLAN_VARIATION',id:'#variation',subscription_plan_variation_data:{name,subscription_plan_id:plan,phases:[{cadence:'MONTHLY',ordinal:0,pricing:{type:'STATIC',price_money:{amount,currency:'EUR'}}}]}}});
+ async createVariation(operation:string,plan:string,name:string,amount:number,enrolmentFee=0){
+  const phases=enrolmentFee>0?
+   [{cadence:'MONTHLY',ordinal:0,periods:1,pricing:{type:'STATIC',price_money:{amount:amount+enrolmentFee,currency:'EUR'}}},{cadence:'MONTHLY',ordinal:1,pricing:{type:'STATIC',price_money:{amount,currency:'EUR'}}}]:
+   [{cadence:'MONTHLY',ordinal:0,pricing:{type:'STATIC',price_money:{amount,currency:'EUR'}}}];
+  const result=await this.request('/v2/catalog/object','POST',{idempotency_key:squareIdempotency(operation,'variation'),object:{type:'SUBSCRIPTION_PLAN_VARIATION',id:'#variation',subscription_plan_variation_data:{name,subscription_plan_id:plan,phases}}});
   if(result.catalog_object?.type!=='SUBSCRIPTION_PLAN_VARIATION'||!result.catalog_object.id)throw new Error('square_plan_mismatch');return result.catalog_object.id as string;
  }
  async createSubscription(operation:string,customer:string,card:string,variation:string,start:string,timezone?:string){

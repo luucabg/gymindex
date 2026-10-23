@@ -1,12 +1,14 @@
 import type {SquareSandbox} from './square-sandbox.ts';
 import {squareSandboxMailRecipients} from './staging-policy.mjs';
 export type SquareBindings={customer_id:string|null;card_id:string|null;plan_id:string|null;variation_id:string|null;subscription_id:string|null;order_id:string|null;payment_id:string|null};
-export type SquareCheckoutRequest={operation:string;lease:string;contract:string;entity:string;merchant:string;location:string;name:string;email:string;amount:number;currency:string;plan:string;kind:'month'|'once'|'enrolment';start:string;timezone?:string;flow?:'direct';cancelled?:boolean;bindings:SquareBindings};
+export type SquareCheckoutRequest={operation:string;lease:string;contract:string;entity:string;merchant:string;location:string;name:string;email:string;amount:number;enrolment_fee?:number;currency:string;plan:string;kind:'month'|'once'|'enrolment';start:string;timezone?:string;flow?:'direct';cancelled?:boolean;bindings:SquareBindings};
 type Step='customer'|'card'|'plan'|'variation'|'subscription'|'order'|'payment';
 // The caller persists each result before the next side effect. Replaying a lost response
 // uses the same operation, payload and provider idempotency key, never a contact search.
 export function validateSquareJourney(r:SquareCheckoutRequest,env:NodeJS.ProcessEnv=process.env){
  if((!r.email?.endsWith('@example.test')&&!squareSandboxMailRecipients(env).includes(r.email))||!Number.isSafeInteger(r.amount)||r.amount<100||r.amount>10000000||r.currency!=='EUR')throw new Error('square_synthetic_payer_required');
+ const fee=r.enrolment_fee??0;
+ if(!Number.isSafeInteger(fee)||fee<0||fee>1000000||(fee>0&&r.kind!=='month')||r.amount+fee>10000000)throw new Error('invalid_enrolment_fee');
 }
 export async function completeSquareJourney(square:SquareSandbox,r:SquareCheckoutRequest,source:string,bind:(kind:Step,id:string)=>Promise<void>,guard:()=>Promise<void>=async()=>{}){
  validateSquareJourney(r);
@@ -16,7 +18,7 @@ export async function completeSquareJourney(square:SquareSandbox,r:SquareCheckou
  const card=r.flow==='direct'&&r.kind!=='month'?source:await step('card',()=>square.createCard(r.operation,customer,source));
  if(r.kind==='month'){
   const plan=await step('plan',()=>square.createPlan(r.operation,r.plan));
-  const variation=await step('variation',()=>square.createVariation(r.operation,plan,r.plan,r.amount));
+  const variation=await step('variation',()=>square.createVariation(r.operation,plan,r.plan,r.amount,r.enrolment_fee));
   await step('subscription',()=>square.createSubscription(r.operation,customer,card,variation,r.start,r.timezone));
  }else{
   const order=await step('order',()=>square.createOrder(r.operation,customer,r.plan,r.amount));

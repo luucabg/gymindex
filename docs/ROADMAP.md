@@ -1,5 +1,12 @@
 # Roadmap vigente
 
+## 24/10/2026. Mensualidad y matrícula
+
+Implementada matrícula opcional inicial y exención expresa de alumnos anteriores,
+sin migrar cuotas existentes. Pruebas locales y API Square Sandbox 105/75 aprobadas.
+En curso: conciliación alojada, publicación verificada y revisión final móvil.
+Los cobros deportivos reales siguen desactivados.
+
 ## 23/10/2026. Validación física de los pilotos
 
 Preparación de Square actualizada al 23/10 y comprobada sin consumir la cuota del

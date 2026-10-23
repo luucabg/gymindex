@@ -1,5 +1,15 @@
 # Aceptación del piloto
 
+## 24/10/2026. Aceptación de matrícula inicial
+
+- Crear tarifa de 75 EUR con matrícula única de 30 EUR. Primer importe 105 EUR y siguientes 75 EUR.
+- Asignar a alumno anterior con exención explícita: 75 EUR desde el primer mes. La decisión queda registrada.
+- Repetir solicitud y asignar dos alumnos al mismo pagador: una suscripción y pago por contrato, sin mezclar alumnos.
+- Una matrícula pendiente o pagada impide otra; cancelar conserva deuda y períodos pagados.
+- Alta el 31 de enero: primer fin de período 28 de febrero, siguiente 31 de marzo. Madrid y Dublín.
+- tests/db/initial-enrolment.test.ts, tests/square-evidence.test.ts, tests/square-journey.test.ts y tests/integration/initial-enrolment.spec.ts. Transporte simulado distinguido de API Square Sandbox real.
+- Pendiente de cierre: publicación alojada, conciliación y Safari físico.
+
 ## Guion vigente para iPhone, 23/10/2026
 
 Accesos del equipo privado entregados al titular, sin secretos en este documento.

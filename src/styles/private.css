@@ -249,3 +249,15 @@
 .remote-consent-page .app-section > p { margin-block: .75rem; }
 .remote-consent-page .app-section > .button { margin-block: 1rem; }
 .remote-consent-page .field-hint a { overflow-wrap: anywhere; }
+
+/* One agreement: initial payment and subsequent monthly payments. */
+.membership-summary{padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--blue-soft);font-size:14px;line-height:1.6;margin-block:16px}
+.membership-summary dl{display:grid;gap:8px;margin:0}
+.membership-summary dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.membership-summary dt{color:var(--ink);min-width:0}
+.membership-summary dd{margin:0;flex-shrink:0;font-variant-numeric:tabular-nums}
+.membership-summary dl>div:last-child{padding-top:8px;border-top:1px solid var(--line)}
+.membership-summary p{margin:12px 0 0}
+@media(max-width:420px){.membership-summary{padding:16px}.membership-summary dl>div{gap:12px}.membership-summary dt{max-width:70%}}
+.app-form label.membership-fee-toggle{flex-direction:row;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.membership-fee-toggle input{width:18px;height:18px;flex-shrink:0;accent-color:var(--blue)}

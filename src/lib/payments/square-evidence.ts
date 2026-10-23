@@ -9,10 +9,10 @@ export function nextSquareMonth(anchor:string,date:string){
  const boundary=(n:number)=>{const first=new Date(Date.UTC(year,month-1+n,1)),last=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();first.setUTCDate(Math.min(day,last));return first.toISOString().slice(0,10);};
  if(offset<0||offset>120||boundary(offset)!==date)throw new Error('square_period_unverified');return boundary(offset+1);
 }
-export function squareInvoicePeriod(invoice:SquareInvoice,sub:SquareSubscription,amount:number){
+export function squareInvoicePeriod(invoice:SquareInvoice,sub:SquareSubscription,amount:number,enrolmentFee=0){
  if(invoice.subscription_id!==sub.id||invoice.location_id!==sub.location_id||invoice.primary_recipient?.customer_id!==sub.customer_id)throw new Error('square_invoice_mismatch');
  const requests=invoice.payment_requests;
- if(requests?.length!==1||requests[0].computed_amount_money?.amount!==amount||requests[0].computed_amount_money.currency!=='EUR')throw new Error('square_invoice_amount_mismatch');
+ if(requests?.length!==1||requests[0].computed_amount_money?.currency!=='EUR')throw new Error('square_invoice_amount_mismatch');
  const due=requests[0].due_date;
  if(!due||!/^\d{4}-\d{2}-\d{2}$/.test(due)||(sub.monthly_billing_anchor_date&&sub.monthly_billing_anchor_date!==Number(sub.start_date.slice(-2))))throw new Error('square_period_unverified');
  // The invoice and subscription have independent timezones. Square Sandbox uses
@@ -34,6 +34,7 @@ export function squareInvoicePeriod(invoice:SquareInvoice,sub:SquareSubscription
   if(new Intl.DateTimeFormat('sv-SE',{timeZone:invoice.timezone}).format(new Date(instant))===due)candidates.push(start);
  }
  if(candidates.length!==1)throw new Error('square_period_unverified');
+ if(requests[0].computed_amount_money.amount!==amount+(candidates[0]===sub.start_date?enrolmentFee:0))throw new Error('square_invoice_amount_mismatch');
  return{start:candidates[0],end:nextSquareMonth(sub.start_date,candidates[0]),due};
 }
 export function squarePaymentEvidence(payment:SquarePayment,order:SquareOrder,customer:string){

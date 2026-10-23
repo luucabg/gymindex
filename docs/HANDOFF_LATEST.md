@@ -1,5 +1,45 @@
 # Entrega y reanudación
 
+## 24/10/2026. Mensualidad desde el alta y matrícula inicial
+
+Implementación nueva con matrícula opcional en la tarifa mensual. El profesor
+elige expresamente nueva alta, exención por alta anterior o matrícula pagada
+fuera de gymindex. La exención se conserva por ficha de alumno; no se deduce
+parentesco ni antigüedad por correo o fecha de importación. Los contratos
+existentes conservan sus importes, fechas y condiciones. Una matrícula pendiente
+también impide crear otra. La baja no borra deuda ni cobertura pagada.
+
+Un solo contrato y una suscripción Square: primera fase 105 EUR durante un mes,
+fase siguiente 75 EUR al mes, para el ejemplo 75 más 30. Las fechas siguen el día
+de alta y ajustan fin de mes; no son ciclos fijos de 30 días. La matrícula queda
+desglosada en el primer recibo y no se añade en las renovaciones.
+
+Evidencia previa a publicación: 100 pruebas unitarias; 102 de 103 pruebas de
+base aprobadas inicialmente. La restante detectó la columna nueva en la copia
+de compatibilidad: se exige valor cero y se siguen comparando todos los datos
+anteriores. Repetición dirigida de compatibilidad, matrícula y tipos de plan,
+aprobada. Chrome y WebKit móvil: alta de tarifa, elección obligatoria, guardado,
+exención, cuotas anteriores intactas, fin de mes, ES/EN/PT y sin desbordamiento.
+Dos fallos iniciales de selectores y expectativa de texto del test se corrigieron
+contra el estado real, sin modificar requisitos.
+
+Staging: migración 202610240089, copia privada de tablas afectadas y funciones,
+comparación transaccional de 11 tablas sin cambios previos. API Square Sandbox
+real confirma PAID y COMPLETED por 105 y 75 EUR, una suscripción por alumno,
+y fases 105 una vez y 75 recurrente. Ambas fichas comparten pagador ficticio.
+Se utilizó el token oficial Sandbox; no es una prueba nueva de tarjeta física.
+La aplicación alojada anterior aún no concilia los 105 EUR: pendiente publicar
+el código verificado primero en staging y comprobar ejecución automática.
+
+Pendiente de esta entrega: controles del commit, conciliación alojada, baja de
+las fixtures, publicación principal y comprobación posterior. No se activa
+Square real, no se modifican cuotas actuales ni se migra al vendedor de Felipe.
+La renovación futura de 75 EUR se verifica por fases externas y pruebas locales;
+no se afirma haber esperado al siguiente mes ni probado Safari físico.
+
+Evidencias privadas: .local/enrolment, enrolment-unit.log,
+enrolment-db-full.log y enrolment-build.log. Los datos y claves quedan fuera de Git.
+
 ## 23/10/2026. Continuación del iPhone y pilotos de staging
 
 Solo mantenimiento de datos ficticios y documentación; aplicación d43cc8c.

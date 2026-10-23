@@ -1,5 +1,18 @@
 # Auditoría UX/UI de gymindex
 
+## 24/10/2026. Asignación de mensualidad y matrícula
+
+Impeccable, ajuste del formulario existente sin rediseño. Tarifa con matrícula
+opcional y desglose antes de guardar; asignación con elección obligatoria de
+matrícula o exención, fecha de inicio y primera renovación. El pagador recibe
+primer importe y mensualidades posteriores. No se cambia el plan de alumnos actuales.
+Chrome y WebKit 390 px, ES/EN/PT: guardado y persistencia, estado inicial sin elegir,
+31 de enero con renovación 28 de febrero, sin desbordamiento. Capturas reales
+price-iphone-webkit.png y contract-charge-iphone-webkit.png revisadas.
+Detector Impeccable sin hallazgos en los tres componentes revisados. Sidecar de
+diseño previo desactualizado; se sigue DESIGN.md, sin regeneración ajena al alcance.
+Pendiente: revisar el pagador en la versión alojada y Safari físico.
+
 ## 23/10/2026. Uso cotidiano del entrenador
 
 Refinamiento del panel existente, sin rediseño general. Impeccable en modo Operate.

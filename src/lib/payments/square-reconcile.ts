@@ -67,10 +67,11 @@ export async function reconcileSquareEvent(db:SupabaseClient<Database>,connect:(
   }
  };
  const syncPeriod=async(id:string,period:{start:string|null;end:string|null;due:string},invoice?:SquareInvoice)=>{
+  const amount=c.amount+(period.start===c.starts_on?(c.enrolment_fee??0):0);
   const order:SquareOrder=await api.order(invoice?invoice.order_id:id);
   // Subscription invoice orders can omit customer_id. Their authoritative
   // subscription and invoice recipient were already matched to this contract.
-  if(order.location_id!==b.square_location_id||((!invoice||order.customer_id)&&order.customer_id!==b.customer_id)||order.total_money?.amount!==c.amount||order.total_money.currency!=='EUR'||(order.tenders?.length||0)>50)throw new Error('square_order_mismatch');
+  if(order.location_id!==b.square_location_id||((!invoice||order.customer_id)&&order.customer_id!==b.customer_id)||order.total_money?.amount!==amount||order.total_money.currency!=='EUR'||(order.tenders?.length||0)>50)throw new Error('square_order_mismatch');
   await bind('order',order.id);if(invoice)await bind('invoice',invoice.id);
   const payments:SquarePayment[]=[],receipts:{id:string;amount:number;paid_at:string}[]=[];
   const ids=new Set([...(order.tenders||[]).map(t=>t.payment_id).filter((s):s is string=>Boolean(s)),...(!invoice&&b.payment_id?[b.payment_id]:[])]);
@@ -79,9 +80,9 @@ export async function reconcileSquareEvent(db:SupabaseClient<Database>,connect:(
    if(receipt){await bind('payment',payment.id);receipts.push(receipt);payments.push(payment);}
   }
   const total=receipts.reduce((n,r)=>n+r.amount,0);
-  if(total>c.amount)throw new Error('square_payment_amount_mismatch');
-  const state=total===c.amount?'confirmed':invoice?.status==='PAYMENT_PENDING'?'processing':invoice?.status==='FAILED'?'failed':'open';
-  done(await db.rpc('apply_square_period',{p_event:job.id,p_attempt:job.attempts,p_contract:c.id,p_invoice:id,p_amount:c.amount,p_due:period.due,p_start:period.start,p_end:period.end,p_state:state,p_voided:invoice?.status==='CANCELED',p_payments:receipts}));
+  if(total>amount)throw new Error('square_payment_amount_mismatch');
+  const state=total===amount?'confirmed':invoice?.status==='PAYMENT_PENDING'?'processing':invoice?.status==='FAILED'?'failed':'open';
+  done(await db.rpc('apply_square_period',{p_event:job.id,p_attempt:job.attempts,p_contract:c.id,p_invoice:id,p_amount:amount,p_due:period.due,p_start:period.start,p_end:period.end,p_state:state,p_voided:invoice?.status==='CANCELED',p_payments:receipts}));
   for(const payment of payments)await adjustments(payment);
  };
  let sub:SquareSubscription|undefined;
@@ -99,7 +100,7 @@ export async function reconcileSquareEvent(db:SupabaseClient<Database>,connect:(
   for(const id of ids){
    if(completed.has(id))continue;
    if(Date.now()>deadline-5000){done(await db.rpc('checkpoint_provider_event',{p_id:job.id,p_attempt:job.attempts,p_invoices:[...completed],p_yield:true}));return false;}
-   const invoice:SquareInvoice=await api.invoice(id),period=squareInvoicePeriod(invoice,sub,c.amount);
+   const invoice:SquareInvoice=await api.invoice(id),period=squareInvoicePeriod(invoice,sub,c.amount,c.enrolment_fee);
    await syncPeriod(id,period,invoice);completed.add(id);
    done(await db.rpc('checkpoint_provider_event',{p_id:job.id,p_attempt:job.attempts,p_invoices:[...completed]}));
   }

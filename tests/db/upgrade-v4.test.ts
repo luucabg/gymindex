@@ -22,6 +22,7 @@ test('V3 upgrade preserves existing accounting and supports previous RPC argumen
   await asUser(db,owner);const after=await snapshot();
   for(const row of after.organizations as Record<string,unknown>[])delete row.logo_id;
   for(const row of after.students as Record<string,unknown>[]){assert.equal(row.photo_id,null);delete row.photo_id;}
+  for(const row of after.dues as Record<string,unknown>[]){assert.equal(row.enrolment_fee,0);delete row.enrolment_fee;}
   assert.deepEqual(after,before);
   assert.equal(Number((await db.query<{outstanding:number}>('select * from public.fee_balances($1,50,0)',[org])).rows[0].outstanding),900);
   assert.equal((await db.query('select * from public.payment_history($1,50,0)',[org])).rows.length,1);

@@ -1,5 +1,11 @@
 # Preparación del piloto de gymindex
 
+## 24/10/2026. Matrícula mensual, publicación en curso
+
+| Alcance | Implementación | Local | Sandbox externo | Publicado | Humano pendiente | Evidencia y bloqueo |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mensualidad con matrícula y exención | Tarifa opcional, elección registrada, cobro inicial y renovación diferenciados | 100 unitarias; compatibilidad corregida y dirigida aprobada; Chrome/WebKit ES/EN/PT | Square PAID/COMPLETED 105 y 75; una suscripción por alumno y fases reales | Migración solo staging, código aún pendiente | Safari físico y validación comercial del entrenador | .local/enrolment; no activación live; falta conciliación alojada y publicación |
+
 ## Actualización 23/10/2026. Ensayo físico listo para el titular
 
 | Recorrido | Implementación | Prueba local | Sandbox externo | Publicado | Validación humana pendiente | Evidencia y versión |

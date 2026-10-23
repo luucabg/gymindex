@@ -58,3 +58,13 @@ test('cancelled checkout recovery only reads an exactly bound customer and varia
  assert.deepEqual(saved,['subscription:existing']);assert.ok(h.requests.every(x=>!['/v2/subscriptions','/v2/payments','/v2/cards'].includes(x.path)));
  h.square.subscriptionsForCustomer=async()=>({subscriptions:[]});await assert.rejects(recoverCancelledSquareJourney(h.square,r,async()=>{}),/requires_review/);
 });
+
+test('synthetic transport: enrolment uses one initial phase and one recurring phase, with retry-safe subscription',async()=>{
+ const h=harness(),r={...request('with-enrolment'),amount:7500,enrolment_fee:3000};h.dropNext();
+ await assert.rejects(completeSquareJourney(h.square,r,'cnon:original',async()=>{}),/lost response/);
+ const count=h.resources.size;await completeSquareJourney(h.square,r,'cnon:original',async()=>{});assert.equal(h.resources.size,count);
+ const variation=h.requests.find(x=>x.path==='/v2/catalog/object'&&(x.body.object as {type:string}).type==='SUBSCRIPTION_PLAN_VARIATION')!.body.object as {subscription_plan_variation_data:{phases:unknown[]}};
+ assert.deepEqual(variation.subscription_plan_variation_data.phases,[{cadence:'MONTHLY',ordinal:0,periods:1,pricing:{type:'STATIC',price_money:{amount:10500,currency:'EUR'}}},{cadence:'MONTHLY',ordinal:1,pricing:{type:'STATIC',price_money:{amount:7500,currency:'EUR'}}}]);
+ assert.equal(h.requests.filter(x=>x.path==='/v2/payments').length,0);
+ const invalid={...request('bad-fee','once'),enrolment_fee:3000};await assert.rejects(completeSquareJourney(h.square,invalid,'cnon:original',async()=>{}),/invalid_enrolment_fee/);
+});

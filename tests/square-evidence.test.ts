@@ -19,3 +19,14 @@ test('only matching completed provider payments confer paid evidence',()=>{
  assert.equal(squarePaymentEvidence({...p,status:'COMPLETED'},order,'customer')?.amount,7500);
  assert.throws(()=>squarePaymentEvidence({...p,customer_id:'other-child'},order,'customer'),/mismatch/);
 });
+
+test('enrolment applies only to the initial anchored invoice, including month end in Madrid and Dublin',()=>{
+ for(const timezone of ['Europe/Madrid','Europe/Dublin']){
+  const s={...sub,timezone,start_date:'2026-01-31',monthly_billing_anchor_date:31};
+  const bill=(date:string,amount:number)=>({...invoice,payment_requests:[{due_date:date,computed_amount_money:{amount,currency:'EUR'}}]});
+  assert.deepEqual(squareInvoicePeriod(bill('2026-01-31',10500),s,7500,3000),{start:'2026-01-31',end:'2026-02-28',due:'2026-01-31'});
+  assert.deepEqual(squareInvoicePeriod(bill('2026-02-28',7500),s,7500,3000),{start:'2026-02-28',end:'2026-03-31',due:'2026-02-28'});
+  assert.throws(()=>squareInvoicePeriod(bill('2026-01-31',7500),s,7500,3000),/amount_mismatch/);
+  assert.throws(()=>squareInvoicePeriod(bill('2026-02-28',10500),s,7500,3000),/amount_mismatch/);
+ }
+});
