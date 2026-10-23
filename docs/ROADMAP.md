@@ -1,5 +1,14 @@
 # Roadmap vigente
 
+## 23/10/2026. Validación física de los pilotos
+
+Preparación de Square actualizada al 23/10 y comprobada sin consumir la cuota del
+titular. Guía entregada y ensayo anterior contrastado en la API Sandbox. Preparación
+facial verificada sin análisis: originales intactos, seis recortes en memoria y
+plan mapeado a nueve participantes. 28 controles dirigidos aprobados.
+Pendientes: firma presencial, iPhone físico y lote facial alojado supervisado.
+No hay cambios de aplicación ni autorización para abrir producción facial o Square real.
+
 ## 23/10/2026. Simplificar el uso diario
 
 Implementada la jerarquía de tareas en Resumen, avisos compactos, ajustes por tema,

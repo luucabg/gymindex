@@ -1,5 +1,17 @@
 # Preparación del piloto de gymindex
 
+## Actualización 23/10/2026. Ensayo físico listo para el titular
+
+| Recorrido | Implementación | Prueba local | Sandbox externo | Publicado | Validación humana pendiente | Evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Cuota iPhone actual | Flujo existente; mantenimiento de fixture sin consumo, fecha 23/10 | 28 controles dirigidos aprobados en conjunto; transportes simulados identificados | API del pagador confirma inicio vigente y sin consumo; apertura Chromium y WebKit, cero errores; nueva guía delivered | Staging d43cc8c; sin código nuevo | Pago, cambio de tarjeta y baja en Safari físico | .local/payment-staging/iphone-date-before-20261023.local.json; guía privada del 23/10 y capturas |
+| Ensayo Square anterior | Sin otra contratación | No repetir el cargo de prueba | Lectura nueva: PAID, COMPLETED, una suscripción y pago, tarjeta cambiada, baja conciliada; cobertura hasta 22/11 | Staging, Sandbox | No equivale al teléfono físico | check-iphone.mjs --after-card --cancelled |
+| Firmas y próximo lote facial | Documento aprobado y nueve fichas preservados; plan del lote sin ejecutar | Originales y etiquetas verificados; seis recortes validados en memoria, sin guardar referencias nuevas | Dos ejecutores activos; cero sedes, cupos, referencias y trabajos. Nueve firmas pendientes; lector individual accesible | Staging d43cc8c; producción facial cerrada | Nombres completos, firma presencial y después lote alojado | next-hosted-lot.local.json; verify-prepared.mjs; readiness-current.json |
+
+El lote facial anterior ya se limpió; su comprobador falla al buscar recortes
+retirados y ese fallo se conserva. La preparación nueva no afirma precisión ni
+ejecución integrada. Sin nuevo consumo AWS, migraciones o cambios de aplicación.
+
 ## Actualización 23/10/2026. Claridad del panel
 
 | Recorrido y alcance | Implementación | Prueba local | Sandbox externo | Entorno publicado | Validación humana pendiente | Evidencia y versión |

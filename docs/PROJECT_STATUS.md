@@ -1,5 +1,39 @@
 # Estado vigente de gymindex
 
+## 23/10/2026. Guion físico y preparación actual de los pilotos
+
+Square: la cuota ficticia reservada al iPhone estaba sin consumir y su inicio del
+22/10 había quedado atrás. Mantenimiento exclusivo de esa fixture de staging:
+se comprobó ausencia de aceptación, intentos, recibos, recursos y suscripción
+externa antes de actualizar solo su inicio al 23/10. Copia anterior privada.
+No se cambia el control de fecha de contratación. La API del pagador devuelve
+inicio vigente, 12 EUR, Square y estado unconfirmed con pago permitido. Chromium
+y WebKit alojados comprueban apertura, tres autorizaciones, URL limpia y cero
+errores de página. El titular hará el pago ficticio en su teléfono.
+
+Guía actualizada enviada al mismo destinatario autorizado; evento delivered
+confirmado. Su enlace personal anterior se conserva, fuera de Git y documentación.
+Lectura externa del ensayo automático: factura PAID, pago COMPLETED, una
+suscripción, un período, tarjeta cambiada y baja conciliada; conserva cobertura
+hasta el 22/11. No se vuelve a pagar ni se crean otros recursos Square.
+
+Piloto facial: nueve fichas y documento versión 1 revisado conservados, cero
+firmas, archivos y referencias. La sesión normal del titular abre la lista y
+un lector individual que bloquea la firma antes del final. Dos ejecutores activos
+con latidos recientes; sedes, cupos y colas faciales cerrados. El comprobador del
+lote histórico falló porque sus recortes ya se habían retirado tras la limpieza.
+Se conserva ese resultado: la ejecución anterior figura cleaned y sin errores.
+La preparación siguiente valida huellas de originales y etiquetas, seis recortes
+en memoria y correspondencia con las nueve fichas. Cinco coincidencias, tres
+desconocidos y una ausencia son expectativas del próximo ensayo, no resultados
+nuevos. Cero llamadas AWS; 35 operaciones disponibles en el límite ya autorizado.
+
+28 pruebas dirigidas de controles de pagos, transporte simulado de Square,
+permisos de firma y adaptador facial aprobadas. No equivalen al lote facial alojado
+ni a Safari físico. Sin cambios de aplicación, permisos, migraciones o producción.
+Pendientes: prueba del titular en iPhone y nueve firmas auténticas antes del lote.
+Guion vigente en RELEASE_ACCEPTANCE; archivos y comandos en HANDOFF_LATEST.
+
 ## 23/10/2026. Panel más sencillo para recepción y entrenadores
 
 Resumen centrado en Foto de clase, Pasar lista y Añadir alumno. Próximas clases y

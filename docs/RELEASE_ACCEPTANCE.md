@@ -1,5 +1,38 @@
 # Aceptación del piloto
 
+## Guion vigente para iPhone, 23/10/2026
+
+Accesos del equipo privado entregados al titular, sin secretos en este documento.
+Entrar en Safari con su cuenta de staging, abrir el piloto privado y probar:
+
+1. Resumen: localizar Foto de clase, Pasar lista y Añadir alumno. Abrir y cerrar el alta sin guardar una ficha vacía.
+2. Alumnos: buscar una de las nueve fichas y regresar a la lista. Confirmar lectura y uso con el teclado sin botones ocultos.
+3. Fotos y Configuración: abrir desde el menú móvil; comprobar que el pie no tapa controles y que Mi cuenta abre su apartado. Los análisis siguen cerrados.
+4. Añadir a la pantalla de inicio desde Compartir, abrir el icono y volver a entrar si iOS lo solicita. Comprobar texto y botones; no equivale a la emulación WebKit.
+5. Sin guardar ni firmar, activar modo avión brevemente, comprobar aviso de conexión, restablecer red y confirmar recuperación.
+
+Firma presencial: abrir cada ficha, completar nombre y apellidos antes de generar
+la firma. Cada adulto lee el documento, llega al final, continúa y escribe los
+cuatro últimos caracteres de su documento, incluida la letra cuando corresponda.
+El titular comprueba el original y figura como responsable presente. El participante
+marca su decisión y firma con su dedo; guardar y descargar copia, verificando nombre,
+condiciones, firma y fecha. Repetir para los nueve; no inventar permisos ni firmas.
+
+Square: abrir el botón del correo más reciente gymindex: prueba Square en iPhone,
+enviado el 23/10. Cuota ficticia de 12 EUR, sin tarjeta real ni cuenta administrativa.
+Aceptar las autorizaciones, continuar y usar Visa Sandbox 4310 0000 0020 1019,
+12/30, CVV 111, código postal 46920; desafío Square 123456. Actualizar estado hasta
+acceso autorizado. Si está pendiente, no repetir el pago.
+Después abrir Gestionar mi cuota y solicitar el código que llegará al Gmail.
+Actualizar tarjeta con Mastercard Sandbox 5500 0000 0020 1016 y los mismos datos.
+Comprobar Tarjeta actualizada. Elegir No renovar al terminar el período y confirmar;
+esperar Baja recibida y justificante por correo, conservando el período ya pagado.
+
+Si el inicio ha caducado otro día, detenerse y preparar la fixture vigente sin
+omitir el control. Registrar paso, mensaje y modelo de iPhone; no enviar documentos,
+firmas, códigos del correo ni enlaces personales al informar de un problema.
+Los pasos del 22/10 siguientes quedan como histórico, sustituidos por este guion.
+
 ## Panel administrativo, 23/10/2026
 
 Pruebas de datos ficticios en Chrome y WebKit: accesos diarios, selección de sede,

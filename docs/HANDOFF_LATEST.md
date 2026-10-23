@@ -1,5 +1,33 @@
 # Entrega y reanudación
 
+## 23/10/2026. Continuación del iPhone y pilotos de staging
+
+Solo mantenimiento de datos ficticios y documentación; aplicación d43cc8c.
+Sin migración ni activación de proveedores. La cuenta del titular y otros equipos
+permanecen intactos. No modificar ni repetir el lote facial histórico ya limpiado.
+
+Comandos y resultados nuevos:
+
+- node .local/payment-staging/refresh-iphone-date.mjs: copia anterior y actualización exclusivamente de starts_on de la cuota iPhone no usada, del 22 al 23/10. Bloquea si hay términos aceptados, intentos, cuotas, recursos, avisos o suscripción; requiere alumno ficticio y cuenta square:sandbox. API posterior confirma unconfirmed, can_pay, 1200 e inicio 23/10.
+- node .local/payment-staging/iphone-browser.mjs preview y preview --webkit: apertura alojada a 390 por 844, tres autorizaciones, fragmento retirado, sin desbordamiento ni errores. No se consumió la cuota.
+- node --experimental-strip-types .local/payment-staging/check-iphone.mjs --after-card --cancelled: API Square real de Sandbox; factura PAID, pago COMPLETED, tarjeta distinta de la inicial, un pago y suscripción, baja conciliada y cobertura hasta 22/11.
+- node --experimental-strip-types .local/payment-staging/send-iphone-guide.mjs square: guía del 23/10, destinatario autorizado, deduplicada por fecha y evento delivered confirmado. Mismo enlace personal, fuera de Git y capturas. No volver a enviar por rutina.
+- node .local/facial-pilot-input/documents/verify-prepared.mjs: documento aprobado idéntico, nueve fichas y cero firmas, archivos y referencias.
+- node .local/aws-pilot/hosted/readiness-current.mjs: dos ejecutores activos y recientes; cero sedes, cupos, referencias o trabajos faciales habilitados.
+- node --experimental-strip-types .local/facial-pilot-input/pilot.mjs check: falla por P01.jpg ausente. Ese lote histórico está cleaned, sin errores de limpieza; no se regeneran sus referencias ni se repite el análisis.
+- node --experimental-strip-types .local/facial-pilot-input/check-next-hosted-lot.mjs: originales y etiquetas intactos, seis recortes validados solo en memoria, IDs mapeados a las nueve fichas actuales y presupuesto previo suficiente. next-hosted-lot.local.json deja estado blocked_awaiting_nine_signatures. Cero llamadas externas.
+- node --experimental-strip-types --test tests/payment-staging.test.ts tests/payment-staging-runtime.test.ts tests/square-contract.test.ts tests/square-journey.test.ts tests/rekognition.test.ts tests/consent-signature.test.ts: 28 aprobadas; las pruebas de transportes usan respuestas simuladas, distinguidas de las consultas externas anteriores.
+
+Navegador normal del titular: listado de nueve participantes y lector de una ficha
+abiertos sin escribir datos. Botón Continuar a la firma bloqueado al entrar.
+No se firma por participantes ni se graban documentos nuevos. Mantener la lista
+como acceso del piloto. El titular usa Safari y su cuenta ya confirmada.
+
+Pendiente humano: pago ficticio, cambio de tarjeta y baja desde iPhone, además
+de los nombres completos y firmas presenciales. Después revisar permisos vigentes
+y condiciones del lote alojado antes de habilitar cupo temporal. El script run
+histórico no sustituye ese recorrido de aplicación.
+
 ## 23/10/2026. Simplificación del panel administrativo
 
 Cambios en overview-page, student-billing, academy-pages, settings-sections,
