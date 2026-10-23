@@ -1,5 +1,23 @@
 # Auditoría UX/UI de gymindex
 
+## 24/10/2026. Confirmación de baja y pérdida de conexión
+
+Defecto comprobado: una baja aceptada dejaba visible la siguiente renovación
+si la recarga del estado fallaba. Captura real de staging mostró la transición;
+el ensayo con red interrumpida la reprodujo de forma persistente. Corregida la
+condición compartida del estado de baja, sin rediseño ni cambio de permisos.
+Un rechazo conserva el estado anterior y permite reintentar. Después de una
+aceptación se ocultan renovación y oferta de pago, aunque falle la recarga.
+
+Seis casos Chrome escritorio/móvil y tres WebKit ES/EN/PT aprobados con API
+simulada. Capturas reales de tarjeta y baja de staging a 390 px revisadas, sin
+desbordamiento; API externa confirma cambio sin pago adicional. Impeccable
+conserva la marca; detector mecánico sin hallazgos. No se consultaron nuevos
+componentes Arc/21st: es una corrección de estado, no un rediseño.
+
+No acredita Safari físico ni arregla el error del desafío de Square. Informe
+externo separado en SQUARE_SANDBOX_INCIDENTS.md.
+
 ## 24/10/2026. Mensualidad y matrícula: cobertura verificada
 
 Se conserva el diálogo de tarifa y el formulario de asignación. Matrícula opcional

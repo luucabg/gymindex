@@ -1,5 +1,13 @@
 # Preparación del piloto de gymindex
 
+## 24/10/2026. Incidencias Square
+
+| Recorrido | Implementación | Prueba local | Sandbox externo | Publicado | Humano pendiente | Evidencia y bloqueo |
+| --- | --- | --- | --- | --- | --- | --- |
+| Baja con recarga fallida | Corregida renovación contradictoria y oferta de pago tras aceptación | Seis casos Chrome y tres WebKit ES/EN/PT, respuestas simuladas; fallo previo reproducido | Baja por UI WebKit, tarjeta nueva y un pago | Pendiente publicar corrección; b5bce56 al empezar | iPhone físico | payer-cancellation.spec.ts, sin cambio financiero ni migración |
+| Último día pagado | Se conserva modelo existente | DB Madrid/Dublín, ACTIVE/CANCELED, último minuto y límite exacto; 18 controles dirigidos aprobados | Control UTC/Madrid confirma desfase del proveedor | Cobertura vigente en staging | Aclaración de Square antes de cobro real | SQUARE_SANDBOX_INCIDENTS.md; fecha externa intacta |
+| Verificación de tarjeta | STORE correcto para guardar antes de suscribir | Errores externos sin filtrar | Alta sin desafío y cambio de tarjeta aprobados; desafío sigue emitiendo error propio | Código existente en ambos entornos, Square real desactivado | Simulador de Square y Safari físico | purchaseDetails inexistente en HTML de Square |
+
 ## 24/10/2026. Mensualidad desde el alta y matrícula única
 
 | Alcance | Implementación | Prueba local | Sandbox externo | Entorno publicado | Humano pendiente | Evidencia, versión y límites |

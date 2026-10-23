@@ -1,5 +1,33 @@
 # Estado vigente de gymindex
 
+## 24/10/2026. Incidencias Square y baja con pérdida de conexión
+
+Corregida una incoherencia reproducida en Gymindex: tras aceptar una baja, si
+fallaba la recarga del estado se seguía anunciando la próxima renovación.
+Ahora se retira ese anuncio y la posibilidad de enviar otro pago. Un rechazo
+conserva el estado anterior. Sin cambios financieros, de permisos ni migraciones.
+
+18 controles dirigidos Square/DB aprobados, incluida cobertura hasta el último
+minuto pagado en Madrid y Dublín. Interfaz con respuestas simuladas: seis casos
+Chrome escritorio/móvil y tres WebKit móvil ES/EN/PT. Tipos y lint aprobados.
+El ensayo anterior a la corrección falla y se conserva. Capturas revisadas.
+
+Square Sandbox externo: alta con SDK sin desafío, 105 EUR, factura PAID y pago
+COMPLETED; otra cuota cambió tarjeta y solicitó baja desde WebKit móvil, con
+misma suscripción y un solo pago. En la gestión automatizada se leyó el código
+de una cola para un buzón ficticio, no de una bandeja real. Un código separado
+sí llegó al Gmail autorizado. La cuota iPhone de 12 EUR sigue sin consumir,
+inicio 24/10, guía enviada con tarjetas oficiales sin desafío.
+
+Los dos problemas externos quedan diagnosticados, no corregidos por Square:
+su desafío STORE llama a un elemento HTML inexistente; un control UTC/Madrid
+confirma el desfase de fechas de sus eventos y baja. Gymindex conserva toda
+la cobertura pagada. Informe, comandos y fuentes en SQUARE_SANDBOX_INCIDENTS.md.
+No se activan pagos reales ni se cambia el piloto facial o Aimos.
+
+Pendiente publicar esta corrección con controles del mismo commit. Aplicación
+publicada al inicio: b5bce56. Pendientes Safari físico y aclaración del proveedor.
+
 ## 24/10/2026. Mensualidad desde el alta y matrícula inicial
 
 Cambio b5bce56. Una tarifa mensual puede incluir matrícula única opcional. Al

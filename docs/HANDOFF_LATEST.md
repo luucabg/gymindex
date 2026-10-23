@@ -1,5 +1,31 @@
 # Entrega y reanudación
 
+## 24/10/2026. Incidencias Square y coherencia de la baja
+
+Revisión iniciada en e45b33a, aplicación b5bce56. Corrección acotada en
+payer-page.tsx: tras aceptación de baja, ocultar próxima renovación y oferta de
+pago aunque falle la recarga. Rechazo conserva el estado previo. No cambia RLS,
+contratos, integración ni matrículas. Sin migración.
+
+18 controles dirigidos Square/DB, seis UI Chrome y tres UI WebKit, tipos y lint
+aprobados. UI usa respuestas simuladas; DB simula estados externos. SDK y API
+Sandbox se verificaron por separado: alta 105 EUR, tarjeta nueva, una sola
+suscripción/pago y baja. Código de gestión de buzón ficticio leído de la cola,
+sin afirmar entrega. Código separado recibido en Gmail, valor protegido no
+extraído. Evidencias en .local/square-fixes y SQUARE_SANDBOX_INCIDENTS.md.
+
+Fallos de guiones conservados: extensión inicial de libro mayor mezclaba un
+contrato sustituido con reactivación; se sustituyó por caso aislado y se dejó
+intacta la prueba original. Selector alert ambiguo por anunciador Next, cookie
+de verificación con referencia por pestaña y reintento de código antes del
+minuto. Corregidos los guiones; no se rebajaron controles. El fallo 3DS y la
+comparación literal de fechas externas continúan abiertos con causa acotada.
+
+Cuota iPhone 12 EUR preparada sin consumo al 24/10; guía enviada con tarjetas
+sin desafío. Pendientes publicación del mismo commit, Safari físico y proveedor.
+No activar Square real ni tocar Aimos. Los importes de matrícula los decide la
+academia, con exención explícita para alumnos anteriores o pago previo.
+
 ## 24/10/2026. Mensualidad desde el alta y matrícula inicial
 
 Cambio b5bce56. Una tarifa mensual puede incluir matrícula única opcional. Al

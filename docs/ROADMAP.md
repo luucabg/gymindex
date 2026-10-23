@@ -1,5 +1,13 @@
 # Roadmap vigente
 
+## 24/10/2026. Incidencias Square acotadas
+
+Corregida renovación contradictoria tras aceptar baja y fallar la recarga.
+Prueba de cobertura completa incorporada; revisión externa separa error del
+simulador 3DS y discrepancia horaria del proveedor. No se activan pagos reales.
+Pendientes publicación verificada, iPhone y aclaración de Square. Estado en
+RELEASE_READINESS y SQUARE_SANDBOX_INCIDENTS.
+
 ## 24/10/2026. Mensualidad y matrícula publicada
 
 b5bce56 y migración 89 publicados en gymindex.app y staging. Tarifa mensual desde

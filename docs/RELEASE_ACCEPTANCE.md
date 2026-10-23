@@ -1,5 +1,20 @@
 # Aceptación del piloto
 
+## 24/10/2026. Baja, tarjeta y fecha pagada
+
+- DB: cancelación externa un día antes, cobertura hasta el último minuto,
+  vencimiento en límite exacto Madrid/Dublín, matrícula única y pago idempotente.
+- UI: rechazo conserva estado; aceptación seguida de pérdida de red elimina
+  próxima renovación y oferta de nuevo pago. Seis Chrome y tres WebKit ES/EN/PT
+  aprobados. Son respuestas simuladas, no prueba del proveedor.
+- Sandbox externo: SDK, factura de 105 EUR PAID, pago COMPLETED, cambio de
+  tarjeta y baja WebKit móvil, sin duplicación. Código de gestión ficticio
+  leído de la cola. Llegada a Gmail comprobada por separado, sin extraer el OTP.
+- Guía iPhone enviada: cuota 12 EUR sin consumir, inicio 24/10. Probar pago,
+  código recibido, cambio de tarjeta, baja y justificante. Sin tarjeta real.
+- SQUARE_SANDBOX_INCIDENTS.md conserva dos limitaciones externas abiertas,
+  pruebas fallidas, diagnóstico y fuentes. Sin activación de cobros reales.
+
 ## 24/10/2026. Mensualidad y matrícula inicial
 
 Aceptación ejecutada sobre b5bce56, migración 202610240089:
