@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {randomBytes,randomUUID} from 'node:crypto';
+import {randomBytes,randomUUID,createHash} from 'node:crypto';
 import {assertRecoveryTarget,sealRecoverySnapshot,openRecoverySnapshot} from '../scripts/restore-rehearsal-full.mjs';
-import {assertHostedRecoveryTarget,validateHostedRecoveryRows,hostedRecoverySource,recoveryTotp,hostedRecoverySql} from '../scripts/prepare-hosted-recovery.mjs';
+import {assertHostedRecoveryTarget,validateHostedRecoveryRows,hostedRecoverySource,recoveryTotp,hostedRecoverySql,hostedRecoveryFiles} from '../scripts/prepare-hosted-recovery.mjs';
 
 test('recovery rejects hosted and existing local projects and authenticates encrypted snapshots',()=>{
  const project='gymindex-recovery-target-aabbcc112233';
@@ -13,6 +13,22 @@ test('recovery rejects hosted and existing local projects and authenticates encr
  assert.throws(()=>openRecoverySnapshot(sealed,randomBytes(32)));
  const tampered=Buffer.from(sealed);tampered[tampered.length-1]^=1;assert.throws(()=>openRecoverySnapshot(tampered,key));
  assert.throws(()=>openRecoverySnapshot(Buffer.alloc(3),key));
+});
+
+test('hosted recovery never restores files that expired after the backup and authenticates active bytes',()=>{
+ const now=Date.parse('2026-10-25T12:00:00Z'),bytes=Buffer.from('synthetic-image'),id=randomUUID(),org=randomUUID();
+ const accounts=[0,1].map((_,i)=>({user:randomUUID(),org:i?randomUUID():org,location:randomUUID(),student:randomUUID(),email:'recovery-'+randomUUID()+'@example.test'}));
+ const file={id,org,key:`private/${org}/${id}`,expired:false,bytes:bytes.toString('base64'),hash:createHash('sha256').update(bytes).digest('hex')};
+ const object={id,organization_id:org,final_key:file.key,status:'ready',bytes:bytes.length,expires_at:'2026-10-25T12:00:01Z'};
+ const snapshot={kind:'hosted-synthetic-recovery',sourceRef:hostedRecoverySource,syntheticOnly:true,accounts,files:[file],tables:[{name:'public.stored_objects',rows:[object]}]};
+ assert.deepEqual(hostedRecoveryFiles(snapshot,now),[file]);
+ for(const expires_at of ['2026-10-24T12:00:00Z','2026-10-25T12:00:00Z'])assert.deepEqual(hostedRecoveryFiles({...snapshot,tables:[{name:'public.stored_objects',rows:[{...object,expires_at}]}]},now),[]);
+ for(const expires_at of [null,'infinity'])assert.deepEqual(hostedRecoveryFiles({...snapshot,tables:[{name:'public.stored_objects',rows:[{...object,expires_at}]}]},now),[file]);
+ for(const patch of [{expires_at:'invalid'},{final_key:'private/foreign/key'},{organization_id:randomUUID()},{bytes:bytes.length+1}])assert.throws(()=>hostedRecoveryFiles({...snapshot,tables:[{name:'public.stored_objects',rows:[{...object,...patch}]}]},now));
+ assert.throws(()=>hostedRecoveryFiles({...snapshot,files:[{...file,bytes:Buffer.from('corrupt').toString('base64')}]},now));
+ assert.deepEqual(hostedRecoveryFiles({...snapshot,tables:[{name:'public.stored_objects',rows:[{...object,status:'deleted'}]}]},now),[]);
+ assert.throws(()=>hostedRecoveryFiles({...snapshot,tables:[]},now));
+ assert.throws(()=>hostedRecoveryFiles(snapshot,NaN));
 });
 
 test('hosted recovery rejects existing projects, foreign rows and expired bytes before restoration',()=>{

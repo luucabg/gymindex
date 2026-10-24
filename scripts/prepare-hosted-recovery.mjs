@@ -41,6 +41,21 @@ export function validateHostedRecoveryRows(snapshot){
  }
  for(const f of snapshot.files){assert.ok(orgs.has(f.org));assert.equal(f.key,`private/${f.org}/${f.id}`);if(f.expired)assert.equal(f.bytes,null,'Expired bytes must not be exported');else assert.ok(typeof f.bytes==='string'&&f.bytes.length>0);}
 }
+// Recheck retention at restoration time. A file can expire after the backup.
+export function hostedRecoveryFiles(snapshot,restoredAt=Date.now()){
+ validateHostedRecoveryRows(snapshot);assert.ok(Number.isFinite(restoredAt));
+ const objects=snapshot.tables.find(t=>t.name==='public.stored_objects')?.rows||[];
+ return snapshot.files.filter(file=>{
+  const row=objects.find(row=>row.id===file.id);assert.ok(row,'Missing stored object');
+  assert.equal(row.organization_id,file.org);assert.equal(row.final_key,file.key);
+  const expiry=row.expires_at==null||row.expires_at==='infinity'?Infinity:Date.parse(row.expires_at);
+  assert.ok(!Number.isNaN(expiry),'Invalid file expiry');
+  if(file.expired||row.status!=='ready'||expiry<=restoredAt)return false;
+  const bytes=Buffer.from(file.bytes,'base64');assert.equal(bytes.length,row.bytes);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),file.hash,'File hash mismatch');
+  return true;
+ });
+}
 export function recoveryTotp(secret,time=Date.now()){
  assert.match(secret,/^[A-Z2-7]{16,}={0,6}$/i);assert.ok(Number.isFinite(time)&&time>=0);
  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',bits=Array.from(secret.toUpperCase().replace(/=+$/,'')).map(c=>alphabet.indexOf(c).toString(2).padStart(5,'0')).join('');
