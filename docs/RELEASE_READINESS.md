@@ -1,16 +1,18 @@
 # Preparación del piloto de gymindex
 
-## 24/10/2026. Preparación explícita de Square real
 
-Actualiza la adaptación técnica pendiente de las entradas anteriores. Sus
-evidencias y bloqueos externos se conservan como histórico.
+## 24/10/2026. Preparación explícita de Square real publicada
+
+Actualiza la adaptación técnica de las entradas anteriores. Su evidencia
+histórica no acredita funcionamiento real ni resuelve los bloqueos externos.
 
 | Alcance | Implementación | Local | Sandbox externo | Publicado | Humano pendiente | Evidencia y bloqueo |
 | --- | --- | --- | --- | --- | --- | --- |
-| Entornos y conexión | Cliente, OAuth, SDK/CSP, cifrado y conciliación explícitos; real cerrado por código y política | 106 unitarias y 106 DB, tipos, lint y build; dos hijos, reintento, devolución y rechazo de otro entorno | Auditoría de identidad, credenciales y sedes Sandbox aprobada, sin crear recursos | Aplicación nueva aún local; migración 90 en ambos entornos | Vendedor habilitado y autorización separada de activación | SQUARE_PRODUCTION_PREPARATION; sin claves ni cargos reales |
-| Conservación de datos | Política Sandbox inicial; no convierte conexiones existentes | Regresiones completas | Copia y comparación de 15 tablas previas por entorno, sin cambios | Ambas bases 202610240090 | Ninguna para preparación | .local/square-live-prep/stage; no restauración completa |
-| Pagador móvil | Recorrido existente con entorno explícito | Quince casos Chrome/WebKit con proveedor simulado, capturas revisadas | Cuota física reservada sin consumir por el agente | Publicación de esta preparación pendiente | iPhone físico | browser-fixed.log; se conservan cuatro fallos iniciales del guion |
-| Incidencias externas | Sin desplazar fechas ni suprimir errores | Cobertura y bajas conservadas | Fechas aún discrepantes; desafío repetido, tres OK con un error externo cada uno y cero creaciones financieras; prueba estricta fallida | Real cerrado | Sesión del foro para envío privado autorizado y respuesta de Square | SQUARE_SANDBOX_INCIDENTS; no se ha enviado el informe ni probado una renovación futura |
+| Entornos y conexión | Cliente, OAuth, SDK/CSP, cifrado y conciliación explícitos; real cerrado por código y política | 106 unitarias y 106 DB, tipos, lint y build; dos hijos, repetición, devolución y rechazo de otro entorno | Auditoría de identidad, credenciales y sedes Sandbox aprobada | f5bc3f7 en ambos dominios; CI 40091018699 y puertas del mismo checkout aprobadas | Vendedor habilitado, secretos/OAuth Production y autorización separada | SQUARE_PRODUCTION_PREPARATION; sin claves ni cargos reales |
+| Conservación | Política Sandbox inicial, conexiones no se convierten | Regresiones completas | Copia y comparación de 15 tablas previas por base sin cambios | Migración 202610240090 en ambas bases; real cerrado | Ninguna para preparación | .local/square-live-prep/stage y main; no restauración completa |
+| Pagador móvil | Recorrido existente con entorno explícito | Quince casos Chrome/WebKit, SDK/API simulados, capturas revisadas | SDK real Sandbox cargado en ambos motores y dominios con ofertas simuladas; sin introducir tarjeta o tokenizar | Seis comprobaciones públicas móviles, PWA, protección de rutas y origen; SDK y webhook 503 principal/400 staging | iPhone físico; no sesión administrativa de producción en esta entrega | browser-fixed.log, production-smoke.json, sdk-main/stage.json, webhook-guards.json |
+| Conciliación alojada | Evento de repetición sobre una cuota ficticia cancelada, distinta de la física | Aislamiento e idempotencia aprobados | Ejecutor alojado completa un intento, cuota y pago intactos; lecturas Square reales, evento encolado por prueba | Staging f5bc3f7, 24/10 12:12 UTC; no trabajador local | No acredita webhook nuevo ni banco | hosted-replay-result.json; sin duplicados ni cambios financieros |
+| Incidencias externas y soporte | No desplaza fechas ni suprime errores | Cobertura y bajas conservadas | Fechas discrepantes; desafío repetido, tres OK con TypeError y prueba estricta fallida | [Consulta autorizada sin IDs](https://developer.squareup.com/forums/t/sandbox-store-challenge-typeerror-and-monthly-cancellation-date-mismatch/28325) | Respuesta y canal privado de Square; Safari y renovación futura | Paquete privado no enviado; vendedor y ensayo bancario siguen pendientes |
 
 ## 24/10/2026. Seguimiento y preparación de cobro deportivo real
 

@@ -1,24 +1,27 @@
 # Incidencias de Square Sandbox, 24/10/2026
 
-## Nueva comprobación del 24/10 y preparación real cerrada
 
-Relectura de las suscripciones originales mediante API 2026-09-16 y
-2026-08-19: mismo desfase de cancelación. Sin nuevas suscripciones ni cambios
-de fecha. El desafío aislado se repite en Chrome con y sin contacto completo,
-y en WebKit. Tres resultados OK y un TypeError de Square por caso;
-purchaseDetails sigue ausente. La comprobación estricta falla. Cero peticiones
-de CreateCard, CreatePayment o CreateSubscription; no se oculta el error.
+## Nueva comprobación del 24/10 y soporte autorizado
 
-Evidencia nueva en .local/square-live-prep/sca-isolated.local.json,
-sca-isolated.log y square-readonly-followup.log. Se conservan los originales.
-El titular autoriza el envío a soporte el 24/10. Square redirige su contacto
-oficial de desarrolladores al foro, con sesión propia pendiente. No se ha
-enviado ni publicado el informe. No subir identificadores a un hilo público.
+Relectura de las suscripciones originales con API 2026-09-16 y 2026-08-19:
+mismo desfase de cancelación. No se crean suscripciones ni se cambian fechas.
+El desafío aislado se repite en Chrome con y sin contacto completo, y en
+WebKit: tres OK y un TypeError por caso, purchaseDetails ausente. La expectativa
+estricta sigue fallando; cero peticiones de CreateCard, CreatePayment o
+CreateSubscription. Evidencia nueva sca-isolated.local.json, sca-isolated.log y
+square-readonly-followup.log en .local/square-live-prep; anteriores conservados.
 
-Se prepara el cliente real y la migración 90, sin habilitarlos. El procedimiento
-actual está en SQUARE_PRODUCTION_PREPARATION.md y RELEASE_READINESS. Las
-referencias anteriores a código y migración pendientes son históricas; los
-bloqueos del proveedor, vendedor, configuración y prueba real siguen abiertos.
+El propietario crea y activa gymindex_app y autoriza publicar una versión
+sin datos privados. [Consulta 28325](https://developer.squareup.com/forums/t/sandbox-store-challenge-typeerror-and-monthly-cancellation-date-mismatch/28325) recibida y visible en UI,
+sin nombre, correo, credenciales ni IDs de aplicación, vendedor o contratos.
+Se pide a un empleado abrir un mensaje privado; los perfiles consultados no
+ofrecen iniciarlo. Paquete privado completo actualizado, no enviado. Falta
+respuesta de Square; no declarar corregida ninguna incidencia por abrir un hilo.
+
+Preparación de código y migración real f5bc3f7 publicada y cerrada. Las
+referencias anteriores a adaptación pendiente son históricas; el estado actual
+está en SQUARE_PRODUCTION_PREPARATION y RELEASE_READINESS. Se conserva cobertura
+pagada. Renovación futura, elegibilidad y ensayo real siguen sin verificar.
 
 ## Seguimiento del 24/10: reproducción aislada y segunda localización
 

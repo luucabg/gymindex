@@ -1,13 +1,15 @@
 # Roadmap vigente
 
-## 24/10/2026. Preparación técnica de Square real
 
-Adaptación explícita implementada localmente y migración 90 en ambos entornos, con real
-cerrado en código y base. 106 unitarias, 106 DB y quince recorridos simulados
-aprobados; copia y comparación de 15 tablas previas. Falta publicar el código y cerrar
-las dos incidencias externas, iPhone, vendedor elegible y configuración Production,
-y ensayo bancario acotado autorizado. Ver RELEASE_READINESS y
-SQUARE_PRODUCTION_PREPARATION. No se toca la cuota del iPhone ni el piloto facial.
+## 24/10/2026. Preparación de Square real publicada y cerrada
+
+Fuente f5bc3f7 en ambos dominios, migración 90 con copias y 15 tablas previas
+intactas por entorno. 106 unitarias, 106 DB, quince casos simulados de navegador,
+cuatro cargas SDK y repetición alojada de conciliación sin duplicados.
+Activación real cerrada. Se conservan Stripe SaaS, cuota del iPhone y piloto facial.
+Restan respuesta y canal privado de Square a la consulta 28325, iPhone, vendedor
+elegible, configuración Production y ensayo real acotado autorizado.
+Alcance y evidencia en RELEASE_READINESS y SQUARE_PRODUCTION_PREPARATION.
 
 ## 24/10/2026. Segunda localización y transición pendiente a Square real
 

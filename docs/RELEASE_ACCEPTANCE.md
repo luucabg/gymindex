@@ -1,20 +1,27 @@
 # Aceptación del piloto
 
-## 24/10/2026. Preparación Square real, sin activación
 
-- Código cerrado aunque las variables propongan live. API y OAuth explícitos,
-  capacidad de tarjeta, cifrado por aplicación y entorno y fuentes de prueba.
-- Política privada inaccesible a usuarios y service_role para activar. No
-  convierte conexiones. Dos hijos, matrícula, reintentos, pago único, devolución
-  y rechazo de evento de otro entorno en PostgreSQL aislado.
-- 106 unitarias, 106 DB, tipos, lint y build aprobados. Quince recorridos con
-  SDK/API simulados, Chrome escritorio/móvil y WebKit móvil; capturas sin solapes.
-- Migración 90 en staging y principal, copia y comparación de 15 tablas previas
-  intactas en cada entorno.
-  Auditoría de configuración del vendedor Sandbox aprobada después de migrar.
-- No valida vendedor Production, claves reales, entrega de webhook real,
-  desafío sin error, renovación futura, Safari físico ni cargo bancario.
-  Condiciones separadas en SQUARE_PRODUCTION_PREPARATION.
+## 24/10/2026. Preparación Square real publicada sin activación
+
+- f5bc3f7, CI 40091018699 y puertas de ambos despliegues aprobadas sobre
+  ese checkout: 106 unitarias, 106 DB, tipos, lint y build.
+- Código cerrado aunque las variables propongan live. API/OAuth explícitos,
+  capacidad de tarjeta, cifrado por aplicación y entorno, fuentes de prueba.
+- Política privada sin permiso de activación para usuarios o service_role.
+  No convierte conexiones. Dos hijos, matrícula, repetición, devolución y rechazo
+  de otro entorno comprobados en PostgreSQL aislado, sin banco real.
+- Migración 90 y copia de 15 tablas previas intactas por base. Auditoría Sandbox
+  externa aprobada. Cero claves reales instaladas.
+- Quince casos de navegador con SDK/API simulados, capturas revisadas. Seis
+  accesos públicos móviles con PWA y cuatro cargas del SDK Sandbox real en
+  ambos dominios, con ofertas simuladas y sin introducir tarjeta ni tokenizar.
+- Un evento de prueba de la cuota automatizada ya cancelada concilia por el
+  ejecutor alojado en un intento y conserva exactamente una cuota y un pago.
+  No es una entrega externa de webhook ni valida cargo o devolución bancaria.
+- Las dos incidencias externas siguen abiertas. Consulta pública autorizada
+  28325 sin identificadores; paquete privado pendiente de canal de Square.
+- No valida vendedor Production, claves reales, webhook real, desafío sin
+  error, renovación futura o Safari físico. Ver SQUARE_PRODUCTION_PREPARATION.
 
 ## 24/10/2026. Avisos externos de varias localizaciones
 

@@ -1,28 +1,61 @@
 # Entrega y reanudación
 
-## 24/10/2026. Preparación Square real con activación cerrada
 
-Partida a1c1c89. Entorno explícito en cliente, OAuth, renovación, cifrado,
-SDK/CSP y conciliación. SquareSandbox conserva compatibilidad; SquareClient
-exige capacidad de cobro en real. Código enabled=false y política privada
-Sandbox, sin RPC de activación ni instalación de claves reales.
+## 24/10/2026. Square real preparado, publicado y desactivado
 
-106 unitarias, 106 DB, tipos, lint y build aprobados. Quince casos Chrome/WebKit
-con proveedor simulado, capturas revisadas. Fallos conservados: prefijo invertido,
-fixtures sin entorno, inferencia any de sedes y cuatro casos de guion que leían
-casillas antes de cargar la oferta. Corregidos sin rebajar validación.
+Partida a1c1c89. Fuente funcional f5bc3f7, CI 40091018699 aprobada con
+106 unitarias, 106 DB, tipos, lint y build. Ambos despliegues ejecutan las
+puertas de su mismo checkout: principal dpl_3MgJ1CTLJ636UBtQXVatVe79tMts,
+staging dpl_6Mn6L9rYZ94bBy66cMCkuBC19mK8, READY y dominios propios verificados.
 
-Evidencia .local/square-live-prep: unit.log, database.log, typecheck-fixed.log,
-lint.log, build.log, browser-card.log y browser-fixed.log. Migración 90 en staging y principal
-con migrate.mjs backup/apply/verify, 15 tablas previas intactas por entorno. Auditoría
-readiness-before bloquea el esquema antiguo; readiness-after pasa la configuración
-del vendedor Sandbox. Publicación del código pendiente al guardar esta entrada.
+SquareClient comparte operaciones y exige capacidad de cobro real. SquareSandbox
+conserva compatibilidad y rechazo de live. Entorno explícito en OAuth, renovación,
+cifrado, SDK/CSP y eventos. Código enabled=false. Migración 90 en ambas bases:
+política Sandbox, live_authorized=false, sin setter público o service_role.
+No transforma conexiones existentes ni instala claves reales. Copia y comparación
+transaccional de 15 tablas previas por entorno; principal no tiene conexiones
+ni contratos Square. No es un ensayo de restauración completa.
 
-El desafío aislado se repite con resultados nuevos en sca-isolated.local.json;
-tres OK con un error externo cada uno, cero peticiones de creación financiera.
-La expectativa estricta sigue fallando. Relectura antigua conserva desfase de
-cancelación. Soporte autorizado, pero sesión separada del foro pendiente; no se
-envían IDs públicamente ni se afirma envío. Ver SQUARE_PRODUCTION_PREPARATION.
+Evidencias privadas en .local/square-live-prep: unit.log, database.log,
+database-final-targeted.log, typecheck-final.log, lint-final.log, build.log,
+ci.log y deployments.json. Quince recorridos con SDK/API simulados en
+browser-fixed.log; cuatro fallos iniciales por consultar casillas antes de
+cargar se conservan en browser-card.log. Corregidos también prefijo invertido,
+fixtures sin nuevo entorno e inferencia any de sedes; no se rebajan expectativas.
+
+Migrate.mjs stage/main backup/apply/verify registra copias y comparación. Auditoría
+readiness-before bloquea correctamente el esquema anterior; after y published
+pasan la configuración Sandbox. La auditoría live devuelve configuration_file_missing.
+El primer sondeo Vercel devolvió 403; se renueva su sesión con el CLI existente,
+sin ampliar permisos. El preview automático dpl_2QjKohWcS8qdawakhjnER7YKqtt4
+falla el control de configuración facial; se conserva. No se relaja la guarda:
+se despliega target production con las variables autorizadas de cada proyecto.
+
+Producción: production-smoke.mjs, seis controles Chrome/WebKit ES/EN/PT, PWA,
+sin desbordamiento ni errores, anónimo redirigido y origen ajeno 403. SDK-surface.mjs
+main/stage comprueba app publicada y SDK Sandbox externo en ambos motores,
+con ofertas simuladas y cero datos de tarjeta, tokenizaciones o cargos.
+Webhook-guards.json conserva 503 principal y 400 sin firma en staging.
+
+Hosted-replay.mjs verifica READY de f5bc3f7 antes de encolar un único evento
+de prueba de la cuota automatizada ya cancelada, distinta de la del iPhone.
+El ejecutor alojado completa en un intento el 24/10 a las 12:12 UTC. Snapshot
+financiero intacto: una cuota, un pago y cero devoluciones. No se ejecuta cron ni
+conciliación desde el PC. Evidencia hosted-replay-result.json; no es webhook
+externo nuevo ni validación bancaria. No repetir un pago de esa cuota.
+
+Relectura Square conserva desfase. Sca-isolated.mjs vuelve a fallar su expectativa
+estricta: tres OK con un error externo cada uno, cero creaciones financieras.
+El titular crea y activa gymindex_app en el foro y autoriza publicación redactada.
+Consulta [28325](https://developer.squareup.com/forums/t/sandbox-store-challenge-typeerror-and-monthly-cancellation-date-mismatch/28325) comprobada en UI; support-delivery.json y
+forum-support-sent.jpg. No hay IDs privados ni datos personales en el post.
+Los perfiles consultados no ofrecen mensajería privada. El paquete actualizado
+square-support-request.local.json queda pendiente de canal privado y respuesta.
+No reenviar IDs públicamente ni probar en real sin autorización.
+
+El piloto facial y la cuota física del titular se conservan. Sin nuevas llamadas
+AWS ni cargos reales. SQUARE_PRODUCTION_PREPARATION detalla las condiciones
+restantes, incluida elegibilidad del vendedor y prueba real acotada aprobada.
 
 ## 24/10/2026. Segunda localización y límites de Square real
 

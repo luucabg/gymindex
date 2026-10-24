@@ -1,22 +1,33 @@
 # Estado vigente de gymindex
 
-## 24/10/2026. Preparación de Square real sin activarlo
 
-Adaptador, OAuth, renovación, cifrado por entorno, SDK/CSP, reconciliación y
-auditoría de solo lectura. Código enabled=false y política privada Sandbox
-cerrada para real, sin RPC de activación ni claves reales. Se conservan Stripe,
-contratos, cuota iPhone y piloto facial. No hay cargos deportivos reales.
+## 24/10/2026. Preparación de Square real publicada y cerrada
 
-106 unitarias, 106 DB, tipos, lint y build aprobados. Quince casos de navegador
-Chrome/WebKit con SDK/API simulados, capturas revisadas. Migración 90 en ambos entornos:
-copia y comparación de 15 tablas previas sin cambios. Auditoría de configuración
-del vendedor Sandbox aprobada. Publicación del nuevo código aún pendiente.
+Publicado f5bc3f7 en gymindex.app y staging. Cliente, OAuth, renovación,
+cifrado por entorno, SDK/CSP, conciliación y auditoría de solo lectura preparados.
+Square real permanece cerrado en código y política privada, sin claves reales
+ni RPC de activación. Se conservan Stripe SaaS, contratos y piloto facial.
 
-Relectura de fechas del 24/10: discrepancia antigua conservada. Nueva repetición
-aislada del desafío: los tres casos devuelven OK y un error de Square; la
-comprobación estricta falla y se conserva, con cero creaciones financieras.
-Autorizado el envío a soporte, pendiente sesión propia del foro y envío efectivo.
-Procedimiento y bloqueos en SQUARE_PRODUCTION_PREPARATION.md.
+CI 40091018699 y puertas de ambos despliegues aprobadas sobre el mismo commit:
+106 unitarias, 106 DB, tipos, lint y build. Quince casos locales de navegador
+con SDK/API simulados. Seis accesos públicos móviles ES/EN/PT con PWA activa,
+protección de rutas y origen ajeno. Cuatro comprobaciones alojadas del SDK
+Sandbox real con ofertas simuladas, sin introducir tarjeta, tokenizar ni pagar.
+No acredita una sesión administrativa de producción ni Safari físico.
+
+Migración 202610240090 en ambos entornos, copia y comparación de 15 tablas previas
+por base sin cambios. Auditoría Sandbox aprobada. Un evento de prueba sobre una
+cuota ficticia ya cancelada concilia por el ejecutor alojado en un intento,
+sin modificar su cuota, pago o devoluciones. Es reproducción sintética con
+lecturas reales de Square; no acredita entrega de un webhook nuevo ni cargo real.
+Producción mantiene webhook 503; staging rechaza firma ausente con 400.
+
+Las dos incidencias externas siguen abiertas: fechas antiguas discrepantes y
+tres reproducciones STORE con TypeError, prueba estricta fallida conservada.
+Consulta pública autorizada [28325](https://developer.squareup.com/forums/t/sandbox-store-challenge-typeerror-and-monthly-cancellation-date-mismatch/28325), sin IDs ni datos personales;
+paquete completo privado pendiente de canal y respuesta de Square.
+Vendedor real, OAuth/credenciales Production y ensayo bancario autorizado
+siguen pendientes. Procedimiento en SQUARE_PRODUCTION_PREPARATION.md.
 
 ## 24/10/2026. Seguimiento Square: simulador y avisos de otra localización
 

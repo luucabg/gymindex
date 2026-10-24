@@ -4,6 +4,14 @@
 SaaS. Square se reserva a cuotas deportivas nuevas. La evidencia publicada se
 registra en RELEASE_READINESS, separada de pruebas simuladas y Sandbox externo.
 
+## Estado comprobado
+
+Publicado f5bc3f7 en ambos dominios, CI y puertas propias aprobadas. Migración
+90 con copia y comparación de 15 tablas previas por entorno. Auditoría Sandbox
+aprobada y repetición alojada de conciliación sin duplicados. SDK y estados
+simulados se distinguen de la carga externa del SDK y de lecturas del proveedor.
+No hay conexión ni prueba bancaria Production. Real sigue cerrado.
+
 ## Controles implementados
 
 Cliente HTTP, OAuth, renovación, SDK y CSP usan entorno explícito. Una escritura
@@ -45,7 +53,8 @@ no contiene secretos ni datos de pagadores.
 ## Condiciones pendientes para activar
 
 1. Completar Safari físico y aclarar con Square el desafío STORE y las fechas.
-   El 24/10 se autoriza enviar el informe; la autorización no acredita su envío.
+   [Consulta pública sin identificadores](https://developer.squareup.com/forums/t/sandbox-store-challenge-typeerror-and-monthly-cancellation-date-mismatch/28325) enviada; el paquete
+   privado queda pendiente de canal y respuesta de Square.
 2. Identificar vendedor y sede reales habilitados. Puede ser otro vendedor
    distinto de Felipe. No declarar una categoría jurídica falsa ni deducir
    elegibilidad del país del SaaS o de Sandbox ACTIVE.
