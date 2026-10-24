@@ -193,6 +193,7 @@ export type Database = { public: { Tables: {
 "issue_payer_link": { Args: {"p_contract"?: string | null;"p_hash"?: string | null}; Returns: string };
 "mark_square_revoked": { Args: {"p_event"?: string | null;"p_attempt"?: number | null}; Returns: undefined };
 "operation_backlog": { Args: {"p_task"?: string | null}; Returns: Json };
+"operation_health": { Args: Record<string, never>; Returns: Json };
 "payer_cancellation": { Args: {"p_hash"?: string | null;"p_challenge"?: string | null;"p_id"?: string | null;"p_kind"?: string | null;"p_reason"?: string | null}; Returns: Json };
 "payer_management_context": { Args: {"p_hash"?: string | null;"p_challenge"?: string | null}; Returns: Json };
 "payer_offer": { Args: {"p_hash"?: string | null}; Returns: Json };

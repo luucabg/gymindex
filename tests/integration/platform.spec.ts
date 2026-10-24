@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {createHmac} from 'node:crypto';
+import {createHmac,randomUUID} from 'node:crypto';
 import {mkdirSync} from 'node:fs';
 import {academy, identity, invitation, login, client, maintenance} from './fixtures';
 
@@ -57,6 +57,22 @@ test('platform MFA, pilot invitation, first location and administrator navigatio
   await page.getByRole('button',{name:'Verificar',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Administración de gymindex',exact:true})).toBeVisible();
   const operations=page.locator('section').filter({has:page.getByRole('heading',{name:'Procesos automáticos',exact:true})});await expect(operations.locator('tbody tr')).toHaveCount(4);for(const process of ['Correos','Archivos caducados','Conciliación de cobros','Reconocimiento y borrado facial'])await expect(operations.getByRole('cell',{name:process,exact:true})).toBeVisible();await expect(operations).not.toContainText('Invalid Date');mkdirSync('.local/v5/screenshots',{recursive:true});await operations.screenshot({path:'.local/v5/screenshots/operations-platform.png'});
+  const noticeId=randomUUID();
+  maintenance(`do $$begin if exists(select 1 from private.operation_monitor_config where enabled) or exists(select 1 from private.operation_dispatches) then raise exception 'operation_ui_fixture_requires_unconfigured_local_monitor';end if;end$$;`);
+  try{
+   await expect(operations.getByText('Avisos por correo sin configurar.',{exact:true})).toBeVisible();
+   maintenance(`update private.operation_monitor_config set enabled=true,environment='staging',origin='https://staging.gymindex.app',recipient='operator@example.test',allowed_recipients=array['operator@example.test'],checked_at=now();insert into private.operation_dispatches(task,status_code) values('files',401);`);
+   await page.reload();await expect(operations.getByText('Avisos por correo configurados.',{exact:false})).toBeVisible();
+   const files=operations.getByRole('row').filter({has:page.getByRole('cell',{name:'Archivos caducados',exact:true})});
+   await expect(files.getByText('Fallo al iniciar el proceso',{exact:true})).toBeVisible();await expect(files.getByText('Revisar',{exact:true})).toBeVisible();
+   maintenance(`update private.operation_monitor_config set checked_at=now()-interval '5 minutes';insert into private.operation_notices(id,episode,task,kind,snapshot) values('${noticeId}',gen_random_uuid(),'files','opened','{}');`);
+   await page.reload();await expect(operations.getByText('Revisar el monitor de avisos.',{exact:false})).toBeVisible();await expect(files.getByText('Entrega del aviso pendiente',{exact:true})).toBeVisible();
+   maintenance(`update private.operation_notices set provider_id='synthetic-provider',accepted_at=now(),delivery='delivered' where id='${noticeId}';update private.operation_monitor_config set checked_at=now();`);
+   await page.reload();await expect(files.getByText('Último aviso entregado',{exact:true})).toBeVisible();
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.evaluate(()=>document.fonts.ready);await operations.screenshot({path:'.local/v5/screenshots/operations-alerts-'+testInfo.project.name+'.png',animations:'disabled'});
+  }finally{
+   maintenance(`delete from private.operation_notices where id='${noticeId}';delete from private.operation_dispatches where task='files';update private.operation_monitor_config set enabled=false,environment=null,origin=null,recipient=null,allowed_recipients=null,checked_at=null;`);
+  }
   const recipient=await identity('pilot');
   const name=`Piloto sintético ${recipient.id.slice(0,8)}`;
   await page.getByLabel('Nombre',{exact:true}).fill(name);
@@ -132,6 +148,8 @@ test('platform MFA, pilot invitation, first location and administrator navigatio
   await expect(page.locator('main h1')).toHaveText('Tu equipo, de un vistazo');
   if(await page.locator('.mobile-app-nav').isVisible())await page.getByRole('button',{name:'Menú',exact:true}).click();
   await page.getByRole('link',{name:'Configuración',exact:true}).click();
+  await expect(page.locator('main h1')).toHaveText('Configuración');
+  await page.locator('details.settings-group').filter({has:page.getByRole('heading',{name:'Mi cuenta',exact:true})}).locator(':scope > summary').click();
   await page.getByRole('link',{name:'Administración de gymindex',exact:true}).click();
   await expect(page.locator('main h1')).toHaveText('Administración de gymindex');
   await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();
