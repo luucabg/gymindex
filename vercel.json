@@ -4,6 +4,7 @@
   "installCommand": "npm ci",
   "buildCommand": "node scripts/verify-release.mjs",
   "ignoreCommand": "node scripts/ignore-build.mjs",
+  "git": {"deploymentEnabled": {"main": true, "*": false}},
   "regions": ["fra1"],
   "fluid": true,
   "crons": [{"path": "/api/cron/files", "schedule": "0 3 * * *"}]

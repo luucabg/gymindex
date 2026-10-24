@@ -1,5 +1,11 @@
 # Preparación del piloto de gymindex
 
+## 24/10/2026. Publicación y avisos de Vercel
+
+| Alcance | Implementación | Local | Sandbox externo | Publicado | Humano pendiente | Evidencia y bloqueo |
+| --- | --- | --- | --- | --- | --- | --- |
+| Despliegues Git | Solo main genera despliegues automáticos; puerta completa conservada | Regresión roja y verde; 106 unitarias y lint aprobados | No afecta a pagos ni proveedores | Pendiente de verificar este cambio en ambos proyectos | Ninguna para este ajuste | .local/deployment-audit: metadatos y logs prueban que los errores eran Preview de codex/square-v4, sin configuración autorizada. No se silencian alertas ni se habilitan integraciones |
+
 
 ## 24/10/2026. Preparación explícita de Square real publicada
 

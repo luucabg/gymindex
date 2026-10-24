@@ -1,5 +1,24 @@
 # Entrega y reanudación
 
+## 24/10/2026. Despliegues automáticos limitados a main
+
+Partida 38e84e1, árbol inicialmente limpio. API Vercel confirma errores de
+vista previa desde codex/square-v4 con target null; la misma revisión desde
+main usa target production y supera configuración. Error observado:
+release_check_failed:configuration por ausencia de configuración facial
+autorizada en Preview. No se instala esa configuración en Preview.
+
+vercel.json permite main y rechaza el resto de ramas para despliegues Git.
+tests/release-gate.test.ts conserva las puertas y comprueba esta política.
+Prueba dirigida roja antes y verde después, 106 unitarias y lint aprobados.
+Publicación aún pendiente en esta entrada. Verificar ausencia de un nuevo
+preview para el mismo commit, READY y puerta propia en ambos proyectos.
+Conservar alertas, Stripe SaaS y cierres de Square real y biometría.
+
+Fuentes oficiales consultadas con Context7: Vercel git.deploymentEnabled
+y VERCEL_GIT_PREVIOUS_SHA. La coincidencia main=true permite main aunque
+también coincida con *=false. Evidencias en .local/deployment-audit.
+
 
 ## 24/10/2026. Square real preparado, publicado y desactivado
 

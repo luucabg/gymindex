@@ -1,5 +1,12 @@
 # Roadmap vigente
 
+## 24/10/2026. Corrección de despliegues automáticos
+
+Se limita la publicación automática Git a main para evitar vistas previas
+sin configuración autorizada. Regresión, unitarias y lint aprobados; falta
+comprobar el despliegue y los dominios. No cambia el alcance pendiente del
+piloto ni activa pagos o biometría. Estado en RELEASE_READINESS.
+
 
 ## 24/10/2026. Preparación de Square real publicada y cerrada
 

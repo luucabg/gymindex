@@ -1,5 +1,16 @@
 # Aceptación del piloto
 
+## 24/10/2026. Despliegues Git y avisos
+
+- Reproducción alojada: Preview de codex/square-v4 falla configuración;
+  main utiliza el entorno autorizado. No se rebaja esa comprobación.
+- node --experimental-strip-types --test tests/release-gate.test.ts:
+  una regresión falla antes del cambio. Después, cuatro controles dirigidos
+  de despliegue y puerta pasan; npm test aprueba 106 y npm run lint termina
+  sin errores. Evidencia en .local/deployment-audit.
+- Pendiente: push, CI del mismo commit, READY en ambos dominios, ausencia
+  de vista previa de la rama de trabajo y comprobaciones públicas móviles.
+
 
 ## 24/10/2026. Preparación Square real publicada sin activación
 

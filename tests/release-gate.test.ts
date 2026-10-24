@@ -14,6 +14,7 @@ test('Vercel and CI execute the same checkout gate',()=>{
  const config=JSON.parse(readFileSync('vercel.json','utf8'));
  assert.equal(config.buildCommand,'node scripts/verify-release.mjs');
  assert.equal(config.ignoreCommand,'node scripts/ignore-build.mjs');
+ assert.deepEqual(config.git?.deploymentEnabled,{main:true,'*':false},'Only the configured production branch has an authorized automatic deployment environment');
  assert.match(readFileSync('.github/workflows/verify.yml','utf8'),/run: node scripts\/verify-release.mjs/);
 });
 

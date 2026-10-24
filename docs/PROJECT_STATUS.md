@@ -1,5 +1,19 @@
 # Estado vigente de gymindex
 
+## 24/10/2026. Avisos de despliegues de vista previa
+
+Defecto confirmado en Vercel: cada push a codex/square-v4 generaba una vista
+previa sin configuración autorizada y fallaba la comprobación facial. Los
+despliegues desde main utilizan su entorno correcto. No era un fallo de la
+aplicación publicada. Se restringen los despliegues Git automáticos a main
+mediante git.deploymentEnabled; no se comparten secretos con vistas previas,
+no se silencian alertas y no se modifica la puerta de publicación.
+
+La regresión falla con la configuración anterior y pasa tras el cambio.
+106 unitarias y lint aprobados. Publicación y comprobación alojada pendientes
+en esta entrada; evidencias privadas en .local/deployment-audit. Sin migración,
+cambios financieros ni activación de Square real o biometría de producción.
+
 
 ## 24/10/2026. Preparación de Square real publicada y cerrada
 
