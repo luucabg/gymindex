@@ -1,5 +1,21 @@
 # Aceptación del piloto
 
+## 24/10/2026. Preparación Square real, sin activación
+
+- Código cerrado aunque las variables propongan live. API y OAuth explícitos,
+  capacidad de tarjeta, cifrado por aplicación y entorno y fuentes de prueba.
+- Política privada inaccesible a usuarios y service_role para activar. No
+  convierte conexiones. Dos hijos, matrícula, reintentos, pago único, devolución
+  y rechazo de evento de otro entorno en PostgreSQL aislado.
+- 106 unitarias, 106 DB, tipos, lint y build aprobados. Quince recorridos con
+  SDK/API simulados, Chrome escritorio/móvil y WebKit móvil; capturas sin solapes.
+- Migración 90 en staging y principal, copia y comparación de 15 tablas previas
+  intactas en cada entorno.
+  Auditoría de configuración del vendedor Sandbox aprobada después de migrar.
+- No valida vendedor Production, claves reales, entrega de webhook real,
+  desafío sin error, renovación futura, Safari físico ni cargo bancario.
+  Condiciones separadas en SQUARE_PRODUCTION_PREPARATION.
+
 ## 24/10/2026. Avisos externos de varias localizaciones
 
 - Reconciliación: suscripción, factura y pago de otra localización verificada

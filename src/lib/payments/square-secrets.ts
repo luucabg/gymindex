@@ -1,4 +1,10 @@
 import {createCipheriv,createDecipheriv,randomBytes} from 'node:crypto';
+import type {SquareEnvironment} from './square-environment.ts';
+
+// Keep existing Sandbox ciphertext readable; new real secrets also bind app and environment.
+export function squareSecretContext(scope:string,purpose:string,environment:SquareEnvironment,application:string){
+ return environment==='sandbox'?scope+':'+purpose:'live:'+application+':'+scope+':'+purpose;
+}
 
 function encryptionKey(key:string){
  if(!/^[a-f0-9]{64}$/.test(key))throw new Error('square_encryption_key_missing');

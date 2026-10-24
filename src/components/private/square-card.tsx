@@ -3,9 +3,10 @@ import Script from 'next/script';
 import {useEffect,useRef,useState,useId} from 'react';
 import type {Locale} from '@/content/public-site';
 import {tr} from '@/content/private-app';
+import {squareEndpoints,type SquareEnvironment} from '@/lib/payments/square-environment';
 type Card={attach:(el:HTMLElement)=>Promise<void>;destroy:()=>Promise<void>;tokenize:(options:unknown)=>Promise<{status:string;token?:string;errors?:{code?:string;message?:string}[]}>};
 type SDK={payments:(app:string,location:string)=>{card:()=>Promise<Card>;setLocale:(locale:string)=>Promise<void>}};
-export type SquareCardContext={applicationId:string;location:string;operation:string;intent?:'STORE'|'CHARGE';amount?:number};
+export type SquareCardContext={environment?:SquareEnvironment;applicationId:string;location:string;operation:string;intent?:'STORE'|'CHARGE';amount?:number};
 export function SquareCard({locale,context,submit,replacement=false}:{locale:Locale;context:SquareCardContext;submit:(source:string)=>Promise<boolean>;replacement?:boolean}){
  const element=useRef<HTMLDivElement>(null),card=useRef<Card|null>(null),[loaded,setLoaded]=useState(false),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[sent,setSent]=useState(false),id=useId();
  const [consent,setConsent]=useState(false);
@@ -23,8 +24,8 @@ export function SquareCard({locale,context,submit,replacement=false}:{locale:Loc
   return()=>{active=false;card.current=null;void instance?.destroy().catch(()=>{});};
  },[loaded,context.applicationId,context.location,locale]);
  return <section className="app-section" aria-labelledby={id}>
-  <Script src="https://sandbox.web.squarecdn.com/v1/square.js" onReady={()=>setLoaded(true)} onError={()=>setError(t('No se pudo conectar con Square.','Could not connect to Square.','Não foi possível ligar ao Square.'))}/>
-  <h3 id={id}>{t('Tarjeta de prueba','Test card','Cartão de teste')}</h3>
+  <Script src={`${squareEndpoints[context.environment||'sandbox'].sdk}/v1/square.js`} onReady={()=>setLoaded(true)} onError={()=>setError(t('No se pudo conectar con Square.','Could not connect to Square.','Não foi possível ligar ao Square.'))}/>
+  <h3 id={id}>{context.environment==='live'?t('Tarjeta','Card','Cartão'):t('Tarjeta de prueba','Test card','Cartão de teste')}</h3>
   <p className="field-hint">{t('Square recibe los datos de tarjeta de forma segura. gymindex no guarda su número ni su código de seguridad.','Square securely receives the card details. gymindex does not store the card number or security code.','O Square recebe os dados do cartão de forma segura. O gymindex não guarda o número nem o código de segurança.')}</p>
   <div ref={element} hidden={sent}/>{!ready&&!error&&!sent&&<p role="status">{t('Cargando formulario seguro…','Loading secure form…','A carregar formulário seguro…')}</p>}
   {replacement&&!sent&&<label className="checkbox-label"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/>{t('Autorizo a guardar esta tarjeta para las próximas cuotas.','I authorise saving this card for future membership payments.','Autorizo guardar este cartão para as próximas quotas.')}</label>}

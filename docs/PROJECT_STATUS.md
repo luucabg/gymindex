@@ -1,5 +1,23 @@
 # Estado vigente de gymindex
 
+## 24/10/2026. Preparación de Square real sin activarlo
+
+Adaptador, OAuth, renovación, cifrado por entorno, SDK/CSP, reconciliación y
+auditoría de solo lectura. Código enabled=false y política privada Sandbox
+cerrada para real, sin RPC de activación ni claves reales. Se conservan Stripe,
+contratos, cuota iPhone y piloto facial. No hay cargos deportivos reales.
+
+106 unitarias, 106 DB, tipos, lint y build aprobados. Quince casos de navegador
+Chrome/WebKit con SDK/API simulados, capturas revisadas. Migración 90 en ambos entornos:
+copia y comparación de 15 tablas previas sin cambios. Auditoría de configuración
+del vendedor Sandbox aprobada. Publicación del nuevo código aún pendiente.
+
+Relectura de fechas del 24/10: discrepancia antigua conservada. Nueva repetición
+aislada del desafío: los tres casos devuelven OK y un error de Square; la
+comprobación estricta falla y se conserva, con cero creaciones financieras.
+Autorizado el envío a soporte, pendiente sesión propia del foro y envío efectivo.
+Procedimiento y bloqueos en SQUARE_PRODUCTION_PREPARATION.md.
+
 ## 24/10/2026. Seguimiento Square: simulador y avisos de otra localización
 
 Tres reproducciones aisladas confirman el error del desafío STORE en Square,

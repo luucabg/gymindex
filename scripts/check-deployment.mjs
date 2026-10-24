@@ -4,6 +4,7 @@ import {pathToFileURL} from 'node:url';
 import {isPaymentStaging,stagingStripeReady,stagingSquareReady} from '../src/lib/payments/staging-policy.mjs';
 
 import {liveStripeReady} from '../src/lib/payments/live-policy.mjs';
+import {liveSquareCandidateReady,squareLiveRelease} from '../src/lib/payments/square-environment.ts';
 
 export function deploymentErrors(env){
  if(!env.VERCEL)return[];
@@ -24,9 +25,10 @@ export function deploymentErrors(env){
  if(env.FACIAL_RECOGNITION_ENABLED!=='false'&&!(env.APP_ENV==='staging'&&facialConfig(env)))errors.push('Facial recognition requires an isolated staging pilot; production must stay disabled.');
  if(env.SAAS_PAYMENTS_PROVIDER==='stripe_live'&&env.SAAS_CHECKOUT_ENABLED==='true'&&!businessDetails(env))errors.push('Public merchant details and support are required before opening subscriptions.');
  const saas=env.SAAS_PAYMENTS_PROVIDER||'disabled',tuition=env.TUITION_PAYMENTS_PROVIDER||'disabled';
+ const realSquare=squareLiveRelease.enabled&&liveSquareCandidateReady(env);
  if(saas!=='disabled'&&!stagingStripeReady(env)&&!liveStripeReady(env))errors.push('Stripe requires the approved SaaS production or isolated Sandbox installation.');
- if(tuition!=='disabled'&&!stagingSquareReady(env))errors.push('Square is allowed only in the approved isolated Sandbox staging.');
- if(!isPaymentStaging(env)&&(['SQUARE_APPLICATION_SECRET','SQUARE_ENCRYPTION_KEY','SQUARE_WEBHOOK_SIGNATURE_KEY'].some(key=>env[key])||!liveStripeReady(env)&&['STRIPE_SECRET_KEY','STRIPE_WEBHOOK_SECRET'].some(key=>env[key])))errors.push('Payment credentials must not be deployed outside the approved staging.');
+ if(tuition!=='disabled'&&!stagingSquareReady(env)&&!realSquare)errors.push('Square requires an authorised release for this installation. Real payments remain closed.');
+ if(!isPaymentStaging(env)&&(!realSquare&&['SQUARE_APPLICATION_SECRET','SQUARE_ENCRYPTION_KEY','SQUARE_WEBHOOK_SIGNATURE_KEY'].some(key=>env[key])||!liveStripeReady(env)&&['STRIPE_SECRET_KEY','STRIPE_WEBHOOK_SECRET'].some(key=>env[key])))errors.push('Payment credentials must not be deployed outside the authorised installation.');
  if((saas!=='disabled'||tuition!=='disabled')&&(!env.SUPABASE_SECRET_KEY||!env.CRON_SECRET||env.CRON_SECRET.length<32))errors.push('Payments require service credentials and a protected reconciliation scheduler.');
  if(env.SUPABASE_DB_PASSWORD||env.SUPABASE_ACCESS_TOKEN)errors.push('Database and CLI credentials must not be deployed.');
  return errors;

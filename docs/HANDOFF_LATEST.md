@@ -1,5 +1,29 @@
 # Entrega y reanudación
 
+## 24/10/2026. Preparación Square real con activación cerrada
+
+Partida a1c1c89. Entorno explícito en cliente, OAuth, renovación, cifrado,
+SDK/CSP y conciliación. SquareSandbox conserva compatibilidad; SquareClient
+exige capacidad de cobro en real. Código enabled=false y política privada
+Sandbox, sin RPC de activación ni instalación de claves reales.
+
+106 unitarias, 106 DB, tipos, lint y build aprobados. Quince casos Chrome/WebKit
+con proveedor simulado, capturas revisadas. Fallos conservados: prefijo invertido,
+fixtures sin entorno, inferencia any de sedes y cuatro casos de guion que leían
+casillas antes de cargar la oferta. Corregidos sin rebajar validación.
+
+Evidencia .local/square-live-prep: unit.log, database.log, typecheck-fixed.log,
+lint.log, build.log, browser-card.log y browser-fixed.log. Migración 90 en staging y principal
+con migrate.mjs backup/apply/verify, 15 tablas previas intactas por entorno. Auditoría
+readiness-before bloquea el esquema antiguo; readiness-after pasa la configuración
+del vendedor Sandbox. Publicación del código pendiente al guardar esta entrada.
+
+El desafío aislado se repite con resultados nuevos en sca-isolated.local.json;
+tres OK con un error externo cada uno, cero peticiones de creación financiera.
+La expectativa estricta sigue fallando. Relectura antigua conserva desfase de
+cancelación. Soporte autorizado, pero sesión separada del foro pendiente; no se
+envían IDs públicamente ni se afirma envío. Ver SQUARE_PRODUCTION_PREPARATION.
+
 ## 24/10/2026. Segunda localización y límites de Square real
 
 Partida e791e6f. Cambio acotado en square-sandbox.ts y square-reconcile.ts:

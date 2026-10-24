@@ -1,5 +1,25 @@
 # Incidencias de Square Sandbox, 24/10/2026
 
+## Nueva comprobación del 24/10 y preparación real cerrada
+
+Relectura de las suscripciones originales mediante API 2026-09-16 y
+2026-08-19: mismo desfase de cancelación. Sin nuevas suscripciones ni cambios
+de fecha. El desafío aislado se repite en Chrome con y sin contacto completo,
+y en WebKit. Tres resultados OK y un TypeError de Square por caso;
+purchaseDetails sigue ausente. La comprobación estricta falla. Cero peticiones
+de CreateCard, CreatePayment o CreateSubscription; no se oculta el error.
+
+Evidencia nueva en .local/square-live-prep/sca-isolated.local.json,
+sca-isolated.log y square-readonly-followup.log. Se conservan los originales.
+El titular autoriza el envío a soporte el 24/10. Square redirige su contacto
+oficial de desarrolladores al foro, con sesión propia pendiente. No se ha
+enviado ni publicado el informe. No subir identificadores a un hilo público.
+
+Se prepara el cliente real y la migración 90, sin habilitarlos. El procedimiento
+actual está en SQUARE_PRODUCTION_PREPARATION.md y RELEASE_READINESS. Las
+referencias anteriores a código y migración pendientes son históricas; los
+bloqueos del proveedor, vendedor, configuración y prueba real siguen abiertos.
+
 ## Seguimiento del 24/10: reproducción aislada y segunda localización
 
 Revisión iniciada en e791e6f. No se ha contactado con soporte. El propietario

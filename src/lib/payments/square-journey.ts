@@ -1,16 +1,22 @@
-import type {SquareSandbox} from './square-sandbox.ts';
+import type {SquareClient} from './square-sandbox.ts';
 import {squareSandboxMailRecipients} from './staging-policy.mjs';
+import {liveSquareCandidateReady,type SquareEnvironment} from './square-environment.ts';
 export type SquareBindings={customer_id:string|null;card_id:string|null;plan_id:string|null;variation_id:string|null;subscription_id:string|null;order_id:string|null;payment_id:string|null};
-export type SquareCheckoutRequest={operation:string;lease:string;contract:string;entity:string;merchant:string;location:string;name:string;email:string;amount:number;enrolment_fee?:number;currency:string;plan:string;kind:'month'|'once'|'enrolment';start:string;timezone?:string;flow?:'direct';cancelled?:boolean;bindings:SquareBindings};
+export type SquareCheckoutRequest={environment?:SquareEnvironment;operation:string;lease:string;contract:string;entity:string;merchant:string;location:string;name:string;email:string;amount:number;enrolment_fee?:number;currency:string;plan:string;kind:'month'|'once'|'enrolment';start:string;timezone?:string;flow?:'direct';cancelled?:boolean;bindings:SquareBindings};
 type Step='customer'|'card'|'plan'|'variation'|'subscription'|'order'|'payment';
 // The caller persists each result before the next side effect. Replaying a lost response
 // uses the same operation, payload and provider idempotency key, never a contact search.
 export function validateSquareJourney(r:SquareCheckoutRequest,env:NodeJS.ProcessEnv=process.env){
- if((!r.email?.endsWith('@example.test')&&!squareSandboxMailRecipients(env).includes(r.email))||!Number.isSafeInteger(r.amount)||r.amount<100||r.amount>10000000||r.currency!=='EUR')throw new Error('square_synthetic_payer_required');
+ if((r.environment||'sandbox')==='live'){
+  // Preflight only. The caller still requires the closed runtime and DB gates.
+  if(!liveSquareCandidateReady(env)||!/^\S+@\S+\.\S+$/.test(r.email))throw new Error('square_environment_mismatch');
+ }else if(!r.email?.endsWith('@example.test')&&!squareSandboxMailRecipients(env).includes(r.email))throw new Error('square_synthetic_payer_required');
+ if(!Number.isSafeInteger(r.amount)||r.amount<100||r.amount>10000000||r.currency!=='EUR')throw new Error('square_invalid_amount');
  const fee=r.enrolment_fee??0;
  if(!Number.isSafeInteger(fee)||fee<0||fee>1000000||(fee>0&&r.kind!=='month')||r.amount+fee>10000000)throw new Error('invalid_enrolment_fee');
 }
-export async function completeSquareJourney(square:SquareSandbox,r:SquareCheckoutRequest,source:string,bind:(kind:Step,id:string)=>Promise<void>,guard:()=>Promise<void>=async()=>{}){
+export async function completeSquareJourney(square:SquareClient,r:SquareCheckoutRequest,source:string,bind:(kind:Step,id:string)=>Promise<void>,guard:()=>Promise<void>=async()=>{}){
+ if(square.environment!==(r.environment||'sandbox'))throw new Error('square_environment_mismatch');
  validateSquareJourney(r);
  await square.verifyMerchant();
  const step=async(kind:Step,create:()=>Promise<string>)=>{const key=`${kind}_id` as keyof SquareBindings;await guard();const id=r.bindings[key]||await create();await bind(kind,id);r.bindings[key]=id;return id;};
@@ -27,7 +33,8 @@ export async function completeSquareJourney(square:SquareSandbox,r:SquareCheckou
 }
 // Cancellation recovery only retrieves existing resources. It never replays a
 // create request whose lost response could otherwise start a new charge.
-export async function recoverCancelledSquareJourney(square:SquareSandbox,r:SquareCheckoutRequest,bind:(kind:Step,id:string)=>Promise<void>){
+export async function recoverCancelledSquareJourney(square:SquareClient,r:SquareCheckoutRequest,bind:(kind:Step,id:string)=>Promise<void>){
+ if(square.environment!==(r.environment||'sandbox'))throw new Error('square_environment_mismatch');
  const b=r.bindings;await square.verifyMerchant();
  if(r.kind==='month'){
   if(!b.subscription_id){

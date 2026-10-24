@@ -1,5 +1,16 @@
 # Auditoría UX/UI de gymindex
 
+## 24/10/2026. Tarjeta y entorno Square
+
+Sin rediseño. SDK, etiqueta de tarjeta y botón de conexión preparados para
+entorno explícito, con real cerrado. Quince recorridos locales Chrome, móvil y
+WebKit: intención STORE/CHARGE, autorizaciones, petición única, comprobación de
+estado y baja con red perdida. SDK y API simulados, sin cobro externo. Capturas
+revisadas: sin solapes ni desbordamiento. Primeros cuatro fallos del guion por
+consultar casillas antes de cargar se conservan; espera corregida sin cambiar
+validación. No acredita interfaz Production habilitada ni Safari físico.
+Evidencia .local/square-live-prep/browser-fixed.log y browser-results.
+
 ## 24/10/2026. Confirmación de baja y pérdida de conexión
 
 Defecto comprobado: una baja aceptada dejaba visible la siguiente renovación

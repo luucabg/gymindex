@@ -1,5 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import {squareEndpoints} from './lib/payments/square-environment';
+import {squareConfigured,squareConfig} from './lib/payments/square-config';
 
 export async function proxy(request: NextRequest) {
   if (/^\/(es|en|pt)\/consent$/.test(request.nextUrl.pathname)) {
@@ -11,10 +13,11 @@ export async function proxy(request: NextRequest) {
   }
   if (/^\/(es|en|pt)\/pay$/.test(request.nextUrl.pathname)) {
     const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
-    const csp = ["default-src 'self'", `script-src 'self' 'nonce-${nonce}' https://sandbox.web.squarecdn.com ${process.env.NODE_ENV === 'development' ? "'unsafe-eval'" : ''}`,
-      "frame-src 'self' https://sandbox.web.squarecdn.com https://api.squareupsandbox.com", "connect-src 'self' https://sandbox.web.squarecdn.com https://pci-connect.squareupsandbox.com https://o160250.ingest.sentry.io",
-      "style-src 'self' 'unsafe-inline' https://sandbox.web.squarecdn.com", "font-src 'self' https://square-fonts-production-f.squarecdn.com https://d1g145x70srn7h.cloudfront.net https://cash-f.squarecdn.com",
-      "img-src 'self' data: blob: https://sandbox.web.squarecdn.com", "object-src 'none'", "base-uri 'self'", "frame-ancestors 'none'", "form-action 'self' https://api.squareupsandbox.com"].join('; ');
+    const endpoints=squareEndpoints[squareConfigured()?squareConfig().environment:'sandbox'];
+    const csp = ["default-src 'self'", `script-src 'self' 'nonce-${nonce}' ${endpoints.sdk} ${process.env.NODE_ENV === 'development' ? "'unsafe-eval'" : ''}`,
+      `frame-src 'self' ${endpoints.sdk} ${endpoints.payments}`, `connect-src 'self' ${endpoints.sdk} ${endpoints.pci} https://o160250.ingest.sentry.io`,
+      `style-src 'self' 'unsafe-inline' ${endpoints.sdk}`, "font-src 'self' https://square-fonts-production-f.squarecdn.com https://d1g145x70srn7h.cloudfront.net https://cash-f.squarecdn.com",
+      `img-src 'self' data: blob: ${endpoints.sdk}`, "object-src 'none'", "base-uri 'self'", "frame-ancestors 'none'", `form-action 'self' ${endpoints.payments}`].join('; ');
     const headers = new Headers(request.headers);
     headers.set('Content-Security-Policy', csp);
     const paymentResponse = NextResponse.next({request: {headers}});

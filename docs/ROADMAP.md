@@ -1,5 +1,14 @@
 # Roadmap vigente
 
+## 24/10/2026. Preparación técnica de Square real
+
+Adaptación explícita implementada localmente y migración 90 en ambos entornos, con real
+cerrado en código y base. 106 unitarias, 106 DB y quince recorridos simulados
+aprobados; copia y comparación de 15 tablas previas. Falta publicar el código y cerrar
+las dos incidencias externas, iPhone, vendedor elegible y configuración Production,
+y ensayo bancario acotado autorizado. Ver RELEASE_READINESS y
+SQUARE_PRODUCTION_PREPARATION. No se toca la cuota del iPhone ni el piloto facial.
+
 ## 24/10/2026. Segunda localización y transición pendiente a Square real
 
 Corrección de clasificación de avisos externos de otra localización del mismo

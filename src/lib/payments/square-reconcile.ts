@@ -1,23 +1,25 @@
 import type {SupabaseClient} from '@supabase/supabase-js';
 import type {Database} from '../db/database.types.ts';
-import type {SquareSandbox} from './square-sandbox.ts';
+import type {SquareClient} from './square-sandbox.ts';
 import {nextSquareMonth,squareInvoicePeriod,squarePaymentEvidence,type SquareInvoice,type SquareOrder,type SquarePayment,type SquareSubscription} from './square-evidence.ts';
 type Job=Database['public']['Tables']['provider_events']['Row'];
 type Binding=Database['public']['Tables']['square_contracts']['Row'];
 const done=(r:{error:unknown})=>{if(r.error)throw new Error('square_reconciliation_failed');};
 
-export async function reconcileSquareEvent(db:SupabaseClient<Database>,connect:(entity:string,location:string)=>Promise<SquareSandbox>,job:Job,deadline=Date.now()+35000){
- if(job.provider!=='square'||job.environment!=='sandbox')throw new Error('wrong_provider');
- const connection=await db.from('square_connections').select('*').eq('merchant_id',job.account_id).single();
+export async function reconcileSquareEvent(db:SupabaseClient<Database>,connect:(entity:string,location:string)=>Promise<SquareClient>,job:Job,deadline=Date.now()+35000){
+ if(job.provider!=='square'||!['sandbox','live'].includes(job.environment))throw new Error('wrong_provider');
+ const connection=await db.from('square_connections').select('*').eq('merchant_id',job.account_id).eq('environment',job.environment).single();
  if(connection.error||!connection.data)throw new Error('square_connection_missing');
+ if(connection.data.environment!==job.environment)throw new Error('square_environment_mismatch');
  if(job.event_type==='oauth.authorization.revoked'){
   done(await db.rpc('mark_square_revoked',{p_event:job.id,p_attempt:job.attempts}));return true;
  }
  const location=(connection.data.locations as {id:string}[])[0]?.id;
  if(!location)throw new Error('square_location_missing');
- const contexts=new Map<string,Promise<SquareSandbox>>();
+ const contexts=new Map<string,Promise<SquareClient>>();
  const context=(entity:string,loc:string)=>{const key=entity+':'+loc;let result=contexts.get(key);if(!result){result=connect(entity,loc);contexts.set(key,result);}return result;};
  let api=await context(connection.data.billing_entity_id,location);
+ if(api.environment!==job.environment)throw new Error('square_environment_mismatch');
  if(job.event_type==='gymindex.square.disputes'){
   const cursor=(job.checkpoint as {cursor?:string}).cursor;
   const page=await api.disputes(cursor);
@@ -56,7 +58,9 @@ export async function reconcileSquareEvent(db:SupabaseClient<Database>,connect:(
  if(contractId===null)return true;
  const [br,cr]=await Promise.all([db.from('square_contracts').select('*').eq('contract_id',contractId).eq('merchant_id',job.account_id).single(),db.from('student_contracts').select('*').eq('id',contractId).eq('provider','square').single()]);
  done(br);done(cr);if(!br.data||!cr.data)throw new Error('square_contract_mismatch');const b:Binding=br.data,c=cr.data;
+ if(c.account_id!==`square:${job.environment}:${job.account_id}`)throw new Error('square_environment_mismatch');
  api=await context(b.billing_entity_id,b.square_location_id);
+ if(api.environment!==job.environment)throw new Error('square_environment_mismatch');
  const bind=async(kind:string,id:string)=>{if(!id)throw new Error('square_resource_missing');done(await db.rpc('bind_square_resource',{p_event:job.id,p_attempt:job.attempts,p_contract:c.id,p_kind:kind,p_external:id}));};
  const adjustments=async(payment:SquarePayment)=>{
   if((payment.refund_ids?.length||0)>50)throw new Error('square_adjustment_limit');

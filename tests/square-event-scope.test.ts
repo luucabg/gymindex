@@ -8,11 +8,11 @@ import {SquareSandbox} from '../src/lib/payments/square-sandbox.ts';
 test('synthetic provider: only verified foreign customer references classify unmapped events',async()=>{
  for(const event of ['subscription.updated','invoice.payment_made','payment.updated']){
   let reference='12345678-1234-1234-1234-123456789abc',foreign=true,recorded=0;
-  const query={select:()=>query,eq:()=>query,single:async()=>({data:{billing_entity_id:'entity',locations:[{id:'location'}]}}),maybeSingle:async()=>({data:null})};
+  const query={select:()=>query,eq:()=>query,single:async()=>({data:{environment:'sandbox',billing_entity_id:'entity',locations:[{id:'location'}]}}),maybeSingle:async()=>({data:null})};
   const db={from:()=>query,rpc:async(name:string,args:Record<string,unknown>)=>{
    assert.equal(name,'record_square_external_event');assert.equal(args.p_contract,reference);assert.equal(args.p_customer,'customer');recorded++;return{data:foreign};
   }} as unknown as SupabaseClient<Database>;
-  const api={resourceReference:async()=>({customer_id:'customer',location_id:'location'}),invoice:async()=>({subscription_id:'subscription'}),payment:async()=>({customer_id:'customer',location_id:'location',order_id:'order'}),customer:async()=>({id:'customer',reference_id:reference})} as unknown as SquareSandbox;
+  const api={environment:'sandbox',resourceReference:async()=>({customer_id:'customer',location_id:'location'}),invoice:async()=>({subscription_id:'subscription'}),payment:async()=>({customer_id:'customer',location_id:'location',order_id:'order'}),customer:async()=>({id:'customer',reference_id:reference})} as unknown as SquareSandbox;
   const job={provider:'square',environment:'sandbox',id:'event',attempts:1,event_type:event,object_id:'object'} as Database['public']['Tables']['provider_events']['Row'];
   assert.equal(await reconcileSquareEvent(db,async()=>api,job),true);assert.equal(recorded,1);
   foreign=false;await assert.rejects(reconcileSquareEvent(db,async()=>api,job),/square_unmapped_resource/);
@@ -23,7 +23,7 @@ test('synthetic provider: only verified foreign customer references classify unm
 test('synthetic provider: verified external contracts on another owned location do not poison reconciliation',async()=>{
  for(const event of ['subscription.updated','invoice.payment_made','payment.updated']){
   let foreign=true,locationMerchant='merchant',reference='12345678-1234-1234-1234-123456789abc',recorded=0,writes=0;
-  const query={select:()=>query,eq:()=>query,single:async()=>({data:{billing_entity_id:'entity',locations:[{id:'primary'}]}}),maybeSingle:async()=>({data:null})};
+  const query={select:()=>query,eq:()=>query,single:async()=>({data:{environment:'sandbox',billing_entity_id:'entity',locations:[{id:'primary'}]}}),maybeSingle:async()=>({data:null})};
   const db={from:()=>query,rpc:async(name:string,args:Record<string,unknown>)=>{
    assert.equal(name,'record_square_external_event');assert.equal(args.p_contract,reference);assert.equal(args.p_customer,'customer');recorded++;return{data:foreign};
   }} as unknown as SupabaseClient<Database>;

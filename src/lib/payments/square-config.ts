@@ -1,5 +1,7 @@
 import {stagingSquareReady} from './staging-policy.mjs';
+import {liveSquareCandidateReady,squareLiveRelease} from './square-environment.ts';
 export function squareConfigured(env:NodeJS.ProcessEnv=process.env){
+ if(squareLiveRelease.enabled&&liveSquareCandidateReady(env))return true;
  if(stagingSquareReady(env))return true;
  try{
   const app=new URL(env.APP_URL||''),db=new URL(env.NEXT_PUBLIC_SUPABASE_URL||'');
@@ -11,5 +13,5 @@ export function squareConfigured(env:NodeJS.ProcessEnv=process.env){
 }
 export function squareConfig(env:NodeJS.ProcessEnv=process.env){
  if(!squareConfigured(env))throw new Error('square_not_configured');
- return {applicationId:env.SQUARE_APPLICATION_ID!,secret:env.SQUARE_APPLICATION_SECRET!,key:env.SQUARE_ENCRYPTION_KEY!,redirectUri:new URL('/api/square/oauth/callback',env.APP_URL).href};
+ return {environment:env.TUITION_PAYMENTS_PROVIDER==='square_live'?'live' as const:'sandbox' as const,applicationId:env.SQUARE_APPLICATION_ID!,secret:env.SQUARE_APPLICATION_SECRET!,key:env.SQUARE_ENCRYPTION_KEY!,redirectUri:new URL('/api/square/oauth/callback',env.APP_URL).href};
 }

@@ -21,7 +21,7 @@ export async function squareAction(_:FormState,form:FormData):Promise<FormState>
    // The user RPC verifies the owner's permission before the service operation.
    const result=await db.rpc('request_square_disconnect',{p_entity:entity});
    if(result.error||!result.data)throw new Error('disconnect_failed');
-   await revokeSquareToken(config.applicationId,config.secret,result.data);
+   await revokeSquareToken(config.applicationId,config.secret,result.data,fetch,config.environment);
    const finished=await systemClient().rpc('finish_square_disconnect',{p_entity:entity});
    if(finished.error)throw new Error('disconnect_failed');
   }else return{error:t.accessDenied};

@@ -45,7 +45,7 @@ export async function drainBilling(db:SupabaseClient<Database>){
     if(Date.now()>deadline-12000)break;
     try{
      if(c.status==='disconnected'){
-      const config=squareConfig();await revokeSquareToken(config.applicationId,config.secret,c.merchant_id);
+      const config=squareConfig();await revokeSquareToken(config.applicationId,config.secret,c.merchant_id,fetch,config.environment);
       if((await db.rpc('finish_square_disconnect',{p_entity:c.billing_entity_id})).error)throw new Error();
      }else await squareConnection(db,c.billing_entity_id,(c.locations as {id:string}[])[0].id,deadline-2000);
     }catch{failed++;}

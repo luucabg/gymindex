@@ -1,0 +1,77 @@
+# Preparación de Square real
+
+24/10/2026. Preparación técnica sin activar cobros. Stripe conserva la suscripción
+SaaS. Square se reserva a cuotas deportivas nuevas. La evidencia publicada se
+registra en RELEASE_READINESS, separada de pruebas simuladas y Sandbox externo.
+
+## Controles implementados
+
+Cliente HTTP, OAuth, renovación, SDK y CSP usan entorno explícito. Una escritura
+real comprueba vendedor ACTIVE, país ES/IE, sede EUR y CREDIT_CARD_PROCESSING.
+Rechaza fuentes estáticas de prueba. Credenciales y fuentes reales se cifran
+asociadas a aplicación, entorno, entidad u operación y finalidad. El cifrado
+Sandbox anterior sigue siendo legible. No se envían tokens OAuth al navegador.
+
+Eventos y cuentas conservan el entorno. Correo, nombre e importe no identifican
+contratos. Se mantienen matrícula, cobertura, deuda, bajas e idempotencia.
+La migración 202610240090 conserva Sandbox y live_authorized=false. La política
+privada no se puede modificar como anon, authenticated o service_role. No hay
+RPC de activación. Una instalación con conexiones existentes no puede cambiar
+de entorno o aplicación para reutilizarlas. No admite ambos modos en una base.
+
+squareLiveRelease.enabled permanece false. Las variables de Vercel no abren
+cobros y la puerta de publicación rechaza instalaciones no autorizadas. No se
+instalan secretos reales ni se amplían países, monedas o acceso comercial.
+
+## Auditoría de solo lectura
+
+```powershell
+node --experimental-strip-types scripts/check-square-readiness.mjs --sandbox --entity UUID_DEL_TITULAR
+node --experimental-strip-types scripts/check-square-readiness.mjs --live --entity UUID_DEL_TITULAR
+```
+
+Lee .env.payment-staging.local o .env.square-live.local según el modo. El segundo
+archivo está ignorado y aún sin configurar. Rechaza otro dominio, base o
+aplicación antes de consultar Square. Inspecciona exactamente la entidad indicada,
+la política, identidad OAuth, vigencia y sedes. No renueva tokens, solicita OAuth,
+cobra, crea clientes ni registra webhooks. No usar claves de otra cuenta ni
+un token personal del vendedor.
+
+configurationPassed solo describe configuración. activationAllowed permanece
+false y las comprobaciones externas pendientes se enumeran aparte. Sin archivo
+real devuelve configuration_file_missing y salida distinta de cero. La salida
+no contiene secretos ni datos de pagadores.
+
+## Condiciones pendientes para activar
+
+1. Completar Safari físico y aclarar con Square el desafío STORE y las fechas.
+   El 24/10 se autoriza enviar el informe; la autorización no acredita su envío.
+2. Identificar vendedor y sede reales habilitados. Puede ser otro vendedor
+   distinto de Felipe. No declarar una categoría jurídica falsa ni deducir
+   elegibilidad del país del SaaS o de Sandbox ACTIVE.
+3. Con autorización específica, instalar las credenciales Production exclusivas
+   de gymindex. OAuth: https://gymindex.app/api/square/oauth/callback.
+   Webhook firmado: https://gymindex.app/api/square/webhook. No activar un
+   webhook esperando que una instalación cerrada acepte sus avisos.
+4. Tras cerrar bloqueos y revisar evidencia, autorizar por separado la política
+   real y una versión que habilite el modo real. Comprobar identidad, permisos,
+   sede, expiración, firma, eventos y ejecutores alojados. El retorno del navegador
+   no confirma pago ni concede cobertura.
+5. Aprobar antes del cargo un importe real acotado y su devolución. Verificar
+   recibo, conciliación, tarjeta, baja y recuperación. No garantizar ausencia de
+   comisiones. Sandbox o descuento total no verifican el recorrido bancario.
+6. Delimitar contratos nuevos: OAuth no importa ni migra suscripciones de otro
+   SaaS. No debe haber dos renovadores. Avisos ambiguos de actividad anterior
+   conservan revisión, no se ignoran en bloque.
+
+Pruebas locales: square-production, square-readiness, square-secrets,
+tests/db/square-production y e2e/square-card. Esta última simula SDK y API.
+Ninguna acredita vendedor Production o cargo real. Las reproducciones externas
+se conservan en SQUARE_SANDBOX_INCIDENTS.
+
+Fuentes oficiales consultadas el 24/10/2026:
+[OAuth](https://developer.squareup.com/docs/oauth-api/movetoprod),
+[renovación](https://developer.squareup.com/docs/oauth-api/best-practices),
+[SDK](https://developer.squareup.com/docs/web-payments/quickstart/deploy-app),
+[CSP](https://developer.squareup.com/docs/web-payments/content-security-policy)
+y [webhooks](https://developer.squareup.com/docs/webhooks/movetoprod).

@@ -9,7 +9,7 @@ import {billingAction} from '@/modules/billing/actions';
 import {stripeAction} from '@/modules/billing/stripe-actions';
 import {squareAction} from '@/modules/billing/square-actions';
 import {stripeConfigured} from '@/lib/payments/stripe';
-import {squareConfigured} from '@/lib/payments/square-config';
+import {squareConfigured,squareConfig} from '@/lib/payments/square-config';
 import type {PageProps} from './academy-pages';
 import type {TuitionProvider} from '@/lib/payments/tuition-options';
 
@@ -34,6 +34,7 @@ export async function TuitionSettings({locale,context,query}:PageProps) {
  </ActionForm>;
  const stripe=stripeConnections.find(c=>c.billing_entity_id===entity?.id),square=squareConnections.find(c=>c.billing_entity_id===entity?.id);
  const stripeEnabled=stripeConfigured(),squareEnabled=squareConfigured();
+ const squareEnvironment=squareEnabled?squareConfig().environment:'sandbox';
  const squareCountry=Boolean(entity&&['ES','IE'].includes(entity.country));
  const squareConnected=square?.status==='connected'&&!square.last_error;
  const entityLocations=locations.filter(l=>links.some(link=>link.location_id===l.id&&link.billing_entity_id===entity?.id));
@@ -46,7 +47,7 @@ export async function TuitionSettings({locale,context,query}:PageProps) {
  return <section className="tuition-settings app-section" id="collection-settings" aria-labelledby="collection-title">
   <div className="section-toolbar"><h2 id="collection-title">{tr(locale,'Cómo cobras a tus alumnos','How you collect student fees','Como cobra aos seus alunos')}</h2><Settings2 size={20} aria-hidden/></div>
   <p className="tuition-intro">{tr(locale,'Conecta la cuenta del titular y elige cómo cobrar las nuevas cuotas.','Connect the recipient’s account and choose how to collect new memberships.','Ligue a conta do titular e escolha como cobrar as novas quotas.')}</p>
-  <p className="tuition-test-note">{tr(locale,'Conexiones en modo de prueba. No se realizan cargos reales.','Connections are in test mode. No real charges are made.','Ligações em modo de teste. Não são efetuadas cobranças reais.')}</p>
+  {squareEnvironment==='sandbox'&&<p className="tuition-test-note">{tr(locale,'Conexiones en modo de prueba. No se realizan cargos reales.','Connections are in test mode. No real charges are made.','Ligações em modo de teste. Não são efetuadas cobranças reais.')}</p>}
   {query.square==='error'&&<p className="form-message error" role="alert">{tr(locale,'Square no se ha conectado. Comprueba que la cuenta de prueba pertenece al país del titular y vuelve a intentarlo.','Square was not connected. Check that the test account matches the recipient’s country and try again.','O Square não foi ligado. Verifique se a conta de teste pertence ao país do titular e tente novamente.')}</p>}
   {query.square==='connected'&&<p className="form-message success" role="status">{tr(locale,'Square conectado. Revisa las sedes y guarda tu preferencia.','Square connected. Check the locations and save your preference.','Square ligado. Verifique os locais e guarde a sua preferência.')}</p>}
   {!entity?<div className="tuition-empty"><Landmark size={28} aria-hidden/><h3>{tr(locale,'¿Quién recibe el dinero?','Who receives the money?','Quem recebe o dinheiro?')}</h3><p>{tr(locale,'Añade el titular de los cobros de una sede para conectar su cuenta.','Add a location’s payment recipient to connect their account.','Adicione o titular dos recebimentos de um local para ligar a sua conta.')}</p><a className="button button-blue" href="#billing-entities">{tr(locale,'Añadir titular de cobros','Add payment recipient','Adicionar titular dos recebimentos')}</a></div>:<>
@@ -68,7 +69,7 @@ export async function TuitionSettings({locale,context,query}:PageProps) {
      <p>{tr(locale,'Mensualidades, meses sueltos y matrículas con tarjeta.','Card payments for monthly plans, single months and enrolment.','Mensalidades, meses avulsos e inscrições com cartão.')}</p>
      {entity.preferred_tuition_provider==='square'&&<p className="tuition-selected"><CheckCircle2 size={16} aria-hidden/>{tr(locale,'Preferido para nuevas cuotas','Preferred for new memberships','Preferido para novas quotas')}</p>}
      {!squareCountry?<p className="tuition-unavailable">{tr(locale,'Square no está habilitado en gymindex para este país. Las pruebas actuales cubren España e Irlanda.','Square is not enabled in gymindex for this country. Current tests cover Spain and Ireland.','O Square não está ativo no gymindex para este país. Os testes atuais abrangem Espanha e Irlanda.')}</p>:!squareEnabled?<p className="tuition-unavailable">{tr(locale,'La conexión Square todavía no está habilitada en este entorno.','Square connections are not enabled in this environment yet.','A ligação Square ainda não está ativa neste ambiente.')}</p>:<>
-      {squareReady?preference('square'):!squareConnected&&writable&&<SquareConnect locale={locale} entity={entity.id} connected={Boolean(square)}/>}
+      {squareReady?preference('square'):!squareConnected&&writable&&<SquareConnect locale={locale} entity={entity.id} connected={Boolean(square)} environment={squareEnvironment}/>}
       {square?.last_error&&<p role="alert" className="tuition-unavailable">{tr(locale,'Hay que verificar la conexión. Tus cuotas y pagos se conservan.','The connection needs verification. Your memberships and payments are preserved.','É necessário verificar a ligação. As quotas e os pagamentos estão preservados.')}</p>}
      </>}
     </section>
@@ -83,7 +84,7 @@ export async function TuitionSettings({locale,context,query}:PageProps) {
    </details>}
    <div className="tuition-manual"><div><h3>{tr(locale,'Efectivo o transferencia','Cash or bank transfer','Dinheiro ou transferência')}</h3><p>{tr(locale,'Sin conectar una cuenta. Registra el pago cuando recibas el dinero.','No account connection required. Record payments when you receive the money.','Sem ligar uma conta. Registe o pagamento quando receber o dinheiro.')}</p></div>{preference('manual')}</div>
    <p className="tuition-preservation"><CheckCircle2 size={18} aria-hidden/>{tr(locale,'Esta preferencia se aplica a nuevas cuotas. Los contratos, tarjetas y períodos pagados existentes mantienen su proveedor.','This preference applies to new memberships. Existing contracts, cards and paid periods keep their provider.','Esta preferência aplica-se a novas quotas. Os contratos, cartões e períodos pagos existentes mantêm o fornecedor.')}</p>
-   {square&&squareEnabled&&writable&&<details className="app-details"><summary>{tr(locale,'Gestionar conexión Square','Manage Square connection','Gerir ligação Square')}</summary><SquareConnect locale={locale} entity={entity.id} connected/>
+   {square&&squareEnabled&&writable&&<details className="app-details"><summary>{tr(locale,'Gestionar conexión Square','Manage Square connection','Gerir ligação Square')}</summary><SquareConnect locale={locale} entity={entity.id} connected environment={squareEnvironment}/>
     <details className="app-details"><summary>{tr(locale,'Desconectar Square','Disconnect Square','Desligar Square')}</summary><p>{tr(locale,'Revoca el acceso de gymindex. Las suscripciones siguen en Square: desconectar no las cancela. Gestiona allí cualquier cobro pendiente.','Revoke gymindex access. Subscriptions remain in Square: disconnecting does not cancel them. Manage outstanding charges there.','Revoga o acesso do gymindex. As subscrições continuam no Square: desligar não as cancela. Gira lá as cobranças pendentes.')}</p><ActionForm action={squareAction} locale={locale} label={tr(locale,'Revocar acceso','Revoke access','Revogar acesso')}><input type="hidden" name="locale" value={locale}/><input type="hidden" name="operation" value="disconnect"/><input type="hidden" name="entity_id" value={entity.id}/></ActionForm></details>
    </details>}
   </>}
