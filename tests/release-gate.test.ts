@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {posix} from 'node:path';
 import {releaseChecks,verifyRelease} from '../scripts/verify-release.mjs';
 import {canSkipBuild} from '../scripts/ignore-build.mjs';
 test('release gate stops at every failed check, so a failed suite cannot reach the build',()=>{
@@ -14,7 +15,13 @@ test('Vercel and CI execute the same checkout gate',()=>{
  const config=JSON.parse(readFileSync('vercel.json','utf8'));
  assert.equal(config.buildCommand,'node scripts/verify-release.mjs');
  assert.equal(config.ignoreCommand,'node scripts/ignore-build.mjs');
- assert.deepEqual(config.git?.deploymentEnabled,{main:true,'*':false},'Only the configured production branch has an authorized automatic deployment environment');
+ const rules=config.git?.deploymentEnabled;
+ assert.ok(rules&&typeof rules==='object');
+ for(const branch of ['main','codex/square-v4','feature/payments','fix/forms/mobile','preview']){
+  const matches=Object.entries(rules).filter(([pattern])=>posix.matchesGlob(branch,pattern));
+  const enabled=matches.length===0||matches.some(([,value])=>value===true);
+  assert.equal(enabled,branch==='main',`Unexpected automatic deployment for ${branch}`);
+ }
  assert.match(readFileSync('.github/workflows/verify.yml','utf8'),/run: node scripts\/verify-release.mjs/);
 });
 

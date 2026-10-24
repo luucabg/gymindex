@@ -17,7 +17,9 @@ Conservar alertas, Stripe SaaS y cierres de Square real y biometría.
 
 Fuentes oficiales consultadas con Context7: Vercel git.deploymentEnabled
 y VERCEL_GIT_PREVIOUS_SHA. La coincidencia main=true permite main aunque
-también coincida con *=false. Evidencias en .local/deployment-audit.
+también coincida con **=false. La primera regla con un solo asterisco no
+cubría codex/square-v4: regresión reproducida y ajustada para ramas anidadas.
+Evidencias en .local/deployment-audit, incluida branch-red.log.
 
 
 ## 24/10/2026. Square real preparado, publicado y desactivado
