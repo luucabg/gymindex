@@ -1,5 +1,30 @@
 # Auditoría UX/UI de gymindex
 
+## 25/10/2026. Casillas de autorización del pagador
+
+Defecto comprobado al abrir la cuota ficticia del iPhone en staging: la clase
+compartida checkbox-label no tenía estilo y heredaba la columna del formulario.
+Chrome centraba la casilla sobre su texto; WebKit también separaba las líneas.
+Se corrige la clase compartida, con casilla de 20 px, etiqueta táctil de al menos
+44 px y texto al lado, con separación de 12 px. Se conservan etiquetas nativas,
+foco, condiciones, importes y marcado manual. Sin JavaScript ni dependencias nuevas.
+
+Usos localizados en código: oferta del pagador, tarjeta Square, matrícula y
+acciones de cuota del alumno. Se conservan los estilos específicos de matrícula;
+no se ha probado ese formulario privado en navegador en este bloque.
+Prueba roja: dos casos móviles fallan con casillas de 13 px antes del cambio.
+Prueba verde: seis recorridos STORE y CHARGE en escritorio, Chrome móvil y
+WebKit. Se comprueban tamaño, proximidad al texto, toque de la etiqueta, ausencia
+de selección inicial y el flujo existente de importe y petición única.
+Pasarela y API simuladas en estas seis pruebas, sin tokenización externa ni cargos.
+
+Impeccable aplicado como mantenimiento acotado. El detector señala el tamaño
+14 px ya usado en la aplicación como aviso de escala tipográfica; se conserva
+la tipografía de los formularios. Sin nuevo diseño, por lo que no se consultan
+Arc ni 21st para esta corrección. Evidencias privadas en .local/cloud-recovery,
+checkbox-red-20261025.log, checkbox-green-20261025.log y capturas de la cuota.
+Publicación y comprobación alojada pendientes de sus puertas.
+
 ## 24/10/2026. Estado de operación y entrega de avisos
 
 Mejora acotada, sin rediseño. operations-status.tsx usa las mismas causas que

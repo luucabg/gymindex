@@ -20,6 +20,12 @@ for(const monthly of [true,false])test(`Square Sandbox card remains explicit and
  });
  await page.goto('/es/pay#'+'b'.repeat(64));
  await expect(page.getByRole('checkbox')).toHaveCount(monthly?3:1);
+ for(const label of await page.locator('label.checkbox-label').all()){
+  const checkbox=label.getByRole('checkbox');await expect(checkbox).not.toBeChecked();
+  const layout=await label.evaluate(element=>{const input=element.querySelector('input')!.getBoundingClientRect(),text=Array.from(element.childNodes).find(node=>node.nodeType===Node.TEXT_NODE&&node.textContent?.trim())!;const range=document.createRange();range.selectNodeContents(text);const line=range.getClientRects()[0];return{width:input.width,height:input.height,labelHeight:element.getBoundingClientRect().height,gap:line.left-input.right,offset:Math.abs(line.top-input.top)};});
+  expect(layout.width).toBeGreaterThanOrEqual(20);expect(layout.height).toBeGreaterThanOrEqual(20);expect(layout.labelHeight).toBeGreaterThanOrEqual(44);expect(layout.gap).toBeGreaterThanOrEqual(8);expect(layout.offset).toBeLessThan(8);
+  await label.click();await expect(checkbox).toBeChecked();await label.click();await expect(checkbox).not.toBeChecked();
+ }
  for(const checkbox of await page.getByRole('checkbox').all())await checkbox.check();
  await page.getByRole('button',{name:'Continuar al pago seguro',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Tarjeta de prueba',exact:true})).toBeVisible();
