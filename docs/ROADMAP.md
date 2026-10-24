@@ -1,5 +1,14 @@
 # Roadmap vigente
 
+## 24/10/2026. Recuperación, avisos externos y drenaje de colas
+
+Fuente a39ce3e. Publicado a39ce3e en gymindex.app y staging, con CI 40116786714 y puertas propias del mismo checkout aprobadas. Migración 91, monitor nativo activo y comprobaciones públicas móviles aprobadas en ambos dominios. Las entregas reales de avisos se han probado en staging; en producción se ha verificado configuración y ejecución del monitor, sin introducir un fallo artificial.
+La recuperación local con Auth real/R2, el aviso externo y el drenaje alojado
+de archivos ya tienen evidencia reproducible. No equivalen a recuperación
+regional, carga ilimitada o pagos reales. Próximo paso humano: firmas y
+recorrido de iPhone según PILOT_IPHONE; después lote facial acotado en staging.
+Square real continúa cerrado y conserva los bloqueos externos de su matriz.
+
 ## 24/10/2026. Corrección de despliegues automáticos
 
 Publicado 2984c75 en ambos dominios. Solo main genera despliegues automáticos;

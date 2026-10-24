@@ -1,5 +1,22 @@
 # Auditoría UX/UI de gymindex
 
+## 24/10/2026. Estado de operación y entrega de avisos
+
+Mejora acotada, sin rediseño. operations-status.tsx usa las mismas causas que
+el monitor y distingue sin configurar, configurado, revisión atrasada y entrega
+confirmada. Muestra todas las causas relevantes para evitar que un atraso
+oculte un fallo HTTP. Separa trabajos retenidos de los pendientes accionables.
+
+Tres pruebas completas con Auth/MFA reales y pagos desactivados: escritorio,
+WebKit iPhone y Android. Configuración, fallo HTTP ficticio, latido viejo,
+entrega pendiente y confirmada verificados. Capturas en .local/v5/screenshots,
+operations-alerts-*.png, revisadas. Sin solapes ni desbordamiento de página;
+la tabla operativa ancha conserva su desplazamiento horizontal en móvil.
+Los pesos tipográficos de WebKit Windows requieren contraste en Safari físico.
+Impeccable detect --json del componente devuelve []. No se consultan Arc/21st
+ni se introducen dependencias para este mantenimiento de un componente existente.
+Las simulaciones de UI no sustituyen los dos correos reales recibidos en Gmail.
+Publicado a39ce3e en gymindex.app y staging, con CI 40116786714 y puertas propias del mismo checkout aprobadas. Migración 91, monitor nativo activo y comprobaciones públicas móviles aprobadas en ambos dominios. Las entregas reales de avisos se han probado en staging; en producción se ha verificado configuración y ejecución del monitor, sin introducir un fallo artificial.
 
 ## 24/10/2026. Tarjeta y entorno Square
 

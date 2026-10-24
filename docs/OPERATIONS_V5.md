@@ -1,5 +1,42 @@
 # Operación V5, etapa A
 
+## 24/10/2026. Monitor nativo y recuperación verificable
+
+Publicado a39ce3e en gymindex.app y staging, con CI 40116786714 y puertas propias del mismo checkout aprobadas. Migración 91, monitor nativo activo y comprobaciones públicas móviles aprobadas en ambos dominios. Las entregas reales de avisos se han probado en staging; en producción se ha verificado configuración y ejecución del monitor, sin introducir un fallo artificial.
+El monitor de un minuto consulta salud agregada y respuestas de los despachos
+existentes. No depende de que Vercel o la cola de correo funcionen. La credencial
+Resend ya autorizada del proyecto se guarda en Vault como gymindex_operations_resend;
+nunca instalar una credencial de producción en staging. Las tablas de control
+privadas no tienen permisos para anon, authenticated o service_role.
+
+Aprovisionar solo tras comprobar proyecto, copia, migración 91, origen y
+destinatario. scripts/provision-operations-monitor.sql exige configuración privada
+y credencial existente. No contiene secretos ni habilita el monitor. Se activa
+expresamente tras revisar su salud. Conserva los cuatro despachos que existan;
+no crea el ejecutor facial en producción si estaba desactivado o ausente.
+
+Un episodio genera un aviso de apertura y otro de recuperación. El mensaje
+contiene agregados, entorno y enlace privado de plataforma. Guarda el estado
+separado de la cola ordinaria; repite con igual carga e Idempotency-Key y máximo
+tres intentos. Si se pierde una confirmación, no repetir después de 22 h:
+Resend conserva la idempotencia 24 h. No inventar un estado de entrega; el
+webhook firmado actualiza email_delivery_events y el monitor lo contrasta.
+
+Las tareas retenidas en infinity y los destinatarios .test no generan atrasos
+accionables de correo. Los latidos antiguos con trabajo real y los fallos HTTP
+sí se muestran. Revisar configuración cuando el monitor lleva más de tres
+minutos sin comprobar; correo/conciliación se avisan a partir de 15 minutos,
+archivos a una hora y ausencia de latido a 20 minutos cuando corresponde.
+Una caída de Supabase completo o Resend impide este canal; no hay monitor
+independiente de ambos proveedores ni un servicio de guardia contratado.
+
+Para restaurar: usar proyecto aislado, configurar Auth y secretos por separado,
+rehidratar Vault con claves del destino y verificar archivos. Mantener colas
+retenidas, monitores y biometría cerrados antes de abrir rutas. Conciliar con
+los proveedores antes de reanudar cada efecto externo. El ensayo ejecutado usa
+datos ficticios y dos Supabase locales completos; prueba Auth y R2, no una
+restauración del plano de control alojado ni sus credenciales de producción.
+
 La matriz vigente está en RELEASE_READINESS.md. Esta guía describe mecanismos y reproducción, no certifica por sí sola su ejecución. El historial anterior se conserva en PROJECT_STATUS y HANDOFF_LATEST.
 
 ## Incidencias
@@ -18,7 +55,7 @@ Supabase pg_cron invoca por POST mediante pg_net los endpoints alojados. La cred
 
 Estas son cotas, no rendimiento garantizado. Si el proveedor tarda, se procesa menos. La continuidad depende de la siguiente invocación, no de un proceso vivo en el PC. Las reservas abandonadas vencen solas. Los borrados repetidos de claves ausentes son idempotentes. Un objeto no se marca eliminado hasta borrar su contenido temporal y final. El acceso rechaza la caducidad aunque el proveedor de almacenamiento falle. La limpieza no borra asistencias ni aplica la caducidad de fotos a documentos de consentimiento.
 
-`operation_runs` conserva la última ejecución por cola, con contadores y código de error genérico. `operation_backlog` mide pendientes, fallidos y fecha más antigua. Solo el servicio tiene acceso directo. El panel de plataforma exige MFA y muestra los agregados, sin correos, tokens ni claves de archivos. Alerta por errores, trabajo de correo/conciliación de más de 15 minutos o archivos caducados de más de una hora. Son umbrales de operación, no plazos contractuales. No hay alertas externas nuevas ni garantía de respuesta humana permanente.
+`operation_runs` conserva la última ejecución por cola, con contadores y código de error genérico. `operation_backlog` mide pendientes, fallidos y fecha más antigua. Solo el servicio tiene acceso directo. El panel de plataforma exige MFA y muestra los agregados, sin correos, tokens ni claves de archivos. Alerta por errores, trabajo de correo/conciliación de más de 15 minutos o archivos caducados de más de una hora. Son umbrales de operación, no plazos contractuales. La migración 91 y el aprovisionamiento explícito descrito a continuación añaden avisos externos. No hay garantía de respuesta humana permanente.
 
 ## Reproducción local
 
@@ -51,7 +88,7 @@ En otro terminal:
 
 ```powershell
 node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config playwright.operations.config.ts
-node scripts/restore-rehearsal.mjs
+node --experimental-strip-types scripts/restore-rehearsal-full.mjs --synthetic-only
 node scripts/export-review.mjs
 ```
 
@@ -67,13 +104,16 @@ CI está preparada en `.github/workflows/verify.yml`, manual o en solicitudes de
 4. Dejar actuar los arrendamientos y el retroceso de reintentos. Para un aviso agotado, revisar la identidad de cuenta y el objeto en Sandbox antes de cualquier intervención de mantenimiento. No existe un botón para reactivar avisos agotados. La conciliación periódica vuelve a consultar contratos desactualizados con un nuevo aviso deduplicado por hora; conserva el aviso fallido original como diagnóstico. No crear otro checkout ni otra suscripción para recuperarlo.
 5. Comprobar el saldo por período, identificadores originales, reducción de pendientes y última sincronización. Una respuesta HTTP 200 no demuestra que toda una cola esté vacía.
 
-## Restauración
+## Restauración inicial, conservada como antecedente
+
+El ensayo ampliado vigente está descrito al principio de este documento y en
+HANDOFF_LATEST. El procedimiento siguiente es el ensayo anterior con Auth mínimo.
 
 `scripts/restore-rehearsal.mjs` crea dos bases nuevas de nombre aleatorio en el PostgreSQL de Supabase local, aplica las migraciones, genera datos sintéticos, hace pg_dump y pg_restore y comprueba lectura por propietario y rechazo entre organizaciones. Retiene las colas restauradas con available_at y locked_at en infinito. Elimina únicamente las bases que acaba de crear. No conecta una API de pagos ni envía correo. El dump sintético queda en .local/v5, excluido de Git.
 
 Esto ensaya esquema, datos de aplicación y RLS con un esquema Auth mínimo. No prueba restaurar un proyecto Supabase completo, identidades reales, Vault, cron, R2 ni recuperación ante pérdida de región. No ejecutar este procedimiento contra la base existente.
 
-Antes de una recuperación real: copia cifrada de DB, inventario de objetos y configuración, entorno nuevo aislado con ejecutores y pagos desactivados; restaurar y validar permisos; reconciliar con los proveedores en lectura; identificar operaciones ya cobradas o enviadas después de la copia; revisar cada cola retenida y liberar por lotes. No reactivar un worker sobre un snapshot antiguo sin esa conciliación. Los archivos ya caducados se mantienen inaccesibles y no deben resucitar desde una copia. Restaurar almacenamiento y Auth completo requiere un ensayo adicional autorizado.
+Antes de una recuperación real: copia cifrada de DB, inventario de objetos y configuración, entorno nuevo aislado con ejecutores y pagos desactivados; restaurar y validar permisos; reconciliar con los proveedores en lectura; identificar operaciones ya cobradas o enviadas después de la copia; revisar cada cola retenida y liberar por lotes. No reactivar un worker sobre un snapshot antiguo sin esa conciliación. Los archivos ya caducados se mantienen inaccesibles y no deben resucitar desde una copia. El ensayo del 24/10 ya incluye Auth real en instalaciones locales nuevas y R2 de staging. Sigue pendiente la recuperación del proyecto alojado completo y su configuración del proveedor.
 
 ## Staging de pagos
 

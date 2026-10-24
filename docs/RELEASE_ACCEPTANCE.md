@@ -1,5 +1,39 @@
 # Aceptación del piloto
 
+## 24/10/2026. Recuperación, avisos externos y drenaje de colas
+
+- Fuente a39ce3e: npm test aprueba 107, npm run test:db aprueba 110;
+  tipos, lint y compilación local de producción aprobados. Los dobles de
+  pg_net, cron y respuestas de correo en PGlite están declarados en la prueba.
+- Recuperación: node --experimental-strip-types scripts/restore-rehearsal-full.mjs
+  --synthetic-only. Ensayo ad81d2174ece con dos Supabase locales nuevos y Auth
+  real, copia cifrada remota en R2 de staging, archivos por hash, Vault nuevo,
+  aislamiento y acceso móvil. Colas de correo y pagos retenidas, cero llamadas
+  biométricas o cargos. Tres objetos temporales retirados, cero fallos de limpieza.
+  Ejecutado sobre el árbol antes del commit; sus 256 archivos de aplicación y 91 migraciones coinciden con a39ce3e, normalizando finales de línea. No es restauración de un proyecto cloud.
+- Carga SQL: 340 avisos entre 22 cuentas y 160 correos entre dos academias.
+  Primer turno justo, continuación, vencimiento de reserva y rechazo del
+  trabajador antiguo. No llamadas a Stripe/Square ni correos de esa carga.
+- Staging nativo: señal artificial synthetic_alert_probe, un aviso de apertura
+  y uno de recuperación reales. Firma del webhook registra delivered; Gmail
+  contiene uno de cada asunto. Repetición tras pérdida de confirmación devuelve
+  el mismo ID de Resend. No se ha provocado una caída real del proveedor.
+- Carga alojada R2: 221 archivos ficticios, 138 y 83 retirados en dos ciclos;
+  cierre 17:33:22 UTC. Primer ciclo 69 por academia; último archivo a 555 s
+  desde encolar y 675 s desde caducar. Verificados 221 errores 404 de lectura;
+  metadatos, organizaciones y usuarios creados por esta prueba eliminados.
+- Navegador: node scripts/local-v3.mjs script --payments-disabled
+  node_modules/@playwright/test/cli.js test platform.spec.ts
+  --config playwright.operations.config.ts --project desktop --project iphone
+  --project android. Tres aprobados, con MFA real, invitación, primera sede,
+  navegación, ES/EN/PT y estados nuevos del monitor. Capturas inspeccionadas.
+- Fallos conservados: nombres de columna y propietario de tablas Auth en los
+  dos primeros ensayos, corregidos antes del éxito; recargas del servidor dev,
+  selector relativo y resumen anidado del guion. Prueba final con compilación
+  de producción, sin rebajar permisos ni las aserciones. Los logs fallidos
+  permanecen en .local/operations-release, sin publicarse ni contenerse en Git.
+- Publicado a39ce3e en gymindex.app y staging, con CI 40116786714 y puertas propias del mismo checkout aprobadas. Migración 91, monitor nativo activo y comprobaciones públicas móviles aprobadas en ambos dominios. Las entregas reales de avisos se han probado en staging; en producción se ha verificado configuración y ejecución del monitor, sin introducir un fallo artificial.
+
 ## 24/10/2026. Despliegues Git y avisos
 
 - Reproducción alojada: Preview de codex/square-v4 falla configuración;

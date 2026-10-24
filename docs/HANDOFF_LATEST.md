@@ -1,5 +1,62 @@
 # Entrega y reanudación
 
+## 24/10/2026. Recuperación, avisos externos y drenaje de colas
+
+Partida ac8fe94 limpia. Fuente funcional a39ce3e. Publicado a39ce3e en gymindex.app y staging, con CI 40116786714 y puertas propias del mismo checkout aprobadas. Migración 91, monitor nativo activo y comprobaciones públicas móviles aprobadas en ambos dominios. Las entregas reales de avisos se han probado en staging; en producción se ha verificado configuración y ejecución del monitor, sin introducir un fallo artificial.
+Despliegues verificados por alias: main dpl_D77qc2VnmyYufzEZfEgBvxw6YKBj, stage dpl_Tu7ESZMEHyTqTPvMWKH5Vwgeh4VL.
+CI de main 40117589065 también aprobada para el mismo SHA. Doce controles públicos móviles ES/EN/PT aprobados entre ambos dominios. Square sin firma conserva 503 en principal y 400 en staging. Resultado agregado en .local/operations-release/final-verification.json.
+Una solicitud manual duplicada quedó en cola y se canceló conservando la compilación Git de main. No es un fallo de código. Después de push a main, esperar el despliegue Git antes de solicitar otro por API.
+
+Migración 91 añade estado privado de avisos y una RPC agregada, sin activar
+nada por sí sola. Copia cifrada y comparación de 19 tablas existentes por base;
+los contratos, conexiones, pagos, alumnos, documentos y archivos previos no cambian.
+
+scripts/provision-operations-monitor.sql reutiliza la credencial Resend de
+cada proyecto, guardada en Vault, y conserva horarios y estados activos de los
+ejecutores. El monitor cada minuto comprueba HTTP, latido y atrasos. Envía por
+pg_net sin depender del servidor Next o del correo ordinario. No crea claves.
+Destinatario: propietario autorizado; lista de destinatarios de staging conservada.
+Una apertura y una recuperación por episodio; tres intentos como máximo,
+misma carga e idempotencia, cierre de reintento incierto antes de la ventana
+de 24 h. Las respuestas y webhooks se contrastan; un despacho no prueba entrega.
+
+Pruebas: npm test (107), npm run test:db (110), npm run typecheck,
+npm run lint, node scripts/local-v3.mjs build --payments-disabled;
+platform.spec.ts en desktop/iphone/android (tres aprobados). Impeccable detect
+sin hallazgos en operations-status.tsx. Capturas reales revisadas. La tabla
+operativa conserva desplazamiento horizontal en móvil; sin desbordar la página.
+
+Restauración reproducible: node --experimental-strip-types
+scripts/restore-rehearsal-full.mjs --synthetic-only. Requiere Docker, binarios
+del proyecto y .env.r2-staging.local con bucket exclusivo gymindex-staging-private.
+Se niega a usar proyectos existentes o direcciones alojadas. Copia cifrada,
+Auth real con identidad/contraseña restauradas, otra academia rechazada,
+Vault rehidratado, archivo vigente por hash y vencido ausente. Correo y eventos
+en infinity antes de reabrir Auth y REST. No se reanudan efectos externos.
+Resultado .local/recovery/ad81d2174ece; limpieza de tres objetos y ambas
+instalaciones efímeras sin fallos. No garantiza recuperación regional de Supabase. recovery-source-match.json contrasta los 256 archivos de aplicación y las 91 migraciones con a39ce3e, normalizando finales de línea.
+
+Evidencias privadas: .local/operations-release contiene unit-final.log,
+db-final.log, typecheck-final.log, lint-final.log, local-build-final.log,
+platform-browser-accepted.log, recovery-final.log, stage/probe-status.json,
+stage/file-load.json y file-load-final.log. Ensayos fallidos previos conservados.
+Carga externa real R2: 221 objetos de color plano, dos academias, 138 y 83
+retirados a 17:28:39 y 17:33:22 UTC; 555 s desde encolar hasta último borrado,
+675 s desde caducar. Borrado físico comprobado por 221 respuestas 404, fixture
+completo retirado. Es una medición, no una promesa para otra carga.
+
+Gmail y webhook firmado acreditan una apertura y una recuperación. Prueba
+de pérdida de confirmación: dos intentos del mismo aviso, un ID del proveedor
+y un correo en Gmail. Señal de fallo sintética, transporte de correo real.
+El monitor nativo continúa ejecutándose con el PC fuera del flujo. No puede
+avisar de una caída total del proveedor que lo aloja o del propio correo.
+
+Guion público sin tokens en PILOT_IPHONE.md. La oferta humana de 12 EUR
+Sandbox sigue unconfirmed y disponible al comprobarla; no se pulsa pagar,
+se cambia tarjeta ni se tramita su baja durante estas pruebas operativas.
+Nueve fichas y documento revisado intactos; cero firmas, objetos y referencias
+en el equipo privado. No contactar a Felipe ni procesar fotos antes de firmar.
+
 ## 24/10/2026. Despliegues automáticos limitados a main
 
 Partida 38e84e1, árbol inicialmente limpio. API Vercel confirma errores de

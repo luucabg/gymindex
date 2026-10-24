@@ -1,5 +1,23 @@
 # Estado vigente de gymindex
 
+## 24/10/2026. Recuperación, avisos externos y drenaje de colas
+
+Bloque implementado y probado, fuente a39ce3e. Publicado a39ce3e en gymindex.app y staging, con CI 40116786714 y puertas propias del mismo checkout aprobadas. Migración 91, monitor nativo activo y comprobaciones públicas móviles aprobadas en ambos dominios. Las entregas reales de avisos se han probado en staging; en producción se ha verificado configuración y ejecución del monitor, sin introducir un fallo artificial.
+La matriz vigente y sus límites están en RELEASE_READINESS.
+
+107 unitarias, 110 DB, tipos, lint y compilación aprobados. Tres recorridos
+completos con Auth y MFA reales en escritorio, WebKit móvil y Android.
+Recuperación en instalaciones locales nuevas con Auth real y copia cifrada de
+R2; no restauración del proveedor alojado. Avisos nativos deduplicados de fallo
+y recuperación entregados en Gmail, usando una señal ficticia y el servicio real.
+221 archivos ficticios retirados en dos ciclos alojados; R2 devuelve 404 y
+las dos cuentas de prueba han sido eliminadas. Colas SQL: 340 avisos en 22
+cuentas y 160 correos en dos academias, sin llamar a pasarelas ni enviarlos.
+
+Se conserva Stripe SaaS. Square deportivo real y biometría de producción
+permanecen cerrados. Las nueve firmas, iPhone físico y dos incidencias externas
+Square siguen pendientes. No se han usado fotos ni alumnos reales en este bloque.
+
 ## 24/10/2026. Avisos de despliegues de vista previa
 
 Defecto confirmado en Vercel: cada push a codex/square-v4 generaba una vista
