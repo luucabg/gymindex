@@ -4,7 +4,7 @@
 
 | Alcance | Implementación | Local | Sandbox externo | Publicado | Humano pendiente | Evidencia y bloqueo |
 | --- | --- | --- | --- | --- | --- | --- |
-| Despliegues Git | Solo main genera despliegues automáticos; puerta completa conservada | Regresión roja y verde; 106 unitarias y lint aprobados | No afecta a pagos ni proveedores | Pendiente de verificar este cambio en ambos proyectos | Ninguna para este ajuste | .local/deployment-audit: metadatos y logs prueban que los errores eran Preview de codex/square-v4, sin configuración autorizada. No se silencian alertas ni se habilitan integraciones |
+| Despliegues Git | Solo main genera despliegues automáticos; puerta completa conservada | Regresión roja y verde con ramas anidadas; 106 unitarias, tipos y lint | No se realizan pagos ni nuevas pruebas del proveedor | 2984c75, CI 40095106709 y puertas propias aprobadas en ambos dominios: 106 unitarias, 106 DB, tipos, lint y build. Doce controles públicos móviles Chrome/WebKit ES/EN/PT, PWA, rutas y origen | Ninguna para este ajuste. No acredita iPhone físico ni sesión administrativa de producción | .local/deployment-audit/final-verification.json: ambos READY, un despliegue desde main por proyecto y cero Preview para el commit. Webhook 503 principal y 400 staging. Sin migración ni activación; pendientes del piloto conservados |
 
 
 ## 24/10/2026. Preparación explícita de Square real publicada

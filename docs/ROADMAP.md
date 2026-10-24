@@ -2,10 +2,12 @@
 
 ## 24/10/2026. Corrección de despliegues automáticos
 
-Se limita la publicación automática Git a main para evitar vistas previas
-sin configuración autorizada. Regresión, unitarias y lint aprobados; falta
-comprobar el despliegue y los dominios. No cambia el alcance pendiente del
-piloto ni activa pagos o biometría. Estado en RELEASE_READINESS.
+Publicado 2984c75 en ambos dominios. Solo main genera despliegues automáticos;
+regresión con ramas anidadas, CI 40095106709 y puertas propias aprobadas,
+106 unitarias y 106 DB. Doce controles públicos móviles, PWA y protecciones.
+Registros alojados confirman cero vistas previas de ese commit. No cambia
+el alcance pendiente del piloto ni activa pagos o biometría. Estado y límites
+en RELEASE_READINESS.
 
 
 ## 24/10/2026. Preparación de Square real publicada y cerrada

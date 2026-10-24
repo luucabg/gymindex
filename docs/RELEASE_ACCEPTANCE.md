@@ -8,8 +8,21 @@
   una regresión falla antes del cambio. Después, cuatro controles dirigidos
   de despliegue y puerta pasan; npm test aprueba 106 y npm run lint termina
   sin errores. Evidencia en .local/deployment-audit.
-- Pendiente: push, CI del mismo commit, READY en ambos dominios, ausencia
-  de vista previa de la rama de trabajo y comprobaciones públicas móviles.
+- La primera regla no cubría ramas con separadores. branch-red.log reproduce
+  el fallo con codex/square-v4; branch-green.log aprueba la regla corregida y
+  ramas anidadas. Los tres despliegues sustituidos se cancelaron manualmente.
+- Publicado 2984c75. CI 40095106709 y puertas propias de ambos despliegues
+  aprueban 106 unitarias, 106 DB, tipos, lint y build. READY en los dos dominios,
+  un despliegue desde main por proyecto y ningún Preview de ese commit.
+  Estados Vercel de GitHub aprobados. Evidencia en final-verification.json.
+- Doce controles públicos móviles Chrome/WebKit ES/EN/PT: acceso, PWA,
+  rutas privadas anónimas al acceso y origen ajeno 403. Capturas revisadas sin
+  desbordamiento. Una captura inicial WebKit precedía la hidratación; el guion
+  ahora espera controles habilitados y fuentes antes de capturar. No se cambia
+  código del producto. No verifica iPhone físico ni sesión privada de producción.
+- Square mantiene 503 en producción y rechaza firma ausente con 400 en staging.
+  Sin migración ni nuevas llamadas financieras o biométricas. Conserva los
+  bloqueos del piloto. Comandos y artefactos en HANDOFF_LATEST.
 
 
 ## 24/10/2026. Preparación Square real publicada sin activación

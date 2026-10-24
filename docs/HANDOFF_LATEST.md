@@ -10,16 +10,35 @@ autorizada en Preview. No se instala esa configuración en Preview.
 
 vercel.json permite main y rechaza el resto de ramas para despliegues Git.
 tests/release-gate.test.ts conserva las puertas y comprueba esta política.
-Prueba dirigida roja antes y verde después, 106 unitarias y lint aprobados.
-Publicación aún pendiente en esta entrada. Verificar ausencia de un nuevo
-preview para el mismo commit, READY y puerta propia en ambos proyectos.
-Conservar alertas, Stripe SaaS y cierres de Square real y biometría.
+Prueba dirigida roja antes y verde después, 106 unitarias, tipos y lint locales
+aprobados. Publicado 2984c75, CI 40095106709 y puertas propias de ambos
+despliegues aprobadas: 106 unitarias, 106 DB, tipos, lint y build.
+Principal dpl_9qLtWUjdBTrFsNJgaD7QdbrajMxC y staging
+dpl_Fq6nh17z5FTagD4U6F2exegUn9us: READY con dominios propios, desde main.
+Solo un despliegue por proyecto para ese SHA y cero vistas previas. Ambos
+estados Vercel de GitHub aprobados. No se cambian alertas ni credenciales.
 
 Fuentes oficiales consultadas con Context7: Vercel git.deploymentEnabled
 y VERCEL_GIT_PREVIOUS_SHA. La coincidencia main=true permite main aunque
-también coincida con **=false. La primera regla con un solo asterisco no
+también coincida con el patrón global. La primera regla con un solo asterisco no
 cubría codex/square-v4: regresión reproducida y ajustada para ramas anidadas.
-Evidencias en .local/deployment-audit, incluida branch-red.log.
+Se cancelan los tres despliegues sustituidos de 40d41c5, sin tocar el artefacto
+READY. No presentar esas cancelaciones manuales como prueba del filtro.
+La ausencia de Preview en el envío posterior de 2984c75 sí comprueba el filtro.
+Referencia: [configuración Git de Vercel](https://vercel.com/docs/project-configuration/git-configuration).
+
+Evidencias en .local/deployment-audit: branch-red.log, branch-green.log,
+unit-final.log, typecheck.log, lint-final.log, ci.log, ci-result.json,
+main-build.log, stage-build.log, deployments.json y final-verification.json.
+smoke.mjs main/stage 2984c7561487ca2a60cd7086110814557b7e870a reutiliza el
+guion público existente: doce controles Chrome/WebKit ES/EN/PT, PWA activa,
+origen ajeno 403 y rutas anónimas al acceso. Capturas revisadas, sin
+desbordamiento ni errores de página. La primera captura WebKit se tomó antes
+de hidratar el formulario tras la redirección: se conserva y el guion ahora
+espera controles habilitados y fuentes. No fue un cambio del producto.
+Sin sesión privada de producción ni Safari físico. Webhook Square sin firma:
+503 principal y 400 staging. Sin migración, pagos, biometría ni cambios en Aimos.
+Consulta Square releída: sin respuesta pública al cierre de la comprobación.
 
 
 ## 24/10/2026. Square real preparado, publicado y desactivado

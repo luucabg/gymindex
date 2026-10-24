@@ -9,10 +9,18 @@ aplicación publicada. Se restringen los despliegues Git automáticos a main
 mediante git.deploymentEnabled; no se comparten secretos con vistas previas,
 no se silencian alertas y no se modifica la puerta de publicación.
 
-La regresión falla con la configuración anterior y pasa tras el cambio.
-106 unitarias y lint aprobados. Publicación y comprobación alojada pendientes
-en esta entrada; evidencias privadas en .local/deployment-audit. Sin migración,
-cambios financieros ni activación de Square real o biometría de producción.
+Publicado 2984c75 en gymindex.app y staging. CI 40095106709 y puertas propias
+de ambos despliegues aprobadas: 106 unitarias, 106 DB, tipos, lint y build.
+Regresión roja y verde, incluidas ramas con varios separadores. Los registros
+alojados confirman un único despliegue desde main por proyecto y cero Preview
+para ese commit. Los dos estados de Vercel en GitHub están aprobados.
+
+Doce comprobaciones públicas móviles Chrome/WebKit ES/EN/PT, PWA activa,
+redirección anónima y origen ajeno 403. Capturas revisadas sin desbordamiento.
+No acredita iPhone físico ni sesión administrativa de producción. Evidencias
+en .local/deployment-audit/final-verification.json y RELEASE_ACCEPTANCE.
+Sin migración, cambios financieros ni activación de Square real o biometría
+de producción. Sus validaciones pendientes se conservan.
 
 
 ## 24/10/2026. Preparación de Square real publicada y cerrada
