@@ -1,5 +1,32 @@
 # Incidencias de Square Sandbox, 24/10/2026
 
+## Seguimiento del 24/10 por la tarde
+
+Lecturas nuevas con ambas versiones de API mantienen el desfase antiguo. Los
+registros conservados añaden una variable que faltaba contrastar: las dos altas
+se hicieron hacia 23:12 UTC del 23/10. En Madrid ya era 24/10, pero se había
+solicitado start_date 23/10. El ensayo original no aísla solo la zona horaria.
+No está comprobado que esta diferencia cause el resultado ni que las facturas
+antiguas estuvieran PAID al cancelar. Los controles posteriores sí esperaron PAID
+y usaron la fecha local vigente. No se modifica el caso antiguo ni se inventa
+un día de cobertura. La semántica del límite sigue pendiente de Square.
+
+La aplicación ya calcula la fecha en la sede y la RPC rechaza una fecha local
+pasada antes de crear un intento o aceptar términos. Nueva regresión en
+square-ledger.test.ts: rechazo contract_start_expired, cero intentos, condiciones
+sin aceptar y vínculo provisional del contrato conservado sin modificaciones.
+
+Se ha enviado una [aclaración sin datos privados](https://developer.squareup.com/forums/t/sandbox-store-challenge-typeerror-and-monthly-cancellation-date-mismatch/28325/3).
+Está visible y se ha guardado captura. No hay respuesta ni canal privado; no se
+han enviado IDs. La actualización del paquete privado local fue rechazada por
+el control automático del PC; se conserva el paquete anterior sin reenviar.
+
+STORE repetido fuera de Gymindex en Chrome con y sin contacto, y WebKit:
+tres OK con TypeError de purchaseDetails, cero peticiones financieras. La
+comprobación estricta sigue fallando y no se ha debilitado. Evidencias actuales
+en .local/cloud-recovery y .local/square-live-prep. No prueba un cargo, una
+renovación futura ni Safari en un iPhone físico. Square real sigue cerrado.
+
 
 ## Nueva comprobación del 24/10 y soporte autorizado
 

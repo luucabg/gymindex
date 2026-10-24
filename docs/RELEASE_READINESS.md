@@ -1,9 +1,21 @@
 # Preparación del piloto de gymindex
 
+## 24/10/2026. Recuperación con origen alojado y seguimiento Square
+
+Matriz vigente para este bloque. Las filas anteriores conservadas más abajo
+son evidencia histórica. El resto del alcance mantiene la versión a39ce3e.
+Publicación de las herramientas y comprobaciones de este bloque pendiente de
+sus puertas del mismo commit. Sin migraciones ni cambios en pagos reales.
+
+| Recorrido | Implementación | Prueba local | Sandbox externo | Publicado | Validación humana | Bloqueo y evidencia |
+| --- | --- | --- | --- | --- | --- | --- |
+| Copia con origen alojado | Exportación acotada, cifrado autenticado, validación de destino y restauración retenida | Esquema alojado y 23 tablas de dos academias restaurados en Supabase nuevo local. Auth, MFA original, JWT ajeno rechazado, RLS, secuencias, Vault, R2 y dos navegadores móviles aprobados | Copia del staging y R2 reales con datos ficticios; origen limpiado | Herramienta nueva pendiente de publicación; no existe destino cloud restaurado | Elegir recurso alojado o ventana autorizada | Dos proyectos gratuitos ocupados. HOSTED_RECOVERY_REHEARSAL.md; native-0454f38bd04f, mobile-result.json y cleanup.json. No equivale a una recuperación regional |
+| Fecha local en Square | Protección existente conservada; sin desplazar fechas | Regresión de fecha pasada: cero intento de checkout, aceptación de condiciones nula y vínculo del contrato intacto | Casos antiguos siguen discrepando. La prueba original usó el día anterior local en Madrid; no aísla la zona horaria | Sin cambio de reglas de cobro | Aclaración de Square sobre límites del período | Seguimiento público 28325/3 enviado sin IDs. No hay respuesta ni causalidad confirmada |
+| Desafío Square STORE | SDK recomendado conservado | Comprobación estricta aislada sigue fallando por el error del proveedor | Chrome con dos variantes y WebKit: OK con TypeError de purchaseDetails; cero peticiones financieras | Integración existente; no se suprime el error | Respuesta o corrección de Square e iPhone físico | .local/cloud-recovery/square-sca-strict.log. No se activa Square real |
+
 ## 24/10/2026. Recuperación, avisos externos y drenaje de colas
 
-Esta es la revisión vigente de este bloque. Las entradas posteriores en este
-archivo conservan evidencia histórica; no sustituyen esta matriz. Fuente a39ce3e.
+Matriz anterior de este bloque, conservada como evidencia. Fuente a39ce3e.
 Publicado a39ce3e en gymindex.app y staging, con CI 40116786714 y puertas propias del mismo checkout aprobadas. Migración 91, monitor nativo activo y comprobaciones públicas móviles aprobadas en ambos dominios. Las entregas reales de avisos se han probado en staging; en producción se ha verificado configuración y ejecución del monitor, sin introducir un fallo artificial.
 
 | Recorrido y alcance | Implementación | Prueba local | Externo | Entorno publicado | Humano pendiente | Evidencia y límite |

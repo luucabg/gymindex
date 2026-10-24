@@ -51,9 +51,11 @@ test('weekly schedule: location wall-clock times, DST offsets, photos and manual
   await db.exec('reset role');await db.query("update public.stored_objects set status='deleted' where id=$1",[file.rows[0].id]);await asUser(db,owner);assert.equal((await db.query<{photo_status:string}>('select photo_status from public.class_sessions where id=$1',[session])).rows[0].photo_status,'uploaded');
   await db.query("select public.save_location($1,$2,'Dublin','Europe/Madrid')",[org,loc]);
   assert.equal((await db.query<{local:string}>("select distinct to_char(starts_at at time zone 'Europe/Madrid','HH24:MI') local from public.class_sessions where schedule_id=$1 and not schedule_exception and status='scheduled' and starts_at>now()",[rule])).rows[0].local,'20:00');
+  // Isolate reminder ranking from generated classes that may be due at test time.
+  const taskLoc=await location(db,org,'Madrid para avisos','Europe/Madrid');
   await db.exec('reset role');
-  await db.query("insert into public.class_sessions(organization_id,location_id,title,discipline,starts_at) select $1,$2,'Antigua sintética','BJJ',now()-interval '6 days'+make_interval(mins=>n) from generate_series(1,110) n",[org,loc]);
-  const due=randomUUID();await db.query("insert into public.class_sessions(id,organization_id,location_id,title,discipline,starts_at) values($1,$2,$3,'Clase actual sintética','BJJ',now()-interval '51 minutes')",[due,org,loc]);
-  await asUser(db,owner);const tasks=await db.query<{id:string;timezone:string}>('select * from public.session_photo_tasks($1)',[org]);assert.equal(tasks.rows.length,100);assert.equal(tasks.rows[0].id,due);assert.equal(tasks.rows[0].timezone,'Europe/Madrid');
+  await db.query("insert into public.class_sessions(organization_id,location_id,title,discipline,starts_at) select $1,$2,'Antigua sintética','BJJ',now()-interval '6 days'+make_interval(mins=>n) from generate_series(1,110) n",[org,taskLoc]);
+  const due=randomUUID();await db.query("insert into public.class_sessions(id,organization_id,location_id,title,discipline,starts_at) values($1,$2,$3,'Clase actual sintética','BJJ',now()-interval '51 minutes')",[due,org,taskLoc]);
+  await asUser(db,owner);const tasks=await db.query<{id:string;timezone:string}>('select * from public.session_photo_tasks($1,$2)',[org,taskLoc]);assert.equal(tasks.rows.length,100);assert.equal(tasks.rows[0].id,due);assert.equal(tasks.rows[0].timezone,'Europe/Madrid');
  }finally{await db.close();}
 });

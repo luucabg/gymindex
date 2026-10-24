@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {randomBytes} from 'node:crypto';
+import {randomBytes,randomUUID} from 'node:crypto';
 import {assertRecoveryTarget,sealRecoverySnapshot,openRecoverySnapshot} from '../scripts/restore-rehearsal-full.mjs';
+import {assertHostedRecoveryTarget,validateHostedRecoveryRows,hostedRecoverySource,recoveryTotp,hostedRecoverySql} from '../scripts/prepare-hosted-recovery.mjs';
 
 test('recovery rejects hosted and existing local projects and authenticates encrypted snapshots',()=>{
  const project='gymindex-recovery-target-aabbcc112233';
@@ -12,4 +13,18 @@ test('recovery rejects hosted and existing local projects and authenticates encr
  assert.throws(()=>openRecoverySnapshot(sealed,randomBytes(32)));
  const tampered=Buffer.from(sealed);tampered[tampered.length-1]^=1;assert.throws(()=>openRecoverySnapshot(tampered,key));
  assert.throws(()=>openRecoverySnapshot(Buffer.alloc(3),key));
+});
+
+test('hosted recovery rejects existing projects, foreign rows and expired bytes before restoration',()=>{
+ const project={id:'abcdefghijklmnopqrst',name:'gymindex-recovery-aabbccdd',status:'ACTIVE_HEALTHY',region:'eu-central-1'},target={ref:project.id,name:project.name,origin:'https://gymindex-recovery-aabbccdd.vercel.app',syntheticOnly:true,quarantine:true};
+ assertHostedRecoveryTarget(target,project);
+ for(const patch of [{ref:hostedRecoverySource},{ref:'wittvlzhyhxenabconnd'},{syntheticOnly:false},{quarantine:false},{origin:'https://staging.gymindex.app'},{origin:target.origin+'/?key=test'},{origin:'http://'+new URL(target.origin).host},{name:'gymindex-staging'}])assert.throws(()=>assertHostedRecoveryTarget({...target,...patch},project));
+ assert.throws(()=>assertHostedRecoveryTarget(target,{...project,status:'PAUSED'}));
+ assert.throws(()=>assertHostedRecoveryTarget(target,{...project,id:'zbcdefghijklmnopqrst'}));
+ const accounts=[0,1].map(()=>({user:randomUUID(),org:randomUUID(),location:randomUUID(),student:randomUUID(),email:'recovery-'+randomUUID()+'@example.test'})),id=randomUUID(),a=accounts[0];
+ const s={kind:'hosted-synthetic-recovery',sourceRef:hostedRecoverySource,syntheticOnly:true,accounts,tables:[{name:'auth.users',rows:[{id:a.user,email:a.email}]},{name:'public.students',rows:[{organization_id:a.org}]}],files:[{id,org:a.org,key:`private/${a.org}/${id}`,expired:true,bytes:null}]};
+ validateHostedRecoveryRows(s);
+ for(const changed of [{...s,sourceRef:'wittvlzhyhxenabconnd'},{...s,tables:[{name:'public.students',rows:[{organization_id:randomUUID()}]}]},{...s,files:[{...s.files[0],bytes:'expired-content'}]},{...s,tables:[{name:'auth.users',rows:[{id:a.user,email:'unrelated@example.test'}]}]}])assert.throws(()=>validateHostedRecoveryRows(changed));
+ assert.throws(()=>hostedRecoverySql({...s,schema:'select 1;',schemaHash:'0'.repeat(64)}));
+ assert.equal(recoveryTotp('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ',59000),'287082');
 });

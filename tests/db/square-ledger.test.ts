@@ -28,6 +28,18 @@ test('Square contracts isolate siblings and merchants; leases, idempotency, arre
    contracts.push({id,student,hash,operation:first.operation});await asUser(db,owner);
   }
   const [a,b]=contracts;assert.notEqual(a.operation,b.operation);
+  // A previous local day must stop before accepting terms or creating an attempt.
+  await asUser(db,owner);
+  const pastStudent=randomUUID(),pastContract=randomUUID(),pastHash=digest(pastContract);
+  await db.query("select public.save_student($1,$2,$3,'Synthetic previous local day','BJJ','White',true)",[org,loc,pastStudent]);
+  await db.query("select public.create_student_contract($1,$2,$3,'Synthetic payer','past@example.test',(now() at time zone 'Europe/Madrid')::date-1,'Previous local day test','square')",[pastContract,plan,pastStudent]);
+  await db.query('select public.issue_payer_link($1,$2)',[pastContract,pastHash]);
+  await db.exec('reset role;set role service_role');
+  const pastBinding=(await db.query('select * from public.square_contracts where contract_id=$1',[pastContract])).rows;
+  await assert.rejects(db.query('select public.prepare_square_checkout($1,$2,true)',[pastHash,pastContract]),/contract_start_expired/);
+  assert.equal((await db.query('select id from public.payer_checkout_attempts where contract_id=$1',[pastContract])).rows.length,0);
+  assert.deepEqual((await db.query('select * from public.square_contracts where contract_id=$1',[pastContract])).rows,pastBinding);
+  assert.equal((await db.query<{terms_accepted_at:null}>('select terms_accepted_at from public.student_contracts where id=$1',[pastContract])).rows[0].terms_accepted_at,null);
   // Preflight failure is atomic: no operation, attempt or accepted terms remain.
   await db.exec('reset role');
   const preflightStudent=randomUUID(),preflightContract=randomUUID(),preflightHash=digest(preflightContract);

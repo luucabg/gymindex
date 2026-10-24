@@ -1,5 +1,36 @@
 # Aceptación del piloto
 
+## 24/10/2026. Copia del staging y reproducción de Square
+
+- Recuperación de 23 tablas con datos de dos academias creadas para este ensayo,
+  esquema real alojado y Auth real en destino local nuevo. Prueba de contraseña,
+  identidad, MFA, JWT ajeno, claves foráneas, aislamiento, Vault, R2, retención de
+  colas y rechazo de segunda restauración. native-0454f38bd04f/result.json.
+- Dos navegadores móviles, Chrome y WebKit, 390 por 844: listado, ficha,
+  archivos, aislamiento y denegación anónima. Cero errores de ejecución y
+  capturas reales revisadas. mobile-result.json y cuatro capturas en el ensayo.
+- Limpieza real: dos organizaciones y dos usuarios Auth ficticios del staging,
+  cuatro objetos R2, Vault ficticio, evento retenido y destino local eliminados.
+  Evidencia cifrada local ignorada conservada. v2/cleanup.json.
+- node --experimental-strip-types --test tests/recovery.test.ts: dos aprobadas.
+  tests/db/square-ledger.test.ts: aprobada con rechazo de fecha pasada sin
+  checkout, aceptación de términos ni cambio del vínculo provisional.
+  tests/db/schedules.test.ts: dos aprobadas después de aislar la prioridad en
+  otra sede ficticia. No se altera la función de ordenación de la aplicación.
+- npm test: 108 aprobadas; npm run test:db: 110 aprobadas después de corregir
+  la dependencia horaria de la prueba. Tipos, lint y build aprobados.
+- Fallos conservados: primera importación rechazó identidades GENERATED ALWAYS;
+  corregida con OVERRIDING SYSTEM VALUE y actualización de secuencias. El guion
+  móvil esperaba 403/404 en vez del 400 documentado de apiError y adelantaba una
+  navegación a la redirección del acceso. Se corrige el guion, no los permisos.
+- Square: lecturas reales de ambos casos originales, sin escrituras. La prueba
+  estricta del simulador ACS sigue fallando en tres variantes: token OK y
+  TypeError del proveedor, cero peticiones financieras. Se conserva el fallo.
+  Evidencias y captura del seguimiento público en .local/cloud-recovery.
+- Límite: no hay destino alojado restaurado. Supabase rechaza crear un tercero
+  gratuito; pendiente recurso autorizado. Tampoco hay respuesta de Square,
+  renovación futura observada ni prueba bancaria real. No se activan cobros.
+
 ## 24/10/2026. Recuperación, avisos externos y drenaje de colas
 
 - Fuente a39ce3e: npm test aprueba 107, npm run test:db aprueba 110;

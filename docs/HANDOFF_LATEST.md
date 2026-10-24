@@ -1,5 +1,58 @@
 # Entrega y reanudación
 
+## 24/10/2026. Origen alojado recuperado en destino local nuevo
+
+Partida 1d7bea3 limpia. No se cambia la aplicación, el esquema publicado ni las
+reglas financieras. Se añade prepare-hosted-recovery.mjs: exportación sintética
+acotada del staging, copia autenticada y constructor de restauración retenida.
+No habilita un restaurador sobre los proyectos existentes. Detalle y matriz
+en HOSTED_RECOVERY_REHEARSAL y RELEASE_READINESS.
+
+Ejecución real de origen alojado: dos academias nuevas y sus usuarios Auth,
+23 tablas, 91 migraciones, un TOTP verificado y dos archivos ficticios. Copia
+cifrada descargada de R2 y restaurada en Supabase local nuevo. Mismos usuarios,
+contraseñas, factor TOTP, RLS y claves foráneas comprobados. JWT del origen
+rechazado; no se importan sesiones ni refresh tokens. Vault se cifra de nuevo;
+correo, proveedores y limpieza no pueden reservar trabajos. Una escritura
+posterior comprueba la continuación de los identificadores de auditoría.
+
+Chrome y WebKit móviles: acceso, listado, ficha, hash del archivo privado,
+denegación anónima y entre academias, y archivo vencido inaccesible. Capturas
+revisadas sin desbordamiento de página, cero errores de ejecución. No es Safari
+de un iPhone físico. Ensayo native-0454f38bd04f en .local/hosted-recovery/v2.
+cleanup.json confirma dos academias y usuarios retirados del staging, cuatro
+objetos R2 eliminados y destino local retirado. Se retiene evidencia local.
+
+Bloqueo: dos proyectos Supabase gratuitos activos; no se puede crear un tercero.
+Pregunta pendiente al propietario sobre proyecto separado, recurso temporal
+con gasto máximo o ventana sin staging. No hay compra ni cambio de plan.
+No afirmar que se ha recuperado un proyecto cloud, Auth gestionado, Vercel o una
+región. No reactivar los despachos copiados antes de reconfigurar su destino,
+sus credenciales y conciliar las operaciones externas.
+
+Square: relecturas originales coinciden entre API 2026-09-16 y 2026-08-19.
+Ambas suscripciones antiguas se crearon hacia 23:12 UTC del 23/10; en Madrid ya
+era 24/10 y se había solicitado 23/10. Esto introduce otra variable en el ensayo,
+no prueba causalidad. Los controles posteriores PAID y con fecha local vigente
+coinciden, pero no resuelven la semántica del caso antiguo. La RPC existente
+rechaza una fecha local pasada antes de aceptar términos o crear un intento;
+se añade una regresión conservando el vínculo provisional del contrato.
+
+Seguimiento público sin IDs enviado y comprobado:
+https://developer.squareup.com/forums/t/sandbox-store-challenge-typeerror-and-monthly-cancellation-date-mismatch/28325/3.
+Captura square-followup-post.png en .local/cloud-recovery. No hay respuesta ni
+canal privado. El control de ejecución rechazó actualizar el paquete privado
+de diagnóstico; se conserva el anterior y no se ha reenviado. El desafío STORE
+aislado sigue dando OK y TypeError en tres variantes Chrome/WebKit, cero llamadas
+de creación financiera y expectativa estricta fallida. No silenciarla.
+
+Pruebas y fallos de esta entrega: RELEASE_ACCEPTANCE. Se corrigió la importación
+de identidades y sus secuencias tras el primer fallo real. Una prueba antigua de
+horarios dependía de una clase generada que coincidía con la hora del ensayo;
+ahora su bloque de prioridad usa una sede ficticia independiente, conservando
+la ordenación y el límite de 100. Sin cambiar la función de producción.
+Publicación de este bloque pendiente de las puertas del mismo commit.
+
 ## 24/10/2026. Recuperación, avisos externos y drenaje de colas
 
 Partida ac8fe94 limpia. Fuente funcional a39ce3e. Publicado a39ce3e en gymindex.app y staging, con CI 40116786714 y puertas propias del mismo checkout aprobadas. Migración 91, monitor nativo activo y comprobaciones públicas móviles aprobadas en ambos dominios. Las entregas reales de avisos se han probado en staging; en producción se ha verificado configuración y ejecución del monitor, sin introducir un fallo artificial.

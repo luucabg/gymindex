@@ -1,5 +1,18 @@
 # Roadmap vigente
 
+## 24/10/2026. Recuperación desde copia alojada y bloqueos externos
+
+Copia real y acotada del staging recuperada en Supabase local nuevo: Auth, MFA,
+Vault, R2, RLS, secuencias y aplicación móvil comprobados. No es recuperación
+cloud. Origen ficticio y destino retirados. Siguiente paso: recurso aislado
+autorizado, disponible fuera del cupo gratuito actual, y repetición alojada con
+Auth, configuración y servidor nuevos. No pausar staging mientras se prueba.
+
+Square: seguimiento público ampliado con el cruce de fecha local del caso
+antiguo. Falta aclaración o corrección de Square; STORE mantiene su error externo.
+Sin ajustes inventados de fechas ni activación real. Firmas e iPhone físico del
+propietario siguen pendientes. Matriz vigente en RELEASE_READINESS.
+
 ## 24/10/2026. Recuperación, avisos externos y drenaje de colas
 
 Fuente a39ce3e. Publicado a39ce3e en gymindex.app y staging, con CI 40116786714 y puertas propias del mismo checkout aprobadas. Migración 91, monitor nativo activo y comprobaciones públicas móviles aprobadas en ambos dominios. Las entregas reales de avisos se han probado en staging; en producción se ha verificado configuración y ejecución del monitor, sin introducir un fallo artificial.

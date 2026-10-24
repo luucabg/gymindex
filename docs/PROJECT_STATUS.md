@@ -1,5 +1,22 @@
 # Estado vigente de gymindex
 
+## 24/10/2026. Copia del staging contrastada y bloqueo de recuperación alojada
+
+Preparado y comprobado el esquema alojado con datos de dos academias ficticias
+en un Supabase local nuevo: 23 tablas, Auth y MFA originales, aislamiento,
+secuencias, Vault y R2. Listado, ficha y archivos comprobados en Chrome y WebKit
+móvil. Origen ficticio y destino local retirados; evidencias cifradas ignoradas.
+No se ha restaurado un proyecto cloud. Los dos proyectos gratuitos están
+ocupados; la elección de otro recurso o una ventana sin staging está pendiente.
+Detalle y límites en RELEASE_READINESS y HOSTED_RECOVERY_REHEARSAL.
+
+Square conserva las dos incidencias. Se ha aclarado en el foro que el ensayo
+antiguo de Madrid también usó el día anterior local; no prueba por sí solo la
+causa. La RPC ya rechaza esa fecha antes del checkout y ahora tiene una regresión
+explícita. STORE sigue devolviendo OK y un error del simulador en Chrome/WebKit.
+No se han creado cargos ni activado pagos deportivos reales o biometría.
+Publicación de las herramientas y comprobaciones pendiente de sus puertas.
+
 ## 24/10/2026. Recuperación, avisos externos y drenaje de colas
 
 Bloque implementado y probado, fuente a39ce3e. Publicado a39ce3e en gymindex.app y staging, con CI 40116786714 y puertas propias del mismo checkout aprobadas. Migración 91, monitor nativo activo y comprobaciones públicas móviles aprobadas en ambos dominios. Las entregas reales de avisos se han probado en staging; en producción se ha verificado configuración y ejecución del monitor, sin introducir un fallo artificial.
