@@ -25,8 +25,16 @@ confirma el desfase de fechas de sus eventos y baja. Gymindex conserva toda
 la cobertura pagada. Informe, comandos y fuentes en SQUARE_SANDBOX_INCIDENTS.md.
 No se activan pagos reales ni se cambia el piloto facial o Aimos.
 
-Pendiente publicar esta corrección con controles del mismo commit. Aplicación
-publicada al inicio: b5bce56. Pendientes Safari físico y aclaración del proveedor.
+Publicado `8feb1c5` en gymindex.app y staging, con las puertas de ambos despliegues
+aprobadas sobre ese mismo commit. CI 40039980738: 100 unitarias y 104 DB aprobadas,
+tipos, lint y compilación. WebKit móvil alojado: tres casos ES/EN/PT por dominio,
+con respuestas simuladas. Producción pública: seis comprobaciones Chrome/WebKit,
+PWA activa, redirección de rutas privadas y rechazo de origen ajeno. Capturas
+revisadas, sin desbordamiento. No se probó una sesión administrativa en producción.
+El guion inicial alojado falló por la interceptación de solicitudes con Service
+Worker; se aisló solo la simulación, manteniendo las pruebas reales de PWA.
+Pendientes Safari físico y aclaración del proveedor. Evidencia en
+SQUARE_SANDBOX_INCIDENTS.md. Sin nueva migración ni activación de cobros deportivos.
 
 ## 24/10/2026. Mensualidad desde el alta y matrícula inicial
 

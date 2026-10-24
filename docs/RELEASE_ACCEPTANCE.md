@@ -14,6 +14,13 @@
   código recibido, cambio de tarjeta, baja y justificante. Sin tarjeta real.
 - SQUARE_SANDBOX_INCIDENTS.md conserva dos limitaciones externas abiertas,
   pruebas fallidas, diagnóstico y fuentes. Sin activación de cobros reales.
+- Publicación `8feb1c5`: CI 40039980738 y puertas de ambos despliegues aprobadas,
+  100 unitarias y 104 DB, tipos, lint y build. Tres casos WebKit alojados por
+  dominio con respuestas simuladas. Seis accesos públicos móviles en producción
+  con PWA activa; ruta privada anónima redirige al acceso, origen ajeno 403.
+  No acredita sesión administrativa real ni Safari físico. La primera simulación
+  alojada falló por la interceptación del Service Worker; guion aislado y PWA
+  comprobada aparte. Capturas y logs en .local/square-fixes. Sin migración nueva.
 
 ## 24/10/2026. Mensualidad y matrícula inicial
 

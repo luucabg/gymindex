@@ -87,3 +87,51 @@ No se ha esperado al mes siguiente ni probado una tarjeta real. Para cerrar la
 integración deportiva real falta resolver o aclarar estos dos comportamientos
 con Square y completar el ensayo en Safari físico. Este informe no afirma que
 el proveedor haya corregido su código. No se ha contactado con terceros.
+
+## Evidencia de publicación y operación
+
+Commit de aplicación: `8feb1c504f3d1f5fc4a6a14d69edafd94ce72787`.
+CI 40039980738 aprobada: 100 unitarias, 104 DB, tipos generados, TypeScript,
+lint y compilación. Staging y producción publicaron ese commit y pasaron sus
+propias puertas de verificación. No hay migraciones nuevas. Despliegues READY:
+`dpl_C4nCaqPXXin1v6XzrsWL4gUzQFLi` y `dpl_GVhCB8MVH4Z4KLmmpRGtMpyqgDNS`.
+Comprobación de SHA, dominios y puertas: `deploy-status.mjs verify`.
+
+La prueba UI alojada pasó en WebKit móvil para ES, EN y PT en ambos dominios. Las respuestas de
+pago son simuladas para provocar rechazo y pérdida de conexión, sin operaciones
+del proveedor. Primer intento: tres fallos porque la PWA activa impedía a
+Playwright interceptar solicitudes posteriores; el servidor rechazó correctamente
+la referencia ficticia. Se conserva `webkit-staging-routing-failure.log`.
+La configuración privada de esa prueba bloquea Service Workers, según la
+[documentación de Playwright](https://github.com/microsoft/playwright/blob/main/docs/src/network.md).
+No se cambia la PWA ni la aplicación para acomodar el ensayo. La apertura real
+del enlace reservado para iPhone se probó aparte con el Service Worker habilitado:
+sin consumo, sin errores de página ni desbordamiento a 390 px.
+
+El ejecutor alojado confirmó por sí solo las dos nuevas bajas de las pruebas
+de 105 EUR. Lectura independiente a las 23:33 UTC del 23/10: renovación detenida,
+sin sincronización pendiente, cobertura y aviso de baja hasta 24/11, una factura
+PAID y un pago COMPLETED por contrato. La fecha CANCEL de Square permanece
+23/11 y sigue abierta. Evidencia: `final-sandbox.local.json`.
+
+La guía personal «gymindex: prueba Square en iPhone» llegó al Gmail autorizado
+a las 23:23 UTC. Usa tarjetas oficiales sin desafío para probar pago, código de
+gestión, tarjeta nueva y baja. La cuota reservada permanece sin consumir,
+preparada para el 24/10. Si se prueba otro día, la fecha requiere revisión;
+no se elude el control de inicio pasado. El cambio automatizado de tarjeta
+usó el código de un buzón ficticio, no acredita el recorrido físico con Gmail.
+
+`production-smoke.mjs`: seis accesos públicos Chrome/WebKit a 390 px, ES/EN/PT,
+con Service Worker activo, sin errores de página ni desbordamiento. Acceso
+anónimo a ruta privada redirigido al login; origen ajeno rechazado con 403.
+Capturas reales revisadas. No prueba una sesión administrativa de producción.
+El primer monitor de despliegue agotó sus 15 minutos mientras producción seguía
+en cola; se comprobó después READY y puerta aprobada, sin alterar ni repetir
+la publicación para acortar sus controles.
+
+Configuración alojada consultada sin modificarla: Stripe SaaS real en producción,
+Square deportivo desactivado; staging con Stripe y Square Sandbox. El primer
+comprobador exigía una variable deportiva explícita que no existe en producción.
+Se contrastó con `deploymentErrors`: su ausencia significa `disabled`. La
+comprobación corregida conserva esa distinción en `provider-flags.json`; no se
+añadió una variable ni se cambió ningún servicio.

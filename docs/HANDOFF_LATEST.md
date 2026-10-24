@@ -22,7 +22,22 @@ minuto. Corregidos los guiones; no se rebajaron controles. El fallo 3DS y la
 comparación literal de fechas externas continúan abiertos con causa acotada.
 
 Cuota iPhone 12 EUR preparada sin consumo al 24/10; guía enviada con tarjetas
-sin desafío. Pendientes publicación del mismo commit, Safari físico y proveedor.
+sin desafío. Publicado `8feb1c5` en los dos dominios. CI 40039980738: 100 unitarias,
+104 DB, tipos, lint y build aprobados; cada despliegue pasó su propia puerta.
+Producción dpl_GVhCB8MVH4Z4KLmmpRGtMpyqgDNS; staging
+dpl_C4nCaqPXXin1v6XzrsWL4gUzQFLi. Ambos READY con sus dominios comprobados.
+`node .local/enrolment/deploy-status.mjs verify 8feb1c504f3d1f5fc4a6a14d69edafd94ce72787`
+y `node .local/square-fixes/production-smoke.mjs` aprobados. Este último comprueba
+seis accesos móviles públicos, PWA activa, redirección privada y origen ajeno 403.
+`GYMINDEX_PROBE_ORIGIN` con cada dominio y
+`npx playwright test --config=.local/square-fixes/playwright.config.ts`: tres
+casos WebKit por dominio, respuestas simuladas y capturas revisadas. El primer
+ensayo alojado falló porque la PWA impedía interceptar solicitudes; se bloqueó
+Service Worker solo en el guion simulado, según documentación oficial. PWA real
+comprobada aparte. El primer monitor agotó 15 minutos en cola, sin fallo del
+despliegue; el siguiente confirmó publicación. Configuración de proveedor
+comprobada: Stripe SaaS real, deportivo desactivado en producción, Sandbox en
+staging. Pendientes Safari físico y proveedor; no sesión administrativa de producción.
 No activar Square real ni tocar Aimos. Los importes de matrícula los decide la
 academia, con exención explícita para alumnos anteriores o pago previo.
 

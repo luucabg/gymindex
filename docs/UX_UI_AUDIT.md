@@ -15,8 +15,13 @@ desbordamiento; API externa confirma cambio sin pago adicional. Impeccable
 conserva la marca; detector mecánico sin hallazgos. No se consultaron nuevos
 componentes Arc/21st: es una corrección de estado, no un rediseño.
 
-No acredita Safari físico ni arregla el error del desafío de Square. Informe
-externo separado en SQUARE_SANDBOX_INCIDENTS.md.
+Publicado `8feb1c5` en staging y producción. Tres casos WebKit alojados por dominio,
+con respuestas simuladas; capturas revisadas. El primer intento alojado no
+interceptaba las solicitudes tras activarse el Service Worker: tres fallos
+conservados. Guion aislado según Playwright, sin modificar la PWA. Seis accesos
+públicos móviles en producción con controlador PWA activo, sin errores de página
+ni desbordamiento. No acredita Safari físico ni arregla el desafío de Square.
+Informe externo separado en SQUARE_SANDBOX_INCIDENTS.md.
 
 ## 24/10/2026. Mensualidad y matrícula: cobertura verificada
 
