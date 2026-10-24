@@ -7,7 +7,8 @@ fuera de la aplicación y con cero peticiones de pago o suscripción. Las fechas
 antiguas siguen discrepando; dos controles nuevos con localizaciones UTC/Madrid
 y factura ya PAID coinciden en 24/11. No es evidencia de que el fallo original
 esté arreglado. Un tercer control canceló antes de la primera factura. No se
-ha contactado con soporte ni se ha consumido la cuota de prueba del iPhone.
+ha contactado con soporte. Estos controles no utilizan la cuota reservada para
+el iPhone.
 
 Corregida una causa propia reproducida: los avisos de contratos externos de
 otra localización del mismo vendedor no deben contaminar la cola. La identidad
@@ -17,12 +18,21 @@ Contratos conocidos o ambiguos requieren revisión. Las escrituras siguen
 limitadas a la sede enlazada. Sin migración ni cambio de reglas financieras.
 
 101 unitarias, 19 controles dirigidos Square/DB, tipos y lint aprobados. La
-regresión falla antes del cambio y pasa después. Publicación y recuperación
-alojada pendientes. Un intento local de reconciliación fue bloqueado por
+regresión falla antes del cambio y pasa después. Publicado 8a7d20d en ambos
+dominios, CI 40045399303 y puertas de cada despliegue aprobadas: 101 unitarias,
+104 DB, tipos, lint y build. El ejecutor alojado recuperó los ocho avisos del
+lote tras reanudación auditada, sin reiniciar fallos ni crear registros
+financieros. Su ciclo del 24/10 a las 01:02 UTC terminó sin error. Un intento
+local de reconciliación fue bloqueado por
 `square_not_configured`; el control se conserva. Los fallos y los requisitos
 concretos de activación están en SQUARE_SANDBOX_INCIDENTS.md. El código real de
 Square aún requiere adaptación, migración y validación; no basta configurar claves.
 Stripe SaaS y cobros deportivos desactivados en producción se conservan.
+Producción: seis comprobaciones públicas móviles Chrome/WebKit, PWA activa,
+redirección anónima y origen ajeno 403; webhook Square 503. Staging rechaza
+webhooks sin firma con 400. La consola Production ya tiene aplicación, pero
+OAuth Redirect URL es None y no hay webhooks configurados. Safari físico y
+los dos asuntos del proveedor siguen pendientes.
 
 ## 24/10/2026. Incidencias Square y baja con pérdida de conexión
 

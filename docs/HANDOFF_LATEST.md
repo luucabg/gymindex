@@ -7,8 +7,11 @@ lectura de identidad de recursos no enlazados con verificación de la localizaci
 y del vendedor; referencia externa exacta y RPC auditada existentes. Las bajas,
 tarjetas y lecturas enlazadas siguen restringidas a la sede. Regresión nueva
 en square-event-scope.test.ts, roja antes y verde después. 101 unitarias,
-19 dirigidas Square/DB, tipos y lint aprobados. Sin migración. Publicación y
-recuperación alojada pendientes. No habilitar cobros reales.
+19 dirigidas Square/DB, tipos y lint aprobados. Sin migración. Publicado 8a7d20d
+en gymindex.app y staging. CI 40045399303: 101 unitarias y 104 DB, tipos, lint y
+build aprobados; cada despliegue pasó su puerta sobre ese mismo commit.
+Principal dpl_3w8zxKhd768rb4ESmzRvPAwbeRGD y staging
+dpl_8Hw1XCiUmNBm22TzbnGiD4vSiSLf. No habilitar cobros reales.
 
 Pruebas externas: sca-isolated.mjs confirma error externo en Chrome vacío,
 Chrome con contacto ficticio y WebKit. Cero pagos o suscripciones creados por
@@ -22,14 +25,33 @@ La localización nueva generó avisos externos en cola que reprodujeron el fallo
 corregido. reconcile-controls.mjs intentó cinco recuperaciones concretas desde
 el PC, pero square-config lo rechazó; no se falsificó Vercel ni se relajó el
 control. No repetir ese guion como si fuera una prueba alojada. Evidencia
-reconciled-controls.local.json. Tras publicar comprobar el ejecutor y recuperar
-solo los avisos sintéticos de este lote, manteniendo intentos y auditoría.
+reconciled-controls.local.json. Se aplazaron ocho avisos de ese lote con copia,
+comprobación de referencias y auditoría, manteniendo estados, intentos, errores
+y contadores. Se reanudaron solo tras READY de staging. El ciclo alojado de
+01:02 UTC los completó como external_contract, sin errores nuevos ni filas en
+vínculos, pagos o cuotas por esos recursos. No se invocó el cron desde el PC.
+worker-state: last_error null, last_succeeded 2026-10-24T01:02:15Z. El primer
+monitor de staging agotó diez minutos mientras seguía compilando; la siguiente
+lectura confirmó READY, sin modificar puertas ni repetir despliegue.
+
+Evidencias .local/square-fixes: hosted-recovery.json, deferred-events.local.json,
+followup-ci.log, followup-production-smoke.json. Comandos finales:
+`node .local/enrolment/deploy-status.mjs verify 8a7d20dd8de7b4647c8b3e62396cabcf354cc8bf`,
+`node .local/square-fixes/followup-production-smoke.mjs`,
+`node .local/square-fixes/await-hosted-recovery.mjs` y
+`node .local/enrolment/worker-state.mjs`. Observador de recuperación exige
+reanudación previa y no debe repetirla. Producción móvil ES/EN/PT, Chrome y
+WebKit: seis accesos, PWA activa, rutas privadas protegidas y origen ajeno 403.
+Square real permanece cerrado, webhook 503; staging rechaza firma ausente 400.
 
 Soporte no autorizado: el propietario respondió «soporte de square? para que?».
 Se explicó el motivo y no se envió nada. Paquete privado preparado, sin secretos.
 Falta contraste del cruce UTC/Madrid y del período real de Square. La matriz
 RELEASE_READINESS contiene los bloqueos de activación; SQUARE_SANDBOX_INCIDENTS
-detalla código, infraestructura y vendedor necesarios. No tocar Aimos.
+detalla código, infraestructura y vendedor necesarios. Consola Production
+revisada sin cambiarla: app existente, OAuth Redirect URL None, sin webhooks.
+No tocar Aimos. No declarar las dos incidencias externas resueltas: el desafío
+aislado sigue rojo y las fechas antiguas siguen discrepando.
 
 ## 24/10/2026. Incidencias Square y coherencia de la baja
 

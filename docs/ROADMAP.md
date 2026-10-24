@@ -3,8 +3,10 @@
 ## 24/10/2026. Segunda localización y transición pendiente a Square real
 
 Corrección de clasificación de avisos externos de otra localización del mismo
-vendedor, con pruebas de aislamiento y escrituras por sede. Publicación y
-recuperación alojada pendientes. Error externo 3DS reproducido sin Gymindex.
+vendedor, con pruebas de aislamiento y escrituras por sede. Publicado 8a7d20d
+en ambos dominios, CI y puertas aprobadas. Ocho avisos ficticios recuperados
+por el ejecutor alojado tras reanudación auditada, sin reiniciar contadores ni
+crear asientos. Ciclo 24/10 01:02 UTC sano. Error externo 3DS reproducido sin Gymindex.
 Nuevos controles de fechas no reproducen el desfase antiguo; no se declara
 resuelto. Square real continúa cerrado: requiere código y migración, configuración
 Production, vendedor habilitado y prueba positiva autorizada. Estado único en

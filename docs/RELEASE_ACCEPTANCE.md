@@ -1,5 +1,26 @@
 # Aceptación del piloto
 
+## 24/10/2026. Avisos externos de varias localizaciones
+
+- Reconciliación: suscripción, factura y pago de otra localización verificada
+  del mismo vendedor pueden archivarse como externos solo si el cliente conserva
+  una referencia exacta a un contrato ausente y la RPC acepta su auditoría.
+- Rechazados: otro vendedor, referencia incompleta y referencia a contrato local.
+  Bajas y cambio de tarjeta fuera de la sede siguen bloqueados, sin escrituras.
+- La regresión reproduce `square_subscription_scope` antes del cambio. Después:
+  101 unitarias y 19 Square/DB aprobadas; tipos y lint. CI 40045399303 de 8a7d20d
+  aprueba también las 104 DB y compilación. Publicado en ambos dominios con
+  puertas propias aprobadas. Ocho avisos ficticios recuperados por el ejecutor
+  alojado tras reanudación auditada, sin reiniciar contadores. Cero registros
+  financieros de esos recursos y checkpoint external_contract. Ciclo sano
+  24/10 01:02 UTC. Producción: seis comprobaciones móviles, PWA, protección de
+  rutas y origen ajeno; Square real 503. Staging rechaza firma ausente con 400.
+- Error STORE: tres pruebas aisladas devuelven OK con el mismo error externo
+  de Square. El ensayo estricto sigue fallando; no se oculta como prueba aprobada.
+  Dos cuotas nuevas PAID coinciden en fecha, pero las anteriores no. Otra baja
+  ocurrió antes de factura y otro intento falló INVALID_DATE en cruce de fechas.
+  No acreditan renovación futura ni Square real.
+
 ## 24/10/2026. Baja, tarjeta y fecha pagada
 
 - DB: cancelación externa un día antes, cobertura hasta el último minuto,

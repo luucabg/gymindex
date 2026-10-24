@@ -30,6 +30,12 @@ factura; devolvió STOP y baja el día de inicio, sin período cobrado confirmad
 No se confunde esa baja antes del primer pago con una cuota mensual ya pagada.
 Los tres controles tienen cancelación registrada. No se ha esperado una renovación.
 
+Un cuarto ensayo utilizó el día actual de America/New_York mientras UTC ya
+estaba en el día siguiente. Square rechazó la creación con `INVALID_DATE`;
+no se obtuvo suscripción ni se reemplazó la fecha. Se conserva como otra
+limitación de calendario de Sandbox, no como comprobación de una renovación
+ni de la configuración europea real. No repetir ese intento con otra clave.
+
 Queda sin verificar el cambio de fecha entre UTC y Madrid que coincidió con los
 casos originales ni la semántica exacta del límite facturado. No se desplazan
 fechas para hacerlas coincidir. El
@@ -64,7 +70,38 @@ simulador habilita el botón OTP con eventos de teclado, no con `fill`; una
 consulta usaba `last_error` en vez de `error_code`. Un intento de reconciliar
 cinco avisos concretos desde el PC fue rechazado por `square_not_configured`.
 No se alteró ese control ni se simuló Vercel. Se conserva la evidencia y la
-recuperación alojada queda pendiente de publicar la corrección.
+recuperación se verificó después en el alojamiento, sin alterar ese control.
+
+Para no agotar reintentos mientras el despliegue conservaba el código anterior,
+se aplazaron ocho avisos de este lote ficticio mediante una transacción acotada
+y auditada en staging. Se comprobaron recursos, clientes y referencias ajenas
+a contratos locales antes de seleccionar los avisos. No se cambiaron errores,
+estados financieros, intentos ni contadores. Una consulta posterior confirmó
+los ocho aplazamientos y los valores originales. Copia de filas y auditoría en
+`deferred-events.local.json`; reanudación prevista solo tras READY del commit
+8a7d20d en staging. Los controles de configuración se mantienen.
+
+La CI 40045399303 sobre 8a7d20d aprobó 101 unitarias, 104 DB, tipos, lint y build.
+Ambos dominios publicaron el mismo commit y aprobaron sus propias puertas.
+Principal dpl_3w8zxKhd768rb4ESmzRvPAwbeRGD y staging
+dpl_8Hw1XCiUmNBm22TzbnGiD4vSiSLf. La prueba aislada 3DS sigue roja y no se
+incluye en ese resultado verde.
+
+Tras READY se reanudaron los ocho avisos con auditoría, sin reiniciar contadores.
+El ejecutor alojado los completó con checkpoint external_contract. El observador
+comprobó un nuevo intento por la vía alojada, errores despejados por finalización
+correcta, fallos previos conservados y cero vínculos, pagos o cuotas para esos
+recursos. No se ejecutó conciliación ni cron desde el PC después de publicar.
+El ciclo del 24/10 a las 01:02 UTC terminó sano; last_succeeded 01:02:15 UTC,
+last_error null. Evidencias hosted-recovery.json y deferred-events.local.json.
+El primer monitor agotó diez minutos mientras staging compilaba; no fue un
+fallo de despliegue ni se evitó su puerta. La lectura siguiente confirmó READY.
+
+Producción pública: seis comprobaciones móviles Chrome/WebKit ES/EN/PT, PWA
+activa, sin errores ni desbordamiento, acceso anónimo privado redirigido y origen
+ajeno rechazado con 403. Square real devuelve 503. Staging rechaza webhook sin
+firma con 400. No se probó una sesión administrativa de producción ni Safari
+físico. Los nuevos casos de fechas no cierran las discrepancias antiguas.
 
 ### Requisitos concretos antes de cobros deportivos reales
 
@@ -79,6 +116,11 @@ recuperación alojada queda pendiente de publicar la corrección.
    solo admite `sandbox`; cuentas y eventos usan prefijos y entorno Sandbox en
    las funciones. Separar de forma comprobable vendedor, entorno, sede,
    recursos e idempotencia, sin reinterpretar los contratos existentes.
+   Conectar por OAuth no importa ni sustituye las suscripciones previas del
+   vendedor. El primer piloto debe delimitar contratos nuevos y evitar doble
+   renovación. La nueva corrección solo archiva referencias inequívocamente
+   externas; los demás avisos ambiguos conservan su revisión y su gestión
+   debe completarse antes de conectar una cuenta con actividad previa.
 4. Configurar la aplicación Production de Square: credenciales exclusivas,
    cifrado protegido, OAuth HTTPS y webhook firmado de producción, eventos
    necesarios y renovación. Verificar por API identidad, sede, moneda y
@@ -92,8 +134,17 @@ recuperación alojada queda pendiente de publicar la corrección.
    importe debe aprobarse antes del cargo. Un Sandbox o descuento del 100 % no
    acredita el recorrido bancario de Square.
 
+Consola revisada en modo lectura: la aplicación Production ya existe. Su URL
+OAuth aparece como `None` y no hay suscripciones de webhook Production. La
+página muestra un contador de un token, pero no se ha identificado su vendedor,
+permisos o capacidad de cobro y no se ha copiado ni usado. La existencia de una
+credencial no acredita una conexión real de Gymindex. No se han cambiado
+ajustes Production. Además de ACTIVE, debe verificarse la capacidad
+`CREDIT_CARD_PROCESSING` de la sede real.
+
 Fuentes: [OAuth a producción](https://developer.squareup.com/docs/oauth-api/movetoprod)
 y [webhooks a producción](https://developer.squareup.com/docs/webhooks/movetoprod).
+Ver también [requisitos de despliegue](https://developer.squareup.com/docs/web-payments/quickstart/deploy-app).
 La suscripción SaaS sigue usando Stripe y no forma parte de esta activación.
 
 ## Historial de la primera revisión
