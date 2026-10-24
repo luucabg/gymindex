@@ -2,6 +2,8 @@
 
 ## 24/10/2026. Recuperación desde copia alojada y bloqueos externos
 
+Publicado f4fd270 en gymindex.app y staging. CI 40123536918 y puertas propias del mismo checkout aprobadas: 108 unitarias, 110 DB, tipos, lint y build. Doce controles públicos móviles y PWA aprobados; dominios verificados por alias. Sin migraciones, cobros deportivos reales ni biometría de producción.
+
 Copia real y acotada del staging recuperada en Supabase local nuevo: Auth, MFA,
 Vault, R2, RLS, secuencias y aplicación móvil comprobados. No es recuperación
 cloud. Origen ficticio y destino retirados. Siguiente paso: recurso aislado

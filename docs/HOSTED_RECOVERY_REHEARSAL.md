@@ -54,7 +54,7 @@ reaprovisionar su destino antes de reactivar cualquier ejecutor.
 Preparación explícita en el staging autorizado:
 
 ```powershell
-node --experimental-strip-types scripts/prepare-hosted-recovery.mjs --synthetic-only
+node --experimental-strip-types scripts/prepare-hosted-recovery.mjs --synthetic-only --output .local/hosted-recovery/new-run
 node --experimental-strip-types --test tests/recovery.test.ts tests/db/square-ledger.test.ts tests/db/schedules.test.ts
 ```
 

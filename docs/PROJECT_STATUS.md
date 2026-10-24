@@ -15,7 +15,7 @@ antiguo de Madrid también usó el día anterior local; no prueba por sí solo l
 causa. La RPC ya rechaza esa fecha antes del checkout y ahora tiene una regresión
 explícita. STORE sigue devolviendo OK y un error del simulador en Chrome/WebKit.
 No se han creado cargos ni activado pagos deportivos reales o biometría.
-Publicación de las herramientas y comprobaciones pendiente de sus puertas.
+Publicado f4fd270 en gymindex.app y staging. CI 40123536918 y puertas propias del mismo checkout aprobadas: 108 unitarias, 110 DB, tipos, lint y build. Doce controles públicos móviles y PWA aprobados; dominios verificados por alias. Sin migraciones, cobros deportivos reales ni biometría de producción.
 
 ## 24/10/2026. Recuperación, avisos externos y drenaje de colas
 

@@ -2,6 +2,9 @@
 
 ## 24/10/2026. Copia del staging y reproducción de Square
 
+Publicado f4fd270 en gymindex.app y staging. CI 40123536918 y puertas propias del mismo checkout aprobadas: 108 unitarias, 110 DB, tipos, lint y build. Doce controles públicos móviles y PWA aprobados; dominios verificados por alias. Sin migraciones, cobros deportivos reales ni biometría de producción.
+Evidencia: .local/cloud-recovery/final-verification.json. La CI de main se inició después sobre el mismo SHA; su ejecución es independiente del aprobado manual y de las puertas de despliegue.
+
 - Recuperación de 23 tablas con datos de dos academias creadas para este ensayo,
   esquema real alojado y Auth real en destino local nuevo. Prueba de contraseña,
   identidad, MFA, JWT ajeno, claves foráneas, aislamiento, Vault, R2, retención de

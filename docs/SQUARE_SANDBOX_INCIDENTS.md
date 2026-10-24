@@ -16,6 +16,12 @@ pasada antes de crear un intento o aceptar términos. Nueva regresión en
 square-ledger.test.ts: rechazo contract_start_expired, cero intentos, condiciones
 sin aceptar y vínculo provisional del contrato conservado sin modificaciones.
 
+Esta protección se refiere a crear un intento nuevo. Un intento existente
+conserva los parámetros congelados por idempotencia. El reintento que cruza la
+medianoche local necesita contraste específico; no queda acreditado por esa
+regresión. Se ha precisado también en la misma respuesta del foro, sin crear
+otra consulta ni modificar la duración de los intentos.
+
 Se ha enviado una [aclaración sin datos privados](https://developer.squareup.com/forums/t/sandbox-store-challenge-typeerror-and-monthly-cancellation-date-mismatch/28325/3).
 Está visible y se ha guardado captura. No hay respuesta ni canal privado; no se
 han enviado IDs. La actualización del paquete privado local fue rechazada por

@@ -37,10 +37,14 @@ no prueba causalidad. Los controles posteriores PAID y con fecha local vigente
 coinciden, pero no resuelven la semántica del caso antiguo. La RPC existente
 rechaza una fecha local pasada antes de aceptar términos o crear un intento;
 se añade una regresión conservando el vínculo provisional del contrato.
+Ese rechazo protege intentos nuevos. Los reintentos conservan parámetros
+congelados; el cruce de medianoche de un intento existente requiere contraste
+específico. Se ha precisado en la misma respuesta pública, sin alterar su plazo.
 
 Seguimiento público sin IDs enviado y comprobado:
 https://developer.squareup.com/forums/t/sandbox-store-challenge-typeerror-and-monthly-cancellation-date-mismatch/28325/3.
-Captura square-followup-post.png en .local/cloud-recovery. No hay respuesta ni
+Capturas square-followup-post.png y square-followup-clarified.png en
+.local/cloud-recovery. No hay respuesta ni
 canal privado. El control de ejecución rechazó actualizar el paquete privado
 de diagnóstico; se conserva el anterior y no se ha reenviado. El desafío STORE
 aislado sigue dando OK y TypeError en tres variantes Chrome/WebKit, cero llamadas
@@ -51,7 +55,9 @@ de identidades y sus secuencias tras el primer fallo real. Una prueba antigua de
 horarios dependía de una clase generada que coincidía con la hora del ensayo;
 ahora su bloque de prioridad usa una sede ficticia independiente, conservando
 la ordenación y el límite de 100. Sin cambiar la función de producción.
-Publicación de este bloque pendiente de las puertas del mismo commit.
+Publicado f4fd270 en gymindex.app y staging. CI 40123536918 y puertas propias del mismo checkout aprobadas: 108 unitarias, 110 DB, tipos, lint y build. Doce controles públicos móviles y PWA aprobados; dominios verificados por alias. Sin migraciones, cobros deportivos reales ni biometría de producción.
+Despliegues: main dpl_7xQSckEpb9uD72unyh7us99HM8G7, stage dpl_61BLcVCqpTauPwWwQ2J3HGF7xmqV.
+Informe .local/cloud-recovery/final-verification.json. Las comprobaciones alojadas de salud tras la limpieza no detectan incidencias. El ensayo de destino gestionado sigue bloqueado y las dos incidencias de Square abiertas.
 
 ## 24/10/2026. Recuperación, avisos externos y drenaje de colas
 
