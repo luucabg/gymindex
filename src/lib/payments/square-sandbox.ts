@@ -49,6 +49,15 @@ export class SquareSandbox {
   return this.request('/v2/online-checkout/payment-links','POST',{idempotency_key:offer.operation,order:{location_id:this.config.locationId,reference_id:offer.contract,line_items:[{name:offer.name,quantity:'1',base_price_money:{amount:offer.amount,currency:'EUR'}}]},checkout_options:{redirect_url:offer.returnUrl,...(offer.variation?{subscription_plan_id:offer.variation}:{})}});
  }
  async subscription(id:string){await this.verifyMerchant();const result=await this.request(`/v2/subscriptions/${encodeURIComponent(id)}`);if(result.subscription?.location_id!==this.config.locationId)throw new Error('square_subscription_scope');return result.subscription;}
+ // Unmapped notifications can refer to another location of the same seller.
+ // Read only its identity for classification; bound reads and writes stay pinned.
+ async resourceReference(kind:'subscription'|'order'|'payment',id:string){
+  await this.verifyMerchant();const resource=(await this.request(`/v2/${kind}s/${encodeURIComponent(id)}`))[kind];
+  if(resource?.id!==id||!resource.location_id)throw new Error('square_unmapped_resource');
+  const result=await this.request(`/v2/locations/${encodeURIComponent(resource.location_id)}`);
+  if(result.location?.id!==resource.location_id||result.location.merchant_id!==this.config.merchantId)throw new Error('square_location_mismatch');
+  return{id:resource.id as string,location_id:resource.location_id as string,customer_id:resource.customer_id as string|undefined};
+ }
  async invoices(cursor?:string){await this.verifyMerchant();return this.request(`/v2/invoices?${new URLSearchParams({location_id:this.config.locationId,limit:'100',...(cursor?{cursor}:{})})}`);}
  async cancelAtPeriodEnd(id:string){await this.subscription(id);return this.request(`/v2/subscriptions/${encodeURIComponent(id)}/cancel`,'POST',{});}
  async replaceCard(id:string,cardId:string){if(!cardId.startsWith('ccof:'))throw new Error('square_tokenized_card_required');const subscription=await this.subscription(id);return this.request(`/v2/subscriptions/${encodeURIComponent(id)}`,'PUT',{subscription:{version:subscription.version,card_id:cardId}});}

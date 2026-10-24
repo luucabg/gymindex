@@ -1,5 +1,15 @@
 # Roadmap vigente
 
+## 24/10/2026. Segunda localización y transición pendiente a Square real
+
+Corrección de clasificación de avisos externos de otra localización del mismo
+vendedor, con pruebas de aislamiento y escrituras por sede. Publicación y
+recuperación alojada pendientes. Error externo 3DS reproducido sin Gymindex.
+Nuevos controles de fechas no reproducen el desfase antiguo; no se declara
+resuelto. Square real continúa cerrado: requiere código y migración, configuración
+Production, vendedor habilitado y prueba positiva autorizada. Estado único en
+RELEASE_READINESS; evidencias y requisitos en SQUARE_SANDBOX_INCIDENTS.
+
 ## 24/10/2026. Incidencias Square acotadas
 
 Corregida renovación contradictoria tras aceptar baja y fallar la recarga.

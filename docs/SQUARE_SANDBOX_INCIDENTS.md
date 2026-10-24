@@ -1,5 +1,103 @@
 # Incidencias de Square Sandbox, 24/10/2026
 
+## Seguimiento del 24/10: reproducción aislada y segunda localización
+
+Revisión iniciada en e791e6f. No se ha contactado con soporte. El propietario
+preguntó para qué se proponía ese contacto; no autorizó el envío. El paquete
+privado está preparado en `.local/square-fixes/square-support-request.local.json`,
+sin credenciales ni datos de alumnos reales.
+
+Desafío: tres pruebas aisladas, sin React, rutas de Gymindex ni llamadas para
+crear tarjetas guardadas, pagos o suscripciones. Chrome con contacto vacío,
+Chrome con contacto ficticio completo y WebKit con contacto vacío devuelven OK
+tras el OTP, pero cada una emite el error de `purchaseDetails` ausente en el
+documento de Square. La expectativa estricta de cero errores falla y se conserva.
+No es un problema de desmontaje del componente o de datos de facturación.
+Guion: `sca-isolated.mjs`; resultados en `sca-isolated.local.json`.
+
+Fechas: las dos suscripciones de control anteriores conservan el desfase en
+lecturas nuevas. Responden igual con API 2026-09-16 y 2026-08-19. Se comprobó
+además que la localización original de Square utiliza UTC. Se creó por el panel
+Sandbox una localización independiente, «Madrid control», Europe/Madrid; no se
+modificó la original ni el contrato reservado para el iPhone.
+
+Dos controles nuevos, inicio 24/10, mensualidad ficticia 12 EUR y suscripción en
+Europe/Madrid, se cancelaron después de confirmar la factura PAID. Uno utiliza
+la localización UTC y otro la de Madrid. Ambos devuelven inicio/evento START
+24/10, cobrado hasta 24/11 y baja 24/11. Cambiar la localización por sí solo no
+explica los casos anteriores. Un tercer control se canceló antes de tener
+factura; devolvió STOP y baja el día de inicio, sin período cobrado confirmado.
+No se confunde esa baja antes del primer pago con una cuota mensual ya pagada.
+Los tres controles tienen cancelación registrada. No se ha esperado una renovación.
+
+Queda sin verificar el cambio de fecha entre UTC y Madrid que coincidió con los
+casos originales ni la semántica exacta del límite facturado. No se desplazan
+fechas para hacerlas coincidir. El
+[caso oficial 28078](https://developer.squareup.com/forums/t/sandbox-subscription-returns-november-3-for-requested-november-2-start/28078)
+contiene reconocimiento de un fallo de Sandbox por Square el 6/10, con arreglo
+anunciado sin fecha fija. No demuestra que ese arreglo esté aplicado a nuestro
+caso. El
+[caso 28267](https://developer.squareup.com/forums/t/sandbox-subscription-billing-period-dates-and-unknown-creation-outcome/28267)
+muestra una investigación similar pendiente de correlacionar peticiones; no es
+confirmación de comportamiento correcto ni autorización para probar en producción.
+
+La segunda localización reprodujo un defecto propio: avisos de contratos
+externos verificados quedaban en `square_subscription_scope` o
+`square_unmapped_resource` por compararse con la primera localización del vendedor.
+Se añade una lectura de identidad del recurso y de su localización, comprobando
+el mismo vendedor. La clasificación posterior exige el cliente y su referencia
+exacta a un contrato ausente de Gymindex, y la RPC conserva su auditoría. Un
+contrato conocido o una referencia dudosa siguen requiriendo revisión. Las
+lecturas de contratos enlazados, bajas y cambios de tarjeta mantienen su sede.
+No cambian dinero, permisos, filas financieras ni esquema.
+
+Regresión `square-event-scope.test.ts`: falla antes con `square_subscription_scope`
+y pasa después para suscripción, factura y pago de otra localización del mismo
+vendedor. Rechaza otro vendedor, contrato local y referencia incompleta. También
+comprueba que no se puede cancelar ni cambiar tarjeta fuera de la sede y que
+no hay peticiones de escritura. Suite dirigida: 19 aprobadas. Unitarias: 101.
+Tipos y lint aprobados. La primera comprobación de tipos detectó un import de
+tipo duplicado en el test; corregido, sin modificar requisitos.
+
+Fallos de diagnóstico conservados: placeholder postal dependía del idioma; el
+simulador habilita el botón OTP con eventos de teclado, no con `fill`; una
+consulta usaba `last_error` en vez de `error_code`. Un intento de reconciliar
+cinco avisos concretos desde el PC fue rechazado por `square_not_configured`.
+No se alteró ese control ni se simuló Vercel. Se conserva la evidencia y la
+recuperación alojada queda pendiente de publicar la corrección.
+
+### Requisitos concretos antes de cobros deportivos reales
+
+1. Aclarar o corregir el desafío 3DS de Square y cerrar la interpretación de
+   fechas y renovación, con las reproducciones de Sandbox. Completar Safari
+   físico con código recibido por correo, cambio de tarjeta y baja.
+2. Adaptar explícitamente el código al entorno real, conservando Sandbox aislado:
+   `square-config.ts`, `square-sandbox.ts`, `square-connection.ts`, SDK y CSP,
+   webhook, conciliación y mantenimiento. Actualmente están fijados a Sandbox;
+   no existe un adaptador real listo que se active cambiando una variable.
+3. Migración compatible de conexiones, credenciales y RPC: `square_connections`
+   solo admite `sandbox`; cuentas y eventos usan prefijos y entorno Sandbox en
+   las funciones. Separar de forma comprobable vendedor, entorno, sede,
+   recursos e idempotencia, sin reinterpretar los contratos existentes.
+4. Configurar la aplicación Production de Square: credenciales exclusivas,
+   cifrado protegido, OAuth HTTPS y webhook firmado de producción, eventos
+   necesarios y renovación. Verificar por API identidad, sede, moneda y
+   capacidad de procesar tarjeta. Nada de esto se deduce de Sandbox ACTIVE.
+5. Un vendedor real habilitado debe autorizar la conexión por OAuth. No pedir
+   su token personal. Puede ser otro vendedor elegible; no es necesario utilizar
+   la cuenta de Felipe. La activación de una cuenta real y sus datos requieren
+   intervención de su titular. No se ha validado un vendedor real en esta revisión.
+6. Con autorización específica, realizar un cobro real acotado y su devolución,
+   confirmar eventos, conciliación, recibo, cobertura, baja y trazabilidad. El
+   importe debe aprobarse antes del cargo. Un Sandbox o descuento del 100 % no
+   acredita el recorrido bancario de Square.
+
+Fuentes: [OAuth a producción](https://developer.squareup.com/docs/oauth-api/movetoprod)
+y [webhooks a producción](https://developer.squareup.com/docs/webhooks/movetoprod).
+La suscripción SaaS sigue usando Stripe y no forma parte de esta activación.
+
+## Historial de la primera revisión
+
 Alcance: staging aislado, vendedor y tarjetas ficticias. No se habilita Square
 real ni se modifica Stripe SaaS. Aplicación de partida b5bce56; revisión iniciada
 en e45b33a. Los archivos privados de evidencia están en `.local/square-fixes`.

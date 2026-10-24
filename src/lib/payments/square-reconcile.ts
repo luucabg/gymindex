@@ -30,15 +30,15 @@ export async function reconcileSquareEvent(db:SupabaseClient<Database>,connect:(
   if(page.cursor){if(page.cursor===cursor)throw new Error('square_cursor_repeated');done(await db.rpc('checkpoint_square_disputes',{p_event:job.id,p_attempt:job.attempts,p_cursor:page.cursor}));return false;}
   return true;
  }
- const bindingFor=async(kind:string,id:string,payment?:SquarePayment)=>{
+ const bindingFor=async(kind:'subscription'|'order'|'payment',id:string,payment?:SquarePayment)=>{
   const link=await db.from('square_resource_links').select('contract_id').eq('merchant_id',job.account_id).eq('kind',kind).eq('external_id',id).maybeSingle();done(link);
   if(link.data)return link.data.contract_id;
   // Contracts are committed before any provider request. A missing mapping for
   // a known contract can be a webhook race and must still retry. Only an exact
   // provider customer reference to an absent contract identifies another environment.
-  const resource=kind==='subscription'?await api.subscription(id):kind==='order'?await api.order(id):kind==='payment'?await api.payment(id):null;
-  const customerId=resource?.customer_id||(kind==='order'&&payment?.order_id===id&&payment.location_id===location?payment.customer_id:null);
-  if(!customerId||resource?.location_id!==location)throw new Error('square_unmapped_resource');
+  const resource=await api.resourceReference(kind,id);
+  const customerId=resource.customer_id||(kind==='order'&&payment?.order_id===id&&payment.location_id===resource.location_id?payment.customer_id:null);
+  if(!customerId)throw new Error('square_unmapped_resource');
   const customer=await api.customer(customerId);
   if(customer?.id!==customerId||! /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(customer.reference_id||''))throw new Error('square_unmapped_resource');
   const outside=await db.rpc('record_square_external_event',{p_event:job.id,p_attempt:job.attempts,p_contract:customer.reference_id,p_customer:customer.id,p_kind:kind,p_resource:id});

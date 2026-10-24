@@ -1,5 +1,36 @@
 # Entrega y reanudación
 
+## 24/10/2026. Segunda localización y límites de Square real
+
+Partida e791e6f. Cambio acotado en square-sandbox.ts y square-reconcile.ts:
+lectura de identidad de recursos no enlazados con verificación de la localización
+y del vendedor; referencia externa exacta y RPC auditada existentes. Las bajas,
+tarjetas y lecturas enlazadas siguen restringidas a la sede. Regresión nueva
+en square-event-scope.test.ts, roja antes y verde después. 101 unitarias,
+19 dirigidas Square/DB, tipos y lint aprobados. Sin migración. Publicación y
+recuperación alojada pendientes. No habilitar cobros reales.
+
+Pruebas externas: sca-isolated.mjs confirma error externo en Chrome vacío,
+Chrome con contacto ficticio y WebKit. Cero pagos o suscripciones creados por
+esa prueba. followup-inspect.mjs confirma fechas antiguas con dos versiones API.
+Madrid control se creó en el panel Sandbox, sin cambiar la localización UTC.
+matched-zone.mjs: dos cuotas ficticias PAID con baja 24/11 correcta, con distinta
+zona de localización; --immediate cancela otra antes de facturar. Las tres bajas
+están registradas. No repetir su creación; claves e identificadores persistidos.
+
+La localización nueva generó avisos externos en cola que reprodujeron el fallo
+corregido. reconcile-controls.mjs intentó cinco recuperaciones concretas desde
+el PC, pero square-config lo rechazó; no se falsificó Vercel ni se relajó el
+control. No repetir ese guion como si fuera una prueba alojada. Evidencia
+reconciled-controls.local.json. Tras publicar comprobar el ejecutor y recuperar
+solo los avisos sintéticos de este lote, manteniendo intentos y auditoría.
+
+Soporte no autorizado: el propietario respondió «soporte de square? para que?».
+Se explicó el motivo y no se envió nada. Paquete privado preparado, sin secretos.
+Falta contraste del cruce UTC/Madrid y del período real de Square. La matriz
+RELEASE_READINESS contiene los bloqueos de activación; SQUARE_SANDBOX_INCIDENTS
+detalla código, infraestructura y vendedor necesarios. No tocar Aimos.
+
 ## 24/10/2026. Incidencias Square y coherencia de la baja
 
 Revisión iniciada en e45b33a, aplicación b5bce56. Corrección acotada en

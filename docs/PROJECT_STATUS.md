@@ -1,5 +1,29 @@
 # Estado vigente de gymindex
 
+## 24/10/2026. Seguimiento Square: simulador y avisos de otra localización
+
+Tres reproducciones aisladas confirman el error del desafío STORE en Square,
+fuera de la aplicación y con cero peticiones de pago o suscripción. Las fechas
+antiguas siguen discrepando; dos controles nuevos con localizaciones UTC/Madrid
+y factura ya PAID coinciden en 24/11. No es evidencia de que el fallo original
+esté arreglado. Un tercer control canceló antes de la primera factura. No se
+ha contactado con soporte ni se ha consumido la cuota de prueba del iPhone.
+
+Corregida una causa propia reproducida: los avisos de contratos externos de
+otra localización del mismo vendedor no deben contaminar la cola. La identidad
+del recurso y de la localización se comprueban en Square; solo una referencia
+exacta a un contrato ausente permite archivarlo como externo, sin asiento.
+Contratos conocidos o ambiguos requieren revisión. Las escrituras siguen
+limitadas a la sede enlazada. Sin migración ni cambio de reglas financieras.
+
+101 unitarias, 19 controles dirigidos Square/DB, tipos y lint aprobados. La
+regresión falla antes del cambio y pasa después. Publicación y recuperación
+alojada pendientes. Un intento local de reconciliación fue bloqueado por
+`square_not_configured`; el control se conserva. Los fallos y los requisitos
+concretos de activación están en SQUARE_SANDBOX_INCIDENTS.md. El código real de
+Square aún requiere adaptación, migración y validación; no basta configurar claves.
+Stripe SaaS y cobros deportivos desactivados en producción se conservan.
+
 ## 24/10/2026. Incidencias Square y baja con pérdida de conexión
 
 Corregida una incoherencia reproducida en Gymindex: tras aceptar una baja, si

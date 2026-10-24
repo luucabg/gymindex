@@ -1,5 +1,14 @@
 # Preparación del piloto de gymindex
 
+## 24/10/2026. Seguimiento y preparación de cobro deportivo real
+
+| Alcance | Implementación | Prueba local | Sandbox externo | Publicado | Validación humana pendiente | Bloqueo y evidencia |
+| --- | --- | --- | --- | --- | --- | --- |
+| Avisos ajenos de otra localización | Identidad del recurso y localización verificadas contra el mismo vendedor; contrato externo exacto auditado, sin asiento | Regresión roja y verde; 101 unitarias, 19 Square/DB, tipos y lint | Dos localizaciones reprodujeron la cola fallida; recuperación con nuevo código pendiente | Pendiente; aplicación anterior 8feb1c5 | Ninguna para el código de este cambio | SQUARE_SANDBOX_INCIDENTS; no cambiar controles de sede para escrituras |
+| Desafío STORE | Integración recomendada conservada | Tres reproducciones aisladas, cero llamadas de creación financiera | OK con un error propio de Square en Chrome/WebKit; sigue abierto | SDK Sandbox existente | Safari físico y respuesta o corrección de Square | sca-isolated.local.json; no se ha autorizado enviar a soporte |
+| Fechas de baja y renovación | Cobertura de Gymindex conservada | Último minuto y límite exacto probados | Casos antiguos siguen discrepando; dos controles nuevos PAID coinciden, una baja antes de factura no concede período | Sin cambio de fechas | Contraste del cruce UTC/Madrid o aclaración de Square | matched-zone.local.json y followup-inspect.local.json; no renovación futura observada |
+| Square real | Cerrado por código, SQL, SDK y políticas de entorno | Rechazo de producción conservado | Solo Sandbox; no acredita vendedor real | Desactivado | Titular del vendedor, OAuth y autorización del importe de prueba | Faltan adaptación y migración, credenciales Production, webhook, ejecutores y ensayo real. Detalle en SQUARE_SANDBOX_INCIDENTS |
+
 ## 24/10/2026. Incidencias Square
 
 | Recorrido | Implementación | Prueba local | Sandbox externo | Publicado | Humano pendiente | Evidencia y bloqueo |
