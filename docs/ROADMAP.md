@@ -5,7 +5,11 @@
 DMARC activo en observación, buzón de informes operativo y mensaje real con
 SPF/DKIM/DMARC aprobados. Verificador Node sin credenciales y tres pruebas nuevas;
 112 unitarias y 111 DB, tipos, lint y build aprobados. CI anterior 40150696444
-aprobada. Publicación del verificador pendiente de confirmar.
+aprobada. Publicado f480341 en gymindex.app y staging, con CI 40153069339 y las
+verificaciones de ambos despliegues aprobadas. Doce controles públicos móviles
+y PWA en Chrome/WebKit, ES/EN/PT aprobados; también las rutas privadas y el
+rechazo de origen ajeno. Sin migraciones ni activación de cobros deportivos
+reales o biometría.
 
 Siguiente comprobación de correo: revisar informes reales representativos
 antes de endurecer la política. No hay un cambio automático programado.

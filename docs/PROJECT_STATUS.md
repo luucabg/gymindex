@@ -10,8 +10,11 @@ la configuración de pagos o las listas de correo de staging.
 
 Verificador de solo lectura con Node y tres pruebas nuevas. 112 unitarias,
 111 DB, tipos, lint y compilación aprobados. La CI 40150696444 del anterior
-commit documental 558e345 terminó correctamente. Publicación del nuevo
-verificador y sus controles del mismo commit pendientes de confirmar.
+commit documental 558e345 terminó correctamente. Publicado f480341 en
+gymindex.app y staging, con CI 40153069339 y las verificaciones de ambos
+despliegues aprobadas. Doce controles públicos móviles y PWA en Chrome/WebKit,
+ES/EN/PT aprobados; también las rutas privadas y el rechazo de origen ajeno.
+Sin migraciones ni activación de cobros deportivos reales o biometría.
 
 La política no pide rechazar mensajes. Falta observar informes agregados reales
 antes de decidir su endurecimiento. EMAIL_OPERATIONS detalla las comprobaciones

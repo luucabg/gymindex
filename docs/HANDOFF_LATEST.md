@@ -33,7 +33,14 @@ y no ambiguo y MX utilizables. Nunca acredita entrega por comprobar solo DNS.
 Tres pruebas nuevas. La ampliación de negativos detectó DKIM duplicado y null
 MX aceptados inicialmente; se corrigió y la regresión pasó. 112 unitarias,
 111 DB, tipos, lint y build aprobados con node scripts/verify-release.mjs.
-Publicación del verificador y CI del nuevo commit pendientes de confirmar.
+Publicado f480341 en gymindex.app y staging, con CI 40153069339 y las
+verificaciones de ambos despliegues aprobadas. Doce controles públicos móviles
+y PWA en Chrome/WebKit, ES/EN/PT aprobados; también las rutas privadas y el
+rechazo de origen ajeno. Sin migraciones ni activación de cobros deportivos
+reales o biometría. Despliegues:
+
+- gymindex: dpl_FLZSTFoNSuzMSiuBNzAaKqZj1yLM.
+- gymindex-staging: dpl_72nKQDdHYi3G2BxULyMkBFp3HwxY.
 
 Se corrige también el apartado de Stripe obsoleto de EMAIL_OPERATIONS: el SaaS
 ya tiene Stripe real y una suscripción del titular bonificada, como documenta
