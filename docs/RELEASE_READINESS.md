@@ -1,5 +1,19 @@
 # Preparación del piloto de gymindex
 
+## 25/10/2026. DMARC y comprobación del correo
+
+Matriz vigente de este bloque. La ausencia de DMARC registrada en los apartados
+históricos está resuelta. La CI documental anterior 40150696444, de 558e345,
+terminó correctamente. Verificador nuevo probado localmente; su publicación
+y las puertas del nuevo commit están pendientes de confirmar.
+
+| Recorrido y alcance | Implementación | Prueba local | Externo | Publicado | Humano pendiente | Bloqueo, evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| DMARC del dominio | TXT único, política none, alineación relajada y destino propio | Verificador Node, negativos de duplicados, destino ajeno, DKIM revocado y null MX | Google, Cloudflare y DNS autoritativo coinciden | DNS de gymindex.app aplicado y verificado | Revisar informes reales antes de endurecer | EMAIL_OPERATIONS y result.json privado; modo de observación, sin afirmar rechazo de suplantaciones |
+| Buzón de informes | Alias propio con el destino verificado del soporte, conservando el anterior | Un mensaje idempotente con deliverMail y plantilla real | Gmail confirma recepción en inbox y SPF/DKIM/DMARC pass, con From y DKIM alineados | Reenvío operativo en Namecheap | Todavía no se ha recibido un informe agregado real | received-mail.local.json privado. El mensaje prueba el buzón y autenticación, no la generación de informes de cada proveedor |
+| Comprobación operativa | check-mail-domain.mjs sin dependencias nuevas ni secretos | 112 unitarias, 111 DB, tipos, lint y build aprobados | Lectura de DNS con dos resolutores y del autoritativo | Nuevo commit por confirmar | Ninguna para la herramienta acotada | CLI distingue DNS correcto de entrega no comprobada; sin cambios de permisos o reglas financieras |
+| Incidencias Square | Controles existentes conservados | Reproducción aislada estricta mantiene su fallo | Tres variantes STORE devuelven OK y TypeError; cero peticiones de cobro. API de fechas conserva Madrid 22/11 frente a cobertura 23/11, dos versiones coinciden | Real deportivo cerrado, sin alteración del piloto | Respuesta del proveedor, firmas e iPhone | square-sca-strict.log y square-dates.json privados. No se ha inventado un ajuste de fecha o suprimido el error |
+
 ## 25/10/2026. Correo y OAuth tras la recuperación
 
 Matriz vigente de esta continuación. Corrige el alcance atribuido a la prueba

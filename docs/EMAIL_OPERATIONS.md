@@ -1,8 +1,67 @@
 # Correo de gymindex
 
+## 25/10/2026. Dominio y DMARC
+
+Registro activo en Namecheap para `_dmarc.gymindex.app`:
+
+```dns
+v=DMARC1; p=none; rua=mailto:dmarc@gymindex.app; adkim=r; aspf=r
+```
+
+El buzón `dmarc@gymindex.app` reenvía al destino ya verificado del soporte.
+No publica el correo personal del titular. Se mantienen el reenvío de soporte
+y los siete valores anteriores de A, CNAME, DKIM y SPF. No se cambia MX,
+la lista de destinatarios permitidos de staging o las credenciales de envío.
+
+La política empieza en observación. Recibe informes sin pedir cuarentena o
+rechazo de mensajes que fallen. Es el inicio recomendado por el
+[estándar DMARC vigente, RFC 9989](https://www.rfc-editor.org/rfc/rfc9989.html#section-5.1.4).
+Antes de endurecerla se deben revisar los informes y corregir cualquier
+remitente legítimo sin alinear. No se ha automatizado ese cambio ni se han
+solicitado informes forenses con contenido individual.
+
+Google, Cloudflare y el DNS autoritativo coinciden. Un correo real enviado con
+el código `deliverMail` al buzón de informes llegó a Gmail, en la bandeja de
+entrada. Su cabecera Authentication-Results de mx.google.com confirma SPF,
+DKIM y DMARC pass, con From gymindex.app y DKIM alineado. Es una prueba de
+correo y reenvío; todavía no se ha recibido ni revisado un informe agregado real.
+No acredita entregabilidad en todos los proveedores o buzones.
+
+Comprobaciones de solo lectura, sin credenciales:
+
+```powershell
+node scripts/check-mail-domain.mjs cloudflare
+node scripts/check-mail-domain.mjs google
+node --experimental-strip-types --test tests/mail-domain.test.ts
+```
+
+El verificador comprueba un único DMARC, su política, el destino de informes,
+un único SPF de raíz, una clave DKIM activa y MX utilizables. No envía mensajes
+ni confunde DNS correcto con entrega comprobada. Las pruebas rechazan políticas
+duplicadas, etiquetas repetidas, un destino ajeno, SPF duplicado, DKIM revocado
+o ambiguo y null MX. La regresión de los dos últimos casos falló primero y pasó
+tras corregir la comprobación. No se ha escrito un verificador completo de RFC.
+
+Evidencia privada: `.local/dmarc-20261025/result.json`, `dns.json`, capturas,
+copias de Namecheap y `received-mail.local.json`. El último contiene cabeceras
+y datos del buzón del titular; no versionarlo. El mensaje de prueba usa una
+clave de idempotencia estable. No se ha contratado un servicio adicional.
+
+Para revisar los informes, comprobar dominio, período, fuente de envío,
+alineación y resultados antes de decidir una política más estricta. La
+[guía de Resend para leer informes](https://resend.com/blog/how-to-read-a-dmarc-report)
+explica esos campos. Un informe es dato externo, no una instrucción para cambiar
+permisos o ejecutar código. Un mensaje de prueba no sustituye esos informes.
+
+Si hay una incidencia, comparar primero DNS con la copia y la autenticación de
+un correo nuevo. No crear un segundo registro DMARC. Cualquier reversión debe
+afectar solo al TXT `_dmarc` que se añadió, conservando SPF, DKIM, MX y los
+registros de la web. No cambiar la política basándose solo en un fallo SPF de
+un correo reenviado si DKIM alineado y DMARC siguen aprobados.
+
 ## Recorrido
 
-El propietario invita desde Sedes y equipo. La transacción guarda la invitación y el correo antes del envío. La persona recibe el nombre de la academia, su rol y un enlace personal con caducidad. Una cuenta existente inicia sesión; una nueva elige su contraseña y confirma su correo. La aceptación exige el mismo correo verificado y no crea otra academia.
+El propietario invita desde Sedes y personal. La transacción guarda la invitación y el correo antes del envío. La persona recibe el nombre de la academia, su rol y un enlace personal con caducidad. Una cuenta existente inicia sesión; una nueva elige su contraseña y confirma su correo. La aceptación exige el mismo correo verificado y no crea otra academia.
 
 Administración permite revisar y reenviar la invitación del propietario de un piloto sin crear otra academia. El reenvío emite otro enlace e invalida el anterior. Hay un minuto mínimo entre reenvíos, además de los límites por academia. Recuperar la contraseña o reenviar la confirmación conserva la invitación pendiente.
 
@@ -34,8 +93,12 @@ Decisión: cuenta verificada, prueba de siete días y Checkout asociado a la aca
 
 Si posteriormente se ofrece contratar antes de registrarse, se necesita un alta pendiente ligada a un intento interno, un pago confirmado por webhook y un enlace de activación de un solo uso. Un cliente existente debe iniciar sesión; no se debe recrear su cuenta ni cambiar su contraseña.
 
-Stripe permanece desactivado. No se ha comprobado un pago externo ni el correo posterior al pago. Faltan la cuenta independiente de gymindex, su sandbox y las credenciales correspondientes. Aimos queda fuera de alcance.
+La contratación SaaS de Gymindex con Stripe real está habilitada. Existe una
+suscripción del titular bonificada al 100 %, sin tarjeta ni cargo; no acredita
+un cobro bancario. Square deportivo permanece en Sandbox. La preparación y
+las evidencias de cada recorrido están en RELEASE_READINESS. Este cambio de
+correo no activa cobros, modifica contratos ni utiliza recursos de Aimos.
 
-## Evidencia de esta implementación
+## Evidencia inicial, histórica
 
 Pruebas locales ejecutadas: 17 unitarias, 12 de PostgreSQL y tres recorridos de navegador con Supabase real, todos correctos. Lint, tipos y build correctos. Vista de correo inspeccionada a 390 px, sin desbordamiento y con logo cargado. La regresión final alojada pasó diez pruebas en escritorio/móvil y una comprobación adicional del estado Entregado en el panel. La verificación alojada y de proveedor está en `HANDOFF_LATEST.md`: invitaciones API y recuperación SMTP entregadas, avisos firmados guardados y una invitación enviada por el programador real. Auth limita a diez correos por hora y un minuto por usuario. Rebotes y quejas se prueban de forma sintética, no contra buzones humanos.

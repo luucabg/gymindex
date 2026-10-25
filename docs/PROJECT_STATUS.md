@@ -1,5 +1,27 @@
 # Estado vigente de gymindex
 
+## 25/10/2026. DMARC configurado y correo comprobado
+
+Política DMARC de observación activa en Namecheap y buzón propio de informes
+con reenvío al destino del soporte. Google, Cloudflare y el servidor autoritativo
+coinciden. Correo real al nuevo buzón recibido en Gmail con SPF, DKIM y DMARC
+aprobados. Se conservan los registros anteriores y el soporte. No se cambia
+la configuración de pagos o las listas de correo de staging.
+
+Verificador de solo lectura con Node y tres pruebas nuevas. 112 unitarias,
+111 DB, tipos, lint y compilación aprobados. La CI 40150696444 del anterior
+commit documental 558e345 terminó correctamente. Publicación del nuevo
+verificador y sus controles del mismo commit pendientes de confirmar.
+
+La política no pide rechazar mensajes. Falta observar informes agregados reales
+antes de decidir su endurecimiento. EMAIL_OPERATIONS detalla las comprobaciones
+y RELEASE_READINESS conserva la matriz vigente.
+
+Square: nuevas lecturas Sandbox conservan la discrepancia del caso Madrid;
+el desafío STORE aislado sigue emitiendo su TypeError en Chrome y WebKit.
+La comprobación estricta falla y se conserva. No hay nuevas peticiones de
+cobro. Continúan pendientes la aclaración de Square, las firmas y el iPhone.
+
 ## 25/10/2026. Correo y OAuth después de recuperar
 
 Continuación del ensayo alojado. Correo Auth real recibido en Gmail con marca

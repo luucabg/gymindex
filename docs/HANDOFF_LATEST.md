@@ -1,5 +1,60 @@
 # Entrega y reanudación
 
+## 25/10/2026. DMARC, buzón de informes y CI
+
+Partida 558e345 limpia. El propietario autorizó configurar DMARC y publicar lo
+verificado, sin pagos reales. CI previa 40150696444 completada con success para
+ese commit. Se conservan las firmas, los recursos del iPhone y las pasarelas.
+
+Namecheap: credencial existente, solo gymindex.app. Copia de los registros y
+reenvíos antes de actuar. Añadido dmarc con el mismo destino verificado de
+soporte; el alias soporte se conserva. Añadido un único TXT en _dmarc:
+
+```dns
+v=DMARC1; p=none; rua=mailto:dmarc@gymindex.app; adkim=r; aspf=r
+```
+
+Sin cambios en los otros siete valores de DNS, MX o destinatarios permitidos
+de la app. Sin compras, usuarios técnicos o credenciales nuevas. Google,
+Cloudflare y DNS autoritativo coinciden. No se configura ruf ni se endurece la
+política antes de observar informes. Fuentes actuales en EMAIL_OPERATIONS,
+incluido RFC 9989, que sustituyó RFC 7489 en mayo de 2026.
+
+Una prueba real de correo al nuevo buzón, usando deliverMail, emailLayout y
+clave de staging existente. Destino propio fijo y clave de idempotencia estable.
+Gmail recibió el reenvío en inbox, sin spam. Authentication-Results de
+mx.google.com confirma SPF/DKIM/DMARC pass, From gymindex.app y DKIM alineado.
+No es un informe agregado real; estos todavía no se han recibido ni revisado.
+No se ha enviado correo a alumnos, entrenadores o un destinatario ajeno.
+
+Nuevo scripts/check-mail-domain.mjs: solo lectura, Node, sin dependencias nuevas
+o secretos. Un único DMARC con política y buzón correctos, SPF único, DKIM activo
+y no ambiguo y MX utilizables. Nunca acredita entrega por comprobar solo DNS.
+Tres pruebas nuevas. La ampliación de negativos detectó DKIM duplicado y null
+MX aceptados inicialmente; se corrigió y la regresión pasó. 112 unitarias,
+111 DB, tipos, lint y build aprobados con node scripts/verify-release.mjs.
+Publicación del verificador y CI del nuevo commit pendientes de confirmar.
+
+Se corrige también el apartado de Stripe obsoleto de EMAIL_OPERATIONS: el SaaS
+ya tiene Stripe real y una suscripción del titular bonificada, como documenta
+PROJECT_STATUS. No se cambia código de pagos, suscripciones o configuración
+live. Las cifras de pruebas iniciales de ese documento se marcan históricas.
+
+Comandos externos reales: node scripts/check-mail-domain.mjs cloudflare y
+google; guiones privados send-probe.mjs, verify.mjs, square-readonly.mjs y
+sca-isolated.mjs en .local/dmarc-20261025. result.json y dns.json conservan la
+verificación; received-mail.local.json incluye cabeceras y datos personales,
+y las copias de Namecheap incluyen información de la cuenta. No versionarlos.
+
+Square: lecturas nuevas Sandbox de los dos casos conservan UTC 23/11 y Madrid
+22/11 de baja frente a 23/11 de cobertura, con ambas versiones de API de acuerdo.
+No se modifica el informe de soporte preparado anteriormente ni se envía otro.
+Reproducción STORE reutilizada, cambiando solo destinos de sus archivos: Chrome
+sin contacto, Chrome con contacto ficticio y WebKit. Los tres retornan OK y un
+error de purchaseDetails/setAttribute; cero peticiones a APIs financieras. La
+aserción estricta final sigue fallando. Sin corregir ni ocultar el fallo ajeno.
+Las firmas, el iPhone y la aclaración del proveedor siguen pendientes.
+
 ## 25/10/2026. Correo y OAuth tras recuperación, segunda comprobación
 
 Partida 236f7b0, árbol limpio. Reutilizado únicamente el destino Free aislado del

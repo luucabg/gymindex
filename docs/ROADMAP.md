@@ -1,5 +1,17 @@
 # Roadmap vigente
 
+## 25/10/2026. Autenticación del dominio de correo
+
+DMARC activo en observación, buzón de informes operativo y mensaje real con
+SPF/DKIM/DMARC aprobados. Verificador Node sin credenciales y tres pruebas nuevas;
+112 unitarias y 111 DB, tipos, lint y build aprobados. CI anterior 40150696444
+aprobada. Publicación del verificador pendiente de confirmar.
+
+Siguiente comprobación de correo: revisar informes reales representativos
+antes de endurecer la política. No hay un cambio automático programado.
+Persisten las dos incidencias externas de Square, reproducidas de nuevo sin
+crear pagos, y las validaciones de firmas e iPhone. Matriz en RELEASE_READINESS.
+
 ## 25/10/2026. Continuidad del correo y de Square
 
 SMTP real, recuperación del acceso ficticio y renovación OAuth del vendedor
