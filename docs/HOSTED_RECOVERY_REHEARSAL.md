@@ -1,5 +1,107 @@
 # Ensayo de recuperación con origen alojado
 
+## 25/10/2026. Continuidad del correo, credenciales y permisos
+
+Continuación con el proyecto gestionado Free del ensayo anterior, vacío al
+empezar. Un usuario ficticio con la dirección autorizada del propietario y una
+academia ficticia. Producción y el staging de uso habitual no se restauran ni
+modifican. La matriz vigente está en RELEASE_READINESS.
+
+La prueba de OAuth descubrió un defecto que RLS no había detectado: las
+funciones restauradas heredaban permisos adicionales del nuevo proyecto.
+El volcado sí contenía sus REVOKE y GRANT, pero no eliminaba los permisos de
+anon/authenticated heredados al crear las funciones. Se observaron 231 funciones
+con diferencias. La corrección elimina los permisos predeterminados para roles
+de aplicación antes de crear tablas, secuencias y funciones. Después el volcado
+restablece sus permisos y los predeterminados del origen.
+
+Se comprobó primero el fallo de una regresión que reproduce esos valores
+predeterminados y después su aprobación. PostgreSQL alojado ejecutó el mismo
+constructor en una transacción de prueba con rollback. Para el destino ya
+restaurado se retiraron los permisos sobrantes y se reaplicaron 829 instrucciones
+ACL del volcado. La comparación completa de 912 combinaciones de objeto y
+privilegio para anon, authenticated y service_role coincide con el origen.
+La función de contexto de Square rechaza ahora llamadas normales y anónimas.
+No se necesita una migración en producción o staging para este arreglo.
+
+La nota oficial de [Supabase CLI sobre permisos al restaurar](https://github.com/supabase/cli/blob/develop/apps/cli/docs/supabase/db/dump.md)
+describe la herencia de permisos predeterminados del destino. Este ensayo
+incluye también funciones y secuencias, además de tablas.
+
+Correo: SMTP existente de Gymindex reconfigurado únicamente en el destino y
+plantillas reales del repositorio. Mensaje de recuperación recibido en Gmail
+con remitente gymindex, SPF y DKIM aprobados y enlace al dominio recuperado.
+Chrome abrió el enlace real, la precarga repetida no lo consumió y la
+confirmación mostró Guardar contraseña. La clave ficticia se cambió por la API
+Auth; la antigua falló y la nueva permitió entrar en Chrome y WebKit móviles.
+Ambos rechazaron el enlace usado. No se automatizó la introducción de una clave
+nueva en el navegador. Se revisaron capturas sin solapamientos o desbordamiento
+en el alcance observado, a 390 por 844. No acredita un iPhone físico.
+
+OAuth: conexión cifrada irlandesa Sandbox del equipo ficticio existente,
+restaurada bajo su mismo identificador de entidad. No se copiaron alumnos,
+contratos o datos de pagadores. La copia privada de la aplicación mantiene
+la identidad original del staging y añade la identidad fijada del destino
+solo para Square Sandbox. Stripe permanece cerrado. Cron vacío, correo
+ordinario, biometría y archivos desactivados. Una sonda autenticada temporal
+llama al código real squareConnection y solo renueva y lee identidad.
+Estas excepciones no se publican en gymindex.app.
+
+Ejecución alojada: Square validó vendedor, país IE, localización y permisos.
+Revisión 3 a 4 y segundo intento sin otra renovación; origen sin cambio de
+revisión, credencial o estado. Los dos tokens de acceso fueron válidos a la vez.
+La documentación de [renovación de Square](https://developer.squareup.com/docs/oauth-api/how-it-works)
+distingue este flujo con secreto de aplicación del flujo PKCE. Al cerrar se
+revocó solo el token nuevo con revoke_only_access_token=true, según la
+[revocación individual](https://developer.squareup.com/docs/oauth-api/cookbook/revoke-oauth-tokens),
+y se confirmó que el original seguía válido. No se revocó el permiso del vendedor.
+
+Navegador: inicio real, rechazo de origen ajeno, anónimo y entidad inexistente;
+nonce seguro y ligado a sesión, estado incorrecto no consumido, retorno desde
+otro sitio, cancelación simulada y repetición sin completar. Cookie con
+SameSite=lax, Secure y HttpOnly por HTTP en ambos motores. La API de cookies de
+WebKit devuelve None aunque la cabecera contiene lax; se guarda la discrepancia
+sin atribuir su causa al producto. Se comprobó la navegación real y no se
+cambió la cookie. No se obtuvo un code nuevo ni se visitó la autorización del
+proveedor. Esta evidencia valida continuidad y renovación de la concesión
+recuperada, no una nueva autorización en otro dominio.
+
+Comprobaciones reproducibles sin servicios externos:
+
+```powershell
+node --experimental-strip-types --test tests/db/recovery-permissions.test.ts tests/recovery.test.ts
+node scripts/verify-release.mjs
+```
+
+Resultado local: 109 unitarias, 111 DB, tipos, lint y build aprobados. Aplicación
+temporal dpl_72A1j8m7wfUPsgokwMmr5FqJatA8 con puerta completa propia aprobada.
+El primer despliegue falló por una sustitución incompleta de la identidad de
+instalación en la copia privada. Se corrigió conservando la identidad original,
+se añadió una prueba del destino y se mantuvieron las pruebas anteriores.
+Los guiones de retorno también corrigieron su expectativa 307 a la respuesta
+303 documentada por el código. Fallos y límites se conservan en el HANDOFF.
+
+Evidencias privadas: .local/hosted-recovery/services-20261025,
+permission-repair.json, managed-defaults-regression.json, smtp-delivery.json,
+mail-mobile.json, square-refresh.json, oauth-return.json, token-cleanup.json,
+temporary-deployment.json, cleanup.json y capturas PNG. Los manifiestos de
+correo incluyen enlaces personales y los de credenciales incluyen secretos;
+no deben publicarse ni versionarse. Los guiones de fase no se repiten tras la
+limpieza sin preparar datos nuevos.
+
+Limpieza confirmada: token nuevo, usuario, academia y estados OAuth retirados;
+SMTP y app Vercel temporal eliminados. Vercel devuelve 404. Cero usuarios,
+identidades, sesiones, academias, conexiones, credenciales, estados OAuth,
+correo, eventos, monitores, sedes biométricas activas y contratación habilitada
+en el destino. Proyecto Free retenido y registro desactivado. Sin reactivar colas.
+
+Límites: no desastre regional, pago o nuevo consentimiento OAuth. Firmas e
+iPhone pendientes. Square no ha respondido en 28325. El correo entregado carece
+de resultado DMARC y Google/Cloudflare devuelven NXDOMAIN para su TXT; se deja
+como mejora pendiente de entregabilidad, sin modificar DNS. Antes de liberar
+colas de un destino real siguen siendo necesarias la conciliación de efectos
+externos y la revisión de sus direcciones y credenciales.
+
 ## 25/10/2026. Recuperación alojada comprobada
 
 Este ensayo sustituye el bloqueo de destino del apartado histórico. Se creó

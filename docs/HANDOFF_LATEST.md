@@ -1,5 +1,87 @@
 # Entrega y reanudación
 
+## 25/10/2026. Correo y OAuth tras recuperación, segunda comprobación
+
+Partida 236f7b0, árbol limpio. Reutilizado únicamente el destino Free aislado del
+ensayo anterior, vacío al empezar. Un usuario ficticio con correo autorizado
+del propietario y una academia ficticia. No se copió una contraseña humana.
+No se modificaron producción, el staging existente o el piloto de firmas.
+
+Hallazgo confirmado: el volcado conserva GRANT/REVOKE, pero al crear funciones
+en un Supabase nuevo se heredaban permisos adicionales para anon/authenticated.
+Una llamada normal a square_connection_context devolvió el contexto cifrado
+del ensayo. 231 funciones diferían. La nueva hostedRecoverySchemaSql retira los
+permisos predeterminados de tablas, secuencias y funciones antes del volcado.
+El propio volcado restablece sus permisos y los predeterminados del origen.
+Prueba nueva roja y verde. Prueba transaccional alojada con rollback aprobada.
+Destino reparado con 829 instrucciones ACL del volcado; 912 combinaciones de
+objeto y privilegio coinciden para anon, authenticated y service_role. Las bases
+originales no se repararon ni modificaron: el defecto estaba en el restaurador.
+
+SMTP del destino configurado con la credencial de envío de staging existente.
+Plantillas reales del repositorio; Gmail confirmó un correo de recuperación
+con remitente Gymindex, enlace al destino, SPF y DKIM aprobados. Confirmación
+real en Chrome, GET repetido no consume, formulario de contraseña correcto,
+cambio de contraseña ficticia mediante API Auth, antigua rechazada y nueva
+aceptada. Entrada y enlace usado rechazado en Chrome/WebKit a 390 por 844.
+No se pulsó Guardar contraseña con una clave nueva mediante automatización.
+Capturas del correo y del acceso revisadas. No es Safari en un iPhone físico.
+
+Restaurada solo la conexión cifrada IE de Equipo Square de prueba, conservando
+su identificador de entidad para autenticar el cifrado, en una academia ficticia
+nueva del destino. No se copiaron alumnos o contratos. Aplicación temporal con
+fuente 236f7b0, cron vacío, una asociación Sandbox adicional fijada en código a
+su proyecto, dominio y base y una sonda autenticada que solo renueva y lee
+identidad. Estas excepciones solo existen en la copia privada, no en el código
+publicado. Stripe, biometría, archivos y correo ordinario desactivados allí.
+
+Primer despliegue temporal rechazado por dos pruebas al sustituir la identidad
+del staging original. Se corrigió la configuración conservando la identidad
+original y añadiendo la del destino privado; no se cambiaron esas pruebas.
+Se añadió una regresión para el destino. Segundo despliegue
+dpl_72A1j8m7wfUPsgokwMmr5FqJatA8 READY y con puerta completa propia aprobada.
+Sonda: credencial 3 a 4 y segundo intento sin nueva renovación. Square real
+Sandbox verifica vendedor IE, localización y permisos; tokens antiguos y nuevos
+válidos simultáneamente. El contexto y revisión del origen siguen idénticos.
+No se llamó a APIs de cobros ni se crearon registros financieros.
+
+Retorno: anónimo, origen ajeno, entidad inexistente, estado incorrecto, cookie
+segura, cancelación simulada y repetición comprobados con Auth real. Navegación
+real desde example.com al callback lleva el nonce en ambos motores. No se visitó
+la autorización de Square ni se obtuvo un nuevo code. El cambio de dominio
+para una autorización nueva queda fuera de esta evidencia.
+
+Incidencias del guion de prueba conservadas: esperaba 307 y el callback correcto
+devuelve 303; se ajustó a su contrato. WebKit informa SameSite None en su API de
+cookies, pese a recibir SameSite=lax por HTTP. Se verificaron las cabeceras
+reales y la navegación de retorno, guardando ambos resultados. No se alteró la
+cookie del producto ni se declara resuelto ese desacuerdo de metadatos.
+
+Limpieza comprobada: revocado solo el access token nuevo con
+revoke_only_access_token=true; token y concesión originales siguen válidos.
+Retirados usuario, academia, estados OAuth y credenciales del destino, SMTP y
+app Vercel temporal. API de Vercel devuelve 404; los doce recuentos de limpieza
+son cero. El primer guion recibió 204 sin JSON al borrar Vercel; se corrigió su
+lector y se confirmó el resultado sin repetir la revocación ni el borrado.
+El proyecto Free se conserva, con registro cerrado y funciones del servidor
+inaccesibles a anon/authenticated. No hay ejecutores o colas reactivadas.
+
+Comandos: node --experimental-strip-types --test tests/db/recovery-permissions.test.ts
+tests/recovery.test.ts; node scripts/verify-release.mjs. 109 unitarias, 111 DB,
+tipos, lint y build aprobados. Publicación del nuevo commit por comprobar.
+Guiones y pruebas externas en .local/hosted-recovery/services-20261025:
+prepare.mjs, restore-square.mjs, repair-permissions.mjs,
+check-managed-defaults.mjs, check-mail-mobile.mjs, check-square.mjs,
+check-oauth-return.mjs, capture-build.mjs, cleanup.mjs y confirm-cleanup.mjs.
+No repetirlos tras la limpieza sin preparar un ensayo nuevo. Contienen acceso
+local autorizado y sus manifiestos no se versionan.
+
+Square: tema 28325 con dos mensajes de gymindex_app, sin respuesta o canal
+privado nuevo. Único aviso, insignia Editor. DMARC no aparece en el correo ni
+en DNS TXT de Google/Cloudflare; no se cambia DNS y se registra como mejora de
+entregabilidad, separada de la entrega real aprobada. Persisten firmas, iPhone,
+incidencias externas y conciliación de efectos antes de liberar colas reales.
+
 ## 25/10/2026. Recuperación alojada comprobada
 
 Partida 7571560 limpia. El propietario aportó una cuenta Supabase separada y

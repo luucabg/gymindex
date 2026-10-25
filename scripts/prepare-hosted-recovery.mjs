@@ -65,6 +65,17 @@ export function recoveryTotp(secret,time=Date.now()){
 
 // The schema is from the encrypted hosted export. Keep restored queues inert
 // in the same transaction as the data, before exposing Auth or the application.
+export function hostedRecoverySchemaSql(schema){
+ assert.equal(typeof schema,'string');assert.ok(schema.length);
+ // pg_dump restores source grants, but cannot remove extra grants inherited
+ // when objects are created under the new managed project's default ACLs.
+ // Reset those defaults first; the dump restores its own defaults afterwards.
+ return `do $recovery_defaults$declare namespace text;object_kind text;begin
+ for namespace in select nspname from pg_namespace where nspname in('public','private') loop
+ foreach object_kind in array array['TABLES','SEQUENCES','FUNCTIONS'] loop
+ execute format('alter default privileges in schema %I revoke all on %s from anon,authenticated,service_role',namespace,object_kind);
+ end loop;end loop;end$recovery_defaults$;\n`+schema;
+}
 export function hostedRecoverySql(snapshot){
  validateHostedRecoveryRows(snapshot);
  assert.equal(createHash('sha256').update(snapshot.schema).digest('hex'),snapshot.schemaHash);
@@ -80,7 +91,7 @@ export function hostedRecoverySql(snapshot){
  };
  const lines=[`begin; do $$begin
  if exists(select 1 from auth.users) or exists(select 1 from pg_tables where schemaname in('public','private')) then raise exception 'empty_recovery_target_required';end if;
- end$$;`,snapshot.schema,'set local session_replication_role=replica;'];
+ end$$;`,hostedRecoverySchemaSql(snapshot.schema),'set local session_replication_role=replica;'];
  for(const table of snapshot.tables)if(table.rows.length)lines.push(insert(table.name,table.rows));
  assert.equal(snapshot.heldEvent.account_id,'recovery-synthetic');assert.equal(snapshot.heldEvent.event_id,snapshot.run);
  assert.equal(snapshot.heldEvent.provider,'square');assert.equal(snapshot.heldEvent.environment,'sandbox');

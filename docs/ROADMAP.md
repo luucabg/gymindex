@@ -1,5 +1,19 @@
 # Roadmap vigente
 
+## 25/10/2026. Continuidad del correo y de Square
+
+SMTP real, recuperación del acceso ficticio y renovación OAuth del vendedor
+irlandés Sandbox comprobados tras recuperar el proyecto. Regresión del
+restaurador corregida: se eliminan los permisos predeterminados del destino
+antes de crear objetos. Puerta local aprobada, con 109 unitarias y 111 DB.
+La publicación del nuevo commit queda pendiente de comprobar.
+
+App y credenciales temporales retiradas; conexión original de Square intacta.
+No liberar colas restauradas antes de conciliar efectos externos. Autorización
+nueva en otro dominio y desastre regional no ensayados. Continúan pendientes
+las firmas, el iPhone físico y las dos incidencias de Square sin respuesta.
+Detalle y evidencias en RELEASE_READINESS y HOSTED_RECOVERY_REHEARSAL.
+
 ## 25/10/2026. Recuperación alojada comprobada
 
 Publicado b52a68d en gymindex.app y staging, con CI 40144145960 y las puertas propias de ambos despliegues aprobadas. 109 pruebas unitarias, 110 de base de datos, tipos, lint y compilación aprobados. Sin migración en las bases existentes ni activación de pagos deportivos reales o biometría de producción. La app temporal de recuperación se comprobó con 06d826a; el ajuste posterior de casillas añade seis pruebas de navegador con API y SDK simulados.

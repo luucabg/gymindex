@@ -1,5 +1,22 @@
 # Preparación del piloto de gymindex
 
+## 25/10/2026. Correo y OAuth tras la recuperación
+
+Matriz vigente de esta continuación. Corrige el alcance atribuido a la prueba
+anterior de permisos: RLS no acreditaba todos los permisos de ejecución. No se
+reactivan colas ni se abre Square real. Código nuevo con puerta local aprobada;
+publicación y CI del nuevo commit todavía por confirmar.
+
+| Recorrido y alcance | Implementación | Prueba local | Sandbox o servicio externo | Publicado | Humano pendiente | Bloqueo, evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Permisos tras restaurar | Se retiran permisos predeterminados del destino antes del volcado; se preservan sus GRANT/REVOKE | Regresión roja y verde, 109 unitarias y 111 DB, tipos, lint y build | PostgreSQL gestionado: prueba con rollback y reparación del destino; 912 combinaciones por tres roles coinciden con origen | Publicación del nuevo commit pendiente | Ninguna para el arreglo acotado | scripts/prepare-hosted-recovery.mjs y tests/db/recovery-permissions.test.ts; permission-repair.json y managed-defaults-regression.json privados. Sin migración en las bases existentes |
+| Correo de acceso recuperado | SMTP y plantillas de Gymindex reconfigurados en destino aislado | Pruebas de correo y Auth existentes conservadas | Mensaje real recibido en Gmail, SPF/DKIM, enlace al destino y marca correctos | App temporal fuente 236f7b0 con excepciones de instalación explícitas, después retirada | Safari físico y otros destinatarios sin comprobar | smtp-delivery.json y mail-mobile.json. Precarga no consume; enlace usado rechazado. Cambio de clave ficticia por API; formulario mostrado, envío final del formulario no ejercido aquí |
+| Continuidad OAuth existente | Cifrado autenticado, reserva y renovación reales de Square conservados | Pruebas de OAuth, permisos, cifrado y reintentos aprobadas | Vendedor IE Sandbox: contexto restaurado, renovación en Vercel de revisión 3 a 4, segundo intento no renueva y token original aún válido | Sonda privada temporal, protegida y retirada; ninguna sonda nueva en producción | Autorización nueva si cambia el dominio de callback | square-refresh.json y token-cleanup.json. No equivale a nuevo consentimiento OAuth ni a un pago; no se cambia la conexión original |
+| Retorno OAuth en móvil | Origen, sesión, nonce seguro y consumo único existentes | Sin cambio del callback | Chrome y WebKit: inicio real, origen y estado ajenos rechazados, cancelación simulada y repetición sin completar | Solo aplicación temporal; controles del producto conservados | iPhone físico | oauth-return.json. SameSite=lax por HTTP; metadato WebKit informa None. Se conserva esa discrepancia; navegación de retorno real aprobada |
+| Limpieza del ensayo | Se retiran acceso nuevo, SMTP, datos ficticios y app temporal | Validaciones de alcance y recuentos | Token nuevo revocado de forma individual; concesión original válida. Vercel 404 y doce recuentos cero | Supabase Free aislado retenido con controles cerrados | Ninguna para la limpieza | cleanup.json. Origen, producción, nueve participantes y prueba Square del iPhone intactos |
+| Entregabilidad del dominio | Remitente actual conservado | Sin cambio de DNS | SPF/DKIM aprobados en el correo; dos resolutores no encuentran TXT DMARC | No se ha cambiado la configuración publicada | Validar una política DMARC antes de endurecer su aplicación | Mejora pendiente de entregabilidad; no invalida el mensaje recibido ni acredita otros buzones |
+| Incidencias Square | Controles y bloqueos conservados | No se inventan ajustes de fechas ni se oculta el error STORE | Foro 28325 sin respuesta; solo aviso Editor | Cobros deportivos reales cerrados | Firmas, iPhone y respuesta del proveedor | HOSTED_RECOVERY_REHEARSAL y seguimiento oficial. No se presenta el piloto completo como cerrado |
+
 ## 25/10/2026. Recuperación alojada comprobada
 
 Esta es la matriz vigente del bloque de recuperación. Las secciones anteriores

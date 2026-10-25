@@ -1,5 +1,38 @@
 # Estado vigente de gymindex
 
+## 25/10/2026. Correo y OAuth después de recuperar
+
+Continuación del ensayo alojado. Correo Auth real recibido en Gmail con marca
+Gymindex, enlace al destino aislado y SPF/DKIM aprobados. Apertura, protección
+frente a precarga, formulario de contraseña y rechazo del enlace usado
+comprobados. La contraseña ficticia se cambió mediante la API Auth; acceso
+posterior aprobado en Chrome y WebKit móviles. No se cambió una cuenta humana.
+
+Credencial cifrada del vendedor irlandés Sandbox restaurada y renovada por el
+código real en Vercel. Revisión 3 a 4; repetir no renueva otra vez. Identidad,
+permisos y localización verificados con Square; la conexión del staging y su
+token original siguen válidos. Retorno denegado simulado, origen, estado y
+repetición comprobados en navegador. No equivale a una autorización nueva de
+Square en otro dominio ni a un cobro.
+
+Se detectó y corrigió un defecto del restaurador: los permisos predeterminados
+del proyecto nuevo añadían acceso a funciones reservadas al servidor. Ahora se
+retiran antes de crear los objetos y se conservan los permisos del volcado.
+Regresión roja y verde, prueba transaccional en PostgreSQL alojado y reparación
+del destino comprobadas. Coinciden 912 combinaciones de objeto y privilegio,
+para tres roles, con el staging. La comprobación anterior de RLS no cubría este
+defecto. Las bases de producción y staging no se modificaron.
+
+109 unitarias, 111 DB, tipos, lint y compilación aprobados. Publicación de esta
+corrección preparada; CI y dominios pendientes de confirmar para el nuevo commit.
+App temporal retirada, token nuevo revocado de forma individual, SMTP de prueba
+retirado y destino sin usuarios, academias, sesiones ni credenciales de Square.
+
+Matriz vigente en RELEASE_READINESS. Square sigue sin respuesta en 28325.
+Pendientes: firmas, iPhone físico, dos incidencias del proveedor y conciliación
+antes de liberar colas de un destino recuperado real. No se activan cobros
+deportivos reales ni biometría de producción.
+
 ## 25/10/2026. Recuperación alojada comprobada
 
 Restaurado el esquema real del staging y los datos de dos academias ficticias en
