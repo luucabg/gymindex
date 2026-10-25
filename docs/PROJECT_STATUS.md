@@ -1,5 +1,28 @@
 # Estado vigente de gymindex
 
+## 25/10/2026. Recuperación alojada comprobada
+
+Restaurado el esquema real del staging y los datos de dos academias ficticias en
+un proyecto Supabase Free nuevo de una cuenta separada. Auth, contraseñas, MFA,
+RLS, secuencias, claves foráneas y Vault comprobados. Un JWT todavía válido en
+el origen es rechazado en el destino, con claves de firma independientes.
+
+Aplicación aislada nueva en Vercel, misma fuente 06d826a, con colas retenidas y
+sin ejecutores. Acceso, listado, ficha y archivos comprobados en Chrome y WebKit
+móvil. Limpieza acotada de origen y destino; aplicación temporal retirada y
+proyecto Supabase conservado vacío de usuarios y academias, con controles cerrados.
+Se corrige la restauración de archivos que caducan después de crear la copia.
+
+Publicado b52a68d en gymindex.app y staging, con CI 40144145960 y las puertas propias de ambos despliegues aprobadas. 109 pruebas unitarias, 110 de base de datos, tipos, lint y compilación aprobados. Sin migración en las bases existentes ni activación de pagos deportivos reales o biometría de producción. La app temporal de recuperación se comprobó con 06d826a; el ajuste posterior de casillas añade seis pruebas de navegador con API y SDK simulados.
+
+Falta validar SMTP y entrega tras recuperación, conciliar proveedores antes de
+reanudar trabajos y ensayar un desastre regional o volumen real. Las plantillas
+quedan archivadas: Supabase Free rechaza aplicarlas con su correo predeterminado.
+No se contrató un plan ni se copiaron credenciales de correo o pasarelas.
+Square sigue sin responder a las dos incidencias; iPhone físico y firmas del
+piloto siguen pendientes. Matriz vigente en RELEASE_READINESS.
+
+
 ## 24/10/2026. Copia del staging contrastada y bloqueo de recuperación alojada
 
 Preparado y comprobado el esquema alojado con datos de dos academias ficticias

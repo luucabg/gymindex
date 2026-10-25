@@ -1,8 +1,30 @@
 # Preparación del piloto de gymindex
 
+## 25/10/2026. Recuperación alojada comprobada
+
+Esta es la matriz vigente del bloque de recuperación. Las secciones anteriores
+en fecha conservan el histórico; el límite de dos proyectos de la cuenta original
+ya no bloquea este ensayo. No se modifica el alcance pendiente del piloto facial
+ni se abre Square real.
+
+Publicado b52a68d en gymindex.app y staging, con CI 40144145960 y las puertas propias de ambos despliegues aprobadas. 109 pruebas unitarias, 110 de base de datos, tipos, lint y compilación aprobados. Sin migración en las bases existentes ni activación de pagos deportivos reales o biometría de producción. La app temporal de recuperación se comprobó con 06d826a; el ajuste posterior de casillas añade seis pruebas de navegador con API y SDK simulados.
+
+| Recorrido y alcance | Implementación | Prueba local | Externo | Publicado | Validación humana | Límite y evidencia |
+| --- | --- | --- | --- | --- | --- | --- |
+| Recuperación de proyecto | Copia cifrada, destino vacío y colas retenidas antes del acceso | Constructor SQL, validación de destino y archivo caducado tras copia | Supabase nuevo Free en Frankfurt: 23 tablas con datos, 91 migraciones, dos identidades, contraseña, TOTP original, RLS, claves foráneas, Vault y nueva auditoría | App aislada 06d826a pasó su puerta completa y después se retiró | Ensayo completado; repetir exige destino nuevo y acceso autorizado | Ensayo pequeño, misma región. Sin recuperación de producción ni garantía de tiempo o pérdida de datos. HOSTED_RECOVERY_REHEARSAL |
+| Sesiones y permisos | Claves de firma nuevas; no se importan sesiones ni refresh tokens | Rechazo de destino existente y ajeno | JWT del origen aceptado allí y rechazado en destino estando vigente; aislamiento entre dos academias | Acceso real desde dos motores móviles a la app aislada | Safari físico no acreditado | jwt-isolation.json y mobile-result.json |
+| Archivos y retención | Se revalida caducidad, propiedad, clave, tamaño y hash al restaurar | Caso de archivo que caduca tras la copia y rechazo de contenido corrupto | R2 real: activo recuperado por hash; vencido ausente; lectura privada denegada a otro propietario y anónimo | Corrección de 06d826a incluida en b52a68d | No se utilizan fotos reales | Tres objetos ficticios retirados y 404 comprobado. cleanup.json |
+| Configuración y secretos | PAT temporal de 24 h solo en archivo local ignorado, limitado a la organización de recuperación | Protecciones de destino y configuración | Sin acceso del PAT a producción o staging; claves nuevas de destino y secreto Vault ficticio cifrado con su clave | App sin Stripe, Square, AWS ni correo habilitados; sin conexión Git ni cron | Revisar y reaprovisionar cada proveedor antes de reanudarlo tras una recuperación real | SMTP y OAuth tras desastre no verificados. Supabase Free bloqueó plantillas sin SMTP; no se hizo una ampliación de plan |
+| Publicación y operación | Puertas del mismo checkout conservadas | 109 unitarias y 110 DB, tipos, lint, build; seis recorridos de casillas con API/SDK simulados | Seis comprobaciones públicas móviles por dominio, ES/EN/PT, PWA, origen ajeno y rutas privadas; monitor alojado comprobado | b52a68d en gymindex.app y staging | No se prueba sesión administrativa de producción | published-main-smoke.json, published-stage-smoke.json y health de ambos entornos |
+| Square y prueba iPhone | Integración existente y deuda conservadas | Sin nuevas reglas de fechas o cobro | Relectura: una suscripción y un pago ficticio, cambio de tarjeta y baja conciliados. Cuota iPhone no usada, fecha local actualizada al 25/10 | Sandbox de staging; real cerrado | Firmas, Safari físico y respuesta de Square | Dos incidencias abiertas. Guía privada del 25/10; no nuevo cargo ni firma generada |
+| Casillas de autorización | Estilo compartido, texto al lado y etiqueta táctil, sin selección inicial | Seis recorridos con API y SDK simulados, incluido toque de etiqueta y el flujo de importe y petición única | Oferta Sandbox leída en Chrome y WebKit, tres casillas sin marcar, sin enviar contratación | b52a68d en ambos dominios | Safari físico y formularios privados que comparten la clase sin recorrido nuevo | checkbox-hosted.json y UX_UI_AUDIT. No cambia autorizaciones o cuotas |
+
+Evidencias privadas en .local/hosted-recovery/managed-20261025: result.json, jwt-isolation.json, mobile-result.json, deployments.json, ci-result.json, cleanup.json y retired-app.json. Copia cifrada y clave separada en managed-source-20261025. No versionar estos archivos.
+
+
 ## 24/10/2026. Recuperación con origen alojado y seguimiento Square
 
-Matriz vigente para este bloque. Las filas anteriores conservadas más abajo
+Matriz histórica de este bloque. Las filas anteriores conservadas más abajo
 son evidencia histórica. El resto del alcance mantiene la versión a39ce3e.
 Publicado f4fd270 en gymindex.app y staging. CI 40123536918 y puertas propias del mismo checkout aprobadas: 108 unitarias, 110 DB, tipos, lint y build. Doce controles públicos móviles y PWA aprobados; dominios verificados por alias. Sin migraciones, cobros deportivos reales ni biometría de producción.
 

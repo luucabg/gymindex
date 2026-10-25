@@ -1,5 +1,45 @@
 # Aceptación del piloto
 
+## 25/10/2026. Recuperación alojada comprobada
+
+Publicado b52a68d en gymindex.app y staging, con CI 40144145960 y las puertas propias de ambos despliegues aprobadas. 109 pruebas unitarias, 110 de base de datos, tipos, lint y compilación aprobados. Sin migración en las bases existentes ni activación de pagos deportivos reales o biometría de producción. La app temporal de recuperación se comprobó con 06d826a; el ajuste posterior de casillas añade seis pruebas de navegador con API y SDK simulados.
+
+- node --experimental-strip-types scripts/verify-release.mjs: 109 unitarias,
+  110 DB, generación de tipos, rutas, TypeScript, ESLint y build aprobados.
+  CI 40144145960 sobre b52a68d y puertas propias de los tres despliegues aprobadas.
+  Recuperación en 06d826a; ajuste de casillas posterior en b52a68d.
+- Restauración alojada real de dos academias ficticias del staging. 23 tablas,
+  91 migraciones, usuarios, contraseñas y TOTP originales, RLS, claves foráneas,
+  auditoría posterior sin colisión, Vault y cero sesiones copiadas. Segundo intento
+  rechazado. Claves de firma independientes y JWT vigente rechazado en destino.
+- R2 real, copia cifrada descargada y autenticada. Archivo activo restaurado por
+  hash y vencido ausente. Nueva prueba impide recuperar bytes caducados tras la copia.
+- App temporal alojada, Chrome y WebKit, 390 por 844: login, listado, ficha,
+  archivo privado por hash, otro propietario denegado, anónimo 401, vencido 400
+  sin redirección ni caché. Cero errores de ejecución y capturas revisadas.
+- Colas retenidas antes de abrir acceso; claim_email, claim_next_billing_event
+  y claim_expired_files devuelven listas vacías. Sin cron ni monitor restaurado,
+  correo, Stripe, Square y biometría desactivados. Sin llamadas financieras o faciales.
+- Dos academias y usuarios Auth retirados en origen y destino, tres objetos R2
+  ausentes, Vault y eventos ficticios retirados. Aplicación temporal retirada.
+  Supabase Free conserva el esquema, sin usuarios ni academias y con controles cerrados.
+- Seis comprobaciones públicas móviles por dominio, tres idiomas y PWA, rutas
+  privadas y origen ajeno. Monitores alojados de ambos entornos comprobados.
+  No sesión administrativa en producción ni Safari físico.
+- Fallos registrados: Supabase 400 al aplicar plantillas Auth sin SMTP en Free;
+  no se contrata un plan. Primer build aislado falló por git.deploymentEnabled
+  modificado en la copia; corregido conservando el original, sin tocar pruebas.
+  Rechazo SQL de repetición deliberado, no fallo de la restauración inicial.
+  El guion de vista previa esperaba solo offer; el contrato real empieza por open.
+  Se corrigió el guion para admitir apertura y consulta, manteniendo prohibidas
+  las acciones de contratación, tarjeta y baja. No se cambió la aplicación por ese fallo.
+- Square sin nueva respuesta. Relectura autenticada de la prueba anterior: una
+  suscripción, un recibo y un pago, tarjeta cambiada, baja conciliada. No acredita
+  otra renovación, corrección del simulador, cobro real ni iPhone físico.
+
+Evidencias privadas en .local/hosted-recovery/managed-20261025: result.json, jwt-isolation.json, mobile-result.json, deployments.json, ci-result.json, cleanup.json y retired-app.json. Copia cifrada y clave separada en managed-source-20261025. No versionar estos archivos.
+
+
 ## 24/10/2026. Copia del staging y reproducción de Square
 
 Publicado f4fd270 en gymindex.app y staging. CI 40123536918 y puertas propias del mismo checkout aprobadas: 108 unitarias, 110 DB, tipos, lint y build. Doce controles públicos móviles y PWA aprobados; dominios verificados por alias. Sin migraciones, cobros deportivos reales ni biometría de producción.

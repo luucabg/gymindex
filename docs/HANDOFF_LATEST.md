@@ -1,5 +1,66 @@
 # Entrega y reanudación
 
+## 25/10/2026. Recuperación alojada comprobada
+
+Partida 7571560 limpia. El propietario aportó una cuenta Supabase separada y
+autorizó un PAT de 24 h limitado a la nueva organización Free. Proyecto creado
+en Frankfurt; el PAT devuelve 403 para las dos bases existentes. No se relinkó
+el proyecto local ni se cambió el perfil del CLI. PAT y contraseña solo en
+.env.recovery.local y archivos privados; el PAT no se desplegó.
+
+Preparación real nueva en staging, solo dos academias ficticias. Copia cifrada
+autenticada desde R2 y esquema alojado de 91 migraciones. Restauración en una
+transacción en Supabase gestionado nuevo; 23 tablas, Auth con mismos UUID y
+contraseñas, MFA original, claves foráneas, RLS y secuencias comprobados. Vault
+ficticio cifrado de nuevo. Firma del JWT de origen verificada con su clave pública;
+token vigente aceptado en origen y rechazado en destino. Sesiones no copiadas.
+
+Se añadió hostedRecoveryFiles: comprueba la caducidad actual y autentica los bytes,
+sin revivir archivos vencidos desde la copia. Prueba específica y puerta local
+completa aprobadas. El destino retenía correo, proveedores y limpieza antes del
+primer acceso; las funciones de reserva devolvieron cero trabajos. Sin cron
+restaurado, monitor ni credenciales de pasarelas o correo.
+
+App Vercel temporal sin Git, mismos archivos fuente que 06d826a y única excepción
+de configuración: crons vacíos. Su primer intento falló porque la copia también
+cambiaba git.deploymentEnabled; se conservó la configuración original y el ensayo
+específico pasó. No se debilitó ninguna prueba. Segundo despliegue con puerta
+completa aprobada. Chrome y WebKit a 390 por 844: acceso, listado, ficha, archivos,
+aislamiento y rechazo de archivo vencido, cero errores de ejecución y sin
+desbordamiento horizontal. Capturas revisadas. No es un iPhone físico.
+
+Dos academias y dos usuarios Auth eliminados en cada entorno del ensayo. Tres
+objetos R2 y los secretos y eventos ficticios retirados. App temporal eliminada;
+se conserva el proyecto Supabase Free sin usuarios ni academias y con políticas
+cerradas. No se modificaron los datos preexistentes ni los nueve participantes del piloto.
+El recuento SQL exacto es cero en usuarios, identidades, sesiones y academias
+del destino. La consola muestra una estimación de diez en el pie de la lista
+vacía; cleanup-counts.json conserva el recuento exacto tras actualizar estadísticas.
+
+Publicado b52a68d en gymindex.app y staging, con CI 40144145960 y las puertas propias de ambos despliegues aprobadas. 109 pruebas unitarias, 110 de base de datos, tipos, lint y compilación aprobados. Sin migración en las bases existentes ni activación de pagos deportivos reales o biometría de producción. La app temporal de recuperación se comprobó con 06d826a; el ajuste posterior de casillas añade seis pruebas de navegador con API y SDK simulados.
+Despliegues: main dpl_59XNx36R3QyHFqWzt5g8VQVbcKb1, staging dpl_CuD7erpef8CFrsueVJ1rEo9We3Hw.
+Evidencias privadas en .local/hosted-recovery/managed-20261025: result.json, jwt-isolation.json, mobile-result.json, deployments.json, ci-result.json, cleanup.json y retired-app.json. Copia cifrada y clave separada en managed-source-20261025. No versionar estos archivos.
+
+Comandos reales: prepare-hosted-recovery.mjs --synthetic-only --output
+.local/hosted-recovery/managed-source-20261025; scripts privados provision-managed.mjs,
+restore-managed.mjs, verify-managed.mjs, mobile-managed.mjs, cleanup-managed.mjs y
+retire-app.mjs en .local/hosted-recovery. Todos los guiones Node que importan TS
+se ejecutaron con --experimental-strip-types. La preparación es inmutable y la
+restauración rechaza un destino con tablas; no repetir sobre el destino retenido.
+
+Bloqueos conservados: aplicar plantillas Auth en Free exige SMTP propio o un plan
+de pago, y no se configuró ninguno para mantener correo cerrado. No están probados
+reenvío SMTP tras desastre, reconexión OAuth o recuperación regional. No habilitar
+funciones de despacho copiadas: conservan destinos del origen y requieren nueva
+configuración, credenciales y conciliación externa antes de liberar colas.
+
+Square: sin respuesta en 28325. Lectura de la prueba automatizada confirma un pago
+y suscripción únicos, cambio de tarjeta y baja hasta 22/11; no otro cobro. La cuota
+iPhone sigue sin aceptación, intento, recibo ni recurso externo y se actualizó al
+25/10 con bloqueo y validación de su condición ficticia. Guía local nueva, sin enviar
+otro correo. Siguen pendientes las nueve firmas y el iPhone físico.
+
+
 ## 24/10/2026. Origen alojado recuperado en destino local nuevo
 
 Partida 1d7bea3 limpia. No se cambia la aplicación, el esquema publicado ni las

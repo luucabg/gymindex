@@ -23,7 +23,10 @@ Impeccable aplicado como mantenimiento acotado. El detector señala el tamaño
 la tipografía de los formularios. Sin nuevo diseño, por lo que no se consultan
 Arc ni 21st para esta corrección. Evidencias privadas en .local/cloud-recovery,
 checkbox-red-20261025.log, checkbox-green-20261025.log y capturas de la cuota.
-Publicación y comprobación alojada pendientes de sus puertas.
+Publicado b52a68d en gymindex.app y staging, con CI 40144145960 y las puertas propias de ambos despliegues aprobadas. 109 pruebas unitarias, 110 de base de datos, tipos, lint y compilación aprobados. Sin migración en las bases existentes ni activación de pagos deportivos reales o biometría de producción. La app temporal de recuperación se comprobó con 06d826a; el ajuste posterior de casillas añade seis pruebas de navegador con API y SDK simulados.
+Oferta Sandbox real comprobada en Chrome y WebKit sin enviar contratación:
+tres casillas sin marcar, tamaño y posición verificados y capturas revisadas.
+La comprobación no tokeniza tarjetas ni resuelve las incidencias del simulador.
 
 ## 24/10/2026. Estado de operación y entrega de avisos
 

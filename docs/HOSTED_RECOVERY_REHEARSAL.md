@@ -1,5 +1,69 @@
 # Ensayo de recuperación con origen alojado
 
+## 25/10/2026. Recuperación alojada comprobada
+
+Este ensayo sustituye el bloqueo de destino del apartado histórico. Se creó
+gymindex-recovery en una cuenta Supabase separada, organización Free y Frankfurt.
+No se cambió ningún plan ni se pausaron producción o staging. PAT de 24 h limitado
+a esa organización, sin acceso a las bases originales y sin desplegarlo en Vercel.
+
+Origen nuevo: managed-source-20261025. Solo dos academias ficticias creadas para
+la prueba, con sus propias identidades, un TOTP verificado, 23 tablas y 91
+migraciones del esquema real alojado. Copia AES-256-GCM descargada y autenticada
+desde R2 de staging. No se exportan otros clientes, sus secretos o sus fotos.
+
+Destino gestionado nuevo: misma identidad y contraseña, TOTP original, claves
+foráneas y RLS comprobados contra Auth y REST reales. Sesiones y refresh tokens
+no importados. Un JWT vigente y válido en origen devuelve bad_jwt en destino;
+también se verifica su firma con la clave pública del origen y su rechazo con
+las claves públicas nuevas. Se conserva la auditoría y su siguiente identificador.
+El secreto Vault ficticio se cifra con la clave del destino, sin copiar la del origen.
+
+Correo, eventos y limpieza se retienen en la transacción de restauración.
+Las tres funciones de reserva devuelven cero trabajos. No se importan cron,
+monitor, SMTP, OAuth o credenciales financieras. Contratación y biometría cerradas.
+El registro y las redirecciones Auth quedan limitados a la app aislada.
+Las plantillas HTML se conservan en la copia; Supabase Free rechazó aplicarlas
+sin SMTP propio con 400. No se habilitó correo para esquivar ese límite.
+
+Archivo activo restaurado y leído por hash. Archivo vencido ausente. Se añade
+hostedRecoveryFiles para revalidar también los archivos caducados desde la copia,
+su propietario, clave, tamaño y contenido antes de subir bytes.
+
+Vercel temporal sin repositorio conectado, fuente 06d826a y cron vacío. Misma
+puerta completa de pruebas. Primer build rechazado por el ajuste Git cambiado
+en la copia; se conservó el original, se comprobó su prueba y el segundo build
+pasó. App alojada comprobada en Chrome y WebKit móviles: login, listado, ficha,
+archivo privado, vencimiento y aislamiento; cero errores y capturas revisadas.
+La aplicación temporal se retiró después de la prueba.
+
+Limpieza: dos academias y dos usuarios Auth en cada base del ensayo, tres claves
+R2 y los eventos y secretos ficticios eliminados. Supabase Free se conserva con
+su esquema, sin academias ni usuarios, con políticas cerradas. Copia cifrada y
+evidencias locales conservadas fuera de Git. Datos preexistentes, piloto y datos
+de producción intactos.
+
+Comandos privados reproducibles con los archivos locales autorizados:
+
+```powershell
+node --experimental-strip-types scripts/prepare-hosted-recovery.mjs --synthetic-only --output .local/hosted-recovery/managed-source-20261025
+node --experimental-strip-types .local/hosted-recovery/restore-managed.mjs
+node --experimental-strip-types .local/hosted-recovery/verify-managed.mjs
+node --experimental-strip-types .local/hosted-recovery/mobile-managed.mjs
+node --experimental-strip-types .local/hosted-recovery/cleanup-managed.mjs
+node --experimental-strip-types .local/hosted-recovery/retire-app.mjs
+```
+
+Esta secuencia documenta el ensayo ejecutado, no autoriza repetir creación o borrado.
+El export es inmutable y el destino debe ser nuevo y vacío. Los guiones privados
+conservan la identidad exacta del ensayo; no son un restaurador genérico de producción.
+No reactivar funciones de despacho copiadas antes de reconfigurar destinos y
+credenciales y conciliar efectos externos. Sin garantía de RTO/RPO, volumen real,
+SMTP, OAuth o recuperación regional. Las dos bases están en Frankfurt.
+
+Evidencias privadas en .local/hosted-recovery/managed-20261025: result.json, jwt-isolation.json, mobile-result.json, deployments.json, ci-result.json, cleanup.json y retired-app.json. Copia cifrada y clave separada en managed-source-20261025. No versionar estos archivos.
+
+
 ## Alcance comprobado el 24/10/2026
 
 Origen: staging autorizado, proyecto qvwxeownfajlfqtkrdtr. Se crean y exportan
@@ -77,11 +141,11 @@ eran una expectativa HTTP distinta del contrato de apiError y una navegación
 iniciada antes de acabar la redirección de acceso. Se corrigió el guion sin
 cambiar permisos ni la aplicación. Los diagnósticos permanecen ignorados.
 
-## Bloqueo del destino alojado
+## Antecedente. Límite de la cuenta original
 
 Supabase mantiene los dos proyectos gratuitos activos, producción y staging,
 y deshabilita crear un tercero. No se pausa staging mientras el propietario lo
-prueba. Está pendiente elegir un proyecto gratuito separado, autorizar un
+prueba. En aquel ensayo estaba pendiente elegir un proyecto gratuito separado, autorizar un
 recurso temporal con límite de gasto o acordar una ventana sin staging.
 No se ha contratado, actualizado un plan ni creado un recurso de pago.
 

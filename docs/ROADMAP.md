@@ -1,5 +1,17 @@
 # Roadmap vigente
 
+## 25/10/2026. Recuperación alojada comprobada
+
+Publicado b52a68d en gymindex.app y staging, con CI 40144145960 y las puertas propias de ambos despliegues aprobadas. 109 pruebas unitarias, 110 de base de datos, tipos, lint y compilación aprobados. Sin migración en las bases existentes ni activación de pagos deportivos reales o biometría de producción. La app temporal de recuperación se comprobó con 06d826a; el ajuste posterior de casillas añade seis pruebas de navegador con API y SDK simulados.
+
+Ensayo alojado con datos ficticios cerrado: Supabase nuevo, Auth/MFA, RLS, Vault,
+R2 y aplicación Vercel comprobados, con colas retenidas y limpieza posterior.
+No equivale a un desastre regional ni restablece automáticamente proveedores.
+SMTP, OAuth y conciliación deben verificarse antes de reactivar un destino real.
+Firmas del piloto, Safari físico y dos incidencias externas Square siguen pendientes.
+No activar pagos deportivos ni biometría real por haber completado este ensayo.
+
+
 ## 24/10/2026. Recuperación desde copia alojada y bloqueos externos
 
 Publicado f4fd270 en gymindex.app y staging. CI 40123536918 y puertas propias del mismo checkout aprobadas: 108 unitarias, 110 DB, tipos, lint y build. Doce controles públicos móviles y PWA aprobados; dominios verificados por alias. Sin migraciones, cobros deportivos reales ni biometría de producción.
