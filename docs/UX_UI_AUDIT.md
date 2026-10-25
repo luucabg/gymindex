@@ -1,5 +1,19 @@
 # Auditoría UX/UI de gymindex
 
+## 25/10/2026. Recuperación de fotos y consulta tras caducidad
+
+Defectos funcionales reproducidos: foto bloqueada tras interrumpir el guardado
+y ficha del alumno que falla al terminar la prueba. Se conservan selección y
+reintento de la misma foto; espera, contenido inválido y fallo temporal tienen
+respuestas distintas. La ficha vuelve a permitir consultar y retirar la foto
+sin habilitar escrituras de cuotas. Textos en ES/EN/PT, sin rediseño.
+
+Recorridos Chrome y WebKit móvil con datos ficticios, capturas de foto recuperada
+y horario semanal revisadas. Probadas también sustitución de foto, límite de
+64 KB, metadatos eliminados, aislamiento entre academias y retirada tras caducidad.
+El control de cámara usa una cámara ficticia Chromium. iPhone físico pendiente.
+Evidencias privadas en `.local/reliability-20261025` y matriz en RELEASE_READINESS.
+
 ## 25/10/2026. Casillas de autorización del pagador
 
 Defecto comprobado al abrir la cuota ficticia del iPhone en staging: la clase

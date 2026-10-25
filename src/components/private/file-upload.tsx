@@ -48,9 +48,12 @@ export function FileUpload({locale,organizationId,locationId,sessionId,studentId
    }
    setPhase("finalizing");
    const finalized=await fetch(`/api/files/${finalizeId.current}/finalize`,{method:"POST",signal});
-   if(!finalized.ok)throw new Error("finalize");
+   if(!finalized.ok){
+    if(finalized.status===410||finalized.status===422)finalizeId.current=null;
+    throw new Error(finalized.status===409?"file_busy":finalized.status===422?"invalid_image":"finalize");
+   }
    clear();setMessage(purpose==="team_logo"?tr(locale,"Logo guardado","Logo saved","Logótipo guardado"):tr(locale,"Foto guardada","Photo saved","Fotografia guardada"));router.refresh();window.dispatchEvent(new Event("gymindex:class-updated"));
-  }catch{setFailed(true);setMessage(tr(locale,"No se ha podido confirmar el guardado. La foto sigue seleccionada. Comprueba tu conexión y vuelve a intentarlo.","Could not confirm the save. Your photo is still selected. Check your connection and try again.","Não foi possível confirmar que foi guardada. A fotografia continua selecionada. Verifique a ligação e tente novamente."));}
+  }catch(error){setFailed(true);setMessage(error instanceof Error&&error.message==="file_busy"?tr(locale,"La foto aún se está guardando. Espera un momento y vuelve a intentarlo.","Your photo is still being saved. Wait a moment and try again.","A fotografia ainda está a ser guardada. Aguarde um momento e tente novamente."):error instanceof Error&&error.message==="invalid_image"?tr(locale,"No se ha podido validar esta foto. Selecciona otra imagen e inténtalo de nuevo.","This photo could not be validated. Select another image and try again.","Não foi possível validar esta fotografia. Selecione outra imagem e tente novamente."):tr(locale,"No se ha podido confirmar el guardado. La foto sigue seleccionada. Comprueba tu conexión y vuelve a intentarlo.","Could not confirm the save. Your photo is still selected. Check your connection and try again.","Não foi possível confirmar que foi guardada. A fotografia continua selecionada. Verifique a ligação e tente novamente."));}
   finally{window.clearTimeout(timeout);sending.current=false;setPhase("idle");controller.current=null;}
  }
  const progress=phase==="preparing"?tr(locale,"Preparando foto…","Preparing photo…","A preparar fotografia…"):phase==="finalizing"?tr(locale,"Guardando foto…","Saving photo…","A guardar fotografia…"):tr(locale,"Enviando foto…","Uploading photo…","A enviar fotografia…");

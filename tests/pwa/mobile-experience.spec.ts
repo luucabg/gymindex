@@ -5,6 +5,7 @@ import {academy,login} from '../integration/fixtures';
 test('connection notice stays visible after scrolling without losing form entries',async({page,context},testInfo)=>{
  const actor=await academy();
  await login(page,actor,`${actor.base}/settings`);
+ await page.getByRole('heading',{name:'Equipo y sedes',exact:true}).click();
  await page.getByText('Cambiar el nombre del equipo',{exact:true}).click();
  const name=page.locator('input[name=name]');
  await name.fill('Academia borrador móvil');
@@ -30,11 +31,11 @@ test('mobile incident fields remain readable and menu omits installation in stan
  for(const field of await page.locator('.incident-filters input,.incident-filters select').all()){
   expect(await field.evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
  }
- await page.getByRole('button',{name:'Más',exact:true}).click();
+ await page.getByRole('button',{name:'Menú',exact:true}).click();
  await expect(page.getByRole('dialog')).toBeVisible();
  await expect(page.getByRole('dialog').getByRole('link',{name:'Instalar gymindex',exact:true})).toHaveCount(0);
  await page.getByRole('button',{name:'Cerrar menú',exact:true}).click();
- await expect(page.getByRole('button',{name:'Más',exact:true})).toBeFocused();
+ await expect(page.getByRole('button',{name:'Menú',exact:true})).toBeFocused();
  await page.waitForLoadState('networkidle');
 });
 
@@ -81,6 +82,7 @@ test('an offered update cannot discard a selected photo or edited form',async({p
  const actor=await academy();await login(page,actor,`${actor.base}/settings`);
  const update=page.getByRole('button',{name:'Actualizar',exact:true});
  await expect(update).toBeVisible();
+ await page.getByRole('heading',{name:'Equipo y sedes',exact:true}).click();
  await page.getByText('Cambiar el nombre del equipo',{exact:true}).click();
  const form=page.locator('form').filter({has:page.locator('input[name=name]')});
  await form.locator('input[name=name]').fill('Cambio sin guardar');

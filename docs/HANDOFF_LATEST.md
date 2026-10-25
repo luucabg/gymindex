@@ -1,5 +1,48 @@
 # Entrega y reanudación
 
+## 25/10/2026. Revisión de fiabilidad
+
+Partida 89dbe8c limpia; runtime f480341. El propietario pidió revisar a fondo
+los posibles fallos futuros. Se revisaron reintentos de SaaS/Square, límites
+de ejecutores, correo, limpieza, reconocimiento, archivos, permisos y aislamiento.
+Se ejecutaron fallos controlados con datos ficticios locales.
+
+Tres defectos confirmados y corregidos:
+
+1. Un archivo podía quedar en processing al interrumpirse la función, y un fallo
+   transitorio acababa en rejected. Migración 92 añade intento temporal, recuperación
+   tras dos minutos y finalización condicionada a ese intento. Los bytes privados
+   siguen siendo inmutables; solo se acepta una escritura previa idéntica. Un
+   intento antiguo no puede finalizar ni rechazar el nuevo. Limpieza acotada tras
+   éxito, errores 409/410/422/503 y selección conservada para reintentar.
+2. student_enrolment_status exigía escritura para leer, rompiendo la ficha al
+   caducar la prueba. Migración 93 exige finance de la misma sede sin require_write.
+   Las escrituras continúan bloqueadas; profesores y otros equipos no reciben
+   acceso económico. Regresión roja y verde y ficha real local comprobadas.
+3. La suite privada admitía cualquier URL alojada si se activaban flags de prueba.
+   Reproducción sin red, rechazo antes de crear el cliente y eliminación del
+   mantenimiento SQL alojado de las fixtures. Usar el lanzador local documentado.
+
+Evidencias en `.local/reliability-20261025`. No copiar secretos ni fixtures al
+repositorio. La suite inicial dejó fallos de pruebas por selector de dispositivo
+y selección antes de estar listo el formulario; se conserva el registro inicial
+y el ensayo corregido. Un error de tipos del fixture se corrigió sin rebajar checks.
+
+Copias de esquema, datos de aplicación y roles de ambos proyectos en la carpeta
+privada migration. No son una nueva prueba de restauración de Auth o archivos.
+Preflight: versión 91, ninguna foto processing o reserved en ambos proyectos.
+Migraciones 92/93 aplicadas en ambos proyectos con comparación transaccional
+de datos existentes y verificación de permisos. Verificación general aprobada:
+113 unitarias, 114 DB, tipos, lint y build. Veinte recorridos corregidos aprobados
+en Chrome/WebKit, dos pruebas de concurrencia PostgreSQL y 21 PWA aprobadas.
+Teclado virtual omitido solo en escritorio, cubierto en WebKit. Los seis fallos
+PWA iniciales se debían a secciones ahora plegadas y al antiguo nombre Más del
+menú. Se actualizó el recorrido de las pruebas y se repitió la suite completa.
+Pendiente verificar la publicación del runtime y la recuperación en R2 alojado.
+
+Conservar los recursos de los nueve firmantes del piloto y la cuota del iPhone. No se
+han hecho cargos, enviado nuevos correos ni procesado biometría en esta revisión.
+
 ## 25/10/2026. DMARC, buzón de informes y CI
 
 Partida 558e345 limpia. El propietario autorizó configurar DMARC y publicar lo

@@ -8,7 +8,8 @@ test('private class image uploads, survives reload and rejects other academies, 
  expect((await owner.db.rpc('save_session', {p_org: owner.org.id, p_location: owner.location, p_id: sessionId, p_title: 'Clase de archivos sintética', p_discipline: 'BJJ', p_local_start: '2026-10-20T18:00', p_duration: 60, p_status: 'scheduled'})).error).toBeNull();
  await login(page, owner, `${owner.base}/classes/${sessionId}`);
  const image = await sharp({create: {width: 320, height: 180, channels: 3, background: '#34617d'}}).png().toBuffer();
- await page.getByLabel('Imagen privada', {exact: true}).setInputFiles({name: 'synthetic.png', mimeType: 'image/png', buffer: image});
+ const picker=page.waitForEvent('filechooser');await page.getByRole('button',{name:'Elegir de la galería',exact:true}).click();
+ await (await picker).setFiles({name: 'synthetic.png', mimeType: 'image/png', buffer: image});
  await page.getByRole('button', {name: 'Subir imagen', exact: true}).click();
  const preview = page.getByRole('img', {name: 'Foto privada de la clase', exact: true});
  await expect(preview).toBeVisible();
@@ -41,7 +42,7 @@ test('private class image uploads, survives reload and rejects other academies, 
   expect((await otherPage.request.post(`${path}/finalize`, {headers: {origin}})).status()).toBe(400);
  } finally { await otherContext.close(); await stranger.db.auth.signOut(); }
  await page.getByLabel('Imagen privada', {exact: true}).setInputFiles({name: 'invalid.png', mimeType: 'image/png', buffer: Buffer.from('not an image')});
- await expect(page.getByRole('status')).toContainText('No se ha podido guardar');
+ await expect(page.locator('.photo-upload').getByRole('status')).toContainText('No se ha podido guardar');
  await expect(preview).toHaveCount(1);
  const objects = await owner.db.from('stored_objects').select('status').eq('session_id', sessionId);
  expect(objects.error).toBeNull();

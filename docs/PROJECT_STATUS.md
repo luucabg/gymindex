@@ -1,5 +1,19 @@
 # Estado vigente de gymindex
 
+## 25/10/2026. Auditoría de fiabilidad y fallos reproducidos
+
+Revisión desde 89dbe8c. Corregidos en local tres problemas confirmados:
+finalización de fotos interrumpida, consulta de matrícula que rompía la ficha
+cuando caducaba la prueba SaaS y fixtures privadas que admitían bases alojadas.
+Migraciones compatibles 92 y 93. Se conservan los pagos y permisos actuales.
+
+Las regresiones de fotos y consulta han pasado en Chrome y WebKit móvil, junto
+con carreras reales de firma y retirada de consentimiento. Verificación general:
+113 unitarias, 114 DB, tipos, lint y build aprobados. PWA: 21 aprobadas, teclado
+virtual omitido solo en escritorio. Migraciones 92/93 aplicadas en ambos
+proyectos sin cambiar datos existentes. Publicación del runtime en curso. Matriz y límites en
+RELEASE_READINESS; no se habilitan cobros deportivos reales ni biometría.
+
 ## 25/10/2026. DMARC configurado y correo comprobado
 
 Política DMARC de observación activa en Namecheap y buzón propio de informes

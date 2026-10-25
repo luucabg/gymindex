@@ -58,7 +58,7 @@ export type Database = { public: { Tables: {
 "stock_movements": { Row: {"id": string;"organization_id": string;"location_id": string;"variant_id": string;"delta": number;"kind": string;"reason": string;"order_id": string | null;"transfer_id": string | null;"created_at": string;"actor_id": string}; Insert: never; Update: never; Relationships: [] };
 "stock_orders": { Row: {"id": string;"organization_id": string;"location_id": string;"variant_id": string;"student_id": string | null;"quantity": number;"unit_price": number;"returned": number;"state": string;"expires_at": string;"created_at": string;"created_by": string}; Insert: never; Update: never; Relationships: [] };
 "stock_transactions": { Row: {"id": string;"organization_id": string;"location_id": string;"order_id": string;"kind": string;"amount": number;"method": string;"reason": string;"created_at": string;"actor_id": string;"external_reference": string | null}; Insert: never; Update: never; Relationships: [] };
-"stored_objects": { Row: {"id": string;"organization_id": string;"location_id": string | null;"session_id": string | null;"uploaded_by": string;"purpose": string;"staging_key": string;"final_key": string | null;"status": string;"expected_bytes": number;"bytes": number | null;"mime": string | null;"width": number | null;"height": number | null;"created_at": string;"expires_at": string;"cleanup_attempts": number;"cleanup_retry_at": string | null;"cleanup_lease": string | null;"cleanup_locked_until": string | null;"cleanup_error": string | null;"student_id": string | null}; Insert: never; Update: never; Relationships: [] };
+"stored_objects": { Row: {"id": string;"organization_id": string;"location_id": string | null;"session_id": string | null;"uploaded_by": string;"purpose": string;"staging_key": string;"final_key": string | null;"status": string;"expected_bytes": number;"bytes": number | null;"mime": string | null;"width": number | null;"height": number | null;"created_at": string;"expires_at": string;"cleanup_attempts": number;"cleanup_retry_at": string | null;"cleanup_lease": string | null;"cleanup_locked_until": string | null;"cleanup_error": string | null;"student_id": string | null;"finalize_lease": string | null;"finalize_started_at": string | null}; Insert: never; Update: never; Relationships: [] };
 "student_account_invitations": { Row: {"id": string;"student_id": string;"email": string;"token_hash": string;"invited_by": string;"status": string;"accepted_by": string | null;"created_at": string;"expires_at": string}; Insert: never; Update: never; Relationships: [] };
 "student_account_links": { Row: {"student_id": string;"user_id": string;"linked_at": string}; Insert: never; Update: never; Relationships: [] };
 "student_accounts": { Row: {"user_id": string;"accepted_version": string;"accepted_locale": string;"accepted_at": string}; Insert: never; Update: never; Relationships: [] };
@@ -115,6 +115,7 @@ export type Database = { public: { Tables: {
 "claim_expired_files": { Args: {"p_limit"?: number | null}; Returns: {"id":string;"staging_key":string;"final_key":string;"lease":string}[] };
 "claim_face_reference": { Args: {"p_namespace"?: string | null;"p_region"?: string | null}; Returns: Database['public']['Tables']["face_references"]['Row'][] };
 "claim_file": { Args: {"p_id"?: string | null}; Returns: boolean };
+"claim_file_finalization": { Args: {"p_id"?: string | null}; Returns: Database['public']['Tables']["stored_objects"]['Row'] };
 "claim_next_billing_event": { Args: {"p_providers"?: string[] | null}; Returns: Database['public']['Tables']["provider_events"]['Row'][] };
 "claim_payer_checkout": { Args: {"p_hash"?: string | null;"p_terms_version"?: string | null;"p_recurring"?: boolean | null}; Returns: Json };
 "claim_provider_event": { Args: Record<string, never>; Returns: Database['public']['Tables']["provider_events"]['Row'][] };
@@ -131,6 +132,7 @@ export type Database = { public: { Tables: {
 "communicate_cancellation": { Args: {"p_contract"?: string | null;"p_id"?: string | null;"p_kind"?: string | null;"p_effective"?: string | null;"p_reason"?: string | null}; Returns: Database['public']['Tables']["contract_notices"]['Row'] };
 "complete_billing_operation": { Args: {"p_id"?: string | null;"p_external"?: string | null;"p_url"?: string | null}; Returns: undefined };
 "complete_file": { Args: {"p_id"?: string | null;"p_actor"?: string | null;"p_key"?: string | null;"p_bytes"?: number | null;"p_width"?: number | null;"p_height"?: number | null;"p_mime"?: string | null}; Returns: undefined };
+"complete_file_finalization": { Args: {"p_id"?: string | null;"p_lease"?: string | null;"p_actor"?: string | null;"p_key"?: string | null;"p_bytes"?: number | null;"p_width"?: number | null;"p_height"?: number | null;"p_mime"?: string | null}; Returns: undefined };
 "complete_square_oauth": { Args: {"p_state"?: string | null;"p_merchant"?: string | null;"p_country"?: string | null;"p_locations"?: Json | null;"p_tokens"?: string | null;"p_expires"?: string | null}; Returns: undefined };
 "complete_square_oauth_v4": { Args: {"p_state"?: string | null;"p_merchant"?: string | null;"p_country"?: string | null;"p_locations"?: Json | null;"p_tokens"?: string | null;"p_expires"?: string | null}; Returns: undefined };
 "configure_saas_provider": { Args: {"p_environment"?: string | null;"p_account"?: string | null;"p_checkout"?: boolean | null}; Returns: undefined };
@@ -233,6 +235,7 @@ export type Database = { public: { Tables: {
 "refresh_billing_attention": { Args: {"p_org"?: string | null;"p_location"?: string | null}; Returns: undefined };
 "refund_manual_payment": { Args: {"p_payment"?: string | null;"p_id"?: string | null;"p_amount"?: number | null;"p_reason"?: string | null}; Returns: string };
 "reject_file": { Args: {"p_id"?: string | null}; Returns: undefined };
+"release_file_finalization": { Args: {"p_id"?: string | null;"p_lease"?: string | null;"p_retry"?: boolean | null}; Returns: boolean };
 "remote_biometric_consent": { Args: {"p_hash"?: string | null}; Returns: Json };
 "remote_biometric_review_document": { Args: {"p_id"?: string | null}; Returns: Json };
 "remove_class_photo": { Args: {"p_photo"?: string | null}; Returns: undefined };

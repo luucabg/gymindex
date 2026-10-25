@@ -76,7 +76,7 @@ test('mobile navigation and camera or gallery uploads survive failures without d
  if(testInfo.project.name!=='pwa-chrome'){
   const nav=page.locator('.mobile-app-nav');await expect(nav).toBeVisible();
   for(const link of await nav.locator('a,button').all())expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  await page.getByRole('button',{name:'Más',exact:true}).click();
+  await page.getByRole('button',{name:'Menú',exact:true}).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.getByRole('link',{name:'Instalar gymindex',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Cerrar menú',exact:true}).click();

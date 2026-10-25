@@ -2,22 +2,16 @@ import {expect, type Page} from '@playwright/test';
 import {createClient} from '@supabase/supabase-js';
 import {randomBytes, randomUUID} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {readFileSync} from 'node:fs';
-import {join} from 'node:path';
+import {assertLocalIntegration} from '../local-environment.ts';
 
 export function client(privileged = false) {
+ assertLocalIntegration();
  return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, privileged ? process.env.SUPABASE_SECRET_KEY! : process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {auth: {persistSession: false, autoRefreshToken: false}});
 }
 
 export function maintenance(sql: string) {
- if(process.env.APP_ENV==='development'&&process.env.NEXT_PUBLIC_SUPABASE_URL==='http://127.0.0.1:54321'){
-  execFileSync('docker',['exec','-i','supabase_db_gymindex-local','psql','-v','ON_ERROR_STOP=1','-U','postgres','-d','postgres'],{input:sql,stdio:['pipe','pipe','pipe'],timeout:30000});return;
- }
- try {
-  const workdir=process.env.SUPABASE_TEST_WORKDIR;
-  if(workdir&&readFileSync(join(workdir,'supabase/.temp/project-ref'),'utf8').trim()!==process.env.SUPABASE_PROJECT_REF)throw new Error('Fixture project mismatch');
-  execFileSync(process.execPath, ['node_modules/supabase/dist/supabase.js', 'db', 'query', '--linked', '--project-ref', process.env.SUPABASE_PROJECT_REF!, ...(workdir?['--workdir',workdir]:[]),sql], {stdio: 'pipe', timeout: 30000});
- } catch { throw new Error('Synthetic fixture maintenance requires the authenticated development Supabase CLI'); }
+ assertLocalIntegration();
+ execFileSync('docker',['exec','-i','supabase_db_gymindex-local','psql','-v','ON_ERROR_STOP=1','-U','postgres','-d','postgres'],{input:sql,stdio:['pipe','pipe','pipe'],timeout:30000});
 }
 
 export async function identity(prefix = 'journey') {

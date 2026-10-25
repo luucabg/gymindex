@@ -1,5 +1,25 @@
 # Aceptación del piloto
 
+## 25/10/2026. Reintentos y períodos de solo consulta
+
+Reproducir en Supabase local, con Docker y `.local/supabase.env`; nunca cargar
+credenciales alojadas en las fixtures privadas.
+
+- `node --experimental-strip-types --test tests/local-environment.test.ts`.
+- `node --experimental-strip-types --test --test-concurrency=1 tests/db/file-finalization.test.ts tests/db/enrolment-readonly.test.ts`.
+- `node scripts/local-v3.mjs script --experimental-strip-types --test --test-concurrency=1 tests/integration/recognition-concurrency.test.ts tests/integration/consent-concurrency.test.ts --payments-disabled`.
+- `node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.private.config.ts file-recovery files student-photos location-photos face-review inventory isolation student-import recovery timetable --payments-disabled`.
+- `node scripts/local-v3.mjs verify --payments-disabled`.
+
+La ejecución de esta revisión amplió el navegador a WebKit con iPhone 13 emulado
+y usó cámara sintética Chromium en un proyecto separado. No acredita el hardware
+de un iPhone. Comprobar que un reintento conserva una sola foto o asistencia, que
+un intento caducado no cambia el resultado nuevo y que la ficha permanece legible
+con la suscripción en solo consulta. La retirada de foto sigue disponible.
+
+Registro detallado y distinción entre simulación, servicio externo y publicación
+en RELEASE_READINESS. Logs iniciales y corregidos en la carpeta privada de la revisión.
+
 ## 25/10/2026. Recuperación alojada comprobada
 
 Publicado b52a68d en gymindex.app y staging, con CI 40144145960 y las puertas propias de ambos despliegues aprobadas. 109 pruebas unitarias, 110 de base de datos, tipos, lint y compilación aprobados. Sin migración en las bases existentes ni activación de pagos deportivos reales o biometría de producción. La app temporal de recuperación se comprobó con 06d826a; el ajuste posterior de casillas añade seis pruebas de navegador con API y SDK simulados.

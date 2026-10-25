@@ -1,5 +1,34 @@
 # Preparación del piloto de gymindex
 
+## 25/10/2026. Revisión de fiabilidad ante interrupciones
+
+Base 89dbe8c limpia, runtime anterior f480341. Revisión dirigida por riesgo:
+reintentos, permisos, vencimiento SaaS, archivos, colas y recuperación. No es una
+garantía de ausencia de errores futuros. Verificación local aprobada: 113
+unitarias, 114 DB, tipos, lint y build. PWA: 21 aprobadas y una omisión prevista
+del teclado virtual en escritorio; WebKit sí lo comprueba. Migraciones 92/93
+aplicadas en ambos proyectos, con copia previa, permisos comprobados y datos
+existentes intactos. Runtime nuevo y verificación alojada pendientes.
+
+| Recorrido y alcance | Implementación | Prueba local | Externo | Publicado | Humano pendiente | Bloqueo, evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Foto interrumpida y respuesta perdida | Migración 92, permiso temporal por intento, recuperación de bytes idénticos, rechazo de conflictos y reintento de fallos temporales | Fallo original reproducido con HTTP 400; recuperación, concurrencia, permisos y respuesta perdida comprobados en DB, Chrome y WebKit | R2 alojado pendiente para este cambio | Pendiente | Cámara y red de un iPhone físico | file-finalization.test.ts, file-recovery.spec.ts; los intentos antiguos sin identificador temporal se conservan sin apropiarse de ellos |
+| Ficha con prueba o cortesía caducadas | Migración 93 permite consultar el estado de matrícula conservando el permiso económico y el bloqueo de escrituras | Fallo original trial_expired reproducido; consulta, roles, escritura denegada y ficha con retirada de foto comprobados | SQL aplicado y permisos comprobados | Migración 93 aplicada; recorrido alojado pendiente | Ninguna para la corrección acotada | enrolment-readonly.test.ts y student-photos.spec.ts; no se amplía la cortesía ni se cambia dinero |
+| Pruebas privadas aisladas | Configuración y fixtures rechazan todos los Supabase alojados; lanzador local en puerto 3001, sin pagos externos | Antes se aceptaba la URL de producción con flags de desarrollo. Reproducción sin peticiones de red; ahora se rechaza antes de crear el cliente | No procede | Herramientas del repositorio | Ninguna | local-environment.test.ts. No se usó la base publicada para fixtures |
+| Pagos, inventario, importación y permisos | Lógica existente conservada | Eventos duplicados/desordenados simulados con DB real local; última unidad concurrente, devoluciones, importación repetida, JWT de dos academias y recuperación de contraseña | No se hizo un nuevo pago externo | Conserva el alcance previamente publicado | Las incidencias Square y prueba en móvil físico siguen abiertas | journeys.log privado distingue fallos iniciales del ensayo posterior corregido |
+| Consentimiento y reconocimiento | Controles existentes conservados | Firma concurrente y retirada frente a confirmación con bloqueo real PostgreSQL; desconocidos y respuestas perdidas con proveedor ficticio | Sin nuevas llamadas AWS ni fotos de personas | Biometría de producción cerrada | Firmas individuales y lote autorizado de staging | No equivale a reconocer personas reales desde el recorrido alojado |
+
+Evidencias privadas en `.local/reliability-20261025`. Las pruebas iniciales
+también detectaron selectores de pruebas incompatibles con el nombre del
+proyecto y carga del formulario. Se corrigieron usando el dispositivo real de
+Playwright y el selector de archivos disponible al usuario, sin silenciar errores.
+No se modifican precios, contratos, límites de consentimiento ni datos actuales.
+
+El inventario npm de dependencias de producción devuelve cero vulnerabilidades
+conocidas en esta fecha. No demuestra ausencia de vulnerabilidades desconocidas.
+Square conserva sus dos incidencias externas; no hay respuesta nueva de soporte
+en la lectura del foro realizada en este bloque. DMARC sigue en observación.
+
 ## 25/10/2026. DMARC y comprobación del correo
 
 Matriz vigente de este bloque. La ausencia de DMARC registrada en los apartados

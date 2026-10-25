@@ -13,6 +13,7 @@ test('location profile photo is optimized, private, persistent, replaceable and 
  const upload=async(color:string)=>{
   const before=await photo().count()?await photo().getAttribute('src'):null;
   const image=await sharp({create:{width:2400,height:1800,channels:3,background:color}}).jpeg().withMetadata().toBuffer();
+  await expect(editor.getByRole('button',{name:'Elegir de la galería',exact:true})).toBeEnabled();
   await editor.getByLabel('Imagen privada',{exact:true}).setInputFiles({name:'synthetic.jpg',mimeType:'image/jpeg',buffer:image});
   await expect(editor.locator('.photo-selection')).toContainText('KB');
   await editor.getByRole('button',{name:'Guardar foto de perfil',exact:true}).click();
