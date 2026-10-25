@@ -73,7 +73,9 @@ node --experimental-strip-types --test tests/db/recovery-permissions.test.ts tes
 node scripts/verify-release.mjs
 ```
 
-Resultado local: 109 unitarias, 111 DB, tipos, lint y build aprobados. Aplicación
+Publicado aa4b23f en gymindex.app y staging, con CI 40150050921 y las puertas propias de ambos despliegues aprobadas. 109 unitarias, 111 DB, tipos, lint y compilación aprobados. Doce controles públicos móviles Chrome/WebKit en ES/EN/PT, PWA, rutas privadas y origen ajeno aprobados. Sin migración en las bases existentes ni activación de cobros deportivos reales o biometría.
+
+Aplicación
 temporal dpl_72A1j8m7wfUPsgokwMmr5FqJatA8 con puerta completa propia aprobada.
 El primer despliegue falló por una sustitución incompleta de la identidad de
 instalación en la copia privada. Se corrigió conservando la identidad original,

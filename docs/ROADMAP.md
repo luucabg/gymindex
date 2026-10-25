@@ -6,7 +6,7 @@ SMTP real, recuperación del acceso ficticio y renovación OAuth del vendedor
 irlandés Sandbox comprobados tras recuperar el proyecto. Regresión del
 restaurador corregida: se eliminan los permisos predeterminados del destino
 antes de crear objetos. Puerta local aprobada, con 109 unitarias y 111 DB.
-La publicación del nuevo commit queda pendiente de comprobar.
+Publicado aa4b23f en gymindex.app y staging, con CI 40150050921 y las puertas propias de ambos despliegues aprobadas. 109 unitarias, 111 DB, tipos, lint y compilación aprobados. Doce controles públicos móviles Chrome/WebKit en ES/EN/PT, PWA, rutas privadas y origen ajeno aprobados. Sin migración en las bases existentes ni activación de cobros deportivos reales o biometría.
 
 App y credenciales temporales retiradas; conexión original de Square intacta.
 No liberar colas restauradas antes de conciliar efectos externos. Autorización

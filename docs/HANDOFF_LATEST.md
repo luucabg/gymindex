@@ -68,7 +68,9 @@ inaccesibles a anon/authenticated. No hay ejecutores o colas reactivadas.
 
 Comandos: node --experimental-strip-types --test tests/db/recovery-permissions.test.ts
 tests/recovery.test.ts; node scripts/verify-release.mjs. 109 unitarias, 111 DB,
-tipos, lint y build aprobados. Publicación del nuevo commit por comprobar.
+tipos, lint y build aprobados.
+Publicado aa4b23f en gymindex.app y staging, con CI 40150050921 y las puertas propias de ambos despliegues aprobadas. 109 unitarias, 111 DB, tipos, lint y compilación aprobados. Doce controles públicos móviles Chrome/WebKit en ES/EN/PT, PWA, rutas privadas y origen ajeno aprobados. Sin migración en las bases existentes ni activación de cobros deportivos reales o biometría.
+Despliegues: gymindex dpl_BhawLkoJx4G6N4ai9Nf4Gng1doBL, gymindex-staging dpl_yEne8jj8DaYn5ChQNLiGyDmDYZ67.
 Guiones y pruebas externas en .local/hosted-recovery/services-20261025:
 prepare.mjs, restore-square.mjs, repair-permissions.mjs,
 check-managed-defaults.mjs, check-mail-mobile.mjs, check-square.mjs,

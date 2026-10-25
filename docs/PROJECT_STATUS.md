@@ -23,8 +23,7 @@ del destino comprobadas. Coinciden 912 combinaciones de objeto y privilegio,
 para tres roles, con el staging. La comprobación anterior de RLS no cubría este
 defecto. Las bases de producción y staging no se modificaron.
 
-109 unitarias, 111 DB, tipos, lint y compilación aprobados. Publicación de esta
-corrección preparada; CI y dominios pendientes de confirmar para el nuevo commit.
+Publicado aa4b23f en gymindex.app y staging, con CI 40150050921 y las puertas propias de ambos despliegues aprobadas. 109 unitarias, 111 DB, tipos, lint y compilación aprobados. Doce controles públicos móviles Chrome/WebKit en ES/EN/PT, PWA, rutas privadas y origen ajeno aprobados. Sin migración en las bases existentes ni activación de cobros deportivos reales o biometría.
 App temporal retirada, token nuevo revocado de forma individual, SMTP de prueba
 retirado y destino sin usuarios, academias, sesiones ni credenciales de Square.
 
