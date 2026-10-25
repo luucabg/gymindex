@@ -14,7 +14,13 @@ Las regresiones de fotos y consulta han pasado en Chrome y WebKit móvil, junto
 con carreras reales de firma y retirada de consentimiento. Verificación general:
 113 unitarias, 114 DB, tipos, lint y build aprobados. PWA: 21 aprobadas, teclado
 virtual omitido solo en escritorio. Migraciones 92/93 aplicadas en ambos
-proyectos sin cambiar datos existentes. Publicación del runtime en curso. Matriz y límites en
+proyectos sin cambiar datos existentes. Runtime 1924c96 publicado en ambos dominios,
+con CI 40218984542 y doce comprobaciones públicas móviles aprobadas. Recuperación
+de fotos, privacidad y ficha tras caducidad comprobadas con R2 real en staging;
+archivos y cuenta ficticia retirados. Versión final a32eced publicada en ambos
+dominios, CI 40220020840 y puertas de despliegue aprobadas. Comprobaciones públicas
+móviles repetidas con la versión final.
+Los dos avisos se recuperaron automáticamente y sus correos constan entregados. Matriz y límites en
 RELEASE_READINESS; no se habilitan cobros deportivos reales ni biometría.
 
 ## 25/10/2026. DMARC configurado y correo comprobado

@@ -45,7 +45,22 @@ en Chrome/WebKit, dos pruebas de concurrencia PostgreSQL y 21 PWA aprobadas.
 Teclado virtual omitido solo en escritorio, cubierto en WebKit. Los seis fallos
 PWA iniciales se debían a secciones ahora plegadas y al antiguo nombre Más del
 menú. Se actualizó el recorrido de las pruebas y se repitió la suite completa.
-Pendiente verificar la publicación del runtime y la recuperación en R2 alojado.
+Runtime 1924c96 publicado y comprobado en ambos dominios, CI 40218984542 y
+puertas de despliegue aprobadas. Doce comprobaciones públicas móviles ES/EN/PT,
+PWA, rutas privadas y origen ajeno aprobadas. Versión final a32eced publicada
+en ambos dominios, CI 40220020840 y puertas propias aprobadas; doce controles
+públicos móviles repetidos. Producción dpl_k8S6mq9jyv5HJoo8vn2Sb1EMShRM y
+staging dpl_GGJhBAbTi3m9PzLug9JvNqkvVgvt corresponden a ese mismo código.
+
+R2 real en staging, con WebKit móvil y datos sintéticos: subida desde galería,
+reserva vigente 409, recuperación de escritura privada idéntica tras interrupción,
+repetición 200, dos imágenes realmente cargadas, anónimo 401 y ficha legible tras
+caducar su prueba. Cuatro objetos confirmados 404 tras borrado y usuario y equipo
+retirados. El primer guion falló al limpiar dependencias SQL; se usó el orden del
+borrado existente, conservando claves foráneas, y se repitió el recorrido con éxito.
+staging-files-result.json y staging-files-final.log conservan el resultado.
+Los ciclos automáticos del monitor recuperaron los dos avisos; ambos correos
+constan como delivered. Suite DB repetida: 114 aprobadas; tipos y lint aprobados.
 
 Conservar los recursos de los nueve firmantes del piloto y la cuota del iPhone. No se
 han hecho cargos ni procesado biometría en esta revisión. El monitor autorizado

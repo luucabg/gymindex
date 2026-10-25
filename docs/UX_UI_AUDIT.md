@@ -13,6 +13,10 @@ y horario semanal revisadas. Probadas también sustitución de foto, límite de
 64 KB, metadatos eliminados, aislamiento entre academias y retirada tras caducidad.
 El control de cámara usa una cámara ficticia Chromium. iPhone físico pendiente.
 Evidencias privadas en `.local/reliability-20261025` y matriz en RELEASE_READINESS.
+También comprobados con WebKit móvil en staging: subida desde galería, dos fotos
+privadas cargadas, recuperación sin duplicar y ficha tras caducidad. Captura de
+390 por 844 revisada, sin desbordamiento horizontal. Archivos y cuenta sintética
+retirados. Doce controles públicos móviles ES/EN/PT y PWA entre ambos dominios.
 
 ## 25/10/2026. Casillas de autorización del pagador
 

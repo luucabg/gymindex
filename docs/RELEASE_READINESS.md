@@ -8,14 +8,17 @@ garantía de ausencia de errores futuros. Verificación local aprobada: 113
 unitarias, 114 DB, tipos, lint y build. PWA: 21 aprobadas y una omisión prevista
 del teclado virtual en escritorio; WebKit sí lo comprueba. Migraciones 92/93
 aplicadas en ambos proyectos, con copia previa, permisos comprobados y datos
-existentes intactos. Runtime nuevo y verificación alojada pendientes.
+existentes intactos. Runtime final a32eced publicado y comprobado en ambos dominios,
+con CI 40220020840 y puertas de despliegue aprobadas. Primera publicación 1924c96
+también aprobada, CI 40218984542. El ajuste del monitor está aplicado y probado
+en ambos proyectos. Los dos avisos de recuperación constan entregados.
 
 | Recorrido y alcance | Implementación | Prueba local | Externo | Publicado | Humano pendiente | Bloqueo, evidencia y versión |
 | --- | --- | --- | --- | --- | --- | --- |
-| Foto interrumpida y respuesta perdida | Migración 92, permiso temporal por intento, recuperación de bytes idénticos, rechazo de conflictos y reintento de fallos temporales | Fallo original reproducido con HTTP 400; recuperación, concurrencia, permisos y respuesta perdida comprobados en DB, Chrome y WebKit | R2 alojado pendiente para este cambio | Pendiente | Cámara y red de un iPhone físico | file-finalization.test.ts, file-recovery.spec.ts; los intentos antiguos sin identificador temporal se conservan sin apropiarse de ellos |
-| Ficha con prueba o cortesía caducadas | Migración 93 permite consultar el estado de matrícula conservando el permiso económico y el bloqueo de escrituras | Fallo original trial_expired reproducido; consulta, roles, escritura denegada y ficha con retirada de foto comprobados | SQL aplicado y permisos comprobados | Migración 93 aplicada; recorrido alojado pendiente | Ninguna para la corrección acotada | enrolment-readonly.test.ts y student-photos.spec.ts; no se amplía la cortesía ni se cambia dinero |
+| Foto interrumpida y respuesta perdida | Migración 92, permiso temporal por intento, recuperación de bytes idénticos, rechazo de conflictos y reintento de fallos temporales | Fallo original reproducido con HTTP 400; recuperación, concurrencia, permisos y respuesta perdida comprobados en DB, Chrome y WebKit | WebKit móvil en staging y R2 real: subida, 409 durante reserva vigente, recuperación tras interrupción, repetición 200 y bytes idénticos, imágenes renderizadas, anónimo 401 | 1924c96 comprobado; migración 92 aplicada en ambos proyectos | Cámara y red de un iPhone físico | staging-files-result.json; cuatro objetos 404 tras limpieza y cuenta ficticia retirada. Los intentos antiguos sin identificador temporal se conservan |
+| Ficha con prueba o cortesía caducadas | Migración 93 permite consultar el estado de matrícula conservando el permiso económico y el bloqueo de escrituras | Fallo original trial_expired reproducido; consulta, roles, escritura denegada y ficha con retirada de foto comprobados | Ficha y Cuota y acceso visibles en WebKit alojado después de caducar la prueba de la cuenta ficticia | Migración 93 aplicada; recorrido de staging aprobado | Ninguna para la corrección acotada | enrolment-readonly.test.ts, student-photos.spec.ts y staging-files-result.json; no se amplía la cortesía ni se cambia dinero |
 | Pruebas privadas aisladas | Configuración y fixtures rechazan todos los Supabase alojados; lanzador local en puerto 3001, sin pagos externos | Antes se aceptaba la URL de producción con flags de desarrollo. Reproducción sin peticiones de red; ahora se rechaza antes de crear el cliente | No procede | Herramientas del repositorio | Ninguna | local-environment.test.ts. No se usó la base publicada para fixtures |
-| Avisos tras caducar registros temporales | El monitor conserva el resultado HTTP ya confirmado cuando pg_net elimina su copia temporal | Regresión roja y verde; HTTP 500, fallo de transporte y petición nueva sin respuesta siguen generando aviso | Detectado en ambos proyectos; el siguiente ciclo del monitor recupera los avisos automáticamente | Función reinstalada con copia previa; horarios y permisos intactos | Ninguna para la corrección acotada | operation-alerts.test.ts, monitor-red.log, monitor-green.log y health.json privados; no se borran alertas ni se ejecutan trabajos manualmente |
+| Avisos tras caducar registros temporales | El monitor conserva el resultado HTTP ya confirmado cuando pg_net elimina su copia temporal | Regresión roja y verde; HTTP 500, fallo de transporte y petición nueva sin respuesta siguen generando aviso; 114 DB repetidas y aprobadas | Ambos avisos recuperados por el ciclo normal; proveedor confirma entrega de los dos correos de recuperación | Función reinstalada con copia previa; horarios y permisos intactos | Ninguna para la corrección acotada | operation-alerts.test.ts, monitor-red.log, monitor-green.log y health.json privados; no se borran alertas ni se ejecutan trabajos manualmente |
 | Pagos, inventario, importación y permisos | Lógica existente conservada | Eventos duplicados/desordenados simulados con DB real local; última unidad concurrente, devoluciones, importación repetida, JWT de dos academias y recuperación de contraseña | No se hizo un nuevo pago externo | Conserva el alcance previamente publicado | Las incidencias Square y prueba en móvil físico siguen abiertas | journeys.log privado distingue fallos iniciales del ensayo posterior corregido |
 | Consentimiento y reconocimiento | Controles existentes conservados | Firma concurrente y retirada frente a confirmación con bloqueo real PostgreSQL; desconocidos y respuestas perdidas con proveedor ficticio | Sin nuevas llamadas AWS ni fotos de personas | Biometría de producción cerrada | Firmas individuales y lote autorizado de staging | No equivale a reconocer personas reales desde el recorrido alojado |
 
@@ -24,6 +27,11 @@ también detectaron selectores de pruebas incompatibles con el nombre del
 proyecto y carga del formulario. Se corrigieron usando el dispositivo real de
 Playwright y el selector de archivos disponible al usuario, sin silenciar errores.
 No se modifican precios, contratos, límites de consentimiento ni datos actuales.
+El primer guion alojado falló al limpiar las relaciones de la cuenta ficticia.
+Se corrigió usando el orden explícito del borrado existente, sin desactivar claves
+foráneas. Repetición aprobada, con los archivos y las cuentas sintéticas retirados.
+Doce comprobaciones públicas móviles, ES/EN/PT, PWA y rutas privadas aprobadas
+entre ambos dominios. No se hizo una sesión administrativa con datos de producción.
 
 El inventario npm de dependencias de producción devuelve cero vulnerabilidades
 conocidas en esta fecha. No demuestra ausencia de vulnerabilidades desconocidas.

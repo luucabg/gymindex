@@ -8,7 +8,10 @@ También corregida la pérdida de confirmación del monitor al caducar registros
 temporales. Prueba roja y verde, y recuperación automática alojada comprobadas.
 Regresiones y recorridos Chrome/WebKit comprobados; 113 unitarias, 114 DB,
 tipos, lint, build y 21 PWA aprobados. Migraciones 92/93 aplicadas en ambos
-proyectos sin alterar datos existentes. Publicación del runtime en curso.
+proyectos sin alterar datos existentes. Runtime 1924c96 publicado y verificado
+en ambos dominios; recuperación y borrado R2 comprobados en staging. Versión
+final a32eced publicada en ambos dominios, CI 40220020840 y puertas aprobadas;
+función alojada aplicada y verificada. Controles públicos móviles repetidos.
 RELEASE_READINESS registra el alcance.
 Persisten firmas, iPhone físico y las dos incidencias externas de Square.
 
