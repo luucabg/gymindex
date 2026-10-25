@@ -1,5 +1,20 @@
 # Estado vigente de gymindex
 
+## 25/10/2026. Square e instrucciones del iPhone
+
+Hilo, notificaciones autenticadas y Gmail revisados, sin respuesta de Square.
+Tres reproducciones STORE siguen devolviendo token y TypeError del simulador;
+el criterio estricto permanece rojo. Relectura de fechas con dos versiones de
+API conserva el desfase antiguo de Madrid. Sin escrituras financieras nuevas.
+Una prueba SQL local de reintento tras cambio de día conserva una operación y
+el contenido congelado; no verifica la aceptación externa de esa fecha.
+
+Oferta del iPhone comprobada en Chrome/WebKit móvil: 12 EUR Sandbox, inicio
+25/10, cero intentos y condiciones sin aceptar. Nueve fichas listas para firma,
+sin consentimientos firmados ni referencias activas. Guía PILOT_IPHONE actualizada
+con los botones y el correo del código; enlace privado fuera de Git. Sin cambios
+de runtime o configuración. Detalle y límites en RELEASE_READINESS.
+
 ## 25/10/2026. Auditoría de fiabilidad y fallos reproducidos
 
 Revisión desde 89dbe8c. Corregidos cuatro problemas confirmados:

@@ -1,5 +1,37 @@
 # Entrega y reanudación
 
+## 25/10/2026. Seguimiento de Square y enlaces de prueba
+
+Base f871487 limpia, runtime a32eced conservado. Sin cambios de aplicación,
+migración o configuración de proveedores. Revisados el hilo 28325, los hilos
+relacionados 28078/28267, las notificaciones del usuario gymindex_app y el Gmail
+autorizado. No hay respuesta aplicable; las notificaciones solo muestran Editor.
+No se han enviado más publicaciones o identificadores al proveedor.
+
+Evidencias privadas en `.local/square-followup-20261025`:
+
+- `node .local/square-followup-20261025/sca-isolated.mjs`: falla el criterio
+  estricto. Tres casos devuelven OK y un TypeError de purchaseDetails cada uno.
+  Cero escrituras financieras. No presentar el token recibido como una prueba verde.
+- `node .local/square-followup-20261025/dates.mjs`: solo lecturas, dos versiones
+  de API; UTC coincide en 23/11, Madrid mantiene cobertura 23/11 y baja 22/11.
+- `node --experimental-strip-types --test .local/square-followup-20261025/midnight-retry.test.ts`:
+  una prueba exploratoria aprobada. Estado de cambio de día dispuesto en SQL,
+  una operación y un intento tras dos repeticiones, sin modificar el contenido.
+  No llama a Square. Primer error del fixture conservado y corregido.
+- `node .local/square-followup-20261025/phone-offer.mjs`: dos recorridos móviles
+  aprobados, Chrome y WebKit. Solo open/offer, 12 EUR, sin errores o desbordamiento.
+  Consulta SQL independiente confirma pending, inicio 25/10, cero intentos y
+  condiciones sin aceptar. Código de gestión dirigido al Gmail principal del titular.
+
+PILOT_IPHONE contiene el guion sin token. La guía privada actual está en
+`.local/operations-release/iphone-guide-20261025.local.md`. No versionarla.
+Nueve participantes sin firmas ni referencias activas, documento aprobado intacto.
+Conservar el equipo del piloto y la oferta para el propietario. Si la prueba se
+hace otro día, revisar la fecha solo si sigue sin usar; no saltar el control de
+fecha pasada ni regenerar operaciones empezadas. Square real y biometría de
+producción siguen cerrados. No se realizó un nuevo pago ficticio en este bloque.
+
 ## 25/10/2026. Revisión de fiabilidad
 
 Partida 89dbe8c limpia; runtime f480341. El propietario pidió revisar a fondo

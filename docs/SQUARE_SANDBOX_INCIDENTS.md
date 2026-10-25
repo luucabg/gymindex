@@ -1,5 +1,35 @@
 # Incidencias de Square Sandbox, 24/10/2026
 
+## Seguimiento verificado del 25/10
+
+El hilo 28325 conserva dos publicaciones, ambas de gymindex_app; última respuesta
+propia del 24/10 a las 18:37 UTC. Sesión del foro comprobada: todas las
+notificaciones muestran solo la insignia Editor, sin respuesta o aviso de mensaje
+privado. Búsquedas del asunto y remitentes de Square en el Gmail autorizado sin
+resultados nuevos. No se ha enviado otro mensaje ni compartido identificadores.
+
+Tres reproducciones aisladas nuevas, Chrome con y sin contacto y WebKit sin
+contacto: tokenización OK, un TypeError de purchaseDetails por caso y cero llamadas
+para crear tarjetas, pagos o suscripciones. La prueba estricta sigue fallando y
+se conserva. La documentación oficial mantiene el flujo STORE que usa la aplicación.
+
+Lecturas nuevas con las API 2026-09-16 y 2026-08-19 conservan el caso UTC con
+cobertura y baja 23/11 y el de Madrid con cobertura 23/11 y baja 22/11.
+Los otros hilos oficiales 28078 y 28267 no añaden confirmación aplicable al caso.
+No se han creado suscripciones ni alterado fechas o coberturas.
+
+Una prueba exploratoria local prepara el estado que encontraría un reintento tras
+cambiar de día: dos repeticiones conservan una sola operación, un solo intento y
+el contenido congelado. Aprobada con las migraciones vigentes. No prueba cómo
+acepta Square ese alta después de medianoche ni resuelve la discrepancia externa.
+El primer guion omitió argumentos del fixture local; se corrigió, sin cambios de
+producto. Evidencias privadas en `.local/square-followup-20261025`.
+
+Enlace del iPhone abierto en Chrome y WebKit móvil, con oferta real de staging:
+12 EUR Sandbox, inicio 25/10, cero intentos y condiciones sin aceptar. Solo se
+abrió y consultó la oferta. Captura revisada, sin errores ni desbordamiento.
+Guía vigente en PILOT_IPHONE; el enlace individual se conserva fuera de Git.
+
 ## Seguimiento del 24/10 por la tarde
 
 Lecturas nuevas con ambas versiones de API mantienen el desfase antiguo. Los

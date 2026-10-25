@@ -6,7 +6,7 @@ Solo staging. El pago usa tarjeta ficticia; no introducir una tarjeta real.
 
 1. Abre [staging](https://staging.gymindex.app/es/login) en Safari con la cuenta propietaria del piloto.
 2. Para instalarla, abre [Instalar en mi móvil](https://staging.gymindex.app/es/install), usa Compartir y Añadir a pantalla de inicio.
-3. Abre el icono instalado, cambia de sede, vuelve al listado y comprueba que el menú y los controles responden. Desde el resumen, activa modo avión: debe indicarse la falta de conexión. Desactívalo y recarga antes de seguir.
+3. Abre el icono instalado, cambia de sede, vuelve al listado y comprueba que el menú y los controles responden. Desde el resumen, activa modo avión: debe indicarse la falta de conexión. Desactívalo y recarga antes de seguir. Haz el pago con conexión, en Safari.
 
 ## Firma presencial de los adultos
 
@@ -21,14 +21,18 @@ El documento de este lote es el ya revisado por el propietario. No hay que redac
 
 ## Pago Square ficticio, tarjeta y baja
 
-El enlace individual está en la entrega privada al propietario; no se publica su token en Git. La cuota preparada es de 12 EUR al mes en Square Sandbox y sigue sin pagar al verificarla el 24/10. La fecha de inicio acordada debe seguir vigente cuando se pruebe.
+El enlace individual está en la entrega privada al propietario; no se publica su token en Git. Oferta comprobada el 25/10 en Chrome y WebKit móvil: 12 EUR al mes en Square Sandbox, inicio 25/10/2026 y renovación prevista 25/11/2026. Continúa sin pagar, sin intentos de checkout y sin condiciones aceptadas. Si se prueba otro día y aparece una fecha pasada, pedir que se revise solo esta prueba antes de continuar.
 
 1. Abre el enlace privado del pagador en Safari. Comprueba la academia de prueba, el precio y la fecha.
-2. Acepta las condiciones y las autorizaciones solo para esta prueba. Pulsa Continuar al pago seguro. Usa la tarjeta ficticia 4800 0000 0000 0004, caducidad 12/30, CVV 111 y código postal 46920.
-3. Espera la confirmación y pulsa Actualizar estado si hace falta. No vuelvas a pagar si aparece pendiente.
-4. Abre Gestionar mi cuota, pulsa Enviar código e introduce el recibido en el correo del pagador.
-5. Pulsa Actualizar tarjeta. Usa 5222 2200 0000 0005, caducidad 12/30, CVV 111 y código postal 46920. Comprueba que no aparece otro pago inicial.
-6. Elige No renovar al terminar el período y confirma. Debe aparecer Baja recibida y mantenerse la fecha del período pagado.
+2. Marca las tres casillas de esta prueba. Pulsa Continuar al pago seguro. Usa la tarjeta ficticia 4800 0000 0000 0004, caducidad 12/30, CVV 111 y código postal 46920. Pulsa Confirmar cuota con esta tarjeta.
+3. Espera y pulsa Actualizar estado si hace falta. Debe aparecer Acceso autorizado para el período actual. Una solicitud enviada o un estado pendiente no acreditan el pago. No vuelvas a pagar si aparece pendiente.
+4. Abre Gestionar mi cuota y pulsa Enviar código. Llega a lucabenidze@gmail.com. Vuelve a la misma pestaña de Safari, escribe el Código del correo y pulsa Verificar. Este código cambia; no es 123456 ni debe compartirse.
+5. Pulsa Actualizar tarjeta. Usa 5222 2200 0000 0005, caducidad 12/30, CVV 111 y código postal 46920. Marca la autorización de la nueva tarjeta y pulsa Guardar nueva tarjeta. Debe aparecer Tarjeta actualizada, sin otro pago inicial ni cambio del período cubierto.
+6. En Solicitud, elige No renovar al terminar el período y pulsa Confirmar comunicación. Debe aparecer Baja recibida y mantenerse la fecha del período pagado. Es la baja de esta cuota de prueba, no el cierre de tu cuenta de Gymindex.
 7. Reabre el enlace. Comprueba que no se ofrece otra renovación y que llega el justificante al correo registrado.
 
 Si aparece un error, conserva la hora, la pantalla y el mensaje. No incluyas DNI, firmas, códigos de acceso ni tarjetas reales en capturas compartidas. Las incidencias externas conocidas de Square siguen registradas en SQUARE_SANDBOX_INCIDENTS.md.
+
+Estas dos tarjetas oficiales no requieren desafío bancario. Sirven para el recorrido
+de pago, tarjeta y baja; no cierran la incidencia del simulador 3DS, que sigue
+fallando en la reproducción estricta independiente.

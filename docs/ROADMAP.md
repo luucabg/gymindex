@@ -1,5 +1,14 @@
 # Roadmap vigente
 
+## 25/10/2026. Próxima validación del piloto
+
+Square continúa pendiente de respuesta: desafío STORE y límite de fechas
+reproducidos de nuevo, sin nuevas escrituras financieras. Prueba exploratoria
+de reintento de otro día aprobada solo en SQL. Guía del iPhone y enlace privado
+comprobados con la oferta existente sin consumirla. Siguientes pasos: prueba
+física de pago ficticio, correo, tarjeta y baja; firmas presenciales; después
+lote facial de staging. No se habilitan cobros reales ni biometría en producción.
+
 ## 25/10/2026. Fiabilidad antes del piloto
 
 Corregidas la recuperación de fotos interrumpidas, la consulta de matrícula en

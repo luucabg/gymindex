@@ -1,5 +1,18 @@
 # Preparación del piloto de gymindex
 
+## 25/10/2026. Seguimiento de Square y prueba del propietario
+
+Actualiza estos recorridos; el resto conserva la verificación de fiabilidad
+del bloque inferior. Runtime a32eced, documentación base f871487. Sin cambio de
+aplicación, esquema, configuración o contratos actuales.
+
+| Recorrido y alcance | Implementación | Prueba local | Sandbox externo | Publicado | Humano pendiente | Bloqueo, evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Desafío de tarjeta STORE | Integración recomendada conservada | Tres páginas aisladas: el criterio estricto de cero errores sigue fallando | Chrome con y sin contacto y WebKit reciben OK y un TypeError cada uno; cero escrituras financieras | Runtime existente, sin activación real | Respuesta de Square; Safari físico | Hilo 28325 y notificaciones del foro sin respuesta; sca.log conserva el fallo, no se declara corregido |
+| Fechas y reintentos | Se mantienen cobertura pagada, parámetros congelados y controles vigentes | Estado de cambio de día simulado en SQL: dos reintentos conservan una operación y un intento; aprobado | GET con dos versiones de API conserva Madrid 23/11 frente a baja 22/11; UTC coincide | Runtime existente; sin ajuste de fechas | Square debe aclarar el límite del período | dates.local.json y midnight-retry.log. La prueba local no acredita la respuesta externa después de medianoche |
+| Prueba iPhone del pagador | Cuota existente de 12 EUR Sandbox e inicio 25/10 conservada | Botones y tarjetas contrastados con el código y la documentación oficial | Oferta abierta en Chrome y WebKit móvil sin iniciar pago, cero errores y sin desbordamiento | staging.gymindex.app | Pago ficticio, correo, cambio de tarjeta y baja en el iPhone | PILOT_IPHONE y guía privada; condiciones sin aceptar, cero intentos. Si cambia el día debe revisarse solo la fecha de esta prueba |
+| Firmas del piloto | Documento ya autorizado y nueve fichas conservados | Sin nuevas firmas ficticias | Nueve alumnos, cero consentimientos firmados y cero referencias activas | Staging privado | Firma presencial de cada participante | No se procesa otro lote ni se activan referencias antes de las firmas |
+
 ## 25/10/2026. Revisión de fiabilidad ante interrupciones
 
 Base 89dbe8c limpia, runtime anterior f480341. Revisión dirigida por riesgo:
