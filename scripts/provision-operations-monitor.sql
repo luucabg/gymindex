@@ -37,7 +37,12 @@ begin
    select * into response from net._http_response where id=dispatch.request_id;
    if found then update private.operation_dispatches set status_code=response.status_code,
     error_code=case when response.timed_out then 'dispatch_timeout' when response.error_msg is not null then 'dispatch_network_error' else null end where task=dispatch.task;
-   elsif dispatch.requested_at<now()-interval '2 minutes' then update private.operation_dispatches set error_code='dispatch_unconfirmed' where task=dispatch.task;end if;
+   -- pg_net expires responses after its TTL. Preserve a result already collected.
+   elsif dispatch.status_code is not null then
+    if dispatch.error_code='dispatch_unconfirmed' then update private.operation_dispatches set error_code=null where task=dispatch.task;end if;
+   elsif coalesce(dispatch.error_code,'') not in('dispatch_timeout','dispatch_network_error') and dispatch.requested_at<now()-interval '2 minutes' then
+    update private.operation_dispatches set error_code='dispatch_unconfirmed' where task=dispatch.task;
+   end if;
   end if;
  end loop;
  perform private.sync_operation_alerts();

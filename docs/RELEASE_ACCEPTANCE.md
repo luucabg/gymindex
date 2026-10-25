@@ -6,6 +6,7 @@ Reproducir en Supabase local, con Docker y `.local/supabase.env`; nunca cargar
 credenciales alojadas en las fixtures privadas.
 
 - `node --experimental-strip-types --test tests/local-environment.test.ts`.
+- `node --experimental-strip-types --test tests/db/operation-alerts.test.ts`.
 - `node --experimental-strip-types --test --test-concurrency=1 tests/db/file-finalization.test.ts tests/db/enrolment-readonly.test.ts`.
 - `node scripts/local-v3.mjs script --experimental-strip-types --test --test-concurrency=1 tests/integration/recognition-concurrency.test.ts tests/integration/consent-concurrency.test.ts --payments-disabled`.
 - `node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.private.config.ts file-recovery files student-photos location-photos face-review inventory isolation student-import recovery timetable --payments-disabled`.
@@ -16,6 +17,9 @@ y usó cámara sintética Chromium en un proyecto separado. No acredita el hardw
 de un iPhone. Comprobar que un reintento conserva una sola foto o asistencia, que
 un intento caducado no cambia el resultado nuevo y que la ficha permanece legible
 con la suscripción en solo consulta. La retirada de foto sigue disponible.
+El monitor debe conservar el HTTP confirmado aunque desaparezca la respuesta
+temporal de pg_net. Reproducir también HTTP 500, fallo de transporte y una nueva
+petición sin respuesta; todos deben conservar su aviso correspondiente.
 
 Registro detallado y distinción entre simulación, servicio externo y publicación
 en RELEASE_READINESS. Logs iniciales y corregidos en la carpeta privada de la revisión.

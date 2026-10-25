@@ -7,7 +7,7 @@ los posibles fallos futuros. Se revisaron reintentos de SaaS/Square, límites
 de ejecutores, correo, limpieza, reconocimiento, archivos, permisos y aislamiento.
 Se ejecutaron fallos controlados con datos ficticios locales.
 
-Tres defectos confirmados y corregidos:
+Cuatro defectos confirmados y corregidos:
 
 1. Un archivo podía quedar en processing al interrumpirse la función, y un fallo
    transitorio acababa en rejected. Migración 92 añade intento temporal, recuperación
@@ -22,6 +22,13 @@ Tres defectos confirmados y corregidos:
 3. La suite privada admitía cualquier URL alojada si se activaban flags de prueba.
    Reproducción sin red, rechazo antes de crear el cliente y eliminación del
    mantenimiento SQL alojado de las fixtures. Usar el lanzador local documentado.
+4. El monitor volvía a marcar como no confirmada una petición HTTP 200 después
+   de caducar su respuesta temporal en pg_net. Detectado en correo de producción
+   y archivos de staging, reproducido con prueba roja y corregido en el script de
+   instalación. Conserva respuestas 500, fallos de transporte y peticiones nuevas
+   sin respuesta. Función reinstalada con copia previa, sin cambiar horarios,
+   destinatarios o permisos. El siguiente ciclo alojado recuperó ambos avisos
+   automáticamente. Sin llamar manualmente a los ejecutores ni limpiar alertas.
 
 Evidencias en `.local/reliability-20261025`. No copiar secretos ni fixtures al
 repositorio. La suite inicial dejó fallos de pruebas por selector de dispositivo
@@ -41,7 +48,8 @@ menú. Se actualizó el recorrido de las pruebas y se repitió la suite completa
 Pendiente verificar la publicación del runtime y la recuperación en R2 alojado.
 
 Conservar los recursos de los nueve firmantes del piloto y la cuota del iPhone. No se
-han hecho cargos, enviado nuevos correos ni procesado biometría en esta revisión.
+han hecho cargos ni procesado biometría en esta revisión. El monitor autorizado
+puede enviar sus avisos de recuperación al resolver el fallo de registro temporal.
 
 ## 25/10/2026. DMARC, buzón de informes y CI
 

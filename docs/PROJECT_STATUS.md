@@ -2,10 +2,13 @@
 
 ## 25/10/2026. Auditoría de fiabilidad y fallos reproducidos
 
-Revisión desde 89dbe8c. Corregidos en local tres problemas confirmados:
+Revisión desde 89dbe8c. Corregidos cuatro problemas confirmados:
 finalización de fotos interrumpida, consulta de matrícula que rompía la ficha
 cuando caducaba la prueba SaaS y fixtures privadas que admitían bases alojadas.
-Migraciones compatibles 92 y 93. Se conservan los pagos y permisos actuales.
+También corregidos los falsos avisos al caducar registros temporales de respuestas
+HTTP ya confirmadas. Migraciones compatibles 92 y 93. Se conservan pagos y permisos.
+La función de monitor se reinstaló con copia previa; los ciclos alojados recuperan
+ambos avisos sin llamadas manuales a los ejecutores ni cambios de horario.
 
 Las regresiones de fotos y consulta han pasado en Chrome y WebKit móvil, junto
 con carreras reales de firma y retirada de consentimiento. Verificación general:

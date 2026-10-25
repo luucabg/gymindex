@@ -71,6 +71,22 @@ test('native monitor retries immutable notices, consumes verified delivery and r
   await db.exec("update private.operation_notices set created_at=now()-interval '23 hours' where kind='recovered';select private.check_operations();");
   assert.equal((await requests()).length,3);
   assert.equal((await db.query<{v:string}>("select error_code v from private.operation_notices where kind='recovered'")).rows[0].v,'alert_delivery_uncertain');
+  // pg_net removes old responses. A recorded result must survive that cleanup.
+  await db.exec("insert into private.operation_dispatches(task,request_id,requested_at) values('mail',900,now()-interval '8 hours');insert into net._http_response values(900,200,'{}',false,null);select private.check_operations();delete from net._http_response where id=900;select private.check_operations();");
+  const dispatch=async()=>(await db.query<{status_code:number|null;error_code:string|null}>("select status_code,error_code from private.operation_dispatches where task='mail'")).rows[0];
+  assert.deepEqual(await dispatch(),{status_code:200,error_code:null});
+  await db.exec("update private.operation_dispatches set error_code='dispatch_unconfirmed' where task='mail';select private.check_operations();");
+  assert.deepEqual(await dispatch(),{status_code:200,error_code:null},'Previously confirmed responses recover without another request');
+  await db.exec("update private.operation_dispatches set status_code=500 where task='mail';select private.check_operations();");
+  assert.deepEqual(await dispatch(),{status_code:500,error_code:null});
+  const failedHealth=(await db.query<{v:Array<{task:string;reasons:string[]}>}>('select public.operation_health() v')).rows[0].v;
+  assert.ok(failedHealth.find(r=>r.task==='mail')!.reasons.includes('dispatch_failed'));
+  for(const error of ['dispatch_timeout','dispatch_network_error']){
+   await db.query("update private.operation_dispatches set status_code=null,error_code=$1 where task='mail'",[error]);await db.exec('select private.check_operations()');
+   assert.equal((await dispatch()).error_code,error,'Confirmed transport failure keeps its diagnosis');
+  }
+  await db.exec("update private.operation_dispatches set request_id=901,status_code=null,error_code=null where task='mail';select private.check_operations();");
+  assert.equal((await dispatch()).error_code,'dispatch_unconfirmed','A new request with no response remains an alert');
   await db.exec('set role service_role');await assert.rejects(db.exec('select private.check_operations()'),/permission denied/);
  }finally{await db.close();}
 });

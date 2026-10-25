@@ -4,6 +4,8 @@
 
 Corregidas la recuperación de fotos interrumpidas, la consulta de matrícula en
 modo de solo lectura y el aislamiento obligatorio de las fixtures locales.
+También corregida la pérdida de confirmación del monitor al caducar registros
+temporales. Prueba roja y verde, y recuperación automática alojada comprobadas.
 Regresiones y recorridos Chrome/WebKit comprobados; 113 unitarias, 114 DB,
 tipos, lint, build y 21 PWA aprobados. Migraciones 92/93 aplicadas en ambos
 proyectos sin alterar datos existentes. Publicación del runtime en curso.
