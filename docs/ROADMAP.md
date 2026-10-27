@@ -1,5 +1,16 @@
 # Roadmap vigente
 
+## 27/10/2026. Correcciones de Square basadas en reproducciones
+
+Recuperación exacta ante INVALID_DATE y retirada del intento tras rechazo de
+verificación bancaria. Pruebas dirigidas y recuperación con la API de Sandbox
+aprobadas, sin nuevas suscripciones o cambios de fechas. El error del simulador
+continúa visible y su prueba estricta conserva el fallo. Puerta general aprobada:
+116 unitarias, 115 DB, tipos, lint y build. Publicar el arreglo y comprobar en staging las altas, el rechazo y las
+bajas con conciliación real de Sandbox. Soporte se mantiene como vía adicional,
+sin convertir su respuesta en requisito independiente de las evidencias.
+Cobros deportivos reales cerrados; siguen firmas y Safari físico.
+
 ## 27/10/2026. Publicación verificada y diagnóstico de Vercel
 
 92d4e20 publicado en ambos dominios, CI 40438648262 y puertas propias aprobadas.

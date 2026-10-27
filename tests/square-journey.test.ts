@@ -3,11 +3,14 @@ import assert from 'node:assert/strict';
 import {SquareSandbox,squareDeadlineTransport} from '../src/lib/payments/square-sandbox.ts';
 import {completeSquareJourney,recoverCancelledSquareJourney,type SquareCheckoutRequest} from '../src/lib/payments/square-journey.ts';
 function harness(){
- const resources=new Map<string,unknown>(),requests:{path:string;body:Record<string,unknown>}[]=[];let drop=false;
+ const resources=new Map<string,unknown>(),requests:{path:string;body:Record<string,unknown>}[]=[];let drop=false,rejectDate=false,rejectVerification=false;
  const transport:typeof fetch=async(url,init)=>{
   const path=new URL(String(url)).pathname,b=JSON.parse(String(init?.body||'{}'));requests.push({path,body:b});
   if(path.startsWith('/v2/merchants/'))return Response.json({merchant:{id:'test-merchant',country:'ES',status:'ACTIVE'}});
   if(path.startsWith('/v2/locations/'))return Response.json({location:{merchant_id:'test-merchant',currency:'EUR',status:'ACTIVE'}});
+  if(path==='/v2/cards'&&rejectVerification)return Response.json({errors:[{code:'CARD_DECLINED_VERIFICATION_REQUIRED'}]},{status:400});
+  if(path==='/v2/subscriptions/search')return Response.json({subscriptions:[...resources.values()].flatMap(value=>{const sub=(value as {subscription?:unknown}).subscription;return sub?[sub]:[];})});
+  if(path==='/v2/subscriptions'&&rejectDate)return Response.json({errors:[{code:'INVALID_DATE'}]},{status:400});
   const key=String(b.idempotency_key),id='test-'+key;
   if(!resources.has(key)){
    const value=path==='/v2/customers'?{customer:{id,reference_id:b.reference_id}}:path==='/v2/cards'?{card:{id,customer_id:b.card.customer_id}}:path==='/v2/catalog/object'?{catalog_object:{id,type:b.object.type}}:path==='/v2/subscriptions'?{subscription:{...b,id}}:path==='/v2/orders'?{order:{...b.order,id}}:{payment:{...b,id}};
@@ -17,7 +20,7 @@ function harness(){
   return Response.json(resources.get(key));
  };
  const square=new SquareSandbox({environment:'sandbox',appEnv:'development',applicationId:'sandbox-test',merchantId:'test-merchant',locationId:'test-location',token:'synthetic'},transport);
- return{square,requests,resources,dropNext:()=>{drop=true;}};
+ return{square,requests,resources,dropNext:()=>{drop=true;},rejectDatedRetry:()=>{rejectDate=true;},rejectCardVerification:()=>{rejectVerification=true;}};
 }
 test('Square batch deadline bounds all requests and stops expired jobs before transport',async()=>{
  let calls=0;
@@ -36,6 +39,14 @@ test('unapproved payer validation makes no Square requests',async()=>{
  await assert.rejects(completeSquareJourney(h.square,r,'cnon:synthetic',async()=>{}),/synthetic_payer_required/);
  assert.equal(h.requests.length,0);
 });
+
+test('failed buyer verification is a definitive card rejection before any subscription or payment',async()=>{
+ const h=harness(),r=request('verification-rejected');h.rejectCardVerification();
+ await assert.rejects(completeSquareJourney(h.square,r,'cnon:verification-failed',async()=>{}),/^Error: square_card_declined$/);
+ assert.ok(r.bindings.customer_id);assert.equal(r.bindings.card_id,null);assert.equal(r.bindings.subscription_id,null);assert.equal(r.bindings.payment_id,null);
+ assert.equal(h.requests.filter(x=>x.path==='/v2/cards').length,1);
+ assert.ok(!h.requests.some(x=>['/v2/subscriptions','/v2/payments'].includes(x.path)));
+});
 test('synthetic transport: two children with the same payer and amount retain separate subscriptions',async()=>{
  const h=harness(),a=request('child-a'),b=request('child-b');
  await completeSquareJourney(h.square,a,'cnon:synthetic',async()=>{});await completeSquareJourney(h.square,b,'cnon:synthetic',async()=>{});
@@ -47,6 +58,29 @@ test('synthetic transport: lost response replays the exact subscription request,
  await assert.rejects(completeSquareJourney(h.square,r,'cnon:original',async()=>{}),/lost response/);
  const before=h.resources.size;await completeSquareJourney(h.square,r,'cnon:original',async()=>{});
  assert.equal(h.resources.size,before);const subs=h.requests.filter(x=>x.path==='/v2/subscriptions');assert.deepEqual(subs[0].body,subs[1].body);
+});
+
+test('a dated retry recovers the existing subscription after a lost response without changing the request',async()=>{
+ const h=harness(),r={...request('dated-retry'),timezone:'Europe/Madrid'};h.dropNext();
+ await assert.rejects(completeSquareJourney(h.square,r,'cnon:original',async()=>{}),/lost response/);
+ const before=h.resources.size;h.rejectDatedRetry();
+ await completeSquareJourney(h.square,r,'cnon:original',async()=>{});
+ assert.equal(h.resources.size,before);assert.ok(r.bindings.subscription_id);
+ const requests=h.requests.filter(x=>x.path==='/v2/subscriptions');assert.equal(requests.length,2);assert.deepEqual(requests[0].body,requests[1].body);
+ assert.equal(h.requests.filter(x=>x.path==='/v2/subscriptions/search').length,1);
+ assert.equal(h.requests.filter(x=>x.path==='/v2/payments').length,0);
+});
+
+test('dated recovery rejects ambiguous, different-child and changed-calendar subscriptions without replacing them',async()=>{
+ for(const mismatch of ['customer_id','location_id','plan_variation_id','start_date','timezone','ambiguous','paginated','missing']){
+  const h=harness(),r={...request('dated-'+mismatch),timezone:'Europe/Madrid'};h.dropNext();
+  await assert.rejects(completeSquareJourney(h.square,r,'cnon:original',async()=>{}),/lost response/);h.rejectDatedRetry();
+  const existing=[...h.resources.values()].find(value=>(value as {subscription?:unknown}).subscription) as {subscription:Record<string,unknown>};
+  h.square.subscriptionsForCustomer=async()=>({subscriptions:mismatch==='missing'?[]:mismatch==='ambiguous'?[existing.subscription,existing.subscription]:[{...existing.subscription,...(!['paginated'].includes(mismatch)?{[mismatch]:'different'}:{})}],...(mismatch==='paginated'?{cursor:'next'}:{})});
+  const count=h.resources.size;await assert.rejects(completeSquareJourney(h.square,r,'cnon:original',async()=>{}),/requires_review/);
+  assert.equal(r.bindings.subscription_id,null);assert.equal(h.resources.size,count);
+  assert.equal(h.requests.filter(x=>x.path==='/v2/subscriptions').length,2);
+ }
 });
 test('synthetic transport: one-off month and enrolment create a payment, never a subscription',async()=>{
  for(const kind of ['once','enrolment'] as const){const h=harness(),r=request(kind,kind);r.flow='direct';await completeSquareJourney(h.square,r,'cnon:synthetic',async()=>{});assert.ok(r.bindings.payment_id);assert.equal(r.bindings.subscription_id,null);assert.ok(!h.requests.some(x=>['/v2/subscriptions','/v2/cards'].includes(x.path)));}

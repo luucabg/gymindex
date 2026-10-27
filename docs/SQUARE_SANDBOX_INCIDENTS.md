@@ -1,5 +1,61 @@
 # Incidencias de Square Sandbox, 24/10/2026
 
+## 27/10/2026. Correcciones propias sin esperar a soporte
+
+Se conserva la consulta abierta, pero una respuesta de soporte no es por sí
+misma un requisito técnico de aceptación. Se exige evidencia del recorrido y
+se mantienen las puertas de cobro real cerradas. No se modifica el simulador
+ni se resta un día a las respuestas del proveedor.
+
+Dos defectos propios reproducidos y corregidos:
+
+1. Una repetición de las peticiones originales del 23/10 devuelve INVALID_DATE
+   aunque la suscripción existente sigue siendo recuperable. Antes quedaba
+   pendiente indefinidamente. Ahora, solo ante ese error, se busca la suscripción
+   por cliente, variación, sede, inicio y zona exactos. Debe existir una sola y
+   la búsqueda no puede estar paginada. Se vincula el recurso original, sin
+   cambiar el cuerpo, la clave ni las fechas. Los ocho casos negativos rechazan
+   otra persona, sede, plan, calendario, ambigüedad o evidencia incompleta.
+   Prueba externa UTC y Madrid: una suscripción por cliente, misma respuesta
+   antes y después; ejecución del código local contra Sandbox, sin nuevas altas.
+   Los recursos tienen cuatro días. No se atribuye el rechazo al orden interno
+   de idempotencia ni se acredita con esto la retención de claves durante 23 horas.
+2. CARD_DECLINED_VERIFICATION_REQUIRED se trataba como fallo temporal. La prueba
+   alojada con la tarjeta oficial de verificación fallida devolvió un token, pero
+   CreateCard rechazó su autorización. No se guardaron tarjeta, suscripción o
+   pago. El trabajador reintentó después y recibió SOURCE_USED. Ahora el rechazo
+   original se clasifica como definitivo y utiliza la retirada de intento ya
+   existente para permitir una nueva verificación. SOURCE_USED no se convierte
+   globalmente en rechazo seguro: podría requerir conciliación en otros contextos.
+
+Ambas regresiones se observaron rojas antes de corregirlas. Quince pruebas
+dirigidas de recorrido, contrato y modo real aprobadas. Verificación general
+final aprobada: 116 unitarias, 115 DB, tipos, lint y build. Publicación y
+comprobación alojada de la corrección pendientes de finalizar en este bloque.
+Diez pruebas móviles simuladas Chrome/WebKit aprobadas. Se conserva el primer
+fallo de WebKit: su service worker evitaba las rutas simuladas. La corrección
+limita serviceWorkers=block a esas suites, sin cambiar el producto o sus pruebas
+de PWA real. Tipos y lint repetidos y aprobados después del ajuste de pruebas.
+
+El defecto del simulador STORE sigue separado: tres reproducciones Chrome/WebKit
+devuelven OK y el TypeError. El HTML servido por Square ejecuta setAttribute
+sobre purchaseDetails, que no existe en el documento de guardado. Se conserva
+la prueba estricta roja. Añadir moneda o importe no es una solución: las tres
+variantes probadas devuelven Invalid. No se adopta un modo de cobro distinto,
+verifyBuyer antiguo, ni un parche en el iframe externo.
+
+Cancelar el desafío en Chrome devuelve al formulario sin enviar square_charge.
+La prueba funcional registra el error externo y no equivale a consola limpia.
+La expectativa inicial de que la tarjeta oficial fallida fuera rechazada antes
+de llegar al servidor era incorrecta; el rechazo autoritativo ocurre en Cards API.
+Se conserva ese fallo y se verifica la retirada del intento, no solo el texto.
+
+Evidencias privadas en .local/square-independent-20261027. La fila del rechazo
+ficticio ejecutada con la versión anterior se aplaza dos horas, con copia,
+huella del origen, intentos y error intactos, para evitar consumir más reintentos
+durante la publicación. No se aplazan otros contratos ni se silencian monitores.
+Debe quedar resuelta y auditada después de verificar la nueva versión.
+
 ## Seguimiento verificado del 25/10
 
 El hilo 28325 conserva dos publicaciones, ambas de gymindex_app; última respuesta

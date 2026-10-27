@@ -52,9 +52,14 @@ no contiene secretos ni datos de pagadores.
 
 ## Condiciones pendientes para activar
 
-1. Completar Safari físico y aclarar con Square el desafío STORE y las fechas.
-   [Consulta pública sin identificadores](https://developer.squareup.com/forums/t/sandbox-store-challenge-typeerror-and-monthly-cancellation-date-mismatch/28325) enviada; el paquete
-   privado queda pendiente de canal y respuesta de Square.
+1. Completar Safari físico y demostrar los recorridos de autenticación, fechas,
+   renovación, rechazo y baja. La respuesta de soporte no es un requisito por sí
+   misma. El error del simulador STORE y las fechas antiguas deben quedar resueltos
+   o delimitados con evidencia suficiente para el alcance que se autorice; no se
+   ocultan errores ni se trasladan desfases de un día a contratos reales.
+   [Consulta pública sin identificadores](https://developer.squareup.com/forums/t/sandbox-store-challenge-typeerror-and-monthly-cancellation-date-mismatch/28325)
+   conservada. SQUARE_SANDBOX_INCIDENTS distingue las correcciones propias y lo
+   que aún no se ha verificado. Un token OK no sustituye un pago confirmado.
 2. Identificar vendedor y sede reales habilitados. Puede ser otro vendedor
    distinto de Felipe. No declarar una categoría jurídica falsa ni deducir
    elegibilidad del país del SaaS o de Sandbox ACTIVE.

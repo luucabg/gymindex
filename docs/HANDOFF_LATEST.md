@@ -1,5 +1,55 @@
 # Entrega y reanudación
 
+## 27/10/2026. Square sin dependencia de respuesta de soporte
+
+Base 5f4aba8 limpia. Su CI documental 40440547395 terminó aprobada. El propietario
+autoriza intentar resolver las incidencias sin esperar a Square. Se mantienen
+las puertas de modo real y los límites anteriores, sin nuevas comunicaciones.
+
+Correcciones en square-journey.ts y square-sandbox.ts. INVALID_DATE recupera
+solo una suscripción con cliente, variación, sede, inicio y zona exactos; rechaza
+paginación y ambigüedad. Reutiliza la búsqueda de recuperación de bajas. Las
+peticiones no cambian fecha o clave. CARD_DECLINED_VERIFICATION_REQUIRED se
+clasifica como square_card_declined y reutiliza la retirada de intento existente.
+No se equipara SOURCE_USED a rechazo definitivo. Regresiones en
+square-journey.test.ts, rojas antes y verdes después; quince pruebas dirigidas
+aprobadas. Sin migración ni cambios de interfaz, dinero o permisos.
+
+Evidencias .local/square-independent-20261027: calendar-replay demuestra el
+rechazo de las solicitudes antiguas; calendar-recovery aprueba la recuperación
+de ambas suscripciones originales con el código nuevo y la API real. Una por
+cliente y sin cambios de respuesta. No es una ejecución alojada del trabajador
+ni una prueba dentro de la ventana de 23 horas: los controles tienen cuatro días.
+No atribuir una causa interna no observada al rechazo del proveedor.
+
+baseline-2 reproduce tres TypeError del ACS de Square fuera de Gymindex. El
+primer intento no abrió Chrome; lanzamiento de control posterior correcto.
+STORE con moneda, importe cero e importe normal devuelve Invalid. Una primera
+sonda esperaba siempre el desafío; otra corrigió un selector de iframe. Se
+conservan todos los fallos y no se altera el documento externo.
+
+chrome-cancel completa el recorrido y no envía square_charge, con el error externo
+registrado. webkit-reject detectó el error propio: el SDK devuelve token, Cards
+API rechaza la verificación y la versión publicada lo reintenta. La expectativa
+de rechazo anterior al servidor era incorrecta. No se crearon tarjeta,
+suscripción o pago; el reintento alojado devolvió después SOURCE_USED.
+Su fila está aplazada dos horas, con copia, huella del origen y auditoría,
+sin cambiar error o contadores. Reanudar o resolver solo esa prueba tras publicar.
+Las nueve firmas, el enlace del iPhone del propietario y otras cuotas no cambian.
+
+La verificación general final aprueba 116 unitarias, 115 DB, tipos, lint y build:
+node scripts/local-v3.mjs verify --payments-disabled, release-final.log.
+La primera puerta se completó antes del segundo arreglo y no se usa como
+verificación final. Diez regresiones móviles Chrome/WebKit aprobadas con SDK y
+API simulados; no son pagos externos. El primer ensayo falló en los cinco casos
+WebKit porque el service worker interceptaba peticiones que debían simularse.
+Las dos suites de simulación ahora declaran serviceWorkers=block, siguiendo la
+documentación de Playwright y el patrón existente de photo-reminders. No cambia
+la PWA del producto ni sus pruebas reales. Tipos y lint repetidos y aprobados.
+browser-regression.log conserva los fallos; browser-regression-final.log, el
+resultado corregido. Publicación y prueba alojada pendientes. Conservar la
+prueba estricta externa roja y distinguirla de los resultados funcionales.
+
 ## 27/10/2026. Vercel y seguimiento del proveedor
 
 92d4e20 publicado y comprobado en ambos dominios. CI 40438648262 aprobada.

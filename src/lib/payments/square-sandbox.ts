@@ -16,7 +16,7 @@ async function squareRequest(token:string,path:string,method='GET',body?:unknown
  const response=await transport(`${squareEndpoints[environment].api}${path}`,{method,headers:{Authorization:`Bearer ${token}`,'Square-Version':version,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(10000)});
  if(!response.ok){
   const failure=await response.json().catch(()=>null),code=failure?.errors?.[0]?.code;
-  if(['GENERIC_DECLINE','INSUFFICIENT_FUNDS'].includes(code))throw new Error('square_card_declined');
+  if(['GENERIC_DECLINE','INSUFFICIENT_FUNDS','CARD_DECLINED_VERIFICATION_REQUIRED'].includes(code))throw new Error('square_card_declined');
   // Only a bounded provider error identifier is retained, never its detail or body.
   throw new Error(response.status===401?'square_connection_revoked':response.status===429?'square_rate_limited':typeof code==='string'&&/^[A-Z_]{2,60}$/.test(code)?'square_'+code.toLowerCase():'square_unavailable');
  }

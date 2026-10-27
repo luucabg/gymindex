@@ -1,5 +1,25 @@
 # Estado vigente de gymindex
 
+## 27/10/2026. Recuperación y rechazo de tarjeta en Square
+
+Revisión solicitada para avanzar sin depender de soporte. Corregidos dos defectos
+propios: recuperación de una suscripción original cuando el reintento recibe
+INVALID_DATE y clasificación definitiva de CARD_DECLINED_VERIFICATION_REQUIRED.
+Referencias exactas de persona, sede, variación y calendario; ningún cambio de
+fechas, claves o condiciones. Regresiones rojas y verdes y quince pruebas
+dirigidas aprobadas. API real de Sandbox: recuperación UTC/Madrid sin recursos
+adicionales. El desafío cancelado no envía la solicitud financiera.
+
+El simulador STORE sigue emitiendo su TypeError externo. No se parchea ni se
+debilita la prueba estricta. Moneda e importe añadidos fueron rechazados y se
+descartan. El rechazo auténtico de Cards API reveló el segundo defecto propio;
+solo su fila ficticia de prueba se aplaza con copia mientras se publica el arreglo.
+Verificación general aprobada: 116 unitarias, 115 DB, tipos, lint y build.
+Diez regresiones móviles Chrome/WebKit con SDK y API simulados aprobadas tras
+aislar las peticiones del service worker en esas dos suites. PWA real intacta.
+Prueba alojada de la corrección y publicación en curso.
+Detalle, fallos y alcance en SQUARE_SANDBOX_INCIDENTS y RELEASE_READINESS.
+
 ## 27/10/2026. Diagnóstico de los despliegues de Vercel
 
 Versión 92d4e20 publicada en gymindex.app y staging.gymindex.app. CI

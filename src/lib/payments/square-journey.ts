@@ -1,4 +1,5 @@
 import type {SquareClient} from './square-sandbox.ts';
+import type {SquareSubscription} from './square-evidence.ts';
 import {squareSandboxMailRecipients} from './staging-policy.mjs';
 import {liveSquareCandidateReady,type SquareEnvironment} from './square-environment.ts';
 export type SquareBindings={customer_id:string|null;card_id:string|null;plan_id:string|null;variation_id:string|null;subscription_id:string|null;order_id:string|null;payment_id:string|null};
@@ -15,6 +16,14 @@ export function validateSquareJourney(r:SquareCheckoutRequest,env:NodeJS.Process
  const fee=r.enrolment_fee??0;
  if(!Number.isSafeInteger(fee)||fee<0||fee>1000000||(fee>0&&r.kind!=='month')||r.amount+fee>10000000)throw new Error('invalid_enrolment_fee');
 }
+async function existingSquareSubscription(square:SquareClient,r:SquareCheckoutRequest){
+ const b=r.bindings;if(!b.customer_id||!b.variation_id)throw new Error('square_subscription_requires_review');
+ const result=await square.subscriptionsForCustomer(b.customer_id);
+ if(result.cursor)throw new Error('square_subscription_requires_review');
+ const matches=(result.subscriptions||[]).filter((s:SquareSubscription)=>s.customer_id===b.customer_id&&s.plan_variation_id===b.variation_id&&s.location_id===r.location&&s.start_date===r.start&&(!r.timezone||s.timezone===r.timezone));
+ if(matches.length!==1)throw new Error('square_subscription_requires_review');
+ return matches[0].id as string;
+}
 export async function completeSquareJourney(square:SquareClient,r:SquareCheckoutRequest,source:string,bind:(kind:Step,id:string)=>Promise<void>,guard:()=>Promise<void>=async()=>{}){
  if(square.environment!==(r.environment||'sandbox'))throw new Error('square_environment_mismatch');
  validateSquareJourney(r);
@@ -25,7 +34,15 @@ export async function completeSquareJourney(square:SquareClient,r:SquareCheckout
  if(r.kind==='month'){
   const plan=await step('plan',()=>square.createPlan(r.operation,r.plan));
   const variation=await step('variation',()=>square.createVariation(r.operation,plan,r.plan,r.amount,r.enrolment_fee));
-  await step('subscription',()=>square.createSubscription(r.operation,customer,card,variation,r.start,r.timezone));
+  await step('subscription',async()=>{
+   try{return await square.createSubscription(r.operation,customer,card,variation,r.start,r.timezone);}
+   catch(error){
+    if(!(error instanceof Error)||error.message!=='square_invalid_date')throw error;
+    // A dated request can be rejected even when its original subscription exists.
+    // Recover only the exact bound contract; never move the date or replace its key.
+    return existingSquareSubscription(square,r);
+   }
+  });
  }else{
   const order=await step('order',()=>square.createOrder(r.operation,customer,r.plan,r.amount));
   await step('payment',()=>square.createPayment(r.operation,customer,card,order,r.amount));
@@ -38,12 +55,7 @@ export async function recoverCancelledSquareJourney(square:SquareClient,r:Square
  const b=r.bindings;await square.verifyMerchant();
  if(r.kind==='month'){
   if(!b.subscription_id){
-   if(!b.customer_id||!b.variation_id)throw new Error('square_cancellation_requires_review');
-   const result=await square.subscriptionsForCustomer(b.customer_id);
-   if(result.cursor)throw new Error('square_cancellation_requires_review');
-   const matches=(result.subscriptions||[]).filter((s:{customer_id:string;plan_variation_id:string;location_id:string;start_date:string})=>s.customer_id===b.customer_id&&s.plan_variation_id===b.variation_id&&s.location_id===r.location&&s.start_date===r.start);
-   if(matches.length!==1)throw new Error('square_cancellation_requires_review');
-   await bind('subscription',matches[0].id);
+   await bind('subscription',await existingSquareSubscription(square,r));
   }
  }else if(!b.payment_id){
   if(!b.order_id)throw new Error('square_cancellation_requires_review');

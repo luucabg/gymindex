@@ -1,5 +1,13 @@
 # Preparación del piloto de gymindex
 
+## 27/10/2026. Recuperación y autenticación de Square
+
+| Recorrido y alcance | Implementación | Prueba local | Sandbox externo | Publicado | Humano pendiente | Bloqueo, evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Repetición con fecha antigua | Ante INVALID_DATE recupera solo la suscripción exacta y única; misma petición, fecha y clave | Regresión roja y verde, ocho casos negativos; quince pruebas dirigidas aprobadas | UTC/Madrid: código local contra API Sandbox recupera los dos recursos originales, sin crear otros ni cambiar respuestas | Pendiente de publicación de este bloque | Ninguna para la corrección acotada | calendar-replay y calendar-green. Los recursos tienen cuatro días; no acredita la ventana interna de idempotencia de Square |
+| Rechazo de autenticación bancaria | CARD_DECLINED_VERIFICATION_REQUIRED usa la retirada de intento existente; no clasifica SOURCE_USED globalmente | Regresión roja y verde antes de cualquier suscripción o pago | El caso alojado en la versión anterior no creó tarjeta ni suscripción y reprodujo los reintentos incorrectos | Verificación alojada del arreglo pendiente | Safari físico | webkit-reject y fila aplazada con copia y auditoría, origen y contadores intactos; cerrar solo ese caso sintético tras publicar |
+| Simulador STORE | Flujo oficial conservado; sin parches, cambio de intención o degradación a verifyBuyer | Tres reproducciones estrictas siguen rojas; moneda e importes adicionales rechazados | Cancelar el desafío no envía square_charge. Un token no acredita un cobro; error externo registrado | Sin activación real | Safari físico y validación final del alcance | baseline-2 y options-2. Error en HTML de Square sobre purchaseDetails ausente; no se declara arreglado |
+
 ## 27/10/2026. Diagnóstico de Vercel
 
 Runtime 92d4e20 publicado y comprobado en ambos dominios, CI 40438648262 y

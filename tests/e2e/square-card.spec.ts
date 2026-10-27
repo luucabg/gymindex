@@ -1,5 +1,7 @@
 import {test,expect} from '@playwright/test';
 
+test.use({serviceWorkers:'block'});
+
 // UI contracts with a simulated SDK and API. No tokenisation or charge reaches Square.
 for(const monthly of [true,false])test(`Square Sandbox card remains explicit and preserves ${monthly?'STORE':'CHARGE'} intent`,async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));

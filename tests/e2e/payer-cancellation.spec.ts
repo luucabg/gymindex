@@ -1,5 +1,7 @@
 import {test,expect} from '@playwright/test';
 
+test.use({serviceWorkers:'block'});
+
 // UI recovery only: provider and mail responses are simulated, never billed.
 for(const [locale,manage,send,code,verify,confirm,renewal,received] of [
  ['es','Gestionar mi cuota','Enviar código','Código del correo','Verificar','Confirmar comunicación','Próxima renovación prevista','Baja recibida.'],
