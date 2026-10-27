@@ -1,5 +1,13 @@
 # Preparación del piloto de gymindex
 
+## 27/10/2026. Contratación comprobada y recuperación de tarjeta
+
+| Recorrido y alcance | Implementación | Prueba local | Sandbox externo | Publicado | Humano pendiente | Bloqueo, evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Dos primeras correcciones | Recuperación fechada exacta y rechazo definitivo | 116 unitarias, 115 DB, tipos, lint y build; CI 40515242457 aprobada | Dos altas Madrid/Dublín: PAID, COMPLETED 105 EUR, una suscripción, cuota y pago; matrícula 30 y mensualidad 75. Nuevo rechazo retirado automáticamente | dd1e90d en ambos dominios, puertas propias aprobadas | Safari físico y renovación futura | paid-evidence-final y webkit-reject-fixed. Error ACS externo conservado, no equivale a consola limpia |
+| Reintento de tarjeta rechazada | Migración 95, generación privada y nueva clave solo tras rechazo; tarjeta anterior conservada | Regresión DB con roles, otra persona y leases; 16 casos móviles simulados, incluidos seis de recuperación a 320 px, aprobados | Migración aplicada y permisos comprobados; 15 tablas intactas en ambos proyectos | Código del segundo bloque pendiente; migración compatible instalada | Cambio de tarjeta con rechazo y posterior éxito en la app alojada; Safari físico | Sin nueva identidad ni coste; no se limpian fuentes inciertas o tarjetas parciales |
+| Entorno del SDK | Se conserva el entorno explícito producido por el servidor en el contexto público de contratación | Tipos y build aprobados; controles de modo real conservados | Comprobación de respuesta alojada pendiente de segundo bloque | Modo real cerrado | Vendedor y autorización real independientes | No se presenta Sandbox como conexión Production |
+
 ## 27/10/2026. Recuperación y autenticación de Square
 
 | Recorrido y alcance | Implementación | Prueba local | Sandbox externo | Publicado | Humano pendiente | Bloqueo, evidencia y versión |

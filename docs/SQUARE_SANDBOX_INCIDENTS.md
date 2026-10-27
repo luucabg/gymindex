@@ -1,5 +1,27 @@
 # Incidencias de Square Sandbox, 24/10/2026
 
+## 27/10/2026. Continuación al cambiar tarjeta
+
+dd1e90d publicado y comprobado en ambos dominios, CI 40515242457. La nueva
+verificación fallida en WebKit retira el intento de compra sin recursos financieros.
+Las nuevas altas de Madrid y Dublín confirman factura, pago y ledger por 105 EUR,
+una vez; 75 EUR mensuales y matrícula de 30 EUR solo en la primera fase.
+
+El mismo rechazo durante el cambio de tarjeta conservaba la fuente inválida.
+Migración 95 y manejo de error específico permiten otra tarjeta sin repetir el
+correo de identidad. Nueva generación solo después de rechazo definitivo,
+con lease vigente y sin tarjeta guardada. Los errores inciertos no cambian la
+clave ni la fuente. Tarjeta original, cobertura y deuda se conservan. RLS,
+aislamiento de otra persona, leases antiguos y respuesta perdida comprobados.
+95 aplicada en ambos proyectos: 15 tablas sin cambios, copias y permisos
+verificados. No se activa modo real. Publicación del código de este segundo
+bloque y prueba externa pendientes.
+
+Puerta final: 116 unitarias, 115 DB, tipos, lint y build aprobados. Dieciséis
+regresiones móviles simuladas ES/EN/PT aprobadas sobre la compilación correcta.
+La primera puerta detectó tipos desactualizados por la RPC nueva; corregidos
+mediante el generador y repetida. Se conservan los fallos del diagnóstico.
+
 ## 27/10/2026. Correcciones propias sin esperar a soporte
 
 Se conserva la consulta abierta, pero una respuesta de soporte no es por sí

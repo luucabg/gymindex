@@ -1,5 +1,54 @@
 # Entrega y reanudación
 
+## 27/10/2026. Continuación del mismo rechazo en cambio de tarjeta
+
+dd1e90d está publicado: CI 40515242457, producción
+dpl_t4XijQztUbne1V23Q3C4uxhRuS7V y staging dpl_BZNT4Lg1mGyND4xdLhQxeyPFqpuA,
+puertas propias aprobadas. Contrataciones reales de Sandbox desde el navegador
+en Madrid y Dublín: factura PAID, pago COMPLETED 10500, dos fases de 10500 por
+un período y 7500 después; una suscripción, cuota y pago por contrato. Padre
+ficticio compartido sin mezclar referencias. Los avisos se conciliaron alojados.
+El caso WebKit se detuvo inicialmente por una expectativa de texto de error
+exclusiva de Chrome. La respuesta bancaria y los importes se verificaron aparte;
+el TypeError de Square permanece registrado con su redacción de WebKit.
+
+La fila aplazada se cerró mediante la RPC normal de retirada y auditoría acotada,
+tras comprobar cero tarjetas y suscripciones en Square y cero cuotas locales.
+Se conservó el error original y sus reintentos; no se reclasifica SOURCE_USED en
+general. El ensayo posterior desde WebKit confirma que la corrección publicada
+retira un nuevo rechazo automáticamente. Ambos intentos sin cobro.
+
+Hallazgo adicional de la misma familia: updateSquareCard retenía fuente y lease
+después del rechazo. Migración 95 añade una generación privada por operación y
+reject_square_card, solo para service_role. Se exige lease vigente, ausencia de
+tarjeta guardada y operación incompleta. Solo ese rechazo cambia la clave y
+borra la fuente; los errores inciertos conservan clave, fuente y tarjeta parcial.
+El campo operation mantiene su UUID anterior; card_operation es adicional y
+su generación cero conserva la clave existente. La tarjeta contratada cambia
+solo tras respuesta confirmada. Auditada la retirada; ningún nuevo código de
+identidad necesario para probar otra tarjeta dentro de su sesión vigente.
+
+Regresión añadida a square-ledger: nueva fuente y clave, otra persona, leases
+antiguos, rechazo repetido, tarjeta parcial con respuesta incierta y permisos.
+En interfaz, tarjeta anterior conservada y acción Actualizar tarjeta en ES/EN/PT.
+El contexto público de la primera contratación también transmite environment,
+que ya se calculaba en servidor. No abre modo real ni cambia proveedor.
+
+95 aplicada en staging y producción con copias previas de tablas y funciones;
+comparación dentro de transacción de 15 tablas, excluyendo solo la columna nueva,
+sin cambios. Anon y authenticated no ejecutan la nueva función; service_role no
+lee la tabla privada. Política Sandbox y live_authorized=false comprobadas.
+Evidencia en migration/stage y migration/main dentro de la carpeta del bloque.
+
+release-95-final.log: 116 unitarias, 115 DB, tipos, lint y build aprobados.
+El intento anterior se detuvo por tipos generados pendientes; se conservó el
+fallo, se generó la RPC nueva y se repitió la puerta completa. Dieciséis pruebas
+móviles simuladas aprobadas en browser-95-verified.log, sobre .next-build-v3 y
+Supabase exclusivamente local. El primer ensayo usó por error el .next anterior;
+se corrigieron la ruta de compilación y cwd del servidor, sin cambiar expectativas.
+Detector Impeccable sin hallazgos en el componente cambiado. Publicación del
+segundo bloque y verificación externa del cambio de tarjeta pendientes.
+
 ## 27/10/2026. Square sin dependencia de respuesta de soporte
 
 Base 5f4aba8 limpia. Su CI documental 40440547395 terminó aprobada. El propietario

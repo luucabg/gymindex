@@ -42,7 +42,7 @@ export async function POST(request:NextRequest){
   if(action==='square_prepare'){
    if(data.accepted!==true||typeof data.terms!=='string')throw new Error('terms_required');
    const prepared=await prepareSquareCheckout(db,hash,data.terms,data.recurring===true);
-   return reply({square:{operation:prepared.operation,location:prepared.location,applicationId:prepared.applicationId,intent:prepared.intent,amount:prepared.amount}});
+   return reply({square:{environment:prepared.environment,operation:prepared.operation,location:prepared.location,applicationId:prepared.applicationId,intent:prepared.intent,amount:prepared.amount}});
   }
   if(action==='square_charge'){
    if(typeof data.operation!=='string'||!/^[a-f0-9-]{36}$/.test(data.operation)||typeof data.source!=='string')throw new Error('invalid_request');

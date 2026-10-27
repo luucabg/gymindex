@@ -14,10 +14,19 @@ export async function updateSquareCard(db:SupabaseClient<Database>,hash:string,c
  const secretContext=squareSecretContext(challenge,'card',config.environment,config.applicationId);
  const claim=await db.rpc('claim_square_card',{p_hash:hash,p_challenge:challenge,p_source:sealSquareSecret(source,secretContext,config.key)});
  if(claim.error||!claim.data)throw new Error('confirmation_pending');
- const r=claim.data as {completed?:boolean;operation:string;lease:string;source:string;card?:string;entity:string;location:string;customer:string;subscription:string};
+ const r=claim.data as {completed?:boolean;operation:string;card_operation?:string;lease:string;source:string;card?:string;entity:string;location:string;customer:string;subscription:string};
  if(r.completed)return{updated:true};
  const square=await squareConnection(db,r.entity,r.location);
- const card=r.card||await square.createCard(r.operation,r.customer,openSquareSecret(r.source,secretContext,config.key));
+ let card=r.card;
+ if(!card){
+  try{card=await square.createCard(r.card_operation||r.operation,r.customer,openSquareSecret(r.source,secretContext,config.key));}
+  catch(error){
+   if(!(error instanceof Error)||error.message!=='square_card_declined')throw error;
+   const rejected=await db.rpc('reject_square_card',{p_id:r.operation,p_lease:r.lease});
+   if(rejected.error)throw new Error('confirmation_pending');
+   throw new Error('card_declined');
+  }
+ }
  const saved=await db.rpc('finish_square_card',{p_id:r.operation,p_lease:r.lease,p_card:card,p_complete:false});if(saved.error)throw new Error('confirmation_pending');
  const result=await square.replaceCard(r.subscription,card);
  if(result.subscription?.id!==r.subscription||result.subscription?.card_id!==card||result.subscription?.customer_id!==r.customer)throw new Error('confirmation_pending');

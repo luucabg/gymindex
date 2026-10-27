@@ -1,5 +1,28 @@
 # Estado vigente de gymindex
 
+## 27/10/2026. Reintento al cambiar tarjeta
+
+Las dos primeras correcciones están publicadas como dd1e90d en ambos dominios,
+con CI 40515242457 y puertas propias aprobadas. Dos cuotas nuevas de Sandbox,
+Madrid e Irlanda, tienen factura PAID, pago COMPLETED de 105 EUR, una sola
+suscripción, cuota y pago. La variación conserva 30 EUR de matrícula inicial y
+75 EUR mensuales. El rechazo de verificación en WebKit ya retira el intento
+automáticamente sin guardar tarjeta, suscripción o pago.
+
+La revisión del mismo error al cambiar tarjeta detectó que la fuente rechazada
+quedaba reservada. Migración 95 permite reintentar solo tras un rechazo definitivo,
+con una nueva clave de tarjeta y la misma identidad verificada. Conserva la tarjeta
+anterior y los parámetros de reintentos inciertos. Aplicada en ambos proyectos,
+con copias, 15 tablas intactas y permisos de función y tabla comprobados. El modo
+real sigue cerrado. La respuesta de contratación también conserva el entorno
+explícito que ya producía el servidor, para seleccionar el SDK correcto.
+
+Regresión DB y de interfaz rojas y verdes. Puerta general final aprobada:
+116 unitarias, 115 DB, tipos, lint y build. Dieciséis regresiones móviles
+Chrome/WebKit en ES/EN/PT, con simulación de SDK y API, aprobadas. El mensaje
+de rechazo conserva la tarjeta anterior e indica cómo reintentar. Publicación
+del segundo bloque y prueba externa de cambio de tarjeta pendientes.
+
 ## 27/10/2026. Recuperación y rechazo de tarjeta en Square
 
 Revisión solicitada para avanzar sin depender de soporte. Corregidos dos defectos

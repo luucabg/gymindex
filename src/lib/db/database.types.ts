@@ -235,6 +235,7 @@ export type Database = { public: { Tables: {
 "refresh_billing_attention": { Args: {"p_org"?: string | null;"p_location"?: string | null}; Returns: undefined };
 "refund_manual_payment": { Args: {"p_payment"?: string | null;"p_id"?: string | null;"p_amount"?: number | null;"p_reason"?: string | null}; Returns: string };
 "reject_file": { Args: {"p_id"?: string | null}; Returns: undefined };
+"reject_square_card": { Args: {"p_id"?: string | null;"p_lease"?: string | null}; Returns: undefined };
 "release_file_finalization": { Args: {"p_id"?: string | null;"p_lease"?: string | null;"p_retry"?: boolean | null}; Returns: boolean };
 "remote_biometric_consent": { Args: {"p_hash"?: string | null}; Returns: Json };
 "remote_biometric_review_document": { Args: {"p_id"?: string | null}; Returns: Json };

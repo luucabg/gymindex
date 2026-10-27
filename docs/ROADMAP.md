@@ -1,5 +1,16 @@
 # Roadmap vigente
 
+## 27/10/2026. Cambio de tarjeta y cierre del bloque Square
+
+dd1e90d publicado en ambos dominios con CI y puertas propias aprobadas. Dos
+contrataciones de Sandbox confirmadas y conciliadas, con matrícula y sin
+duplicados; rechazo de autenticación retirado correctamente. Migración 95
+instalada con copias y sin cambiar datos actuales. Recuperación del mismo
+rechazo al actualizar tarjeta probada en DB y en 16 casos móviles simulados.
+116 unitarias, 115 DB, tipos, lint y build aprobados. Terminar publicación del
+segundo bloque y comprobar cambio de tarjeta, cancelación y cobertura en staging.
+Error del simulador visible, firmas y Safari físico pendientes. Sin cobros reales.
+
 ## 27/10/2026. Correcciones de Square basadas en reproducciones
 
 Recuperación exacta ante INVALID_DATE y retirada del intento tras rechazo de

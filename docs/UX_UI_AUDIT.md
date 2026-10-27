@@ -1,5 +1,23 @@
 # Auditoría UX/UI de gymindex
 
+## 27/10/2026. Recuperación de tarjeta rechazada
+
+Cobertura acotada a la página del pagador. El cambio de tarjeta rechazado
+mostraba instrucciones de la primera contratación y conservaba el formulario
+fallido. Ahora conserva la tarjeta anterior, cierra ese formulario y señala
+Actualizar tarjeta para reintentar con un consentimiento nuevo. No exige otro
+correo dentro de la sesión de identidad vigente. Los errores inciertos mantienen
+su tratamiento y no se anuncian como rechazo seguro.
+
+Impeccable aplicado sobre la marca existente; sin rediseño, CSS o animación nueva.
+Dieciséis pruebas móviles Chrome/WebKit simuladas aprobadas, seis del nuevo
+recorrido a 320 px y ES/EN/PT: rechazo, formulario retirado, consentimiento sin
+marcar en el reintento, fuente distinta, un único correo y éxito. Sin desbordamiento.
+Capturas en .local/square-independent-20261027/browser-results; detector mecánico
+sin hallazgos en payer-page.tsx. El primer guion apuntaba a una compilación anterior;
+se corrigió el servidor de pruebas y se conservaron esos fallos. Falta comprobar
+el mismo cambio con Square Sandbox en el entorno publicado y un iPhone físico.
+
 ## 25/10/2026. Recuperación de fotos y consulta tras caducidad
 
 Defectos funcionales reproducidos: foto bloqueada tras interrumpir el guardado
