@@ -1,5 +1,20 @@
 # Preparación del piloto de gymindex
 
+## 27/10/2026. Diagnóstico de Vercel
+
+Runtime 92d4e20 publicado y comprobado en ambos dominios, CI 40438648262 y
+puertas de despliegue aprobadas. Doce controles públicos móviles ES/EN/PT en
+Chrome/WebKit, PWA, acceso privado y origen ajeno aprobados. Sin errores de
+ejecución o desbordamiento en las pantallas comprobadas. Migración 94 aplicada
+y cuatro tareas saludables en ambos proyectos. Square real continúa cerrado.
+No se repite una sesión administrativa con datos de producción.
+
+| Recorrido y alcance | Implementación | Prueba local | Servicio externo | Publicado | Humano pendiente | Bloqueo, evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| GitHub y selección de rama | Configuración existente de main conservada; exclusión de las demás ramas con `**` | vercel.json y commits 40d41c5/2984c75 contrastados | Ambos proyectos enlazan el repositorio correcto. Push 92d4e20 crea solo los dos despliegues esperados, ambos READY | La selección de rama está aplicada; sin cambio de cuentas o secretos | Ninguna para la conexión observada | Los seis errores encontrados eran vistas previas antiguas sin configuración. No demuestra el estado de cuentas no accesibles |
+| Omisión de documentación | ignore-build conserva el último despliegue de aplicación | Logs y diferencias de las versiones contrastados | CANCELED documentales indican salida 0 del comando de omisión | Dominio conservado en la aplicación verificada | Ninguna para este comportamiento | No confundir cancelación intencionada con ERROR; no se desactivan avisos de fallos reales |
+| Soporte Square | Misma integración y controles conservados | Nuevas reproducciones del 27/10, criterio estricto todavía rojo | Seguimiento público autorizado, post 4 de 28325, sin identificadores privados; lectura posterior confirma la publicación | No cambia el runtime financiero ni abre cobros reales | Respuesta del proveedor y Safari físico | Captura square-followup-published.jpg y reproducciones privadas; ambas incidencias siguen abiertas |
+
 ## 27/10/2026. Correo disponible y continuidad del piloto
 
 Actualiza estos recorridos, conservando el resto de evidencias del bloque de

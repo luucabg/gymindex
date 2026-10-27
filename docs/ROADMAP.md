@@ -1,5 +1,16 @@
 # Roadmap vigente
 
+## 27/10/2026. Publicación verificada y diagnóstico de Vercel
+
+92d4e20 publicado en ambos dominios, CI 40438648262 y puertas propias aprobadas.
+Doce controles públicos móviles, PWA y permisos de entrada aprobados; tareas
+alojadas saludables. La conexión GitHub actual funciona. Los errores localizados
+eran vistas previas antiguas anteriores a la restricción de main. Cancelaciones
+documentales previstas conservan la aplicación comprobada, sin cambios de
+cuentas, secretos o avisos de fallos reales. Seguimiento de Square publicado en
+el hilo autorizado con las reproducciones recientes; siguen sus dos incidencias,
+las firmas y las pruebas en iPhone. No se activa ningún cobro deportivo real.
+
 ## 27/10/2026. Capacidad de correo y continuidad de pruebas
 
 Resend Free tiene margen al consultar: 2.918 correos del período y 100 del día;

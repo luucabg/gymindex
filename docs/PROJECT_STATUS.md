@@ -1,5 +1,30 @@
 # Estado vigente de gymindex
 
+## 27/10/2026. Diagnóstico de los despliegues de Vercel
+
+Versión 92d4e20 publicada en gymindex.app y staging.gymindex.app. CI
+40438648262 y las puertas completas de ambos despliegues aprobadas. Doce
+comprobaciones públicas móviles Chrome/WebKit, ES/EN/PT, PWA, redirección
+privada y origen ajeno aprobadas. El webhook de Square real sigue cerrado;
+salud de las cuatro tareas sin incidencias en ambos proyectos.
+
+Ambos proyectos autorizados conservan el repositorio luucabg/gymindex y la rama
+de producción main. El push de 92d4e20 produce exactamente dos despliegues de
+main, sin vistas previas adicionales. No se observa un conflicto de cuentas de
+GitHub en esa publicación ni se modifica la conexión compartida.
+
+Los seis errores históricos encontrados en el proyecto de producción son vistas
+previas de codex/square-v4. El último, del 24/10, detuvo verify-release por falta
+de configuración autorizada para Preview. Son anteriores a 40d41c5 y 2984c75,
+que limitan las publicaciones a main, incluidas ramas con barras. Los estados
+CANCELED posteriores corresponden a cambios documentales omitidos de forma
+intencionada por ignore-build y conservan la aplicación vigente. No se copian
+secretos a Preview ni se desactivan las alertas de fallos reales.
+
+Square: seguimiento público autorizado enviado al mismo hilo, post 4, con las
+reproducciones del 27/10 y sin identificadores privados. Publicación comprobada
+en navegador y mediante lectura del hilo. Ambas incidencias siguen abiertas.
+
 ## 27/10/2026. Cuota de correo y alarmas al salir de inactividad
 
 Cuenta Resend de gymindex verificada con su acceso documentado, independiente de

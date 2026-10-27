@@ -1,5 +1,54 @@
 # Entrega y reanudación
 
+## 27/10/2026. Vercel y seguimiento del proveedor
+
+92d4e20 publicado y comprobado en ambos dominios. CI 40438648262 aprobada.
+Producción dpl_G2zEDHzqqVJPBBA6TkGVmpJEcvnX y staging
+dpl_5W5y6QpzwuMKK5Kj2GYTdbyxtxym, ambos READY y con la puerta completa
+de su propia copia aprobada. Alias exactos contrastados mediante API. Doce
+comprobaciones públicas móviles en Chrome/WebKit, ES/EN/PT: acceso, control
+PWA, sin desbordamientos o errores de ejecución, ruta privada al login y
+origen ajeno 403. Webhook sin firma: 503 cerrado en producción y 400 en
+staging. No es una nueva prueba administrativa con datos publicados.
+operation_health devuelve cuatro tareas saludables en ambos proyectos.
+Comandos: release-status.mjs, smoke-release.mjs main y stage, y
+monitor-migration.mjs main y stage health, dentro de la carpeta de evidencia.
+Las capturas de acceso móvil también se han inspeccionado visualmente.
+
+El propietario pidió revisar autónomamente los avisos de Vercel y sospechaba
+una conexión de GitHub con otra cuenta. La sesión CLI existente se renovó sin
+crear accesos o ampliar permisos. Ambos proyectos pertenecen al equipo autorizado,
+enlazan luucabg/gymindex con la misma conexión existente y publican main.
+92d4e20 genera solo los dos despliegues esperados, sin vistas previas de codex.
+No hay evidencia de conflicto de cuentas en el recorrido observado.
+
+Consulta de errores: seis históricos del proyecto gymindex, todos Preview en
+codex/square-v4; ninguno en gymindex-staging. El más reciente es
+dpl_BQYgGzfHN6VLD68ZbrgA1Lt7sDTN, 38e84e1, 24/10 a las 12:17 UTC.
+verify-release rechaza APP_ENV, origen, Supabase y archivos sin configurar para
+ese entorno. No es un fallo de autenticación de GitHub. Los commits 40d41c5
+y 2984c75 ya restringen main y excluyen ramas anidadas. vercel.json y la nueva
+publicación confirman su aplicación. No se trasladan secretos a Preview ni se
+modifica la integración global de GitHub o proyectos ajenos.
+
+Los CANCELED recientes registran el resultado previsto de ignore-build ante
+documentación sin cambios ejecutables; mantienen el dominio en su despliegue
+verificado. No se silencian errores ni se borran despliegues históricos. No se
+ha podido asociar un correo concreto del propietario a un identificador: la
+búsqueda limitada en los buzones accesibles no encontró esos avisos.
+
+El seguimiento de Square autorizado se publicó y comprobó en navegador y JSON:
+https://developer.squareup.com/forums/t/sandbox-store-challenge-typeerror-and-monthly-cancellation-date-mismatch/28325/4
+Tres publicaciones en total, última del usuario gymindex_app el 27/10 a las
+02:44:38 UTC. Solo resultados de reproducciones y solicitud de canal privado;
+sin identificadores, credenciales, personas o datos de academias. Captura privada
+square-followup-published.jpg. No se marca ninguna incidencia como resuelta.
+
+Evidencia privada de Vercel en .local/pilot-status-20261027: inventarios de
+proyectos, estados, logs originales de errores, CI, versión y pruebas públicas.
+Documentación oficial consultada sobre los patrones de ramas:
+https://vercel.com/docs/project-configuration/git-configuration
+
 ## 27/10/2026. Cuota Resend, latido y prueba privada
 
 Partida 01762d1 limpia. El propietario pidió continuar el piloto y comprobar la
