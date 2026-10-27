@@ -1,5 +1,18 @@
 # Preparación del piloto de gymindex
 
+## 27/10/2026. Correo disponible y continuidad del piloto
+
+Actualiza estos recorridos, conservando el resto de evidencias del bloque de
+fiabilidad inferior. Base 01762d1 limpia; migración 94 compatible. No hay cambios
+de precios, contratación real, proveedor o reglas de acceso comerciales.
+
+| Recorrido y alcance | Implementación | Prueba local | Servicio externo | Publicado | Humano pendiente | Bloqueo, evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Capacidad de correo | Límites preventivos y prioridad existentes conservados | Lectura de cuota interna y reintentos; no implica reserva global en Resend | Panel correcto de gymindex: Free, 82/3.000 mensuales y 0/100 diarios; saldo 2.918 y 100 al consultar | Cuenta existente sin contratar ni cambiar ajustes | Revisar capacidad antes de altas masivas o más academias | EMAIL_OPERATIONS; el saldo comparte producción, staging y SMTP. No es una cuota por academia |
+| Alarma tras un período sin trabajo | Migración 94 ajusta el latido del monitor según la edad de la cola condicional | Regresión roja y verde; 113 unitarias, 115 DB, tipos, lint y build aprobados. Atrasos, fallos reales y latido continuo de cobros conservados | Staging: la misma prueba pasa de alarma a saludable; transacciones deshechas, cero mensajes enviados | Migración 94 aplicada en ambos proyectos; permisos, configuración y horarios intactos, salud sin incidencias | Ninguna para el arreglo acotado | idle-monitor-red.log, release-verify.log y pruebas SQL de migración; sin cambios de interfaz |
+| Square del iPhone | Oferta original intacta salvo fecha de prueba todavía sin usar | Cero intentos y condiciones sin aceptar | Chrome/WebKit móviles abren 12 EUR Sandbox, inicio 27/10; dos incidencias externas siguen reproduciéndose | Staging, cobros reales cerrados | Completar pago ficticio, correo, tarjeta y baja en el iPhone; respuesta de Square | phone-offer.log, dates.log y sca.log; no se confunde token OK con prueba estricta aprobada |
+| Firmas y acceso del laboratorio | Prórroga de siete días solo del equipo privado de staging, con copia y auditoría | Misma cuenta, nueve alumnos, sin relaciones de pago; conservación posterior de 30 días intacta | Acceso hasta 03/11 a las 16:11 de Madrid; nueve firmas pendientes y cero referencias | Staging privado; las cuentas comerciales no cambian | Firmar individualmente y después probar fotos distintas y caras desconocidas | private-pilot-before/after.local.json. No se generan firmas ni se activa biometría de producción |
+
 ## 25/10/2026. Seguimiento de Square y prueba del propietario
 
 Actualiza estos recorridos; el resto conserva la verificación de fiabilidad

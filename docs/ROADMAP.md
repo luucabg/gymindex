@@ -1,5 +1,16 @@
 # Roadmap vigente
 
+## 27/10/2026. Capacidad de correo y continuidad de pruebas
+
+Resend Free tiene margen al consultar: 2.918 correos del período y 100 del día;
+cuota compartida por las instalaciones de gymindex. No se amplía el plan.
+Corregido el falso latido de correo al salir de inactividad. Migración 94 aplicada
+en ambos proyectos, con pruebas dirigidas, 113 unitarias, 115 DB, tipos, lint y
+build aprobados. Permisos y horarios intactos; avisos de fallos reales conservados.
+Solo el laboratorio privado amplía su acceso siete días para recoger firmas;
+cuota Square sin usar ajustada al 27/10. Siguen firmas, iPhone, lote facial y
+las dos incidencias externas de Square. No se abren cobros deportivos reales.
+
 ## 25/10/2026. Próxima validación del piloto
 
 Square continúa pendiente de respuesta: desafío STORE y límite de fechas

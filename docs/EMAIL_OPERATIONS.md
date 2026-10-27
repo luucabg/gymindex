@@ -1,5 +1,33 @@
 # Correo de gymindex
 
+## 27/10/2026. Cuota real y aviso al salir de inactividad
+
+Panel de uso consultado en la cuenta documentada de gymindex, lucabenidze2:
+plan Free, 82 correos de 3.000 en el período mensual y 0 de 100 en el día.
+Quedaban 2.918 mensuales y 100 diarios al consultar. El exceso de pago está
+desactivado. No se ha enviado correo para medir el consumo ni contratado un plan.
+
+El contador de Resend es de la cuenta: API, SMTP, producción y staging lo
+comparten. No son 3.000 por academia ni una cuota independiente para cada clave.
+Las confirmaciones, recuperaciones, invitaciones, códigos y avisos consumen ese
+saldo. La cuota diaria de Free se reinicia a las 00:00 UTC, no tras 24 horas
+desde el primer envío. [Límites oficiales de Resend](https://resend.com/docs/knowledge-base/account-quotas-and-limits).
+
+El límite preventivo de la cola es por base de datos y por 24 horas móviles:
+hasta 80 nuevos intentos, con umbral de 60 para avisos ordinarios y prioridad de
+invitaciones y códigos. No incluye automáticamente el consumo de la otra base,
+SMTP ni los avisos directos del monitor. No garantiza 20 correos libres en la
+cuenta del proveedor. Revisar el consumo global antes de abrir varias academias
+o hacer altas masivas; el piloto actual tiene margen sin cambiar el plan.
+
+El monitor generaba avisos falsos al llegar un correo después de horas sin cola.
+Ejemplo real de staging: trabajo nuevo 23:02 UTC, alarma 23:03 y envío normal
+23:05. Migración 94 mide la antigüedad del trabajo antes de declarar perdido el
+latido de un ejecutor condicional. Conserva el aviso de atraso a los 15 minutos,
+los errores de envío y HTTP inmediatos y la vigilancia continua de cobros.
+Evita una pareja de aviso y recuperación por ese arranque normal. No se apagan
+notificaciones ni se eliminan episodios históricos.
+
 ## 25/10/2026. Dominio y DMARC
 
 Registro activo en Namecheap para `_dmarc.gymindex.app`:

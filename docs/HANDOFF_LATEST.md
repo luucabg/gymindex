@@ -1,5 +1,59 @@
 # Entrega y reanudación
 
+## 27/10/2026. Cuota Resend, latido y prueba privada
+
+Partida 01762d1 limpia. El propietario pidió continuar el piloto y comprobar la
+cuota de Resend. Acceso correcto documentado: lucabenidze2. El primer acceso con
+el Gmail principal correspondía a otro servicio; se descartaron sus cifras y
+no se modificó su configuración. El titular reanudó la sesión correcta.
+
+Panel Resend de gymindex: Free, 82/3.000 del período y 0/100 diarios, saldo 2.918
+y 100. Exceso de pago desactivado. No se envía un correo para consultar el saldo.
+La cuota es compartida por API, SMTP, staging y producción. La cola local limita
+nuevos intentos a 80 por 24 horas, con umbral de 60 para avisos ordinarios; esa
+reserva no incluye las otras bases, SMTP ni el monitor y no garantiza 20 plazas
+libres en Resend. Fuentes actuales y detalle en EMAIL_OPERATIONS.
+
+La lista de envíos reveló parejas Revisar/Recuperado. Snapshot de staging:
+mensaje encolado 26/10 23:02 UTC, alarma heartbeat_missing 23:03 y envío normal
+23:05, sin fallos. Reproducido en PGlite y Supabase gestionado con rollback.
+Migración 94 sustituye solo operation_health: un ejecutor condicional requiere
+trabajo de más de 20 minutos para perder el latido. Se mantienen aviso de cola
+atrasada a los 15 minutos, errores explícitos, fallos HTTP y el latido continuo
+de cobros aunque no haya eventos. Misma interfaz y permisos, sin cambiar cron.
+Pruebas dirigidas aprobadas. Verificación general: 113 unitarias, 115 DB, tipos,
+lint y build aprobados. Ambos proyectos tienen 94, con copia previa de función,
+permisos, configuración y huella de horarios. Identidad de proyecto comprobada y
+salud final sin incidencias. La función no cambia datos de alumnos o cobros.
+
+Evidencias privadas en `.local/pilot-status-20261027`. Comandos:
+
+- `node --experimental-strip-types --test tests/db/operation-alerts.test.ts`.
+- `node scripts/local-v3.mjs verify --payments-disabled`.
+- `node .local/pilot-status-20261027/monitor-migration.mjs stage probe`:
+  antes attention=true, después false; una fila de prueba y rollback, sin correo.
+- `node .local/pilot-status-20261027/monitor-migration.mjs main health`:
+  cuatro tareas saludables; no se invocan ejecutores o envíos manuales.
+- `node .local/pilot-status-20261027/sca-isolated.mjs`: criterio estricto aún rojo.
+- `node .local/pilot-status-20261027/dates.mjs`: dos versiones conservan el caso
+  Madrid con cobertura 23/11 y baja 22/11. Sin escrituras financieras.
+- `node .local/pilot-status-20261027/phone-offer.mjs`: Chrome/WebKit aprobados,
+  oferta sin consumir y sin errores o desbordamiento. Solo open/offer.
+
+Cuota del iPhone: el mismo enlace, 12 EUR, cero intentos y fecha actualizada al
+27/10 tras comprobar que sigue sin usar. Se conserva copia previa. El equipo de
+firmas caducaba 27/10 a las 16:11 de Madrid. Solo ese laboratorio amplía su acceso
+hasta 03/11 a las 16:11; vencimiento de conservación 03/12, mismos 30 días.
+Copia y auditoría private_pilot_access_extended, ninguna cuenta Stripe o Square,
+ningún contrato deportivo ni consentimiento firmado en ese equipo. Nueve fichas
+intactas; no se amplía la regla comercial ni se firma por los participantes.
+Guía privada vigente en `.local/operations-release/iphone-guide-20261027.local.md`;
+conserva el enlace fuera de Git. PILOT_IPHONE es el guion público sin token.
+
+Hilo 28325 y Gmail sin respuesta nueva. Firmas, iPhone, lote facial, aclaración
+de Square y vendedor real autorizado continúan pendientes. Sin activar pagos
+reales, biometría de producción ni tocar Aimos.
+
 ## 25/10/2026. Seguimiento de Square y enlaces de prueba
 
 Base f871487 limpia, runtime a32eced conservado. Sin cambios de aplicación,

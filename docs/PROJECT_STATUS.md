@@ -1,5 +1,26 @@
 # Estado vigente de gymindex
 
+## 27/10/2026. Cuota de correo y alarmas al salir de inactividad
+
+Cuenta Resend de gymindex verificada con su acceso documentado, independiente de
+Aimos: Free, 82 de 3.000 correos en el período y 0 de 100 en el día consultado.
+Restaban 2.918 mensuales y 100 diarios. Producción, staging y SMTP comparten
+ese contador. No se ha contratado un plan ni activado exceso de pago.
+
+Detectadas alarmas de correo un minuto después de encolar un mensaje nuevo tras
+horas sin trabajo. Migración 94 conserva los errores reales y la vigilancia
+continua de cobros; exige antigüedad del trabajo para marcar un ejecutor condicional
+sin latido. Regresión roja y verde y prueba con rollback en Supabase de staging
+aprobadas, sin enviar mensajes. Verificación general aprobada: 113 unitarias,
+115 DB, tipos, lint y build. Migración 94 aplicada en ambos proyectos, con copia
+previa de la función y comprobación de permisos, configuración y horarios intactos.
+
+Square: hilo y correo sin respuesta nueva; desafío STORE y desfase de Madrid
+reproducidos de nuevo. Cuota ficticia sin usar, fecha ajustada al 27/10 sin aceptar
+condiciones ni crear intentos. Nueve firmas y prueba de iPhone siguen pendientes.
+Solo el equipo privado de staging amplía su acceso hasta el 03/11 a las 16:11 de
+Madrid; conserva 30 días posteriores, los nueve alumnos y ninguna relación de pago.
+
 ## 25/10/2026. Square e instrucciones del iPhone
 
 Hilo, notificaciones autenticadas y Gmail revisados, sin respuesta de Square.

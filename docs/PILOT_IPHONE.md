@@ -19,9 +19,13 @@ Solo staging. El pago usa tarjeta ficticia; no introducir una tarjeta real.
 
 El documento de este lote es el ya revisado por el propietario. No hay que redactar otro. Firmar no inicia el reconocimiento. Las fotos se probarán después de revisar las firmas; no se activa el servicio de producción.
 
+El laboratorio privado conserva acceso hasta el 03/11/2026 a las 16:11, hora de
+Madrid. La prórroga es solo de esta prueba de staging y mantiene los 30 días
+posteriores de conservación. No cambia los períodos comerciales de las academias.
+
 ## Pago Square ficticio, tarjeta y baja
 
-El enlace individual está en la entrega privada al propietario; no se publica su token en Git. Oferta comprobada el 25/10 en Chrome y WebKit móvil: 12 EUR al mes en Square Sandbox, inicio 25/10/2026 y renovación prevista 25/11/2026. Continúa sin pagar, sin intentos de checkout y sin condiciones aceptadas. Si se prueba otro día y aparece una fecha pasada, pedir que se revise solo esta prueba antes de continuar.
+El enlace individual está en la entrega privada al propietario; no se publica su token en Git. Oferta comprobada el 27/10 en Chrome y WebKit móvil: 12 EUR al mes en Square Sandbox, inicio 27/10/2026 y renovación prevista 27/11/2026. Continúa sin pagar, sin intentos de checkout y sin condiciones aceptadas. Si se prueba otro día y aparece una fecha pasada, pedir que se revise solo esta prueba antes de continuar.
 
 1. Abre el enlace privado del pagador en Safari. Comprueba la academia de prueba, el precio y la fecha.
 2. Marca las tres casillas de esta prueba. Pulsa Continuar al pago seguro. Usa la tarjeta ficticia 4800 0000 0000 0004, caducidad 12/30, CVV 111 y código postal 46920. Pulsa Confirmar cuota con esta tarjeta.

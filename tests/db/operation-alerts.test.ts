@@ -1,8 +1,27 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {database,identity,asUser} from './harness.ts';
+import {database,identity,asUser,createOrg} from './harness.ts';
 import {readFile} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
+
+test('conditional mail workers tolerate fresh work after idle while stale work and continuous billing remain monitored',async()=>{
+ const db=await database();try{
+  const health=async()=>(await db.query<{v:Array<{task:string;attention:boolean;reasons:string[]}>}>('select public.operation_health() v')).rows[0].v;
+  await db.exec("select public.record_operation('mail',0,0);update public.operation_runs set finished_at=now()-interval '1 day' where task='mail';insert into public.email_outbox(recipient,template,payload,dedupe_key) values('operator@example.org','saas_notice','{}','fresh-after-idle');");
+  assert.equal((await health()).find(r=>r.task==='mail')!.attention,false,'A fresh message after idle is not a stalled worker');
+  await db.exec('select private.sync_operation_alerts()');
+  assert.equal((await db.query<{n:number}>('select count(*)::int n from private.operation_notices')).rows[0].n,0,'No warning or recovery email is created for normal startup');
+  await db.exec("update public.email_outbox set created_at=now()-interval '16 minutes';");
+  assert.deepEqual((await health()).find(r=>r.task==='mail')!.reasons,['overdue_jobs']);
+  await db.exec("update public.email_outbox set created_at=now()-interval '21 minutes';");
+  assert.deepEqual((await health()).find(r=>r.task==='mail')!.reasons,['overdue_jobs','heartbeat_missing']);
+  await db.exec("update public.email_outbox set created_at=now();select public.record_operation('mail',0,1,'synthetic_failure');");
+  assert.ok((await health()).find(r=>r.task==='mail')!.reasons.includes('worker_error'),'An explicit failure is immediate even for fresh work');
+  const owner=await identity(db,'billing-heartbeat@example.test');await asUser(db,owner);await createOrg(db,'Billing heartbeat test');
+  await db.exec("reset role;update private.operation_monitor_config set enabled=true,environment='staging',origin='https://staging.gymindex.app',recipient='operator@example.org',allowed_recipients=array['operator@example.org'];");
+  assert.ok((await health()).find(r=>r.task==='billing')!.reasons.includes('heartbeat_missing'),'Continuous billing still needs a heartbeat without pending events');
+ }finally{await db.close();}
+});
 
 test('operational health excludes synthetic and held mail, detects failure and deduplicates recovery episodes',async()=>{
  const db=await database();try{
