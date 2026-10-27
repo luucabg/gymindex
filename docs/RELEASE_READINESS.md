@@ -1,5 +1,23 @@
 # Preparación del piloto de gymindex
 
+## 27/10/2026. Estado vigente tras publicar ff57543
+
+Actualiza los pendientes de publicación inferiores, que se conservan como historial.
+CI 40520816272 y puertas propias de producción y staging aprobadas para ff57543.
+Migración 95 compatible instalada con copias y datos existentes intactos.
+
+| Recorrido y alcance | Implementación | Prueba local | Sandbox externo | Publicado | Humano pendiente | Bloqueo, evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Recuperación fechada y rechazo de autenticación | Vinculación exacta del recurso existente; retirada tras rechazo definitivo | 116 unitarias, 115 DB, tipos, lint y build aprobados | Recuperación UTC/Madrid sin nuevas suscripciones; nuevo rechazo retirado automáticamente | ff57543 en ambos dominios, CI y puertas propias aprobadas | Safari físico | calendar-recovery y webkit-reject-fixed. El error del simulador STORE sigue registrado |
+| Alta y baja con matrícula | Misma mensualidad desde el alta y matrícula inicial | Reglas y permisos conservados | Tres altas, Madrid/Dublín: una suscripción, cuota y pago PAID/COMPLETED 105 EUR por contrato. Bajas conciliadas por el ejecutor alojado y cobertura hasta 27/11, sin renovar | Contratación alojada en staging; producción deportiva cerrada | Renovación futura y Safari físico | cancellations-final y cancellation-evidence. No altera el recurso antiguo con fecha discrepante |
+| Sustituir tarjeta rechazada | Generación nueva solo tras rechazo definitivo; tarjeta anterior y reintentos inciertos conservados | DB con roles y leases; 16 casos móviles simulados ES/EN/PT, seis de recuperación a 320 px | Migración 95 y permisos comprobados. Correo real recibido, SPF/DKIM/DMARC correctos; código oculto por el conector | ff57543 y migración 95 en ambos proyectos | Introducir código real y completar tarjeta; Safari físico | management-delivery y management-failure: espera agotada antes de verificar identidad. Cambio alojado completo pendiente |
+| Entorno y publicación móvil | Respuesta explícita del entorno del SDK; controles reales conservados | Tipos, build y pruebas del mismo commit aprobados | Respuesta environment=sandbox y SDK STORE renderizado sin tarjeta ni cobro | Doce controles públicos móviles Chrome/WebKit, ES/EN/PT, PWA, origen y acceso privado aprobados en ambos dominios | Dispositivo físico | published-sdk-context y published-main/stage-smoke. Producción real sigue cerrada |
+
+Salud alojada sin avisos de atención en las cuatro tareas de ambos proyectos.
+Staging conserva un trabajo pendiente normal y cero fallos. La respuesta de
+soporte es una vía adicional, no un requisito por sí sola. Siguen los requisitos
+de vendedor, alcance validado y autorización antes de abrir cobros reales.
+
 ## 27/10/2026. Contratación comprobada y recuperación de tarjeta
 
 | Recorrido y alcance | Implementación | Prueba local | Sandbox externo | Publicado | Humano pendiente | Bloqueo, evidencia y versión |

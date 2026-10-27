@@ -1,5 +1,20 @@
 # Auditoría UX/UI de gymindex
 
+## 27/10/2026. Publicación de la recuperación del pagador
+
+ff57543 publicado en ambos dominios y migración 95 instalada. CI y puertas
+de la misma versión aprobadas. Doce controles públicos móviles Chrome/WebKit,
+ES/EN/PT y PWA aprobados. Captura del acceso de producción a 390 px revisada,
+sin solapamientos ni desbordamiento. Revisadas también capturas del rechazo
+y recuperación simulados a 320 px, con mensaje y botón de reintento legibles.
+
+La respuesta alojada selecciona el SDK Sandbox correspondiente, sin enviar
+datos de tarjeta. El correo de identidad llegó al buzón autorizado con SPF,
+DKIM y DMARC correctos. El conector oculta el código de un solo uso y el ensayo
+alojado de cambio de tarjeta agotó la espera antes de verificar identidad.
+Se conserva como recorrido incompleto; los 16 casos anteriores simulan API y SDK.
+No se equipara WebKit emulado a un iPhone físico, que sigue pendiente.
+
 ## 27/10/2026. Recuperación de tarjeta rechazada
 
 Cobertura acotada a la página del pagador. El cambio de tarjeta rechazado

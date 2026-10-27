@@ -1,5 +1,19 @@
 # Roadmap vigente
 
+## 27/10/2026. Bloque Square publicado
+
+ff57543 publicado y comprobado en ambos dominios, CI 40520816272 y puertas
+propias aprobadas. Migración 95 aplicada. Tres altas ficticias y bajas conciliadas
+en Sandbox, Madrid/Dublín, sin duplicados ni pérdida del período pagado. Doce
+controles públicos móviles y PWA aprobados; SDK alojado confirma Sandbox.
+Correo de identidad recibido con SPF/DKIM/DMARC correctos. El conector oculta
+el código y el cambio de tarjeta alojado queda pendiente de completarlo.
+Sus regresiones DB y 16 casos móviles simulados están aprobados, junto con
+116 unitarias, 115 DB, tipos, lint y build. Safari físico, firmas y validación
+del alcance real pendientes. Se conserva el fallo estricto del simulador externo
+y el caso antiguo de fecha discrepante. No se activa ningún cobro deportivo real.
+Esta sección actualiza los pendientes de publicación históricos inferiores.
+
 ## 27/10/2026. Cambio de tarjeta y cierre del bloque Square
 
 dd1e90d publicado en ambos dominios con CI y puertas propias aprobadas. Dos

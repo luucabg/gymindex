@@ -1,5 +1,35 @@
 # Estado vigente de gymindex
 
+## 27/10/2026. Square publicado y comprobado sin esperar a soporte
+
+Estado vigente de este bloque: ff57543 publicado en gymindex.app y staging,
+CI 40520816272 aprobada y puertas propias de ambos despliegues aprobadas.
+Producción dpl_2rbxDhkhFFka6UDKDnJX5EXVNVgG; staging
+dpl_97LFqnd7awzra385Y3QVcQMzxy1A. Migración 95 instalada con copia y
+datos anteriores intactos. Los apartados inferiores conservan el diagnóstico.
+
+Tres altas nuevas de Sandbox, dos en Madrid y una en Dublín, confirman una
+suscripción, cuota y pago por contrato: factura PAID y pago COMPLETED de 105 EUR,
+con matrícula inicial de 30 y mensualidad de 75. Las tres bajas se tramitaron
+con el propietario ficticio y el ejecutor alojado: fecha Square y cobertura
+27/11/2026, sin renovación y sin quitar períodos pagados. La conciliación no
+depende del retorno del navegador. No se ha esperado una renovación mensual.
+
+Doce comprobaciones públicas móviles Chrome/WebKit, ES/EN/PT, PWA, acceso
+privado y origen ajeno aprobadas en ambos dominios. Respuesta alojada de
+square_prepare y SDK Sandbox comprobados sin enviar tarjeta. Correo de identidad
+recibido en el buzón autorizado con SPF, DKIM y DMARC correctos. La herramienta
+oculta el código: la prueba alojada de sustitución de tarjeta no superó ese paso.
+Se conserva su espera agotada; la recuperación de tarjeta tiene pruebas de DB y
+16 casos móviles con API y SDK simulados. Safari físico sigue pendiente.
+
+116 unitarias, 115 DB, tipos, lint y build aprobados. Tareas alojadas sin avisos
+de atención; se conserva el trabajo pendiente normal de staging. El TypeError
+del simulador externo STORE y la discrepancia del recurso antiguo de Madrid
+siguen documentados. Las nuevas bajas coinciden, pero no modifican ese recurso
+antiguo. Una respuesta de soporte es opcional; los controles de aceptación
+siguen exigiendo evidencia. Cobros deportivos reales cerrados.
+
 ## 27/10/2026. Reintento al cambiar tarjeta
 
 Las dos primeras correcciones están publicadas como dd1e90d en ambos dominios,
@@ -20,8 +50,9 @@ explícito que ya producía el servidor, para seleccionar el SDK correcto.
 Regresión DB y de interfaz rojas y verdes. Puerta general final aprobada:
 116 unitarias, 115 DB, tipos, lint y build. Dieciséis regresiones móviles
 Chrome/WebKit en ES/EN/PT, con simulación de SDK y API, aprobadas. El mensaje
-de rechazo conserva la tarjeta anterior e indica cómo reintentar. Publicación
-del segundo bloque y prueba externa de cambio de tarjeta pendientes.
+de rechazo conserva la tarjeta anterior e indica cómo reintentar. Código publicado
+como ff57543. Prueba externa completa de cambio de tarjeta pendiente del código
+de correo; entrega del mensaje acreditada, identidad no completada.
 
 ## 27/10/2026. Recuperación y rechazo de tarjeta en Square
 

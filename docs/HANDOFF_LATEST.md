@@ -1,5 +1,45 @@
 # Entrega y reanudación
 
+## 27/10/2026. Cierre de publicación del bloque Square
+
+Runtime vigente ff57543, CI 40520816272 aprobada. Producción
+dpl_2rbxDhkhFFka6UDKDnJX5EXVNVgG y staging
+dpl_97LFqnd7awzra385Y3QVcQMzxy1A READY, ambas puertas propias aprobadas.
+Migración 95 instalada y verificada previamente en ambos proyectos. No repetir
+pagos ni aplicación de migraciones. Las secciones inferiores conservan el historial.
+
+Evidencia adicional en .local/square-independent-20261027:
+
+- smoke-release main y stage: doce controles públicos móviles ES/EN/PT, Chrome
+  y WebKit, PWA, redirección privada y origen ajeno aprobados. Captura móvil de
+  producción revisada. Webhook sin firma: 503 cerrado en producción y 400 en staging.
+- verify-context: respuesta real environment=sandbox, intención STORE y SDK
+  correspondiente renderizado; cero envíos financieros. Se reutiliza el intento
+  ficticio de desafío cancelado, sin guardar tarjeta.
+- cancellations-final.log y cancellation-evidence: tres contratos ficticios nuevos,
+  una suscripción, cuota y pago por contrato, PAID/COMPLETED 10500. Primera fase
+  10500 una vez, después 7500. Cobertura y baja coinciden el 27/11 en Madrid y
+  Dublín, renews=false y cancellation_sync_pending=false. Bajas solicitadas por
+  la RPC normal del propietario ficticio y conciliadas por los ejecutores alojados.
+  El primer guion esperaba state=covered; el contrato de payer_offer devuelve
+  cancellation cuando existe aviso, conservando coverage_end. Expectativa
+  corregida tras contrastar SQL e interfaz, añadiendo contrato activo y can_pay=false.
+  Se conserva el fallo inicial. No demuestra una renovación mensual futura.
+- management-delivery: correo real recibido, remitente gymindex, SPF/DKIM/DMARC
+  correctos. El conector oculta el código de un solo uso. manage-real-mail agotó
+  cuatro minutos con solo open y code, sin verificar identidad ni cambiar tarjeta.
+  management-failure conserva ese bloqueo. La baja del tercer contrato se hizo
+  después con el propietario ficticio, por separado de ese recorrido incompleto.
+- Salud posterior: ninguna de las cuatro tareas requiere atención en ninguno de
+  los proyectos. Staging conserva un trabajo pendiente normal, sin fallos.
+
+Pruebas ya aprobadas sobre el mismo runtime: 116 unitarias, 115 DB, tipos, lint,
+build y 16 casos móviles con SDK y API simulados. Capturas del rechazo y recuperación
+a 320 px revisadas. Se conserva el fallo estricto del simulador STORE y la evidencia
+del recurso antiguo cuyo calendario difiere. Las correcciones propias no alteran
+sus fechas ni fuerzan éxito. Falta la entrada humana del código para completar
+el cambio de tarjeta alojado y Safari físico. Sigue cerrado el cobro deportivo real.
+
 ## 27/10/2026. Continuación del mismo rechazo en cambio de tarjeta
 
 dd1e90d está publicado: CI 40515242457, producción
@@ -47,7 +87,8 @@ móviles simuladas aprobadas en browser-95-verified.log, sobre .next-build-v3 y
 Supabase exclusivamente local. El primer ensayo usó por error el .next anterior;
 se corrigieron la ruta de compilación y cwd del servidor, sin cambiar expectativas.
 Detector Impeccable sin hallazgos en el componente cambiado. Publicación del
-segundo bloque y verificación externa del cambio de tarjeta pendientes.
+segundo bloque terminada como ff57543; verificación externa completa de tarjeta
+pendiente del código de correo, según el cierre superior.
 
 ## 27/10/2026. Square sin dependencia de respuesta de soporte
 

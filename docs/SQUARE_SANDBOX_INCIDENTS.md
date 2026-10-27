@@ -1,5 +1,32 @@
 # Incidencias de Square Sandbox, 24/10/2026
 
+## 27/10/2026. Resultado publicado del intento independiente
+
+ff57543 publicado en ambos dominios, CI 40520816272 y puertas de despliegue
+aprobadas. Migración 95 aplicada. Este resultado actualiza los pendientes de
+publicación de los apartados históricos inferiores.
+
+Tres contrataciones nuevas de Sandbox: dos Madrid y una Dublín, una suscripción,
+cuota y pago por contrato. Facturas PAID y pagos COMPLETED de 105 EUR. Matrícula
+de 30 EUR solo en la primera fase; después 75 EUR. Las tres bajas, solicitadas
+con el propietario ficticio, quedaron conciliadas por el ejecutor alojado.
+Square y Gymindex conservan cobertura y baja el 27/11/2026, sin renovación.
+La discrepancia del recurso antiguo no se reproduce en estas tres altas, pero
+el recurso antiguo se mantiene intacto y no se declara corregido.
+
+El rechazo de autenticación publicado ya retira automáticamente el intento.
+El antiguo caso SOURCE_USED quedó cerrado con evidencia de ausencia de tarjeta,
+suscripción y cuota, mediante la retirada normal y auditoría específica.
+La sustitución de tarjeta tiene pruebas de DB y 16 casos móviles simulados.
+El correo real de identidad llegó con autenticación de dominio correcta, pero
+el conector oculta el código. El ensayo alojado se detuvo antes de verificar
+identidad y sustituir tarjeta; se conserva ese fallo. Pendiente de entrada humana.
+
+Doce controles públicos móviles y PWA aprobados. Entorno Sandbox explícito de
+la respuesta alojada y SDK renderizado comprobados. El TypeError externo STORE
+permanece visible y la prueba estricta sigue roja. Soporte queda como vía adicional,
+sin requisito autónomo de respuesta. Tampoco se rebajan los controles de modo real.
+
 ## 27/10/2026. Continuación al cambiar tarjeta
 
 dd1e90d publicado y comprobado en ambos dominios, CI 40515242457. La nueva
@@ -14,8 +41,8 @@ con lease vigente y sin tarjeta guardada. Los errores inciertos no cambian la
 clave ni la fuente. Tarjeta original, cobertura y deuda se conservan. RLS,
 aislamiento de otra persona, leases antiguos y respuesta perdida comprobados.
 95 aplicada en ambos proyectos: 15 tablas sin cambios, copias y permisos
-verificados. No se activa modo real. Publicación del código de este segundo
-bloque y prueba externa pendientes.
+verificados. No se activa modo real. Código de este segundo bloque publicado
+como ff57543. Prueba externa completa de tarjeta pendiente del código de correo.
 
 Puerta final: 116 unitarias, 115 DB, tipos, lint y build aprobados. Dieciséis
 regresiones móviles simuladas ES/EN/PT aprobadas sobre la compilación correcta.
