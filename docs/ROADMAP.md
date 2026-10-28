@@ -1,5 +1,18 @@
 # Roadmap vigente
 
+## 28/10/2026. Fiabilidad del pagador y regresión funcional
+
+748e3e1 publicado y comprobado en producción; migración 96 verificada en ambos
+entornos. Dos bloqueos corregidos: operación de tarjeta ya completada y
+verificación caducada sin vía visible de recuperación. 60 casos privados y
+22 casos móviles simulados aprobados; puerta local de 116 unitarias y 115 DB
+con tipos, lint y build aprobada. d33e0ad actualiza cuatro pruebas antiguas.
+1d35127, con las herramientas compatibles, está en producción y staging, con
+CI 40689638213, ambas puertas y doce controles públicos aprobados. Continúan
+pendientes el iPhone físico, el cambio de tarjeta externo,
+las firmas y el piloto facial y la autorización del alcance de cobros reales.
+No ampliar funcionalidades para sustituir estas validaciones.
+
 ## 27/10/2026. Bloque Square publicado
 
 ff57543 publicado y comprobado en ambos dominios, CI 40520816272 y puertas

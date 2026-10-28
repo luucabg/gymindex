@@ -1,5 +1,59 @@
 # Aceptación del piloto
 
+## 28/10/2026. Verificación del pagador entre operaciones
+
+- `node --experimental-strip-types --test tests/db/square-ledger.test.ts`:
+  tras completar una tarjeta, preparar otra operación informa `completed=true`;
+  repetir el resultado anterior es seguro. Otro código válido crea una operación
+  independiente. Una verificación caducada y un enlace ajeno no tienen acceso.
+- `node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test
+  --config playwright.private.config.ts --payments-disabled billing-v3.spec.ts
+  --project private-mobile`: Auth y correo locales, caducidad entre verificación
+  y baja, nuevo código, un justificante y cobertura intacta. Seguir el enlace
+  «Revisar avisos» para comprobar deuda y baja, no la antigua posición del listado.
+- `tests/e2e/payer-verification.spec.ts`, `square-card.spec.ts` y
+  `payer-cancellation.spec.ts`: 22 casos en Chrome/WebKit con la configuración
+  privada del bloque; SDK y API simulados. No acreditar con ellos cobros externos.
+- `node scripts/local-v3.mjs verify --payments-disabled`: puerta completa antes
+  de publicar. Comprobar además la CI y las puertas del mismo commit alojado.
+
+Para reproducir la instalación, ejecutar `npm ci`, `npm ls eslint --all` y
+`npm audit`. El complemento React instalado admite ESLint 9.39.5; se conserva
+el conjunto de reglas. Su fin de mantenimiento queda registrado como riesgo
+en RELEASE_READINESS y no se considera resuelto por la ausencia de alertas del
+auditor de dependencias. Repetir la puerta completa tras cambiar el lockfile.
+
+La ampliación de administración se reproduce con `admin-clarity.spec.ts`,
+`operations-ux.spec.ts`, `remote-consent.spec.ts`, `tuition-settings.spec.ts`,
+`report-export.spec.ts` y `biometric-consent.spec.ts` en private-mobile,
+excluyendo `camera captures`, que requiere su configuración específica de
+cámara sintética. El caso de selección de Square requiere iniciar antes el
+servidor local con `node scripts/local-v3.mjs start` y las credenciales Sandbox
+locales existentes. Usa metadata de conexión ficticia, no hace pagos y no
+funciona si el servidor tiene Square desactivado. Los demás casos pueden
+ejecutarse con `--payments-disabled`. Nunca modificar permisos para crear los
+usuarios de prueba: usar el helper local `maintenance` como las otras fixtures.
+
+Aceptación manual pendiente en iPhone, solo con una cuota ficticia de staging:
+
+1. Abrir su enlace privado y pulsar «Gestionar mi cuota».
+2. Pulsar «Enviar código», abrir el último correo e introducir el código en
+   «Código del correo». Pulsar «Verificar».
+3. Pulsar «Actualizar tarjeta» y usar una tarjeta de pruebas de Square. Guardar
+   y comprobar que la suscripción de Sandbox muestra la nueva tarjeta.
+4. Volver a pulsar «Actualizar tarjeta». Debe pedir un código nuevo, sin mostrar
+   el éxito anterior como si hubiese realizado un segundo cambio.
+5. Tramitar la baja y comprobar el justificante, la fecha pagada y la ausencia
+   de una nueva renovación. Registrar fecha, navegador y resultado; no copiar
+   códigos de correo ni enlaces privados en el repositorio.
+
+Las tarjetas son ficticias de Square; no activar cobros reales.
+La prueba facial se realiza después de completar los permisos individuales.
+
+Ejecución alojada del bloque: 1d35127 y CI 40689638213 aprobados. Las puertas
+propias de Vercel y doce controles públicos de ambos dominios también aprobados.
+Los pasos manuales anteriores siguen pendientes; no se marcan como hechos.
+
 ## 25/10/2026. Reintentos y períodos de solo consulta
 
 Reproducir en Supabase local, con Docker y `.local/supabase.env`; nunca cargar

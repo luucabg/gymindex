@@ -1,5 +1,40 @@
 # Auditoría UX/UI de gymindex
 
+## 28/10/2026. Recuperación del pagador y comprobación transversal
+
+Defectos comprobados: la interfaz conservaba el estado verificado tras caducar
+el permiso y ocultaba el botón para enviar otro código. Una operación de tarjeta
+ya completada podía volver a abrirse sin producir una sustitución nueva. Se
+restablece la verificación visible y se diferencia un nuevo cambio de un reintento.
+Textos breves en ES, EN y PT; sin cambios de marca, precios o reglas financieras.
+
+22 casos móviles Chrome/WebKit con respuestas simuladas aprobados, incluidos
+caducidad, nuevo código, segunda tarjeta, rechazo y pérdida de conexión. Capturas
+ES a 320 px revisadas: alerta legible, botón disponible, sin desbordamiento y
+sin conservar un éxito anterior al empezar otra operación. Detector Impeccable
+del componente modificado sin hallazgos. No acredita el formulario externo real.
+
+60 casos privados distintos con Supabase Auth y datos ficticios aprobados.
+Cobertura: navegación y roles, registro y recuperación, historial personal,
+ficha, cinturones y ascensos, importación, horario, inventario, fotos, deuda y
+baja, documentos, firma, permisos, configuración de cobro y exportaciones.
+Inspeccionadas capturas de cinturones, horario, resumen y correo largo.
+La baja usa correo local y conserva la cobertura tras renovar la verificación.
+La prueba antigua de incidencias ahora sigue «Revisar avisos» desde Resumen.
+Tres repeticiones con build de producción, navegación Chrome/WebKit y
+cinturones, aprobadas sin reproducir los avisos de streams de desarrollo.
+No se declara revisada cada pantalla o combinación de estados. Safari físico
+y entrega de correo externo no se repiten en este bloque.
+
+Evidencias: `.local/reliability-20261028`, `.local/student-profile-ux`,
+`.local/timetable/screenshots` y `.local/overview`. 748e3e1 comprobado en producción
+con seis controles públicos móviles y PWA. d33e0ad actualiza pruebas antiguas;
+su publicación final sigue en curso. La cámara física queda fuera de esta batería.
+
+Versión 1d35127 publicada en ambos dominios. Doce controles públicos móviles
+Chrome/WebKit aprobados y capturas del acceso en ambos entornos revisadas, sin
+desbordamientos observados. La emulación no sustituye la prueba física.
+
 ## 27/10/2026. Publicación de la recuperación del pagador
 
 ff57543 publicado en ambos dominios y migración 95 instalada. CI y puertas

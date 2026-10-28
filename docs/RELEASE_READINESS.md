@@ -1,5 +1,65 @@
 # Preparación del piloto de gymindex
 
+## 28/10/2026. Revisión de fiabilidad y recuperación del pagador
+
+Versión 1d35127 publicada y comprobada en producción y staging, con CI
+40689638213 y ambas puertas propias aprobadas. Incluye la
+corrección funcional 748e3e1, las cuatro pruebas actualizadas de d33e0ad y el
+ajuste de compatibilidad de herramientas. Migración 96 instalada y verificada
+en ambos entornos, con copia previa y huellas de 15 tablas sin cambios.
+Esta sección actualiza los apartados anteriores solo en el alcance indicado;
+los demás bloqueos se conservan.
+
+| Recorrido y alcance | Implementación | Prueba local | Sandbox externo | Publicado | Humano pendiente | Bloqueo, evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Segunda sustitución de tarjeta | Una operación completada exige nueva verificación para otro cambio; conserva la confirmación de un reintento perdido | Regresión DB roja y verde; otra identidad, roles, rechazo, lease, segunda operación y caducidad | Sin nuevas llamadas financieras; no se repite la contratación anterior | Migración 96 y 1d35127 verificados en ambos entornos | Completar el cambio con correo y tarjeta Sandbox en iPhone | square-ledger, card-complete-red/green y payer-verification; 748e3e1 |
+| Verificación caducada | Vuelve a mostrar el envío de código y retira el formulario inválido; ninguna baja o tarjeta se da por cambiada | Baja con Supabase Auth, correo local, nuevo código y cobertura conservada; 22 casos Chrome/WebKit con API/SDK simulados, ES/EN/PT y 320 px | No acredita un cambio externo de tarjeta | 1d35127 verificado en ambos entornos | Safari físico y recorrido de tarjeta alojado | payer-auth-final y payer-browser; dos fallos de selectores de prueba conservados y corregidos sin quitar comprobaciones |
+| Academia, alumno y clases | Funciones existentes conservadas | 60 casos privados distintos: registro, recuperación, aislamiento, importación, historial, cinturones, horario, inventario, fotos, deuda, documentos y correos | Sin datos reales ni cobros externos; configuración Square probada con conexión ficticia local | 1d35127 verificado en ambos entornos | Prueba de recepción y clase en dispositivo real | private-mobile, payer-auth-final, operations-private/retry y collections-retry; capturas revisadas |
+| Archivos, colas y permisos | Sin cambio de reglas; función nueva solo ejecutable por servidor | 115 pruebas DB incluidas en la puerta completa; recuperación de archivos y asistencia sin duplicados en navegador | Salud alojada: cuatro tareas por entorno, cero pendientes y fallos | Migración y permisos comprobados en ambos proyectos | Firmas del piloto facial y posterior lote autorizado | health/main, health/stage y migration/main, migration/stage. No se vuelve a ensayar R2 o recuperación alojada completa en esta sesión |
+
+Puerta local aprobada: 116 unitarias, 115 DB, generación de tipos, tipos de rutas,
+TypeScript, ESLint y build. Tipos y lint repetidos tras ajustar las pruebas.
+Tres repeticiones dirigidas de navegación Chrome/WebKit y cinturones con build
+de producción aprobadas, sin los avisos de streams observados en desarrollo.
+`npm audit --omit=dev` informa cero vulnerabilidades conocidas; no acredita
+ausencia de vulnerabilidades no publicadas.
+La primera ejecución privada no arrancó por la posición de `--project`; se
+corrigió el comando. La prueba de baja detectó un selector ambiguo por el
+anunciador de Next y otro que apuntaba a la antigua ubicación de incidencias.
+Ahora comprueba Resumen, «Revisar avisos», deuda y baja en la página vigente.
+La ampliación a otros veinte casos tuvo cuatro fallos iniciales: fixture de
+miembros sin privilegios, etiquetas antiguas de tarifa/configuración y posición
+anterior de exportación. Se usa el aprovisionamiento local protegido existente,
+sin conceder permisos al servidor, y se recorren los controles actuales.
+También se acota el éxito del formulario frente al resumen del primer pago.
+La selección de Square exige servidor local con Sandbox habilitado; su intento
+con proveedores desactivados falló correctamente. Repetida con la configuración
+Sandbox local existente y metadata ficticia, aprobada sin crear pagos.
+
+Compatibilidad de herramientas: ESLint se fija en 9.39.5, versión admitida por
+eslint-plugin-react 7.37.5 y la configuración instalada de Next. `npm ci`
+termina; `npm ls eslint --all` no presenta dependencias inválidas y `npm audit`
+informa cero vulnerabilidades conocidas, también en desarrollo. No cambia
+ninguna dependencia de producción ni se desactiva ninguna regla. La repetición
+de la puerta completa está en `release-compatible-eslint.log`.
+Riesgo pendiente: ESLint 9 está fuera de mantenimiento desde el 06/08/2026,
+según [su política de soporte](https://eslint.org/version-support/). Su
+complemento React todavía declara compatibilidad solo hasta la versión 9.
+Actualizar ambos conjuntamente cuando exista una combinación admitida; no
+forzar dependencias ni presentar esta solución de compatibilidad como definitiva.
+
+No se afirma ausencia de errores futuros. Se mantienen el fallo estricto del
+simulador STORE, la discrepancia del recurso antiguo de Madrid y la validación
+humana pendiente. No se abren cobros deportivos reales ni biometría de producción.
+
+Publicación verificada: CI 40689638213; producción
+dpl_52taMacAHFwx777w1dyzwwsrvwHx y staging dpl_6UikWGbuVFL6BKKNkP2CwxVuiKrW.
+Ambos aliases sirven 1d35127 y cada despliegue aprobó su propia puerta.
+Doce comprobaciones públicas móviles Chrome/WebKit, ES/EN/PT, PWA, rechazo
+de origen ajeno y acceso privado aprobadas. Capturas de acceso móvil revisadas.
+Evidencias published-main-smoke.json y published-stage-smoke.json; no acreditan
+una sesión privada de producción ni un iPhone físico.
+
 ## 27/10/2026. Estado vigente tras publicar ff57543
 
 Actualiza los pendientes de publicación inferiores, que se conservan como historial.

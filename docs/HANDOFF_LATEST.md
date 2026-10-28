@@ -1,5 +1,85 @@
 # Entrega y reanudación
 
+## 28/10/2026. Revisión de fiabilidad publicada
+
+Versión final 1d35127 publicada en producción y staging con CI 40689638213
+y ambas puertas propias aprobadas. Incluye las correcciones
+funcionales 748e3e1, cuatro pruebas actualizadas en d33e0ad y las herramientas
+compatibles fijadas. Migración 96 aplicada
+primero en staging y después en producción, tras copias privadas. Huellas de
+15 tablas intactas y permisos anon/authenticated denegados. Solo service_role
+puede preparar la operación. No repetir la migración ni ningún pago.
+
+Cambios: `prepare_square_card` devuelve si la operación ya terminó; el servidor
+impide presentar otra tarjeta para esa operación. La repetición de una respuesta
+perdida sigue devolviendo el mismo éxito. Los errores de verificación vuelven
+a abrir el envío de código tanto en cambio de tarjeta como en baja. No se
+eliminan fuentes con resultado incierto ni se modifican coberturas o deuda.
+
+Verificaciones y evidencia en `.local/reliability-20261028`:
+
+- `node scripts/local-v3.mjs verify --payments-disabled`: release.log, 116
+  unitarias, 115 DB, tipos, lint y build aprobados. Repetido después de `npm ci`
+  y el ajuste de herramientas: release-compatible-eslint.log también aprobado.
+- `node --experimental-strip-types --test tests/db/square-ledger.test.ts`:
+  card-complete-red.log reproduce la ausencia del estado completo;
+  card-complete-green.log verifica el arreglo y una segunda tarjeta independiente.
+- `node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test
+  --config playwright.private.config.ts --payments-disabled isolation.spec.ts
+  recovery.spec.ts registration.spec.ts student-profile-ux.spec.ts
+  student-import.spec.ts student-progress.spec.ts student-account.spec.ts
+  student-archive.spec.ts timetable.spec.ts inventory.spec.ts
+  pilot-readiness.spec.ts file-recovery.spec.ts face-review.spec.ts
+  navigation.spec.ts overview.spec.ts email-layout.spec.ts --project private-mobile`:
+  private-mobile.log, 38 aprobados. Debe ir `--project` al final para no consumir
+  los nombres de archivos como proyectos.
+- Mismo ejecutor con `billing-v3.spec.ts --project private-mobile`:
+  payer-auth-final.log, dos aprobados. Fallos previos conservados en payer-auth.log
+  y payer-auth-green.log. Se precisó el ámbito del selector de alerta y se siguió
+  el enlace actual a incidencias; no se retiró la comprobación de deuda o baja.
+- Configuración privada `playwright.config.mjs`: payer-browser.log, 22 casos
+  Chrome/WebKit aprobados contra build local, SDK y API simulados, ES/EN/PT.
+- migration/main y migration/stage: copias, huellas y permisos; health/main y
+  health/stage: cuatro tareas sanas, pendientes y fallos cero.
+- operations-private.log: dieciséis aprobados y cuatro fallos de pruebas
+  antiguas. operations-retry.log y collections-retry.log cierran los cuatro
+  tras actualizar rutas/etiquetas y usar el aprovisionamiento local protegido.
+  Total de recorridos privados distintos aprobados: sesenta. La configuración
+  de cobro Square necesita el servidor `node scripts/local-v3.mjs start`, que
+  carga únicamente su configuración Sandbox local. Los demás recorridos usaron
+  `--payments-disabled`. Solo se guarda una preferencia contra metadata ficticia;
+  no se contratan cuotas ni se envían tarjetas. Servidores locales detenidos.
+
+Revisadas capturas de pagador a 320 px, cinturones, horario, resumen y correo
+con nombre largo. Detector Impeccable del componente modificado sin hallazgos.
+El servidor de desarrollo registró cierres de streams al navegar; los recorridos
+terminaron correctamente. No se presenta ese registro como una consola limpia.
+Tres repeticiones con build de producción aprobaron navegación Chrome/WebKit
+y cinturones sin reproducir los avisos. Evidencias production-private.log y
+production-server.log. dependency-audit.json: cero vulnerabilidades conocidas
+en dependencias de producción; no es una garantía de seguridad futura.
+
+La advertencia de dependencias de Vercel corresponde al complemento React,
+que no admite ESLint 10. Se fija ESLint 9.39.5 sin cambiar reglas ni paquetes
+de producción. `npm ci`, el árbol de dependencias y `npm audit` terminan sin
+errores ni vulnerabilidades conocidas. ESLint 9 está fuera de mantenimiento;
+seguir la limitación documentada en RELEASE_READINESS. No se ha demostrado
+que la advertencia anterior causase la demora del despliegue.
+
+Pendientes humanos: el iPhone físico y el cambio de tarjeta con código de
+correo real siguen pendientes. Las firmas del piloto facial y el alcance de
+vendedor real siguen siendo requisitos antes de habilitar esas funciones.
+
+Publicación verificada: CI 40689638213; producción
+dpl_52taMacAHFwx777w1dyzwwsrvwHx y staging dpl_6UikWGbuVFL6BKKNkP2CwxVuiKrW.
+Ambos aliases sirven 1d35127 y cada despliegue aprobó su propia puerta.
+Doce comprobaciones públicas móviles Chrome/WebKit, ES/EN/PT, PWA, rechazo
+de origen ajeno y acceso privado aprobadas. Capturas de acceso móvil revisadas.
+Evidencias published-main-smoke.json y published-stage-smoke.json; no acreditan
+una sesión privada de producción ni un iPhone físico.
+La migración 96 ya está aplicada; no volver a ejecutarla. No se realizaron
+cargos ni procesamiento facial externo en esta revisión.
+
 ## 27/10/2026. Cierre de publicación del bloque Square
 
 Runtime vigente ff57543, CI 40520816272 aprobada. Producción

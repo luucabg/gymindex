@@ -1,5 +1,32 @@
 # Estado vigente de gymindex
 
+## 28/10/2026. Revisión amplia de fiabilidad
+
+748e3e1 corrige dos defectos confirmados: una segunda petición de cambio de
+tarjeta podía reutilizar una operación ya terminada; una verificación caducada
+dejaba al pagador sin acceso visible a pedir otro código. Se conserva la
+respuesta de éxito para reintentos de la misma operación y se exige una nueva
+verificación para cambiar otra tarjeta. La baja recupera el código caducado
+sin alterar deuda ni períodos pagados. Se mantiene el aislamiento de enlaces.
+
+60 casos privados distintos aprobados con Supabase local y datos ficticios,
+incluidos alumnos, historial, cinturones, importación, clases, inventario,
+archivos, acceso y correo. Otros 22 casos móviles de pagador aprobados en
+Chrome/WebKit, con SDK y API simulados. 116 unitarias, 115 DB, tipos, lint y
+build aprobados. No equivalen a pruebas físicas de iPhone ni a pagos externos.
+
+Migración 96 instalada en ambos entornos con copia, permisos comprobados y
+15 tablas sin cambios. Versión final 1d35127 y CI 40689638213 aprobadas en
+producción y staging, con doce controles públicos móviles y PWA. d33e0ad
+corrige cuatro pruebas antiguas sin cambiar la aplicación.
+La puerta completa se repitió después de fijar las herramientas compatibles;
+ESLint 9 queda como limitación de mantenimiento en RELEASE_READINESS.
+Tres repeticiones con build de producción aprobadas y cero vulnerabilidades
+conocidas en `npm audit --omit=dev`.
+Salud alojada: correo, cobros, archivos y reconocimiento sin avisos, pendientes
+ni fallos. Detalle y límites en RELEASE_READINESS; evidencias privadas en
+.local/reliability-20261028. No repetir altas financieras ni el lote facial.
+
 ## 27/10/2026. Square publicado y comprobado sin esperar a soporte
 
 Estado vigente de este bloque: ff57543 publicado en gymindex.app y staging,
