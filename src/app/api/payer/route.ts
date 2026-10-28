@@ -73,13 +73,14 @@ export async function POST(request:NextRequest){
   }
   if(action==='cancel'){
    if(!['end_of_period','immediate','withdrawal','pause'].includes(String(data.kind))||typeof data.reason!=='string'||data.reason.length>500)throw new Error('invalid_request');
-   const result=await db.rpc('payer_cancellation',{p_hash:hash,p_challenge:challenge,p_id:challenge,p_kind:String(data.kind),p_reason:data.reason});if(result.error)throw new Error('cancellation_unavailable');return reply({notice:result.data});
+   const result=await db.rpc('payer_cancellation',{p_hash:hash,p_challenge:challenge,p_id:challenge,p_kind:String(data.kind),p_reason:data.reason});if(result.error)throw new Error(result.error.message==='payer_verification_required'?'verification_required':'cancellation_unavailable');return reply({notice:result.data});
   }
   if(action==='card')return reply({url:await payerCardPortal(db,hash,challenge,`${appOrigin()}/${locale}/pay`)});
   throw new Error('invalid_request');
  }catch(error){
-  const allowed=['invalid_payer_link','invalid_code','code_unavailable','verification_required','confirmation_pending','checkout_expired','contract_start_expired','card_declined'];
-  const code=error instanceof Error&&allowed.includes(error.message)?error.message:'operation_unavailable';
+  const allowed=['invalid_payer_link','invalid_code','code_unavailable','verification_required','confirmation_pending','checkout_expired','contract_start_expired','card_declined','card_change_complete'];
+  const message=error instanceof Error?error.message:'';
+  const code=message==='payer_verification_required'?'verification_required':allowed.includes(message)?message:'operation_unavailable';
   return NextResponse.json({error:code},{status:400,headers});
  }
 }

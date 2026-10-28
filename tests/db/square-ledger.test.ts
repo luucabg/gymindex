@@ -84,7 +84,23 @@ test('Square contracts isolate siblings and merchants; leases, idempotency, arre
   const replayCard=await claimCard('v1.must-not-replace');assert.equal(replayCard.card_operation,retryCard.card_operation);assert.equal(replayCard.source,'v1.replacement');assert.equal(replayCard.card,'ccof:replacement');
   await db.query("select public.finish_square_card($1,$2,'ccof:replacement',true)",[cardChallenge,replayCard.lease]);
   assert.equal((await db.query<{card_id:string}>('select card_id from public.square_contracts where contract_id=$1',[a.id])).rows[0].card_id,'ccof:replacement');
+  // A completed operation can acknowledge a lost response, but must not offer
+  // a new card form that would silently reuse the previous success.
+  const completedCard=(await db.query<{data:{completed?:boolean}}>('select public.prepare_square_card($1,$2) data',[a.hash,cardChallenge])).rows[0].data;
+  assert.equal(completedCard.completed,true);
+  assert.deepEqual(await claimCard('v1.response-retry'),{completed:true});
   await assert.rejects(db.query('select public.prepare_square_card($1,$2)',[b.hash,cardChallenge]),/verification_required/);
+  await db.exec('reset role');await db.query("update public.payer_identity_codes set created_at=now()-interval '2 minutes' where id=$1",[cardChallenge]);await db.exec('set role service_role');
+  const nextChallenge=randomUUID();await db.query("select public.request_payer_code($1,$2,'654321','es')",[a.hash,nextChallenge]);
+  assert.equal((await db.query<{ok:boolean}>("select public.verify_payer_code($1,$2,'654321') ok",[a.hash,nextChallenge])).rows[0].ok,true);
+  assert.equal((await db.query<{data:{completed:boolean}}>('select public.prepare_square_card($1,$2) data',[a.hash,nextChallenge])).rows[0].data.completed,false);
+  const nextCard=(await db.query<{data:CardClaim}>("select public.claim_square_card($1,$2,'v1.another-card') data",[a.hash,nextChallenge])).rows[0].data;
+  assert.notEqual(nextCard.operation,cardChallenge);assert.equal(nextCard.source,'v1.another-card');
+  await db.query("select public.finish_square_card($1,$2,'ccof:another-card',true)",[nextChallenge,nextCard.lease]);
+  assert.equal((await db.query<{card_id:string}>('select card_id from public.square_contracts where contract_id=$1',[a.id])).rows[0].card_id,'ccof:another-card');
+  await db.exec('reset role');await db.query("update public.payer_identity_codes set verified_until=now()-interval '1 second' where id=$1",[nextChallenge]);await db.exec('set role service_role');
+  await assert.rejects(db.query('select public.prepare_square_card($1,$2)',[a.hash,nextChallenge]),/payer_verification_required/);
+  await assert.rejects(db.query("select public.claim_square_card($1,$2,'v1.expired')",[a.hash,nextChallenge]),/payer_verification_required/);
   await db.exec('reset role;set role anon');await assert.rejects(db.query('select public.reject_square_card($1,$2)',[cardChallenge,replayCard.lease]),/permission denied/);
   await asUser(db,owner);await assert.rejects(db.query('select public.reject_square_card($1,$2)',[cardChallenge,replayCard.lease]),/permission denied/);await db.exec('reset role;set role service_role');
   const job=(await db.query<{id:string;attempts:number}>('select * from public.claim_provider_event_for(\'square\')')).rows[0];assert.ok(job);

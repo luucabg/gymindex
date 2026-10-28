@@ -7,12 +7,15 @@ import {openSquareSecret,sealSquareSecret,squareSecretContext} from './square-se
 export async function prepareSquareCard(db:SupabaseClient<Database>,hash:string,challenge:string){
  const config=squareConfig(),result=await db.rpc('prepare_square_card',{p_hash:hash,p_challenge:challenge});
  if(result.error)throw new Error('verification_required');
- return{...(result.data as {operation:string;location:string}),environment:config.environment,applicationId:config.applicationId};
+ const operation=result.data as {operation:string;location:string;completed?:boolean};
+ if(operation.completed)throw new Error('card_change_complete');
+ return{...operation,environment:config.environment,applicationId:config.applicationId};
 }
 export async function updateSquareCard(db:SupabaseClient<Database>,hash:string,challenge:string,source:string){
  const config=squareConfig();if(!/^cnon:[A-Za-z0-9._:-]{1,2040}$/.test(source))throw new Error('invalid_square_token');
  const secretContext=squareSecretContext(challenge,'card',config.environment,config.applicationId);
  const claim=await db.rpc('claim_square_card',{p_hash:hash,p_challenge:challenge,p_source:sealSquareSecret(source,secretContext,config.key)});
+ if(claim.error?.message==='payer_verification_required')throw new Error('verification_required');
  if(claim.error||!claim.data)throw new Error('confirmation_pending');
  const r=claim.data as {completed?:boolean;operation:string;card_operation?:string;lease:string;source:string;card?:string;entity:string;location:string;customer:string;subscription:string};
  if(r.completed)return{updated:true};

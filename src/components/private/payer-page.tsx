@@ -13,6 +13,10 @@ export function PayerPage({locale}:{locale:Locale}){
  async function call(action:string,data:Record<string,unknown>={}){
   const version=linkVersion.current;setBusy(true);setError('');try{
    const response=await fetch('/api/payer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,locale,reference:reference.current,terms:offer?.terms_version,...data})});const result=await response.json();if(version!==linkVersion.current)return null;
+   if(!response.ok&&['verification_required','card_change_complete'].includes(result.error)){
+    setVerified(false);setCodeSent(false);setCodeQueued(false);setReplacement(undefined);
+    throw new Error(result.error==='card_change_complete'?t('Para cambiar otra tarjeta, solicita un nuevo código.','To change another card, request a new code.','Para alterar outro cartão, peça um novo código.'):t('La verificación ha caducado. Solicita un nuevo código para continuar.','Verification expired. Request a new code to continue.','A verificação expirou. Peça um novo código para continuar.'));
+   }
    if(!response.ok&&result.error==='card_declined'&&action==='square_card_update'){
     setReplacement(undefined);
     throw new Error(t('La tarjeta ha sido rechazada. Conservamos la anterior. Pulsa «Actualizar tarjeta» para intentarlo de nuevo.','The card was declined. Your previous card is unchanged. Select “Update card” to try again.','O cartão foi recusado. O anterior mantém-se. Selecione «Atualizar cartão» para tentar novamente.'));
@@ -24,7 +28,7 @@ export function PayerPage({locale}:{locale:Locale}){
  }
  useEffect(()=>{
   const open=()=>{const token=window.location.hash.slice(1);if(!token)return;
-   linkVersion.current++;setOffer(undefined);setSquare(undefined);setReplacement(undefined);setVerified(false);setCodeSent(false);setCancelled(false);
+   linkVersion.current++;setOffer(undefined);setSquare(undefined);setReplacement(undefined);setVerified(false);setCodeSent(false);setCodeQueued(false);setCancelled(false);
    history.replaceState(null,'',window.location.pathname);void call('open',{token,tabScoped:true});
   };
   if(!started.current){started.current=true;try{reference.current=sessionStorage.getItem('gymindex_payer_reference')||undefined;}catch{}queueMicrotask(()=>{if(window.location.hash)open();else void call('offer');});}

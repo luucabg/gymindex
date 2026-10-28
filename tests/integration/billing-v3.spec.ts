@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 import {mkdirSync,writeFileSync,readFileSync,readdirSync} from 'node:fs';
-import {academy,login,identity,invitation} from './fixtures';
+import {academy,login,identity,invitation,maintenance} from './fixtures';
 import {drainMail} from '../../src/lib/mail/worker';
 
 test('V3 local Auth, debt by period, payer QR, verified cancellation and retained coverage',async({page,browser},info)=>{
@@ -34,11 +34,21 @@ test('V3 local Auth, debt by period, payer QR, verified cancellation and retaine
  const messages=readdirSync('.local-data/mail').map(file=>JSON.parse(readFileSync(`.local-data/mail/${file}`,'utf8')));const code=messages.find(m=>m.to===`payer-${s}@example.test`&&m.subject==='Tu código de verificación')?.text.match(/Código: (\d{6})/)?.[1];expect(code).toBeTruthy();
  await payer.getByLabel('Código del correo').fill('xxxxxx');expect(await payer.getByLabel('Código del correo').evaluate((input:HTMLInputElement)=>input.validity.valid)).toBe(false);
   await payer.getByLabel('Código del correo').fill(code);await payer.getByRole('button',{name:'Verificar',exact:true}).click();await expect(payer.getByRole('combobox',{name:'Solicitud',exact:true})).toBeVisible();
+ // Expiry between verification and submission must reopen verification, never
+ // pretend a cancellation succeeded or strand the user behind a generic error.
+ maintenance(`update public.payer_identity_codes set verified_until=now()-interval '1 second',created_at=now()-interval '2 minutes' where link_id in(select id from public.payer_links where contract_id='${contract}');`);
+ await payer.getByRole('button',{name:'Confirmar comunicación',exact:true}).click();await expect(payer.getByRole('main').getByRole('alert')).toContainText('La verificación ha caducado.');
+ await expect(payer.getByRole('combobox',{name:'Solicitud',exact:true})).toHaveCount(0);expect((await actor.db.from('student_contracts').select('renews').eq('id',contract).single()).data?.renews).toBe(true);
+ const previousMail=new Set(readdirSync('.local-data/mail'));
+ await payer.getByRole('button',{name:'Enviar código',exact:true}).click();await expect(payer.getByLabel('Código del correo')).toBeVisible();
+ expect((await drainMail(actor.admin,{provider:'local',directory:'.local-data/mail'},'http://127.0.0.1:3001',actor.org.id,10)).failed).toBe(0);
+ const fresh=readdirSync('.local-data/mail').filter(file=>!previousMail.has(file)).map(file=>JSON.parse(readFileSync(`.local-data/mail/${file}`,'utf8'))).find(m=>m.to===`payer-${s}@example.test`&&m.subject==='Tu código de verificación')?.text.match(/Código: (\d{6})/)?.[1];expect(fresh).toBeTruthy();
+ await payer.getByLabel('Código del correo').fill(fresh);await payer.getByRole('button',{name:'Verificar',exact:true}).click();
  await payer.getByRole('button',{name:'Confirmar comunicación',exact:true}).click();await expect(payer.getByRole('status')).toContainText('Baja recibida');
  expect((await drainMail(actor.admin,{provider:'local',directory:'.local-data/mail'},'http://127.0.0.1:3001',actor.org.id,10)).failed).toBe(0);
  await expect.poll(()=>readdirSync('.local-data/mail').map(file=>JSON.parse(readFileSync(`.local-data/mail/${file}`,'utf8'))).filter(m=>m.to===`payer-${s}@example.test`&&m.subject==='Hemos recibido tu baja').length).toBe(1);
  await page.reload();await expect(page.locator('#billing')).toContainText('Baja programada');await expect(page.locator('#billing')).toContainText('120,00');
- await page.goto(actor.base);await expect(page.locator('.billing-attention')).toContainText('Cuotas vencidas');await expect(page.locator('.billing-attention')).toContainText('Baja comunicada');
+ await page.goto(actor.base);await expect(page.getByRole('region',{name:'2 avisos pendientes',exact:true})).toBeVisible();await page.getByRole('link',{name:'Revisar avisos',exact:true}).click();await expect(page.locator('.billing-attention')).toContainText('Cuotas vencidas');await expect(page.locator('.billing-attention')).toContainText('Baja comunicada');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.screenshot({path:`.local/qa/v3-attention-${info.project.name}.png`,fullPage:true});
  await payer.screenshot({path:`.local/qa/v3-payer-${info.project.name}.png`,fullPage:true});await context.close();
