@@ -14,11 +14,12 @@ test('Reports and owner exports download real scoped data and recover from an in
  expect((await owner.db.rpc('record_payment',{p_due:due,p_id:randomUUID(),p_amount:1000,p_method:'cash',p_paid_at:new Date().toISOString(),p_reference:'Registro ficticio de exportación'})).error).toBeNull();
  let exportsRequested=0;page.on('request',request=>{if(new URL(request.url()).pathname==='/api/reports')exportsRequested++;});
  await login(page,owner,`${owner.base}/payments`);
+ await page.getByRole('link',{name:'Pagos recibidos',exact:true}).click();
  const paymentExport=page.getByRole('link',{name:'Exportar CSV',exact:true});await expect(paymentExport).toBeVisible();
  await page.waitForLoadState('networkidle',{timeout:5000});expect(exportsRequested).toBe(0);
  const [paymentCsv]=await Promise.all([page.waitForEvent('download'),paymentExport.click()]);
  expect(await readFile((await paymentCsv.path())!,'utf8')).toContain('"1000","EUR","cash","Registro ficticio de exportación"');expect(exportsRequested).toBe(1);
- await expect(page.locator('main h1')).toHaveText('Cobros');
+ await expect(page.locator('main h1')).toHaveText('Cuotas y cobros');
  await page.goto(`${owner.base}/reports?from=${today}&to=${today}`);
  await expect(page.locator('.app-stats').first()).toContainText('10,00');
  const [report]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'Exportar pagos de cuotas (CSV)',exact:true}).click()]);

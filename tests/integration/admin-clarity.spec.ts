@@ -79,8 +79,8 @@ test('settings are discoverable, preserve drafts and reveal existing direct link
 
 test('coach shortcuts keep financial and owner controls private',async({page})=>{
  const actor=await academy(),coach=await identity('clarity-coach');
- expect((await actor.admin.from('organization_memberships').insert({organization_id:actor.org.id,user_id:coach.id,role:'instructor'})).error).toBeNull();
- expect((await actor.admin.from('staff_location_scopes').insert({organization_id:actor.org.id,user_id:coach.id,location_id:actor.location})).error).toBeNull();
+ // Only the isolated local fixture can provision memberships directly.
+ maintenance(`insert into public.organization_memberships(organization_id,user_id,role) values('${actor.org.id}','${coach.id}','instructor'); insert into public.staff_location_scopes values('${actor.org.id}','${coach.id}','${actor.location}');`);
  await login(page,coach,actor.base);
  await expect(page.getByRole('link',{name:'Foto de clase',exact:true})).toBeVisible();
  await expect(page.getByRole('link',{name:'Pasar lista',exact:true})).toBeVisible();

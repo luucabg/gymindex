@@ -22,7 +22,7 @@ test('collection settings persist per recipient and the student form uses only a
  await login(page,a);
  await expect(page).toHaveURL(new URL(a.base,'http://127.0.0.1:3001').href);
  await page.goto(`${a.base}/payments`);
- await page.getByRole('link',{name:'Configurar cobros',exact:true}).click();
+ await page.getByRole('link',{name:'Opciones de cobro',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Configurar cobros',exact:true})).toBeInViewport();
  await page.getByRole('combobox',{name:'Titular de los cobros',exact:true}).selectOption(entity);
  await page.getByRole('button',{name:'Ver opciones',exact:true}).click();
