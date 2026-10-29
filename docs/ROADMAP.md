@@ -1,5 +1,13 @@
 # Roadmap vigente
 
+## 29/10/2026. Bloque de firma y acceso personal
+
+Corrección local verificada y migración 97 aplicada en ambos proyectos. Guardado
+de firma larga, lectura, retirada, correo de tutor y acceso de alumno comprobados
+con datos ficticios. Publicación de interfaz en curso; alcance definitivo en
+RELEASE_READINESS. El siguiente control humano es firmar en iPhone en el equipo
+privado, antes del lote facial. Se mantienen cerrados los cobros deportivos reales.
+
 ## 29/10/2026. Revisión facial antes del piloto
 
 Implementada y verificada en local la recuperación de fotos, revisión por cara

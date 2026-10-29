@@ -1,5 +1,29 @@
 # Entrega y reanudación
 
+## 29/10/2026. Reparación de firma, correo y portal
+
+Raíz reproducida: PNG del navegador de 52.158 caracteres excedía los 22.000
+admitidos. No faltaba el trazo. Normalización sin pérdida y límites coherentes
+en servidor, ruta pública y DB. Migración 97 ya aplicada en ambos proyectos con
+copia de DDL, huellas de evidencia y ACL verificadas. No volver a aplicarla.
+La firma remota sigue requiriendo documento autorizado para esa modalidad y
+comprobación posterior del responsable, también para tutores. No modificar el
+documento del equipo privado sin su revisión. Ninguna firma auténtica simulada.
+
+Evidencia ignorada: .local/consent-usability-20261029. Comandos:
+- node scripts/local-v3.mjs verify --payments-disabled: 117 unitarias, 116 DB,
+  tipos, lint y build aprobados.
+- playwright.consent.config.ts con consent-usability, biometric-consent y
+  student-photos: 23 aprobados, una cámara WebKit omitida.
+- remote-consent.spec.ts en las tres configuraciones: seis aprobados, recepción
+  en buzón local y firma sin cuenta administrativa.
+- Playwright CLI: capturas cli-fields, cli-signature, cli-email y retirada.
+- Repetición con build: seis casos aprobados en Chrome y WebKit, incluyendo
+  firma larga, acceso personal y recepción del documento por correo local.
+Publicación y comprobación alojada se registran al concluir este bloque.
+Docker recuperado del mismo socket obsoleto después del apagado, conservando
+las carpetas de sockets con sufijo preserved-20261029-afternoon. No resetear datos.
+
 ## 29/10/2026. Revisión facial y pruebas móviles
 
 Versión c9661de publicada y comprobada en producción y staging, CI 40794987410

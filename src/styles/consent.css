@@ -26,8 +26,9 @@ body:has(.consent-reader[open]){overflow:hidden}
 .consent-document-text{margin:24px 0;padding:24px;background:#f7f8fa;border:1px solid var(--line);border-radius:8px;line-height:1.65}
 .consent-document-text dl,.consent-document dl{display:grid;gap:5px;margin:0 0 20px}.consent-document-text dt,.consent-document dt{font-weight:650;margin-top:12px}.consent-document-text dd,.consent-document dd{margin:0;overflow-wrap:anywhere}
 .consent-terms{white-space:pre-wrap;overflow-wrap:anywhere}.consent-document-text p{max-width:none}
-.app-form .consent-check{display:flex;flex-direction:row;align-items:flex-start;gap:12px;font-size:14px;font-weight:450;line-height:1.6;padding:16px 0}
-.app-form .consent-check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--blue)}
+.app-form .consent-check{display:flex;flex-direction:row;align-items:flex-start;gap:12px;font-size:14px;font-weight:450;line-height:1.6;padding:12px 0;min-width:0;cursor:pointer;overflow-wrap:anywhere}
+.app-form .consent-check>span{min-width:0;flex:1}
+.app-form .consent-check input{width:22px;height:22px;min-height:22px;flex:0 0 22px;margin:2px 0 0;accent-color:var(--blue)}
 .signature-field{margin:20px 0}.signature-field>span{font-weight:650}.signature-field canvas{display:block;background:white;border:1px solid #8f99a6;border-radius:8px;width:100%;max-width:600px;height:auto;touch-action:none;cursor:crosshair;margin:10px 0}.signature-field .button{min-height:44px}
 .consent-history{list-style:none;padding:0;margin:20px 0}.consent-history li{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding:16px 0}.consent-history a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}.consent-history span{color:var(--muted);font-size:13px}
 .consent-document{max-width:850px;margin:auto}.consent-document h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:28px 0}.consent-signature{max-width:100%;height:auto;border-bottom:1px solid var(--line)}.consent-fingerprint{display:block;overflow-wrap:anywhere;margin-top:8px}
@@ -55,3 +56,9 @@ body:has(.consent-reader[open]){overflow:hidden}
 .face-portrait{display:grid;place-items:center;width:96px;height:96px;flex:none;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .face-portrait canvas{display:block;width:100%;height:100%}
 .face-choice>.field-hint{font-size:14px;line-height:1.6}
+.consent-flow,.consent-signing-step,.identity-field,.remote-consent{min-width:0}
+.consent-flow .button,.remote-consent .button,.consent-withdrawal .button{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
+.consent-withdrawal>summary{min-height:44px;align-content:center;color:var(--ink)}
+.remote-consent>.app-notice p{margin-bottom:16px}
+.signature-status{display:block;margin-block:10px;color:#286444;font-size:14px}
+@media(max-width:720px){.consent-signing-step .app-form>.form-message{overflow-wrap:anywhere}.consent-signing-step .button,.remote-consent .app-form .button,.consent-withdrawal .button{align-self:stretch;width:100%;min-width:0}.identity-field>div:first-child{gap:8px}.remote-consent-page .button{max-width:100%;white-space:normal}}

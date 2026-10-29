@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
-import {normalizeConsentSignature} from '../src/modules/recognition/signature.ts';
+import {MAX_SIGNATURE_LENGTH,normalizeConsentSignature} from '../src/modules/recognition/signature.ts';
 import {biometricInvitationTemplate} from '../src/lib/mail/template.ts';
 import {remoteConsentPdfInput,type RemoteConsentDocument} from '../src/modules/recognition/remote-consent-document.ts';
 import {consentPdf} from '../src/modules/recognition/consent-pdf.ts';
@@ -13,6 +13,21 @@ test('both signature entry points accept pixels only and reject blank, malformed
  assert.match(normal,/^data:image\/png;base64,/);const meta=await sharp(Buffer.from(normal.slice(22),'base64')).metadata();assert.equal(meta.width,600);assert.equal(meta.height,260);
  for(const invalid of ['','data:image/svg+xml;base64,AAAA','data:image/png;base64,'+'A'.repeat(23000)])await assert.rejects(normalizeConsentSignature(invalid),/invalid_signature/);
  const blank=await sharp({create:{width:600,height:260,channels:4,background:'white'}}).png().toBuffer();await assert.rejects(normalizeConsentSignature('data:image/png;base64,'+blank.toString('base64')),/invalid_signature/);
+});
+
+test('browser-sized handwriting is losslessly compressed before storage with bounded input and dimensions',async()=>{
+ const source=await sharp(Buffer.from('<svg width="600" height="260"><path d="M30 100L80 80L180 120L240 60L350 130L510 40" fill="none" stroke="#202a33" stroke-width="3"/></svg>')).png({compressionLevel:0}).toBuffer();
+ const encoded='data:image/png;base64,'+source.toString('base64');
+ // A real encoder with modest compression, not an artificially truncated image.
+ const browserSized=await sharp(source).png({compressionLevel:1}).toBuffer();
+ const padded=await sharp(browserSized).withMetadata({exif:{IFD0:{ImageDescription:'x'.repeat(30000)}}}).png().toBuffer();
+ const input='data:image/png;base64,'+padded.toString('base64');
+ assert.ok(input.length>22000);assert.ok(input.length<MAX_SIGNATURE_LENGTH);
+ const result=await normalizeConsentSignature(input),bytes=Buffer.from(result.slice(22),'base64');
+ assert.deepEqual(await sharp(bytes).raw().toBuffer(),await sharp(padded).raw().toBuffer());
+ assert.ok(result.length<input.length);assert.ok(result.length<=MAX_SIGNATURE_LENGTH);
+ await assert.rejects(normalizeConsentSignature(encoded),/signature_too_large/);
+ const wide=await sharp(source).resize(601,260).png().toBuffer();await assert.rejects(normalizeConsentSignature('data:image/png;base64,'+wide.toString('base64')),/invalid_signature/);
 });
 
 test('remote consent emails are branded, escaped, personal and independent from administrative accounts',()=>{

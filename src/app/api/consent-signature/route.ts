@@ -3,7 +3,7 @@ import {NextRequest,NextResponse} from 'next/server';
 import {appOrigin} from '@/lib/auth/server';
 import {systemClient} from '@/lib/db/system';
 import {boundedBody} from '@/lib/storage/validation';
-import {normalizeConsentSignature} from '@/modules/recognition/signature';
+import {MAX_SIGNATURE_LENGTH,normalizeConsentSignature} from '@/modules/recognition/signature';
 import {remoteConsentPdfInput,type RemoteConsentDocument} from '@/modules/recognition/remote-consent-document';
 import {consentPdf} from '@/modules/recognition/consent-pdf';
 
@@ -30,7 +30,7 @@ export async function GET(request:NextRequest){try{
 }catch{return NextResponse.json({error:'link_unavailable'},{status:404,headers});}}
 export async function POST(request:NextRequest){
  if(request.headers.get('origin')!==new URL(appOrigin()).origin||request.headers.get('content-type')?.split(';')[0]!=='application/json')return NextResponse.json({error:'invalid_request'},{status:403,headers});
- let raw:string;try{raw=(await boundedBody(request.body,25000)).toString('utf8');}catch{return NextResponse.json({error:'invalid_request'},{status:413,headers});}
+ let raw:string;try{raw=(await boundedBody(request.body,MAX_SIGNATURE_LENGTH+4096)).toString('utf8');}catch{return NextResponse.json({error:'signature_too_large'},{status:413,headers});}
  try{
   const input=JSON.parse(raw) as Record<string,unknown>;
   let token:string|undefined,hash:string;
@@ -56,5 +56,5 @@ export async function POST(request:NextRequest){
    response.cookies.set(cookie+reference,token,options);
   }
   return response;
- }catch(error){const message=error instanceof Error?error.message:'';return NextResponse.json({error:['invalid_signature','signature_already_received'].includes(message)?message:'link_unavailable'},{status:400,headers});}
+ }catch(error){const message=error instanceof Error?error.message:'';return NextResponse.json({error:['invalid_signature','signature_too_large','signature_already_received'].includes(message)?message:'link_unavailable'},{status:400,headers});}
 }

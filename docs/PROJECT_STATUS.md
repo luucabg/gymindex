@@ -1,5 +1,16 @@
 # Estado vigente de gymindex
 
+## 29/10/2026. Firma dibujada rechazada y entrada del alumno
+
+Corregido el rechazo de firmas válidas por su tamaño. Límite acotado y compresión
+PNG sin pérdida compartidos por firma presencial y remota. Migración 97 aplicada
+con copia en staging y producción; firmas anteriores, solicitudes y permisos
+intactos. Interfaz: responsable editable rellenado, correo más directo, ajustes
+móviles, menos instrucciones en foto y acceso Academia/Alumno en login y registro.
+117 unitarias, 116 DB y puerta completa aprobadas. 29 casos de navegador distintos
+aprobados y una omisión de cámara WebKit. Publicación del código en curso.
+Detalle, versiones, evidencia y bloqueos vigentes en RELEASE_READINESS.
+
 ## 29/10/2026. Revisión facial y móvil
 
 Corregidos en local dos defectos reproducidos: confirmación de asistencia sin

@@ -1,5 +1,23 @@
 # Auditoría UX/UI de gymindex
 
+## 29/10/2026. Firma y área personal
+
+Cobertura real: consentimiento presencial, remoto de tutor, retirada, foto en
+ficha y entrada al área personal. Móvil 320 px, escritorio, Chrome y WebKit.
+Error funcional reproducido: firmas normales rechazadas por el tamaño del PNG.
+Hipótesis de usabilidad atendidas: acceso del alumno poco visible y demasiadas
+instrucciones en la foto. Se conserva marca, lectura del PDF y revisión de tutor.
+No se consideran verificadas otras pantallas por este bloque.
+
+Se reutilizan ActionForm, ConsentFlow, SignaturePad y las rutas training. Sin
+dependencias ni referencias nuevas para estos ajustes. Impeccable conserva
+la dirección visual; revisión renderizada con Playwright CLI. Firmar, correo y
+retirada tienen controles contenidos a 320 px, con foco y etiquetas. El nombre
+del responsable es editable; rellenarlo no marca la comprobación de identidad.
+La entrada Alumno conserva el destino en registro y recuperación y no concede
+acceso administrativo. No se ha probado un iPhone físico en esta entrega.
+Resultados y capturas en .local/consent-usability-20261029 y RELEASE_READINESS.
+
 ## 29/10/2026. Foto, revisión de caras y recuperación móvil
 
 Defectos reproducidos: el botón de confirmar seguía disponible sin foto cargada;

@@ -5,6 +5,17 @@ import {readFile} from 'node:fs/promises';
 import {database,identity,asUser,createOrg,location} from './harness.ts';
 const terms='Synthetic optional biometric consent for permission tests. Remote signatures require independent identity and legal authority verification. Manual attendance remains available. Not a reviewed policy.';
 const signature='data:image/png;base64,'+'A'.repeat(100);
+
+test('larger signature evidence preserves the same approval and identity checks',async()=>{
+ const db=await database();try{
+  const f=await setup(db),id=await f.issue(),hash=await f.hash(id),large='data:image/png;base64,'+'A'.repeat(60000);
+  await db.exec("reset role;set request.jwt.claims='{}';set role service_role");
+  await db.query("select public.submit_remote_biometric_consent($1,'Synthetic Guardian','678Z','Legal guardian',$2,true,true)",[hash,large]);
+  await asUser(db,f.user);assert.equal((await db.query('select id from public.biometric_consents where student_id=$1',[f.student])).rows.length,0);
+  await f.approve(id);assert.equal((await db.query<{signature:string}>('select signature from public.biometric_consents where id=$1',[id])).rows[0].signature,large);
+  await db.exec('reset role');await assert.rejects(db.query('update public.biometric_consents set signature=$1 where id=$2',['data:image/png;base64,'+'A'.repeat(262144),id]),/signature_check/);
+ }finally{await db.close();}
+});
 async function setup(db:Awaited<ReturnType<typeof database>>){
  await db.exec('reset role');const user=await identity(db,`${randomUUID()}@example.test`);await asUser(db,user);
  const org=await createOrg(db,'Synthetic remote consent academy'),loc=await location(db,org,'Synthetic location'),policy=randomUUID();

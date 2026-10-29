@@ -23,6 +23,11 @@ export function AuthPage({ locale, mode, next: destination, expired=false, passw
     </div>
     <div className="auth-content"><AppLanguages locale={locale}/>
       <section className="auth-panel"><h1>{title}</h1>
+        {['login','register'].includes(mode)&&!invited&&!next.includes('/student-invite')&&<nav className="auth-area-choice" aria-label={tr(locale,'Tipo de acceso','Access type','Tipo de acesso')}>
+          <Link href={`/${locale}/${mode}?next=${encodeURIComponent(`/${locale}/app?area=manage`)}`} aria-current={!studentArea?'page':undefined}>{tr(locale,'Academia','Academy','Academia')}</Link>
+          <Link href={`/${locale}/${mode}?next=${encodeURIComponent(`/${locale}/training`)}`} aria-current={studentArea?'page':undefined}>{tr(locale,'Alumno','Student','Aluno')}</Link>
+        </nav>}
+        {mode==='login'&&studentArea&&<p>{tr(locale,'Entra con tu cuenta personal para ver tus academias y tu progreso.','Sign in with your personal account to see your academies and progress.','Entre com a sua conta pessoal para ver as academias e o progresso.')}</p>}
         {expired&&<p role="alert" className="form-message error">{tr(locale,"El enlace ha caducado o ya se ha utilizado. Solicita uno nuevo.","This link has expired or was already used. Request a new one.","A liga\u00e7\u00e3o expirou ou j\u00e1 foi utilizada. Solicite uma nova.")}</p>}
         {passwordUpdated&&<p role="status" className="form-message success">{tr(locale,"Contraseña actualizada. Entra con tu nueva contraseña.","Password updated. Sign in with your new password.","Palavra-passe atualizada. Entre com a nova palavra-passe.")}</p>}
         {mode === "register" && <p>{studentArea?tr(locale,"Crea tu acceso personal con el correo de la invitación. No necesitas contratar un plan.","Create your personal access using the invitation email. No subscription is needed.","Crie o seu acesso pessoal com o email do convite. Não precisa de subscrever um plano."):invited?tr(locale,"Crea tu acceso con el correo de la invitación. Después te unirás a tu academia.","Create your account using the invitation email. Then join your academy.","Crie o seu acesso com o email do convite. Depois, entre na sua academia."):tr(locale,"7 días para conocer gymindex. Sin tarjeta.","Get to know gymindex for 7 days. No card required.","Conheça o gymindex durante 7 dias. Sem cartão.")}</p>}

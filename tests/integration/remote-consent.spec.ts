@@ -4,7 +4,10 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 import {academy,login,maintenance} from './fixtures';
 import {drainMail} from '../../src/lib/mail/worker';
 const terms='Documento sintético de prueba. La firma por correo requiere comprobar identidad y representación legal antes del uso biométrico. La asistencia manual sigue disponible sin penalización. No es una política jurídica revisada.';
-async function draw(page:Page){const canvas=page.locator('.signature-field canvas');await canvas.scrollIntoViewIfNeeded();const box=await canvas.boundingBox();expect(box).not.toBeNull();await page.mouse.move(box!.x+30,box!.y+50);await page.mouse.down();await page.mouse.move(box!.x+100,box!.y+80,{steps:12});await page.mouse.move(box!.x+180,box!.y+40,{steps:12});await page.mouse.up();}
+async function draw(page:Page){const canvas=page.locator('.signature-field canvas');await canvas.scrollIntoViewIfNeeded();const box=(await canvas.boundingBox())!;
+ for(let row=0;row<3;row++){for(let point=0;point<=180;point++){await page.mouse.move(box.x+box.width*(.08+.84*point/180),box.y+box.height*(.26+row*.22+Math.sin(point*.33)*.13+Math.cos(point*.12)*.04));if(point===0)await page.mouse.down();}await page.mouse.up();}
+ expect(await page.locator('input[name="signature"]').inputValue()).toMatch(/^data:image\/png;base64,/);
+}
 async function read(page:Page){await page.getByRole('button',{name:'Leer documento',exact:true}).click();const dialog=page.getByRole('dialog');await expect(dialog.locator('.consent-reader-end')).toBeVisible();await dialog.getByRole('button',{name:'Leer con texto ampliado',exact:true}).click();await expect(dialog.locator('.consent-pdf-text')).toContainText('La academia recibirá la firma');await expect(dialog.locator('.consent-pdf-text')).not.toContainText('Comprueba la identidad con el responsable presente');await dialog.locator('.consent-reader-scroll').evaluate(el=>{el.scrollTop=el.scrollHeight;});const next=dialog.getByRole('button',{name:'Continuar a la firma',exact:true});await expect(next).toBeEnabled();await next.click();}
 
 test('guardian email, exact PDF, mobile signature, staff verification and withdrawal work without an administrative account',async({page,browser},info)=>{
@@ -17,7 +20,7 @@ test('guardian email, exact PDF, mobile signature, staff verification and withdr
  await section.getByLabel('Correo de esa persona',{exact:true}).fill('guardian@example.test');await section.getByRole('button',{name:'Enviar documento por correo',exact:true}).click();await expect(section).toContainText('Solicitud activa');
  const queued=await owner.admin.from('email_outbox').select('payload').eq('organization_id',owner.org.id).eq('template','biometric_invitation').single();expect(queued.error).toBeNull();const payload=queued.data!.payload as {token:string;request_id:string};
  const delivered=await drainMail(owner.admin,{provider:'local',directory:'.local-data/mail'},'http://127.0.0.1:3001',owner.org.id,1,undefined,'biometric-request:'+payload.request_id);expect(delivered.accepted).toBe(1);
- const mobile=!info.project.name.includes('desktop'),guest=await browser.newContext({baseURL:'http://127.0.0.1:3001',viewport:mobile?{width:390,height:844}:{width:1280,height:900},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?2:1}),signer=await guest.newPage();signer.on('pageerror',e=>errors.push(e.message));
+ const mobile=!info.project.name.includes('desktop'),guest=await browser.newContext({baseURL:'http://127.0.0.1:3001',viewport:mobile?{width:320,height:740}:{width:1280,height:900},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?2:1}),signer=await guest.newPage();signer.on('pageerror',e=>errors.push(e.message));
  try{
   const opening=signer.waitForResponse(r=>r.url().endsWith('/api/consent-signature')&&r.request().method()==='POST');
   await signer.goto(`/es/consent#${payload.token}`);await expect(signer.getByRole('heading',{name:'Alumno menor sintético',exact:true})).toBeVisible();expect(new URL(signer.url()).hash).toBe('');
