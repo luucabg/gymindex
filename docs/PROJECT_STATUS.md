@@ -8,7 +8,9 @@ con copia en staging y producción; firmas anteriores, solicitudes y permisos
 intactos. Interfaz: responsable editable rellenado, correo más directo, ajustes
 móviles, menos instrucciones en foto y acceso Academia/Alumno en login y registro.
 117 unitarias, 116 DB y puerta completa aprobadas. 29 casos de navegador distintos
-aprobados y una omisión de cámara WebKit. Publicación del código en curso.
+aprobados y una omisión de cámara WebKit. 3c3c2d8 publicado en ambos dominios;
+CI 40884249744 y puertas propias aprobadas. Firma, PDF y retirada sintéticos
+verificados en staging con WebKit a 320 px; acceso Alumno público comprobado.
 Detalle, versiones, evidencia y bloqueos vigentes en RELEASE_READINESS.
 
 ## 29/10/2026. Revisión facial y móvil

@@ -4,7 +4,7 @@
 
 Corrección local verificada y migración 97 aplicada en ambos proyectos. Guardado
 de firma larga, lectura, retirada, correo de tutor y acceso de alumno comprobados
-con datos ficticios. Publicación de interfaz en curso; alcance definitivo en
+con datos ficticios. 3c3c2d8 publicado y comprobado en ambos dominios; alcance en
 RELEASE_READINESS. El siguiente control humano es firmar en iPhone en el equipo
 privado, antes del lote facial. Se mantienen cerrados los cobros deportivos reales.
 

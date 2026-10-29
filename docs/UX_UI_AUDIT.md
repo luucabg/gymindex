@@ -16,7 +16,10 @@ retirada tienen controles contenidos a 320 px, con foco y etiquetas. El nombre
 del responsable es editable; rellenarlo no marca la comprobación de identidad.
 La entrada Alumno conserva el destino en registro y recuperación y no concede
 acceso administrativo. No se ha probado un iPhone físico en esta entrega.
-Resultados y capturas en .local/consent-usability-20261029 y RELEASE_READINESS.
+Publicado 3c3c2d8. Firma, PDF y retirada comprobados en staging a 320 px con
+WebKit; entrada Alumno en ambos dominios con Chrome y WebKit. Capturas
+hosted-signature-webkit, hosted-withdraw-webkit y published-*-login en
+.local/consent-usability-20261029. Alcance y límites en RELEASE_READINESS.
 
 ## 29/10/2026. Foto, revisión de caras y recuperación móvil
 

@@ -20,7 +20,20 @@ Evidencia ignorada: .local/consent-usability-20261029. Comandos:
 - Playwright CLI: capturas cli-fields, cli-signature, cli-email y retirada.
 - Repetición con build: seis casos aprobados en Chrome y WebKit, incluyendo
   firma larga, acceso personal y recepción del documento por correo local.
-Publicación y comprobación alojada se registran al concluir este bloque.
+Publicado 3c3c2d8 en gymindex.app y staging.gymindex.app. CI 40884249744
+y las dos puertas de publicación aprobadas para el mismo commit. Comprobación
+alojada en staging con WebKit a 320 px: firma de 64294 caracteres,
+guardado único, PDF descargado y retirada persistida; sin errores de ejecución.
+Entrada Alumno, ES/EN/PT, PWA y acceso privado comprobados en ambos dominios con
+Chrome y WebKit. Sin análisis AWS, cargos ni correos nuevos a participantes.
+Despliegue producción dpl_aPLk9NTor8fhnnAqb1qb3NJjjipd;
+staging dpl_8niX2A71J39ANPFTFupzCyhj4fwj.
+Logs release, build-browser, hosted-consent-result, published-main-smoke y
+published-stage-smoke en la carpeta de evidencias del bloque. Un error EACCES
+transitorio al consultar Vercel desapareció en el siguiente intento; no se
+cambiaron DNS ni permisos. WebKit emitió 3 avisos de CSS precargado
+en staging publicado. No son exclusivos de desarrollo: el recorrido pasó, pero
+su impacto en rendimiento queda sin medir. Falta la repetición física en iPhone.
 Docker recuperado del mismo socket obsoleto después del apagado, conservando
 las carpetas de sockets con sufijo preserved-20261029-afternoon. No resetear datos.
 

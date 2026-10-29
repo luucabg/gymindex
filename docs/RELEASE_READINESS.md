@@ -2,6 +2,13 @@
 
 ## 29/10/2026. Corrección del guardado de firmas y acceso del alumno
 
+Publicado 3c3c2d8 en gymindex.app y staging.gymindex.app. CI 40884249744
+y las dos puertas de publicación aprobadas para el mismo commit. Comprobación
+alojada en staging con WebKit a 320 px: firma de 64294 caracteres,
+guardado único, PDF descargado y retirada persistida; sin errores de ejecución.
+Entrada Alumno, ES/EN/PT, PWA y acceso privado comprobados en ambos dominios con
+Chrome y WebKit. Sin análisis AWS, cargos ni correos nuevos a participantes.
+
 Defecto confirmado: una firma de varios trazos generó 52.158 caracteres en
 Chrome. La validación anterior de 22.000 la rechazaba como vacía; la API por
 correo también limitaba todo el cuerpo a 25.000 bytes. Se admite PNG acotado a
@@ -11,9 +18,9 @@ de evidencia y su recepción remota. No reescribe firmas ni cambia permisos.
 
 | Recorrido | Implementación | Local | Externo y publicado | Validación pendiente |
 | --- | --- | --- | --- | --- |
-| Firma presencial y retirada | Validador compartido, trazo preparado, responsable editable rellenado desde su perfil o responsable documental si es propietario | Error reproducido y corregido; firma larga, vacío, falta de red, conservación del trazo y retirada | Migración 97 aplicada en ambos proyectos con copia, evidencia y ACL intactas. Interfaz pendiente de publicación de este bloque | Repetir con firma auténtica en iPhone |
+| Firma presencial y retirada | Validador compartido, trazo preparado, responsable editable rellenado desde su perfil o responsable documental si es propietario | Error reproducido y corregido; firma larga, vacío, falta de red, conservación del trazo y retirada | Migración 97 aplicada en ambos proyectos con copia, evidencia y ACL intactas. Interfaz 3c3c2d8 publicada y comprobada | Repetir con firma auténtica en iPhone |
 | Firma por correo | Correo primero, identidad y firma cumplimentadas por destinatario; revisión posterior conservada | Seis recorridos Chrome/WebKit/Android: tutor, PDF, firma larga, pérdida de red, retirada y dos hijos separados | Sin correo nuevo a participantes. Documento presencial existente exige revisar una versión para firma por correo | Validación del documento concreto del piloto si se quiere firma remota |
-| Móvil y alumno | Campos y botones contenidos a 320 px; retirada legible; instrucciones redundantes de foto retiradas; elección Academia/Alumno al entrar y registrarse | 23 aprobados, una omisión de cámara WebKit; acceso personal y registro ES/EN/PT. Se suman seis casos remotos distintos | Pendiente de publicación de este bloque | Safari y PWA físicos |
+| Móvil y alumno | Campos y botones contenidos a 320 px; retirada legible; instrucciones redundantes de foto retiradas; elección Academia/Alumno al entrar y registrarse | 23 aprobados, una omisión de cámara WebKit; acceso personal y registro ES/EN/PT. Se suman seis casos remotos distintos | 3c3c2d8 publicado; entrada personal comprobada en ambos dominios | Safari y PWA físicos |
 
 Puerta general: 117 unitarias, 116 DB, tipos, lint y build aprobados. Prueba
 local con Supabase Auth y PostgreSQL reales; correo entregado al buzón local,
@@ -22,8 +29,9 @@ sin proveedor de correo externo ni biometría. Evidencias en
 La primera matriz tuvo cuatro fallos del arnés: selector de alerta ambiguo y
 navegación sin esperar al registro. Se corrigieron los selectores y la espera,
 sin retirar controles; se conservan los logs originales.
-El aviso de CSS precargado corresponde al servidor de desarrollo. La repetición
-con build aprueba seis casos en Chrome y WebKit. Revisión manual Playwright CLI de campos,
+WebKit emite avisos de precarga CSS también en staging publicado, no solo en
+desarrollo. No impidieron guardar, descargar y retirar; su impacto de rendimiento
+no se ha medido. La repetición con build aprueba seis casos en Chrome y WebKit. Revisión manual Playwright CLI de campos,
 firma, correo y retirada, con capturas. Sin desbordamiento de los controles a
 320 px. No se activan cuotas deportivas ni biometría real.
 
