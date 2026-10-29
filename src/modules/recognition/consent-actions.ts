@@ -6,6 +6,7 @@ import {isLocale} from "@/content/public-site";
 import {tr} from "@/content/private-app";
 import {defaultDocumentLanguage,isDocumentLanguage} from './consent-jurisdiction';
 import {consentTerms} from './consent-text';
+import {remoteSigningAddendum} from './remote-signing-addendum';
 import type {FormState} from "@/components/private/action-form";
 export async function consentAction(_:FormState,form:FormData):Promise<FormState>{
  const raw=String(form.get("locale")),locale=isLocale(raw)?raw:"es";
@@ -13,6 +14,11 @@ export async function consentAction(_:FormState,form:FormData):Promise<FormState
  try{
   let result;
   switch(value("operation")){
+   case "remote_policy":{
+    const policy=await db.from('biometric_policies').select('locale').eq('id',value('policy_id')).eq('active',true).single();
+    if(policy.error||!isDocumentLanguage(policy.data.locale))throw new Error('policy_changed');
+    result=await db.rpc('enable_biometric_remote_signing',{p_policy:value('policy_id'),p_addendum:remoteSigningAddendum(policy.data.locale),p_reviewed:value('reviewed')==='on'});break;
+   }
    case "policy":{
     const language=value("policy_locale");
     if(value("context_current")!=="yes"||!Object.hasOwn(defaultDocumentLanguage,value("country_code"))||!isDocumentLanguage(language))throw new Error("policy_review_required");
@@ -33,6 +39,7 @@ export async function consentAction(_:FormState,form:FormData):Promise<FormState
   }
   if(result.error)throw new Error(result.error.message);
   revalidatePath(`/${locale}/app`,"layout");
+  if(value('operation')==='remote_policy')return{success:tr(locale,'Firma por correo habilitada. Los permisos ya firmados se conservan.','Email signing enabled. Existing signed consents are preserved.','Assinatura por email ativada. Os consentimentos já assinados mantêm-se.')};
   return{success:value("operation")==="withdraw"?tr(locale,"Permiso retirado. La asistencia manual sigue disponible.","Consent withdrawn. Manual attendance remains available.","Consentimento retirado. O registo manual continua disponível."):tr(locale,"Documento guardado.","Document saved.","Documento guardado.")};
  }catch(error){
   const message=error instanceof Error?error.message:"";

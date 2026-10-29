@@ -1,5 +1,31 @@
 # Entrega y reanudación
 
+## 29/10/2026. Anexo remoto del piloto
+
+Encargo vigente: adaptar el documento del piloto a firma por correo, conservar las
+nueve firmas existentes, probar con datos ficticios y publicar. El propietario
+ha autorizado esta adaptación. No sustituir el documento principal: hacerlo cerraría
+los permisos actuales por el diseño de publish_biometric_policy_v3.
+
+Migración 98 añade un anexo inmutable por política y enable_biometric_remote_signing,
+con assert_access settings, revisión expresa, bloqueo de organización y reintento
+idéntico. No reescribe términos, plazos ni firmas. Nuevas solicitudes congelan el
+anexo en snapshot. PDF remoto incluye el anexo; copias presenciales anteriores no.
+El editor se reinicia al confirmar el anexo para no guardar después una casilla
+remota desactualizada. Exportación incluye anexo, fecha y responsable de aprobación.
+
+Evidencia privada: .local/remote-pilot-20261029. pilot-before.local.json conserva
+identificadores, fechas y huellas previas. Auditoría de las nueve fichas: ocho sin
+fecha de nacimiento y una menor con firmante tutor. No corregir edades por inferencia.
+El piloto aprobado es solo adulto; excluir la ficha menor del ensayo facial.
+No se han analizado fotos ni creado referencias. No enviar invitaciones reales.
+
+Comandos: node scripts/local-v3.mjs verify --payments-disabled;
+node --experimental-strip-types --test tests/consent-pdf.test.ts tests/db/remote-consent.test.ts;
+node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js
+test --config playwright.consent.config.ts tests/integration/remote-consent.spec.ts.
+Resultados finales y estado alojado se completan en la matriz antes del cierre.
+
 ## 29/10/2026. Reparación de firma, correo y portal
 
 Raíz reproducida: PNG del navegador de 52.158 caracteres excedía los 22.000

@@ -5,6 +5,7 @@ import {consentAction} from '@/modules/recognition/consent-actions';
 import {consentTemplate,type ConsentDetails} from '@/modules/recognition/consent-template';
 import {consentCountry,defaultConsentDetails} from '@/modules/recognition/consent-defaults';
 import {consentTerms,editableConsentTerms,type ConsentValidity} from '@/modules/recognition/consent-text';
+import {remoteSigningAddendum,remoteSigningTitle} from '@/modules/recognition/remote-signing-addendum';
 import {tr} from '@/content/private-app';
 import {type Locale} from '@/content/public-site';
 import type {Database} from '@/lib/db/database.types';
@@ -13,7 +14,8 @@ type Policy=Database['public']['Tables']['biometric_policies']['Row'];
 export function ConsentPolicyEditor({locale,location,policy,id,defaultCountry,region}:{locale:Locale;location:{id:string;name:string};policy:Policy|undefined;id:string;defaultCountry:string;region?:string}){
  const initialCountry=policy?.country_code as ConsentJurisdiction['country']||consentCountry(defaultCountry);
  const [language,setLanguage]=useState<DocumentLanguage>(isDocumentLanguage(policy?.locale||'')?policy!.locale as DocumentLanguage:initialCountry==='OTHER'?locale:defaultDocumentLanguage[initialCountry]);
- const [customText,setCustomText]=useState<string|null>(policy?editableConsentTerms(isDocumentLanguage(policy.locale)?policy.locale:'es',policy.terms,policy.validity_mode,policy.evidence_months):null),[overrides,setOverrides]=useState<Partial<ConsentDetails>>({}),[customizing,setCustomizing]=useState(false);
+ const policyLanguage=isDocumentLanguage(policy?.locale||'')?policy!.locale as DocumentLanguage:'es';
+ const [customText,setCustomText]=useState<string|null>(policy?[editableConsentTerms(policyLanguage,policy.terms,policy.validity_mode,policy.evidence_months),policy.remote_signing_addendum?remoteSigningTitle(policyLanguage)+'\n'+policy.remote_signing_addendum:''].filter(Boolean).join('\n\n'):null),[overrides,setOverrides]=useState<Partial<ConsentDetails>>({}),[customizing,setCustomizing]=useState(false);
  const details={...defaultConsentDetails(language,location.name,region),...overrides};
  const {provider,countries,templateRetention:retention,recipients,transfers,attendanceRetention,backups,privacyOfficer}=details;
  const setDetail=(key:keyof ConsentDetails,value:string)=>setOverrides(previous=>({...previous,[key]:value}));
@@ -29,7 +31,19 @@ export function ConsentPolicyEditor({locale,location,policy,id,defaultCountry,re
  const editableTerms=customText??(complete?consentTemplate(language,details,{country:country as ConsentJurisdiction['country'],authority}):'');
  const terms=editableTerms?consentTerms(language,editableTerms,validity,Number(months)):'';
  const generate=()=>{if(!complete)return;setCustomText(null);setTextContext(contextKey);setAdapted(false);};
- return <ActionForm locale={locale} action={consentAction} resetOnSuccess={false} submitDisabled={terms.length<100} label={policy?tr(locale,'Guardar nueva versión revisada','Save reviewed new version','Guardar nova versão revista'):tr(locale,'Guardar documento revisado','Save reviewed document','Guardar documento revisto')}>
+ return <>
+ {policy&&!policy.remote_signing_allowed&&<section className="app-section" aria-label={tr(locale,'Añadir firma por correo','Add email signing','Adicionar assinatura por email')}>
+  <h3>{tr(locale,'Añadir firma por correo','Add email signing','Adicionar assinatura por email')}</h3>
+  <p className="field-hint">{tr(locale,'Permite enviar un enlace para firmar. Los permisos ya firmados se conservan. Cada firma nueva requiere comprobar la identidad.','Send a link to sign. Existing signed consents are preserved. Each new signature requires an identity check.','Envie uma ligação para assinar. Os consentimentos já assinados mantêm-se. Cada nova assinatura exige verificar a identidade.')}</p>
+  <ActionForm locale={locale} action={consentAction} resetOnSuccess={false} label={tr(locale,'Permitir firma por correo','Enable email signing','Permitir assinatura por email')}>
+   <input type="hidden" name="locale" value={locale}/><input type="hidden" name="operation" value="remote_policy"/><input type="hidden" name="policy_id" value={policy.id}/>
+   <details className="app-details"><summary>{tr(locale,'Leer el anexo','Read the addendum','Ler o anexo')}</summary><div className="consent-document-text" lang={policyLanguage}><p className="consent-terms">{remoteSigningAddendum(policyLanguage)}</p></div></details>
+   <label className="consent-check"><input type="checkbox" name="reviewed" required/>{tr(locale,'He revisado el anexo de firma por correo y cómo se comprobará la identidad.','I have reviewed the email signing addendum and how identity will be checked.','Revi o anexo de assinatura por email e a forma de verificar a identidade.')}</label>
+  </ActionForm>
+ </section>}
+ {policy?.remote_signing_addendum&&<details className="app-details"><summary>{tr(locale,'Firma por correo habilitada: ver anexo','Email signing enabled: view addendum','Assinatura por email ativada: ver anexo')}</summary><div className="consent-document-text" lang={policyLanguage}><p className="consent-terms">{policy.remote_signing_addendum}</p></div></details>}
+ {policy&&<p className="app-notice">{tr(locale,'Cambiar las condiciones del documento crea una nueva versión y requiere nuevas firmas. Los justificantes anteriores se conservan.','Changing the document’s conditions creates a new version and requires new signatures. Previous evidence is retained.','Alterar as condições cria uma nova versão e exige novas assinaturas. Os comprovativos anteriores são conservados.')}</p>}
+ <ActionForm locale={locale} action={consentAction} resetOnSuccess={false} submitDisabled={terms.length<100} label={policy?tr(locale,'Guardar nueva versión revisada','Save reviewed new version','Guardar nova versão revista'):tr(locale,'Guardar documento revisado','Save reviewed document','Guardar documento revisto')}>
   <input type="hidden" name="locale" value={locale}/><input type="hidden" name="operation" value="policy"/><input type="hidden" name="id" value={id}/><input type="hidden" name="location_id" value={location.id}/>
   <input type="hidden" name="context_current" value={!stale||adapted?'yes':'no'}/>
   <input type="hidden" name="terms" value={terms}/>
@@ -80,5 +94,5 @@ export function ConsentPolicyEditor({locale,location,policy,id,defaultCountry,re
   {stale&&<label className="consent-check"><input type="checkbox" required checked={adapted} onChange={e=>setAdapted(e.target.checked)}/>{tr(locale,'He adaptado el texto al país, autoridad e idioma seleccionados. También puedes volver a generarlo.','I have adapted the text to the selected country, authority and language. You can also generate it again.','Adaptei o texto ao país, autoridade e idioma selecionados. Também pode voltar a gerá-lo.')}</label>}
   <p className="app-notice">{tr(locale,'Antes de usar biometría, el responsable debe validar la base legal, su necesidad y proporcionalidad y la evaluación de impacto. Una firma no sustituye estas comprobaciones. Para sedes fuera del ámbito del RGPD, adapta el documento a la legislación aplicable.','Before using biometrics, the controller must validate the legal basis, necessity, proportionality and impact assessment. A signature does not replace these checks. For locations outside the GDPR’s scope, adapt the document to the applicable law.','Antes de usar biometria, o responsável deve validar o fundamento legal, necessidade, proporcionalidade e avaliação de impacto. A assinatura não substitui estas verificações. Fora do âmbito do RGPD, adapte o documento à legislação aplicável.')}</p>
   <label className="consent-check"><input key={JSON.stringify([contextKey,terms,controller,address,email,months])} type="checkbox" name="reviewed" required/>{tr(locale,'El responsable ha revisado el documento, los destinatarios, los plazos y los requisitos de esta sede, incluidos menores si corresponde. Guardarlo no activa el reconocimiento facial.','The controller has reviewed the document, recipients, retention and requirements for this location, including minors where relevant. Saving does not activate facial recognition.','O responsável reviu o documento, destinatários, prazos e requisitos desta unidade, incluindo menores quando aplicável. Guardar não ativa o reconhecimento facial.')}</label>
- </ActionForm>;
+ </ActionForm></>;
 }

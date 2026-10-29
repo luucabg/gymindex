@@ -7,6 +7,18 @@ import {beltColor,trainingHours} from '../src/lib/student-progress.ts';
 import {jurisdictionText,defaultDocumentLanguage,isDocumentLanguage} from '../src/modules/recognition/consent-jurisdiction.ts';
 import {consentCountry,defaultConsentDetails} from '../src/modules/recognition/consent-defaults.ts';
 import {consentDuration,consentTerms,editableConsentTerms} from '../src/modules/recognition/consent-text.ts';
+import {remoteSigningAddendum,remoteSigningTitle} from '../src/modules/recognition/remote-signing-addendum.ts';
+
+test('remote annex is included in future remote PDFs only, in all six document languages',async()=>{
+ const {getDocument}=await import('pdfjs-dist/legacy/build/pdf.mjs');
+ const text=async(bytes:Uint8Array)=>{const task=getDocument({data:bytes,useSystemFonts:true}),doc=await task.promise;try{let value='';for(let i=1;i<=doc.numPages;i++)value+=(await(await doc.getPage(i)).getTextContent()).items.filter(item=>'str'in item&&item.transform[5]>50).map(item=>'str'in item?item.str:'').join(' ')+' ';return value;}finally{await task.destroy();}};
+ for(const locale of ['es','en','pt','pt-BR','de','ka'] as const){
+  const annex=remoteSigningAddendum(locale);assert.ok(annex.length>=100&&annex.length<=5000);assert.doesNotMatch(annex,/[\u2014\u00b7\u2192]/);
+  const input={policy:{id:'synthetic-annex',version:1,locale,controller_name:'Synthetic controller',controller_address:'Synthetic address 10',contact_email:'privacy@example.test',terms:'Synthetic base terms retained.',evidence_months:1,remote_signing_addendum:annex},studentName:'Synthetic adult',organizationName:'Synthetic team',locationName:'Synthetic location'};
+  const remote=await text(await consentPdf({...input,remoteSigning:true})),compact=(value:string)=>value.replace(/\s+/g,'');assert.ok(compact(remote).includes(compact(remoteSigningTitle(locale))),locale);assert.ok(compact(remote).includes(compact(annex)),locale+' retains every annex paragraph');assert.ok(remote.includes('Resend'));assert.ok(remote.includes('https://resend.com/legal/dpa'));assert.ok(remote.includes('Synthetic base terms retained.'));
+  const witnessed=await text(await consentPdf(input));assert.ok(!witnessed.includes(remoteSigningTitle(locale)));assert.ok(!witnessed.includes('Resend'));
+ }
+});
 
 test('continuing consent separates withdrawal from evidence retention in all document languages',async()=>{
  for(const language of ['es','en','pt','pt-BR','de','ka'] as const){

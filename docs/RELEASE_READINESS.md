@@ -1,5 +1,30 @@
 # Preparación del piloto de gymindex
 
+## 29/10/2026. Anexo para firma por correo
+
+Alcance: permitir nuevas firmas remotas del documento presencial sin sustituir
+los nueve permisos ya firmados del piloto privado. No amplía participantes,
+finalidades, vigencia ni procesamiento facial autorizado.
+
+| Recorrido | Implementación | Local | Externo y publicado | Validación humana pendiente |
+| --- | --- | --- | --- | --- |
+| Habilitar firma por correo | RPC con revisión y auditoría, anexo inmutable, reintento y aislamiento | Preserva filas completas de evidencia y condiciones; bloquea anónimo, instructor y otra academia; nueva versión principal sigue cerrando permisos | Migración 98 aplicada y comprobada en ambos proyectos; publicación del código pendiente | Revisar modalidad y condiciones de cada sede; el propietario autoriza adaptar este piloto |
+| Recibir, leer, firmar y retirar | PDF con anexo exacto, correo y revisión posterior existentes | Seis casos Chrome/WebKit/Android, más dos repeticiones del editor actualizado; correo local, firma larga, caída de red, tutor y dos hijos separados | Pendiente de nuevo correo real ficticio en staging | iPhone físico, identidad real y representación no se sustituyen por estas pruebas |
+| Documento y firmas anteriores | Render remoto condicional; originales intactos | Siete pruebas de PDF, seis idiomas, texto íntegro; cuatro páginas del piloto inspeccionadas | Nueve firmas confirmadas antes de la adaptación | Ocho fichas sin nacimiento; una menor fuera del piloto adulto |
+
+Puerta local aprobada: 118 unitarias, 118 DB, tipos, lint y build. Migración 98
+aplicada en staging y producción con copias, comparación de todas las evidencias,
+políticas y solicitudes y comprobación de permisos de la RPC. Cero sedes con
+reconocimiento habilitado.
+
+Evidencias: .local/remote-pilot-20261029. Fallos de prueba conservados: limpieza
+PDF.js usaba un método retirado del objeto documento; se usa loadingTask.destroy.
+Extracción de texto necesitó excluir pies de página y normalizar espacios para
+comparar el anexo completo en georgiano. El entorno local ya tenía DDL de 97 sin
+anotación: se contrastó íntegramente con el catálogo y se reparó solo su registro.
+El arnés alojado rechazó un firmante ficticio distinto del nombre de la ficha;
+se corrigió el dato sintético, sin relajar signer_mismatch.
+
 ## 29/10/2026. Corrección del guardado de firmas y acceso del alumno
 
 Publicado 3c3c2d8 en gymindex.app y staging.gymindex.app. CI 40884249744

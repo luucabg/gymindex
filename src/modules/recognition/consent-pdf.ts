@@ -4,9 +4,10 @@ import {PDFDocument,rgb,type PDFFont} from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import {consentDeclaration,consentDuration} from './consent-text.ts';
 import {documentText as tr,isDocumentLanguage,documentCountryName} from './consent-jurisdiction.ts';
+import {remoteSigningTitle} from './remote-signing-addendum.ts';
 
 
-export type ConsentPdfPolicy={id:string;version:number;locale:string;controller_name:string;controller_address:string;contact_email:string;terms:string;evidence_months:number;validity_mode?:string;country_code?:string|null;country_name?:string|null;supervisory_authority?:string|null};
+export type ConsentPdfPolicy={id:string;version:number;locale:string;controller_name:string;controller_address:string;contact_email:string;terms:string;evidence_months:number;validity_mode?:string;country_code?:string|null;country_name?:string|null;supervisory_authority?:string|null;remote_signing_addendum?:string|null};
 export type ConsentPdfInput={policy:ConsentPdfPolicy;studentName:string;birthDate?:string|null;organizationName:string;locationName:string;declaration?:string;pendingReview?:boolean;remoteSigning?:boolean;record?:{id:string;signer_name:string;signer_role:string;identity_last4:string;witness_name:string;signed_at:string;expires_at:string|null;valid_until?:string|null;signature:string;record_hash:string;revoked_at:string|null;signature_method?:string;verified_at?:string;signer_relationship?:string}};
 let fonts:Promise<Buffer[]>|undefined;
 
@@ -52,6 +53,9 @@ export async function consentPdf(input:ConsentPdfInput){
   const [first,...rest]=block.trim().split('\n');
   if(/^\d+[.)]\s/.test(first)){section(first);if(rest.length)paragraph(rest.join('\n'));}
   else paragraph(block);
+ }
+ if(p.remote_signing_addendum&&(input.remoteSigning||record?.signature_method?.startsWith('remote'))){
+  ensure(160);section(remoteSigningTitle(locale));for(const block of p.remote_signing_addendum.split(/\n\s*\n/))paragraph(block);
  }
  section(tr(locale,'Declaración de consentimiento','Consent declaration','Declaração de consentimento', "Einwilligungserklärung","თანხმობის განცხადება"));
  paragraph(input.declaration||consentDeclaration(locale));

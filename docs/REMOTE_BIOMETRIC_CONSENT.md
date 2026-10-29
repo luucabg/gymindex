@@ -1,5 +1,29 @@
 # Permisos faciales por correo
 
+## Anexo a un documento presencial existente
+
+Para añadir únicamente la modalidad de correo, el propietario o administrador
+lee y confirma el anexo en «Prepara los permisos de tus alumnos». Esta operación
+mantiene la política activa y sus firmas. No sirve para cambiar finalidades,
+proveedores biométricos, personas autorizadas, vigencia o retención. Para esos
+cambios se conserva la publicación de nueva versión y la renovación del permiso.
+
+El anexo se incorpora exclusivamente a documentos remotos futuros y queda
+congelado en cada solicitud. No se inserta en originales firmados. Describe el
+enlace de siete días, la comprobación posterior, retirada y el servicio de correo.
+Resend recibe dirección, nombre y enlace privado, no fotos ni la firma.
+Su [información de seguridad](https://resend.com/security) indica almacenamiento
+en Estados Unidos y 30 días para correo y registros de los planes actuales.
+Su [acuerdo de tratamiento](https://resend.com/legal/dpa) recoge las cláusulas
+contractuales tipo; no se presenta una región de envío europea como almacenamiento
+exclusivo europeo ni esas cláusulas como sustituto de requisitos de otros países.
+
+Las [directrices 5/2020 del CEPD](https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_guidelines_202005_consent_en.pdf),
+apartados 94 y 105 a 114, contemplan medios electrónicos y exigen conservar prueba,
+información aceptada y retirada sencilla. La decisión técnica es añadir un canal
+para futuras firmas manteniendo las evidencias anteriores, no certificar validez
+jurídica ni convertir una firma de tutor en permiso para este piloto solo adulto.
+
 ## Alcance de esta entrega
 
 Una academia puede enviar el documento de su sede a un alumno adulto o a quien

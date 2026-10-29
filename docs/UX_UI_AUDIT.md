@@ -1,5 +1,18 @@
 # Auditoría UX/UI de gymindex
 
+## 29/10/2026. Firma por correo sin repetir permisos
+
+Cobertura: propietario configura anexo, destinatario lee y firma sin cuenta,
+responsable comprueba, destinatario descarga y retira. Se conserva la marca y
+se reutilizan ActionForm, lector PDF y firma. Impeccable aplicado a claridad,
+separación de acciones y móvil; no hay rediseño ni dependencia nueva.
+Añadir modalidad de correo tiene una acción propia que explica la conservación
+de permisos; editar las condiciones advierte de nuevas firmas. Confirmar el anexo
+actualiza también el editor para que no vuelva a deshabilitarlo por estado antiguo.
+Capturas Chrome, WebKit y Android y PDF en .local/qa/remote-* y
+.local/remote-pilot-20261029. Sin desbordamiento de página en pruebas a 320 px.
+Prueba física en iPhone y evidencia alojada final se distinguen en RELEASE_READINESS.
+
 ## 29/10/2026. Firma y área personal
 
 Cobertura real: consentimiento presencial, remoto de tutor, retirada, foto en

@@ -1,5 +1,14 @@
 # Estado vigente de gymindex
 
+## 29/10/2026. Firma por correo sin sustituir permisos del piloto
+
+Anexo de modalidad separado de las condiciones biométricas, con aprobación
+auditada por propietario o administrador. Conserva los permisos y justificantes
+anteriores; las futuras solicitudes guardan el anexo exacto en su copia. Un cambio
+de condiciones principal sigue requiriendo nuevas firmas. No activa reconocimiento.
+Migración 98 y pruebas de esta entrega en RELEASE_READINESS. Publicación pendiente
+de las puertas del mismo commit y de la comprobación alojada.
+
 ## 29/10/2026. Firma dibujada rechazada y entrada del alumno
 
 Corregido el rechazo de firmas válidas por su tamaño. Límite acotado y compresión

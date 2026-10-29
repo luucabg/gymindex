@@ -1,5 +1,11 @@
 # Roadmap vigente
 
+## Entrega del 29/10/2026: modalidad de firma remota
+
+Anexo de firma por correo implementado y probado localmente. Conservar originales,
+aplicar migración compatible y completar la comprobación alojada. No activar
+biometría ni cobros. Estado por entorno y bloqueos en RELEASE_READINESS.
+
 ## 29/10/2026. Bloque de firma y acceso personal
 
 Corrección local verificada y migración 97 aplicada en ambos proyectos. Guardado

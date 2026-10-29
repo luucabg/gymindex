@@ -16,10 +16,10 @@ test('larger signature evidence preserves the same approval and identity checks'
   await db.exec('reset role');await assert.rejects(db.query('update public.biometric_consents set signature=$1 where id=$2',['data:image/png;base64,'+'A'.repeat(262144),id]),/signature_check/);
  }finally{await db.close();}
 });
-async function setup(db:Awaited<ReturnType<typeof database>>){
+async function setup(db:Awaited<ReturnType<typeof database>>,remote=true){
  await db.exec('reset role');const user=await identity(db,`${randomUUID()}@example.test`);await asUser(db,user);
  const org=await createOrg(db,'Synthetic remote consent academy'),loc=await location(db,org,'Synthetic location'),policy=randomUUID();
- await db.query("select public.publish_biometric_policy_v3($1,$2,'es','Synthetic Controller','Synthetic address 10','privacy@example.test',$3,12,true,'ES','','','until_withdrawn',true)",[policy,loc,terms]);
+ await db.query("select public.publish_biometric_policy_v3($1,$2,'es','Synthetic Controller','Synthetic address 10','privacy@example.test',$3,12,true,'ES','','','until_withdrawn',$4)",[policy,loc,terms,remote]);
  const pupil=async(name:string,birth='2012-01-01')=>{const id=randomUUID();await db.query("select public.save_student($1,$2,$3,$4,'BJJ','White',true)",[org,loc,id,name]);await db.exec('reset role');await db.query('insert into public.student_profiles(student_id,organization_id,location_id,birth_date) values($1,$2,$3,$4)',[id,org,loc,birth]);await asUser(db,user);return id;};
  const student=await pupil('Synthetic Child');
  const issue=async(studentId=student,id=randomUUID(),email='guardian@example.test',role='guardian')=>{await db.query("select public.issue_biometric_consent_request($1,$2,$3,$4,$5,'es')",[id,studentId,policy,email,role]);return id;};
@@ -29,6 +29,44 @@ async function setup(db:Awaited<ReturnType<typeof database>>){
  const approve=(id:string,method='video_call',id4='678Z')=>db.query("select public.review_remote_biometric_consent($1,true,'Synthetic Staff',$2,$3,'Identity and legal authority checked using synthetic documentation')",[id,id4,method]);
  return{user,org,loc,policy,student,pupil,issue,token,hash,submit,approve};
 }
+
+test('reviewed remote annex preserves witnessed consents, records exact future terms and cannot replace processing terms',async()=>{
+ const db=await database();try{
+  const f=await setup(db,false),signed=randomUUID(),annex=terms+' Email signing channel only; unchanged biometric purposes and retention.';
+  await db.query("select public.sign_biometric_consent($1,$2,$3,'Synthetic Guardian','guardian','678Z','Synthetic Witness',$4,true,true)",[signed,f.student,f.policy,signature]);
+  const before=(await db.query('select to_jsonb(c) value from public.biometric_consents c where id=$1',[signed])).rows;
+  const policyBefore=(await db.query<{value:Record<string,unknown>}>('select to_jsonb(p) value from public.biometric_policies p where id=$1',[f.policy])).rows[0].value;
+  const enable=(policy=f.policy,text=annex,reviewed=true)=>db.query('select public.enable_biometric_remote_signing($1,$2,$3)',[policy,text,reviewed]);
+  await assert.rejects(enable(f.policy,annex,false),/policy_review_required/);await assert.rejects(enable(f.policy,'short'),/policy_review_required/);
+  await db.exec('set role anon');await assert.rejects(enable(),/permission denied/);await asUser(db,f.user);
+  await db.exec('reset role');const teacher=await identity(db,'annex-instructor@example.test');await db.query("insert into public.organization_memberships values($1,$2,'instructor','active')",[f.org,teacher.id]);await db.query('insert into public.staff_location_scopes values($1,$2,$3)',[f.org,teacher.id,f.loc]);await asUser(db,teacher);await assert.rejects(enable(),/access_denied/);await asUser(db,f.user);
+  await assert.rejects(db.query('update public.biometric_policies set remote_signing_allowed=true where id=$1',[f.policy]),/permission denied/);
+  await enable();await enable();await assert.rejects(enable(f.policy,annex+' changed'),/retry_conflict/);
+  assert.deepEqual((await db.query('select to_jsonb(c) value from public.biometric_consents c where id=$1',[signed])).rows,before);
+  const p=(await db.query<{value:Record<string,unknown>}>('select to_jsonb(p) value from public.biometric_policies p where id=$1',[f.policy])).rows[0].value;
+  for(const key of Object.keys(policyBefore).filter(k=>!k.startsWith('remote_signing')))assert.deepEqual(p[key],policyBefore[key],key);
+  assert.equal(p.remote_signing_addendum,annex);assert.equal(p.remote_signing_added_by,f.user.id);assert.ok(p.remote_signing_added_at);
+  const exported=(await db.query<{data:Record<string,unknown>[]}>('select public.export_organization_page($1,\'biometric_policies\') data',[f.org])).rows[0].data;
+  assert.equal(exported[0].remote_signing_addendum,annex);assert.equal(exported[0].remote_signing_added_by,f.user.id);
+  const second=await f.pupil('Synthetic Future Signer'),request=await f.issue(second),hash=await f.hash(request);await f.submit(hash);await f.approve(request);
+  const evidence=(await db.query<{snapshot:{policy:{remote_signing_addendum:string}}}>('select snapshot from public.biometric_consents where id=$1',[request])).rows[0];assert.equal(evidence.snapshot.policy.remote_signing_addendum,annex);
+  await db.exec('reset role');assert.equal((await db.query<{valid:boolean}>('select private.has_current_biometric_consent($1) valid',[f.student])).rows[0].valid,true);
+  assert.equal((await db.query('select * from public.recognition_locations where enabled')).rows.length,0);
+  const other=await setup(db,false);await assert.rejects(enable(),/access_denied/);assert.notEqual(other.org,f.org);await asUser(db,f.user);
+  await db.query("select public.publish_biometric_policy_v3($1,$2,'es','Synthetic Controller','Synthetic address 10','privacy@example.test',$3,12,true,'ES','','','until_withdrawn',true)",[randomUUID(),f.loc,terms+' New processing conditions.']);
+  await assert.rejects(enable(),/policy_changed/);await db.exec('reset role');assert.equal((await db.query<{valid:boolean}>('select private.has_current_biometric_consent($1) valid',[f.student])).rows[0].valid,false);
+ }finally{await db.close();}
+});
+
+test('remote annex migration leaves existing evidence and policies unchanged until reviewed',async()=>{
+ const db=await database('202610290097');try{
+  const f=await setup(db,false);await db.query("select public.sign_biometric_consent($1,$2,$3,'Synthetic Guardian','guardian','678Z','Synthetic Witness',$4,true,true)",[randomUUID(),f.student,f.policy,signature]);
+  const before=(await db.query('select to_jsonb(c) value from public.biometric_consents c')).rows,policy=(await db.query('select to_jsonb(p) value from public.biometric_policies p')).rows;
+  await db.exec('reset role');await db.exec(await readFile('supabase/migrations/202610290098_remote_signing_addendum.sql','utf8'));await asUser(db,f.user);
+  assert.deepEqual((await db.query('select to_jsonb(c) value from public.biometric_consents c')).rows,before);
+  assert.deepEqual((await db.query("select to_jsonb(p)-'remote_signing_addendum'-'remote_signing_added_at'-'remote_signing_added_by' value from public.biometric_policies p")).rows,policy);
+ }finally{await db.close();}
+});
 
 test('remote requests preserve scope and retries; receiving email or signing never grants biometric permission',async()=>{
  const db=await database();try{
