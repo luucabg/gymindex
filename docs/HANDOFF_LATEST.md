@@ -1,5 +1,22 @@
 # Entrega y reanudación
 
+## 29/10/2026. Aceptación del lote facial
+
+El propietario confirma desde iPhone tres desconocidos asignados y una ausencia.
+acceptance.mjs verifica contra la base de staging y las posiciones del TXT:
+cinco propuestas correctas, tres desconocidos, ocho asignaciones y asistencias
+reviewed, sin duplicados ni asignación a la referencia ausente. Un trabajo en un
+intento, nueve operaciones y cupo cero. Informes privados en el directorio
+.local/facial-preparation-20261029. No es observación directa del dispositivo.
+
+No ejecutar de nuevo ni ampliar cuotas. Quedan el cierre contractual del lote,
+el borrado verificado AWS/R2 y la retirada de registros de prueba, conservando
+justificantes durante el mes posterior. No se ha realizado ese cierre al responder
+a la consulta de estado. Reconocimiento de producción bloqueado en config.ts y
+Square real en square-environment.ts. No activar servicios ni hacer cargos.
+Stripe --live se releyó sin mutaciones: todos los controles disponibles pasan;
+verification_current no está expuesto. No cambiar el comprobador para ocultarlo.
+
 ## 29/10/2026. Preparación alojada del lote facial
 
 Encargo completado en su alcance de preparación. Nueve permisos adultos vigentes,

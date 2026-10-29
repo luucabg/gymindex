@@ -1,5 +1,16 @@
 # Estado vigente de gymindex
 
+## 29/10/2026. Lote facial alojado aceptado por el propietario
+
+Contraste de la confirmación del iPhone con la base: cinco coincidencias correctas,
+tres desconocidos asignados, ocho presentes y una referencia ausente, sin
+duplicados. Un trabajo real Rekognition en un intento y cupo agotado tras nueve
+operaciones. No repetir el lote ni rellenar cupos. Evidencia en RELEASE_READINESS.
+Pendientes cierre y borrado físico, configuración controlada de biometría en
+producción y validación de privacidad para uso habitual. Square real cerrado;
+Stripe SaaS conserva cobros y transferencias activos, con verificación actual
+no expuesta por la API. Este resultado no declara el conjunto terminado.
+
 ## 29/10/2026. Lote privado preparado para comparar fotografías
 
 Nueve firmas adultas vigentes comprobadas, incluida la renovación tras corregir

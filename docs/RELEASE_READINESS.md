@@ -1,5 +1,32 @@
 # Preparación del piloto de gymindex
 
+## 29/10/2026. Comparación del lote privado aceptada
+
+El propietario confirma el recorrido desde su iPhone. La observación alojada
+confirma un trabajo Rekognition completado en un intento, ocho caras, cinco
+propuestas correctas y tres desconocidos. Las posiciones y asignaciones coinciden
+con el TXT aportado. Ocho presentes con método reviewed, sin duplicados y sin
+asignación a la referencia ausente. Nueve operaciones consumidas y cupo restante
+cero. No se ha observado directamente el dispositivo físico.
+
+Evidencia privada: .local/facial-preparation-20261029/accepted.local.json y
+acceptance-observation.local.json. La preparación inferior pasa a histórico;
+la comparación alojada y la confirmación humana ya no están pendientes.
+
+Pendientes para la siguiente fase: cerrar el lote y comprobar borrado físico de
+las seis referencias y siete archivos temporales, retirar las asistencias de
+prueba y terminar los permisos conservando justificantes el mes previsto. No se
+ha ejecutado aún ese cierre. Las firmas actuales son de un lote privado, no una
+autorización de uso habitual en una academia. Producción facial sigue bloqueada
+por código y sin credenciales o habilitación de producción.
+
+Square deportivo real continúa cerrado; siguen pendientes vendedor habilitado,
+OAuth/credenciales/eventos Production y validación autorizada del recorrido real.
+La respuesta de soporte no es un requisito autónomo. La configuración Stripe SaaS
+se ha releído sin mutaciones: cobros, transferencias, cuatro precios, portal y
+webhook pasan. verification_current figura unavailable porque la API omite ese
+campo; el comprobador no lo convierte en aprobación. No se hace un cargo positivo.
+
 ## 29/10/2026. Lote facial privado preparado para el iPhone
 
 Esta sección sustituye el bloqueo anterior de firmas. Nueve permisos adultos
