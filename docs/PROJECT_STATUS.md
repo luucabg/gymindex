@@ -6,8 +6,14 @@ Anexo de modalidad separado de las condiciones biométricas, con aprobación
 auditada por propietario o administrador. Conserva los permisos y justificantes
 anteriores; las futuras solicitudes guardan el anexo exacto en su copia. Un cambio
 de condiciones principal sigue requiriendo nuevas firmas. No activa reconocimiento.
-Migración 98 y pruebas de esta entrega en RELEASE_READINESS. Publicación pendiente
-de las puertas del mismo commit y de la comprobación alojada.
+Migración 98 y pruebas de esta entrega en RELEASE_READINESS. Publicación y comprobación alojada completadas según la evidencia siguiente.
+
+Publicado fadd978 en producción y staging con CI y puertas propias
+aprobadas. Correo real de prueba y recorrido móvil con firma ficticia comprobados.
+Anexo habilitado en el piloto: nueve firmas originales y texto base intactos.
+Una ficha figura como menor, fuera del piloto adulto; no se han procesado fotos.
+La prueba física en iPhone sigue pendiente. Evidencia, versiones y límites en
+RELEASE_READINESS, sección de firma por correo del 29/10/2026.
 
 ## 29/10/2026. Firma dibujada rechazada y entrada del alumno
 

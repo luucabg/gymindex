@@ -8,9 +8,9 @@ finalidades, vigencia ni procesamiento facial autorizado.
 
 | Recorrido | Implementación | Local | Externo y publicado | Validación humana pendiente |
 | --- | --- | --- | --- | --- |
-| Habilitar firma por correo | RPC con revisión y auditoría, anexo inmutable, reintento y aislamiento | Preserva filas completas de evidencia y condiciones; bloquea anónimo, instructor y otra academia; nueva versión principal sigue cerrando permisos | Migración 98 aplicada y comprobada en ambos proyectos; publicación del código pendiente | Revisar modalidad y condiciones de cada sede; el propietario autoriza adaptar este piloto |
-| Recibir, leer, firmar y retirar | PDF con anexo exacto, correo y revisión posterior existentes | Seis casos Chrome/WebKit/Android, más dos repeticiones del editor actualizado; correo local, firma larga, caída de red, tutor y dos hijos separados | Pendiente de nuevo correo real ficticio en staging | iPhone físico, identidad real y representación no se sustituyen por estas pruebas |
-| Documento y firmas anteriores | Render remoto condicional; originales intactos | Siete pruebas de PDF, seis idiomas, texto íntegro; cuatro páginas del piloto inspeccionadas | Nueve firmas confirmadas antes de la adaptación | Ocho fichas sin nacimiento; una menor fuera del piloto adulto |
+| Habilitar firma por correo | RPC con revisión y auditoría, anexo inmutable, reintento y aislamiento | Preserva filas completas de evidencia y condiciones; bloquea anónimo, instructor y otra academia; nueva versión principal sigue cerrando permisos | Migración 98 y código publicados y verificados en ambos proyectos | Revisar modalidad y condiciones de cada sede; el propietario autoriza adaptar este piloto |
+| Recibir, leer, firmar y retirar | PDF con anexo exacto, correo y revisión posterior existentes | Seis casos Chrome/WebKit/Android, más dos repeticiones del editor actualizado; correo local, firma larga, caída de red, tutor y dos hijos separados | Correo real con datos ficticios recibido y recorrido completo aprobado en staging | iPhone físico, identidad real y representación no se sustituyen por estas pruebas |
+| Documento y firmas anteriores | Render remoto condicional; originales intactos | Siete pruebas de PDF, seis idiomas, texto íntegro; cuatro páginas del piloto inspeccionadas | Nueve firmas comparadas antes y después: originales, fechas y huellas intactos | Ocho fichas sin nacimiento; una figura como menor y queda fuera del piloto adulto |
 
 Puerta local aprobada: 118 unitarias, 118 DB, tipos, lint y build. Migración 98
 aplicada en staging y producción con copias, comparación de todas las evidencias,
@@ -37,6 +37,31 @@ su casilla específica, distinta de la del tutor. Las observaciones de columnas
 protegidas de solicitudes y eventos se hacen con consulta limitada a la ficha
 ficticia y SQL de solo lectura; no se amplían permisos de la aplicación. Se
 conservan los fallos y se retoma el estado guardado, sin reenviar el correo.
+
+Publicado fadd978 en gymindex.app y staging.gymindex.app.
+CI 40921995663 y las dos puertas propias del mismo commit aprobadas.
+Migración 98 aplicada con copia y verificación en ambos proyectos. Resend aceptó
+un correo real de prueba, llegó a INBOX y el webhook confirmó delivered. Gmail
+confirmó SPF, DKIM y DMARC. Desde ese enlace en d63db9e,
+WebKit a 320 px completó lectura del PDF, firma ficticia larga, recuperación tras
+desconexión, revisión, descarga y retirada. Cero errores de página y sin desbordamiento.
+La identidad fue simulada: no es validación de ninguna persona real. La versión
+final añade únicamente la corrección del aviso para dirigir al anexo en ES/EN/PT,
+sin cambiar firma, correo, PDF ni retirada. Se revisó el diff y pasó tipos y lint.
+El ensayo se retomó tras corregir selectores adulto/tutor y observaciones de tablas
+protegidas del arnés. Los errores están conservados; no se rebajaron permisos.
+
+Anexo del piloto habilitado mediante la sesión de su propietario. Las nueve firmas
+conservan identificador, fecha, huella, política y plazos; versión principal 1 y texto
+base intactos. Cero nuevas solicitudes a participantes, referencias y sedes habilitadas.
+El anexo no exige repetir firmas. Ocho fichas no tienen fecha de nacimiento y una
+figura como menor con firma de tutor. Completar o cambiar nacimiento revoca el permiso
+por diseño; no editarlo automáticamente. Revisar la ficha menor antes de un piloto
+limitado a adultos. Safari/PWA físico y el reconocimiento con fotos siguen pendientes.
+
+Evidencia: .local/remote-pilot-20261029, incluidos hosted-result.json,
+pilot-after.local.json, migration, health, published-main-smoke y published-stage-smoke.
+Despliegues: dpl_6XstKHzVAtpwJpoTNKZFfK36SscC y dpl_EBtrgfmeQPEsa4VeYJTxGpHpDumK.
 
 ## 29/10/2026. Corrección del guardado de firmas y acceso del alumno
 

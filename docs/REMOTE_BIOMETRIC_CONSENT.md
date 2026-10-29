@@ -1,5 +1,12 @@
 # Permisos faciales por correo
 
+## Verificación del 29/10/2026
+
+Correo real recibido y recorrido con firma ficticia completado en d63db9e:
+PDF, pérdida de red, revisión y retirada. Último ajuste del aviso en fadd978.
+Migración 98 aplicada en ambos proyectos; nueve firmas del piloto conservadas.
+Versiones, capturas, errores del arnés y límites en RELEASE_READINESS.
+
 ## Anexo a un documento presencial existente
 
 Para añadir únicamente la modalidad de correo, el propietario o administrador

@@ -24,7 +24,32 @@ Comandos: node scripts/local-v3.mjs verify --payments-disabled;
 node --experimental-strip-types --test tests/consent-pdf.test.ts tests/db/remote-consent.test.ts;
 node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js
 test --config playwright.consent.config.ts tests/integration/remote-consent.spec.ts.
-Resultados finales y estado alojado se completan en la matriz antes del cierre.
+Resultados finales y estado alojado registrados a continuación.
+
+Publicado fadd978 en gymindex.app y staging.gymindex.app.
+CI 40921995663 y las dos puertas propias del mismo commit aprobadas.
+Migración 98 aplicada con copia y verificación en ambos proyectos. Resend aceptó
+un correo real de prueba, llegó a INBOX y el webhook confirmó delivered. Gmail
+confirmó SPF, DKIM y DMARC. Desde ese enlace en d63db9e,
+WebKit a 320 px completó lectura del PDF, firma ficticia larga, recuperación tras
+desconexión, revisión, descarga y retirada. Cero errores de página y sin desbordamiento.
+La identidad fue simulada: no es validación de ninguna persona real. La versión
+final añade únicamente la corrección del aviso para dirigir al anexo en ES/EN/PT,
+sin cambiar firma, correo, PDF ni retirada. Se revisó el diff y pasó tipos y lint.
+El ensayo se retomó tras corregir selectores adulto/tutor y observaciones de tablas
+protegidas del arnés. Los errores están conservados; no se rebajaron permisos.
+
+Anexo del piloto habilitado mediante la sesión de su propietario. Las nueve firmas
+conservan identificador, fecha, huella, política y plazos; versión principal 1 y texto
+base intactos. Cero nuevas solicitudes a participantes, referencias y sedes habilitadas.
+El anexo no exige repetir firmas. Ocho fichas no tienen fecha de nacimiento y una
+figura como menor con firma de tutor. Completar o cambiar nacimiento revoca el permiso
+por diseño; no editarlo automáticamente. Revisar la ficha menor antes de un piloto
+limitado a adultos. Safari/PWA físico y el reconocimiento con fotos siguen pendientes.
+
+Evidencia: .local/remote-pilot-20261029, incluidos hosted-result.json,
+pilot-after.local.json, migration, health, published-main-smoke y published-stage-smoke.
+Despliegues: dpl_6XstKHzVAtpwJpoTNKZFfK36SscC y dpl_EBtrgfmeQPEsa4VeYJTxGpHpDumK.
 
 ## 29/10/2026. Reparación de firma, correo y portal
 

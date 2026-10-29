@@ -1,5 +1,28 @@
 # Prueba privada en iPhone
 
+## Estado actual de las firmas, 29/10/2026
+
+Las nueve firmas del piloto ya están registradas. Añadir la modalidad de correo
+no las sustituye ni obliga a repetirlas. El anexo está habilitado en el
+[documento del piloto](https://staging.gymindex.app/es/app/o/07ed6319b0658b39/recognition?location=d936f455-9267-4c56-9301-46c61236c2a0#consent-policies).
+No pulses Guardar nueva versión revisada para añadir correo: esa acción cambia
+las condiciones y exige nuevas firmas.
+
+Para una persona que todavía no tenga un permiso firmado:
+
+1. Entra en su ficha desde [Alumnos del piloto](https://staging.gymindex.app/es/app/o/07ed6319b0658b39/students?location=d936f455-9267-4c56-9301-46c61236c2a0). Comprueba su nombre y nacimiento antes de firmar.
+2. En Permiso facial, introduce el correo del adulto que firmará y pulsa Enviar documento por correo.
+3. Esa persona abre Leer documento en su correo desde Safari. No necesita cuenta. Lee el PDF hasta el final, continúa, completa sus datos y dibuja su propia firma.
+4. Al enviar, debe aparecer Firma recibida. En su ficha, comprueba la identidad por el medio que realmente utilices y registra la comprobación. El correo por sí solo no acredita identidad ni representación.
+5. El firmante puede descargar el PDF y retirar el permiso desde el mismo enlace durante siete días. Después utiliza el contacto de privacidad del documento.
+
+El ensayo de correo alojado está realizado con identidad y firma ficticias,
+incluyendo revisión y retirada. No firmar en nombre de otra persona. El piloto
+facial actual es solo para adultos: una ficha consta como menor y debe revisarse
+antes del análisis. Ocho no tienen nacimiento; cambiarlo en fichas ya firmadas
+revoca el permiso por diseño, así que no corregir fechas sin planificar su renovación.
+No se han enviado nuevos correos a los participantes ni procesado sus fotos.
+
 Solo staging. El pago usa tarjeta ficticia; no introducir una tarjeta real.
 
 ## Acceso y aplicación
@@ -8,10 +31,13 @@ Solo staging. El pago usa tarjeta ficticia; no introducir una tarjeta real.
 2. Para instalarla, abre [Instalar en mi móvil](https://staging.gymindex.app/es/install), usa Compartir y Añadir a pantalla de inicio.
 3. Abre el icono instalado, cambia de sede, vuelve al listado y comprueba que el menú y los controles responden. Desde el resumen, activa modo avión: debe indicarse la falta de conexión. Desactívalo y recarga antes de seguir. Haz el pago con conexión, en Safari.
 
-## Firma presencial de los adultos
+## Firma presencial de nuevos participantes adultos
+
+Este recorrido solo se utiliza para una autorización nueva. Las nueve firmas
+actuales se conservan y no hay que repetirlas.
 
 1. Abre [los alumnos del piloto privado](https://staging.gymindex.app/es/app/o/07ed6319b0658b39/students?location=d936f455-9267-4c56-9301-46c61236c2a0).
-2. Abre la ficha correcta y comprueba nombre completo y fecha de nacimiento antes de firmar. Corrige el nombre de la ficha si solo aparece un nombre corto.
+2. Abre la ficha correcta y comprueba nombre completo y fecha de nacimiento antes de firmar. Si ya existe un permiso, cambiar esos datos obliga a renovarlo.
 3. En Permiso facial, pulsa Leer documento. La persona debe leer hasta el final y pulsar Continuar a la firma. Puede descargar el PDF.
 4. Elige El alumno, mayor de edad. Comprueba su documento original en persona y registra solo los últimos cuatro caracteres, incluida la letra si está dentro de esos cuatro. Escribe tu nombre completo como responsable presente.
 5. La persona marca su consentimiento si lo acepta, dibuja su propia firma con el dedo y pulsa Firmar y guardar permiso. No firmes por ella.

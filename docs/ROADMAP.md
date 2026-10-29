@@ -2,9 +2,16 @@
 
 ## Entrega del 29/10/2026: modalidad de firma remota
 
-Anexo de firma por correo implementado y probado localmente. Conservar originales,
-aplicar migración compatible y completar la comprobación alojada. No activar
+Anexo de firma por correo implementado, probado y publicado. Migración compatible
+aplicada con conservación de originales y comprobación alojada completada. No activar
 biometría ni cobros. Estado por entorno y bloqueos en RELEASE_READINESS.
+
+Publicado fadd978 en producción y staging con CI y puertas propias
+aprobadas. Correo real de prueba y recorrido móvil con firma ficticia comprobados.
+Anexo habilitado en el piloto: nueve firmas originales y texto base intactos.
+Una ficha figura como menor, fuera del piloto adulto; no se han procesado fotos.
+La prueba física en iPhone sigue pendiente. Evidencia, versiones y límites en
+RELEASE_READINESS, sección de firma por correo del 29/10/2026.
 
 ## 29/10/2026. Bloque de firma y acceso personal
 

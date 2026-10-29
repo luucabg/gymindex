@@ -13,6 +13,13 @@ Capturas Chrome, WebKit y Android y PDF en .local/qa/remote-* y
 .local/remote-pilot-20261029. Sin desbordamiento de página en pruebas a 320 px.
 Prueba física en iPhone y evidencia alojada final se distinguen en RELEASE_READINESS.
 
+Publicado fadd978 en producción y staging con CI y puertas propias
+aprobadas. Correo real de prueba y recorrido móvil con firma ficticia comprobados.
+Anexo habilitado en el piloto: nueve firmas originales y texto base intactos.
+Una ficha figura como menor, fuera del piloto adulto; no se han procesado fotos.
+La prueba física en iPhone sigue pendiente. Evidencia, versiones y límites en
+RELEASE_READINESS, sección de firma por correo del 29/10/2026.
+
 ## 29/10/2026. Firma y área personal
 
 Cobertura real: consentimiento presencial, remoto de tutor, retirada, foto en
