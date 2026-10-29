@@ -1,5 +1,14 @@
 # Roadmap vigente
 
+## 29/10/2026. Revisión facial antes del piloto
+
+Implementada y verificada en local la recuperación de fotos, revisión por cara
+y paginación. 40 casos móviles distintos, 32 PWA, cámara sintética, concurrencia
+y puerta completa aprobados. Publicación y comprobación alojada en curso;
+RELEASE_READINESS mantiene el estado único por recorrido. Sin migración nueva.
+Siguen pendientes las firmas auténticas, iPhone físico y lote limitado en staging;
+no se habilitan biometría de producción ni cuotas deportivas reales.
+
 ## 28/10/2026. Fiabilidad del pagador y regresión funcional
 
 748e3e1 publicado y comprobado en producción; migración 96 verificada en ambos

@@ -61,3 +61,96 @@ test('lost confirmation can be retried without duplicating attendance',async({pa
  await save.click();await expect(page.locator('.face-review-list')).toHaveCount(0);await page.reload();
  expect((await owner.db.from('attendance_records').select('student_id',{count:'exact'}).eq('session_id',session)).count).toBe(1);
 });
+
+test('a missing review photo blocks confirmation and reload restores the same assignments',async({page},info)=>{
+ let unavailable=true,blockedDownloads=0;
+ // Install before the first image load: WebKit can reuse an image already in memory.
+ await page.route('**/api/files/*',route=>{
+  if(route.request().method()==='GET'&&unavailable){blockedDownloads++;return route.abort('failed');}
+  return route.continue();
+ });
+ const {owner,session,form,save,unknown}=await reviewFixture(page);
+ await unknown.getByRole('combobox').selectOption('ignore');
+ await expect(save).toBeDisabled();
+ await expect(form.getByRole('alert')).toContainText('No se ha podido cargar la foto');
+ expect(blockedDownloads).toBeGreaterThan(0);
+ expect((await owner.db.from('attendance_records').select('student_id',{count:'exact'}).eq('session_id',session)).count).toBe(0);
+ unavailable=false;
+ await form.getByRole('button',{name:'Volver a cargar la foto',exact:true}).click();
+ await expect(unknown.getByRole('combobox')).toHaveValue('ignore');
+ await expect(save).toBeEnabled();
+ await expect(form.locator('.face-portrait canvas')).toHaveCount(2);
+ await page.setViewportSize({width:320,height:740});
+ await unknown.scrollIntoViewIfNeeded();
+ mkdirSync('.local/facial-review-20261029',{recursive:true});
+ await page.screenshot({path:`.local/facial-review-20261029/photo-recovery-${info.project.name}.png`});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await save.click();await expect(page.locator('.face-review-list')).toHaveCount(0);
+ expect((await owner.db.from('attendance_records').select('student_id',{count:'exact'}).eq('session_id',session)).count).toBe(1);
+});
+
+test('review history is paged without truncating faces and older jobs remain reachable',async({page})=>{
+ const {owner,session}=await reviewFixture(page);
+ // Synthetic metadata only. Six legal maximum-size results exceed the API's 1000-row cap.
+ for(let n=0;n<6;n++){
+  const object=randomUUID(),job=randomUUID();
+  maintenance(`insert into public.stored_objects(id,organization_id,location_id,session_id,uploaded_by,purpose,staging_key,final_key,status,expected_bytes,expires_at)
+   values('${object}','${owner.org.id}','${owner.location}','${session}','${owner.id}','class_photo','staging/${object}','private/${owner.org.id}/${object}','ready',100,now()+interval '1 day');
+   insert into public.recognition_jobs(id,organization_id,location_id,session_id,object_id,requested_by,provider,status,created_at)
+   values('${job}','${owner.org.id}','${owner.location}','${session}','${object}','${owner.id}','fixture','needs_review',now()+interval '${n+1} seconds');
+   insert into public.recognition_candidates(job_id,organization_id,location_id,face_index)
+   select '${job}','${owner.org.id}','${owner.location}',i from generate_series(0,199) i;`);
+ }
+ await page.reload();
+ await expect(page.locator('.face-review-list')).toHaveCount(5);
+ await expect(page.locator('.face-choice')).toHaveCount(1000);
+ const history=page.getByRole('navigation',{name:'Páginas de revisiones',exact:true});
+ await history.getByRole('link',{name:'Revisiones anteriores',exact:true}).click();
+ await expect(page.locator('.face-review-list')).toHaveCount(2);
+ await expect(page.locator('.face-choice')).toHaveCount(202);
+ expect(new URL(page.url()).searchParams.get('location')).toBe(owner.location);
+ await history.getByRole('link',{name:'Más recientes',exact:true}).click();
+ await expect(page.locator('.face-choice')).toHaveCount(1000);
+});
+
+test('review rejects a withdrawn permission without losing the form and hides unrelated jobs',async({page})=>{
+ const {owner,session,ids,form,save,unknown}=await reviewFixture(page);
+ await unknown.getByRole('combobox').selectOption('ignore');await expect(save).toBeEnabled();
+ expect((await owner.db.rpc('set_recognition_permission',{p_student:ids[0],p_state:'revoked',p_evidence:'Synthetic withdrawal before review'})).error).toBeNull();
+ await save.click();await expect(form.getByRole('alert')).toContainText('Esta revisión ya no está disponible');
+ expect((await owner.db.from('attendance_records').select('student_id',{count:'exact'}).eq('session_id',session)).count).toBe(0);
+ await expect(unknown.getByRole('combobox')).toHaveValue('ignore');
+ const job=(await owner.db.from('recognition_jobs').select('id').eq('session_id',session).single()).data!.id;
+ const other=await academy();
+ await login(page,other,other.base);
+ for(const requestedJob of [job,'invalid']){
+  const response=await page.goto(`${other.base}/recognition?job=${requestedJob}`);
+  // Next can stream the not-found UI after a 200 shell. Assert denial and no leaked content.
+  await expect(page.getByRole('heading',{name:'404',exact:true})).toBeVisible();
+  await expect(page.locator('.face-review-list,.face-group')).toHaveCount(0);
+  const html=await response!.text();
+  expect(html).not.toContain(ids[0]);expect(html).not.toContain('Synthetic class');
+ }
+});
+
+for(const locale of ['es','en','pt'] as const)test(`${locale}: direct photo review stays readable at 320px and reuses one image for its face portraits`,async({page},info)=>{
+ const {owner,session}=await reviewFixture(page);
+ const job=(await owner.db.from('recognition_jobs').select('id').eq('session_id',session).single()).data!.id;
+ const downloads:string[]=[];
+ page.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/api/files/'))downloads.push(r.url());});
+ await page.setViewportSize({width:320,height:740});
+ await page.goto(`${owner.base.replace('/es/',`/${locale}/`)}/recognition?location=${owner.location}&job=${job}`);
+ await expect(page.locator('#consent-policies')).toHaveCount(0);
+ await expect(page.locator('.face-portrait canvas')).toHaveCount(2);
+ await expect.poll(()=>page.locator('.face-portrait canvas').first().evaluate((canvas:HTMLCanvasElement)=>canvas.getContext('2d')!.getImageData(72,72,1,1).data[3])).toBe(255);
+ expect(downloads).toHaveLength(1);
+ const unknown=page.locator('.face-choice').nth(1);
+ await unknown.scrollIntoViewIfNeeded();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ for(const input of await unknown.locator('input,select').all()){
+  const size=await input.evaluate(el=>({font:parseFloat(getComputedStyle(el).fontSize),height:el.getBoundingClientRect().height}));
+  expect(size.font).toBeGreaterThanOrEqual(16);expect(size.height).toBeGreaterThanOrEqual(44);
+ }
+ mkdirSync('.local/facial-review-20261029',{recursive:true});
+ await page.screenshot({path:`.local/facial-review-20261029/review-${locale}-${info.project.name}.png`});
+});

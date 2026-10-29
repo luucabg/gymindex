@@ -47,3 +47,11 @@ body:has(.consent-reader[open]){overflow:hidden}
 .face-group{position:relative;width:100%;margin:18px 0}.face-group>img{display:block;width:100%;height:auto;border-radius:8px}.face-box{position:absolute;border:2px solid #fff;outline:1px solid var(--blue);pointer-events:none}.face-box b{position:absolute;top:-23px;left:-2px;background:var(--blue);color:white;font-size:12px;min-width:22px;text-align:center;border-radius:3px;padding:2px}
 .face-review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0}.face-choice{min-width:0;border:1px solid var(--line);padding:16px;border-radius:10px}.face-choice h3{margin:0 0 15px;font-size:16px;display:flex;justify-content:space-between;gap:10px}.face-choice h3 span{font-size:13px;color:var(--muted)}.face-choice label{margin-top:12px}.face-choice small{display:block;font-size:12px;color:var(--muted);line-height:1.6;margin-top:8px}.recognition-start{margin-top:18px}.recognition-start .consent-check{display:flex;align-items:flex-start;gap:12px;font-size:13px;line-height:1.6;margin-bottom:14px}.recognition-start input{width:22px;height:22px;flex:none;margin-top:2px}.recognition-pending{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.6}.recognition-pending svg{flex:none}
 @media(max-width:720px){.face-review-list{grid-template-columns:1fr}.recognition-start .button{width:100%}}
+.face-group>img[hidden]{display:none}
+.face-choice-heading{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.face-choice-heading>div{min-width:0;overflow-wrap:anywhere}
+.face-choice-heading h3{display:block;margin:0 0 6px}
+.face-choice-heading p{margin:0}
+.face-portrait{display:grid;place-items:center;width:96px;height:96px;flex:none;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.face-portrait canvas{display:block;width:100%;height:100%}
+.face-choice>.field-hint{font-size:14px;line-height:1.6}

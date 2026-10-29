@@ -1,5 +1,64 @@
 # Entrega y reanudación
 
+## 29/10/2026. Revisión facial y pruebas móviles
+
+Implementación local terminada, publicación en curso. Sin migraciones nuevas;
+96 sigue instalada en ambos proyectos. No repetir pagos, análisis AWS ni firmas.
+Los nueve participantes reales permanecen fuera de estas pruebas sintéticas.
+
+Cambios: face-review.tsx exige la foto cargada antes de confirmar y permite
+recargarla conservando decisiones; vistas cercanas en canvas reutilizan la
+imagen en memoria, sin almacenar recortes ni descargarla por cada cara.
+recognition-page.tsx pagina cinco trabajos y no consulta candidatos terminados;
+1.202 resultados sintéticos no se truncan. El enlace directo evita el editor
+legal y valida el trabajo dentro de la organización. actions.ts traduce errores
+concretos sin mostrar detalles internos ni alterar permisos.
+
+Comandos y resultados, `.local/facial-review-20261029`:
+
+- `node scripts/local-v3.mjs verify --payments-disabled`: release.log,
+  116 unitarias, 115 DB, tipos, lint y build aprobados.
+- `node --experimental-strip-types --test tests/rekognition.test.ts
+  tests/consent-signature.test.ts tests/consent-pdf.test.ts`: 22 aprobados,
+  proveedor simulado. database-targeted.log contiene 26 pruebas dirigidas DB.
+- `node scripts/local-v3.mjs script --experimental-strip-types --test
+  tests/integration/recognition-concurrency.test.ts
+  tests/integration/consent-concurrency.test.ts`: dos aprobados con conexiones
+  concurrentes a PostgreSQL local.
+- `node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test
+  --config .local/facial-review-20261029/playwright.config.mjs`: primera matriz
+  37 aprobados, tres fallos de comprobación y dos omisiones de cámara. Corrección
+  documentada en RELEASE_READINESS; mobile-retry.log, cuatro aprobados.
+  Cuarenta casos móviles distintos aprobados. No borrar los fallos originales.
+- Con servidor `node scripts/local-v3.mjs start --payments-disabled`, seis
+  repeticiones de imagen ausente, permiso retirado y firma alemana aprobadas en
+  build-browser.log. Cámara sintética en playwright.consent.config.ts,
+  consent-desktop, un caso aprobado.
+- Con PWA_BASE_URL=http://127.0.0.1:3001 y playwright.pwa.config.ts: 32 aprobados,
+  uno omitido porque el teclado virtual no corresponde a escritorio. CLI real
+  inspeccionado a 1440 y 320 px, selección y guardado, cero errores de consola.
+- Detector Impeccable ejecutado una vez: 42 avisos de CSS previo y uno por la
+  explicación a 14 px, conservada para legibilidad y coherencia con el documento
+  existente. Sin avisos de componentes. Capturas ES/EN/PT y CLI revisadas.
+
+Docker se recuperó sin borrar volúmenes: detenido el motor, se conservaron las
+dos carpetas de sockets como run.preserved-20261029 y
+docker-secrets-engine.preserved-20261029. Motor 29.7.2 y Supabase local sanos.
+No volver a aplicar esta reparación si el motor funciona.
+
+Prueba alojada preparada con identidad, academia, dos alumnos e imagen lisa
+ficticios, separada del equipo privado real. El usuario sintético antiguo ya
+no tenía prueba gratuita; se respetó el rechazo y no se amplió su plazo.
+El primer aprovisionamiento omitía reviewed_at en la configuración ficticia y
+fue rechazado, sin llamadas AWS. Se corrigió solo el fixture y se prepararon
+dos candidatos. hosted-review.mjs browser y cleanup quedan pendientes tras
+publicar. Cleanup debe cerrar el fixture y verificar la ausencia del archivo
+en R2, manteniendo sedes y cupos reales desactivados.
+
+Square: la respuesta /28325/5 no corrige STORE. Evidencia externa estricta
+conservada en .local/square-support-20261028/sca-isolated.local.json; tokenización
+con error purchaseDetails, cero pagos. No repetirla por rutina ni activar live.
+
 ## 28/10/2026. Revisión de fiabilidad publicada
 
 Versión final 1d35127 publicada en producción y staging con CI 40689638213

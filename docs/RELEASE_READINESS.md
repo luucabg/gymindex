@@ -1,5 +1,59 @@
 # Preparación del piloto de gymindex
 
+## 29/10/2026. Revisión facial, permisos y móvil
+
+Estado de este bloque: implementado y comprobado en local; publicación y prueba
+alojada pendientes de cerrar en esta sesión. No cambia migraciones, contratos,
+precios ni permisos. La biometría de producción sigue cerrada. Esta sección
+actualiza solo el alcance indicado y conserva el resto de bloqueos anteriores.
+
+| Recorrido y alcance | Implementación | Prueba local | Sandbox externo | Publicado | Humano pendiente | Bloqueo, evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Revisar una foto antes de guardar | No permite confirmar sin imagen cargada; reintento conserva las asignaciones; cada cara tiene su vista cercana sin otra descarga | Regresión roja y verde, 40 casos móviles distintos Chrome/WebKit del bloque; seis repeticiones con build aprobadas | Preparada imagen lisa en R2 y coincidencias ficticias, sin AWS; navegador alojado pendiente | Pendiente de cierre | Lote autorizado con fotos distintas e iPhone físico | face-review.tsx, actions.ts; photo-red, review-green-2, mobile-matrix, mobile-retry y build-browser |
+| Historial completo de revisiones | Cinco trabajos por página, orden estable y candidatos solo de trabajos pendientes; acceso directo a una revisión | 1.202 candidatos sintéticos repartidos en dos páginas, sin truncado; filtro de sede conservado | Sin análisis nuevo | Pendiente de cierre | Ninguna para paginación | recognition-page.tsx; history-red y mobile-matrix |
+| Firma, retirada e aislamiento | Reglas existentes conservadas; mensajes de error específicos y enlaces inválidos sin contenido ajeno | PDF, idiomas, firma presencial y remota, tutela, dos hijos, retirada, archivos privados; 26 casos DB dirigidos y dos carreras en PostgreSQL real aprobados | No sustituye las firmas de los nueve participantes | Pendiente de cierre | Firmas auténticas y validación de identidad del piloto | database-targeted, concurrency y mobile-matrix |
+| PWA y cámara | Sin rediseño ni dependencias nuevas; presentación de revisión adaptada a 320 px | 32 casos PWA aprobados; uno omitido por teclado virtual en escritorio. Cámara sintética: captura, apagado de pistas y subida explícita aprobados. Playwright CLI interactivo sin errores | No acredita cámara ni instalación en iPhone físico | Pendiente de cierre | Safari y PWA en el dispositivo del propietario | pwa, camera, cli-desktop, cli-mobile y cli-saved-mobile |
+
+Puerta completa: 116 unitarias, 115 DB, tipos generados, TypeScript, lint y build
+aprobados. Veintidós pruebas dirigidas de proveedor simulado, firma y PDF también
+aprobadas; están incluidas en las unitarias, no se suman como cobertura adicional.
+Evidencias en `.local/facial-review-20261029`, fuera de Git y sin fotos reales.
+Las imágenes lisas permiten comprobar interfaz y transporte, no precisión facial.
+
+Fallos de verificación conservados: la primera matriz terminó con 37 aprobados,
+tres fallos y dos omisiones de cámara. Dos fallos exigían un HTTP 404 aunque Next
+ya había enviado una respuesta progresiva 200; ahora se comprueba pantalla de
+denegación, ausencia de formulario y ausencia de datos ajenos en la respuesta.
+El tercero no inyectaba el fallo de imagen en WebKit porque reutilizaba la imagen
+ya cargada. La interrupción se instala antes de cargarla y se exige comprobar
+que interceptó una descarga. Los cuatro casos repetidos aprueban. No se han
+retirado controles de la aplicación ni ocultado fallos.
+
+El aviso de hidratación observado en desarrollo señalaba el estilo
+`caret-color: transparent` añadido por la captura automatizada. La repetición
+con build de producción, incluida la firma alemana, no presenta ese aviso.
+Detector Impeccable: 43 avisos informativos, 42 del CSS anterior y uno por los
+14 px de la nueva explicación de cada cara. Se conservan intencionadamente:
+mejoran la lectura frente a los 13 px heredados y coinciden con las notas del
+documento y la firma existentes. Sin avisos de los componentes modificados.
+No se retoca CSS ajeno.
+
+Salud alojada consultada en modo lectura: migración 96, cuatro ejecutores sin
+avisos, pendientes ni fallos en ambos entornos; cero sedes y cupos faciales
+habilitados. No se repite recuperación completa, renovación mensual ni una
+prueba financiera. La preparación alojada rechazó correctamente el usuario de
+pruebas cuya prueba gratuita había vencido, también al intentar otra academia.
+Se crea una identidad ficticia nueva sin ampliar aquel plazo. Los intentos
+fallidos de preparación se conservan y no afectan al equipo de participantes.
+
+Square respondió en el foro: recomienda Sandbox para desarrollo y una cuenta
+real separada para la validación final con cargo y devolución. No aporta un
+arreglo para el error STORE. La reproducción externa estricta del 28/10 sigue
+fallando por `purchaseDetails`, aunque devuelve un token; no crea pagos.
+Se conservan la recuperación ya publicada y la exigencia de validación externa.
+Referencia: https://developer.squareup.com/forums/t/sandbox-store-challenge-typeerror-and-monthly-cancellation-date-mismatch/28325/5.
+No se autoriza ni ejecuta el cargo real sugerido por el proveedor.
+
 ## 28/10/2026. Revisión de fiabilidad y recuperación del pagador
 
 Versión 1d35127 publicada y comprobada en producción y staging, con CI

@@ -1,5 +1,22 @@
 # Estado vigente de gymindex
 
+## 29/10/2026. Revisión facial y móvil
+
+Corregidos en local dos defectos reproducidos: confirmación de asistencia sin
+haber cargado la foto y límite de candidatos del historial sin paginación.
+Vista cercana de cada cara reutilizando la misma imagen, enlace directo sin
+el editor de documentos y errores de revisión con una acción clara, en ES/EN/PT.
+40 casos móviles distintos, 32 PWA, una cámara sintética y dos carreras reales
+de PostgreSQL aprobados. Puerta de 116 unitarias, 115 DB, tipos, lint y build
+aprobada; seis recorridos repetidos con build también aprobados.
+
+Publicación y prueba alojada pendientes de cerrar en esta sesión. Sin migración
+nueva. Estado por recorrido y fallos conservados en RELEASE_READINESS; evidencias
+en .local/facial-review-20261029. No se procesan las fotos de participantes, no
+se sustituyen sus firmas y no se habilitan biometría ni cuotas deportivas reales.
+Square ha respondido, sin resolver el error del simulador STORE; se conserva
+el bloqueo de validación externa, no se realiza su sugerencia de cargo real.
+
 ## 28/10/2026. Revisión amplia de fiabilidad
 
 748e3e1 corrige dos defectos confirmados: una segunda petición de cambio de

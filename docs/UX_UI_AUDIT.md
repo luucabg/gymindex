@@ -1,5 +1,33 @@
 # Auditoría UX/UI de gymindex
 
+## 29/10/2026. Foto, revisión de caras y recuperación móvil
+
+Defectos reproducidos: el botón de confirmar seguía disponible sin foto cargada;
+el listado consultaba hasta treinta trabajos cuyos candidatos podían superar
+el máximo de 1.000 filas de la API, sin acceso a revisiones anteriores.
+Corregidos con bloqueo explícito durante carga o error, reintento que conserva
+asignaciones y páginas de cinco trabajos con orden estable.
+
+Mejora de usabilidad: cada propuesta muestra su cara cerca del selector y el
+enlace directo abre la tarea sin obligar a atravesar el editor del documento.
+Es una decisión de interfaz, no una mejora medida de precisión. No crea ni
+guarda referencias faciales. Se usa la imagen ya descargada, sin peticiones
+adicionales por cara. Mensajes de rechazo breves y específicos en ES/EN/PT.
+
+Comprobados 40 casos móviles distintos de fotos, firma, PDF, tutela, aislamiento,
+reintento y retirada. A 320 px: campos de al menos 16 px, controles de 44 px,
+sin desbordamiento horizontal; captura revisada con botón fuera de la barra
+inferior. Seis repeticiones con build aprobadas. CLI en escritorio y móvil:
+selección, confirmación y estado Guardado, sin errores o avisos de consola.
+32 casos PWA y cámara sintética aprobados. No equivale a uso en un iPhone físico.
+
+Impeccable conserva la dirección de marca; no es un rediseño que requiera nuevos
+componentes de catálogo. Detector ejecutado una vez: 42 avisos informativos del
+CSS anterior y uno por el texto a 14 px. Se mantiene para facilitar la lectura,
+con el tamaño ya usado en notas del documento y firma. Sin avisos en los
+componentes. Se conservan las pruebas fallidas y sus correcciones en
+RELEASE_READINESS. Evidencias en .local/facial-review-20261029.
+
 ## 28/10/2026. Recuperación del pagador y comprobación transversal
 
 Defectos comprobados: la interfaz conservaba el estado verificado tras caducar
