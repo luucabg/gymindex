@@ -1,5 +1,17 @@
 # Estado vigente de gymindex
 
+## 29/10/2026. Lote privado preparado para comparar fotografías
+
+Nueve firmas adultas vigentes comprobadas, incluida la renovación tras corregir
+un nacimiento. Seis retratos subidos por el propietario de staging y referencias
+reales preparadas en AWS Frankfurt. Segunda foto guardada en una clase aislada;
+comparación y asistencias sin ejecutar. Tres personas con permiso quedan sin
+referencia para probar desconocidos. Cupo de nueve operaciones y archivos hasta
+el 01/11 a las 21:15, Madrid. Producción facial cerrada. Diecinueve pruebas
+dirigidas aprobadas; vistas 390/320 px sin desbordamiento y salud sin incidencias.
+Sin cambios de runtime, migraciones ni cobros. Detalle, límites de identificación
+y siguientes pasos en RELEASE_READINESS y PILOT_IPHONE. No repetir indexaciones.
+
 ## 29/10/2026. Firma por correo sin sustituir permisos del piloto
 
 Anexo de modalidad separado de las condiciones biométricas, con aprobación

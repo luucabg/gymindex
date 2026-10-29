@@ -1,5 +1,24 @@
 # Prueba privada en iPhone
 
+## Reconocimiento preparado, 29/10/2026
+
+Las nueve personas tienen permiso adulto vigente según la aplicación. Seis
+referencias están preparadas con la primera foto y la segunda ya está subida.
+Disponible hasta el 01/11/2026 a las 21:15, hora de Madrid.
+
+1. En Safari, entra en [la clase preparada](https://staging.gymindex.app/es/app/o/07ed6319b0658b39/classes/5c909aa2-540c-4f9c-8521-6e149942a6b2#class-photos) con la cuenta propietaria del piloto.
+2. Marca Solo aparecen personas con permiso biométrico vigente y pulsa una vez Reconocer y revisar. No subas otra foto ni prepares más referencias para este ensayo.
+3. Espera el resultado. Si no vuelve automáticamente, abre la revisión desde la foto o actualiza la página. No repitas mientras aparezca En proceso.
+4. Comprueba las ocho caras. Esperamos cinco propuestas conocidas y tres sin referencia. Desconocido no significa falta de permiso: no hemos preparado su referencia.
+5. Busca y asigna la ficha correcta a cada desconocido con ayuda del TXT aportado, o elige No registrar si no puedes comprobarlo. Revisa también los conocidos y que no aparezca la referencia ausente.
+6. Guarda después de revisar todas las caras. Si asignaste a las ocho personas, comprueba ocho presentes, sin duplicados, y la novena ausente. Son registros de esta prueba privada.
+7. Comprueba el resultado desde el icono de la PWA. Comunica los errores con su hora. Después cerraremos el lote y verificaremos el borrado de referencias, fotos y asistencias de prueba.
+
+Ya comprobado: seis referencias reales, nueve firmas técnicas vigentes, foto
+privada cargada y botón condicionado a la confirmación, a 390/320 px. Comparación
+del grupo y revisión en iPhone físico pendientes. Cupo limitado a una comparación
+de ocho caras, sin renovación automática.
+
 ## Estado actual de las firmas, 29/10/2026
 
 Las nueve firmas del piloto ya están registradas. Añadir la modalidad de correo
@@ -18,10 +37,12 @@ Para una persona que todavía no tenga un permiso firmado:
 
 El ensayo de correo alojado está realizado con identidad y firma ficticias,
 incluyendo revisión y retirada. No firmar en nombre de otra persona. El piloto
-facial actual es solo para adultos: una ficha consta como menor y debe revisarse
-antes del análisis. Ocho no tienen nacimiento; cambiarlo en fichas ya firmadas
+facial actual es solo para adultos: la ficha con nacimiento incorrecto ya se
+corrigió y su participante volvió a firmar. Ocho no tienen nacimiento;
+cambiarlo en fichas ya firmadas
 revoca el permiso por diseño, así que no corregir fechas sin planificar su renovación.
-No se han enviado nuevos correos a los participantes ni procesado sus fotos.
+No se han enviado nuevos correos a los participantes. Seis referencias de la
+primera foto están preparadas; la comparación de la segunda sigue pendiente.
 
 Solo staging. El pago usa tarjeta ficticia; no introducir una tarjeta real.
 

@@ -1,5 +1,25 @@
 # Preparación del piloto facial
 
+## 29/10/2026. Referencias reales preparadas en staging
+
+El bloqueo anterior de firmas queda resuelto para esta preparación: nueve
+permisos adultos vigentes, con nueva firma tras una corrección de nacimiento
+autorizada. Seis retratos de la primera foto están en las fichas privadas y
+preparados por el worker alojado, con doce operaciones AWS. ListFaces confirma
+seis vectores vinculados exactamente a esas referencias. No hay vectores extra.
+
+La segunda fotografía está guardada en una sesión puntual. Se dejan tres
+participantes con permiso sin referencia y una referencia ausente. Comparación
+y asistencias sin ejecutar. Cupo de nueve operaciones y archivos temporales
+hasta el 01/11/2026 a las 21:15, Madrid. No ampliar el cupo ni indexar a los tres
+desconocidos antes del contraste. Al validar el lote se cerrarán los permisos y
+se comprobará el borrado físico; esa comprobación sigue pendiente.
+
+Guion en PILOT_IPHONE y estado y límites en RELEASE_READINESS. Diecinueve pruebas
+dirigidas aprobadas; vistas de ventana 390/320 px comprobadas, sin sustituir un
+iPhone físico. Evidencia privada en .local/facial-preparation-20261029. Producción
+facial cerrada. No cambia el código publicado.
+
 ## 29/10/2026. Nueve firmas y anexo de correo
 
 Publicado fadd978 en gymindex.app y staging.gymindex.app.

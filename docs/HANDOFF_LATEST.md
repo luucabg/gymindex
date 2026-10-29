@@ -1,5 +1,37 @@
 # Entrega y reanudación
 
+## 29/10/2026. Preparación alojada del lote facial
+
+Encargo completado en su alcance de preparación. Nueve permisos adultos vigentes,
+diez justificantes contando el original retirado, seis fotos de referencia y
+seis vectores ready de una sola colección de staging en eu-central-1. Doce
+operaciones consumidas; ListFaces confirma correspondencia exacta. Tres personas
+con permiso no se indexan. Firmas, huellas y plazos intactos desde el inicio.
+
+Una sesión puntual y su segunda foto están guardadas. Cero comparaciones y
+asistencias. Cupo de nueve operaciones, umbral 99 y caducidad del cupo y archivos
+el 01/11/2026 a las 21:15, Madrid. No rellenar el cupo automáticamente. El contador
+local incluye conservadoramente las nueve operaciones reservadas; no es factura.
+
+Evidencia en .local/facial-preparation-20261029. ready.local.json contiene la clase
+y el objeto; prepared.local.json vincula códigos del TXT con fichas actuales.
+No usar los UUID ficticios de 20/10. No repetir provision.mjs ni ready.mjs.
+audit.mjs y state.mjs son consultas de solo lectura. Comprobaciones: prepare,
+provision, verify-aws, state y ready. Pruebas ejecutadas:
+node --experimental-strip-types --test tests/rekognition.test.ts
+tests/db/recognition.test.ts tests/db/face-preparation.test.ts. Diecinueve aprobadas.
+Vistas 390/320 px con imagen cargada, sin desbordamiento ni errores de consola.
+Producción facial cerrada y salud alojada sin avisos en ambos entornos.
+check-isolation.mjs confirma RLS de archivos, referencias y permisos contra otra
+academia ficticia, lista facial denegada y foto anónima con 401.
+
+Pendiente: comparación y revisión desde el iPhone. Cinco coincidencias y tres
+desconocidos son objetivos, todavía no resultados alojados. Después, cerrar los
+permisos del lote y verificar borrado AWS/R2 y retirada de asistencias de prueba.
+No renovar firmas ni modificar nombres o fechas por inferencia. Límites de
+identificación de varios justificantes en RELEASE_READINESS. No cambia el runtime
+publicado fadd978 ni las migraciones. No activar biometría de producción.
+
 ## 29/10/2026. Anexo remoto del piloto
 
 Encargo vigente: adaptar el documento del piloto a firma por correo, conservar las

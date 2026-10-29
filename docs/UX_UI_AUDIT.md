@@ -1,5 +1,15 @@
 # Auditoría UX/UI de gymindex
 
+## 29/10/2026. Preparación del piloto facial alojado
+
+Recorrido observado con sesión propietaria: nueve firmas vigentes, seis subidas
+de retratos, referencias individuales con confirmación real del proveedor, alta
+de sesión puntual y subida de otra foto de grupo. Comparación sin enviar.
+Vistas 390/320 px: foto cargada, controles contenidos, confirmación que habilita
+Reconocer y revisar y cero errores de consola. Comprobación de ventana, no Safari
+ni cámara físicos. Capturas en .local/facial-preparation-20261029. Sin cambios de
+interfaz ni de los permisos de los usuarios.
+
 ## 29/10/2026. Firma por correo sin repetir permisos
 
 Cobertura: propietario configura anexo, destinatario lee y firma sin cuenta,

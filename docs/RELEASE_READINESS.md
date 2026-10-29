@@ -1,5 +1,48 @@
 # Preparación del piloto de gymindex
 
+## 29/10/2026. Lote facial privado preparado para el iPhone
+
+Esta sección sustituye el bloqueo anterior de firmas. Nueve permisos adultos
+vigentes según la aplicación: política activa, evidencia, responsable presente,
+nombre y nacimiento de la copia y huella comprobados. Una fecha incorrecta se
+corrigió por indicación del propietario y el participante volvió a firmar como
+adulto; su original de tutor permanece retirado. No se reescriben justificantes.
+
+| Alcance | Preparación y evidencia | Verificación pendiente |
+| --- | --- | --- |
+| Referencias | Seis retratos de la primera foto subidos mediante la sesión del propietario; seis altas reales por el worker alojado. Doce operaciones AWS. ListFaces confirma exactamente los seis vectores y sus referencias, en Frankfurt | Retirada y comprobación de borrado al cerrar el lote |
+| Foto de contraste | Segunda foto distinta, ocho personas, R2 privado y sesión puntual. Cero comparaciones y asistencias | Lanzar y revisar: cinco coincidencias, tres desconocidos y una referencia ausente son objetivos, todavía no resultados de este recorrido alojado |
+| Desconocidos | Tres participantes con permiso, sin foto individual ni vector. Correspondencia con el TXT aportado y los UUID actuales de staging | Asignarlos manualmente o elegir No registrar al revisar |
+| Móvil | Imagen cargada, confirmación que habilita el botón, controles contenidos y cero errores de consola a 390/320 px | Safari y PWA físicos. La comprobación de ventana no los sustituye |
+| Límite | Solo una sede privada, umbral 99 y nueve operaciones para la comparación. Cupo, foto de grupo y seis retratos caducan el 01/11/2026 a las 21:15, Madrid | No rellenar el cupo por rutina; comprobar borrado físico tras el cierre o caducidad |
+
+Diecinueve pruebas dirigidas aprobadas: adaptador, preparación y permisos. Su
+transporte está simulado; las seis indexaciones y ListFaces son externos reales.
+Producción conserva cero sedes y cupos faciales. Salud de correo, cobros, archivos
+y reconocimiento sin pendientes, fallos ni avisos en ambos entornos. No cambia
+código ni migraciones; la aplicación sigue en fadd978. Sin cargos deportivos.
+En staging se ha comprobado además que otra academia no puede leer los objetos,
+referencias ni consentimientos de este lote, ni consultar su lista facial.
+La foto rechaza acceso anónimo con 401. Son lecturas alojadas con un usuario
+ficticio de otra organización, sin crear datos ni enviar análisis.
+
+Evidencia privada en .local/facial-preparation-20261029: consent-audit, prepared,
+before-enrollment, provisioned, hosted-state, ready, aws-verified, targeted-tests
+y mobile-check, con capturas. Originales, recortes, firmas e identificadores
+privados fuera de Git. Las firmas, sus huellas, fechas y plazos siguen intactos.
+
+La comprobación es técnica; no acredita identidad real ni revisión jurídica
+independiente. Ocho justificantes llevan solo el nombre de pila y uno un nombre
+corto del responsable presente. Revisar la identificación completa antes de
+reutilizar este procedimiento en una academia, sin reescribir lo firmado.
+Ocho fichas carecen de nacimiento: no inventarlo ni completarlo automáticamente,
+porque cambiar los datos de una ficha firmada exige renovar el permiso.
+
+Fallos del arnés corregidos: sintaxis y columna en dos consultas, lectura de
+entorno sin UTF-8 y dos selectores. Una espera venció antes de actualizarse una
+referencia: se comprobó su estado y se continuó sin repetir la indexación.
+No se alteraron permisos ni pruebas para conseguir el resultado.
+
 ## 29/10/2026. Anexo para firma por correo
 
 Alcance: permitir nuevas firmas remotas del documento presencial sin sustituir

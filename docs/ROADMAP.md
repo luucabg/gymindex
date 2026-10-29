@@ -1,5 +1,12 @@
 # Roadmap vigente
 
+## 29/10/2026. Preparación del lote facial privado
+
+Nueve firmas adultas revisadas técnicamente, seis referencias alojadas en AWS y
+foto de contraste preparada en staging. Comparación y validación física en
+iPhone pendientes. Cupo temporal, sin habilitación en producción. Evidencia,
+límites de identificación y cierre en RELEASE_READINESS; guion en PILOT_IPHONE.
+
 ## Entrega del 29/10/2026: modalidad de firma remota
 
 Anexo de firma por correo implementado, probado y publicado. Migración compatible
