@@ -30,6 +30,14 @@ el recorrido de prueba para pulsar los enlaces reales de listado y ficha; dos
 repeticiones con la misma aplicación compilada pasaron sin errores. No se filtraron
 errores ni se desactivó la precarga. La comprobación alojada conserva esa aserción.
 
+Segunda pasada: el aviso de la ficha todavía pedía publicar nueva versión para
+habilitar correo. Se dirige al anexo en ES/EN/PT y explica que conserva permisos.
+El arnés alojado se corrigió para comprobar el nombre adulto de solo lectura y
+su casilla específica, distinta de la del tutor. Las observaciones de columnas
+protegidas de solicitudes y eventos se hacen con consulta limitada a la ficha
+ficticia y SQL de solo lectura; no se amplían permisos de la aplicación. Se
+conservan los fallos y se retoma el estado guardado, sin reenviar el correo.
+
 ## 29/10/2026. Corrección del guardado de firmas y acceso del alumno
 
 Publicado 3c3c2d8 en gymindex.app y staging.gymindex.app. CI 40884249744
