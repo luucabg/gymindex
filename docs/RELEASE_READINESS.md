@@ -24,6 +24,11 @@ comparar el anexo completo en georgiano. El entorno local ya tenía DDL de 97 si
 anotación: se contrastó íntegramente con el catálogo y se reparó solo su registro.
 El arnés alojado rechazó un firmante ficticio distinto del nombre de la ficha;
 se corrigió el dato sintético, sin relajar signer_mismatch.
+Una repetición con build completó firma y retirada, pero WebKit registró cuatro
+errores de precargas RSC tras un salto completo forzado desde el editor. Se cambió
+el recorrido de prueba para pulsar los enlaces reales de listado y ficha; dos
+repeticiones con la misma aplicación compilada pasaron sin errores. No se filtraron
+errores ni se desactivó la precarga. La comprobación alojada conserva esa aserción.
 
 ## 29/10/2026. Corrección del guardado de firmas y acceso del alumno
 

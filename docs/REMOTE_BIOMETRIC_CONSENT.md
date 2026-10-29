@@ -11,7 +11,7 @@ cambios se conserva la publicación de nueva versión y la renovación del permi
 El anexo se incorpora exclusivamente a documentos remotos futuros y queda
 congelado en cada solicitud. No se inserta en originales firmados. Describe el
 enlace de siete días, la comprobación posterior, retirada y el servicio de correo.
-Resend recibe dirección, nombre y enlace privado, no fotos ni la firma.
+Resend recibe dirección, nombre del equipo y enlace privado, no fotos ni la firma.
 Su [información de seguridad](https://resend.com/security) indica almacenamiento
 en Estados Unidos y 30 días para correo y registros de los planes actuales.
 Su [acuerdo de tratamiento](https://resend.com/legal/dpa) recoge las cláusulas
