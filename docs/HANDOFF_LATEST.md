@@ -2,7 +2,8 @@
 
 ## 29/10/2026. Revisión facial y pruebas móviles
 
-Implementación local terminada, publicación en curso. Sin migraciones nuevas;
+Versión c9661de publicada y comprobada en producción y staging, CI 40794987410
+y las dos puertas propias aprobadas. Sin migraciones nuevas;
 96 sigue instalada en ambos proyectos. No repetir pagos, análisis AWS ni firmas.
 Los nueve participantes reales permanecen fuera de estas pruebas sintéticas.
 
@@ -46,14 +47,32 @@ dos carpetas de sockets como run.preserved-20261029 y
 docker-secrets-engine.preserved-20261029. Motor 29.7.2 y Supabase local sanos.
 No volver a aplicar esta reparación si el motor funciona.
 
-Prueba alojada preparada con identidad, academia, dos alumnos e imagen lisa
+Prueba alojada completada con identidad, academia, dos alumnos e imagen lisa
 ficticios, separada del equipo privado real. El usuario sintético antiguo ya
 no tenía prueba gratuita; se respetó el rechazo y no se amplió su plazo.
 El primer aprovisionamiento omitía reviewed_at en la configuración ficticia y
 fue rechazado, sin llamadas AWS. Se corrigió solo el fixture y se prepararon
-dos candidatos. hosted-review.mjs browser y cleanup quedan pendientes tras
-publicar. Cleanup debe cerrar el fixture y verificar la ausencia del archivo
-en R2, manteniendo sedes y cupos reales desactivados.
+dos candidatos. hosted-review.mjs browser y cleanup aprobados: Auth/R2 reales,
+WebKit a 320 px, dos vistas cercanas, recuperación de búsqueda y guardado tras
+respuesta perdida, dos asistencias persistentes sin duplicados, cero errores.
+Permisos ficticios retirados, fixture cerrado y archivo ausente físicamente en
+R2. Sedes y cupos de análisis siguen en cero. No repetir este fixture ya cerrado.
+Los nueve participantes mantienen cero permisos concedidos, fotos listas y
+referencias activas, comprobado por consulta agregada de solo lectura.
+Doce controles públicos móviles ES/EN/PT y PWA aprobados en ambos dominios. Captura
+hosted-review-portraits-iphone inspeccionada; es una imagen lisa sin personas.
+El token Vercel caducado se renovó con el CLI 64.4.0 ya instalado, usando
+`.local/vercel-auth`, sin cambiar cuenta, permisos o servicios.
+`npm audit --omit=dev`: cero vulnerabilidades conocidas.
+
+Despliegues: producción dpl_6kZgjCEzPJ2zdg7GtxCP5TDJVNHe, staging
+dpl_4CtNDYmSzMQU2bo7SDFdhsoeDhBZ. Ambos aliases contrastados con c9661de y
+sus logs contienen la aprobación de la puerta propia. Salud posterior en ambos
+entornos: cuatro tareas sin avisos, pendientes ni fallos; sedes y cupos faciales
+cero. La ruta Square real sigue cerrada. Servidor local y navegador CLI detenidos.
+El documento RELEASE_ACCEPTANCE incluye el guion físico y acceso del propietario.
+No repetir pruebas ya aprobadas ni declarar completadas firmas, iPhone físico,
+precisión facial con fotos nuevas o cobros externos que siguen pendientes.
 
 Square: la respuesta /28325/5 no corrige STORE. Evidencia externa estricta
 conservada en .local/square-support-20261028/sca-isolated.local.json; tokenización

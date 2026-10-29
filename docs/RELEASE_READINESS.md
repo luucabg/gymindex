@@ -2,23 +2,25 @@
 
 ## 29/10/2026. Revisión facial, permisos y móvil
 
-Estado de este bloque: implementado y comprobado en local; publicación y prueba
-alojada pendientes de cerrar en esta sesión. No cambia migraciones, contratos,
+Estado de este bloque: c9661de publicado y comprobado en producción y staging,
+con CI 40794987410 y las dos puertas propias aprobadas.
+No cambia migraciones, contratos,
 precios ni permisos. La biometría de producción sigue cerrada. Esta sección
 actualiza solo el alcance indicado y conserva el resto de bloqueos anteriores.
 
 | Recorrido y alcance | Implementación | Prueba local | Sandbox externo | Publicado | Humano pendiente | Bloqueo, evidencia y versión |
 | --- | --- | --- | --- | --- | --- | --- |
-| Revisar una foto antes de guardar | No permite confirmar sin imagen cargada; reintento conserva las asignaciones; cada cara tiene su vista cercana sin otra descarga | Regresión roja y verde, 40 casos móviles distintos Chrome/WebKit del bloque; seis repeticiones con build aprobadas | Preparada imagen lisa en R2 y coincidencias ficticias, sin AWS; navegador alojado pendiente | Pendiente de cierre | Lote autorizado con fotos distintas e iPhone físico | face-review.tsx, actions.ts; photo-red, review-green-2, mobile-matrix, mobile-retry y build-browser |
-| Historial completo de revisiones | Cinco trabajos por página, orden estable y candidatos solo de trabajos pendientes; acceso directo a una revisión | 1.202 candidatos sintéticos repartidos en dos páginas, sin truncado; filtro de sede conservado | Sin análisis nuevo | Pendiente de cierre | Ninguna para paginación | recognition-page.tsx; history-red y mobile-matrix |
-| Firma, retirada e aislamiento | Reglas existentes conservadas; mensajes de error específicos y enlaces inválidos sin contenido ajeno | PDF, idiomas, firma presencial y remota, tutela, dos hijos, retirada, archivos privados; 26 casos DB dirigidos y dos carreras en PostgreSQL real aprobados | No sustituye las firmas de los nueve participantes | Pendiente de cierre | Firmas auténticas y validación de identidad del piloto | database-targeted, concurrency y mobile-matrix |
-| PWA y cámara | Sin rediseño ni dependencias nuevas; presentación de revisión adaptada a 320 px | 32 casos PWA aprobados; uno omitido por teclado virtual en escritorio. Cámara sintética: captura, apagado de pistas y subida explícita aprobados. Playwright CLI interactivo sin errores | No acredita cámara ni instalación en iPhone físico | Pendiente de cierre | Safari y PWA en el dispositivo del propietario | pwa, camera, cli-desktop, cli-mobile y cli-saved-mobile |
+| Revisar una foto antes de guardar | No permite confirmar sin imagen cargada; reintento conserva las asignaciones; cada cara tiene su vista cercana sin otra descarga | Regresión roja y verde, 40 casos móviles distintos Chrome/WebKit del bloque; seis repeticiones con build aprobadas | Auth y R2 reales en staging; WebKit a 320 px, búsqueda recuperada, respuesta perdida y dos asistencias sin duplicados. Imagen lisa y candidatos sintéticos, sin AWS | c9661de en ambos dominios | Lote autorizado con fotos distintas e iPhone físico | face-review.tsx, actions.ts; photo-red, review-green-2, mobile-matrix, mobile-retry, build-browser y hosted-review-result |
+| Historial completo de revisiones | Cinco trabajos por página, orden estable y candidatos solo de trabajos pendientes; acceso directo a una revisión | 1.202 candidatos sintéticos repartidos en dos páginas, sin truncado; filtro de sede conservado | Sin análisis nuevo | c9661de en ambos dominios | Ninguna para paginación | recognition-page.tsx; history-red y mobile-matrix |
+| Firma, retirada e aislamiento | Reglas existentes conservadas; mensajes de error específicos y enlaces inválidos sin contenido ajeno | PDF, idiomas, firma presencial y remota, tutela, dos hijos, retirada, archivos privados; 26 casos DB dirigidos y dos carreras en PostgreSQL real aprobados | Caso ficticio alojado cerrado; archivo ausente físicamente en R2. No sustituye las firmas de los nueve participantes | c9661de en ambos dominios | Firmas auténticas y validación de identidad del piloto | database-targeted, concurrency, mobile-matrix y hosted-cleanup |
+| PWA y cámara | Sin rediseño ni dependencias nuevas; presentación de revisión adaptada a 320 px | 32 casos PWA aprobados; uno omitido por teclado virtual en escritorio. Cámara sintética: captura, apagado de pistas y subida explícita aprobados. Playwright CLI interactivo sin errores | Doce controles públicos móviles en ambos dominios, ES/EN/PT, PWA, origen y acceso privado. No acredita cámara ni instalación física | c9661de en ambos dominios | Safari y PWA en el dispositivo del propietario | pwa, camera, cli-desktop, cli-mobile, cli-saved-mobile y published-main/stage-smoke |
 
 Puerta completa: 116 unitarias, 115 DB, tipos generados, TypeScript, lint y build
 aprobados. Veintidós pruebas dirigidas de proveedor simulado, firma y PDF también
 aprobadas; están incluidas en las unitarias, no se suman como cobertura adicional.
 Evidencias en `.local/facial-review-20261029`, fuera de Git y sin fotos reales.
 Las imágenes lisas permiten comprobar interfaz y transporte, no precisión facial.
+`npm audit --omit=dev` repetido el 29/10: cero vulnerabilidades conocidas.
 
 Fallos de verificación conservados: la primera matriz terminó con 37 aprobados,
 tres fallos y dos omisiones de cámara. Dos fallos exigían un HTTP 404 aunque Next
@@ -45,6 +47,26 @@ prueba financiera. La preparación alojada rechazó correctamente el usuario de
 pruebas cuya prueba gratuita había vencido, también al intentar otra academia.
 Se crea una identidad ficticia nueva sin ampliar aquel plazo. Los intentos
 fallidos de preparación se conservan y no afectan al equipo de participantes.
+
+Prueba alojada aprobada en WebKit: dos vistas cercanas desde una imagen de R2,
+fallo de búsqueda inducido, recuperación del foco y respuesta de guardado perdida
+con dos asistencias persistentes sin duplicados, cero errores de página. Después,
+permisos ficticios retirados, configuración de fixture cerrada y archivo ausente
+en R2. Los nueve participantes conservan cero permisos concedidos, fotos listas
+y referencias activas; su equipo no se modificó. Salud posterior sin avisos,
+pendientes ni fallos, sedes y cupos faciales cero. Evidencias hosted-browser,
+hosted-cleanup, hosted-review-result, health/stage y pilot-status.
+El intento de seguimiento del despliegue con token caducado recibió 403; el CLI
+renovó su sesión existente sin permisos nuevos ni intervención del titular.
+
+Publicación final: producción dpl_6kZgjCEzPJ2zdg7GtxCP5TDJVNHe y staging
+dpl_4CtNDYmSzMQU2bo7SDFdhsoeDhBZ sirven exactamente c9661de. Puertas completas
+de ambos despliegues comprobadas en sus logs. Seis controles móviles por dominio
+aprobados, con PWA controlando la página, redirección de rutas privadas sin
+sesión y rechazo de origen ajeno. Square sin firma se rechaza con 503 en
+producción, donde sigue cerrado, y 400 en Sandbox. Salud posterior de ambos
+entornos sin pendientes ni fallos. No se probaron sesiones privadas ni datos
+reales de producción; el recorrido privado alojado utiliza solo staging ficticio.
 
 Square respondió en el foro: recomienda Sandbox para desarrollo y una cuenta
 real separada para la validación final con cargo y devolución. No aporta un

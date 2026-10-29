@@ -7,9 +7,13 @@ datos ficticios. Corregidos el guardado sin foto cargada y el historial sin
 paginación. Cada cara tiene una vista cercana que reutiliza la imagen, sin
 guardar otro archivo ni crear una referencia de reconocimiento.
 
-La prueba alojada preparada utiliza otra academia e imagen lisa, con candidatos
+La prueba alojada completada utiliza otra academia e imagen lisa, con candidatos
 sintéticos. No cambia la política, fichas ni firmas de los nueve participantes.
-Publicación y resultado alojado se registran en RELEASE_READINESS. No hay
+c9661de está publicado en ambos dominios, con recuperación de búsqueda, guardado sin duplicados
+y borrado físico de R2 verificados en WebKit. La prueba quedó cerrada y sin
+cupos. Los nueve participantes mantienen cero permisos concedidos, fotos listas
+y referencias activas, según consulta agregada del 29/10. Publicación y
+resultado alojado se registran en RELEASE_READINESS. No hay
 nuevas llamadas AWS ni permiso para abrir biometría en producción. Antes del
 lote privado siguen siendo necesarias las firmas auténticas revisadas y la
 comprobación en el iPhone; una promesa de firma no sustituye el registro.

@@ -4,7 +4,9 @@
 
 Implementada y verificada en local la recuperación de fotos, revisión por cara
 y paginación. 40 casos móviles distintos, 32 PWA, cámara sintética, concurrencia
-y puerta completa aprobados. Publicación y comprobación alojada en curso;
+y puerta completa aprobados. c9661de en ambos dominios con CI y puertas propias aprobadas;
+recorrido WebKit con R2 real e imagen lisa, recuperación y borrado aprobados.
+Doce controles públicos móviles y PWA aprobados tras publicar;
 RELEASE_READINESS mantiene el estado único por recorrido. Sin migración nueva.
 Siguen pendientes las firmas auténticas, iPhone físico y lote limitado en staging;
 no se habilitan biometría de producción ni cuotas deportivas reales.

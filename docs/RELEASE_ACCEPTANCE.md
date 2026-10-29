@@ -1,5 +1,48 @@
 # Aceptación del piloto
 
+## 29/10/2026. Foto obligatoria y revisión móvil
+
+Regresiones reproducibles en `tests/integration/face-review.spec.ts`. Ejecutar
+con Supabase local y el servidor de prueba:
+
+```text
+node scripts/local-v3.mjs start --payments-disabled
+node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.consent.config.ts face-review.spec.ts
+```
+
+La configuración existente cubre escritorio, Android y WebKit. Los resultados
+efectivamente ejecutados en esta entrega, incluyendo la matriz móvil ampliada,
+se detallan en RELEASE_READINESS; no dar por ejecutado un comando solo por estar
+documentado. Criterios:
+
+1. Sin imagen cargada no se puede confirmar, aunque todas las caras tengan una
+   decisión. Reintentar la descarga conserva las decisiones y permite continuar.
+2. Una cara desconocida exige alumno autorizado o No registrar. Dos caras no
+   pueden asignarse al mismo alumno. Retirar un permiso antes de confirmar
+   impide guardar y no elimina los datos introducidos.
+3. Perder la respuesta después de guardar y reintentar deja una sola asistencia
+   por alumno. Una academia ajena no recibe la imagen, formulario ni nombres.
+4. Las vistas cercanas no descargan una copia por cara ni almacenan recortes.
+   El historial con 1.202 candidatos permite consultar las dos páginas completas.
+5. A 320 px se puede leer, buscar, seleccionar y confirmar sin desbordamiento;
+   el botón sigue accesible por encima de la navegación inferior al desplazarse.
+
+Prueba física pendiente, solo en staging:
+
+1. Entrar con la cuenta del propietario en el equipo Piloto privado de gymindex.
+   Revisar la ficha de cada participante y completar únicamente sus datos reales.
+2. Abrir el permiso facial, leer el documento de prueba y completar la firma
+   presencial por la propia persona. Comprobar su identidad, guardar y descargar
+   la copia. No crear firmas de prueba en estas nueve fichas.
+3. Avisar cuando los permisos estén registrados. No subir todavía el lote para
+   analizar: falta contrastar los permisos y abrir el cupo limitado de staging.
+4. Durante el lote autorizado, revisar las caras conocidas, las desconocidas y
+   las dudosas; comprobar que no hay asistencias hasta confirmar. Recargar y
+   contrastar la lista. No interpretar esta prueba como activación de producción.
+
+Acceso del propietario: https://staging.gymindex.app/es/app/o/07ed6319b0658b39/students.
+Este enlace exige su sesión y no concede acceso público a fichas ni documentos.
+
 ## 28/10/2026. Verificación del pagador entre operaciones
 
 - `node --experimental-strip-types --test tests/db/square-ledger.test.ts`:

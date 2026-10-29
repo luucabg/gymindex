@@ -28,6 +28,13 @@ con el tamaño ya usado en notas del documento y firma. Sin avisos en los
 componentes. Se conservan las pruebas fallidas y sus correcciones en
 RELEASE_READINESS. Evidencias en .local/facial-review-20261029.
 
+c9661de publicado en ambos dominios. Captura de staging WebKit a 320 px inspeccionada:
+las vistas cercanas cargan desde R2, texto y controles legibles, botón accesible,
+sin desbordamiento. Fallos inducidos de búsqueda y respuesta perdida recuperados
+con dos asistencias ficticias persistentes, cero errores de página. La imagen
+lisa fue eliminada de R2 y el caso quedó cerrado. Doce controles públicos móviles
+y PWA aprobados tras publicar. No se ha usado una sesión privada de producción.
+
 ## 28/10/2026. Recuperación del pagador y comprobación transversal
 
 Defectos comprobados: la interfaz conservaba el estado verificado tras caducar

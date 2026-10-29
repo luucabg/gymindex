@@ -10,8 +10,13 @@ el editor de documentos y errores de revisión con una acción clara, en ES/EN/P
 de PostgreSQL aprobados. Puerta de 116 unitarias, 115 DB, tipos, lint y build
 aprobada; seis recorridos repetidos con build también aprobados.
 
-Publicación y prueba alojada pendientes de cerrar en esta sesión. Sin migración
-nueva. Estado por recorrido y fallos conservados en RELEASE_READINESS; evidencias
+Versión c9661de publicada y comprobada en producción y staging, CI 40794987410
+y las dos puertas propias aprobadas. WebKit alojado con Auth/R2 reales: imagen lisa, dos vistas de
+caras sintéticas, recuperación de búsqueda y dos asistencias sin duplicados.
+Archivo borrado y fixture cerrado, sin AWS. Sin migración nueva.
+Doce controles públicos móviles y PWA aprobados en ambos dominios. Salud posterior
+sin pendientes ni fallos. No se prueban datos reales ni una sesión privada de producción.
+Estado por recorrido y fallos conservados en RELEASE_READINESS; evidencias
 en .local/facial-review-20261029. No se procesan las fotos de participantes, no
 se sustituyen sus firmas y no se habilitan biometría ni cuotas deportivas reales.
 Square ha respondido, sin resolver el error del simulador STORE; se conserva
