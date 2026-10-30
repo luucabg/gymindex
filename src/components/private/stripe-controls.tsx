@@ -9,9 +9,11 @@ import {stripeAction,openBillingPortal} from '@/modules/billing/stripe-actions';
 import {checked} from '@/modules/core/data';
 import {formatMoney} from '@/lib/payments/money';
 import {estimatePlan} from '@/lib/pricing';
+import {complimentaryAccess} from '@/lib/saas-access';
 import type {PageProps} from './academy-pages';
 export async function SaasControls({locale,context}:Pick<PageProps,'locale'|'context'>){
  const {org,member,locations}=context;if(member.role!=='owner')return null;
+ if(complimentaryAccess(context.saas))return <p role="status">{tr(locale,'Este equipo tiene acceso gratuito sin caducidad. No necesitas contratar una suscripción.','This team has complimentary access with no expiry. You do not need to subscribe.','Esta equipa tem acesso gratuito sem prazo de validade. Não precisa de contratar uma subscrição.')}</p>;
  const ready=saasStripeConfigured(),checkout=saasCheckoutEnabled(),live=liveStripeReady();
  if(!ready)return <p className="app-notice app-section">{tr(locale,'La contratación online aún no está disponible. No hay una eliminación programada por fin de prueba mientras no puedas contratar.','Online subscription is not available yet. No trial-related deletion is scheduled while subscribing is unavailable.','A subscrição online ainda não está disponível. Não há eliminação programada por fim do teste enquanto não puder subscrever.')}</p>;
  const account=checked(await context.db.from('saas_accounts').select('status,seat_limit,stripe_subscription_id,cancel_at_period_end,current_period_end,checkout_promotion_code').eq('organization_id',org.id).single());

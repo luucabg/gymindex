@@ -4,6 +4,7 @@ import type {SupabaseClient} from "@supabase/supabase-js";
 import type {Database} from "@/lib/db/database.types";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth/server";
+import {saasWritable} from '@/lib/saas-access';
 import type { Locale } from "@/content/public-site";
 
 export type Organization = { id:string; slug:string; name:string; country:string; timezone:string; locale:Locale; disciplines:string[]; created_at:string; logo_id?:string|null };
@@ -39,8 +40,7 @@ export const organizationContext=cache(async function organizationContext(locale
   const member=optional(membership);
   if(!member) notFound();
   const saas=checked(subscription);
-  const expiry=saas.status==="trialing"?saas.trial_ends_at:saas.status==="pilot"?saas.pilot_ends_at:saas.status==="active"?saas.current_period_end:saas.status==="past_due"?saas.payment_grace_ends_at:null;
-  return {db,user,org,member,locations:checked(locations),organizations,saas,retention:optional(retention),writable:Boolean(expiry&&new Date(expiry)>new Date())};
+  return {db,user,org,member,locations:checked(locations),organizations,saas,retention:optional(retention),writable:saasWritable(saas)};
 });
 export type OrganizationContext = Awaited<ReturnType<typeof organizationContext>>;
 

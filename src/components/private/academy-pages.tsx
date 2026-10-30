@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { CalendarDays,Users,Plus } from "lucide-react";
 import type { Locale } from "@/content/public-site";
 import { privateCopy,tr,subscriptionStatuses } from "@/content/private-app";
+import {complimentaryAccess} from '@/lib/saas-access';
 import {AccessBadge} from "./student-billing";
 import {SaasSeatsForm} from './saas-seats-form';
 import {saasStripeConfigured} from '@/lib/payments/stripe';
@@ -92,7 +93,7 @@ export async function Settings(props:PageProps){
  const {locale,context}=props,{org,member,saas,locations}=context,t=privateCopy[locale],base=basePath(props);
  const platform=optional(await context.db.from("platform_roles").select("user_id").eq("user_id",context.user.id).maybeSingle());
  const canManage=["owner","admin"].includes(member.role);
- const subscriptionStatus=saas.status==="trialing"?  `${context.writable?tr(locale,"Prueba gratuita hasta el","Free trial until","Teste gratuito até"):tr(locale,"Prueba finalizada el","Trial ended on","Teste terminado em")} ${new Intl.DateTimeFormat(locale,{dateStyle:"long",timeZone:org.timezone}).format(new Date(saas.trial_ends_at))}`:
+ const subscriptionStatus=complimentaryAccess(saas)?tr(locale,'Acceso gratuito sin caducidad','Complimentary access with no expiry','Acesso gratuito sem prazo de validade'):saas.status==="trialing"?  `${context.writable?tr(locale,"Prueba gratuita hasta el","Free trial until","Teste gratuito até"):tr(locale,"Prueba finalizada el","Trial ended on","Teste terminado em")} ${new Intl.DateTimeFormat(locale,{dateStyle:"long",timeZone:org.timezone}).format(new Date(saas.trial_ends_at))}`:
   tr(locale,...(subscriptionStatuses[saas.status]||["Estado no disponible","Status unavailable","Estado indisponível"]));
  return <><Heading title={t.settings}/><SettingsSections>
   <details className="settings-group"><summary><h2>{tr(locale,'Equipo y sedes','Team and locations','Equipa e locais')}</h2><span>{org.name}</span></summary><div id="team" className="settings-group-content">
