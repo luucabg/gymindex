@@ -46,7 +46,13 @@ cambia. El caso aislado de cancelación de recordatorios no produjo errores.
 La prueba de grados superiores reprodujo un valor cero fuera del mínimo antes
 de corregirlo. Evidencias de fallos y resultados conservadas en el directorio.
 Puerta completa aprobada: 120 unitarias, 124 de base de datos, tipos, lint y build.
-Publicación de runtime y comprobación alojada pendientes.
+Runtime 12a6d15 publicado en ambos dominios y recorrido alojado completo aprobado
+en Chrome y WebKit móvil. Capturas hosted-delete-desktop.png y
+hosted-delete-webkit-mobile.png revisadas, con controles contenidos a 320 px.
+Se mantienen las aserciones de cero errores. El guion usa el menú de la interfaz;
+una recarga completa impuesta por el guion anterior cancelaba las precargas y
+WebKit emitía avisos, conservados como evidencia de ese escenario. No se ha
+suprimido ningún error en la aplicación. No se ha observado un iPhone físico.
 
 ## 30/10/2026. Presentación del acceso gratuito concedido
 

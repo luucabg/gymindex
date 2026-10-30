@@ -4,7 +4,8 @@
 
 Encargo actual implementado sobre 405e850. Puerta local completa aprobada y
 migración 100 aplicada en ambos entornos, con copia de la definición anterior y
-comparación transaccional de trece grupos de datos. Pendiente publicación. No se
+comparación transaccional de trece grupos de datos. Runtime 12a6d15 publicado y
+comprobado en ambos dominios. No se
 han modificado registros reales. La cuenta gratuita del encargo
 anterior se conserva; no ejecutar de nuevo su reinicio.
 
@@ -43,12 +44,26 @@ verify-release.log confirma 120 unitarias, 124 pruebas de base de datos, tipos,
 lint y compilación. Los ensayos de migración mantienen íntegros los datos previos.
 No repetir migrate.mjs en ninguno de los entornos.
 
-Continuación: publicar el commit verificado y registrar su SHA
-en runtime-version.local.json. release.mjs comprueba CI y puertas propias del
-mismo commit y los dos dominios. hosted-check.mjs usa solo una cuenta ficticia de
-staging; elimina sus altas y restaura la persona encargada al terminar. No usa
-alumnos reales, correos, cobros ni biometría. El iPhone físico sigue siendo una
-validación humana distinta. Actualizar los estados siguientes con evidencia real.
+Publicación terminada: CI 40994799377 aprobada; producción
+dpl_Dc82NrLcDFFj4CAZcBmpEfS8ofnR y staging dpl_viumLf3zSEq3xAKpwzrfpg8njvGW
+en READY, alias correctos y puertas propias aprobadas para 12a6d15.
+release.local.json conserva el SHA completo. hosted-check.mjs pasó con Chrome y
+WebKit móvil: alta azul con dos grados y una entrada inicial, retirada y
+recuperación del deporte, ordenación y vuelta, borrado confirmado y contacto de
+sede. Se eliminaron las altas ficticias y se restauró el contacto. Capturas
+hosted-delete revisadas, sin desbordamientos. Login de producción responde 200.
+
+Se conservan también los fallos del guion alojado: una etiqueta de correo
+coincidía con dos formularios y se acotó al visible. La recarga completa forzada
+después de borrar cancelaba precargas de Next y WebKit las notificaba como
+errores de acceso. El guion final recorre el menú real y mantiene la aserción de
+cero errores, sin filtrarlos. No se ha cambiado la precarga ni se ha añadido un
+control global para ocultar errores.
+
+No repetir pruebas alojadas contra producción ni usar alumnos reales. No hubo
+correos, cobros ni biometría. El iPhone físico sigue siendo una validación humana
+distinta; tampoco se repitió el borrado físico R2 de una foto en esta entrega.
+Los pendientes del piloto facial y Square de las secciones anteriores se conservan.
 
 ## 30/10/2026. Cuenta reiniciada con acceso gratuito sin caducidad
 

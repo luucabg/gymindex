@@ -18,8 +18,14 @@ con datos ficticios, ES/EN/PT y vistas 320/390 px. Migración 100 aplicada en
 staging: trece grupos de registros comparados sin cambios, incluidas concesiones
 gratuitas. Puerta completa aprobada: 120 unitarias, 124 de base de datos, tipos,
 lint y build. Migración 100 aplicada también en producción con la misma
-comparación sin cambios. Publicación de runtime pendiente. Estado por entorno
-en RELEASE_READINESS.
+comparación sin cambios. Runtime 12a6d15 publicado en gymindex.app y staging,
+con CI 40994799377 y puertas propias del mismo commit aprobadas. Recorrido
+alojado completo aprobado en Chrome y WebKit móvil con cuenta ficticia:
+alta con dos grados, retirada y recuperación, ordenación, borrado y contacto.
+Altas de prueba eliminadas y contacto restaurado. Login público de producción
+responde 200. No se han usado cuentas de clientes ni activado pagos o biometría.
+Safari/PWA físico y borrado físico R2 de una foto de esta función no se repiten
+en esta entrega. Estado por entorno en RELEASE_READINESS.
 
 ## 30/10/2026. Reinicio autorizado y gratuidad permanente
 

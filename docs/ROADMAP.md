@@ -5,8 +5,11 @@
 Grados iniciales, retirada reversible de deportes, borrado confirmado de fichas,
 cabeceras ordenables, selector móvil y persona encargada implementados y probados
 con datos ficticios. Puerta completa aprobada. Migración 100 aplicada en ambos
-entornos sin modificar sus registros. Pendientes publicación de runtime y ensayo
-alojado con cuenta ficticia. Detalles y restricciones del borrado en RELEASE_READINESS.
+entornos sin modificar sus registros. 12a6d15 publicado en ambos dominios, CI y
+puertas propias aprobadas. Ensayo alojado completo con cuenta ficticia en Chrome
+y WebKit móvil aprobado, con retirada de sus altas y restauración del contacto.
+Pendiente Safari/PWA físico de esta entrega. Detalles y restricciones del borrado
+en RELEASE_READINESS.
 No cambia la preparación de pagos deportivos o reconocimiento facial reales.
 
 ## 30/10/2026. Reinicio y acceso gratuito autorizado
