@@ -1,5 +1,53 @@
 # Auditoría UX/UI de gymindex
 
+## 30/10/2026. Alta, retirada, ordenación y contacto de sede
+
+Cobertura: alta con cinturón y grados, ficha, retirada y recuperación de un
+deporte, borrado confirmado, vuelta con filtros y página, ordenación por cabecera
+en escritorio y selector en móvil, edición de la persona encargada de una sede.
+Se mantienen marca y controles existentes. Impeccable guía la claridad y la
+reducción de texto; se reutilizan BeltFields, ActionForm y TaskDialog. No hay
+rediseño, librería nueva ni cambios de precios, contratos o permisos.
+
+Grados visibles al elegir nivel. Un alta con grados iniciales genera un solo
+registro de partida. Límites existentes conservados, incluido negro hasta diez;
+al escribir un cinturón conocido en Personalizado se ajusta el mínimo permitido.
+El borrado exige abrir el diálogo y escribir el nombre actual; cancelar descarta
+esa confirmación. No se permiten borrados que pierdan cuotas, ventas, saldos o
+permisos firmados. Se explica la alternativa de desactivar la matrícula.
+
+Quitar un deporte lo mueve a Deportes anteriores, mantiene ascensos y asistencias
+y permite recuperarlo. No cancela su cuota. Ordenar opera antes de paginar, con
+indicador de dirección, aria-sort y conservación del contexto. Pulsar Nombre de
+nuevo invierte el orden. El selector solo aparece en móvil. Buscar usa Next Form
+y conserva el documento y el borrador. Una página vacía tras un borrado permite
+volver a la primera sin quitar filtros. Persona encargada es un dato informativo,
+no una asignación de permisos o representación legal.
+
+Retirados párrafos repetidos de las fotos, el alta y la sede. Se mantienen
+etiquetas, validación, protección de datos y consecuencias de acciones sensibles.
+El detector mecánico dio avisos orientativos de colores, radios y tipografía de
+la hoja existente, sin reglas bloqueantes. Los controles nuevos reutilizan el
+color de error existente y el radio documentado. No se amplía la paleta.
+
+Verificación local: 26 recorridos aprobados en Chrome y WebKit móvil, más cuatro
+casos dirigidos tras revisar los límites iniciales y la pulsación repetida de cabecera.
+Tres repeticiones aisladas de búsqueda, borrador y cancelación de recordatorios
+también aprobadas. ES/EN/PT, anchos 320/390 px y escritorio. Capturas reales en
+.local/student-management-20261030, revisadas en escritorio y móvil. Son datos
+ficticios y emulación de WebKit, no observación de un iPhone físico.
+
+Fallos encontrados en las comprobaciones: dos selectores y un interceptor de una
+prueba antigua apuntaban al flujo anterior de clases. Se adaptaron al recorrido
+actual, manteniendo las comprobaciones de fallo, recuperación y guardado único.
+La prueba de búsqueda actuaba antes de terminar una recarga nativa; se sustituyó
+esa recarga por navegación cliente y se comprueba que performance.timeOrigin no
+cambia. El caso aislado de cancelación de recordatorios no produjo errores.
+La prueba de grados superiores reprodujo un valor cero fuera del mínimo antes
+de corregirlo. Evidencias de fallos y resultados conservadas en el directorio.
+Puerta completa aprobada: 120 unitarias, 124 de base de datos, tipos, lint y build.
+Publicación de runtime y comprobación alojada pendientes.
+
 ## 30/10/2026. Presentación del acceso gratuito concedido
 
 Cambio acotado en Configuración: una cuenta gratuita sin caducidad muestra su

@@ -23,7 +23,7 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
     }
     case "organization-name": result=await db.rpc("save_organization_name",{p_org:org,p_name:value("name")}); break;
     case "onboarding": result=await db.rpc("save_onboarding",{p_org:org,p_step:Number(value("step")),p_team:value("team_size")||null,p_students:value("student_range")||null,p_priorities:form.getAll("priorities").map(String)}); break;
-    case "location": result=await db.rpc("save_location",{p_org:org,p_id:value("id"),p_name:value("name"),p_timezone:value("timezone")}); break;
+    case "location": result=await db.rpc("save_location_details",{p_org:org,p_id:value("id"),p_name:value("name"),p_timezone:value("timezone"),p_responsible:value('responsible_name')}); break;
     case "student": result=await db.rpc("save_student_details",{p_org:org,p_location:value("location_id"),p_id:value("id"),p_name:value("name"),p_discipline:value("discipline"),p_grade:value("grade"),p_active:value("active")!=="false",p_birth_date:value("birth_date")||null,p_identity:value("identity_number"),p_color:value("grade_color")||null,p_degrees:Number(value("degrees"))}); break;
     case "session": result=await db.rpc("save_session",{p_org:org,p_location:value("location_id"),p_id:value("id"),p_title:value("title"),p_discipline:value("discipline"),p_local_start:value("starts_at"),p_duration:Number(value("duration_minutes")),p_status:value("status")||"scheduled"}); break;
     case "attendance": result=await db.rpc("record_attendance",{p_session:value("session_id"),p_student:value("student_id"),p_present:value("present")==="true"}); break;

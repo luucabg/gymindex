@@ -1,5 +1,26 @@
 # Estado vigente de gymindex
 
+## 30/10/2026. Gestión de alumnos y contacto de sede
+
+Implementados grados al dar de alta, borrado con nombre de confirmación, retirada
+y recuperación de deportes, persona encargada opcional por sede y ordenación
+desde las cabeceras de escritorio. En móvil se usa un selector. Orden y filtros
+se conservan al volver de una ficha. Buscar ya no recarga el documento ni pierde
+el borrador. Se han retirado párrafos repetidos y comprobado los límites de BJJ.
+
+El borrado conserva el historial personal independiente y bloquea la pérdida de
+cuotas, ventas, saldos o permisos firmados. Quitar un deporte conserva ascensos y
+asistencias y no modifica su cuota. Persona encargada no otorga permisos ni
+representación legal. No se han cambiado precios ni integraciones.
+
+26 recorridos de Chrome/WebKit local y cuatro comprobaciones finales aprobados,
+con datos ficticios, ES/EN/PT y vistas 320/390 px. Migración 100 aplicada en
+staging: trece grupos de registros comparados sin cambios, incluidas concesiones
+gratuitas. Puerta completa aprobada: 120 unitarias, 124 de base de datos, tipos,
+lint y build. Migración 100 aplicada también en producción con la misma
+comparación sin cambios. Publicación de runtime pendiente. Estado por entorno
+en RELEASE_READINESS.
+
 ## 30/10/2026. Reinicio autorizado y gratuidad permanente
 
 Reiniciado en producción el equipo indicado por el propietario: equipo, dos sedes,

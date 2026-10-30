@@ -1,5 +1,11 @@
 # Referencias y procedencia
 
+## Gestión de alumnos y sedes, 30/10/2026
+
+- [Next.js, Form](https://nextjs.org/docs/app/api-reference/components/form): búsqueda mediante navegación cliente y mejora progresiva. Contraste con los tipos instalados de Next.js 16.4.2. Los filtros de Alumnos conservan el documento, el borrador y el orden.
+- Context7, `/vercel/next.js`: `scroll={false}` y `router.push` para conservar la posición al ordenar.
+- Context7, `/supabase/supabase`: funciones invocadoras sujetas a RLS, funciones de escritura con comprobación de ámbito, `search_path` vacío y permisos de ejecución explícitos. Contraste con Supabase JS 2.118.0 y las migraciones existentes.
+
 ## Firma remota y permiso previo, revisión del 20/10/2026
 
 - [CEPD, directrices 3/2019, apartados 79 y 84 a 85](https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_guidelines_201903_video_devices_en_0.pdf): también las plantillas transitorias para identificar requieren base y excepción aplicables antes del análisis.

@@ -8,7 +8,7 @@ import {saasWritable} from '@/lib/saas-access';
 import type { Locale } from "@/content/public-site";
 
 export type Organization = { id:string; slug:string; name:string; country:string; timezone:string; locale:Locale; disciplines:string[]; created_at:string; logo_id?:string|null };
-export type Location = { id:string; organization_id:string; name:string; timezone:string; active:boolean; profile_photo_id?:string|null; payment_grace_days?:number };
+export type Location = { id:string; organization_id:string; name:string; timezone:string; active:boolean; profile_photo_id?:string|null; payment_grace_days?:number; responsible_name?:string };
 export type Role = "owner" | "admin" | "manager" | "instructor";
 export type Membership = { organization_id:string; user_id:string; role:Role; status:string };
 export type Student = { id:string; organization_id:string; location_id:string; name:string; discipline:string; grade:string; active:boolean; created_at:string; photo_id?:string|null };

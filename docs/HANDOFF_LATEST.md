@@ -1,5 +1,55 @@
 # Entrega y reanudación
 
+## 30/10/2026. Alumnos, grados, ordenación y sedes
+
+Encargo actual implementado sobre 405e850. Puerta local completa aprobada y
+migración 100 aplicada en ambos entornos, con copia de la definición anterior y
+comparación transaccional de trece grupos de datos. Pendiente publicación. No se
+han modificado registros reales. La cuenta gratuita del encargo
+anterior se conserva; no ejecutar de nuevo su reinicio.
+
+Cambios principales: BeltFields permite grados iniciales con validación y vista
+previa. save_student_details registra una única situación inicial, sin simular un
+ascenso desde cero. student_directory ordena el conjunto filtrado antes de paginar
+y conserva RLS. Las cabeceras de escritorio alternan sentido y exponen aria-sort;
+el selector es solo móvil. Next Form evita la recarga del documento al buscar y
+mantiene el borrador. La página vacía tras una eliminación conserva los filtros.
+
+remove_student_discipline retira la práctica actual, conserva historia y permite
+recuperarla. No cambia contratos. delete_student verifica ámbito y nombre actual,
+conserva el archivo personal independiente y rechaza historias financieras,
+permisos firmados o referencias faciales que no hayan terminado su borrado. La
+foto se marca para el limpiador existente; no es prueba nueva de borrado físico
+R2. Persona encargada es texto opcional de la sede, sin potestades adicionales.
+El editor de sede delega límites y permisos a save_location y no altera Stripe.
+
+Pruebas locales dirigidas y capturas en .local/student-management-20261030.
+browser-final.log: 26 recorridos aprobados en Chrome y WebKit. Cuatro casos
+posteriores comprueban grados iniciales superiores, mínimos de Personalizado,
+cabecera Nombre en ambos sentidos y página vacía. webkit-sort-isolated.log:
+nueve repeticiones aprobadas de búsqueda, borrador y cancelación de recordatorios.
+La prueba general detectó una expectativa antigua de columnas en upgrade-v4;
+ahora exige responsable vacío antes de comparar todos los campos anteriores.
+No se eliminan comprobaciones financieras ni pruebas de fallos de red.
+
+Comandos: node scripts/local-v3.mjs verify --payments-disabled y, para navegador,
+node scripts/local-v3.mjs script --payments-disabled
+node_modules/@playwright/test/cli.js test --config
+.local/student-management-20261030/qa.config.ts. La configuración local concreta
+y los filtros usados se conservan con los logs. No ejecutar las suites alojadas
+contra producción ni reutilizar fotos o permisos de participantes del piloto.
+
+verify-release.log confirma 120 unitarias, 124 pruebas de base de datos, tipos,
+lint y compilación. Los ensayos de migración mantienen íntegros los datos previos.
+No repetir migrate.mjs en ninguno de los entornos.
+
+Continuación: publicar el commit verificado y registrar su SHA
+en runtime-version.local.json. release.mjs comprueba CI y puertas propias del
+mismo commit y los dos dominios. hosted-check.mjs usa solo una cuenta ficticia de
+staging; elimina sus altas y restaura la persona encargada al terminar. No usa
+alumnos reales, correos, cobros ni biometría. El iPhone físico sigue siendo una
+validación humana distinta. Actualizar los estados siguientes con evidencia real.
+
 ## 30/10/2026. Cuenta reiniciada con acceso gratuito sin caducidad
 
 Operación solicitada y confirmada por el propietario, ejecutada en producción.

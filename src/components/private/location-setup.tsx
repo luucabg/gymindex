@@ -20,19 +20,19 @@ export function LocationSetup({locale,org,locations,href,editId,limit,writable=t
   <ol className="location-list" aria-label={tr(locale,"Sedes guardadas","Saved locations","Locais guardados")}>
    {locations.map((location,index)=><li key={location.id}>
     <LocationPhoto id={location.profile_photo_id} name={location.name}/>
-    <div><span>{label} {index+1}</span><h3>{location.name}</h3><p>{timezoneLabel(locale,location.timezone)}</p></div>
+    <div><span>{label} {index+1}</span><h3>{location.name}</h3>{location.responsible_name&&<p>{tr(locale,'Persona encargada','Person in charge','Pessoa responsável')}: {location.responsible_name}</p>}<p>{timezoneLabel(locale,location.timezone)}</p></div>
     {writable&&<Link href={editHref(location.id)} aria-label={`${tr(locale,"Editar sede","Edit location","Editar local")} ${index+1}`}>{tr(locale,"Editar","Edit","Editar")}</Link>}
    </li>)}
   </ol>
   {showEditor?<section className="location-editor" id="location-editor" key={editing?.id||"new"}>
    <h3>{editing?tr(locale,`Editar sede ${number}`,`Edit location ${number}`,`Editar local ${number}`):tr(locale,`Añadir sede ${number}`,`Add location ${number}`,`Adicionar local ${number}`)}</h3>
-   <p>{tr(locale,"Una sede es un lugar donde dais clase. Pon el nombre por el que la conocen tus alumnos.","A location is a place where you teach. Use the name your students know.","Um local é um espaço onde dão aulas. Use o nome que os alunos conhecem.")}</p>
    <ActionForm action={coreAction} label={tr(locale,`Guardar sede ${number}`,`Save location ${number}`,`Guardar local ${number}`)} locale={locale} saveAndExit={onboarding}>
     <ContextFields locale={locale} org={org.id} operation="location" id={editing?.id||crypto.randomUUID()}/>
     {onboarding&&<input type="hidden" name="onboarding" value="true"/>}
     <label>{tr(locale,"Nombre de la sede","Location name","Nome do local")}<input name="name" defaultValue={editing?.name||""} placeholder={number===1?"Academia Horizonte Norte":"Academia Horizonte Centro"} required minLength={2} maxLength={100}/></label>
+    <label>{tr(locale,'Persona encargada (opcional)','Person in charge (optional)','Pessoa responsável (facultativo)')}<input name="responsible_name" defaultValue={editing?.responsible_name||''} maxLength={120} autoComplete="off"/></label>
     <TimezoneField locale={locale} value={editing?.timezone||org.timezone} label={tr(locale,"Hora local de esta sede","This location’s local time","Hora local deste local")}/>
-    <p className="field-hint">{tr(locale,"Las clases y los avisos seguirán esta hora, aunque otras sedes estén en otro país.","Classes and reminders will follow this time, even if other locations are in a different country.","As aulas e os avisos seguem esta hora, mesmo que outros locais estejam noutro país.")}</p>
+    <p className="field-hint">{tr(locale,"Las clases y avisos usan esta hora local.","Classes and reminders use this local time.","As aulas e os avisos usam esta hora local.")}</p>
    </ActionForm>
    {editing&&storageConfigured()&&<LocationPhotoEditor locale={locale} organizationId={org.id} locationId={editing.id} photoId={editing.profile_photo_id} name={editing.name}/>}
    {locations.length>0&&<Link className="back-link" href={href}>{editing?tr(locale,"Volver a sedes","Back to locations","Voltar aos locais"):tr(locale,"Cancelar","Cancel","Cancelar")}</Link>}

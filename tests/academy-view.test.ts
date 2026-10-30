@@ -12,4 +12,6 @@ test('student list context retains filters and page without accepting redirect d
  assert.equal(studentListSearch({q:'Ana & José',status:'active',page:'2',location:undefined,next:'https://outside.test'}),'q=Ana+%26+Jos%C3%A9&status=active&page=2');
  assert.equal(studentListSearch('list=recursive&next=%2F%2Fevil&location=north&discipline=Judo&page=1'),'location=north&discipline=Judo&page=1');
  assert.equal(new URLSearchParams(studentListSearch({q:'a'.repeat(100)})).get('q')?.length,80);
+ assert.equal(studentListSearch({q:'Ana',sort:'sports',direction:'desc',page:'2'}),'q=Ana&page=2&sort=sports&direction=desc');
+ assert.equal(studentListSearch('sort=unsafe&direction=random&location=north'),'location=north');
 });

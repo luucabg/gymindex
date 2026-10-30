@@ -23,7 +23,7 @@ export type Database = { public: { Tables: {
 "email_suppressions": { Row: {"recipient": string;"reason": string;"created_at": string}; Insert: never; Update: never; Relationships: [] };
 "face_references": { Row: {"id": string;"organization_id": string;"location_id": string;"student_id": string;"photo_id": string;"consent_id": string | null;"status": string;"collection_id": string | null;"region": string | null;"provider_face_id": string | null;"model_version": string | null;"requested_by": string;"created_at": string;"finished_at": string | null;"lease": string | null;"locked_at": string | null;"attempts": number;"error_code": string | null}; Insert: never; Update: never; Relationships: [] };
 "location_billing_entities": { Row: {"organization_id": string;"location_id": string;"billing_entity_id": string}; Insert: never; Update: never; Relationships: [] };
-"locations": { Row: {"id": string;"organization_id": string;"name": string;"timezone": string;"active": boolean;"created_at": string;"profile_photo_id": string | null;"payment_grace_days": number}; Insert: never; Update: never; Relationships: [] };
+"locations": { Row: {"id": string;"organization_id": string;"name": string;"timezone": string;"active": boolean;"created_at": string;"profile_photo_id": string | null;"payment_grace_days": number;"responsible_name": string}; Insert: never; Update: never; Relationships: [] };
 "membership_plans": { Row: {"id": string;"organization_id": string;"location_id": string;"billing_entity_id": string;"name": string;"amount": number;"currency": string;"interval": string;"active": boolean;"enrolment_fee": number}; Insert: never; Update: never; Relationships: [] };
 "onboarding_progress": { Row: {"user_id": string;"organization_id": string;"step": number;"team_size": string | null;"student_range": string | null;"priorities": string[];"completed_at": string | null;"updated_at": string}; Insert: never; Update: never; Relationships: [] };
 "operation_runs": { Row: {"task": string;"finished_at": string;"processed": number;"failed": number;"error_code": string | null}; Insert: never; Update: never; Relationships: [] };
@@ -150,6 +150,7 @@ export type Database = { public: { Tables: {
 "create_stock_product": { Args: {"p_org"?: string | null;"p_id"?: string | null;"p_name"?: string | null;"p_variant"?: string | null;"p_sku"?: string | null;"p_price"?: number | null;"p_location"?: string | null;"p_quantity"?: number | null}; Returns: string };
 "create_student_contract": { Args: {"p_id"?: string | null;"p_plan"?: string | null;"p_student"?: string | null;"p_payer_name"?: string | null;"p_payer_email"?: string | null;"p_start"?: string | null;"p_terms"?: string | null;"p_provider"?: string | null;"p_enrolment_choice"?: string | null}; Returns: string };
 "create_variant": { Args: {"p_org"?: string | null;"p_id"?: string | null;"p_name"?: string | null;"p_variant"?: string | null;"p_sku"?: string | null;"p_price"?: number | null}; Returns: string };
+"delete_student": { Args: {"p_student"?: string | null;"p_confirmation"?: string | null}; Returns: undefined };
 "disconnect_student_account": { Args: {"p_student"?: string | null}; Returns: undefined };
 "email_job_context": { Args: {"p_id"?: string | null;"p_attempt"?: number | null}; Returns: {"valid":boolean;"locale":string}[] };
 "email_job_context_before_trials": { Args: {"p_id"?: string | null;"p_attempt"?: number | null}; Returns: {"valid":boolean;"locale":string}[] };
@@ -242,6 +243,7 @@ export type Database = { public: { Tables: {
 "remote_biometric_review_document": { Args: {"p_id"?: string | null}; Returns: Json };
 "remove_class_photo": { Args: {"p_photo"?: string | null}; Returns: undefined };
 "remove_location_photo": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_photo"?: string | null}; Returns: undefined };
+"remove_student_discipline": { Args: {"p_student"?: string | null;"p_discipline"?: string | null;"p_revision"?: number | null}; Returns: undefined };
 "remove_student_photo": { Args: {"p_student"?: string | null;"p_photo"?: string | null}; Returns: undefined };
 "remove_team_logo": { Args: {"p_org"?: string | null;"p_photo"?: string | null}; Returns: undefined };
 "report_summary": { Args: {"p_org"?: string | null;"p_from"?: string | null;"p_to"?: string | null;"p_location"?: string | null}; Returns: {"paid":number;"refunded":number;"stock_paid":number;"stock_refunded":number;"attendances":number;"sessions":number}[] };
@@ -270,6 +272,7 @@ export type Database = { public: { Tables: {
 "save_class_program": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_id"?: string | null;"p_title"?: string | null;"p_discipline"?: string | null;"p_color"?: string | null;"p_slots"?: Json | null;"p_revision"?: number | null;"p_request"?: string | null}; Returns: string };
 "save_class_schedule": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_id"?: string | null;"p_title"?: string | null;"p_discipline"?: string | null;"p_weekdays"?: number[] | null;"p_start"?: string | null;"p_duration"?: number | null;"p_reminder"?: number | null;"p_active"?: boolean | null}; Returns: string };
 "save_location": { Args: {"p_org"?: string | null;"p_id"?: string | null;"p_name"?: string | null;"p_timezone"?: string | null}; Returns: string };
+"save_location_details": { Args: {"p_org"?: string | null;"p_id"?: string | null;"p_name"?: string | null;"p_timezone"?: string | null;"p_responsible"?: string | null}; Returns: string };
 "save_onboarding": { Args: {"p_org"?: string | null;"p_step"?: number | null;"p_team"?: string | null;"p_students"?: string | null;"p_priorities"?: string[] | null}; Returns: undefined };
 "save_organization_name": { Args: {"p_org"?: string | null;"p_name"?: string | null}; Returns: undefined };
 "save_session": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_id"?: string | null;"p_title"?: string | null;"p_discipline"?: string | null;"p_local_start"?: string | null;"p_duration"?: number | null;"p_status"?: string | null}; Returns: string };
@@ -295,6 +298,7 @@ export type Database = { public: { Tables: {
 "student_account_home": { Args: Record<string, never>; Returns: Json };
 "student_account_status": { Args: {"p_student"?: string | null}; Returns: Json };
 "student_attendance_history": { Args: {"p_student"?: string | null}; Returns: {"session_id":string;"title":string;"starts_at":string;"present":boolean}[] };
+"student_directory": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_query"?: string | null;"p_status"?: string | null;"p_discipline"?: string | null;"p_sort"?: string | null;"p_desc"?: boolean | null;"p_page"?: number | null}; Returns: Json };
 "student_enrolment_status": { Args: {"p_student"?: string | null}; Returns: boolean };
 "student_financial_position": { Args: {"p_student"?: string | null;"p_at"?: string | null}; Returns: Json };
 "student_grade_confirmation": { Args: {"p_student"?: string | null}; Returns: {"history_id":number;"professor":string;"confirmed_at":string}[] };

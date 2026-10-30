@@ -21,6 +21,7 @@ test('V3 upgrade preserves existing accounting and supports previous RPC argumen
   for(const file of (await readdir('supabase/migrations')).filter(f=>f.endsWith('.sql')&&f.split('_')[0]>'202610160026').sort())await db.exec(await readFile(`supabase/migrations/${file}`,'utf8'));
   await asUser(db,owner);const after=await snapshot();
   for(const row of after.organizations as Record<string,unknown>[])delete row.logo_id;
+  for(const row of after.locations as Record<string,unknown>[]){assert.equal(row.responsible_name,'');delete row.responsible_name;}
   for(const row of after.students as Record<string,unknown>[]){assert.equal(row.photo_id,null);delete row.photo_id;}
   for(const row of after.dues as Record<string,unknown>[]){assert.equal(row.enrolment_fee,0);delete row.enrolment_fee;}
   assert.deepEqual(after,before);

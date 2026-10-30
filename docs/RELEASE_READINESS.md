@@ -1,5 +1,30 @@
 # Preparación del piloto de gymindex
 
+## 30/10/2026. Gestión de alumnos y sedes
+
+Versión de trabajo sobre 405e850, sin publicar aún el runtime. Este bloque no
+declara terminado el piloto facial o los cobros deportivos reales.
+
+| Alcance | Implementación | Local | Sandbox externo | Publicado | Validación humana | Bloqueo y evidencia |
+| --- | --- | --- | --- | --- | --- | --- |
+| Alta con grados | Cinturón y grados en el alta, vista previa, límites existentes y una única situación inicial | RLS y valores inválidos probados; ES/EN/PT en Chrome y WebKit, blanco/azul y negro hasta diez, mínimo del rojo en Personalizado | No requiere una pasarela | Pendiente runtime | Safari/PWA físico de esta entrega | Sin bloqueo funcional local. Migración 100 y student-management.test.ts |
+| Retirar deporte | Lo separa de los actuales y permite recuperarlo sin borrar sus registros ni tocar cuotas | Historial intacto, revisión obsoleta rechazada y reintento seguro, incluido el único deporte | Sin llamadas de pago | Pendiente runtime | Entrenador confirma claridad de Deportes anteriores | source remove_student_discipline y pruebas de ficha |
+| Eliminar alumno | Nombre obligatorio, comprobación de permisos, archivo personal conservado, fotos caducadas para su limpieza | Borrado real local, conservación de archivo independiente y bloqueo de cuotas, saldos, ventas y firmas | No se repite borrado físico R2 en esta entrega | Pendiente runtime | Entender cuándo desactivar en vez de borrar | Las historias protegidas impiden borrado definitivo, por diseño. No es una acción de borrado universal de datos |
+| Ordenar y volver | Cabeceras pulsables en escritorio, selector móvil, paginación posterior al orden y contexto conservado | Conjunto de más de 25 alumnos, ámbitos por sede, orden creciente/decreciente y página vacía probados | No aplica | Pendiente runtime | Usabilidad en teléfono real | RPC student_directory con RLS, sin cliente administrativo |
+| Contacto y textos | Persona encargada opcional, sin permisos nuevos. Menos texto en fotos, alta y sedes | Guardado, validación, límite de sedes y rechazo a profesores comprobados | Migración 100 aplicada en staging, trece grupos de datos iguales | Migración 100 en producción, trece grupos sin cambios; runtime pendiente | Confirmar el dato de cada sede al usarlo | El campo no acredita representación ni identidad |
+
+26 recorridos de navegador aprobados y cuatro pruebas adicionales tras revisar
+los detalles finales. Nueve repeticiones aisladas de navegación y borrador.
+La búsqueda usa navegación cliente, sin cambio de performance.timeOrigin.
+Las cancelaciones forzadas de recordatorios pasan sin errores de página. Una
+prueba antigua de clases apuntaba al recorrido anterior; se actualizó el acceso
+y el interceptor sin quitar los casos de fallo, recuperación y guardado único.
+Una prueba de migración omitía el nuevo campo opcional; ahora comprueba su valor
+vacío y conserva la comparación completa de los datos previos. Puerta local
+completa aprobada: 120 unitarias, 124 de base de datos, tipos, lint y build.
+Comprobación alojada pendiente de publicación. Evidencias privadas en
+.local/student-management-20261030; cobertura visual en UX_UI_AUDIT.
+
 ## 30/10/2026. Reinicio de una cuenta con gratuidad autorizada
 
 Alcance limitado a la cuenta indicada y a los equipos que cree su identidad.
