@@ -1,5 +1,25 @@
 # Estado vigente de gymindex
 
+## 30/10/2026. Reinicio autorizado y gratuidad permanente
+
+Reiniciado en producción el equipo indicado por el propietario: equipo, dos sedes,
+60 clases y sus archivos retirados. Comprobación posterior de 55 tablas con
+organization_id sin filas del equipo y seis claves R2 ausentes. Cuenta, correo
+confirmado y contraseña conservados. Las demás academias permanecen intactas.
+La copia temporal de reversión se elimina tras verificar el resultado.
+
+La gratuidad se vincula a la identidad conservada mediante una tabla privada de
+concesiones del operador. Al crear su propio equipo obtiene acceso sin caducidad,
+sin tarjeta ni contratación Stripe. No concede acceso a equipos ajenos ni activa
+biometría o cobros deportivos. Migración 99 aplicada en ambos entornos. Versión
+58eead3 publicada en gymindex.app con CI y puerta del mismo commit aprobadas.
+Staging está terminando su publicación. Evidencia y límites en RELEASE_READINESS.
+
+Puerta local completa aprobada: 120 pruebas unitarias, 119 de base de datos,
+tipos, lint y compilación. Seis recorridos reales de Auth local en Chrome y
+WebKit móvil, ES/EN/PT, comprueban acceso sin vencimiento y ausencia de checkout.
+No se ha entrado en la cuenta del cliente ni creado un equipo en su nombre.
+
 ## 29/10/2026. Lote facial alojado aceptado por el propietario
 
 Contraste de la confirmación del iPhone con la base: cinco coincidencias correctas,

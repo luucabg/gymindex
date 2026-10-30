@@ -1,5 +1,16 @@
 # Roadmap vigente
 
+## 30/10/2026. Reinicio y acceso gratuito autorizado
+
+Reinicio individual ejecutado en producción y concesión permanente vinculada a
+la identidad conservada. La creación posterior de su equipo no necesita tarjeta.
+Migración 99, controles de aislamiento y seis recorridos locales ES/EN/PT en
+escritorio y móvil aprobados. 58eead3 publicado en gymindex.app, CI y puerta
+propia aprobadas. Staging terminando su publicación. Evidencia en RELEASE_READINESS.
+El siguiente paso de esa cuenta corresponde al titular: crear equipo y sedes al
+entrar con su acceso habitual. No modifica los pendientes del piloto facial,
+los cobros deportivos reales ni el trabajo de otras academias.
+
 ## 29/10/2026. Preparación del lote facial privado
 
 Nueve firmas adultas revisadas técnicamente, seis referencias alojadas en AWS y

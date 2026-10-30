@@ -1,5 +1,33 @@
 # Preparación del piloto de gymindex
 
+## 30/10/2026. Reinicio de una cuenta con gratuidad autorizada
+
+Alcance limitado a la cuenta indicada y a los equipos que cree su identidad.
+No se publica aquí el correo ni el identificador de la cuenta. No es una oferta
+comercial nueva ni concede a otros usuarios potestad para eximir suscripciones.
+
+| Recorrido | Implementación y prueba local | Externo y publicado | Validación pendiente |
+| --- | --- | --- | --- |
+| Gratuidad permanente | Migración 99, concesión privada sin permisos para usuarios ni service_role, activación solo para el creador autorizado. Pruebas de aislamiento y recreación aprobadas | Migración aplicada en staging y producción, tablas existentes intactas. Concesión individual guardada solo en producción | El cliente creará su nuevo equipo al volver a entrar; no se crea en su nombre |
+| Acceso e interfaz | saas-access.ts admite infinity sin convertirlo en una fecha JS inválida. Estado gratuito ES/EN/PT, sin checkout, con bloqueo adicional en base de datos | 58eead3 publicado en gymindex.app; CI 40979724412 y puerta de su propio checkout aprobadas. Staging terminando el mismo despliegue | No se ha usado la contraseña del cliente. WebKit emulado no sustituye Safari físico |
+| Reinicio solicitado | Ensayo transaccional revertido antes de la ejecución. Guardas de identidad, membresías y ausencia de datos financieros o de alumnos | Ejecución real confirmada: equipo, dos sedes y 60 clases retirados. 55 tablas con cero filas del equipo; identidad, contraseña y otras academias conservadas | Sin bloqueo del reinicio solicitado |
+| Archivos | Claves exactas del equipo y configuración R2 contrastadas con Vercel, sin listado ni borrado de prefijos amplios | Seis claves verificadas ausentes tras borrar la única imagen restante. Tres registros de archivos retirados | Las copias históricas del proveedor mantienen su ciclo de retención |
+
+Verificación completa local: 120 unitarias, 119 pruebas de base de datos, tipos
+generados sin cambios, TypeScript, ESLint y build. Seis recorridos adicionales con
+Supabase Auth local real en Chrome y WebKit móvil, ES/EN/PT. Comprueban prueba
+antigua vencida, acceso gratuito sin fecha límite, uso de Alumnos, ausencia del
+botón de contratación, ausencia de desbordamiento y de errores de página.
+La suite de base comprueba también que una identidad gratuita no exime al equipo
+de otro propietario ni puede autoconceder permisos.
+
+No hubo llamadas de pago ni análisis biométricos. El borrado R2 es externo real;
+las pruebas locales no se presentan como pagos Sandbox. No se reescriben los
+pendientes del piloto facial o de Square. Evidencias y capturas en el directorio
+ignorado .local/account-reset-20261030. Se retiran la copia temporal cifrada y sus
+exportaciones de inspección después de verificar el reinicio. Solo se conserva
+la evidencia mínima del resultado y la concesión necesaria para mantener acceso.
+
 ## 29/10/2026. Comparación del lote privado aceptada
 
 El propietario confirma el recorrido desde su iPhone. La observación alojada

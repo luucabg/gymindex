@@ -1,5 +1,19 @@
 # Auditoría UX/UI de gymindex
 
+## 30/10/2026. Presentación del acceso gratuito concedido
+
+Cambio acotado en Configuración: una cuenta gratuita sin caducidad muestra su
+estado en español, inglés y portugués y no ofrece contratar una suscripción.
+Se conserva la presentación existente y se evita mostrar una fecha no válida
+para el valor infinito de PostgreSQL. El control de escritura usa el mismo dato.
+
+Seis recorridos con cuentas ficticias y Supabase Auth local, Chrome escritorio
+y WebKit móvil, comprueban el estado, ausencia del botón de pago, navegación a
+Alumnos, controles utilizables y cero desbordamientos o errores de página.
+Capturas complimentary-*.png en .local/account-reset-20261030. Revisada visualmente
+la captura móvil española. No se ha observado Safari físico ni iniciado sesión
+en la cuenta real del cliente. Sin rediseño, animaciones ni dependencias nuevas.
+
 ## 29/10/2026. Preparación del piloto facial alojado
 
 Recorrido observado con sesión propietaria: nueve firmas vigentes, seis subidas

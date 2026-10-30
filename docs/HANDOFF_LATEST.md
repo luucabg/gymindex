@@ -1,5 +1,43 @@
 # Entrega y reanudación
 
+## 30/10/2026. Cuenta reiniciada con acceso gratuito sin caducidad
+
+Operación solicitada y confirmada por el propietario, ejecutada en producción.
+Se mantienen Auth y el permiso gratuito asociado a su UUID. Se retiran el equipo,
+dos sedes, 60 clases y tres registros de archivos; las seis claves de subida y
+archivo final están ausentes en R2. Solo una imagen seguía físicamente presente.
+No había alumnos, contratos, pagos, firmas ni referencias faciales en ese equipo.
+Identidad y contraseña iguales, ninguna membresía ni incorporación pendiente,
+55 tablas sin datos del equipo y las demás academias sin cambios.
+
+No recrear el equipo ni solicitar otra contraseña. El titular debe iniciar sesión
+normalmente y configurar equipo y sedes. La migración 202610300099 concede a los
+equipos creados por identidades autorizadas un pilot_ends_at infinito, aceptado
+también por el control de escritura del servidor. La interfaz ES/EN/PT muestra
+gratuidad y el servidor bloquea saas_checkout para ese equipo. No modifica las
+reglas de uso, el límite de sedes ni las integraciones pendientes.
+
+Pruebas: node scripts/local-v3.mjs verify --payments-disabled, con 120 unitarias,
+119 de base de datos, tipos, lint y build aprobados. Recorrido adicional:
+node scripts/local-v3.mjs script --payments-disabled
+node_modules/@playwright/test/cli.js test --config
+.local/account-reset-20261030/qa.config.ts. Seis casos aprobados en Chrome y
+WebKit móvil, con Auth local real y datos ficticios. No es un iPhone físico.
+
+Versión 58eead3. CI 40979724412 y puerta propia de producción aprobadas, alias
+gymindex.app comprobado. Staging está terminando el mismo despliegue. Migración
+99 aplicada en ambos proyectos sin alterar sus datos existentes. La concesión
+individual se creó solo en producción, al ejecutar el reinicio solicitado.
+
+Evidencia privada en .local/account-reset-20261030: dry-run.local.json,
+files-deleted.local.json, reset-committed.local.json, reset-verified.local.json,
+release.local.json y capturas complimentary-*.png. El ensayo inicial se revirtió.
+El control posterior independiente confirmó el resultado real. La copia temporal
+cifrada y su clave se eliminan después de comprobarlo; no conservar exportaciones
+de las filas retiradas. Las copias históricas del proveedor siguen su retención.
+No ejecutar otra vez los scripts destructivos ni conceder acceso a más cuentas.
+Se mantienen los pendientes faciales y de Square de la entrega anterior.
+
 ## 29/10/2026. Aceptación del lote facial
 
 El propietario confirma desde iPhone tres desconocidos asignados y una ausencia.
