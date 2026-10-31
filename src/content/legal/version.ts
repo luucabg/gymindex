@@ -1,2 +1,2 @@
-// Keep published versions available when changing this identifier.
-export const LEGAL_VERSION = '2026-10-19';
+// Keep every accepted document version accessible.
+export const LEGAL_VERSION = '2026-10-31';

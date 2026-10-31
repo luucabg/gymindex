@@ -1,5 +1,19 @@
 # Preparación del piloto de gymindex
 
+## 31/10/2026. Ampliación internacional
+
+| Recorrido | Implementación | Local | Sandbox externo | Publicado | Validación pendiente |
+| --- | --- | --- | --- | --- | --- |
+| Alta por país y hora local | ES, IE, PT, DE, FR, PL, IT, NL, BR, GE, US, GB | Persistencia de los doce países y zonas PostgreSQL, UI Chrome/WebKit, recuperación del borrador | Auth local real | Pendiente del despliegue actual | iPhone físico |
+| Documentos y aceptación | Versión 2026-10-31, archivo íntegro 2026-10-19, notas nacionales | Archivo, aislamiento y versión inmutable comprobados, páginas ES/EN/PT en ambos navegadores | Nueva aceptación y compatibilidad comprobadas con Auth de staging | Migración 102 en staging y producción, veinte grupos conservados en cada entorno | Revisión profesional de condiciones y traducciones locales |
+| Suscripción SaaS internacional | Precios y tarjeta en EUR, información de cambio bancario | Reintentos, retorno tardío, prueba restante y regresión aprobados | Ocho Checkouts de la API real de Stripe Sandbox con Auth/base locales, sin completar el pago y expirados | Contratación previa operativa, nueva información pendiente de publicación | Fiscalidad y facturación, tarjetas y ciclo completo por mercado |
+| Países extra | Italia y Países Bajos, elegidos por marco europeo compartido | Alta, documentos, horarios y pantalla comprobados | Apertura de Checkout comprobada | Pendiente del despliegue actual | Confirmación comercial y revisión jurídica |
+| Funciones reguladas y traducción | Se conservan los controles y el alcance existente | 122 unitarias, 128 DB, tipos, lint y build aprobados | Sin nuevas pruebas biométricas ni de Square por país | Sin activaciones nuevas | Plantillas, leyes estatales de EE. UU., proveedores y traducción integral |
+
+No hay declaración de preparación integral por país. La información fiscal del
+titular y los registros exigibles siguen pendientes. INTERNATIONAL_REVIEW.md
+conserva las fuentes y el detalle. Evidencias en .local/international-20261031.
+
 ## 31/10/2026. Invitación inicial y asistencias del alumno
 
 | Recorrido | Implementación | Local | Externo | Publicado | Humano pendiente y límites |

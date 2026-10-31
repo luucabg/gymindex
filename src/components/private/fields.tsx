@@ -1,6 +1,7 @@
 import type { Locale } from "@/content/public-site";
 import { privateCopy,tr } from "@/content/private-app";
 import type { Location } from "@/modules/core/data";
+import {academyTimezones} from '@/lib/geography';
 export function ContextFields({locale,org,operation,id}:{locale:Locale;org?:string;operation:string;id?:string}) {
   return <><input type="hidden" name="locale" value={locale}/><input type="hidden" name="operation" value={operation}/>{org&&<input type="hidden" name="organization_id" value={org}/>} {id&&<input type="hidden" name="id" value={id}/>}</>;
 }
@@ -16,9 +17,15 @@ const timezones:Record<string,[string,string,string]>={
  "America/Sao_Paulo":["Brasil (São Paulo)","Brazil (São Paulo)","Brasil (São Paulo)"],
  "America/New_York":["Estados Unidos (Nueva York)","United States (New York)","Estados Unidos (Nova Iorque)"],
  "Europe/London":["Reino Unido (Londres)","United Kingdom (London)","Reino Unido (Londres)"],
+ "Europe/Berlin":["Alemania (Berlín)","Germany (Berlin)","Alemanha (Berlim)"],
+ "Europe/Paris":["Francia (París)","France (Paris)","França (Paris)"],
+ "Europe/Warsaw":["Polonia (Varsovia)","Poland (Warsaw)","Polónia (Varsóvia)"],
+ "Europe/Rome":["Italia (Roma)","Italy (Rome)","Itália (Roma)"],
+ "Europe/Amsterdam":["Países Bajos (Ámsterdam)","Netherlands (Amsterdam)","Países Baixos (Amesterdão)"],
+ "Asia/Tbilisi":["Georgia (Tiflis)","Georgia (Tbilisi)","Geórgia (Tbilisi)"],
 };
-export function timezoneLabel(locale:Locale,zone:string){return timezones[zone]?tr(locale,...timezones[zone]):zone;}
+export function timezoneLabel(locale:Locale,zone:string){return timezones[zone]?tr(locale,...timezones[zone]):zone.split('/').at(-1)!.replaceAll('_',' ');}
 export function TimezoneField({locale,value="Europe/Madrid",label}:{locale:Locale;value?:string;label?:string}) {
-  const zones=Object.hasOwn(timezones,value)?Object.keys(timezones):[value,...Object.keys(timezones)];
+ const zones=academyTimezones.includes(value)?academyTimezones:[value,...academyTimezones];
   return <label>{label||privateCopy[locale].timezone}<select name="timezone" defaultValue={value}>{zones.map(zone=><option key={zone} value={zone}>{timezoneLabel(locale,zone)}</option>)}</select></label>;
 }

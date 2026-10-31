@@ -1,5 +1,32 @@
 # Estado vigente de gymindex
 
+## 31/10/2026. Contratación internacional
+
+Alta ampliada a doce países, con hora local editable y notas jurídicas nacionales.
+Versión contractual 2026-10-31 y archivo íntegro de 2026-10-19. La migración 102
+conserva las aceptaciones y admite ambas versiones durante la publicación.
+Se conserva EUR, 49/29 mensuales y 490/290 anuales. Las notas locales tienen
+textos en los idiomas de los países. La interfaz, correos y contrato completo
+mantienen ES/EN/PT.
+
+24 recorridos Chrome/WebKit aprobados, con países, horarios, fallo de red,
+registro ES/EN/PT, retorno de Stripe y documentos archivados. Ocho Checkouts
+reales de Stripe Sandbox abiertos, reintentados y expirados, con Auth y base
+locales, EUR y 49 EUR mensuales, dirección y condiciones obligatorias, y cero
+inicial durante la prueba. Esta evidencia no comprende completar esos pagos.
+Migración 102 aplicada y comprobada en staging, con veinte grupos conservados.
+Auth alojado confirma aceptación de ambas versiones y rechazo de versión
+inválida. La identidad ficticia utilizada se eliminó.
+
+Puerta completa aprobada con 122 unitarias, 128 pruebas DB, tipos, lint y build.
+Migración 102 aplicada también en producción, con veinte grupos conservados.
+La publicación de la aplicación está en curso. El estado
+por entorno y las limitaciones se centralizan en RELEASE_READINESS.md.
+Fiscalidad, revisión jurídica nacional, métodos locales, traducción integral
+y biometría de las nuevas jurisdicciones siguen pendientes. Detalle y fuentes
+en INTERNATIONAL_REVIEW.md. Se ha pedido confirmar al titular su situación
+fiscal y el mantenimiento del precio en EUR con gestión manual.
+
 ## 31/10/2026. Invitación en el alta y asistencias personales
 
 Alta con correo opcional y botón Guardar y enviar invitación. La ficha y la

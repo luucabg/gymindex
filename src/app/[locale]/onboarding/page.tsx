@@ -5,7 +5,8 @@ import { Brand } from "@/components/brand";
 import { WeeklySchedule } from "@/components/private/weekly-schedule";
 import { AppLanguages } from "@/components/private/app-languages";
 import { ActionForm } from "@/components/private/action-form";
-import { ContextFields, TimezoneField } from "@/components/private/fields";
+import { ContextFields } from "@/components/private/fields";
+import {OrganizationRegionFields} from '@/components/private/organization-region-fields';
 import { OrganizationName } from "@/components/private/organization-name";
 import { LocationSetup } from "@/components/private/location-setup";
 import { isLocale } from "@/content/public-site";
@@ -57,7 +58,7 @@ export default async function Page({params,searchParams}:{params:Promise<{locale
     <ContextFields locale={locale} operation="organization"/>
     <label>{tr(locale,"Nombre del equipo","Team name","Nome da equipa")}<input name="name" required minLength={2} maxLength={100} autoComplete="organization" placeholder="Equipo Horizonte"/></label>
     <p className="field-hint">{tr(locale,"Si solo tienes una academia, puedes usar el mismo nombre para el equipo y su sede.","If you have one academy, you can use the same name for your team and location.","Se tem apenas uma academia, pode usar o mesmo nome para a equipa e o local.")}</p>
-    <div className="form-row"><label>{tr(locale,"País desde el que gestionas el equipo","Country you manage the team from","País onde gere a equipa")}<select name="country" defaultValue="ES">{["ES","IE","PT","BR","GB"].map(country=><option key={country} value={country}>{new Intl.DisplayNames([locale],{type:"region"}).of(country)}</option>)}</select></label><TimezoneField locale={locale} label={tr(locale,"Tu hora local","Your local time","A sua hora local")}/></div>
+    <OrganizationRegionFields locale={locale}/>
     <fieldset className="choice-group"><legend>{tr(locale,"¿Qué enseñáis?","What do you teach?","Que modalidades ensinam?")}</legend>{["BJJ","Judo","Muay Thai","MMA","Grappling","Karate","Taekwondo","Aikido","Boxing","Fitness"].map(discipline=><label key={discipline} className="choice"><input type="checkbox" name="disciplines" value={discipline} defaultChecked={discipline==="BJJ"}/>{discipline}</label>)}</fieldset>
     <p className="field-hint">{tr(locale,"7 días de prueba gratis. Sin tarjeta.","7-day free trial. No card required.","7 dias de teste grátis. Sem cartão.")}</p>
     <p className="field-hint">{tr(locale,'Si no contratas, tendrás otros 30 días para consultar y descargar tus datos. Te avisaremos antes de borrarlos. Consulta las ','If you do not subscribe, you will have another 30 days to view and download your data. We will notify you before deleting it. Read the ','Se não subscrever, terá mais 30 dias para consultar e descarregar os dados. Avisaremos antes de os eliminar. Consulte as ')}<Link href={`/${locale}/legal/terms`} target="_blank" rel="noreferrer">{tr(locale,'condiciones de la prueba','trial terms','condições do teste')}</Link>.</p><LegalAcceptance locale={locale} academy/>

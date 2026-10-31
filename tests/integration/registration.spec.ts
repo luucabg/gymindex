@@ -1,3 +1,4 @@
+import {LEGAL_VERSION} from '../../src/content/legal/version';
 import {test, expect} from '@playwright/test';
 import {randomBytes, randomUUID} from 'node:crypto';
 import {client} from './fixtures';
@@ -77,7 +78,7 @@ test(`${locale}: public signup, delivered confirmation, scanner-safe link and se
   expect((await db.auth.signInWithPassword({email, password})).error).toBeNull();
   const acceptances=await db.from('account_terms_acceptances').select('version,scope,locale,accepted_at');
   expect(acceptances.error).toBeNull();expect(acceptances.data).toHaveLength(2);
-  for(const acceptance of acceptances.data!){expect(acceptance.version).toBe('2026-10-19');expect(acceptance.locale).toBe(locale);expect(Date.parse(acceptance.accepted_at)).toBeGreaterThan(Date.now()-120000);}
+  for(const acceptance of acceptances.data!){expect(acceptance.version).toBe(LEGAL_VERSION);expect(acceptance.locale).toBe(locale);expect(Date.parse(acceptance.accepted_at)).toBeGreaterThan(Date.now()-120000);}
   const {data: account, error} = await db.from('saas_accounts').select('*').single();
   expect(error).toBeNull();
   expect(account.status).toBe('trialing');

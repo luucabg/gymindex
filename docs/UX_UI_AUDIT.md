@@ -1,5 +1,26 @@
 # Auditoría UX/UI de gymindex
 
+## 31/10/2026. País y contratación internacional
+
+Impeccable aplicado a los formularios y documentos existentes. Se conservan
+componentes, marca y dirección visual. El país propone una hora local editable,
+la sede hereda esa propuesta y el fallo de red mantiene la selección.
+La página legal permite elegir país con un formulario nativo, mantiene el país
+al cambiar de idioma y marca cada nota con su idioma para lectores de pantalla.
+Se informa de EUR antes de abrir Stripe. El contrato anterior sigue accesible.
+
+24 recorridos Chrome y WebKit aprobados. Capturas de alta y ocho países en
+.local/international-20261031, inspeccionadas en escritorio y móvil. Interacción
+adicional mediante Playwright CLI con selección Alemania/Georgia a 390 px.
+El navegador mostró un aviso de hidratación del atributo open de details al
+navegar a Ajustes con fragmento. Se protege la interacción durante hidratación
+y el recorrido móvil vuelve a pasar. El aviso de desarrollo sigue observado,
+sin ocultarlo. Pendiente contrastarlo con la compilación publicada.
+
+Cobertura acotada a estos recorridos. No constituye auditoría jurídica ni
+traducción integral de los módulos privados. Las notas nacionales y los
+bloqueos están descritos en INTERNATIONAL_REVIEW.md.
+
 ## 31/10/2026. Invitar al crear y consultar asistencias propias
 
 Cobertura acotada al alta con correo opcional, entrada de alumno y nueva consulta
