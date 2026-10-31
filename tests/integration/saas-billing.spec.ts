@@ -36,12 +36,12 @@ test('An abandoned checkout across trial expiry recovers safely when Stripe omit
  const operations=await owner.admin.from('billing_operations').select('id,retired_at').eq('organization_id',owner.org.id);expect(operations.error).toBeNull();expect(operations.data?.filter(o=>!o.retired_at)).toHaveLength(1);expect(operations.data?.find(o=>o.id===prepared.data!.id)?.retired_at).toBeTruthy();
 });
 
-test('Expired trial: owner downloads CSV and the full export on mobile, interrupted exports recover',async({page})=>{
+for(const days of [14,30])test(`Expired trial with ${days} retained days: owner downloads CSV and the full export on mobile, interrupted exports recover`,async({page})=>{
  const owner=await academy();const student=crypto.randomUUID();
  expect((await owner.db.rpc('save_student',{p_org:owner.org.id,p_location:owner.location,p_id:student,p_name:'Alumno de exportación',p_discipline:'BJJ',p_grade:'Blanco',p_active:true})).error).toBeNull();
- maintenance(`update public.saas_accounts set trial_ends_at=now()-interval '1 day' where organization_id='${owner.org.id}';insert into public.trial_retention(organization_id,trial_ends_at,delete_after) values('${owner.org.id}',now()-interval '1 day',now()+interval '13 days');`);
+ maintenance(`update public.saas_accounts set trial_ends_at=now()-interval '1 day' where organization_id='${owner.org.id}';insert into public.trial_retention(organization_id,trial_ends_at,delete_after) values('${owner.org.id}',now()-interval '1 day',now()+interval '${days-1} days');`);
  await page.setViewportSize({width:390,height:844});await login(page,owner,owner.base+'/settings#data-export');
- await expect(page.getByText(/Después de la prueba tienes 14 días/).first()).toBeVisible();
+ await expect(page.getByText(`Después de la prueba tienes ${days} días`,{exact:false}).first()).toBeVisible();
  const csvPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Alumnos en CSV',exact:true}).click();const csv=await csvPromise;
  const csvPath=await csv.path();const {readFile}=await import('node:fs/promises');expect(await readFile(csvPath!,'utf8')).toContain('Alumno de exportación');
  await page.route('**/api/organization-export?**',route=>new URL(route.request().url()).searchParams.has('table')?route.abort():route.continue());

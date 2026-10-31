@@ -47,3 +47,12 @@ La condición anterior describía un plazo general de desistimiento de 14 días.
 - Reino Unido, transferencias. https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-guide-to-international-transfers/
 
 La normativa y los proveedores pueden cambiar. Las fuentes anteriores apoyan las decisiones concretas y no certifican por sí solas la operación publicada.
+
+## Prueba reproducible
+
+Con Supabase local preparado mediante scripts/local-v3.mjs, ejecutar npm run
+test:international. La suite usa usuarios ficticios y correo local, conserva
+las aserciones de retorno, aislamiento y recuperación y comprueba 14 y 30 días.
+La configuración de Stripe del servidor de esta suite es ficticia y solo permite
+mostrar la interfaz. La evidencia externa procede de la API Sandbox y del
+recorrido alojado separado. Nunca equivale a una prueba de cargo real.

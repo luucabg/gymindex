@@ -1,5 +1,31 @@
 # Estado vigente de gymindex
 
+## 31/10/2026. Corrección del aviso de conservación
+
+La revisión publicada de 62afaa2 confirmó los países, los documentos y el alta
+hasta Stripe Sandbox en Francia y Georgia. La captura de Ajustes descubrió un
+texto fijo de 14 días junto a la fecha real de 30. TrialNotice ahora usa las dos
+fechas congeladas de trial_retention, igual que el correo. Las cuentas antiguas
+conservan sus 14 días y las nuevas muestran 30 cuando ese es su plazo guardado.
+
+26 recorridos reproducibles de Chrome y WebKit aprobados mediante
+npm run test:international. Incluyen 14 y 30 días, exportación, reintentos,
+registro, países y retorno de Stripe. El servidor de esta suite usa datos legales
+ficticios y una configuración Stripe ficticia solo para la interfaz. Las llamadas
+externas se verifican por separado. También pasan 122 unitarias, tipos, lint y
+build tras la corrección. La publicación de esta corrección está en curso.
+
+La ampliación previa superó CI 41246930631 y las puertas de ambos despliegues.
+Se comprobaron 104 páginas públicas, 52 por dominio, en Chrome y WebKit a 320 px.
+Dos altas alojadas con Auth real de staging alcanzaron Checkout Sandbox y se
+retiraron las cuentas ficticias. La primera limpieza respetó la restricción FK
+al borrar una academia, se corrigió el orden del guion y se comprobó la retirada.
+Las sesiones externas se expiraron y sus clientes ficticios se eliminaron.
+Las capturas de antes y después quedan en .local/international-20261031.
+
+Los pendientes fiscales, jurídicos, de traducción integral y de funciones
+reguladas siguen registrados en INTERNATIONAL_REVIEW.md y RELEASE_READINESS.md.
+
 ## 31/10/2026. Contratación internacional
 
 Alta ampliada a doce países, con hora local editable y notas jurídicas nacionales.

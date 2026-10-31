@@ -1,14 +1,40 @@
 # Preparación del piloto de gymindex
 
+## 31/10/2026. Corrección del aviso de conservación
+
+La revisión publicada de 62afaa2 confirmó los países, los documentos y el alta
+hasta Stripe Sandbox en Francia y Georgia. La captura de Ajustes descubrió un
+texto fijo de 14 días junto a la fecha real de 30. TrialNotice ahora usa las dos
+fechas congeladas de trial_retention, igual que el correo. Las cuentas antiguas
+conservan sus 14 días y las nuevas muestran 30 cuando ese es su plazo guardado.
+
+26 recorridos reproducibles de Chrome y WebKit aprobados mediante
+npm run test:international. Incluyen 14 y 30 días, exportación, reintentos,
+registro, países y retorno de Stripe. El servidor de esta suite usa datos legales
+ficticios y una configuración Stripe ficticia solo para la interfaz. Las llamadas
+externas se verifican por separado. También pasan 122 unitarias, tipos, lint y
+build tras la corrección. La publicación de esta corrección está en curso.
+
+La ampliación previa superó CI 41246930631 y las puertas de ambos despliegues.
+Se comprobaron 104 páginas públicas, 52 por dominio, en Chrome y WebKit a 320 px.
+Dos altas alojadas con Auth real de staging alcanzaron Checkout Sandbox y se
+retiraron las cuentas ficticias. La primera limpieza respetó la restricción FK
+al borrar una academia, se corrigió el orden del guion y se comprobó la retirada.
+Las sesiones externas se expiraron y sus clientes ficticios se eliminaron.
+Las capturas de antes y después quedan en .local/international-20261031.
+
+Los pendientes fiscales, jurídicos, de traducción integral y de funciones
+reguladas siguen registrados en INTERNATIONAL_REVIEW.md y RELEASE_READINESS.md.
+
 ## 31/10/2026. Ampliación internacional
 
 | Recorrido | Implementación | Local | Sandbox externo | Publicado | Validación pendiente |
 | --- | --- | --- | --- | --- | --- |
-| Alta por país y hora local | ES, IE, PT, DE, FR, PL, IT, NL, BR, GE, US, GB | Persistencia de los doce países y zonas PostgreSQL, UI Chrome/WebKit, recuperación del borrador | Auth local real | Pendiente del despliegue actual | iPhone físico |
+| Alta por país y hora local | ES, IE, PT, DE, FR, PL, IT, NL, BR, GE, US, GB | Persistencia de los doce países y zonas PostgreSQL, UI Chrome/WebKit, recuperación del borrador | Auth local real | 62afaa2 publicado y comprobado en ambos dominios | iPhone físico |
 | Documentos y aceptación | Versión 2026-10-31, archivo íntegro 2026-10-19, notas nacionales | Archivo, aislamiento y versión inmutable comprobados, páginas ES/EN/PT en ambos navegadores | Nueva aceptación y compatibilidad comprobadas con Auth de staging | Migración 102 en staging y producción, veinte grupos conservados en cada entorno | Revisión profesional de condiciones y traducciones locales |
-| Suscripción SaaS internacional | Precios y tarjeta en EUR, información de cambio bancario | Reintentos, retorno tardío, prueba restante y regresión aprobados | Ocho Checkouts de la API real de Stripe Sandbox con Auth/base locales, sin completar el pago y expirados | Contratación previa operativa, nueva información pendiente de publicación | Fiscalidad y facturación, tarjetas y ciclo completo por mercado |
-| Países extra | Italia y Países Bajos, elegidos por marco europeo compartido | Alta, documentos, horarios y pantalla comprobados | Apertura de Checkout comprobada | Pendiente del despliegue actual | Confirmación comercial y revisión jurídica |
-| Funciones reguladas y traducción | Se conservan los controles y el alcance existente | 122 unitarias, 128 DB, tipos, lint y build aprobados | Sin nuevas pruebas biométricas ni de Square por país | Sin activaciones nuevas | Plantillas, leyes estatales de EE. UU., proveedores y traducción integral |
+| Suscripción SaaS internacional | Precios y tarjeta en EUR, información de cambio bancario | Reintentos, retorno tardío, prueba restante y regresión aprobados | Ocho Checkouts de la API real de Stripe Sandbox con Auth/base locales, sin completar el pago y expirados | 62afaa2, API Sandbox y dos altas alojadas verificadas | Fiscalidad y facturación, tarjetas y ciclo completo por mercado |
+| Países extra | Italia y Países Bajos, elegidos por marco europeo compartido | Alta, documentos, horarios y pantalla comprobados | Apertura de Checkout comprobada | 62afaa2 publicado y comprobado en ambos dominios | Confirmación comercial y revisión jurídica |
+| Funciones reguladas y traducción | Se conservan los controles y el alcance existente | 122 unitarias, 128 DB, tipos, lint y build aprobados | Sin nuevas pruebas biométricas ni de Square por país | Controles vigentes conservados | Plantillas, leyes estatales de EE. UU., proveedores y traducción integral |
 
 No hay declaración de preparación integral por país. La información fiscal del
 titular y los registros exigibles siguen pendientes. INTERNATIONAL_REVIEW.md

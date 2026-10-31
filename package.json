@@ -25,6 +25,7 @@
     "supabase:stop": "supabase stop",
     "test:private": "playwright test --config playwright.private.config.ts",
     "test:pwa": "playwright test --config playwright.pwa.config.ts",
+    "test:international": "node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config playwright.international.config.ts",
     "check:staged": "node scripts/check-staged.mjs"
   },
   "dependencies": {
