@@ -38,6 +38,21 @@ test('country selection updates the editable timezone, survives a save error and
  const acceptance = await actor.db.from('account_terms_acceptances').select('version').eq('scope', 'academy').single();
  expect(acceptance.error).toBeNull();
  expect(acceptance.data?.version).toBe('2026-10-31');
+ await page.getByLabel('Nombre de la sede', {exact: true}).fill('Sede internacional ficticia');
+ await page.getByRole('button', {name: 'Guardar sede 1', exact: true}).click();
+ await page.getByRole('button', {name: 'Continuar a los horarios', exact: true}).click();
+ await page.getByRole('button', {name: 'Terminar y abrir mi panel', exact: true}).click();
+ const organization = await actor.db.from('organizations').select('id,slug').single();
+ expect(organization.error).toBeNull();
+ await page.goto(`/es/app/o/${organization.data!.slug}/payments?setup=collections`);
+ await expect(page.getByRole('combobox', {name: 'País del titular', exact: true})).toHaveValue('US');
+ await page.getByLabel('Nombre del titular', {exact: true}).fill('Titular internacional ficticio');
+ await page.getByRole('button', {name: 'Guardar titular', exact: true}).click();
+ await expect(page.getByRole('heading', {name: 'Titular internacional ficticio', exact: true})).toBeVisible();
+ const recipient = await actor.db.from('billing_entities').select('country').eq('organization_id', organization.data!.id).single();
+ expect(recipient.error).toBeNull();
+ expect(recipient.data?.country).toBe('US');
+ await expect(page.getByText('Square no está habilitado en gymindex para este país.', {exact: false})).toBeVisible();
 });
 
 test('country information works on mobile with native language sections and archived accepted documents', async ({page}, info) => {

@@ -2,6 +2,12 @@
 
 ## 31/10/2026. Corrección del aviso de conservación
 
+También se reprodujo que el titular de una academia US aparecía como ES por
+faltar el país en el selector de cobros. Ahora reutiliza el catálogo del alta,
+conserva códigos anteriores y mantiene la disponibilidad de Square limitada.
+Cuatro recorridos ampliados Chrome/WebKit pasan guardado real y país US,
+con el bloqueo de Square para ese país. Tipos, lint y build aprobados.
+
 La revisión publicada de 62afaa2 confirmó los países, los documentos y el alta
 hasta Stripe Sandbox en Francia y Georgia. La captura de Ajustes descubrió un
 texto fijo de 14 días junto a la fecha real de 30. TrialNotice ahora usa las dos

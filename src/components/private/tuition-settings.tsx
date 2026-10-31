@@ -12,9 +12,11 @@ import {stripeConfigured} from '@/lib/payments/stripe';
 import {squareConfigured,squareConfig} from '@/lib/payments/square-config';
 import type {PageProps} from './academy-pages';
 import type {TuitionProvider} from '@/lib/payments/tuition-options';
+import {academyCountries,isAcademyCountry} from '@/lib/geography';
 
 export async function TuitionSettings({locale,context,query}:PageProps) {
  const {db,org,member,locations,writable}=context;
+ const recipientCountries=isAcademyCountry(org.country)?academyCountries:[org.country,...academyCountries];
  if(!['owner','admin'].includes(member.role))return <section id="collection-settings" className="app-section"><h2>{tr(locale,'Opciones de cobro','Collection options','Opções de cobrança')}</h2><p>{tr(locale,'El propietario o administrador configura las cuentas de cobro. En la ficha del alumno puedes elegir entre las opciones disponibles para tu sede.','The owner or administrator sets up payment accounts. Choose from your location’s available methods in the student record.','O proprietário ou administrador configura as contas de cobrança. Na ficha do aluno pode escolher as opções disponíveis para o seu local.')}</p></section>;
  const [er,sr,qr,ar,lr]=await Promise.all([
   db.from('billing_entities').select('id,name,country,preferred_tuition_provider').eq('organization_id',org.id).order('name'),
@@ -98,7 +100,7 @@ export async function TuitionSettings({locale,context,query}:PageProps) {
     <details className="app-details" open={!entities.length}><summary>{tr(locale,'Crear otro titular','Create a new recipient','Criar outro titular')}</summary><ActionForm action={billingAction} locale={locale} label={tr(locale,'Guardar titular','Save recipient','Guardar titular')} disabled={!writable}>
     <ContextFields locale={locale} org={org.id} operation="entity" id={crypto.randomUUID()}/><input type="hidden" name="location_id" value={location.id}/>
     <label>{tr(locale,'Nombre del titular','Recipient name','Nome do titular')}<input name="name" minLength={2} maxLength={100} required/></label>
-    <label>{tr(locale,'País del titular','Recipient country','País do titular')}<select name="country" defaultValue={org.country}>{['ES','IE','PT','BR','GB','GE'].map(code=><option key={code} value={code}>{new Intl.DisplayNames([locale],{type:'region'}).of(code)}</option>)}</select></label>
+    <label>{tr(locale,'País del titular','Recipient country','País do titular')}<select name="country" defaultValue={org.country}>{recipientCountries.map(code=><option key={code} value={code}>{new Intl.DisplayNames([locale],{type:'region'}).of(code)}</option>)}</select></label>
     <p className="field-hint">{tr(locale,'Las cuotas de esta versión se registran en EUR. La disponibilidad del cobro online depende del país y de la conexión.','Membership fees in this version use EUR. Online collection availability depends on country and connection.','As quotas desta versão são registadas em EUR. A cobrança online depende do país e da ligação.')}</p>
    </ActionForm></details></details>)}
   </section>}
