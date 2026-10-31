@@ -7,6 +7,7 @@ import { privateCopy,tr } from "@/content/private-app";
 import type { FormState } from "@/components/private/action-form";
 import {studentListSearch,classListSearch} from '@/lib/academy-view';
 import {LEGAL_VERSION} from '@/content/legal/version';
+import {sendInvitation} from '@/lib/mail/runtime';
 
 export async function coreAction(_:FormState, form:FormData):Promise<FormState> {
   const requested=String(form.get("locale")); const locale=isLocale(requested)?requested:"es";
@@ -14,6 +15,7 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
   const value=(key:string)=>String(form.get(key)||"");
   const operation=value("operation"); const org=value("organization_id");
   let result:{data:unknown;error:{message:string;code?:string}|null};
+  let invitationStatus='';
   switch(operation) {
     case "organization": {
       if(value('terms_accepted')!=='on'||value('terms_version')!==LEGAL_VERSION)return {error:tr(locale,'Acepta las condiciones y el acuerdo de tratamiento de datos para crear el equipo.','Accept the terms and data processing agreement to create the team.','Aceite as condições e o acordo de tratamento de dados para criar a equipa.')};
@@ -24,7 +26,19 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
     case "organization-name": result=await db.rpc("save_organization_name",{p_org:org,p_name:value("name")}); break;
     case "onboarding": result=await db.rpc("save_onboarding",{p_org:org,p_step:Number(value("step")),p_team:value("team_size")||null,p_students:value("student_range")||null,p_priorities:form.getAll("priorities").map(String)}); break;
     case "location": result=await db.rpc("save_location_details",{p_org:org,p_id:value("id"),p_name:value("name"),p_timezone:value("timezone"),p_responsible:value('responsible_name')}); break;
-    case "student": result=await db.rpc("save_student_details",{p_org:org,p_location:value("location_id"),p_id:value("id"),p_name:value("name"),p_discipline:value("discipline"),p_grade:value("grade"),p_active:value("active")!=="false",p_birth_date:value("birth_date")||null,p_identity:value("identity_number"),p_color:value("grade_color")||null,p_degrees:Number(value("degrees"))}); break;
+    case "student": {
+      const details={p_org:org,p_location:value('location_id'),p_id:value('id'),p_name:value('name'),p_discipline:value('discipline'),p_grade:value('grade'),p_birth_date:value('birth_date')||null,p_identity:value('identity_number'),p_color:value('grade_color')||null,p_degrees:Number(value('degrees'))};
+      if(value('open')==='true'){
+        const created=await db.rpc('create_student_with_invitation',{...details,p_email:value('invite_email'),p_locale:locale});
+        const saved=created.data as {student_id:string;invitation_id:string|null;invitation_status:string|null;invitation_sent:boolean}|null;
+        result={data:saved?.student_id,error:created.error};
+        if(!created.error&&saved?.invitation_id){
+          const sent=saved.invitation_status==='accepted'||saved.invitation_sent||await sendInvitation(org,value('invite_email').trim(),saved.invitation_id);
+          invitationStatus=saved.invitation_status==='accepted'?'linked':sent?'sent':'queued';
+        }
+      }else result=await db.rpc('save_student_details',{...details,p_active:value('active')!=='false'});
+      break;
+    }
     case "session": result=await db.rpc("save_session",{p_org:org,p_location:value("location_id"),p_id:value("id"),p_title:value("title"),p_discipline:value("discipline"),p_local_start:value("starts_at"),p_duration:Number(value("duration_minutes")),p_status:value("status")||"scheduled"}); break;
     case "attendance": result=await db.rpc("record_attendance",{p_session:value("session_id"),p_student:value("student_id"),p_present:value("present")==="true"}); break;
     case "class-program": {
@@ -45,6 +59,16 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
     const message=Object.entries(errors).find(([code])=>result.error!.message.includes(code))?.[1];if(message)return {error:tr(locale,...message)};
   }
   if(result.error?.message.includes('invalid_birth_date'))return {error:tr(locale,'Revisa la fecha de nacimiento: debe estar entre 1900 y hoy. Puedes dejarla vacía si no la conoces.','Check the date of birth: it must be between 1900 and today. Leave it empty if unknown.','Verifique a data de nascimento: deve estar entre 1900 e hoje. Pode deixar em branco se não a souber.')};
+  if(operation==='student'&&result.error){
+    const errors:Record<string,[string,string,string]>={
+      adult_birth_date_required:['Para invitar, indica una fecha de nacimiento de una persona de 18 años o más. Puedes dejar el correo vacío y guardar su ficha.','To invite, enter a date of birth for someone aged 18 or older. You can leave the email blank and save the profile.','Para convidar, indique uma data de nascimento de uma pessoa com 18 anos ou mais. Pode deixar o email vazio e guardar a ficha.'],
+      invalid_email:['Revisa el correo del alumno.','Check the student email.','Verifique o email do aluno.'],
+      rate_limited:['Se ha alcanzado el límite de invitaciones. Deja el correo vacío para guardar la ficha y envía la invitación más tarde.','The invitation limit has been reached. Leave the email blank to save the profile and send the invitation later.','Foi atingido o limite de convites. Deixe o email vazio para guardar a ficha e envie o convite mais tarde.'],
+      student_creation_conflict:['Esta ficha ya está guardada. Vuelve a Alumnos para abrirla y revisar su invitación.','This profile is already saved. Return to Students to open it and review its invitation.','Esta ficha já está guardada. Volte a Alunos para a abrir e verificar o convite.'],
+    };
+    const matched=Object.entries(errors).find(([code])=>result.error!.message.includes(code));
+    if(matched)return {error:tr(locale,...matched[1])};
+  }
   if(result.error) return {error:result.error.message.includes("location_limit")?tr(locale,"Has alcanzado el número de sedes de tu suscripción. Revisa tu suscripción en Configuración antes de añadir otra.","You have reached your subscription's location limit. Review your subscription in Settings before adding another.","Atingiu o limite de locais da sua subscrição. Reveja a subscrição em Definições antes de adicionar outro."):result.error.message.includes("trial_expired")?t.expired:result.error.message.includes("invalid_dst_time")?tr(locale,"Esa hora no existe por el cambio de hora en esta sede. Elige otra hora.","That local time does not exist because the clocks change at this location. Choose another time.","Essa hora não existe devido à mudança de hora neste local. Escolha outra hora."):result.error.code==="42501"?t.accessDenied:t.error};
   revalidatePath(`/${locale}/app`,"layout");
   revalidatePath(`/${locale}/onboarding`);
@@ -57,6 +81,7 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
     const {data}=await db.from("organizations").select("slug").eq("id",org).single();
     if(data){
       const params=new URLSearchParams({location:value('location_id'),list:studentListSearch(value('list'))});
+      if(invitationStatus)params.set('invitation',invitationStatus);
       redirect(`/${locale}/app/o/${data.slug}/students/${result.data}?${params}`);
     }
   }

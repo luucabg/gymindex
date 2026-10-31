@@ -1,5 +1,24 @@
 # Estado vigente de gymindex
 
+## 31/10/2026. Invitación en el alta y asistencias personales
+
+Alta con correo opcional y botón Guardar y enviar invitación. La ficha y la
+invitación se guardan en una transacción. Repetir una respuesta perdida reutiliza
+el alumno y el correo preparado. El acceso personal mantiene la comprobación de
+mayoría de edad y la aceptación por el destinatario con su correo verificado.
+
+Mis asistencias consulta únicamente las fichas propias vinculadas. Incluye
+academia, sede, clase, fecha local, presencia o ausencia registrada, filtro y
+paginación. Desvincular retira el acceso a esas asistencias; el archivo personal
+de cinturones mantiene su comportamiento independiente. Soy alumno se presenta
+con un control visible y táctil en login y registro. ES/EN/PT conservados.
+
+24 recorridos de regresión aprobados, seis repeticiones de recuperación y dos
+comprobaciones finales entre academias. Puerta completa aprobada con 120 unitarias,
+126 pruebas de base de datos, tipos, lint y build. Migración 101 en ambos entornos,
+con diecinueve grupos comparados sin cambios. Publicación y comprobación alojada
+final pendientes. Evidencia y estado por entorno en RELEASE_READINESS.
+
 ## 30/10/2026. Gestión de alumnos y contacto de sede
 
 Implementados grados al dar de alta, borrado con nombre de confirmación, retirada

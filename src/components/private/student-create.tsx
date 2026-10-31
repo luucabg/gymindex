@@ -5,6 +5,19 @@ import {containDialogFocus} from './dialog-focus';
 import {Plus,X} from 'lucide-react';
 import type {Locale} from '@/content/public-site';
 import {privateCopy,tr} from '@/content/private-app';
+import {ActionForm} from './action-form';
+import {coreAction} from '@/modules/core/actions';
+
+export function StudentCreateForm({locale,children}:{locale:Locale;children:ReactNode}){
+ const [email,setEmail]=useState('');
+ const inviting=email.trim().length>0;
+ return <ActionForm action={coreAction} locale={locale} label={inviting?tr(locale,'Guardar y enviar invitación','Save and send invitation','Guardar e enviar convite'):tr(locale,'Guardar y abrir ficha','Save and open profile','Guardar e abrir ficha')}>
+  {children}
+  <label>{tr(locale,'Correo del alumno (opcional)','Student email (optional)','Email do aluno (facultativo)')}<input type="email" name="invite_email" maxLength={254} autoComplete="off" onInput={event=>setEmail(event.currentTarget.value)}/></label>
+  <p className="field-hint">{tr(locale,'Recibirá un enlace para acceder a sus academias y su progreso. Disponible desde los 18 años.','They will receive a link to their academies and progress. Available from age 18.','Receberá uma ligação para aceder às academias e ao progresso. Disponível a partir dos 18 anos.')}</p>
+  <div className="form-row"><label>{inviting?tr(locale,'Fecha de nacimiento para invitar','Date of birth for invitation','Data de nascimento para convidar'):tr(locale,'Fecha de nacimiento (opcional)','Date of birth (optional)','Data de nascimento (facultativa)')}<input type="date" name="birth_date" min="1900-01-01" required={inviting} autoComplete="off"/></label><label>{tr(locale,'DNI, NIE o pasaporte (opcional)','National ID or passport (optional)','Documento de identificação (facultativo)')}<input name="identity_number" maxLength={32} autoComplete="off" spellCheck={false}/></label></div>
+ </ActionForm>;
+}
 const OpenStudent=createContext<()=>void>(()=>{});
 export function StudentCreate({locale,form,children}:{locale:Locale;form:ReactNode;children:ReactNode}){
  const dialog=useRef<HTMLDialogElement>(null),title=useId(),[dirty,setDirty]=useState(false);

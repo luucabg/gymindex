@@ -1,5 +1,14 @@
 # Roadmap vigente
 
+## 31/10/2026. Entrada y consulta personal del alumno
+
+Correo opcional para invitar al guardar el alta, Mis asistencias con consulta
+privada entre academias vinculadas y acceso Soy alumno visible en móvil.
+24 recorridos de regresión, seis repeticiones de recuperación y dos casos finales
+aprobados. Migración 101 aplicada en ambos entornos sin alterar sus registros.
+Puerta completa aprobada con 120 unitarias y 126 DB. Pendientes publicación y comprobación
+alojada. Estado por entorno y restricciones en RELEASE_READINESS.
+
 ## 30/10/2026. Mantenimiento de Alumnos y sedes
 
 Grados iniciales, retirada reversible de deportes, borrado confirmado de fichas,

@@ -24,8 +24,8 @@ export function AuthPage({ locale, mode, next: destination, expired=false, passw
     <div className="auth-content"><AppLanguages locale={locale}/>
       <section className="auth-panel"><h1>{title}</h1>
         {['login','register'].includes(mode)&&!invited&&!next.includes('/student-invite')&&<nav className="auth-area-choice" aria-label={tr(locale,'Tipo de acceso','Access type','Tipo de acesso')}>
-          <Link href={`/${locale}/${mode}?next=${encodeURIComponent(`/${locale}/app?area=manage`)}`} aria-current={!studentArea?'page':undefined}>{tr(locale,'Academia','Academy','Academia')}</Link>
-          <Link href={`/${locale}/${mode}?next=${encodeURIComponent(`/${locale}/training`)}`} aria-current={studentArea?'page':undefined}>{tr(locale,'Alumno','Student','Aluno')}</Link>
+          <Link href={`/${locale}/${mode}?next=${encodeURIComponent(`/${locale}/app?area=manage`)}`} aria-current={!studentArea?'page':undefined}>{tr(locale,'Gestiono una academia','I manage an academy','Giro uma academia')}</Link>
+          <Link href={`/${locale}/${mode}?next=${encodeURIComponent(`/${locale}/training`)}`} aria-current={studentArea?'page':undefined}>{tr(locale,'Soy alumno','I am a student','Sou aluno')}</Link>
         </nav>}
         {mode==='login'&&studentArea&&<p>{tr(locale,'Entra con tu cuenta personal para ver tus academias y tu progreso.','Sign in with your personal account to see your academies and progress.','Entre com a sua conta pessoal para ver as academias e o progresso.')}</p>}
         {expired&&<p role="alert" className="form-message error">{tr(locale,"El enlace ha caducado o ya se ha utilizado. Solicita uno nuevo.","This link has expired or was already used. Request a new one.","A liga\u00e7\u00e3o expirou ou j\u00e1 foi utilizada. Solicite uma nova.")}</p>}

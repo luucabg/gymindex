@@ -149,6 +149,7 @@ export type Database = { public: { Tables: {
 "create_service_due": { Args: {"p_id"?: string | null;"p_contract"?: string | null;"p_start"?: string | null;"p_end"?: string | null;"p_due"?: string | null}; Returns: string };
 "create_stock_product": { Args: {"p_org"?: string | null;"p_id"?: string | null;"p_name"?: string | null;"p_variant"?: string | null;"p_sku"?: string | null;"p_price"?: number | null;"p_location"?: string | null;"p_quantity"?: number | null}; Returns: string };
 "create_student_contract": { Args: {"p_id"?: string | null;"p_plan"?: string | null;"p_student"?: string | null;"p_payer_name"?: string | null;"p_payer_email"?: string | null;"p_start"?: string | null;"p_terms"?: string | null;"p_provider"?: string | null;"p_enrolment_choice"?: string | null}; Returns: string };
+"create_student_with_invitation": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_id"?: string | null;"p_name"?: string | null;"p_discipline"?: string | null;"p_grade"?: string | null;"p_birth_date"?: string | null;"p_identity"?: string | null;"p_color"?: string | null;"p_degrees"?: number | null;"p_email"?: string | null;"p_locale"?: string | null}; Returns: Json };
 "create_variant": { Args: {"p_org"?: string | null;"p_id"?: string | null;"p_name"?: string | null;"p_variant"?: string | null;"p_sku"?: string | null;"p_price"?: number | null}; Returns: string };
 "delete_student": { Args: {"p_student"?: string | null;"p_confirmation"?: string | null}; Returns: undefined };
 "disconnect_student_account": { Args: {"p_student"?: string | null}; Returns: undefined };
@@ -297,6 +298,7 @@ export type Database = { public: { Tables: {
 "student_access_status": { Args: {"p_org"?: string | null;"p_students"?: string[] | null;"p_at"?: string | null;"p_discipline"?: string | null}; Returns: {"student_id":string;"decision":string;"reason":string;"valid_until":string;"cancellation_on":string}[] };
 "student_account_home": { Args: Record<string, never>; Returns: Json };
 "student_account_status": { Args: {"p_student"?: string | null}; Returns: Json };
+"student_attendance": { Args: {"p_academy"?: string | null;"p_page"?: number | null}; Returns: Json };
 "student_attendance_history": { Args: {"p_student"?: string | null}; Returns: {"session_id":string;"title":string;"starts_at":string;"present":boolean}[] };
 "student_directory": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_query"?: string | null;"p_status"?: string | null;"p_discipline"?: string | null;"p_sort"?: string | null;"p_desc"?: boolean | null;"p_page"?: number | null}; Returns: Json };
 "student_enrolment_status": { Args: {"p_student"?: string | null}; Returns: boolean };

@@ -1,5 +1,43 @@
 # Entrega y reanudación
 
+## 31/10/2026. Alta con invitación y Mis asistencias
+
+Implementación sobre bfe9d29. Migración 101 añade create_student_with_invitation
+y student_attendance. La primera llama a las reglas existentes de alta e
+invitación, confirma ambas juntas y reutiliza el resultado ante reintentos.
+Una ficha ya creada no se sobrescribe en la repetición. El correo queda en el
+outbox transaccional y el servidor intenta su entrega después del commit.
+
+student_attendance es una proyección limitada a vínculos del propio auth.uid,
+con sesión verificada y edad comprobadas. No acepta un usuario o alumno objetivo.
+Solo devuelve clase, fecha, sede, academia y presencia registrada. Pagina de 30
+en 30 y conserva el filtro de academia. El alumno ve registros mientras conserve
+el vínculo; retirar el vínculo o corregir la edad retira el acceso. El historial
+personal de cinturones conserva sus reglas y no se amplía con esta proyección.
+
+La interfaz usa los componentes actuales y la marca. Nuevo acceso Mis asistencias
+en el portal y Soy alumno en la elección de acceso. El alta conserva campos al
+fallar y exige fecha de nacimiento al incluir correo. El guardado sin correo
+sigue disponible para el resto de alumnos.
+
+Pruebas nuevas en tests/db/student-onboarding-attendance.test.ts y
+tests/integration/student-enrollment-attendance.spec.ts. Cuatro recorridos nuevos
+aprobados en Chrome y WebKit móvil. Los primeros fallos fueron dos selectores
+del guion: estado ambiguo y deporte obligatorio sin seleccionar. Se corrigieron
+conservando las comprobaciones de fallo, datos retenidos y una sola invitación.
+
+Evidencia privada y configuración local en .local/student-portal-20261031.
+Migración 101 aplicada en ambos entornos con copia previa de definiciones, comparación
+de diecinueve grupos y permisos anónimos denegados. No repetir migrate.mjs.
+Regresión de 24 casos aprobada. Dos recorridos finales de dos academias y seis
+repeticiones de recuperación también aprobados. Un fallo real en WebKit al
+vaciar el correo después de validar se corrigió retirando el control de su valor
+y leyendo input para la etiqueta del botón. Se comprobó con la misma aserción
+que había fallado. La vista vacía de una academia desvinculada ofrece volver a
+todas las asistencias. verify-release.log confirma puerta completa con 120
+unitarias, 126 DB, tipos, lint y build. Publicación y comprobación alojada
+pendientes, según RELEASE_READINESS. Mantener separada la observación de un iPhone físico.
+
 ## 30/10/2026. Alumnos, grados, ordenación y sedes
 
 Encargo actual implementado sobre 405e850. Puerta local completa aprobada y

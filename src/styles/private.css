@@ -1,6 +1,6 @@
 .auth-layout,.app-shell,.onboarding-page,.organization-picker{min-height:100dvh;background:var(--paper);font-size:14px;line-height:1.6}
 .auth-area-choice{display:flex;gap:4px;margin-top:24px;padding:4px;border:1px solid var(--line);border-radius:8px;background:white}
-.auth-area-choice a{display:grid;place-items:center;min-height:44px;flex:1;border-radius:5px;font-size:14px;color:var(--muted);text-decoration:none}
+.auth-area-choice a{display:grid;place-items:center;min-height:52px;min-width:0;flex:1;padding:10px 8px;border-radius:5px;font-size:15px;font-weight:600;line-height:1.35;text-align:center;color:var(--ink);text-decoration:none}
 .auth-area-choice a[aria-current]{color:var(--blue);background:var(--blue-soft);font-weight:650}
 .app-form label.checkbox-label{flex-direction:row;align-items:flex-start;gap:12px;min-height:44px;padding-block:10px;font-size:14px;font-weight:450;line-height:1.5;cursor:pointer}
 .app-form .checkbox-label input[type=checkbox]{width:20px;height:20px;min-height:20px;flex:0 0 20px;margin:1px 0 0;accent-color:var(--blue)}

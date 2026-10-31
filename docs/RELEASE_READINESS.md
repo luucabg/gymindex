@@ -1,5 +1,21 @@
 # Preparación del piloto de gymindex
 
+## 31/10/2026. Invitación inicial y asistencias del alumno
+
+| Recorrido | Implementación | Local | Externo | Publicado | Humano pendiente y límites |
+| --- | --- | --- | --- | --- | --- |
+| Invitar desde el alta | Correo opcional, etiqueta del botón según la acción, ficha e invitación atómicas, reintento sin duplicar ni sobrescribir | Dos academias y una identidad, correo local, pérdida de respuesta, mayoría de edad y alta sin correo aprobados en Chrome y WebKit | Migración 101 aplicada en staging, diecinueve grupos intactos | Migración 101 en producción, diecinueve grupos intactos; runtime pendiente | Cuenta personal desde 18 años; el destinatario verifica su correo y acepta |
+| Mis asistencias | Proyección privada de fichas vinculadas, filtro por academia, 30 registros por página y fecha de la sede | Totales, Madrid/Dublín, paginación, aislamiento frente a otras personas y profesores y desvinculación comprobados | Comprobación alojada pendiente | Pendiente | Safari físico; la consulta no crea un archivo permanente de asistencias |
+| Soy alumno | Control visible en login y registro, conserva el destino personal | ES/EN/PT a 320 px, objetivo táctil mínimo de 44 px y retorno personal comprobados | Pendiente comprobación pública publicada | Pendiente | Observación en iPhone físico |
+
+24 recorridos de regresión, dos comprobaciones finales entre academias y seis
+repeticiones de recuperación aprobados. 120 unitarias y 126 pruebas de base de
+datos aprobadas, junto con tipos, lint y build en la puerta completa. Se corrigieron un estado de correo tras
+error de validación y una palabra partida en móvil, con comprobación posterior.
+Evidencias privadas en .local/student-portal-20261031. La entrega local
+de invitaciones usa transporte de archivos y no demuestra recepción externa.
+Las pruebas y este encargo no activan reconocimiento o cobros deportivos reales.
+
 ## 30/10/2026. Gestión de alumnos y sedes
 
 Runtime 12a6d15 publicado en ambos dominios. CI 40994799377 y puerta propia de

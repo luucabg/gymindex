@@ -1,5 +1,46 @@
 # Auditoría UX/UI de gymindex
 
+## 31/10/2026. Invitar al crear y consultar asistencias propias
+
+Cobertura acotada al alta con correo opcional, entrada de alumno y nueva consulta
+de asistencias. Impeccable en modo Operate, reutilizando los formularios, diálogo,
+navegación personal y colores existentes. No se cambia la dirección visual.
+
+El botón distingue Guardar y abrir ficha de Guardar y enviar invitación. La fecha
+de nacimiento pasa a ser obligatoria al introducir correo. La validación conserva
+el borrador y permite guardar sin invitación. Una respuesta perdida no duplica
+la ficha ni el correo. La confirmación distingue envío aceptado y pendiente.
+
+Mis asistencias usa una lista adaptable con fecha local, clase, academia y estado
+en texto. Solo cuenta registros existentes. Filtro por academia y paginación
+probados con una cuenta en dos academias; retirar un vínculo retira esa consulta.
+Soy alumno tiene una etiqueta explícita y un objetivo táctil de al menos 44 px.
+Capturas reales de Chrome y WebKit, ES/EN/PT, en .local/student-portal-20261031.
+Inspeccionadas entrada a 320 px y asistencias de escritorio, 390 y 320 px.
+En la revisión a 320 px se corrigió una palabra partida en la pestaña de
+asistencias, asignándole espacio suficiente sin recortar la etiqueta.
+
+Regresión de 24 recorridos aprobada, seguida de dos comprobaciones finales entre
+academias. La recuperación del correo tras un error de edad detectó un defecto
+real de estado en WebKit: el control recuperaba el valor anterior al vaciarlo.
+Se usa el mismo campo sin controlar su valor, con lectura de input para la
+etiqueta y el requisito de nacimiento. Seis repeticiones de recuperación pasan
+en Chrome y WebKit. También se añadió una vuelta explícita a todas las
+asistencias para un filtro cuya academia acaba de desvincularse.
+Dos fallos iniciales fueron del guion de prueba y quedaron corregidos sin
+reducir sus comprobaciones. Puerta completa aprobada con 120 unitarias, 126 DB,
+tipos, lint y build. Comprobación alojada pendiente de publicación.
+No se ha observado un iPhone físico.
+El contexto de Impeccable informa de un sidecar de diseño anterior a DESIGN.md;
+se sigue el diseño vigente y no se regenera ese auxiliar fuera de este encargo.
+
+Documentación oficial consultada con Context7 para las funciones restringidas y
+el restablecimiento de formularios tras acciones de React. Las comprobaciones
+de propiedad se mantienen dentro de la función y se restringe EXECUTE por rol.
+El campo de correo usa el mismo restablecimiento nativo que el resto del alta.
+[Supabase](https://supabase.com/docs/guides/database/functions),
+[React](https://react.dev/reference/react-dom/components/form).
+
 ## 30/10/2026. Alta, retirada, ordenación y contacto de sede
 
 Cobertura: alta con cinturón y grados, ficha, retirada y recuperación de un

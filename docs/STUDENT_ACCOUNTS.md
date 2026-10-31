@@ -1,5 +1,18 @@
 # Cuenta de alumno
 
+## Actualización del 31/10/2026
+
+El alta permite indicar un correo opcional para preparar la invitación en la
+misma transacción que la ficha. Reintentar reutiliza el resultado. La persona
+destinataria mantiene la aceptación y el correo verificado. Para invitar se
+requiere mayoría de edad informada; guardar sin invitación permanece disponible.
+
+Mis asistencias muestra las clases registradas de las fichas vinculadas a la
+cuenta actual, con filtro por academia, fecha de cada sede y paginación. Una
+concesión para compartir cinturones no da acceso a las asistencias de otra
+persona. Desvincular retira esta consulta; no se copia la asistencia al archivo
+personal de cinturones. Estado de verificación y publicación en RELEASE_READINESS.
+
 Encargo autorizado el 19/10/2026. Publicación inicial 0dc29e0. Conservación
 independiente comprobada sobre 14bf3c3, CI 39255824773 aprobada. Publicación
 final 748c99d, con corrección de singular y pruebas del caso sin academias.

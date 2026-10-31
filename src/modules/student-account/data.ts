@@ -11,3 +11,17 @@ export type SportsHistory={total:number;items:SportsRecord[]};
 export type AccountStatus={adult:boolean;linked:boolean;invitations:{id:string;email:string;status:string;expires:string}[]};
 export async function studentHome(db:SupabaseClient<Database>){return checked(await db.rpc('student_account_home')) as unknown as StudentHome;}
 export async function sportsHistory(db:SupabaseClient<Database>,page=0,target?:string){return checked(await db.rpc('student_sports_history',{p_page:page,p_target:target||null})) as unknown as SportsHistory;}
+export type StudentAttendance={
+ academies:{id:string;name:string}[];
+ total:number;
+ present:number;
+ absent:number;
+ items:{
+  student_id:string;session_id:string;title:string;discipline:string;
+  starts_at:string;duration_minutes:number;session_status:string;present:boolean;
+  academy:string;location:string;timezone:string;
+ }[];
+};
+export async function studentAttendance(db:SupabaseClient<Database>,page=0,academy?:string){
+ return checked(await db.rpc('student_attendance',{p_page:page,p_academy:academy||null})) as unknown as StudentAttendance;
+}
