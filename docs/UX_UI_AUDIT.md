@@ -1,57 +1,29 @@
 # Auditoría UX/UI de gymindex
 
-## 31/10/2026. Corrección del aviso de conservación
+## 01/11/2026. País y contratación internacional
 
-También se reprodujo que el titular de una academia US aparecía como ES por
-faltar el país en el selector de cobros. Ahora reutiliza el catálogo del alta,
-conserva códigos anteriores y mantiene la disponibilidad de Square limitada.
-Cuatro recorridos ampliados Chrome/WebKit pasan guardado real y país US,
-con el bloqueo de Square para ese país. Tipos, lint y build aprobados.
+Impeccable aplicado a formularios y documentos existentes. Se conserva la marca.
+El país propone una hora local editable y el error de red mantiene la selección.
+La página jurídica ofrece un selector nativo, conserva el país al cambiar el
+idioma y marca las notas con lang para lectores de pantalla. Se informa de EUR
+antes de Stripe. La versión legal anterior permanece accesible.
 
-La revisión publicada de 62afaa2 confirmó los países, los documentos y el alta
-hasta Stripe Sandbox en Francia y Georgia. La captura de Ajustes descubrió un
-texto fijo de 14 días junto a la fecha real de 30. TrialNotice ahora usa las dos
-fechas congeladas de trial_retention, igual que el correo. Las cuentas antiguas
-conservan sus 14 días y las nuevas muestran 30 cuando ese es su plazo guardado.
+Se corrigieron dos incoherencias confirmadas. El aviso de conservación mostraba
+14 días para una fecha de 30 y el titular US aparecía como ES. La interfaz usa
+las fechas guardadas y el mismo catálogo de países. Ajustes espera la hidratación
+antes de aceptar interacción. El recorrido alojado final registra cero avisos
+de hidratación en Chrome y WebKit.
 
-26 recorridos reproducibles de Chrome y WebKit aprobados mediante
-npm run test:international. Incluyen 14 y 30 días, exportación, reintentos,
-registro, países y retorno de Stripe. El servidor de esta suite usa datos legales
-ficticios y una configuración Stripe ficticia solo para la interfaz. Las llamadas
-externas se verifican por separado. También pasan 122 unitarias, tipos, lint y
-build tras la corrección. La publicación de esta corrección está en curso.
+26 recorridos reproducibles y cuatro regresiones ampliadas aprobados. Capturas
+locales y publicadas en .local/international-20261031. 104 comprobaciones públicas
+y dos altas alojadas FR/GE sobre fbb329e, sin errores de página ni desbordamiento
+horizontal, incluido WebKit a 320 px. Se revisaron capturas antes y después.
+La suite conserva las aserciones de errores. Los avisos de precargas canceladas
+en la primera navegación forzada se conservan y el guion final espera cada carga.
 
-La ampliación previa superó CI 41246930631 y las puertas de ambos despliegues.
-Se comprobaron 104 páginas públicas, 52 por dominio, en Chrome y WebKit a 320 px.
-Dos altas alojadas con Auth real de staging alcanzaron Checkout Sandbox y se
-retiraron las cuentas ficticias. La primera limpieza respetó la restricción FK
-al borrar una academia, se corrigió el orden del guion y se comprobó la retirada.
-Las sesiones externas se expiraron y sus clientes ficticios se eliminaron.
-Las capturas de antes y después quedan en .local/international-20261031.
-
-Los pendientes fiscales, jurídicos, de traducción integral y de funciones
-reguladas siguen registrados en INTERNATIONAL_REVIEW.md y RELEASE_READINESS.md.
-
-## 31/10/2026. País y contratación internacional
-
-Impeccable aplicado a los formularios y documentos existentes. Se conservan
-componentes, marca y dirección visual. El país propone una hora local editable,
-la sede hereda esa propuesta y el fallo de red mantiene la selección.
-La página legal permite elegir país con un formulario nativo, mantiene el país
-al cambiar de idioma y marca cada nota con su idioma para lectores de pantalla.
-Se informa de EUR antes de abrir Stripe. El contrato anterior sigue accesible.
-
-24 recorridos Chrome y WebKit aprobados. Capturas de alta y ocho países en
-.local/international-20261031, inspeccionadas en escritorio y móvil. Interacción
-adicional mediante Playwright CLI con selección Alemania/Georgia a 390 px.
-El navegador mostró un aviso de hidratación del atributo open de details al
-navegar a Ajustes con fragmento. Se protege la interacción durante hidratación
-y el recorrido móvil vuelve a pasar. El aviso de desarrollo sigue observado,
-sin ocultarlo. Pendiente contrastarlo con la compilación publicada.
-
-Cobertura acotada a estos recorridos. No constituye auditoría jurídica ni
-traducción integral de los módulos privados. Las notas nacionales y los
-bloqueos están descritos en INTERNATIONAL_REVIEW.md.
+El alcance de esta revisión es el recorrido internacional, la coherencia del
+plazo y el país del titular. Revisión jurídica profesional, traducción integral
+y Safari en iPhone físico quedan pendientes. Fuentes en INTERNATIONAL_REVIEW.md.
 
 ## 31/10/2026. Invitar al crear y consultar asistencias propias
 

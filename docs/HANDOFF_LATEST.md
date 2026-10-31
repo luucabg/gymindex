@@ -1,91 +1,68 @@
 # Entrega y reanudación
 
-## 01/11/2026. Pruebas del cambio de mes
+## 01/11/2026. Contratación internacional verificada
 
-901bb72 quedó bloqueado por la puerta de publicación al comenzar noviembre en
-Madrid. Square ledger esperaba cuatro cuotas vencidas, pero su factura del mes
-vencía ese mismo día. El caso conserva 48000 como total de cuatro cuotas vencidas,
-ancla la cobertura actual a ayer y añade la comprobación explícita de 36000 si
-una cuota vence hoy. Billing cycle calculaba un mes con la hora del servidor
-para una sede de Dublín. Sus fechas ficticias ahora usan Europe/Dublin mientras
-la sesión de prueba usa Europe/Madrid, conservando las tres obligaciones exigidas.
+fbb329e publicado en gymindex.app y staging.gymindex.app. CI 41252267267 y las
+puertas propias aprobadas para ese mismo código. Migración 102 aplicada en ambos
+entornos con veinte grupos de registros conservados.
 
-Se reprodujeron ambos fallos y pasan las 128 pruebas DB completas, tipos y lint.
-Son correcciones de los datos de prueba. La lógica financiera conserva sus
-requisitos. Se canceló únicamente el build de staging de 901bb72, que contenía
-el fallo conocido, conservando el alias activo. La nueva publicación está en curso.
+Alta en doce países y zonas locales editables. Se añaden los seis países pedidos
+y también Italia y Países Bajos, conservando los anteriores. Precio en EUR de
+49/29 al mes y 490/290 al año. Condiciones, privacidad y encargo con versión
+2026-10-31, archivo íntegro 2026-10-19 y notas nacionales en sus idiomas.
 
-## 31/10/2026. Corrección del aviso de conservación
+Corregidos el aviso fijo de 14 días, que ahora usa las fechas de cada cuenta, y
+el selector de titular que caía en ES para países ausentes. La disponibilidad
+de Square conserva sus controles. Pruebas de cambio de mes corregidas para
+Madrid y Dublín, con los importes y condiciones exigidos preservados.
 
-También se reprodujo que el titular de una academia US aparecía como ES por
-faltar el país en el selector de cobros. Ahora reutiliza el catálogo del alta,
-conserva códigos anteriores y mantiene la disponibilidad de Square limitada.
-Cuatro recorridos ampliados Chrome/WebKit pasan guardado real y país US,
-con el bloqueo de Square para ese país. Tipos, lint y build aprobados.
+122 unitarias, 128 DB, tipos, lint y build aprobados. 26 recorridos reproducibles
+Chrome/WebKit y cuatro regresiones ampliadas aprobados. 104 comprobaciones
+públicas sobre la versión publicada, con WebKit a 320 px. Dos altas alojadas
+de Francia y Georgia comprueban país del titular, plazo de 30 días y apertura
+de Stripe Sandbox. Sesiones expiradas y fixtures retiradas.
 
-La revisión publicada de 62afaa2 confirmó los países, los documentos y el alta
-hasta Stripe Sandbox en Francia y Georgia. La captura de Ajustes descubrió un
-texto fijo de 14 días junto a la fecha real de 30. TrialNotice ahora usa las dos
-fechas congeladas de trial_retention, igual que el correo. Las cuentas antiguas
-conservan sus 14 días y las nuevas muestran 30 cuando ese es su plazo guardado.
+La prueba externa alcanza Checkout. El cobro completo por mercado, la fiscalidad
+y facturación, revisión jurídica nacional y traducción integral quedan pendientes.
+La aplicación, correos y contrato completo conservan ES/EN/PT. La biometría y
+los cobros deportivos mantienen su alcance autorizado. Detalle por recorrido
+en RELEASE_READINESS.md y fuentes y decisiones en INTERNATIONAL_REVIEW.md.
 
-26 recorridos reproducibles de Chrome y WebKit aprobados mediante
-npm run test:international. Incluyen 14 y 30 días, exportación, reintentos,
-registro, países y retorno de Stripe. El servidor de esta suite usa datos legales
-ficticios y una configuración Stripe ficticia solo para la interfaz. Las llamadas
-externas se verifican por separado. También pasan 122 unitarias, tipos, lint y
-build tras la corrección. La publicación de esta corrección está en curso.
+### Evidencia y reanudación
 
-La ampliación previa superó CI 41246930631 y las puertas de ambos despliegues.
-Se comprobaron 104 páginas públicas, 52 por dominio, en Chrome y WebKit a 320 px.
-Dos altas alojadas con Auth real de staging alcanzaron Checkout Sandbox y se
-retiraron las cuentas ficticias. La primera limpieza respetó la restricción FK
-al borrar una academia, se corrigió el orden del guion y se comprobó la retirada.
-Las sesiones externas se expiraron y sus clientes ficticios se eliminaron.
-Las capturas de antes y después quedan en .local/international-20261031.
+Ejecutar npm run test:international con Supabase local preparado. El servidor de
+la suite utiliza datos legales ficticios, correo local y una configuración
+Stripe ficticia para mostrar la interfaz. La integración externa se verifica
+separadamente. Ocho academias ficticias abrieron Checkout mediante la API real
+de Stripe Sandbox y Auth/base locales. Los dos recorridos finales alojados usan
+la aplicación publicada, Auth de staging y la API Sandbox real. Se expiran las
+sesiones y se elimina el cliente de prueba. No se completa una compra en esta
+entrega. Las cuentas, sedes y titulares sintéticos finales se retiraron con
+comprobación de identidad y alcance.
 
-Los pendientes fiscales, jurídicos, de traducción integral y de funciones
-reguladas siguen registrados en INTERNATIONAL_REVIEW.md y RELEASE_READINESS.md.
+62afaa2 publicó la ampliación inicial. La captura alojada descubrió el aviso fijo
+de 14 días y e009f89 añadió su cálculo y el guion reproducible. 901bb72 corrigió
+el selector del titular, pero su publicación quedó bloqueada al cambiar de mes.
+La prueba Square ledger contaba una cuota de hoy como vencida y Billing cycle
+usaba el mes del servidor para una sede de Dublín. Se reprodujeron y corrigieron
+las fechas ficticias, manteniendo 48000 para cuatro cuotas vencidas y comprobando
+36000 si una vence hoy. Las 128 pruebas DB pasan. El build conocido como inválido
+de staging se canceló conservando el alias activo.
 
-## 31/10/2026. Contratación internacional
+La primera pasada de navegador tuvo ocho fallos por configuración local ausente,
+un selector ambiguo y una interacción temprana en Ajustes. Se corrigieron y se
+repitieron todos los casos. La revisión publicada final registra cero errores
+de página y cero avisos de hidratación en los dos recorridos privados. Las
+navegaciones públicas esperan la finalización de cada carga para evitar cancelar
+precargas de WebKit. Se conservan los errores iniciales como evidencia. La
+primera limpieza de fixtures respetó una FK y falló, se corrigió el orden y
+se verificó su retirada.
 
-Alta ampliada a doce países, con hora local editable y notas jurídicas nacionales.
-Versión contractual 2026-10-31 y archivo íntegro de 2026-10-19. La migración 102
-conserva las aceptaciones y admite ambas versiones durante la publicación.
-Se conserva EUR, 49/29 mensuales y 490/290 anuales. Las notas locales tienen
-textos en los idiomas de los países. La interfaz, correos y contrato completo
-mantienen ES/EN/PT.
-
-24 recorridos Chrome/WebKit aprobados, con países, horarios, fallo de red,
-registro ES/EN/PT, retorno de Stripe y documentos archivados. Ocho Checkouts
-reales de Stripe Sandbox abiertos, reintentados y expirados, con Auth y base
-locales, EUR y 49 EUR mensuales, dirección y condiciones obligatorias, y cero
-inicial durante la prueba. Esta evidencia no comprende completar esos pagos.
-Migración 102 aplicada y comprobada en staging, con veinte grupos conservados.
-Auth alojado confirma aceptación de ambas versiones y rechazo de versión
-inválida. La identidad ficticia utilizada se eliminó.
-
-Puerta completa aprobada con 122 unitarias, 128 pruebas DB, tipos, lint y build.
-Migración 102 aplicada también en producción, con veinte grupos conservados.
-La publicación de la aplicación está en curso. El estado
-por entorno y las limitaciones se centralizan en RELEASE_READINESS.md.
-Fiscalidad, revisión jurídica nacional, métodos locales, traducción integral
-y biometría de las nuevas jurisdicciones siguen pendientes. Detalle y fuentes
-en INTERNATIONAL_REVIEW.md. Se ha pedido confirmar al titular su situación
-fiscal y el mantenimiento del precio en EUR con gestión manual.
-
-Archivos principales en src/lib/geography.ts, organization-region-fields.tsx,
-src/content/legal, rutas legales y 202610310102_international_terms.sql.
-Pruebas nuevas en tests/international.test.ts, tests/db/international.test.ts
-y tests/integration/international.spec.ts. Registro actualizado para comprobar
-la versión jurídica vigente. Ajustes espera la hidratación antes de aceptar
-interacciones, tras un cierre temprano del acordeón observado en WebKit.
-
-Comandos y evidencias privadas en .local/international-20261031. La primera
-pasada tuvo ocho fallos, entre ellos configuración ficticia ausente, proveedor
-desactivado y un selector de prueba ambiguo. Se corrigieron sus causas y se
-repitieron los 24 casos, todos aprobados. La primera puerta detectó cuatro
-errores de tipos en las pruebas nuevas, corregidos antes de la repetición.
+Artefactos privados en .local/international-20261031. release.local.json vincula
+SHA, CI, despliegues y alias. main/stage-migration-verified.local.json registran
+los veinte grupos preservados. hosted-onboarding.json y published-browser-*.json
+contienen los resultados publicados. Las capturas incluyen el aviso anterior
+y el corregido. El iPhone físico queda pendiente.
 
 ## 31/10/2026. Alta con invitación y Mis asistencias
 

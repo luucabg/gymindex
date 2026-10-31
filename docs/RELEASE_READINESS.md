@@ -1,65 +1,30 @@
 # Preparación del piloto de gymindex
 
-## 01/11/2026. Pruebas del cambio de mes
+## 01/11/2026. Ampliación internacional
 
-901bb72 quedó bloqueado por la puerta de publicación al comenzar noviembre en
-Madrid. Square ledger esperaba cuatro cuotas vencidas, pero su factura del mes
-vencía ese mismo día. El caso conserva 48000 como total de cuatro cuotas vencidas,
-ancla la cobertura actual a ayer y añade la comprobación explícita de 36000 si
-una cuota vence hoy. Billing cycle calculaba un mes con la hora del servidor
-para una sede de Dublín. Sus fechas ficticias ahora usan Europe/Dublin mientras
-la sesión de prueba usa Europe/Madrid, conservando las tres obligaciones exigidas.
+Versión fbb329e. CI 41252267267 y puertas propias aprobadas.
+Producción dpl_71v9TUwuDNLnJ2N1tvczVtxMxbhk.
+Staging dpl_4KgEWmrgv8TjsuDrr48hTth4Hv2p.
+Ambos READY y sus alias comprobados.
 
-Se reprodujeron ambos fallos y pasan las 128 pruebas DB completas, tipos y lint.
-Son correcciones de los datos de prueba. La lógica financiera conserva sus
-requisitos. Se canceló únicamente el build de staging de 901bb72, que contenía
-el fallo conocido, conservando el alias activo. La nueva publicación está en curso.
-
-## 31/10/2026. Corrección del aviso de conservación
-
-También se reprodujo que el titular de una academia US aparecía como ES por
-faltar el país en el selector de cobros. Ahora reutiliza el catálogo del alta,
-conserva códigos anteriores y mantiene la disponibilidad de Square limitada.
-Cuatro recorridos ampliados Chrome/WebKit pasan guardado real y país US,
-con el bloqueo de Square para ese país. Tipos, lint y build aprobados.
-
-La revisión publicada de 62afaa2 confirmó los países, los documentos y el alta
-hasta Stripe Sandbox en Francia y Georgia. La captura de Ajustes descubrió un
-texto fijo de 14 días junto a la fecha real de 30. TrialNotice ahora usa las dos
-fechas congeladas de trial_retention, igual que el correo. Las cuentas antiguas
-conservan sus 14 días y las nuevas muestran 30 cuando ese es su plazo guardado.
-
-26 recorridos reproducibles de Chrome y WebKit aprobados mediante
-npm run test:international. Incluyen 14 y 30 días, exportación, reintentos,
-registro, países y retorno de Stripe. El servidor de esta suite usa datos legales
-ficticios y una configuración Stripe ficticia solo para la interfaz. Las llamadas
-externas se verifican por separado. También pasan 122 unitarias, tipos, lint y
-build tras la corrección. La publicación de esta corrección está en curso.
-
-La ampliación previa superó CI 41246930631 y las puertas de ambos despliegues.
-Se comprobaron 104 páginas públicas, 52 por dominio, en Chrome y WebKit a 320 px.
-Dos altas alojadas con Auth real de staging alcanzaron Checkout Sandbox y se
-retiraron las cuentas ficticias. La primera limpieza respetó la restricción FK
-al borrar una academia, se corrigió el orden del guion y se comprobó la retirada.
-Las sesiones externas se expiraron y sus clientes ficticios se eliminaron.
-Las capturas de antes y después quedan en .local/international-20261031.
-
-Los pendientes fiscales, jurídicos, de traducción integral y de funciones
-reguladas siguen registrados en INTERNATIONAL_REVIEW.md y RELEASE_READINESS.md.
-
-## 31/10/2026. Ampliación internacional
-
-| Recorrido | Implementación | Local | Sandbox externo | Publicado | Validación pendiente |
+| Recorrido | Implementación | Local | Sandbox externo | Publicado | Pendiente o límite |
 | --- | --- | --- | --- | --- | --- |
-| Alta por país y hora local | ES, IE, PT, DE, FR, PL, IT, NL, BR, GE, US, GB | Persistencia de los doce países y zonas PostgreSQL, UI Chrome/WebKit, recuperación del borrador | Auth local real | 62afaa2 publicado y comprobado en ambos dominios | iPhone físico |
-| Documentos y aceptación | Versión 2026-10-31, archivo íntegro 2026-10-19, notas nacionales | Archivo, aislamiento y versión inmutable comprobados, páginas ES/EN/PT en ambos navegadores | Nueva aceptación y compatibilidad comprobadas con Auth de staging | Migración 102 en staging y producción, veinte grupos conservados en cada entorno | Revisión profesional de condiciones y traducciones locales |
-| Suscripción SaaS internacional | Precios y tarjeta en EUR, información de cambio bancario | Reintentos, retorno tardío, prueba restante y regresión aprobados | Ocho Checkouts de la API real de Stripe Sandbox con Auth/base locales, sin completar el pago y expirados | 62afaa2, API Sandbox y dos altas alojadas verificadas | Fiscalidad y facturación, tarjetas y ciclo completo por mercado |
-| Países extra | Italia y Países Bajos, elegidos por marco europeo compartido | Alta, documentos, horarios y pantalla comprobados | Apertura de Checkout comprobada | 62afaa2 publicado y comprobado en ambos dominios | Confirmación comercial y revisión jurídica |
-| Funciones reguladas y traducción | Se conservan los controles y el alcance existente | 122 unitarias, 128 DB, tipos, lint y build aprobados | Sin nuevas pruebas biométricas ni de Square por país | Controles vigentes conservados | Plantillas, leyes estatales de EE. UU., proveedores y traducción integral |
+| Alta y hora local | ES, IE, PT, DE, FR, PL, IT, NL, BR, GE, US, GB | Doce países y zonas PostgreSQL, recuperación y Chrome/WebKit | Auth/base locales reales | fbb329e, altas alojadas FR y GE comprobadas | iPhone físico |
+| Documentos y aceptación | Versión 2026-10-31 y archivo íntegro 2026-10-19, notas locales | Inmutabilidad, aislamiento, registro y ES/EN/PT | Auth real de staging verifica ambas versiones | Migración 102, veinte grupos preservados por entorno, 104 páginas públicas aprobadas | Revisión jurídica y traducciones completas |
+| Contratación SaaS | Tarjeta y precios EUR, información de conversión | Retorno, reintentos, prueba restante y exportación | Ocho aperturas API y dos recorridos finales alojados con Stripe Sandbox real | fbb329e, apertura alojada y limpieza comprobadas | Pago completo por mercado, fiscalidad y facturación |
+| Conservación | Aviso calculado con las fechas guardadas | 14 y 30 días comprobados, 26 recorridos de la suite | Cuenta nueva alojada con plazo de 30 días | fbb329e, captura y aserción correctas | Derechos y situaciones jurídicas particulares requieren revisión |
+| País del titular | Catálogo compartido, conserva el país real | Fallo US/ES reproducido y cuatro regresiones aprobadas | Sin activación de proveedores nuevos | FR y GE guardados desde la interfaz de staging, guardas Square comprobadas | Cobros deportivos siguen con su alcance vigente |
+| Funciones reguladas e idiomas | Controles existentes, interfaz/correos/contrato ES/EN/PT | 122 unitarias, 128 DB, tipos, lint y build | Sin ampliación biométrica por este encargo | fbb329e | Validación jurídica local, estados de EE. UU. y traducción integral |
 
-No hay declaración de preparación integral por país. La información fiscal del
-titular y los registros exigibles siguen pendientes. INTERNATIONAL_REVIEW.md
-conserva las fuentes y el detalle. Evidencias en .local/international-20261031.
+Italia y Países Bajos se añadieron como decisión reversible por su marco europeo
+compartido. El precio EUR y la gestión fiscal manual conservan la configuración
+anterior mientras responde el titular. La preparación técnica no acredita
+cumplimiento integral por país. INTERNATIONAL_REVIEW.md contiene las fuentes
+y los datos fiscales y decisiones aún necesarios.
+
+La versión 901bb72 fue bloqueada por las pruebas de cambio de mes. Los fixtures
+se corrigieron conservando las exigencias y la versión fbb329e superó de nuevo
+las puertas completas. Evidencias en .local/international-20261031.
 
 ## 31/10/2026. Invitación inicial y asistencias del alumno
 

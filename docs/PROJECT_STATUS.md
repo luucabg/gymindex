@@ -1,63 +1,32 @@
 # Estado vigente de gymindex
 
-## 31/10/2026. Corrección del aviso de conservación
+## 01/11/2026. Contratación internacional verificada
 
-También se reprodujo que el titular de una academia US aparecía como ES por
-faltar el país en el selector de cobros. Ahora reutiliza el catálogo del alta,
-conserva códigos anteriores y mantiene la disponibilidad de Square limitada.
-Cuatro recorridos ampliados Chrome/WebKit pasan guardado real y país US,
-con el bloqueo de Square para ese país. Tipos, lint y build aprobados.
+fbb329e publicado en gymindex.app y staging.gymindex.app. CI 41252267267 y las
+puertas propias aprobadas para ese mismo código. Migración 102 aplicada en ambos
+entornos con veinte grupos de registros conservados.
 
-La revisión publicada de 62afaa2 confirmó los países, los documentos y el alta
-hasta Stripe Sandbox en Francia y Georgia. La captura de Ajustes descubrió un
-texto fijo de 14 días junto a la fecha real de 30. TrialNotice ahora usa las dos
-fechas congeladas de trial_retention, igual que el correo. Las cuentas antiguas
-conservan sus 14 días y las nuevas muestran 30 cuando ese es su plazo guardado.
+Alta en doce países y zonas locales editables. Se añaden los seis países pedidos
+y también Italia y Países Bajos, conservando los anteriores. Precio en EUR de
+49/29 al mes y 490/290 al año. Condiciones, privacidad y encargo con versión
+2026-10-31, archivo íntegro 2026-10-19 y notas nacionales en sus idiomas.
 
-26 recorridos reproducibles de Chrome y WebKit aprobados mediante
-npm run test:international. Incluyen 14 y 30 días, exportación, reintentos,
-registro, países y retorno de Stripe. El servidor de esta suite usa datos legales
-ficticios y una configuración Stripe ficticia solo para la interfaz. Las llamadas
-externas se verifican por separado. También pasan 122 unitarias, tipos, lint y
-build tras la corrección. La publicación de esta corrección está en curso.
+Corregidos el aviso fijo de 14 días, que ahora usa las fechas de cada cuenta, y
+el selector de titular que caía en ES para países ausentes. La disponibilidad
+de Square conserva sus controles. Pruebas de cambio de mes corregidas para
+Madrid y Dublín, con los importes y condiciones exigidos preservados.
 
-La ampliación previa superó CI 41246930631 y las puertas de ambos despliegues.
-Se comprobaron 104 páginas públicas, 52 por dominio, en Chrome y WebKit a 320 px.
-Dos altas alojadas con Auth real de staging alcanzaron Checkout Sandbox y se
-retiraron las cuentas ficticias. La primera limpieza respetó la restricción FK
-al borrar una academia, se corrigió el orden del guion y se comprobó la retirada.
-Las sesiones externas se expiraron y sus clientes ficticios se eliminaron.
-Las capturas de antes y después quedan en .local/international-20261031.
+122 unitarias, 128 DB, tipos, lint y build aprobados. 26 recorridos reproducibles
+Chrome/WebKit y cuatro regresiones ampliadas aprobados. 104 comprobaciones
+públicas sobre la versión publicada, con WebKit a 320 px. Dos altas alojadas
+de Francia y Georgia comprueban país del titular, plazo de 30 días y apertura
+de Stripe Sandbox. Sesiones expiradas y fixtures retiradas.
 
-Los pendientes fiscales, jurídicos, de traducción integral y de funciones
-reguladas siguen registrados en INTERNATIONAL_REVIEW.md y RELEASE_READINESS.md.
-
-## 31/10/2026. Contratación internacional
-
-Alta ampliada a doce países, con hora local editable y notas jurídicas nacionales.
-Versión contractual 2026-10-31 y archivo íntegro de 2026-10-19. La migración 102
-conserva las aceptaciones y admite ambas versiones durante la publicación.
-Se conserva EUR, 49/29 mensuales y 490/290 anuales. Las notas locales tienen
-textos en los idiomas de los países. La interfaz, correos y contrato completo
-mantienen ES/EN/PT.
-
-24 recorridos Chrome/WebKit aprobados, con países, horarios, fallo de red,
-registro ES/EN/PT, retorno de Stripe y documentos archivados. Ocho Checkouts
-reales de Stripe Sandbox abiertos, reintentados y expirados, con Auth y base
-locales, EUR y 49 EUR mensuales, dirección y condiciones obligatorias, y cero
-inicial durante la prueba. Esta evidencia no comprende completar esos pagos.
-Migración 102 aplicada y comprobada en staging, con veinte grupos conservados.
-Auth alojado confirma aceptación de ambas versiones y rechazo de versión
-inválida. La identidad ficticia utilizada se eliminó.
-
-Puerta completa aprobada con 122 unitarias, 128 pruebas DB, tipos, lint y build.
-Migración 102 aplicada también en producción, con veinte grupos conservados.
-La publicación de la aplicación está en curso. El estado
-por entorno y las limitaciones se centralizan en RELEASE_READINESS.md.
-Fiscalidad, revisión jurídica nacional, métodos locales, traducción integral
-y biometría de las nuevas jurisdicciones siguen pendientes. Detalle y fuentes
-en INTERNATIONAL_REVIEW.md. Se ha pedido confirmar al titular su situación
-fiscal y el mantenimiento del precio en EUR con gestión manual.
+La prueba externa alcanza Checkout. El cobro completo por mercado, la fiscalidad
+y facturación, revisión jurídica nacional y traducción integral quedan pendientes.
+La aplicación, correos y contrato completo conservan ES/EN/PT. La biometría y
+los cobros deportivos mantienen su alcance autorizado. Detalle por recorrido
+en RELEASE_READINESS.md y fuentes y decisiones en INTERNATIONAL_REVIEW.md.
 
 ## 31/10/2026. Invitación en el alta y asistencias personales
 
