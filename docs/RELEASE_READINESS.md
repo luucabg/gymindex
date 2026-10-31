@@ -1,5 +1,20 @@
 # Preparación del piloto de gymindex
 
+## 01/11/2026. Pruebas del cambio de mes
+
+901bb72 quedó bloqueado por la puerta de publicación al comenzar noviembre en
+Madrid. Square ledger esperaba cuatro cuotas vencidas, pero su factura del mes
+vencía ese mismo día. El caso conserva 48000 como total de cuatro cuotas vencidas,
+ancla la cobertura actual a ayer y añade la comprobación explícita de 36000 si
+una cuota vence hoy. Billing cycle calculaba un mes con la hora del servidor
+para una sede de Dublín. Sus fechas ficticias ahora usan Europe/Dublin mientras
+la sesión de prueba usa Europe/Madrid, conservando las tres obligaciones exigidas.
+
+Se reprodujeron ambos fallos y pasan las 128 pruebas DB completas, tipos y lint.
+Son correcciones de los datos de prueba. La lógica financiera conserva sus
+requisitos. Se canceló únicamente el build de staging de 901bb72, que contenía
+el fallo conocido, conservando el alias activo. La nueva publicación está en curso.
+
 ## 31/10/2026. Corrección del aviso de conservación
 
 También se reprodujo que el titular de una academia US aparecía como ES por

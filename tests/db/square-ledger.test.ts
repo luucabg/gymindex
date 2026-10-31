@@ -104,12 +104,13 @@ test('Square contracts isolate siblings and merchants; leases, idempotency, arre
   await db.exec('reset role;set role anon');await assert.rejects(db.query('select public.reject_square_card($1,$2)',[cardChallenge,replayCard.lease]),/permission denied/);
   await asUser(db,owner);await assert.rejects(db.query('select public.reject_square_card($1,$2)',[cardChallenge,replayCard.lease]),/permission denied/);await db.exec('reset role;set role service_role');
   const job=(await db.query<{id:string;attempts:number}>('select * from public.claim_provider_event_for(\'square\')')).rows[0];assert.ok(job);
+  // Anchor to yesterday so all four due dates precede today, including on the first of a month.
   // Historical ledger fixture, intentionally bypassing normal user writes in this isolated DB.
-  await db.exec('reset role');await db.query("update public.student_contracts set starts_on=(date_trunc('month',(now() at time zone 'Europe/Madrid')::date)-interval '3 months')::date where id=$1",[a.id]);await db.exec('set role service_role');
+  await db.exec('reset role');await db.query("update public.student_contracts set starts_on=(((now() at time zone 'Europe/Madrid')::date-1)-interval '3 months')::date where id=$1",[a.id]);await db.exec('set role service_role');
   for(let i=0;i<4;i++){
    const invoice='invoice-'+i;await db.query("select public.bind_square_resource($1,$2,$3,'invoice',$4)",[job.id,job.attempts,a.id,invoice]);
    if(i===3)await db.query("select public.bind_square_resource($1,$2,$3,'payment','payment-current')",[job.id,job.attempts,a.id]);
-   const apply=()=>db.query("select public.apply_square_period($1,$2,$3,$4,12000,(date_trunc('month',(now() at time zone 'Europe/Madrid')::date)+($5-3)*interval '1 month')::date,(date_trunc('month',(now() at time zone 'Europe/Madrid')::date)+($5-3)*interval '1 month')::date,(date_trunc('month',(now() at time zone 'Europe/Madrid')::date)+($5-2)*interval '1 month')::date,$6,false,$7)",[job.id,job.attempts,a.id,invoice,i,i===3?'confirmed':'failed',JSON.stringify(i===3?[{id:'payment-current',amount:12000,paid_at:new Date().toISOString()}]:[])]);
+   const apply=()=>db.query("select public.apply_square_period($1,$2,$3,$4,12000,(((now() at time zone 'Europe/Madrid')::date-1)+($5-3)*interval '1 month')::date,(((now() at time zone 'Europe/Madrid')::date-1)+($5-3)*interval '1 month')::date,(((now() at time zone 'Europe/Madrid')::date-1)+($5-2)*interval '1 month')::date,$6,false,$7)",[job.id,job.attempts,a.id,invoice,i,i===3?'confirmed':'failed',JSON.stringify(i===3?[{id:'payment-current',amount:12000,paid_at:new Date().toISOString()}]:[])]);
    await apply();await apply();
   }
   await db.query("select public.apply_square_sync($1,$2,$3,'ACTIVE',null)",[job.id,job.attempts,a.id]);
@@ -131,6 +132,15 @@ test('Square contracts isolate siblings and merchants; leases, idempotency, arre
   await db.query("select public.apply_square_adjustment($1,$2,'ledger-merchant','payment-current','dispute-current',12000,'dispute','open')",[job.id,job.attempts]);
   await asUser(db,owner);position=(await db.query<{data:{overdue_amount:number;decision:string}}>('select public.student_financial_position($1) data',[a.student])).rows[0].data;
   assert.equal(position.overdue_amount,48000);assert.notEqual(position.decision,'allowed');
+  assert.equal((await db.query<{n:number}>("select count(*)::integer n from public.dues where student_id=$1 and due_on<(now() at time zone 'Europe/Madrid')::date",[a.student])).rows[0].n,4);
+  // A debt due today is still payable today. It joins overdue totals tomorrow.
+  // Keep this distinct from the four already overdue periods above, on every day of the month.
+  await db.exec('reset role');
+  await db.query("update public.dues set due_on=(now() at time zone 'Europe/Madrid')::date where id in(select due_id from public.payments where organization_id=$1)",[org]);
+  await asUser(db,owner);
+  position=(await db.query<{data:{overdue_amount:number;decision:string}}>('select public.student_financial_position($1) data',[a.student])).rows[0].data;
+  assert.equal(position.overdue_amount,36000);
+  assert.notEqual(position.decision,'allowed');
   assert.equal((await db.query('select id from public.payments')).rows.length,1);
   const once=randomUUID(),oneContract=randomUUID(),oneHash=digest(oneContract),oneStudent=randomUUID();
   await db.query("select public.save_student($1,$2,$3,'Synthetic decline','BJJ','White',true)",[org,loc,oneStudent]);
