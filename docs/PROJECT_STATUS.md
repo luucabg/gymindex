@@ -16,8 +16,16 @@ con un control visible y táctil en login y registro. ES/EN/PT conservados.
 24 recorridos de regresión aprobados, seis repeticiones de recuperación y dos
 comprobaciones finales entre academias. Puerta completa aprobada con 120 unitarias,
 126 pruebas de base de datos, tipos, lint y build. Migración 101 en ambos entornos,
-con diecinueve grupos comparados sin cambios. Publicación y comprobación alojada
-final pendientes. Evidencia y estado por entorno en RELEASE_READINESS.
+con diecinueve grupos comparados sin cambios. 5865ecd publicado en gymindex.app
+con CI 41242721211 y puerta propia aprobadas. Doce comprobaciones públicas
+ES/EN/PT en Chrome y WebKit a 320 px aprobadas. Staging publicado con su propia
+puerta aprobada. Dos recorridos privados alojados, Chrome y WebKit móvil, pasan
+alta con invitación, una cuenta en dos academias de responsables distintos,
+asistencias, filtro y desvinculación. Las fichas y clases ficticias se retiraron,
+sus áreas personales se cerraron y se vaciaron los mensajes de prueba.
+La entrega del correo de esta funcionalidad se probó con transporte local;
+el recorrido alojado usa invitaciones ficticias y no acredita recepción externa.
+La prueba física de esta entrega en iPhone sigue pendiente. Estado en RELEASE_READINESS.
 
 ## 30/10/2026. Gestión de alumnos y contacto de sede
 

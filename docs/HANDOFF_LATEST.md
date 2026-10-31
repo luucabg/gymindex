@@ -35,8 +35,29 @@ vaciar el correo después de validar se corrigió retirando el control de su val
 y leyendo input para la etiqueta del botón. Se comprobó con la misma aserción
 que había fallado. La vista vacía de una academia desvinculada ofrece volver a
 todas las asistencias. verify-release.log confirma puerta completa con 120
-unitarias, 126 DB, tipos, lint y build. Publicación y comprobación alojada
-pendientes, según RELEASE_READINESS. Mantener separada la observación de un iPhone físico.
+unitarias, 126 DB, tipos, lint y build. Versión 5865ecd publicada en producción,
+CI 41242721211 y puerta propia aprobadas. Doce controles públicos Chrome/WebKit,
+ES/EN/PT a 320 px, aprobados; capturas published revisadas.
+
+Publicación y comprobación terminadas: producción dpl_9uJcWKfiNLJRrtk74piJqCmwHnWK
+y staging dpl_8njJPjC7dvcTg69bASUQYMR7BjkJ en READY, alias correctos y puertas
+propias aprobadas para el mismo SHA. release.local.json conserva la prueba.
+hosted-verify.mjs pasó en Chrome y WebKit móvil. Cada cuenta personal vinculó
+dos fichas de academias con responsables distintos, vio sus clases, filtró y
+perdió la consulta del origen desvinculado. Cero errores de página y sin
+desbordamiento a 320 px. Capturas hosted-attendance revisadas.
+
+El guion cerró esas áreas y retiró sus fichas y clases, comprobando la ausencia
+en base de datos. Los mensajes ficticios quedaron cancelados y sin payload.
+La academia adicional y los accesos ficticios quedan identificados en el archivo
+local ignorado de la fixture, para futuras comprobaciones controladas. La entrega
+externa a un buzón no se ha repetido: el transporte de correo probado es local.
+public-check.mjs pasó contra producción sin abrir fichas reales. Se conservan
+hosted-verified.local.json, public-verified.local.json y los logs de fallos.
+
+No repetir ninguna migración ni el reinicio de la cuenta del encargo anterior.
+El iPhone físico sigue siendo una validación humana separada. No se amplía la
+preparación del piloto facial o de los cobros deportivos con esta entrega.
 
 ## 30/10/2026. Alumnos, grados, ordenación y sedes
 

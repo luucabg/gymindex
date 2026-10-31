@@ -4,9 +4,9 @@
 
 | Recorrido | Implementación | Local | Externo | Publicado | Humano pendiente y límites |
 | --- | --- | --- | --- | --- | --- |
-| Invitar desde el alta | Correo opcional, etiqueta del botón según la acción, ficha e invitación atómicas, reintento sin duplicar ni sobrescribir | Dos academias y una identidad, correo local, pérdida de respuesta, mayoría de edad y alta sin correo aprobados en Chrome y WebKit | Migración 101 aplicada en staging, diecinueve grupos intactos | Migración 101 en producción, diecinueve grupos intactos; runtime pendiente | Cuenta personal desde 18 años; el destinatario verifica su correo y acepta |
-| Mis asistencias | Proyección privada de fichas vinculadas, filtro por academia, 30 registros por página y fecha de la sede | Totales, Madrid/Dublín, paginación, aislamiento frente a otras personas y profesores y desvinculación comprobados | Comprobación alojada pendiente | Pendiente | Safari físico; la consulta no crea un archivo permanente de asistencias |
-| Soy alumno | Control visible en login y registro, conserva el destino personal | ES/EN/PT a 320 px, objetivo táctil mínimo de 44 px y retorno personal comprobados | Pendiente comprobación pública publicada | Pendiente | Observación en iPhone físico |
+| Invitar desde el alta | Correo opcional, etiqueta del botón según la acción, ficha e invitación atómicas, reintento sin duplicar ni sobrescribir | Dos academias y una identidad, correo local, pérdida de respuesta, mayoría de edad y alta sin correo aprobados en Chrome y WebKit | Alta e invitación aceptada por cuenta ficticia en staging, Chrome y WebKit; entrega externa del correo no repetida | Migración 101 y 5865ecd en ambos dominios; CI y puertas propias aprobadas | Cuenta personal desde 18 años; el destinatario verifica su correo y acepta |
+| Mis asistencias | Proyección privada de fichas vinculadas, filtro por academia, 30 registros por página y fecha de la sede | Totales, Madrid/Dublín, paginación, aislamiento frente a otras personas y profesores y desvinculación comprobados | Dos academias de responsables distintos, una cuenta personal por navegador, filtro y retirada inmediata comprobados en staging | 5865ecd en ambos dominios | Safari físico; la consulta no crea un archivo permanente de asistencias |
+| Soy alumno | Control visible en login y registro, conserva el destino personal | ES/EN/PT a 320 px, objetivo táctil mínimo de 44 px y retorno personal comprobados | Doce controles públicos en Chrome/WebKit aprobados en producción | 5865ecd en gymindex.app | Observación en iPhone físico |
 
 24 recorridos de regresión, dos comprobaciones finales entre academias y seis
 repeticiones de recuperación aprobados. 120 unitarias y 126 pruebas de base de
@@ -15,6 +15,18 @@ error de validación y una palabra partida en móvil, con comprobación posterio
 Evidencias privadas en .local/student-portal-20261031. La entrega local
 de invitaciones usa transporte de archivos y no demuestra recepción externa.
 Las pruebas y este encargo no activan reconocimiento o cobros deportivos reales.
+
+CI 41242721211 aprobada para 5865ecd. Producción
+dpl_9uJcWKfiNLJRrtk74piJqCmwHnWK READY, puerta propia y alias verificados.
+Staging dpl_8njJPjC7dvcTg69bASUQYMR7BjkJ también READY, con puerta propia y alias
+verificados para el mismo SHA. La comprobación directa de RPC en staging
+rechazó una invitación de menor y revirtió su ficha, y devolvió solo la
+proyección personal propia. Los dos recorridos privados alojados posteriores
+están aprobados, sin errores de página ni desbordamiento. Se cerraron las áreas
+personales ficticias y se comprobaron borrado de sus fichas y clases y mensajes
+cancelados sin payload. La academia adicional y los accesos de fixture quedan
+identificados fuera de Git para futuras pruebas. No se usan fichas reales.
+Evidencia final en hosted-verified.local.json y public-verified.local.json.
 
 ## 30/10/2026. Gestión de alumnos y sedes
 

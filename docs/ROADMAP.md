@@ -6,8 +6,12 @@ Correo opcional para invitar al guardar el alta, Mis asistencias con consulta
 privada entre academias vinculadas y acceso Soy alumno visible en móvil.
 24 recorridos de regresión, seis repeticiones de recuperación y dos casos finales
 aprobados. Migración 101 aplicada en ambos entornos sin alterar sus registros.
-Puerta completa aprobada con 120 unitarias y 126 DB. Pendientes publicación y comprobación
-alojada. Estado por entorno y restricciones en RELEASE_READINESS.
+Puerta completa aprobada con 120 unitarias y 126 DB. 5865ecd publicado en
+producción con CI y puerta propia aprobadas; doce controles públicos móviles
+ES/EN/PT aprobados. La misma versión está publicada y comprobada en staging,
+con dos recorridos privados Chrome/WebKit de una cuenta en dos academias,
+filtro y desvinculación. Limpieza ficticia comprobada. Queda Safari físico de
+esta entrega. Estado por entorno y restricciones en RELEASE_READINESS.
 
 ## 30/10/2026. Mantenimiento de Alumnos y sedes
 

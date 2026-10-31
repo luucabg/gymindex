@@ -29,7 +29,12 @@ en Chrome y WebKit. También se añadió una vuelta explícita a todas las
 asistencias para un filtro cuya academia acaba de desvincularse.
 Dos fallos iniciales fueron del guion de prueba y quedaron corregidos sin
 reducir sus comprobaciones. Puerta completa aprobada con 120 unitarias, 126 DB,
-tipos, lint y build. Comprobación alojada pendiente de publicación.
+tipos, lint y build. Publicado 5865ecd en ambos dominios, CI y puertas propias
+aprobadas. Doce controles públicos móviles de acceso y registro ES/EN/PT en
+producción y dos recorridos privados Chrome/WebKit en staging aprobados.
+Capturas published y hosted-attendance revisadas, incluida la vista de 320 px.
+El recorrido alojado verifica alta, dos academias, filtro y desvinculación;
+sus fichas y clases ficticias se retiraron después de comprobar el resultado.
 No se ha observado un iPhone físico.
 El contexto de Impeccable informa de un sidecar de diseño anterior a DESIGN.md;
 se sigue el diseño vigente y no se regenera ese auxiliar fuera de este encargo.
