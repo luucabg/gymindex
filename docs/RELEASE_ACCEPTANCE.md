@@ -2,6 +2,11 @@
 
 ## Comandos vigentes para la simplificación de móvil del 01/11/2026
 
+6a0b43d publicado en ambos dominios, CI 41285846511 aprobada. Treinta casos
+finales y 32 PWA aprobados. La pasada general y sus repeticiones, incluidos los
+fallos del arnés, constan en RELEASE_READINESS. Doce controles públicos
+posteriores aprobados.
+
 La selección de aceptación incluye ahora veinte archivos de integración.
 Mantener el puerto 3001 libre y Supabase local iniciado. Los datos son ficticios
 y el lanzador rechaza bases alojadas y desactiva las pasarelas externas.

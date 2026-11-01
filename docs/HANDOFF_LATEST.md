@@ -2,8 +2,9 @@
 
 ## 01/11/2026. Simplificación de operación móvil y PWA
 
-Leer primero la sección vigente de RELEASE_READINESS. Candidato verificado,
-pendiente de registrar la publicación. Sin migración, cambios de
+Leer primero la sección vigente de RELEASE_READINESS. 6a0b43d publicado en
+ambos dominios, CI 41285846511 y puertas propias aprobadas. Doce controles
+públicos posteriores aprobados. Sin migración, cambios de
 precios, nuevas dependencias, nuevas credenciales ni activación de proveedores.
 
 La cabecera utiliza AppLanguages compacto con nombres completos al abrir; el

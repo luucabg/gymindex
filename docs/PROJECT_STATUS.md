@@ -2,11 +2,13 @@
 
 ## 01/11/2026. Simplificación de operación móvil y PWA
 
-Candidato verificado: 129 unitarias, 128 DB, tipos, lint y build aprobados.
+6a0b43d publicado en ambos dominios. CI 41285846511 y puertas propias
+aprobadas: 129 unitarias, 128 DB, tipos, lint y build.
 PWA: 32 casos aprobados y uno omitido por teclado táctil en escritorio. Pasada
 general de 112 casos: 109 aprobados y tres fallos del arnés corregidos. Treinta
 casos finales sobre compilación actual aprobados, incluidos los anteriores.
-Publicación pendiente de registrar en RELEASE_READINESS.
+Doce comprobaciones públicas posteriores aprobadas. Versión, artefactos y
+límites de comprobación en RELEASE_READINESS.
 
 Se despeja la cabecera, se facilita el acceso a cuenta desde el menú móvil y
 se concentra la foto de clase en elegir, guardar y revisar asistencia. Se

@@ -2,6 +2,9 @@
 
 ## 01/11/2026. Simplificación del trabajo diario y de la instalación
 
+6a0b43d publicado en ambos dominios, con CI y puertas propias aprobadas y doce
+controles públicos posteriores. Evidencias de publicación en RELEASE_READINESS.
+
 Alcance: cabecera privada, menú móvil, aviso de fotos, selección de clase,
 guardado de foto, paso a asistencia e instalación. La portada operativa ya
 priorizaba las tareas diarias; se conserva. No se rehacen paneles ni se cambian

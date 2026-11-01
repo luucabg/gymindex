@@ -2,7 +2,8 @@
 
 ## 01/11/2026. Simplificación de móvil
 
-Implementación local de cabecera compacta, cuenta accesible, foto de clase
+6a0b43d publicado en ambos dominios, con CI y puertas propias aprobadas.
+Doce comprobaciones públicas posteriores aprobadas. Cabecera compacta, cuenta accesible, foto de clase
 centrada en su tarea e instalación con regreso. Se mantienen los paneles y
 funciones actuales. La aceptación reproducible amplía la cobertura de menús,
 roles, recuperación de fotos y borradores; no cambia dinero ni permisos.
