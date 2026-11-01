@@ -1,5 +1,14 @@
 # Roadmap vigente
 
+## 01/11/2026. Preparación de apertura y acceso operativo
+
+Renovación de la sesión existente de Vercel y comprobación de ambos proyectos.
+Herramientas separan preparación técnica de autorización y datos de la academia.
+Puerta completa y 32 recorridos Chrome/WebKit aprobados. Publicación pendiente
+de comprobar, registrada en RELEASE_READINESS.
+Los datos del responsable y entidad cobradora de Mislata siguen pendientes.
+No se abre Square Production ni el reconocimiento de personas reales.
+
 ## 01/11/2026. Simplificación de móvil
 
 6a0b43d publicado en ambos dominios, con CI y puertas propias aprobadas.

@@ -25,6 +25,10 @@ test('read-only staging audit reports configuration without authorizing activati
  const disabled=await recognitionReadiness(database(rows()),{...env,FACIAL_RECOGNITION_ENABLED:'false'},'staging',location,identity);
  assert.equal(disabled.checks.find((c:{id:string})=>c.id==='provider_configuration')?.status,'passed');
  assert.equal(disabled.checks.find((c:{id:string})=>c.id==='feature_switch_enabled')?.status,'blocked');assert.equal(disabled.configurationPassed,false);
+ assert.equal(disabled.preparationPassed,true);
+ assert.deepEqual(disabled.pending.authorization,['feature_switch_enabled']);
+ assert.deepEqual(disabled.pending.participants,[]);
+ assert.deepEqual(disabled.pending.preparation,[]);
 });
 test('revoked, expired or different-policy permissions and an exhausted budget block preparation',async()=>{
  for(const patch of [{revoked_at:new Date().toISOString()},{valid_until:'2020-01-01'},{expires_at:'2020-01-01'},{policy_id:'other-policy'},{student_id:'other-student'}]){
@@ -32,6 +36,9 @@ test('revoked, expired or different-policy permissions and an exhausted budget b
   const report=await recognitionReadiness(database(data),env,'staging',location,identity);
   assert.equal(report.configurationPassed,false);
   for(const id of ['bounded_analysis_allowance','participants_with_current_permission','reference_photo_with_permission'])assert.equal(report.checks.find((c:{id:string})=>c.id===id)?.status,'blocked');
+  assert.equal(report.preparationPassed,true);
+  assert.ok(report.pending.authorization.includes('bounded_analysis_allowance'));
+  assert.ok(report.pending.participants.includes('participants_with_current_permission'));
  }
 });
 test('missing location, provider failure and a different AWS principal stay blocked',async()=>{
@@ -46,6 +53,8 @@ test('production preparation pins the deployment and keeps real processing locke
  for(const patch of [{VERCEL_ENV:'preview'},{VERCEL_PROJECT_ID:'other'},{REKOGNITION_ENVIRONMENT:'staging'},{REKOGNITION_REGION:'us-east-1'},{APP_URL:'https://staging.gymindex.app'},{CRON_SECRET:''}])assert.equal(productionFacialCandidateReady({...production,...patch}),false);
  const report=await recognitionReadiness(database(rows()),production,'production',location,async()=>({Account:env.REKOGNITION_ACCOUNT_ID,Arn:`arn:aws:iam::${env.REKOGNITION_ACCOUNT_ID}:user/gymindex-rekognition-production`,$metadata:{}}));
  assert.equal(report.configurationPassed,false);assert.equal(report.activationAllowed,false);assert.equal(report.checks.find((c:{id:string})=>c.id==='release_authorization')?.status,'blocked');
+ assert.equal(report.preparationPassed,true);
+ assert.ok(report.pending.authorization.includes('release_authorization'));
 });
 test('a photo from another student, deleted or expired cannot pass the reference prerequisite',async()=>{
  for(const patch of [{student_id:'other'},{status:'deleted'},{expires_at:'2020-01-01'},{purpose:'class_photo'}]){

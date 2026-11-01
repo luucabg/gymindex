@@ -1,5 +1,26 @@
 # Aceptación del piloto
 
+## 01/11/2026. Preparación de activación y sesión Vercel
+
+Pruebas dirigidas de herramientas:
+
+```powershell
+node --experimental-strip-types --test tests/vercel-access.test.ts tests/recognition-readiness.test.ts tests/square-readiness.test.ts tests/square-production.test.ts
+node scripts/local-v3.mjs verify --payments-disabled
+```
+
+El primer comando tiene quince casos aprobados. La puerta completa aprueba
+133 unitarias, 128 DB, tipos, lint y build. Treinta y dos recorridos de navegador
+aprobados sobre compilación, Chrome y WebKit a 320 px. Configuración acotada del
+ensayo en .local/activation-preparation-20261101/playwright.config.mjs. Usa los
+casos existentes face-review, consent-usability y square-card. Square y resultados
+faciales están simulados; Auth y base son locales. No equivale a Safari físico.
+Los dobles de sesión Vercel y Square solo prueban el transporte y el cierre,
+sin crear permisos ni pagos. La recuperación real de Vercel se comprueba con
+la CLI oficial y las peticiones REST posteriores a los dos proyectos. Las
+lecturas externas de AWS, Supabase y Square se describen separadamente de los
+casos simulados en .local/activation-preparation-20261101.
+
 ## Comandos vigentes para la simplificación de móvil del 01/11/2026
 
 6a0b43d publicado en ambos dominios, CI 41285846511 aprobada. Treinta casos

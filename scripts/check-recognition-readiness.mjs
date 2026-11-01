@@ -64,7 +64,11 @@ export async function recognitionReadiness(db,env,mode,location,identity=callerI
   const photos=candidates.length?await db.from('stored_objects').select('id,student_id,status,purpose,expires_at').eq('organization_id',org).eq('location_id',location).in('id',candidates.map(s=>s.photo_id)):{data:[],error:null};
   check('reference_photo_with_permission',!photos.error&&Boolean(candidates.some(s=>photos.data?.some(o=>o.id===s.photo_id&&o.student_id===s.id&&o.purpose==='student_photo'&&o.status==='ready'&&Date.parse(o.expires_at)>Date.now()))));
  }
- return{scope:'recognition_configuration_only',mode,checkedAt:new Date().toISOString(),configurationPassed:checks.every(c=>c.status==='passed'),activationAllowed:false,checks,
+ const authorization=['feature_switch_enabled','release_authorization','organization_review','location_review','bounded_analysis_allowance'];
+ const participants=['reviewed_local_document','participants_with_current_permission','reference_photo_with_permission'];
+ const blocked=checks.filter(c=>c.status==='blocked').map(c=>c.id);
+ const pending={preparation:blocked.filter(id=>!authorization.includes(id)&&!participants.includes(id)),authorization:blocked.filter(id=>authorization.includes(id)),participants:blocked.filter(id=>participants.includes(id))};
+ return{scope:'recognition_configuration_only',mode,checkedAt:new Date().toISOString(),preparationPassed:pending.preparation.length===0,configurationPassed:checks.every(c=>c.status==='passed'),activationAllowed:false,pending,checks,
   notVerified:['hosted_deployment_configuration','effective_iam_permissions_and_opt_out_policy','photo_quality_and_reference_readiness','permission_identity_and_group_coverage','hosted_scheduler_and_revocation','physical_iphone','authorized_processing_and_physical_deletion']};
 }
 async function main(){

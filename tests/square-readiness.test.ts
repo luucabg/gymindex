@@ -11,4 +11,10 @@ test('Square audit refuses another installation before any API call and never au
  assert.equal(calls,2);assert.equal(report.configurationPassed,false);assert.equal(report.activationAllowed,false);
  for(const id of ['database_policy','database_authorization','release_authorization','connection_environment'])assert.equal(report.checks.find(c=>c.id===id)?.status,'blocked');
  assert.ok(!JSON.stringify(report).includes(env.SUPABASE_SECRET_KEY));
+ assert.equal(report.preparationPassed,false);
+ assert.deepEqual(report.pending.preparation,['application_secret_present','webhook_configuration']);
+ assert.ok(report.pending.authorization.includes('release_authorization'));
+ assert.ok(report.pending.seller.includes('connection_environment'));
+ await assert.rejects(squareReadiness(db,env,'live','-'.repeat(36)),/billing_entity_required/);
+ assert.equal(calls,2);
 });

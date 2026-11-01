@@ -2,6 +2,14 @@
 
 ## Actualización del 1 de noviembre de 2026
 
+El informe separa `pending.preparation`, `pending.authorization` y
+`pending.seller`, sin cambiar `configurationPassed` ni autorizar cobros.
+La consulta acotada a Mislata no encuentra una entidad cobradora asignada.
+Ese dato se debe configurar con el titular real antes de vincular un vendedor.
+No se utiliza una entidad ficticia ni se deduce la titularidad del equipo.
+La revisión externa actual mantiene ES/IE y las tres bajas anteriores correctas,
+con veinticuatro lecturas y ninguna mutación financiera.
+
 Square Production conserva el modo cerrado. La aplicación gymindex tiene ya
 guardado https://gymindex.app/api/square/oauth/callback como retorno de OAuth,
 confirmado en la consola. El secreto de aplicación existente ya se ha guardado

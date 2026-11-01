@@ -2,6 +2,25 @@
 
 ## Alcance del 1 de noviembre de 2026
 
+Actualización operativa: el informe distingue `preparationPassed` y
+`pending.preparation`, `pending.authorization` y `pending.participants`.
+La comprobación actual del candidato local de Mislata aprueba la preparación
+técnica, con colección vacía y sin activar el uso. `configurationPassed` conserva
+su significado completo y `activationAllowed` permanece false. La configuración
+alojada y los controles de permisos se comprueban por separado.
+
+El documento necesita tres datos de la academia: nombre de la persona o empresa
+responsable del tratamiento, dirección y correo para ejercer derechos o retirar
+el permiso. El propietario no los tiene todavía. Crear el equipo o aceptar las
+condiciones de Gymindex no acredita esos datos ni autoriza a sustituir al titular.
+Se conservan pendientes sin bloquear la preparación del código. El documento
+base no requiere redactar las cláusulas desde cero. Debe revisarse para esa sede
+antes de recoger sus permisos y usar biometría. Una firma por sí sola no acredita
+todos los requisitos para ese uso.
+
+Referencia de información al alumno: [AEPD, derecho de información](https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-de-informacion).
+Revisión operativa y alcance en RELEASE_READINESS.
+
 f069614 publicado en gymindex.app y staging.gymindex.app. CI 41272382277 y puertas propias del mismo SHA aprobadas.
 La publicación del código no habilita el procesamiento de caras.
 

@@ -19,7 +19,7 @@ export async function squareReadiness(db,env,mode,entity,transport=fetch){
  const target=checkSquareIdentityConfiguration(env,mode);
  /** @type {{id:string,status:'passed'|'blocked'}[]} */
  const checks=[];
- if(!/^[a-f0-9-]{36}$/.test(entity||''))throw Error('billing_entity_required');
+ if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(entity||''))throw Error('billing_entity_required');
  const check=(id,ok)=>checks.push({id,status:ok?'passed':'blocked'});
  check('dedicated_installation',true);
  check('application_secret_present',Boolean(env.SQUARE_APPLICATION_SECRET));
@@ -43,7 +43,11 @@ export async function squareReadiness(db,env,mode,entity,transport=fetch){
   const assigned=await db.from('square_location_assignments').select('square_location_id').eq('billing_entity_id',entity);
   check('assigned_processing_locations',!assigned.error&&assigned.data?.length>0&&assigned.data.every(a=>identity.locations.some(l=>l.id===a.square_location_id)));
  }
- return {scope:'square_configuration_only',mode,checkedAt:new Date().toISOString(),configurationPassed:checks.every(c=>c.status==='passed'),activationAllowed:false,checks,
+ const authorization=['database_policy','database_authorization','release_authorization'];
+ const seller=['connection_environment','connection_active','credentials_current','oauth_seller_and_scopes','assigned_processing_locations'];
+ const blocked=checks.filter(c=>c.status==='blocked').map(c=>c.id);
+ const pending={preparation:blocked.filter(id=>!authorization.includes(id)&&!seller.includes(id)),authorization:blocked.filter(id=>authorization.includes(id)),seller:blocked.filter(id=>seller.includes(id))};
+ return {scope:'square_configuration_only',mode,checkedAt:new Date().toISOString(),preparationPassed:pending.preparation.length===0,configurationPassed:checks.every(c=>c.status==='passed'),activationAllowed:false,pending,checks,
   notVerified:['hosted_deployment_configuration','webhook_signature_delivery','store_challenge_without_provider_error','billing_boundary_and_future_renewal','physical_iphone','real_charge_and_refund']};
 }
 async function main(){

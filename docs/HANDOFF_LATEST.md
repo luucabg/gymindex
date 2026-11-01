@@ -1,5 +1,40 @@
 # Entrega y reanudación
 
+## 01/11/2026. Vercel y preparación de activación
+
+Bloque verificado localmente. Leer la primera sección de RELEASE_READINESS para
+su publicación final. El 403 se debía a la sesión de .local/vercel-auth/auth.json
+caducada, no a una conexión de GitHub distinta. La CLI oficial 64.4.0 renovó la
+sesión y las mismas peticiones REST volvieron a funcionar. No copiar tokens al
+chat, pasarlos por argumentos ni crear otra clave por esta incidencia.
+
+scripts/vercel-access.mjs comprueba la caducidad, utiliza whoami con el directorio
+de configuración específico y relee auth.json. El helper compartido
+.local/remote-pilot-20261029/release-context.mjs ya lo usa con la ruta local de la
+CLI instalada. No modifica la identidad ni amplía permisos. Los logs de build de
+otras herramientas que leen directamente auth.json requieren una sesión vigente;
+llamar primero al helper compartido. Un 403 con sesión vigente sigue siendo un
+error de permisos y no debe provocar un cambio de cuenta automático.
+
+Los auditores preservan el cierre de uso real y añaden preparación y pendientes
+por fase. Reconocimiento de Mislata: candidato local preparado, colección vacía,
+sin documento ni participantes habilitados. Square: no hay entidad cobradora
+asignada a esa sede. Las veinticuatro consultas Sandbox confirman las tres bajas
+anteriores, sin crear pagos o suscripciones. La colección AWS se lee sin repetir
+verify-production-aws.mjs, que tiene una mutación local histórica ya aplicada.
+
+El propietario no tiene los datos del responsable de Mislata. No completar el
+documento con el nombre o dirección de Gymindex ni publicarlo como revisado.
+Las firmas se recogerán después. Preparar herramientas no autoriza instalar
+claves, abrir cupos, habilitar el webhook real ni procesar las fotos previas.
+Artefactos del bloque en .local/activation-preparation-20261101.
+
+Puerta completa aprobada: 133 unitarias, 128 DB, tipos, lint y build. Treinta y
+dos recorridos sobre compilación aprobados, con Auth/base locales y respuestas
+Square y faciales simuladas. Configuración acotada en playwright.config.mjs del
+directorio del bloque. No sustituye la evidencia externa de solo lectura ni el
+ensayo físico. Capturas de firma, revisión y tarjeta inspeccionadas.
+
 ## 01/11/2026. Simplificación de operación móvil y PWA
 
 Leer primero la sección vigente de RELEASE_READINESS. 6a0b43d publicado en

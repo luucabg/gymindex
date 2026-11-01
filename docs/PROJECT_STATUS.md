@@ -1,5 +1,22 @@
 # Estado vigente de gymindex
 
+## 01/11/2026. Vercel y apertura preparada, sin activación
+
+Sesión CLI de Vercel caducada, renovada con la herramienta oficial sin crear
+otra credencial ni cambiar permisos. Las consultas posteriores comprueban los
+dos proyectos y sus alias actuales. Se añade renovación controlada al helper
+operativo y se separan preparación técnica, autorización y requisitos humanos
+en los informes Square y facial. Puerta aprobada con 133 unitarias, 128 DB,
+tipos, lint y build. Treinta y dos recorridos Chrome/WebKit sobre servidor
+compilado aprobados; publicación pendiente de comprobar en RELEASE_READINESS.
+
+Mislata no tiene entidad cobradora asignada ni documento facial publicado en la
+consulta acotada. El propietario no dispone aún de sus datos de responsable,
+dirección y correo. Se conservan pendientes, sin inventar datos ni firmas.
+La configuración candidata AWS pasa la preparación técnica y la colección sigue
+vacía. Credenciales de producción sin instalar, cupo sin abrir y ambos motores
+de uso real cerrados. Sin migración, cobros, análisis ni cambios en Aimos.
+
 ## 01/11/2026. Simplificación de operación móvil y PWA
 
 6a0b43d publicado en ambos dominios. CI 41285846511 y puertas propias

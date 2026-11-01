@@ -1,5 +1,41 @@
 # Preparación del piloto de gymindex
 
+## 01/11/2026. Acceso a Vercel y preparación de la activación
+
+Bloque verificado localmente, pendiente de confirmar su publicación.
+No habilita cobros deportivos ni procesamiento facial de producción.
+
+| Alcance | Implementación y comprobación | Entorno y límite pendiente |
+| --- | --- | --- |
+| Administración de Vercel | El 403 se reproduce con una sesión CLI caducada. La CLI oficial 64.4.0 renueva la sesión existente y la misma consulta posterior confirma ambos proyectos, despliegues READY y alias correctos. El helper compartido local usa ahora vercel-access, que comprueba caducidad, renueva sin mostrar secretos y rechaza una renovación fallida | No se cambia cuenta, repositorio, plan ni permisos. Las cancelaciones de commits documentales son omisiones previstas; no fallos de la aplicación |
+| Informes de activación | Los auditores separan pending.preparation de autorización, participantes o vendedor. Conservan configurationPassed y activationAllowed=false. Square rechaza identificadores malformados antes de leer la base | Una preparación técnica aprobada no autoriza procesar fotos, cobrar ni ignorar requisitos pendientes |
+| Reconocimiento de Mislata | Auditor de producción: preparación del candidato local aprobada. Identidad AWS comprobada, colección existente vacía. Vercel sin credenciales reales nuevas y ejecutor autenticado cerrado | Documento local, permisos, fotos de referencia, revisión de organización y sede y cupo pendientes. No se instalan claves ni se usa la aprobación del ensayo privado |
+| Square | Veinticuatro lecturas de Sandbox confirman ES/IE y tres contratos anteriores pagados y dados de baja, sin renovación. Mislata no tiene una entidad cobradora asignada en la consulta acotada | Faltan titular cobrador, vendedor elegible, webhook Production, instalación autorizada y ensayo real acotado. Sin cobros nuevos ni cambios de cuotas |
+
+El propietario no tiene aún los datos legales de Mislata. Se dejan pendientes,
+sin suplantar al titular con el nombre de Gymindex o del usuario que creó el
+equipo. El formulario requiere persona o empresa responsable, dirección y correo
+de privacidad. Es información del documento del alumno, separada de la aceptación
+de condiciones de Gymindex. La preparación y publicación no requieren recoger
+ahora las firmas de los alumnos. El uso biométrico posterior mantiene todos los
+controles y la revisión de sus condiciones aplicables.
+
+Evidencia privada en .local/activation-preparation-20261101. Reproducción de los
+informes en readiness-red.log; primera repetición detecta un secreto ausente en
+la fixture y types.log detecta el tipo demasiado amplio de spawnSync. Se corrigen
+ambos sin cambiar los controles financieros ni de activación. Puerta completa
+aprobada: 133 unitarias, 128 DB, generación de tipos, TypeScript, lint y build.
+Treinta y dos recorridos sobre servidor compilado aprobados en Chrome y WebKit
+a 320 px, sin omisiones. Incluyen firma de varios trazos, fallo de conexión,
+retirada, asignación de desconocidos, permiso retirado y guardado sin duplicados,
+STORE/CHARGE y recuperación de tarjeta. Square y resultados faciales se simulan
+en estos casos; Auth y base son locales reales. Capturas móviles inspeccionadas.
+No se afirma una prueba física de iPhone ni un cobro o análisis Production.
+La inicialización adicional con una ruta CLI local incorrecta falló sin modificar
+la base; el servicio local ya respondía 200 y los 32 recorridos usaron ese entorno.
+Logs readiness-green.log, gate.log y browser.log, y comprobación acotada
+inspection.local.json. No hay migraciones, mutaciones financieras ni análisis.
+
 ## 01/11/2026. Simplificación de móvil y PWA
 
 6a0b43d publicado en gymindex.app y staging.gymindex.app. CI 41285846511 y las
