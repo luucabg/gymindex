@@ -2,6 +2,10 @@
 
 ## 01/11/2026. Regresión operativa y preparación Square
 
+457d4c2 publicado en ambos dominios. CI 41279511458, puertas propias y doce
+controles públicos posteriores aprobados. Square real y biometría conservan
+sus bloqueos de activación.
+
 La aceptación privada compila y utiliza el servidor de producción local, con
 Auth aislado y pasarelas desactivadas. Stripe Sandbox y configuración de cuotas
 se prueban por separado. Se corrigen el estado de sede Square asignada, la fecha

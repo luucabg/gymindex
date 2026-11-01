@@ -2,6 +2,11 @@
 
 ## 01/11/2026. Regresión operativa reproducible
 
+457d4c2 publicado en ambos dominios. Resultado final: 60 casos de esta suite,
+26 SaaS y cuatro de configuración de cuotas aprobados. CI 41279511458 y puertas
+de ambos despliegues aprobadas. Los doce controles públicos posteriores y el
+bloqueo facial autenticado de producción están registrados en RELEASE_READINESS.
+
 Con Supabase local iniciado y su estado en .local/supabase.env:
 
 ```powershell

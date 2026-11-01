@@ -2,6 +2,9 @@
 
 ## 01/11/2026. Disponibilidad de cobros y verificación de publicación
 
+457d4c2 publicado en ambos dominios, con CI y puertas propias aprobadas.
+Sesenta recorridos compilados y doce controles públicos posteriores aprobados.
+
 Defecto comprobado: una conexión Square con sede ya asignada mostraba Falta
 asignar sede cuando el proveedor estaba desactivado en ese entorno. Ahora muestra
 Cobros no habilitados. Se conservan asignación, permisos y bloqueo de acciones

@@ -1,6 +1,10 @@
 # Estado vigente de gymindex
 
-## 01/11/2026. Revisión operativa para publicación
+## 01/11/2026. Revisión operativa publicada
+
+457d4c2 publicado en ambos dominios. CI 41279511458 y puertas propias aprobadas.
+Doce controles públicos móviles posteriores aprobados; ejecutor facial de
+producción autenticado devuelve recognition_disabled, sin procesar fotos.
 
 Sesenta recorridos completos aprobados sobre compilación de producción local,
 con Chrome y WebKit a 320 px. Incluyen alumnos, dos academias, clases, cuotas

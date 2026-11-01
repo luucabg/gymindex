@@ -2,6 +2,11 @@
 
 ## 01/11/2026. Regresión operativa sobre servidor compilado
 
+457d4c2 publicado en ambos dominios, CI 41279511458 y ambas puertas propias
+aprobadas. Producción dpl_AtNuH9QrFAxd2AjYcBjToBEniPmf; staging
+dpl_BhDXwoHYQcSKXMjZa8LVG1vHgBa6. Doce controles públicos posteriores
+aprobados y ejecutor facial de producción autenticado cerrado. Sin migración.
+
 Leer primero RELEASE_READINESS. La nueva revisión conserva precios, permisos,
 integraciones y migración 102. Corrección de estado Square y arnés reproducible
 para publicación. npm run test:release compila antes de ejecutar sesenta casos

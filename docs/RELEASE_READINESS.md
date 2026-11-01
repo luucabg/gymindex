@@ -2,21 +2,23 @@
 
 ## 01/11/2026. Regresión operativa sobre compilación de producción
 
-Publicación de esta revisión pendiente de CI y de las puertas del propio commit.
+457d4c2 publicado en gymindex.app y staging.gymindex.app. CI 41279511458 y las
+puertas propias del mismo commit aprobadas. Producción: dpl_AtNuH9QrFAxd2AjYcBjToBEniPmf.
+Staging: dpl_BhDXwoHYQcSKXMjZa8LVG1vHgBa6. Ambos alias verificados.
 Sin migración ni cambios de reglas financieras, permisos o precios.
 
 | Alcance | Implementación | Prueba local | Sandbox externo | Publicado | Validación pendiente y evidencia |
 | --- | --- | --- | --- | --- | --- |
-| Alumnos, clases, cobros manuales, inventario, fotos y firma | Funciones existentes conservadas; nuevo comando de aceptación con servidor compilado | 60 casos aprobados en Chrome y WebKit a 320 px, incluidos dos equipos, tutor con dos alumnos, retirada, reintentos, importación y última unidad | Esta pasada no procesa fotos en AWS ni completa pagos deportivos | Pendiente de esta revisión | Safari/PWA físico sigue separado. release-built-browser.log y RELEASE_ACCEPTANCE |
-| Disponibilidad Square | Una sede asignada muestra Cobros no habilitados si el proveedor está cerrado | Prueba roja previa y regresión ES/EN/PT aprobada en ambos navegadores; cuatro recorridos de configuración aprobados con conexión simulada y sin peticiones Square | No se abre Production ni se conecta vendedor | Pendiente de esta revisión | Webhook, vendedor elegible, instalación autorizada y prueba real acotada siguen pendientes |
-| Stripe SaaS | Se conservan contratación EUR, prueba restante y ampliaciones con prorrateo; precios simulados aislados entre pruebas | 26 casos de retorno, exportación y ampliaciones aprobados; las ampliaciones usan Stripe Sandbox externo, los transportes simulados se identifican en las pruebas | Cuenta real devuelve charges_enabled y payouts_enabled; precios, portal y webhook correctos. Auditor sale 1 porque requirements no está disponible | Runtime anterior conserva SaaS habilitado | No se acredita un cargo positivo ni un ingreso bancario real en esta revisión |
-| Separación de ensayos Stripe | Las suscripciones de prueba manuales incluyen origen local, comprobado también en la factura | Sin cambio en la conciliación del producto | 72 avisos contrastados con Stripe y operaciones locales, sin operación ni cuenta correspondientes en staging; clasificados con RPC existente. Cero pendientes posteriores en el conjunto, sin mutaciones financieras | La corrección es del arnés de pruebas | Los eventos y la prueba de procedencia se conservan en stripe-origin-proof.local.json y stripe-origin-result.local.json |
-| Biometría de Mislata | Preparación publicada anterior y motor cerrado conservados; firmas independientes de AWS | Asignación desconocida, retirada y aislamiento usan respuestas simuladas | No hay nuevos análisis ni referencias. Ensayo privado anterior sigue cerrado | Preparación f069614 conservada | Documento de sede revisado, permisos y cupo autorizado antes de abrir el procesamiento |
+| Alumnos, clases, cobros manuales, inventario, fotos y firma | Funciones existentes conservadas; nuevo comando de aceptación con servidor compilado | 60 casos aprobados en Chrome y WebKit a 320 px, incluidos dos equipos, tutor con dos alumnos, retirada, reintentos, importación y última unidad | Esta pasada no procesa fotos en AWS ni completa pagos deportivos | 457d4c2 en ambos dominios | Safari/PWA físico sigue separado. release-built-browser.log y RELEASE_ACCEPTANCE |
+| Disponibilidad Square | Una sede asignada muestra Cobros no habilitados si el proveedor está cerrado | Prueba roja previa y regresión ES/EN/PT aprobada en ambos navegadores; cuatro recorridos de configuración aprobados con conexión simulada y sin peticiones Square | No se abre Production ni se conecta vendedor | 457d4c2 en ambos dominios | Webhook, vendedor elegible, instalación autorizada y prueba real acotada siguen pendientes |
+| Stripe SaaS | Se conservan contratación EUR, prueba restante y ampliaciones con prorrateo; precios simulados aislados entre pruebas | 26 casos de retorno, exportación y ampliaciones aprobados; las ampliaciones usan Stripe Sandbox externo, los transportes simulados se identifican en las pruebas | Cuenta real devuelve charges_enabled y payouts_enabled; precios, portal y webhook correctos. Auditor sale 1 porque requirements no está disponible | 457d4c2 en ambos dominios; SaaS habilitado | No se acredita un cargo positivo ni un ingreso bancario real en esta revisión |
+| Separación de ensayos Stripe | Las suscripciones de prueba manuales incluyen origen local, comprobado también en la factura | Sin cambio en la conciliación del producto | 72 avisos contrastados con Stripe y operaciones locales, sin operación ni cuenta correspondientes en staging; clasificados con RPC existente. Cero pendientes posteriores en el conjunto, sin mutaciones financieras | Arnés 457d4c2; clasificación aplicada solo a staging | Los eventos y la prueba de procedencia se conservan en stripe-origin-proof.local.json y stripe-origin-result.local.json |
+| Biometría de Mislata | Preparación publicada anterior y motor cerrado conservados; firmas independientes de AWS | Asignación desconocida, retirada y aislamiento usan respuestas simuladas | No hay nuevos análisis ni referencias. Ensayo privado anterior sigue cerrado | 457d4c2 conserva la preparación de f069614 | Documento de sede revisado, permisos y cupo autorizado antes de abrir el procesamiento |
 
 Puerta completa: 129 unitarias, 128 DB, tipos, lint y build aprobados. Tipos y
 lint repetidos tras ajustar el arnés. Dos clientes vacíos del Sandbox, creados
 antes de validar los precios durante el primer fallo del arnés, retirados tras
-comprobar ausencia de suscripciones y facturas. No se tocaron cuentas reales.
+comprobar ausencia de suscripciones y facturas. No se modificaron cuentas reales.
 
 Fallos conservados en .local/release-completion-20261101: la primera selección
 mezcló pruebas que requieren pasarelas con un servidor desactivado, además del
@@ -36,6 +38,15 @@ ignorado, con cifrado propio. Sin webhook nuevo, vendedor conectado o instalaci�
 de claves reales. RELEASE_ACCEPTANCE contiene los comandos reproducibles;
 SQUARE_PRODUCTION_PREPARATION y RECOGNITION_PRODUCTION_PREPARATION delimitan
 la activación pendiente. Las firmas posteriores no bloquean publicar el código.
+
+Doce controles públicos posteriores aprobados en Chrome/WebKit a 320 px, con
+PWA, entrada personal, ES/EN/PT y ausencia de desbordamiento horizontal. Las
+rutas privadas anónimas y el origen ajeno se rechazan. Stripe sin firma devuelve
+400; Square sin firma devuelve 503 en producción cerrada y 400 en Sandbox.
+El ejecutor facial de producción, autenticado, devuelve recognition_disabled
+con 503, sin analizar fotos. DNS de correo correcto; DMARC en observación p=none,
+sin comprobar una entrega nueva. No se ha repetido una sesión privada de usuario
+en producción. Evidencias published-main-smoke.local.json y published-stage-smoke.local.json.
 
 ## 01/11/2026. Preparación facial y cierre del ensayo privado
 
