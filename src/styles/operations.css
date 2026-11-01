@@ -51,3 +51,17 @@
  .operation-empty{padding:28px 20px}.operation-empty h2,.operation-empty h3{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){.task-dialog[open]{animation:none}.operation-actions .button,.photo-class-list .button{transition:none}}
+
+.photo-back-link{display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.class-photo-task{margin-top:0;padding-top:0;border-top:0}
+.class-photo-task>h2{margin-bottom:12px}
+.class-photo-task>.field-hint{margin:0 0 20px}
+.class-photo-next{display:grid;justify-items:start;gap:12px;margin-block:24px}
+.class-photo-next>p:first-child:not(.field-hint){display:flex;align-items:center;gap:8px;font-weight:550;color:#286444}
+.class-photo-next>p>svg{flex-shrink:0}
+.class-photo-next .field-hint{margin:0}
+.photo-storage-note,.photo-other-options{max-width:700px;border-top:1px solid var(--line);padding-top:8px;margin-top:20px}
+.photo-storage-note summary,.photo-other-options summary{min-height:44px;padding-block:12px;cursor:pointer;font-size:13px}
+.photo-storage-note p{font-size:13px;line-height:1.65;color:var(--muted);margin-block:8px 20px}
+.photo-other-options .session-photo{margin-top:12px}
+@media(max-width:720px){.class-photo-next{justify-items:stretch}.class-photo-next>.button{width:100%;min-height:48px}.class-photo-task .photo-picker-actions{gap:8px}}

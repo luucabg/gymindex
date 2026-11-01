@@ -111,8 +111,13 @@ test('installation instructions fit narrow screens in every supported language',
  for(const locale of ['es','en','pt']){
   await page.setViewportSize({width:320,height:640});
   await page.goto(`/${locale}/install`);await page.waitForLoadState('networkidle');
+  const other=page.getByRole('button',{name:{es:'Otro dispositivo',en:'Another device',pt:'Outro dispositivo'}[locale],exact:true});
   for(const device of ['Android','iPhone / iPad']){
+   if(testInfo.project.name!=='pwa-chrome'){
+    await expect(other).toHaveAttribute('aria-expanded','false');await other.click();
+   }
    await page.getByRole('button',{name:device,exact:true}).click();
+   if(testInfo.project.name!=='pwa-chrome')await expect(other).toBeFocused();
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    expect(await page.locator('li').count()).toBe(3);
   }

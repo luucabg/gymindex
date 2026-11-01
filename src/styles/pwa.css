@@ -9,6 +9,10 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 @media(display-mode:standalone){body{padding-top:env(safe-area-inset-top)}html:has(.app-shell){scroll-padding-top:24px;scroll-behavior:auto}}
 html:has(.pwa-status){scroll-padding-top:calc(100px + env(safe-area-inset-top,0px))}
 .install-browser-note{margin-top:20px;font-size:14px;line-height:1.65}
+.install-device{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 20px}
+.install-device h2{font-size:18px;font-weight:550;line-height:1.4}
+.install-device>button{flex-shrink:0;min-height:44px;padding:8px 0 8px 8px;border:0;background:transparent;font-size:13px;color:var(--blue);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.install-device+.install-platforms{margin-top:0}
 .photo-load-error{aspect-ratio:600/340;min-height:160px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:16px;border:1px solid var(--line);border-radius:8px}.photo-load-error p{margin:0;font-size:14px}
 @media(max-width:720px){
  .app-shell .incident-filters input,.app-shell .incident-filters select{font-size:16px}

@@ -63,7 +63,8 @@ test('real identity, resumable onboarding, student, class, payments, panels and 
  }
  await page.screenshot({path:`.local/qa/dashboard-${testInfo.project.name}.png`,fullPage:true,caret:'initial'});
  for(const locale of ['pt','en','es']){
-  await page.getByRole('link',{name:locale.toUpperCase(),exact:true}).click();
+  await page.locator('.app-language-menu summary').click();
+  await page.locator('.app-language-menu').getByRole('link',{name:{es:'Español',en:'English',pt:'Português'}[locale],exact:true}).click();
   await expect(page).toHaveURL(new RegExp(`/${locale}/app/o/`));await expect(page.locator('main h1')).toBeVisible();
  }
  const owner=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});expect((await owner.auth.signInWithPassword({email,password})).error).toBeNull();

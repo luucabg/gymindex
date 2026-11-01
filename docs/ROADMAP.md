@@ -1,5 +1,17 @@
 # Roadmap vigente
 
+## 01/11/2026. Simplificación de móvil
+
+Implementación local de cabecera compacta, cuenta accesible, foto de clase
+centrada en su tarea e instalación con regreso. Se mantienen los paneles y
+funciones actuales. La aceptación reproducible amplía la cobertura de menús,
+roles, recuperación de fotos y borradores; no cambia dinero ni permisos.
+
+La versión y resultados finales se registran en RELEASE_READINESS. Después de
+la publicación queda la validación con un entrenador y Safari/PWA en dispositivo
+físico. No se interpreta esta mejora de interfaz como autorización para abrir
+Square deportivo ni procesamiento biométrico de producción.
+
 ## 01/11/2026. Regresión operativa y preparación Square
 
 457d4c2 publicado en ambos dominios. CI 41279511458, puertas propias y doce

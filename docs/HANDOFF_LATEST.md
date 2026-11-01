@@ -1,5 +1,30 @@
 # Entrega y reanudación
 
+## 01/11/2026. Simplificación de operación móvil y PWA
+
+Leer primero la sección vigente de RELEASE_READINESS. Candidato verificado,
+pendiente de registrar la publicación. Sin migración, cambios de
+precios, nuevas dependencias, nuevas credenciales ni activación de proveedores.
+
+La cabecera utiliza AppLanguages compacto con nombres completos al abrir; el
+resto de usos mantiene ES/EN/PT visibles. AppNavigation conserva el menú por rol
+y añade cuenta y cierre de sesión. InstallGuide detecta dispositivo y devuelve
+el foco tras elegir otro; el regreso usa safeReturnPath. La clase seleccionada
+en Fotos muestra directamente su cámara y separa guardado de asistencia.
+PrivateFiles conserva el mismo guardado privado; FileUpload llama Guardar foto
+solo a las imágenes de clase. PhotoReminders lleva a Fotos y deja de consultar
+mientras ese módulo está abierto.
+
+Comandos vigentes en RELEASE_ACCEPTANCE. Aceptación sobre compilación de
+producción local; los Sandbox externos se mantienen separados. El arnés de
+fallo de archivos bloquea service workers y comprueba la inyección; la suite PWA
+comprueba el worker real. No sustituirlos entre sí. Evidencias antes y después,
+fallos iniciales, correcciones y revisión en .local/usability-20261101.
+
+No volver a abrir el piloto facial cerrado ni reutilizar sus permisos. No se
+han procesado fotos de personas en esta revisión. Las firmas y la activación
+de Mislata siguen requiriendo su propio alcance y controles. Aimos intacto.
+
 ## 01/11/2026. Regresión operativa sobre servidor compilado
 
 457d4c2 publicado en ambos dominios, CI 41279511458 y ambas puertas propias

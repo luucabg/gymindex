@@ -18,7 +18,8 @@ for(const [locale,message,students,add] of [
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await login(page,actor,`/es/app/o/${org.slug}/settings#subscription`);
  if(locale!=='es'){
-  await page.getByRole('link',{name:locale.toUpperCase(),exact:true}).click();
+  await page.locator('.app-language-menu summary').click();
+  await page.locator('.app-language-menu').getByRole('link',{name:locale==='en'?'English':'Português',exact:true}).click();
   await expect(page).toHaveURL(new RegExp('/'+locale+'/app/'));
   await expect(page.locator('#subscription')).toBeAttached();
   if(!await page.locator('#subscription').isVisible())await page.locator('details.settings-group').filter({has:page.locator('#subscription')}).locator('summary').click();

@@ -1,5 +1,42 @@
 # Aceptación del piloto
 
+## Comandos vigentes para la simplificación de móvil del 01/11/2026
+
+La selección de aceptación incluye ahora veinte archivos de integración.
+Mantener el puerto 3001 libre y Supabase local iniciado. Los datos son ficticios
+y el lanzador rechaza bases alojadas y desactiva las pasarelas externas.
+
+```powershell
+npm run test:release
+```
+
+Para PWA, utilizar la misma compilación local con este servidor en una terminal:
+
+```powershell
+node scripts/local-v3.mjs start --payments-disabled
+```
+
+En otra terminal:
+
+```powershell
+$env:PWA_BASE_URL='http://127.0.0.1:3001'
+node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config playwright.pwa.config.ts
+Remove-Item Env:PWA_BASE_URL
+```
+
+La prueba de respuesta de foto perdida exige que la interceptación ocurra y
+bloquea el service worker solo en ese arnés. La suite PWA utiliza el worker real
+para comprobar conexión y caché privada; sus avisos de actualización se inyectan
+de forma controlada. Un caso de teclado táctil no se ejecuta en el proyecto de
+escritorio. Resultados finales y versión publicada en RELEASE_READINESS.
+
+Validación breve con el entrenador en iPhone: abrir la app instalada, comprobar
+el equipo y la sede, entrar desde un aviso en su foto, elegir una imagen ficticia,
+guardarla y revisar la lista. Repetir sin conexión y comprobar el aviso y el
+reintento. En Menú, abrir Mi cuenta y volver; si usa Safari sin instalar, abrir
+Instalar gymindex y verificar el regreso a la misma tarea. No usar fotos de
+alumnos ni activar análisis para esta comprobación de interfaz.
+
 ## 01/11/2026. Regresión operativa reproducible
 
 457d4c2 publicado en ambos dominios. Resultado final: 60 casos de esta suite,
@@ -13,8 +50,8 @@ Con Supabase local iniciado y su estado en .local/supabase.env:
 npm run test:release
 ```
 
-El puerto 3001 debe estar libre. La configuración release ejecuta sesenta casos
-en doce módulos, con Chrome y WebKit de 320 px. El lanzador desactiva las
+La pasada anterior ejecutó sesenta casos en doce módulos, con Chrome y WebKit
+de 320 px. La selección vigente está indicada arriba. El lanzador desactiva las
 pasarelas, rechaza proyectos alojados, compila y arranca su propio servidor
 de producción local, sin recargas de desarrollo. Incluye
 alumnos, dos academias, clases, cobros manuales, inventario, fotos, firma remota

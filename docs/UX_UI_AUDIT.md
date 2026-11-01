@@ -1,5 +1,110 @@
 # Auditoría UX/UI de gymindex
 
+## 01/11/2026. Simplificación del trabajo diario y de la instalación
+
+Alcance: cabecera privada, menú móvil, aviso de fotos, selección de clase,
+guardado de foto, paso a asistencia e instalación. La portada operativa ya
+priorizaba las tareas diarias; se conserva. No se rehacen paneles ni se cambian
+reglas financieras, permisos, contratos, precios o proveedores.
+
+### Mapa y criterios observables
+
+| Persona y tarea | Pantallas | Estados comprobables |
+| --- | --- | --- |
+| Profesor, preparar la foto | Inicio y aviso, Fotos, clase seleccionada | Pendiente, cámara o galería, permiso de cámara rechazado, imagen elegida sin guardar |
+| Profesor, guardar y pasar lista | Foto seleccionada y asistencia de la clase | Sin conexión, reintento, guardado confirmado, asistencia todavía sin marcar, lista manual |
+| Personal, orientarse | Cabecera, selector de sede, menú, cuenta | Sede y equipo visibles, carga, cambio de idioma con filtros, Escape, clic fuera, acceso limitado por rol |
+| Propietario o recepción, operar | Alumnos, cuotas, material y configuración | Filtros y borradores, validación, creación real, consulta sin escritura, campos opcionales y confirmaciones |
+| Cualquier usuario, instalar | Guía de instalación y regreso | Dispositivo detectado, elección alternativa, aplicación instalada, falta de conexión, actualización con cambios pendientes |
+
+Aceptación: cámara visible sin desplazarse a 320 px, botones táctiles de al
+menos 44 px, cambio de idioma sin perder sede ni filtros, una sola foto tras
+reintentar, ninguna asistencia creada al guardar una foto, cuenta accesible
+desde el menú y regreso de instalación a la misma tarea. No se considera un
+éxito de usabilidad humana la mera superación de estas comprobaciones.
+
+### Hallazgos y correcciones
+
+Defectos observados en navegador: el nombre del equipo quedaba reducido a unos
+pocos caracteres a 320 px; en la clase seleccionada la cámara quedaba después
+de títulos, avisos y acciones repetidos, fuera de la primera ventana. Evidencia
+anterior en .local/usability-20261101/before-home.png y before-photo-320.png.
+
+Se muestra un único selector de idioma en la cabecera, con los nombres completos
+al abrirlo. Conserva los enlaces y filtros, cierra fuera, al salir de la ventana
+o con Escape y mantiene
+foco visible. La pantalla de foto utiliza el nombre de la clase, cámara y galería
+como entrada, Guardar foto como confirmación y Revisar asistencia como siguiente
+paso después de la confirmación del servidor. Mantiene Pasar lista sin foto.
+Los detalles de privacidad y las otras opciones no interrumpen esa tarea.
+
+El aviso de foto conduce a esa misma clase en Fotos. No se repite ni consulta
+periódicamente mientras el usuario está en ese módulo. Fuera de Fotos conserva
+sus controles de conexión, visibilidad, reintento y alcance. El menú móvil añade
+Mi cuenta y Cerrar sesión; los controles de administración conservan sus roles.
+
+Hipótesis de usabilidad: mostrar primero las instrucciones del dispositivo usado
+evita una decisión innecesaria. Se mantiene Otro dispositivo, el foco al elegir
+y un regreso seguro a la tarea anterior. También se conserva la entrada de
+alumno al instalar desde el acceso y la sede al instalar desde Configuración.
+La hipótesis necesita observación con
+entrenadores; las pruebas de navegador verifican el comportamiento técnico.
+
+### Criterio y referencias
+
+La separación entre elegir, guardar y pasar lista permite reconocer el siguiente
+paso sin recordar la estructura del sistema. La información secundaria se abre
+a petición. Criterio apoyado en [reconocimiento y recuerdo de NN/g](https://www.nngroup.com/articles/recognition-and-recall/),
+[divulgación progresiva de NN/g](https://www.nngroup.com/articles/progressive-disclosure/)
+y [patrones cognitivos de W3C](https://www.w3.org/TR/coga-usable/), consultados en
+esta revisión. No se usan supuestos universales sobre número de clics o memoria.
+
+Impeccable y Unslop aplicados a la jerarquía, texto, foco, contraste y adaptación.
+Arc: búsqueda autenticada real mobile task navigation dashboard quick actions y
+documentación libre de swipe-actions consultadas. Se rechazan gestos ocultos y
+dependencias nuevas para esta tarea; se conservan enlaces y detalles nativos.
+21st.dev: búsqueda gratuita mobile bottom navigation task actions devuelve 401;
+el inicio oficial de sesión agota la espera sin autorización. No se obtuvo una
+referencia válida ni se consumió recuperación de código. No se presenta como
+consulta autenticada completada.
+
+El detector final encuentra cero hallazgos en las líneas modificadas y ninguno
+no orientativo. Conserva 130 avisos orientativos de CSS anterior fuera de esta
+pasada. La escala documenta tamaños de etiqueta ya usados y el verde de éxito;
+no se sustituye el diseño existente para silenciar avisos.
+
+### Verificación y límites de esta pasada
+
+Se conservan los primeros fallos del arnés en los registros locales: un clic de
+prueba caía bajo el selector abierto; dos comprobaciones aún dependían de la
+estructura y nombre de proyecto anteriores; la prueba de teclado no esperaba
+que Configuración dejase de estar inerte durante la carga; la simulación de una
+respuesta perdida podía no llegar a page.route con un service worker. Se ajustan
+los selectores sin forzar clics ni ampliar esperas, se comprueba el foco y se
+exige que la inyección de error ocurra. Esta última prueba bloquea el service
+worker según la documentación oficial de Playwright; su funcionamiento real
+se conserva en la suite PWA. Tres reintentos aislados WebKit aprobados.
+
+La segunda pasada reprodujo un selector de idioma que seguía abierto tras un
+evento de salida de ventana. Se añade el mismo cierre que ya tenía el selector
+de sede y su comprobación. Se adapta además el acceso a idiomas en las pruebas
+de gestión de alumnos y horario, conservando sus validaciones de datos.
+La prueba de espera del selector instala el bloqueo de red antes de cualquier
+precarga y desactiva su worker; la navegación en caché podía terminar antes de
+leer la animación. La primera compilación de ese ajuste detectó una variable
+fuera de su ámbito en el arnés; se corrige antes de compilar y repetirlo.
+
+Resultado local final: 129 unitarias y 128 DB aprobadas; tipos, lint y build
+aprobados tras la corrección del arnés. La selección general termina con 109
+aprobados y tres fallos de selectores o sincronización. Repetición complementaria
+de doce aprobada y treinta casos finales aprobados sobre la compilación actual,
+incluidos los tres anteriores y los regresos de instalación. PWA: 32 aprobados
+y una omisión de teclado táctil en escritorio. Versión y publicación en
+RELEASE_READINESS. Evidencia en .local/usability-20261101. No se han usado
+alumnos reales, procesado biometría ni realizado cobros. La instalación física
+en iPhone y la facilidad de uso con un entrenador siguen siendo validaciones
+humanas independientes.
+
 ## 01/11/2026. Disponibilidad de cobros y verificación de publicación
 
 457d4c2 publicado en ambos dominios, con CI y puertas propias aprobadas.

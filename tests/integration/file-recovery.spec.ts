@@ -5,6 +5,9 @@ import {academy,login,maintenance} from './fixtures';
 import {objectStore} from '../../src/lib/storage/store';
 import {validateImage} from '../../src/lib/storage/validation';
 
+// Failure injection must reach page.route; real cache behaviour has its PWA suite.
+test.use({serviceWorkers:'block'});
+
 test('interrupted photo finalization recovers the same bytes, rejects a conflict and remains private',async({page},info)=>{
  const owner=await academy(),session=randomUUID(),store=objectStore({provider:'local',root:process.env.LOCAL_UPLOAD_DIR!});
  expect((await owner.db.rpc('save_session',{p_org:owner.org.id,p_location:owner.location,p_id:session,p_title:'Recuperación de foto sintética',p_discipline:'BJJ',p_local_start:'2026-10-25T18:00',p_duration:60,p_status:'scheduled'})).error).toBeNull();
@@ -38,9 +41,10 @@ test('a lost photo completion response retries the same object without another p
  const original=await sharp({create:{width:320,height:180,channels:3,background:'#315e8d'}}).png().toBuffer();
  const picker=page.waitForEvent('filechooser');await page.getByRole('button',{name:'Elegir de la galería',exact:true}).click();
  await (await picker).setFiles({name:'synthetic.png',mimeType:'image/png',buffer:original});
- await page.getByRole('button',{name:'Subir imagen',exact:true}).click();
+ await page.getByRole('button',{name:'Guardar foto',exact:true}).click();
+ await expect.poll(()=>lost).toBe(true);
  await expect(page.locator('.photo-upload').getByRole('status')).toContainText('La foto sigue seleccionada');
- await page.getByRole('button',{name:'Subir imagen',exact:true}).click();
+ await page.getByRole('button',{name:'Guardar foto',exact:true}).click();
  await expect(page.getByRole('img',{name:'Foto privada de la clase',exact:true})).toBeVisible();
  const rows=await owner.db.from('stored_objects').select('id,status').eq('session_id',session);expect(rows.error).toBeNull();expect(rows.data).toHaveLength(1);expect(rows.data![0].status).toBe('ready');
  await page.screenshot({path:info.outputPath('lost-response-recovered.png'),fullPage:true});await owner.db.auth.signOut();

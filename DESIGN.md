@@ -9,7 +9,16 @@ colors:
   muted: "#60686f"
   line: "#e3e5e1"
   white: "#ffffff"
+  success: "#286444"
 typography:
+  caption:
+    fontSize: "12px"
+  note:
+    fontSize: "13px"
+  control-label:
+    fontSize: "14px"
+  section-label:
+    fontSize: "18px"
   display:
     fontFamily: "Manrope, sans-serif"
     fontSize: "clamp(60px, 6.4vw, 92px)"

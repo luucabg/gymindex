@@ -1,5 +1,23 @@
 # Estado vigente de gymindex
 
+## 01/11/2026. Simplificación de operación móvil y PWA
+
+Candidato verificado: 129 unitarias, 128 DB, tipos, lint y build aprobados.
+PWA: 32 casos aprobados y uno omitido por teclado táctil en escritorio. Pasada
+general de 112 casos: 109 aprobados y tres fallos del arnés corregidos. Treinta
+casos finales sobre compilación actual aprobados, incluidos los anteriores.
+Publicación pendiente de registrar en RELEASE_READINESS.
+
+Se despeja la cabecera, se facilita el acceso a cuenta desde el menú móvil y
+se concentra la foto de clase en elegir, guardar y revisar asistencia. Se
+conservan las opciones anteriores y los controles de privacidad y permisos.
+Los avisos llevan directamente a la foto sin repetirse dentro de Fotos. La
+instalación prioriza el dispositivo utilizado y conserva el regreso a la tarea.
+ES/EN/PT, dependencias y marca conservados. No hay migración ni nuevas llamadas
+a proveedores. Square deportivo real y reconocimiento de producción siguen
+con los límites de activación anteriores. La comprobación física en iPhone y
+la validación de comprensión con entrenador siguen pendientes.
+
 ## 01/11/2026. Revisión operativa publicada
 
 457d4c2 publicado en ambos dominios. CI 41279511458 y puertas propias aprobadas.

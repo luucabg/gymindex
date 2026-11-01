@@ -47,7 +47,8 @@ test('modules lead to real pages, preserve detail selection and stay consistent 
   ['en',['Day to day','Administration','Team','Personal'],['Overview','Students','Classes and attendance','Class photos','Fees and payments','Equipment and sales','Reports','Locations and staff','Settings','My progress as a student']],
   ['pt',['Dia a dia','Administração','Equipa','Pessoal'],['Resumo','Alunos','Aulas e presenças','Fotografias de aula','Quotas e pagamentos','Material e vendas','Relatórios','Locais e colaboradores','Definições','O meu progresso como aluno']],
  ] as const){
-  const language=page.locator('.app-topbar').getByRole('link',{name:locale.toUpperCase(),exact:true});
+  await page.locator('.app-language-menu summary').click();
+  const language=page.locator('.app-topbar').getByRole('link',{name:locale==='en'?'English':'Português',exact:true});
   await expect(language).toHaveAttribute('href',`/${locale}/app/o/${actor.org.slug}`);
   await language.click();
   await expect(page).toHaveURL(`${baseURL}/${locale}/app/o/${actor.org.slug}`);
@@ -55,9 +56,10 @@ test('modules lead to real pages, preserve detail selection and stay consistent 
   const localized=await navigation(page);
   await expect(localized.getByRole('heading')).toHaveText([...groups]);
   await expect(localized.getByRole('link')).toHaveText([...labels]);
-  if(await page.getByRole('dialog').isVisible())await page.getByRole('dialog').getByRole('button').click();
+  if(await page.getByRole('dialog').isVisible())await page.getByRole('dialog').getByRole('button',{name:/^(Cerrar menú|Close menu|Fechar menu)$/}).click();
  }
- await page.locator('.app-topbar').getByRole('link',{name:'ES',exact:true}).click();
+ await page.locator('.app-language-menu summary').click();
+ await page.locator('.app-topbar').getByRole('link',{name:'Español',exact:true}).click();
  await expect(page).toHaveURL(`${baseURL}${actor.base}`);
  mkdirSync('.local/qa',{recursive:true});
  await page.context().storageState({path:`.local/qa/navigation-${testInfo.project.name}.json`});

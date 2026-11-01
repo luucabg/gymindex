@@ -72,7 +72,8 @@ test('settings are discoverable, preserve drafts and reveal existing direct link
  }
  await page.setViewportSize({width:320,height:740});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- await groups.first().locator('summary').first().focus();await page.keyboard.press('Enter');
+ await expect(page.locator('.settings-list')).toHaveAttribute('aria-busy','false');
+ const firstSection=groups.first().locator('summary').first();await firstSection.focus();await expect(firstSection).toBeFocused();await page.keyboard.press('Enter');
  await expect(groups.first()).toHaveAttribute('open','');
  await page.keyboard.press('Enter');await expect(groups.first()).not.toHaveAttribute('open','');
 });

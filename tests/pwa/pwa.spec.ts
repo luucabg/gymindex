@@ -33,8 +33,14 @@ test('localized installation, valid icons and a private offline fallback',async(
   await expect(page.getByText('Para instalarla, abre esta página desde tu iPhone o Android. En el ordenador puedes usar gymindex desde la web.',{exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Instalar gymindex',exact:true})).toHaveCount(0);
  }
+ if(testInfo.project.name!=='pwa-chrome'){
+  await expect(page.getByRole('button',{name:'iPhone / iPad',exact:true})).toBeHidden();
+  await expect(page.getByRole('heading',{name:testInfo.project.name==='pwa-webkit'?'En tu iPhone o iPad':'En tu Android',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Otro dispositivo',exact:true}).click();
+ }
  await page.getByRole('button',{name:'iPhone / iPad',exact:true}).click();
  await expect(page.getByText('Abre gymindex en Safari.',{exact:true})).toBeVisible();
+ if(testInfo.project.name!=='pwa-chrome')await page.getByRole('button',{name:'Otro dispositivo',exact:true}).click();
  await page.getByRole('button',{name:'Android',exact:true}).click();
  await expect(page.getByText('En el menú, elige Instalar aplicación o Añadir a pantalla de inicio.',{exact:true})).toBeVisible();
  expect(await page.locator('meta[name="viewport"]').getAttribute('content')).toContain('viewport-fit=cover');
@@ -94,7 +100,7 @@ test('mobile navigation and camera or gallery uploads survive failures without d
  await chooser.setFiles({name:'synthetic-camera.jpg',mimeType:'image/jpeg',buffer:image});
  await expect(page.getByRole('img',{name:'Foto seleccionada, aún sin guardar',exact:true})).toBeVisible();
  await context.setOffline(true);
- await page.getByRole('button',{name:'Subir imagen',exact:true}).click();
+ await page.getByRole('button',{name:'Guardar foto',exact:true}).click();
  await expect(page.getByText('Sin conexión. La foto sigue seleccionada. Vuelve a intentarlo cuando tengas conexión.',{exact:true})).toBeVisible();
  await context.setOffline(false);
  // Lose the response after the real server commits, then retry the same object.
@@ -106,9 +112,9 @@ test('mobile navigation and camera or gallery uploads survive failures without d
    return response;
   };
  });
- await page.getByRole('button',{name:'Subir imagen',exact:true}).click();
+ await page.getByRole('button',{name:'Guardar foto',exact:true}).click();
  await expect(page.getByText(/No se ha podido confirmar el guardado/)).toBeVisible();
- await page.getByRole('button',{name:'Subir imagen',exact:true}).click();
+ await page.getByRole('button',{name:'Guardar foto',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Foto recibida',exact:true})).toBeVisible();
  const saved=page.getByRole('img',{name:'Foto privada de la clase',exact:true});
  await expect(saved).toHaveCount(1);

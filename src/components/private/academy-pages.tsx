@@ -90,7 +90,7 @@ export async function Classes(props:PageProps){
 }
 
 export async function Settings(props:PageProps){
- const {locale,context}=props,{org,member,saas,locations}=context,t=privateCopy[locale],base=basePath(props);
+ const {locale,context,query}=props,{org,member,saas,locations}=context,t=privateCopy[locale],base=basePath(props);
  const platform=optional(await context.db.from("platform_roles").select("user_id").eq("user_id",context.user.id).maybeSingle());
  const canManage=["owner","admin"].includes(member.role);
  const subscriptionStatus=complimentaryAccess(saas)?tr(locale,'Acceso gratuito sin caducidad','Complimentary access with no expiry','Acesso gratuito sem prazo de validade'):saas.status==="trialing"?  `${context.writable?tr(locale,"Prueba gratuita hasta el","Free trial until","Teste gratuito até"):tr(locale,"Prueba finalizada el","Trial ended on","Teste terminado em")} ${new Intl.DateTimeFormat(locale,{dateStyle:"long",timeZone:org.timezone}).format(new Date(saas.trial_ends_at))}`:
@@ -109,7 +109,7 @@ export async function Settings(props:PageProps){
   </div></details>
   <details className="settings-group"><summary><h2>{t.account}</h2><span>{context.user.email}</span></summary><section id="account" className="settings-group-content">
    <AccountEmail locale={locale}/><Link className="back-link" href={`/${locale}/forgot-password`}>{t.recover}</Link>
-   <div className="settings-actions"><Link className="button button-outline" href={`/${locale}/install`}>{tr(locale,"Instalar en mi móvil","Install on my phone","Instalar no meu telemóvel")}</Link>{platform&&<Link href={`/${locale}/platform`}>{tr(locale,"Administración de gymindex","gymindex administration","Administração do gymindex")}</Link>}</div>
+   <div className="settings-actions"><Link className="button button-outline" href={`/${locale}/install?next=${encodeURIComponent(base+'/settings'+(query.location?'?location='+query.location:'')+'#account')}`}>{tr(locale,"Instalar en mi móvil","Install on my phone","Instalar no meu telemóvel")}</Link>{platform&&<Link href={`/${locale}/platform`}>{tr(locale,"Administración de gymindex","gymindex administration","Administração do gymindex")}</Link>}</div>
    <form action={signOut} className="app-section"><input type="hidden" name="locale" value={locale}/><button className="button button-outline">{t.signout}</button></form>
   </section></details>
   {member.role==="owner"&&<details className="settings-group"><summary><h2>{tr(locale,'Descargar tus datos','Download your data','Transferir os seus dados')}</h2><span>{tr(locale,'Alumnos y copia de los registros','Students and a copy of your records','Alunos e cópia dos registos')}</span></summary><div className="settings-group-content"><DataExport org={org.id} locale={locale}/></div></details>}

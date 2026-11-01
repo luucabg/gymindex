@@ -194,7 +194,7 @@ test('photo consent, gallery upload, 72h access and early deletion preserve atte
  const bytes=await sharp({create:{width:800,height:600,channels:3,background:'#2946cf'}}).jpeg().withMetadata().toBuffer();
  await photos.getByLabel('Imagen privada',{exact:true}).setInputFiles({name:'synthetic-photo.jpg',mimeType:'image/jpeg',buffer:bytes});await expect(photos.locator('.photo-selection')).toBeVisible();
  expect((await owner.db.from('stored_objects').select('id').eq('session_id',session)).data).toHaveLength(0);
- await photos.getByRole('button',{name:'Subir imagen',exact:true}).click();await expect(photos.getByRole('status')).toContainText('Foto guardada');await expect(photos.locator('.private-photos img')).toBeVisible();
+ await photos.getByRole('button',{name:'Guardar foto',exact:true}).click();await expect(photos.getByRole('status')).toContainText('Foto guardada');await expect(photos.locator('.private-photos img')).toBeVisible();
  const file=(await owner.db.from('stored_objects').select('id,expires_at,created_at').eq('session_id',session).eq('status','ready').single()).data!;
  // Compare server timestamps: the PC and hosted database can have clock skew.
  const retention=(new Date(file.expires_at).getTime()-new Date(file.created_at).getTime())/3600000;expect(retention).toBeGreaterThanOrEqual(72);expect(retention).toBeLessThanOrEqual(72+90/3600);
@@ -216,7 +216,7 @@ test('camera captures locally, stops all tracks and waits for explicit upload',a
  await page.getByRole('button',{name:'Tomar foto',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);await expect(photos.locator('.photo-selection img')).toBeVisible();
  expect(await page.evaluate(()=>(window as unknown as {testCameraTracks:MediaStreamTrack[]}).testCameraTracks.every(track=>track.readyState==='ended'))).toBe(true);
  expect((await owner.db.from('stored_objects').select('id').eq('session_id',session)).data).toHaveLength(0);
- await photos.getByRole('button',{name:'Subir imagen',exact:true}).click();await expect(photos.getByRole('status')).toContainText('Foto guardada');
+ await photos.getByRole('button',{name:'Guardar foto',exact:true}).click();await expect(photos.getByRole('status')).toContainText('Foto guardada');
  expect((await owner.db.from('stored_objects').select('id').eq('session_id',session).eq('status','ready')).data).toHaveLength(1);
  await owner.db.auth.signOut();
 });

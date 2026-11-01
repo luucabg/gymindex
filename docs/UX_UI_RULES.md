@@ -1,5 +1,22 @@
 # GymIndex: reglas de diseño de producto, UX y UI
 
+## Comprensión en el trabajo diario
+
+Mostrar la tarea habitual con un nombre reconocible y un botón visible. No exigir
+que el profesor descubra gestos, iconos sin texto o atajos de teclado. Separar
+elegir una foto, guardarla y confirmar asistencia: cada paso tiene un resultado
+distinto. Mostrar lo guardado solo después de confirmarlo con el servidor.
+
+Conservar equipo, sede y filtros al cambiar de idioma o volver de una ayuda.
+No repetir un aviso global dentro de la tarea que ya lo resuelve. Los detalles
+secundarios pueden plegarse; los importes, permisos, errores y límites relevantes
+deben seguir siendo comprensibles. La instalación muestra primero el dispositivo
+utilizado, conserva el regreso y no exige crear otra cuenta.
+
+Estas decisiones se apoyan en reconocimiento frente a recuerdo y divulgación
+progresiva, según las fuentes y pruebas de UX_UI_AUDIT. Una revisión técnica no
+demuestra por sí sola facilidad de uso con entrenadores reales.
+
 ## Alcance y uso
 
 Reglas para revisar e implementar la interfaz de GymIndex. Son criterios de trabajo, no una certificación de usabilidad ni una nueva especificación financiera. Consultar el código vigente y los documentos funcionales antes de cambiar comportamientos.

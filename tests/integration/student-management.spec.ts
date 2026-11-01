@@ -12,7 +12,7 @@ for(const [locale,add,nameLabel,sportLabel,beltLabel,degreesLabel,save,remove,co
 ])test(`student management creates initial degrees, removes and restores a sport, and confirms deletion in ${locale}`,async({page},info)=>{
  const actor=await academy(),name='Alumno ficticio de gestión',errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await login(page,actor,actor.base+'/students?q=Alumno&status=active&sort=sports&direction=desc');
- if(locale!=='es'){await page.getByRole('link',{name:locale.toUpperCase(),exact:true}).click();await expect(page).toHaveURL(new RegExp('/'+locale+'/app/'));}
+ if(locale!=='es'){await page.locator('.app-language-menu summary').click();await page.locator('.app-language-menu').getByRole('link',{name:locale==='en'?'English':'Português',exact:true}).click();await expect(page).toHaveURL(new RegExp('/'+locale+'/app/'));}
  await page.getByRole('button',{name:add,exact:true}).first().click();const dialog=page.getByRole('dialog'),form=dialog.locator('form');
  await form.getByLabel(nameLabel,{exact:true}).fill(name);await form.getByRole('combobox',{name:sportLabel,exact:true}).selectOption('BJJ');await form.getByRole('combobox',{name:beltLabel,exact:true}).selectOption('blue');
  const degrees=form.getByLabel(degreesLabel,{exact:true});await expect(degrees).toHaveAttribute('max','4');await degrees.fill('2');

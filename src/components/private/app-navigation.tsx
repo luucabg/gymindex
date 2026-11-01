@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useRef,useId,useState,type ReactNode} from "react";
-import {usePathname} from "next/navigation";
+import {usePathname,useSearchParams} from "next/navigation";
 import Link from "next/link";
 import {Menu, X, Smartphone} from "lucide-react";
 import {tr} from "@/content/private-app";
@@ -8,8 +8,8 @@ import type {Locale} from "@/content/public-site";
 import {containDialogFocus} from './dialog-focus';
 import {usePwa} from '../pwa/pwa-provider';
 
-export function AppNavigation({label,overview,shortcuts,children,locale}:{label:string;overview:ReactNode;shortcuts:ReactNode;children:ReactNode;locale:Locale}) {
- const dialog=useRef<HTMLDialogElement>(null),path=usePathname(),id=useId();
+export function AppNavigation({label,overview,shortcuts,children,account,locale}:{label:string;overview:ReactNode;shortcuts:ReactNode;children:ReactNode;account?:ReactNode;locale:Locale}) {
+ const dialog=useRef<HTMLDialogElement>(null),path=usePathname(),query=useSearchParams().toString(),id=useId();
  const previousPath=useRef(path);
  const {installed}=usePwa();
  const moreActive=!["overview","students","classes","photos"].includes(path.split("/")[5]||"overview");
@@ -38,7 +38,8 @@ export function AppNavigation({label,overview,shortcuts,children,locale}:{label:
    <div className="app-menu-body">
     <header><h2 id={`${id}-title`}>{tr(locale,"Menú de la academia","Academy menu","Menu da academia")}</h2><button type="button" autoFocus onClick={close} aria-label={tr(locale,"Cerrar menú","Close menu","Fechar menu")}><X size={22} aria-hidden="true"/></button></header>
     <nav aria-label={label} onClick={event=>{if((event.target as HTMLElement).closest("a"))close();}}>{overview}{children}</nav>
-    {!installed&&<Link className="app-menu-install" href={`/${locale}/install`} onClick={close}><Smartphone size={19} aria-hidden="true"/><span>{tr(locale,"Instalar gymindex","Install gymindex","Instalar gymindex")}</span></Link>}
+    {!installed&&<Link className="app-menu-install" href={`/${locale}/install?next=${encodeURIComponent(path+(query?'?'+query:''))}`} onClick={close}><Smartphone size={19} aria-hidden="true"/><span>{tr(locale,"Instalar gymindex","Install gymindex","Instalar gymindex")}</span></Link>}
+    {account&&<div className="app-menu-account" onClick={event=>{if((event.target as HTMLElement).closest('a'))close();}}>{account}</div>}
    </div>
   </dialog>
  </>;

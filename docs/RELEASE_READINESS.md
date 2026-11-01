@@ -1,5 +1,31 @@
 # Preparación del piloto de gymindex
 
+## 01/11/2026. Simplificación de móvil y PWA
+
+Candidato verificado en local; publicación pendiente de registrar. La versión
+anterior publicada permanece en la sección siguiente. Sin migración, cambios
+de precio ni activaciones.
+
+Resultado reproducible: pasada general de 112 casos con 109 aprobados y tres
+fallos del arnés. Dos aún buscaban los idiomas anteriores y uno no retenía la
+precarga antes de leer el estado pendiente. Repetición complementaria de doce
+casos aprobada. Después de las correcciones finales, treinta casos sobre la
+compilación actual aprobados, incluidos los tres anteriores, acceso de alumno,
+idiomas, sede, guardado y horario. No se presenta la primera pasada como una
+ejecución íntegramente aprobada. Evidencias release-final.log, retest-final.log
+y ui-final.log en .local/usability-20261101.
+
+| Alcance | Implementación | Prueba local | Sandbox externo | Publicado | Validación pendiente, evidencia y versión |
+| --- | --- | --- | --- | --- | --- |
+| Orientación del personal | Selector de idioma compacto, equipo legible, cuenta y cierre de sesión en el menú móvil | Conservación de sede y filtros, teclado, clic fuera o salida de ventana, roles y consultas sin escritura; treinta casos finales aprobados | No requiere proveedor externo | Pendiente de registrar | UX_UI_AUDIT y .local/usability-20261101; validación de comprensión con entrenador pendiente |
+| Foto y asistencia | Clase seleccionada sin cabeceras repetidas; elegir, guardar y revisar separados; aviso directo y sin repetición dentro de Fotos | Una imagen tras reintento, ninguna asistencia automática, cámara accesible a 320 px, recuperación de respuesta perdida e imágenes privadas | Sin nuevos análisis AWS ni subidas R2 externas | Pendiente de registrar | Capturas antes/después y registros locales; cámara e instalación física en iPhone pendientes |
+| PWA e instalación | Instrucciones según dispositivo, alternativa accesible y regreso seguro a la tarea | 32 casos aprobados y uno omitido por corresponder a teclado táctil en proyecto de escritorio. Chrome, Android emulado y WebKit; red, guardado, actualizaciones, caché y ES/EN/PT | No crea accesos ni envíos | Pendiente de registrar | pwa-final.log; ciclo de actualización se inyecta de forma controlada, no demuestra una actualización entre dos despliegues reales |
+| Integridad y compilación | Código y dependencias existentes conservados | 129 unitarias y 128 DB aprobadas; tipos, lint y build repetidos y aprobados tras corregir el ámbito de una variable del arnés | No se repiten pagos externos porque no cambia su integración | Pendiente de registrar | gate.log, gate-final.log y build-final.log. La primera compilación del arnés ajustado falló y se conserva. Square deportivo real y procesamiento biométrico mantienen los bloqueos anteriores |
+
+La evaluación cognitiva usa fuentes verificadas de NN/g y W3C, detalladas en
+UX_UI_AUDIT. No equivale a una prueba de usabilidad con personas. Arc consultado;
+21st.dev no autenticado en esta pasada. No hay dependencias nuevas.
+
 ## 01/11/2026. Regresión operativa sobre compilación de producción
 
 457d4c2 publicado en gymindex.app y staging.gymindex.app. CI 41279511458 y las

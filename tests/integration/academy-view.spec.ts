@@ -4,6 +4,9 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 import sharp from 'sharp';
 import {academy,identity,login,maintenance} from './fixtures';
 
+// Pending-state assertions hold RSC requests. Cache behaviour has its PWA suite.
+test.use({serviceWorkers:'block'});
+
 async function nav(page:Page,name:string){
  if(page.viewportSize()!.width<=720){await page.locator('.mobile-app-nav button').click();return page.getByRole('dialog').getByRole('link',{name,exact:true});}
  return page.locator('.desktop-app-nav').getByRole('link',{name,exact:true});
@@ -43,7 +46,8 @@ test('academy selector closes, scopes actual data and follows navigation, langua
  await (await nav(page,'Cuotas y cobros')).click();await expect(page.locator('main h1')).toHaveText('Cuotas y cobros');
  await expect(page.locator('.app-table').first()).toContainText('Alumno Cork');await expect(page.locator('.app-table').first()).not.toContainText('Alumno Mislata');
  for(const locale of ['en','pt','es']){
-  await page.locator('.app-topbar').getByRole('link',{name:locale.toUpperCase(),exact:true}).click();
+  await page.locator('.app-language-menu summary').click();
+  await page.locator('.app-language-menu').getByRole('link',{name:{es:'Español',en:'English',pt:'Português'}[locale],exact:true}).click();
   await expect(page).toHaveURL(new RegExp(`/${locale}/app/o/${a.org.slug}/payments\\?location=${a.location}`));
   await expect(summary).toContainText('Academia Cork');
  }
@@ -124,15 +128,22 @@ test('location and team switches show the destination while loading, recover off
  const other=await academy(),otherOrg=other.org;
  maintenance(`update public.organizations set name='Segundo equipo sintético' where id='${otherOrg.id}';update public.locations set name='Sede del segundo equipo' where id='${other.location}';insert into public.organization_memberships(organization_id,user_id,role) values('${otherOrg.id}','${a.id}','admin');`);
  await page.emulateMedia({reducedMotion:'reduce'});
- await login(page,a,a.base);
+ const targets=[['Academia Cork',`${a.base}?location=${a.location}`],['Segundo equipo sintético',`/es/app/o/${otherOrg.slug}`]].map(([name,href])=>{
+  let release!:()=>void;const blocked=new Promise<void>(resolve=>{release=resolve;});return {name,href,blocked,release};
+ });
+ // Register before navigation or prefetch can populate the router cache.
+ for(const target of targets){
+  const destination=new URL(target.href,'http://127.0.0.1:3001');
+  await page.route(url=>url.pathname===destination.pathname&&url.searchParams.get('location')===destination.searchParams.get('location'),async route=>{await target.blocked;await route.continue();});
+ }
  const switcher=page.locator('.academy-switcher'),summary=switcher.locator('summary'),feedback=page.locator('.switcher-feedback');
+ try{
+ await login(page,a,a.base);
  await expect(summary).toBeVisible();
  await context.setOffline(true);await summary.click();await switcher.getByRole('link',{name:'Academia Cork',exact:true}).click();
  await expect(feedback).toContainText('Sin conexión');await expect(summary).toContainText('Vista general');
  await context.setOffline(false);
- for(const [name,href] of [['Academia Cork',`${a.base}?location=${a.location}`],['Segundo equipo sintético',`/es/app/o/${otherOrg.slug}`]]){
-  let release!:()=>void;const blocked=new Promise<void>(resolve=>{release=resolve;});
-  await page.route(url=>url.pathname===href.split('?')[0],async route=>{await blocked;await route.continue();});
+ for(const {name,href,release} of targets){
   await summary.click();const navigation=switcher.getByRole('link',{name,exact:true}).click();
   try{
    await expect(switcher).not.toHaveAttribute('open');await expect(feedback).toContainText(`Abriendo ${name}`);
@@ -144,8 +155,8 @@ test('location and team switches show the destination while loading, recover off
   await navigation;
   await expect.poll(()=>new URL(page.url()).pathname+new URL(page.url()).search).toBe(href);
   await expect(feedback).toBeEmpty();await expect(summary).toHaveAttribute('aria-busy','false');
-  await page.unrouteAll({behavior:'wait'});
  }
+ }finally{for(const target of targets)target.release();await page.unrouteAll({behavior:'wait'});}
  await expect(page.locator('.team-name')).toHaveText('Segundo equipo sintético');
  await summary.click();await expect(switcher.getByRole('link',{name:'Sede del segundo equipo',exact:true})).toBeVisible();
  await expect(switcher.getByRole('link',{name:'Academia Cork',exact:true})).toHaveCount(0);
