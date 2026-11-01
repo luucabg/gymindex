@@ -1,5 +1,49 @@
 # Entrega y reanudación
 
+## 01/11/2026. Preparación de Mislata y publicación pendiente
+
+Leer primero RELEASE_READINESS y RECOGNITION_PRODUCTION_PREPARATION. Cambios
+locales de configuración, auditoría de solo lectura, etiquetas AWS y regresiones.
+Sin migración nueva. El propietario indica que los alumnos firmarán después:
+no pedir firmas para terminar el código ni inventar permisos para abrir el motor.
+
+La clave gymindex-rekognition-production ya está creada, autorizada, ignorada y
+verificada. No volver a generarla ni instalarla en Vercel sin la apertura de uso.
+La colección exacta está precreada y vacía; su acceso no se extiende a otras sedes.
+No ejecutar save-production-credential.mjs otra vez. La exclusión de uso para
+mejora está comprobada aplicada a la cuenta. Los cinco valores R2 del candidato
+local se contrastaron con producción sin cambiar Vercel.
+
+El ensayo privado está cerrado. No repetir scripts antiguos de matrícula,
+firmas o reconocimiento con esos participantes. .local/production-preparation-20261101
+contiene pilot-closed, pilot-finished y production-aws-verified. Los justificantes
+se conservan durante el plazo firmado y los originales del propietario no se borran.
+No ejecutar inspect.mjs porque sustituye la captura previa del cierre.
+
+Square: retorno https://gymindex.app/api/square/oauth/callback guardado y
+confirmado visualmente. Copia del secreto existente a .env.square-live.local
+autorizada, pero no completada por interrupción y posterior indisponibilidad del
+navegador. No usar el token personal del vendedor, habilitar el webhook ni tocar
+cuotas actuales. squareLiveRelease.enabled sigue false.
+
+La fiscalidad y facturación se gestionan por el titular, que confirma EUR.
+No volver a pedir esa decisión como condición para este trabajo técnico.
+No se afirma cumplimiento jurídico universal ni se alteran los contratos.
+
+Puerta local completa actual aprobada: 129 unitarias, 128 DB, tipos, lint y build.
+Regresión actual de cuatro recorridos de firma/entrada y seis de documentos
+PT/BR/GE en Chrome/WebKit aprobada, incluida la proporción real del PNG y ausencia
+del aviso de dimensiones. El recorrido básico de documentos tuvo catorce casos
+aprobados y dos cámaras omitidas por alcance del arnés. Errores de selección de
+pruebas conservados; los casos finales sí se ejecutaron. Un primer cierre del
+ensayo chocó con la FK de attendance_access_checks y se revirtió por completo;
+se corrigió el orden y se verificó el cierre final. No repetir la limpieza.
+
+Queda publicar el commit de código, comprobar CI y puertas propias del mismo SHA
+y verificar los alias y las rutas públicas. .local/production-preparation-20261101
+contiene release.mjs y smoke-release.mjs, ambos sujetos a la versión guardada.
+No confundir la configuración candidata preparada con una autorización de uso.
+
 ## 01/11/2026. Contratación internacional verificada
 
 fbb329e publicado en gymindex.app y staging.gymindex.app. CI 41252267267 y las

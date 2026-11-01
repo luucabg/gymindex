@@ -1,5 +1,24 @@
 # Aceptación del piloto
 
+## 01/11/2026. Firmas posteriores y apertura independiente
+
+El código se puede publicar antes de recoger las firmas reales. Criterios de
+regresión con datos ficticios:
+
+1. La academia guarda un documento base revisado mientras el motor sigue apagado.
+2. La firma se conserva tras una pérdida de conexión y se guarda una sola vez.
+   No se crea ninguna referencia facial por el mero hecho de firmar.
+3. La copia web conserva las dimensiones de la firma PNG y el PDF su evidencia
+   inmutable. La retirada impide el uso posterior sin borrar antes el justificante.
+4. El auditor de producción no activa el motor ni cambia permisos o presupuestos.
+   Rechaza otro proyecto, otra cuenta, otra sede, permisos retirados y fotos caducadas.
+
+Pruebas en tests/integration/biometric-consent.spec.ts,
+tests/integration/consent-usability.spec.ts y tests/recognition-readiness.test.ts.
+Ejecutarlas contra Supabase local mediante scripts/local-v3.mjs con
+--payments-disabled. El piloto privado anterior está cerrado y no se reutiliza
+para esta regresión. RELEASE_READINESS registra resultados y entorno efectivos.
+
 ## 29/10/2026. Foto obligatoria y revisión móvil
 
 Regresiones reproducibles en `tests/integration/face-review.spec.ts`. Ejecutar

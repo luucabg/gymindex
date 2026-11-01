@@ -39,7 +39,7 @@ export function rekognition(config:FacialConfig,client=new RekognitionClient({re
    let newlyCreated=false;
    try{await describe(id);}catch(error){
     if(!(error instanceof Error)||error.name!=='ResourceNotFoundException')throw error;
-    try{await send(new CreateCollectionCommand({CollectionId:id,Tags:{Project:'gymindex',Environment:config.namespace==='gymindex-staging'?'staging':'local'}}));}
+    try{await send(new CreateCollectionCommand({CollectionId:id,Tags:{Project:'gymindex',Environment:config.namespace.slice('gymindex-'.length)}}));}
     catch(createError){if(!(createError instanceof Error)||createError.name!=='ResourceAlreadyExistsException')throw createError;}
     // Another enrollment may create the collection first; always verify its ARN.
     await afterCreation(()=>describe(id),['ResourceNotFoundException']);newlyCreated=true;

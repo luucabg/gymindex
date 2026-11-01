@@ -19,7 +19,7 @@ La condición anterior describía un plazo general de desistimiento de 14 días.
 
 ## Validaciones pendientes que afectan a la apertura comercial
 
-1. El titular debe confirmar su situación profesional/fiscal y los registros aplicables, con asesoramiento competente. Sigue pendiente la respuesta sobre conservar precios EUR y gestión manual. La implementación mantiene la configuración autorizada hasta esa decisión.
+1. El titular confirma los precios EUR y asume la gestión fiscal y de facturación. Esa decisión está cerrada para la implementación. No se añaden cálculos ni servicios fiscales, ni se afirma que el software acredite sus obligaciones particulares.
 2. Definir facturas, identificación fiscal B2B y validación de números fiscales. No se han activado Stripe Tax ni registros fiscales supuestos. El cálculo fiscal correcto no queda acreditado por cobrar 49 EUR.
 3. Revisar las cláusulas y las traducciones locales con asesor cualificado antes de anunciar cumplimiento integral. Para Alemania, determinar si algún contratante puede ser consumidor y si exige el recorrido público de cancelación del §312k BGB. Para Polonia, evaluar la protección de determinadas personas autónomas. La presencia de un portal privado de Stripe no acredita por sí sola todos esos requisitos.
 4. Estados Unidos requiere conocer los estados aplicables, umbrales, avisos de renovación, reglas de privacidad y posibles obligaciones fiscales. El campo de país US no resuelve estas diferencias.

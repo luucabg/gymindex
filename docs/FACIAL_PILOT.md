@@ -1,5 +1,19 @@
 # Preparación del piloto facial
 
+## 01/11/2026. Ensayo privado cerrado
+
+El propietario validó cinco coincidencias, tres desconocidos asignados y una
+referencia ausente. El lote está cerrado: nueve permisos retirados, seis
+referencias borradas, cero vectores AWS y siete objetos borrados; catorce claves
+R2 ausentes. Clase cancelada, ocho asistencias de ensayo retiradas y cupo cerrado.
+Diez justificantes históricos conservan huella, firma y fechas, con su plazo
+acordado. No se borran los originales que conserva el propietario en su equipo.
+
+Las secciones siguientes son evidencia histórica, no instrucciones para reabrir
+el ensayo. El nuevo objetivo es Mislata en producción, con firmas locales que
+se recogerán después. Preparación sin análisis en
+RECOGNITION_PRODUCTION_PREPARATION.md y estado por entorno en RELEASE_READINESS.
+
 ## 29/10/2026. Referencias reales preparadas en staging
 
 El bloqueo anterior de firmas queda resuelto para esta preparación: nueve

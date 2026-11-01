@@ -1,5 +1,14 @@
 # Roadmap vigente
 
+## 01/11/2026. Separar preparación y uso facial
+
+Preparación de Mislata, acceso AWS limitado y cierre físico del ensayo privado
+comprobados. Firmas posteriores compatibles con el motor apagado. Candidato
+local pendiente de publicación, con auditor de solo lectura y puerta de apertura
+separada. No ampliar el piloto ni abrir cobros deportivos reales. El siguiente
+uso de biometría requiere documento local revisado, permisos, cupo finito y
+autorización de activación. Estado y evidencia en RELEASE_READINESS.
+
 ## 01/11/2026. Ampliación internacional
 
 fbb329e publicado y verificado en ambos dominios, con migración 102. Países,

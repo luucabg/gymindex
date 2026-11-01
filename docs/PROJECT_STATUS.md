@@ -1,5 +1,31 @@
 # Estado vigente de gymindex
 
+## 01/11/2026. Preparación facial sin exigir firmas anticipadas
+
+Candidato local pendiente de publicación. Se conserva la migración 102.
+El propietario confirma que los permisos individuales de Mislata se firmarán
+después. Preparar documentos y recoger firmas no requiere habilitar AWS; crear
+referencias o analizar fotos sí mantiene los controles de sede, permiso y cupo.
+No se generan firmas ni se trasladan las del ensayo privado a otra academia.
+
+AWS de producción preparado y autorizado solo para Mislata: usuario sin consola,
+clave local ignorada, STS correcto, colección vacía y acceso a staging y otra sede
+denegado. Exclusión de uso para mejora observada en Organizations. La clave no
+está en Vercel. Publicación y consumo siguen separados. El auditor nuevo de solo
+lectura distingue la configuración candidata de los requisitos de uso pendientes.
+
+Ensayo privado cerrado: seis referencias eliminadas, cero vectores AWS, siete
+objetos borrados y catorce claves R2 ausentes. Ocho asistencias de prueba retiradas.
+Los diez justificantes mantienen huellas y fechas, con su archivo acordado.
+Solo se alteró el ámbito privado de staging. Mislata conserva sus quince fichas.
+
+Square sigue cerrado en producción. Retorno Production guardado. Las lecturas
+actuales de ES/IE confirman tres pagos de ensayo anteriores y bajas sin renovación,
+sin repetir cargos. El secreto local y la configuración real siguen pendientes;
+el control del navegador no estuvo disponible al retomar esa copia autorizada.
+Esto no bloquea publicar el código preparado. Estado por recorrido y límites
+en RELEASE_READINESS.md.
+
 ## 01/11/2026. Contratación internacional verificada
 
 fbb329e publicado en gymindex.app y staging.gymindex.app. CI 41252267267 y las

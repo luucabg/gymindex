@@ -12,4 +12,5 @@ test('hosted configuration rejects local persistence, exposed credentials and un
  assert.deepEqual(deploymentErrors({...r2,CRON_SECRET:'synthetic'.repeat(8)}),[]);
  assert.deepEqual(deploymentErrors({APP_ENV:'development'}),[]);
  for(const override of [{APP_ENV:'development'},{APP_URL:'http://127.0.0.1:3000'},{APP_URL:'https://example.test/private'},{OBJECT_STORAGE_PROVIDER:'local'},{OBJECT_STORAGE_PROVIDER:'r2'},{MAIL_PROVIDER:'local'},{SUPABASE_DB_PASSWORD:'synthetic'},{SUPABASE_ACCESS_TOKEN:'synthetic'},{PAYMENTS_PROVIDER:'stripe_live'},{FACIAL_RECOGNITION_ENABLED:'true'},{NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:''}])assert.ok(deploymentErrors({...hosted,...override}).length>0);
+ for(const key of ['REKOGNITION_ACCESS_KEY_ID','REKOGNITION_SECRET_ACCESS_KEY'])assert.ok(deploymentErrors({...hosted,APP_ENV:'production',[key]:'synthetic'}).some(error=>error.includes('Rekognition credentials')));
 });

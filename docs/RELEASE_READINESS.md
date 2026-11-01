@@ -1,5 +1,37 @@
 # Preparación del piloto de gymindex
 
+## 01/11/2026. Preparación facial y cierre del ensayo privado
+
+Candidato local, pendiente de publicar. Esta sección sustituye las instrucciones
+anteriores para el lote privado. No se debe reabrir con sus firmas retiradas.
+Las firmas de Mislata se recogerán más adelante por indicación del propietario;
+no bloquean publicar la preparación, pero sí el procesamiento de sus participantes.
+
+| Recorrido | Implementación | Local | Externo | Publicado | Validación pendiente y evidencia |
+| --- | --- | --- | --- | --- | --- |
+| Preparación de producción | Instalación exacta, autorización de versión cerrada, rechazo a claves AWS de producción sin apertura autorizada | Candidato, entorno ajeno, credenciales y sedes inválidas probados | STS y colección vacía de Mislata comprobados; acceso a otras colecciones rechazado | Pendiente, sin migración nueva | Documento y activación supervisada separados. config.ts, check-deployment y recognition-readiness.test.ts |
+| Recogida de firmas | Documento base, firma presencial y remota existentes, independientes del motor | Firma, recuperación de red y retirada a 320 px; no crea referencias al firmar | Diez justificantes del lote cerrado conservan huella y fecha | Recorrido existente; regresiones nuevas pendientes de publicación | Responsable local revisa hechos y permisos antes del uso. consent-usability y biometric-consent |
+| Auditoría operativa | Solo lectura de una sede, cuenta AWS, documentos, permisos, fotos y cupo | Siete pruebas y rechazo de datos caducados, retirados y ajenos | Configuración de proveedor y R2, identidad y exclusión AWS confirmadas; preparación de uso bloqueada como corresponde | Script nuevo pendiente | No acredita identidad, cobertura de la foto, precisión ni ejecutor de producción |
+| Cierre privado | Permisos retirados, sede deshabilitada y cupo agotado, clase de ensayo cancelada | Regresiones de revocación, límites y aislamiento | Seis referencias borradas, AWS sin vectores, siete objetos borrados, catorce claves R2 ausentes y ocho asistencias retiradas | Estado aplicado solo a staging | Diez justificantes siguen su plazo firmado; originales del propietario no borrados |
+| Square | Se conservan modo real cerrado, OAuth, cifrado, conciliación y bajas | Diez recorridos SDK/API simulados Chrome/WebKit aprobados | Veinticuatro lecturas: ES/IE, tres pagos anteriores y bajas coherentes; cero mutaciones financieras. Retorno Production guardado | Código existente; no apertura comercial | Secreto Production local, webhook y vendedor real aún pendientes. No se ha probado un cargo real |
+
+Evidencia privada en .local/production-preparation-20261101. La clave nueva de AWS
+está solo en .env.rekognition-live.local y no está instalada en Vercel. La aprobación
+del propietario para crear ese acceso no incluye consumo. No hay nuevos análisis, cargos ni datos de producción
+modificados por el cierre del ensayo. RECOGNITION_PRODUCTION_PREPARATION.md
+separa preparación técnica, firma posterior y autorización para procesar.
+
+Puerta local completa aprobada mediante node scripts/local-v3.mjs verify
+--payments-disabled: 129 unitarias, 128 DB, tipos generados, TypeScript, lint y
+compilación. Cuatro recorridos de firma/entrada actuales, catorce documentales
+en la pasada inicial y seis verificaciones finales de dimensiones PT/BR/GE en
+Chrome/WebKit aprobados. Dos pruebas de cámara se omiten en esa configuración
+acotada; no se declaran ejecutadas. Las veinticuatro regresiones de revisión,
+fotos y firma y las diez de Square de la preparación previa conservan sus logs.
+El filtro inicial de una repetición no encontró pruebas; se corrigió el selector
+y se ejecutaron los casos, sin retirar aserciones. No acredita Safari físico ni
+una integración Production habilitada.
+
 ## 01/11/2026. Ampliación internacional
 
 Versión fbb329e. CI 41252267267 y puertas propias aprobadas.

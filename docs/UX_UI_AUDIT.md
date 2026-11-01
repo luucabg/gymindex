@@ -1,5 +1,26 @@
 # Auditoría UX/UI de gymindex
 
+## 01/11/2026. Preparar y firmar con el motor desactivado
+
+Alcance limitado a los recorridos existentes de documento, firma, recuperación
+de red, consulta y retirada. Impeccable en modo Operate y revisión Unslop acotada.
+Sin rediseño, componentes nuevos ni cambios en los textos aceptados.
+
+Se comprueba que una academia puede guardar el texto base con sus datos mientras
+aparece Procesamiento facial desactivado. La firma multitrazo se guarda a 320 px,
+se conserva al perder conexión y puede retirarse. Firmar no crea referencias
+faciales. Son personas y documentos ficticios, sin análisis externo.
+
+La revisión detecta un aviso reproducible: la copia web declaraba una altura fija
+de 180 px para firmas PNG de otras dimensiones. Se usan las dimensiones del PNG
+validado para conservar su proporción y reservar el espacio correcto, sin cambiar
+sus píxeles ni el justificante. Se añade regresión de dimensiones y avisos del
+navegador. La verificación final y publicación se anotan en RELEASE_READINESS.
+
+Capturas antes y después en .local/consent-six y
+.local/consent-usability-20261029. No se presenta esta emulación WebKit como una
+prueba física de iPhone ni se declara revisada toda la aplicación en este bloque.
+
 ## 01/11/2026. País y contratación internacional
 
 Impeccable aplicado a formularios y documentos existentes. Se conserva la marca.

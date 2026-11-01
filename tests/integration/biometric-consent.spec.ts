@@ -9,6 +9,7 @@ test('a new academy saves the default document without writing legal or provider
  const owner=await academy();
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await login(page,owner,`${owner.base}/recognition?location=${owner.location}#consent-policies`);
+ await expect(page.getByRole('heading',{name:'Procesamiento facial desactivado',exact:true})).toBeVisible();
  const section=page.locator('#consent-policies'),custom=section.locator('.consent-customization');
  await expect(custom).not.toHaveAttribute('open');
  await expect(section.getByRole('textbox',{name:'Proveedor que reconocerá las caras',exact:true})).toBeHidden();
@@ -41,6 +42,8 @@ for(const [country,language,read,proceed,submit,law] of [
  ['BR','pt-BR','Ler documento','Continuar para a assinatura','Assinar e salvar consentimento','LGPD'],
  ['GE','ka','დოკუმენტის წაკითხვა','ხელმოწერაზე გადასვლა','ხელმოწერა და თანხმობის შენახვა','State Audit Office of Georgia'],
 ] as const)test(`${country} native document can be read signed and downloaded with immutable evidence`,async({page},info)=>{
+ const imageWarnings:string[]=[];
+ page.on('console',message=>{if(message.type()==='warning'&&message.text().includes('has either width or height modified'))imageWarnings.push('image_aspect_ratio_warning');});
  const owner=await academy(),student=randomUUID(),errors:string[]=[],documentPrefetches:string[]=[];page.on('pageerror',error=>errors.push(error.message));page.on('request',request=>{if(new URL(request.url()).pathname.startsWith(`${owner.base}/consents/`)&&request.headers()['next-router-prefetch'])documentPrefetches.push(new URL(request.url()).pathname);});
  expect((await owner.db.rpc('save_student',{p_org:owner.org.id,p_location:owner.location,p_id:student,p_name:'Synthetic Student ბენიძე',p_discipline:'BJJ',p_grade:'White',p_active:true})).error).toBeNull();
  await login(page,owner,`${owner.base}/recognition?location=${owner.location}#consent-policies`);
@@ -64,6 +67,8 @@ for(const [country,language,read,proceed,submit,law] of [
  const response=await page.request.get(`/api/consent-document?record=${result.data!.id}&download=1`);expect(response.status()).toBe(200);expect(response.headers()['cache-control']).toContain('no-store');
  mkdirSync('.local/consent-six',{recursive:true});writeFileSync(`.local/consent-six/${country}-${info.project.name}.pdf`,await response.body());
  expect(documentPrefetches).toEqual([]);await consent.getByRole('link',{name:/^Ver documento \(/}).click();await expect(page.locator('.consent-document-text')).toContainText(law);await page.screenshot({path:`.local/consent-six/${country}-${info.project.name}.png`,fullPage:true});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
+ await expect.poll(()=>page.locator('.consent-signature').evaluate(image=>{const img=image as HTMLImageElement;return img.complete&&img.naturalWidth===Number(img.getAttribute('width'))&&img.naturalHeight===Number(img.getAttribute('height'));})).toBe(true);
+ expect(imageWarnings).toEqual([]);
  if(country==='GE'&&info.project.name==='consent-desktop'){writeFileSync('.local/consent-six/qa.local.json',JSON.stringify({email:owner.email,password:owner.password,base:owner.base,student,location:owner.location}));await page.context().storageState({path:'.local/consent-six/state.local.json'});}
  await owner.db.auth.signOut();
 });

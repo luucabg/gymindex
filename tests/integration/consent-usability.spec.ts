@@ -42,6 +42,8 @@ test('a handwritten signature with several strokes saves and can be withdrawn on
  await page.getByRole('button',{name:'Firmar y guardar permiso',exact:true}).click();
  await expect(page.locator('#facial-consent .status-pill')).toHaveText('Firmado');
  expect((await owner.db.from('biometric_consents').select('id').eq('student_id',student)).data).toHaveLength(1);
+ const references=await owner.db.from('face_references').select('id').eq('student_id',student);
+ expect(references.error).toBeNull();expect(references.data).toEqual([]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.getByText('Retirar permiso',{exact:true}).click();
  await page.locator('.consent-withdrawal').scrollIntoViewIfNeeded();

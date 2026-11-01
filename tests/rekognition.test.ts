@@ -57,7 +57,7 @@ test('enrollment verifies context, converts WebP to JPEG and rejects a group por
  await assert.rejects(rekognition(config,sdk(async()=>({})),identity('000000000000')).verify(),/invalid_provider_context/);
 });
 test('new collections carry the required environment tags and concurrent creation is verified',async()=>{
- for(const namespace of ['gymindex-local','gymindex-staging'])for(const concurrent of [false,true]){
+ for(const namespace of ['gymindex-local','gymindex-staging','gymindex-production'])for(const concurrent of [false,true]){
   const cfg={...config,namespace},id=namespace+'-'+randomUUID();let described=0,created=0,indexed=0;
   const provider=rekognition(cfg,sdk(async c=>{
    if(c.constructor.name==='DescribeCollectionCommand'){
@@ -65,7 +65,7 @@ test('new collections carry the required environment tags and concurrent creatio
     return{CollectionARN:`arn:aws:rekognition:${cfg.region}:${cfg.accountId}:collection/${id}`};
    }
    if(c.constructor.name==='CreateCollectionCommand'){
-    created++;assert.deepEqual(c.input,{CollectionId:id,Tags:{Project:'gymindex',Environment:namespace==='gymindex-staging'?'staging':'local'}});
+    created++;assert.deepEqual(c.input,{CollectionId:id,Tags:{Project:'gymindex',Environment:namespace.slice('gymindex-'.length)}});
     if(concurrent)throw Object.assign(Error('created concurrently'),{name:'ResourceAlreadyExistsException'});
     return{};
    }

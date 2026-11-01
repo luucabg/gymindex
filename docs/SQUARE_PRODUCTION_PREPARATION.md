@@ -1,5 +1,26 @@
 # Preparación de Square real
 
+## Actualización del 1 de noviembre de 2026
+
+Square Production conserva el modo cerrado. La aplicación gymindex tiene ya
+guardado https://gymindex.app/api/square/oauth/callback como retorno de OAuth,
+confirmado en la consola. Copiar el secreto de aplicación existente a
+.env.square-live.local está autorizado, pero la copia queda pendiente por la
+indisponibilidad del control del navegador al retomarla. No se reemplaza la clave,
+no se copia el token personal del vendedor ni se instala ningún secreto en Vercel.
+
+Auditoría de staging con veinticuatro lecturas del proveedor y cero mutaciones
+financieras. ES/IE conservan la configuración esperada. Tres suscripciones previas
+de Madrid y Dublín tienen factura PAID, pago COMPLETED, cobertura y baja coherentes
+y no renuevan. Es una lectura actual de pruebas anteriores, no un cobro nuevo ni
+una prueba de renovación futura. Diez recorridos Chrome/WebKit con SDK/API
+simulados cubren tarjeta y recuperación; no sustituyen Safari físico ni Square
+Production. Evidencia privada en .local/production-preparation-20261101.
+
+Siguen pendientes un vendedor real habilitado, credenciales y webhook Production,
+apertura autorizada y cargo real acotado. La preparación del código se publica
+sin exigir al propietario activar su cuenta de vendedor ni involucrar a Felipe.
+
 24/10/2026. Preparación técnica sin activar cobros. Stripe conserva la suscripción
 SaaS. Square se reserva a cuotas deportivas nuevas. La evidencia publicada se
 registra en RELEASE_READINESS, separada de pruebas simuladas y Sandbox externo.

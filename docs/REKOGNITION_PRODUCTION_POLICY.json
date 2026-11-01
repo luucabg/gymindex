@@ -1,0 +1,51 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "UseOnlyProductionCollections",
+      "Effect": "Allow",
+      "Action": [
+        "rekognition:IndexFaces",
+        "rekognition:SearchFacesByImage",
+        "rekognition:ListFaces",
+        "rekognition:DeleteFaces"
+      ],
+      "Resource": "arn:aws:rekognition:eu-central-1:__AWS_ACCOUNT_ID__:collection/gymindex-production-__LOCATION_ID__",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-central-1",
+          "aws:ResourceTag/Project": "gymindex",
+          "aws:ResourceTag/Environment": "production"
+        }
+      }
+    },
+    {
+      "Sid": "DetectFacesInFrankfurt",
+      "Effect": "Allow",
+      "Action": "rekognition:DetectFaces",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-central-1"
+        }
+      }
+    },
+    {
+      "Sid": "VerifyAccountIdentity",
+      "Effect": "Allow",
+      "Action": "sts:GetCallerIdentity",
+      "Resource": "*"
+    },
+    {
+      "Sid": "DescribeProductionIncludingMissingCollections",
+      "Effect": "Allow",
+      "Action": "rekognition:DescribeCollection",
+      "Resource": "arn:aws:rekognition:eu-central-1:__AWS_ACCOUNT_ID__:collection/gymindex-production-__LOCATION_ID__",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-central-1"
+        }
+      }
+    }
+  ]
+}
