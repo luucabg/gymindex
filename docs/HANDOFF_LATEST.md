@@ -2,9 +2,10 @@
 
 ## 01/11/2026. Almacenamiento y peticiones de Vercel
 
-Leer primero el bloque vigente de RELEASE_READINESS. Limpieza alojada aplicada;
-publicación del cambio de código pendiente en este corte. Directorio de evidencia
-y herramientas acotadas: .local/vercel-optimization-20261101.
+Leer primero el bloque vigente de RELEASE_READINESS. 0765be8 publicado en ambos
+dominios, con CI 41327947739 y puertas propias del mismo SHA aprobadas.
+Doce recorridos públicos posteriores aprobados. Directorio de evidencia y
+herramientas acotadas: .local/vercel-optimization-20261101.
 
 El propietario autoriza combinar optimización del código y retirada de versiones
 de más de siete días sin alias activo. Retiradas 93 READY de gymindex y 71 de
@@ -25,6 +26,16 @@ iniciales en Chrome y cuatro en WebKit móvil; la nueva registra cero y una sola
 solicitud al elegir Alumnos. No usar el campo clickReadyMs del guion como medida
 de latencia: incluye una espera fija. Los casos nuevos y existentes verifican
 navegación cliente, espera, menús por rol, recuperación y filtros.
+
+Publicación: producción dpl_3pLmhybZhjDMCuUzBz72NyLXXo7i y staging
+dpl_F2uZ6ZCXW4aKJLvQzfVwLguwQsX6. release.local.json comprueba SHA, CI, puertas
+y alias. published-optimization.local.json compara el PDF con la dependencia,
+sus cabeceras y caché PRERENDER y HIT en ambos dominios. La API sigue mostrando
+cuatro paquetes de funciones por proyecto; no declarar una reducción de paquetes
+por ese cambio. El efecto de entrega y la limpieza de versiones son distintos.
+published-main-smoke.local.json y published-stage-functional.local.json recogen
+los doce recorridos públicos y controles. El límite nativo WebKit anterior sigue
+documentado, sin errores de página en estos recorridos.
 
 api/pdf-worker usa dynamic=force-static. El manifiesto de compilación contiene
 compute=static y el archivo coincide con los 1.264.342 bytes de PDF.js instalado.

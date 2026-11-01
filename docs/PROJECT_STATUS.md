@@ -11,7 +11,9 @@ AcademyLink evita precargas privadas automáticas y el worker público de PDF.js
 se genera estático. La comparación local pasa de ocho/cuatro precargas iniciales
 a cero, en escritorio/móvil. Puerta completa aprobada: 133 unitarias, 128 DB,
 tipos, lint y build. PWA: 38 aprobadas y una omitida. Otros 36 recorridos privados
-Chrome/WebKit a 320 px aprobados. Publicación del código pendiente en este corte.
+Chrome/WebKit a 320 px aprobados. 0765be8 publicado en ambos dominios, con CI
+41327947739 y puertas propias aprobadas. Doce recorridos públicos posteriores
+aprobados; PDF confirmado PRERENDER y HIT, con bytes idénticos en ambos dominios.
 Mediciones, pruebas y límites en RELEASE_READINESS. No se afirma una reducción
 medida en GB facturados ni capacidad concurrente. Sin migración ni activaciones.
 

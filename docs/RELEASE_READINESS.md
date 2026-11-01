@@ -2,15 +2,27 @@
 
 ## 01/11/2026. Consumo de Vercel y navegación privada
 
-Limpieza alojada aplicada y verificada. Cambios de aplicación verificados en
-local, pendientes de publicación y de las puertas del mismo commit en este corte.
+0765be8 publicado en gymindex.app y staging.gymindex.app. CI 41327947739 y
+puertas propias del mismo commit aprobadas. Producción:
+dpl_3pLmhybZhjDMCuUzBz72NyLXXo7i. Staging:
+dpl_F2uZ6ZCXW4aKJLvQzfVwLguwQsX6. Ambos READY y alias comprobados.
+Doce recorridos públicos posteriores aprobados. Limpieza alojada aplicada y
+verificada, sin migración ni activaciones.
 
 | Recorrido | Implementación | Prueba local | Sandbox externo | Publicado | Validación humana, bloqueo y evidencia |
 | --- | --- | --- | --- | --- | --- |
 | Conservación de versiones | Siete días en ambos proyectos, con las protecciones de Vercel y todos los alias activos | Inventario anterior, comprobación individual de proyecto, propietario, edad y alias, registro reanudable y comprobación posterior | No requiere pasarela | Retiradas 93 READY de producción y 71 de staging mediante borrado recuperable. Las últimas tres READY y ambos dominios se conservan | Otras 21 versiones antiguas tienen alias activo y se conservan. No hay una cifra nueva de GB facturados verificada |
-| Navegación privada | AcademyLink carga al elegir, conserva el indicador de espera y permite una precarga explícita donde se justifique | Configuración pasa de ocho precargas a cero en Chrome y de cuatro a cero en WebKit móvil. Al pulsar Alumnos hay una solicitud de la pantalla elegida | Sin llamadas a pasarelas | Pendiente del nuevo artefacto | No se afirma una mejora de latencia o capacidad concurrente. Medición comparativa y capturas en el directorio del bloque |
-| Documento PDF | Worker público de PDF.js prerenderizado, 1.264.342 bytes idénticos a la dependencia instalada. Los documentos siguen siendo privados | Manifiesto con compute=static, comparación de bytes, cabeceras públicas sin cookies y lectura, firma y retirada reales sobre Auth/base locales | Sin biometría ni participantes reales | Pendiente del nuevo artefacto | SHA-256 y metadatos en pdf-static.local.json. No se cambia el service worker ni la caché de datos privados |
-| Regresión | Dos cambios de ejecución, sin dependencias, migración ni modificación financiera | 133 unitarias, 128 DB, tipos, lint y build aprobados. PWA: 38 aprobadas y una omitida por teclado táctil en escritorio. Otros 36 recorridos Chrome/WebKit a 320 px aprobados | No se repiten pagos ni reconocimiento externo en este bloque | Pendiente de CI y puertas propias | Siguen pendientes el dispositivo físico y los requisitos de activación anteriores |
+| Navegación privada | AcademyLink carga al elegir, conserva el indicador de espera y permite una precarga explícita donde se justifique | Configuración pasa de ocho precargas a cero en Chrome y de cuatro a cero en WebKit móvil. Al pulsar Alumnos hay una solicitud de la pantalla elegida | Sin llamadas a pasarelas | Artefactos 0765be8 publicados y comprobados | La sesión privada se comprueba en local. No se afirma una mejora de latencia o capacidad concurrente. Medición comparativa y capturas en el directorio del bloque |
+| Documento PDF | Worker público de PDF.js prerenderizado, 1.264.342 bytes idénticos a la dependencia instalada. Los documentos siguen siendo privados | Manifiesto con compute=static, comparación de bytes, cabeceras públicas sin cookies y lectura, firma y retirada reales sobre Auth/base locales | Sin biometría ni participantes reales | Los dos dominios responden 200, bytes idénticos, cabecera pública de un día sin cookies, primero PRERENDER y después HIT | SHA-256 y metadatos en pdf-static.local.json y published-optimization.local.json. No se cambia el service worker ni la caché de datos privados |
+| Regresión | Dos cambios de ejecución, sin dependencias, migración ni modificación financiera | 133 unitarias, 128 DB, tipos, lint y build aprobados. PWA: 38 aprobadas y una omitida por teclado táctil en escritorio. Otros 36 recorridos Chrome/WebKit a 320 px aprobados. Seis casos nuevos repetidos tras reforzar la comprobación de caché | No se repiten pagos ni reconocimiento externo en este bloque | CI y puertas propias aprobadas. Doce recorridos públicos posteriores, entrada de alumno, instalación, PWA y controles anónimos comprobados | Siguen pendientes el dispositivo físico y los requisitos de activación anteriores |
+
+Ambos despliegues siguen publicando cuatro paquetes de funciones en Frankfurt.
+El PDF servido desde caché acredita la mejora de entrega; no se declara una
+reducción del número o tamaño total de paquetes por ese cambio. La retirada de
+versiones y el consumo futuro se documentan por separado. Producción conserva
+Square con respuesta 503 y reconocimiento desactivado también con autenticación
+del ejecutor. En staging, los avisos sin firma y el origen ajeno se rechazan.
+No se interpreta esta comprobación como un cobro o reconocimiento real.
 
 Comandos ejecutados: `node scripts/local-v3.mjs verify --payments-disabled`;
 `$env:PWA_BASE_URL='http://127.0.0.1:3001'` y

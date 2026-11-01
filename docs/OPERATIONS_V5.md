@@ -13,7 +13,7 @@ producción y 71 de staging. Se conservan las tres últimas READY de cada proyec
 los dominios publicados y otras 21 versiones antiguas con alias activo. Quedan
 29 y 39 READY, respectivamente, en el corte anterior a esta nueva publicación.
 Los dos dominios mantienen su versión anterior y responden 200 tras la limpieza.
-La política de los cuatro estados queda en siete días; Vercel conserva además
+La política de las cuatro categorías queda en siete días; Vercel conserva además
 su protección configurada de diez versiones y las excepciones por alias.
 
 Antes de una retirada manual, guardar inventario y configuración, comprobar el

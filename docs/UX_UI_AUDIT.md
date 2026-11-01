@@ -2,6 +2,9 @@
 
 ## 01/11/2026. Coste de navegación privada
 
+0765be8 publicado en ambos dominios, con CI y puertas propias aprobadas y doce
+recorridos públicos posteriores. Estado y límites en RELEASE_READINESS.
+
 Impeccable dirige una mejora acotada de rendimiento en AcademyLink. Se conserva
 la composición actual; revisión visual con las capturas de escritorio y móvil
 del bloque, sin nuevos solapamientos observados. Detector mecánico sin hallazgos.
