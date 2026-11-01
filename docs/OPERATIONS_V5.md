@@ -1,5 +1,51 @@
 # Operación V5, etapa A
 
+## 01/11/2026. Almacenamiento y tráfico de Vercel
+
+La consulta del panel atribuye 5,11 GB de Functions Storage a gymindex y
+4,79 GB a gymindex-staging en el intervalo observado. Son paquetes de funciones
+de las versiones conservadas, además del tamaño y regiones de cada versión.
+No equivale a archivos de alumnos ni permite extrapolar consumo por academia.
+
+El propietario autoriza conservar siete días y retirar versiones anteriores
+sin alias activo. Se retiran mediante borrado recuperable 93 versiones READY de
+producción y 71 de staging. Se conservan las tres últimas READY de cada proyecto,
+los dominios publicados y otras 21 versiones antiguas con alias activo. Quedan
+29 y 39 READY, respectivamente, en el corte anterior a esta nueva publicación.
+Los dos dominios mantienen su versión anterior y responden 200 tras la limpieza.
+La política de los cuatro estados queda en siete días; Vercel conserva además
+su protección configurada de diez versiones y las excepciones por alias.
+
+Antes de una retirada manual, guardar inventario y configuración, comprobar el
+proyecto y propietario de cada versión y consultar sus alias actuales mediante
+`/v2/deployments/{id}/aliases`. El campo `alias` de la propia versión puede
+contener asignaciones históricas y no demuestra que sigan activas. Usar el borrado
+normal recuperable, conservar su respuesta y comprobar los dominios al terminar.
+El proceso del bloque se reanuda desde un registro de versiones ya retiradas;
+dos cortes de red no provocan otro borrado sobre los identificadores registrados.
+No cambiar alias ni retirar versiones protegidas sin revisar su alcance.
+
+La cifra de consumo histórico no se reinicia al retirar versiones. Vercel calcula
+Functions Storage por máximos diarios y tiempo de conservación. El barrido
+automático y el panel pueden actualizarse después. La retirada se comprueba por
+API; no se afirma una reducción concreta en GB ni capacidad concurrente medida.
+Los proyectos de recuperación y los demás servicios quedan fuera de la limpieza.
+
+El panel privado carga las páginas al elegirlas, evitando precargas automáticas
+que ejecutaban trabajo autenticado. Conserva navegación cliente, contexto y
+estado de espera. El worker público de PDF.js se genera como contenido estático;
+los documentos de consentimiento siguen siendo privados y sin caché compartida.
+No ampliar la caché del service worker a Auth, fotos, API privadas ni respuestas
+RSC para ahorrar peticiones. No eliminar puertas de publicación ni verificaciones.
+
+Evidencia privada en `.local/vercel-optimization-20261101`. Matriz y versión
+publicada en RELEASE_READINESS. Referencias oficiales consultadas:
+[Functions Storage](https://vercel.com/docs/deployment-storage),
+[retención](https://vercel.com/docs/deployment-retention),
+[recuperación de versiones](https://vercel.com/changelog/deleted-deployments-are-permanently-removed-sooner),
+[precarga de enlaces](https://nextjs.org/docs/app/api-reference/components/link)
+y [rutas estáticas](https://nextjs.org/docs/app/getting-started/route-handlers).
+
 ## 24/10/2026. Monitor nativo y recuperación verificable
 
 Publicado a39ce3e en gymindex.app y staging, con CI 40116786714 y puertas propias del mismo checkout aprobadas. Migración 91, monitor nativo activo y comprobaciones públicas móviles aprobadas en ambos dominios. Las entregas reales de avisos se han probado en staging; en producción se ha verificado configuración y ejecución del monitor, sin introducir un fallo artificial.

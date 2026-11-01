@@ -1,5 +1,15 @@
 # Roadmap vigente
 
+## 01/11/2026. Reducir almacenamiento de versiones y precargas
+
+Limpieza recuperable de 164 versiones y retención de siete días aplicadas y
+comprobadas en los dos proyectos. Alias y últimas versiones preservados.
+Navegación privada bajo demanda y worker PDF estático verificados: puerta
+completa, 38 casos PWA aprobados con una omisión y 36 recorridos privados.
+Publicación pendiente en este corte; versión efectiva y resultados alojados en
+RELEASE_READINESS. El consumo histórico en GB y la concurrencia con usuarios
+requieren observación posterior. Se conservan los controles de activación.
+
 ## 01/11/2026. Preparación de apertura y acceso operativo
 
 Renovación de la sesión existente de Vercel y comprobación de ambos proyectos.

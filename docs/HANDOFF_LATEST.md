@@ -1,5 +1,45 @@
 # Entrega y reanudación
 
+## 01/11/2026. Almacenamiento y peticiones de Vercel
+
+Leer primero el bloque vigente de RELEASE_READINESS. Limpieza alojada aplicada;
+publicación del cambio de código pendiente en este corte. Directorio de evidencia
+y herramientas acotadas: .local/vercel-optimization-20261101.
+
+El propietario autoriza combinar optimización del código y retirada de versiones
+de más de siete días sin alias activo. Retiradas 93 READY de gymindex y 71 de
+staging, mediante DELETE normal recuperable. Se comprueban el propietario y
+proyecto de cada identificador, su edad y los alias actuales por el endpoint
+de alias de la versión. El campo alias del detalle es histórico. Las últimas
+tres READY de cada proyecto y todos los dominios activos se conservan.
+Dos ECONNRESET interrumpen el proceso y se reanuda por registro, sin repetir
+retiradas. Comprobación final: 29 y 39 READY, dominios anteriores intactos y 200.
+Otras 21 versiones de más de siete días tienen alias activo y se conservan.
+Ambos proyectos tienen retención de siete días y deploymentsToKeep=10. No se
+han tocado proyectos de recuperación, otros productos, bases ni archivos.
+
+AcademyLink incorpora prefetch=false como valor predeterminado, con posibilidad
+de sobreescritura explícita. Mantiene onNavigate, PendingHint y el contexto de
+sede/filtros. La medición sobre compilación previa registra ocho precargas
+iniciales en Chrome y cuatro en WebKit móvil; la nueva registra cero y una sola
+solicitud al elegir Alumnos. No usar el campo clickReadyMs del guion como medida
+de latencia: incluye una espera fija. Los casos nuevos y existentes verifican
+navegación cliente, espera, menús por rol, recuperación y filtros.
+
+api/pdf-worker usa dynamic=force-static. El manifiesto de compilación contiene
+compute=static y el archivo coincide con los 1.264.342 bytes de PDF.js instalado.
+No cambiar caché de documentos, fotos, RSC ni Auth; no retirar los controles de
+publicación para ahorrar ejecución. La medición de trazas anterior no muestra
+archivos .local ni dependencias de pruebas dentro de las funciones.
+
+Verificación aprobada: 133 unitarias, 128 DB, tipos, lint y build; 38 PWA con una
+omisión por teclado táctil en escritorio; 36 recorridos privados Chrome/WebKit
+a 320 px. El intento inicial de PWA sin PWA_BASE_URL usó una compilación anterior
+en 3100; la aceptación final usa el servidor compilado actual en 3001.
+Comandos y límites exactos en RELEASE_READINESS. Sin migración, gastos nuevos,
+cobros deportivos ni activación facial. El gráfico histórico de almacenamiento
+no se reinicia al limpiar; no se afirma un ahorro de GB medido en el panel.
+
 ## 01/11/2026. Vercel y preparación de activación
 
 8f9c3a0 publicado en ambos dominios. CI 41321145590 y puertas propias aprobadas.

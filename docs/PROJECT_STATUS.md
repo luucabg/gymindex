@@ -1,5 +1,20 @@
 # Estado vigente de gymindex
 
+## 01/11/2026. Optimización del consumo de Vercel
+
+Retiradas 164 versiones antiguas mediante borrado recuperable, manteniendo las
+tres últimas READY de cada proyecto y todos los alias activos. Retención de
+siete días aplicada a producción y staging. Comprobación posterior: dominios
+intactos y respuestas 200. Se conservan otras 21 versiones antiguas con alias.
+
+AcademyLink evita precargas privadas automáticas y el worker público de PDF.js
+se genera estático. La comparación local pasa de ocho/cuatro precargas iniciales
+a cero, en escritorio/móvil. Puerta completa aprobada: 133 unitarias, 128 DB,
+tipos, lint y build. PWA: 38 aprobadas y una omitida. Otros 36 recorridos privados
+Chrome/WebKit a 320 px aprobados. Publicación del código pendiente en este corte.
+Mediciones, pruebas y límites en RELEASE_READINESS. No se afirma una reducción
+medida en GB facturados ni capacidad concurrente. Sin migración ni activaciones.
+
 ## 01/11/2026. Vercel y apertura preparada, sin activación
 
 Sesión CLI de Vercel caducada, renovada con la herramienta oficial sin crear

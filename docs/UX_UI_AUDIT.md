@@ -1,5 +1,23 @@
 # Auditoría UX/UI de gymindex
 
+## 01/11/2026. Coste de navegación privada
+
+Impeccable dirige una mejora acotada de rendimiento en AcademyLink. Se conserva
+la composición actual; revisión visual con las capturas de escritorio y móvil
+del bloque, sin nuevos solapamientos observados. Detector mecánico sin hallazgos.
+La navegación pasa a solicitar cada pantalla al elegirla. La medición inicial
+de Configuración cambia de ocho precargas a cero en escritorio y de cuatro a
+cero en móvil. No se afirma una mejora medida de latencia.
+
+La espera sigue visible, el contenedor permanece montado y se conservan sede,
+idioma, filtros y enlaces dentro de la ficha. Los menús se comprueban por rol.
+La lectura y firma siguen utilizando el PDF completo; solo su worker público
+se sirve estático. Pruebas: 38 PWA aprobadas y una omisión de teclado táctil en
+escritorio, más 36 recorridos Chrome/WebKit a 320 px, con Auth/base locales.
+Evidencia y versión publicada en RELEASE_READINESS y en
+.local/vercel-optimization-20261101. La comprobación física de iPhone conserva
+su límite anterior. No se añaden componentes visuales ni se rehacen pantallas.
+
 ## 01/11/2026. Simplificación del trabajo diario y de la instalación
 
 6a0b43d publicado en ambos dominios, con CI y puertas propias aprobadas y doce

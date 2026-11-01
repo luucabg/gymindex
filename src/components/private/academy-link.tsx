@@ -10,7 +10,8 @@ export default function AcademyLink({href,children,navKey,preserveLocation=true,
  const section=pathname.split('/')[5]||'overview';
  const current=navKey?(section===navKey?'page':section==='recognition'&&navKey==='settings'?'location':undefined):props['aria-current'];
  const destination=preserveLocation?academyHref(href,pathname,query.get('location')):href;
- return <NextLink {...props} href={destination} aria-current={current} onNavigate={onNavigate||((event)=>{
+ // Private pages require authenticated server work. Load them when chosen.
+ return <NextLink prefetch={false} {...props} href={destination} aria-current={current} onNavigate={onNavigate||((event)=>{
   const url=new URL(destination,location.href);
   if(url.hash&&url.origin===location.origin&&url.pathname===location.pathname&&url.search===location.search&&!props.replace&&props.scroll!==false){
    // Native fragment navigation also notifies expandable sections and dialogs.

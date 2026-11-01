@@ -1,5 +1,42 @@
 # Preparación del piloto de gymindex
 
+## 01/11/2026. Consumo de Vercel y navegación privada
+
+Limpieza alojada aplicada y verificada. Cambios de aplicación verificados en
+local, pendientes de publicación y de las puertas del mismo commit en este corte.
+
+| Recorrido | Implementación | Prueba local | Sandbox externo | Publicado | Validación humana, bloqueo y evidencia |
+| --- | --- | --- | --- | --- | --- |
+| Conservación de versiones | Siete días en ambos proyectos, con las protecciones de Vercel y todos los alias activos | Inventario anterior, comprobación individual de proyecto, propietario, edad y alias, registro reanudable y comprobación posterior | No requiere pasarela | Retiradas 93 READY de producción y 71 de staging mediante borrado recuperable. Las últimas tres READY y ambos dominios se conservan | Otras 21 versiones antiguas tienen alias activo y se conservan. No hay una cifra nueva de GB facturados verificada |
+| Navegación privada | AcademyLink carga al elegir, conserva el indicador de espera y permite una precarga explícita donde se justifique | Configuración pasa de ocho precargas a cero en Chrome y de cuatro a cero en WebKit móvil. Al pulsar Alumnos hay una solicitud de la pantalla elegida | Sin llamadas a pasarelas | Pendiente del nuevo artefacto | No se afirma una mejora de latencia o capacidad concurrente. Medición comparativa y capturas en el directorio del bloque |
+| Documento PDF | Worker público de PDF.js prerenderizado, 1.264.342 bytes idénticos a la dependencia instalada. Los documentos siguen siendo privados | Manifiesto con compute=static, comparación de bytes, cabeceras públicas sin cookies y lectura, firma y retirada reales sobre Auth/base locales | Sin biometría ni participantes reales | Pendiente del nuevo artefacto | SHA-256 y metadatos en pdf-static.local.json. No se cambia el service worker ni la caché de datos privados |
+| Regresión | Dos cambios de ejecución, sin dependencias, migración ni modificación financiera | 133 unitarias, 128 DB, tipos, lint y build aprobados. PWA: 38 aprobadas y una omitida por teclado táctil en escritorio. Otros 36 recorridos Chrome/WebKit a 320 px aprobados | No se repiten pagos ni reconocimiento externo en este bloque | Pendiente de CI y puertas propias | Siguen pendientes el dispositivo físico y los requisitos de activación anteriores |
+
+Comandos ejecutados: `node scripts/local-v3.mjs verify --payments-disabled`;
+`$env:PWA_BASE_URL='http://127.0.0.1:3001'` y
+`node scripts/local-v3.mjs script --payments-disabled node_modules/@playwright/test/cli.js test --config playwright.pwa.config.ts`;
+la misma entrada con `--config .local/vercel-optimization-20261101/playwright.config.mjs`
+comprueba navegación, sedes/equipos, alumnos, firma y trabajo del profesor.
+Todos utilizan servidor compilado, Auth y base locales con datos ficticios.
+Las simulaciones de ciclo de vida y teclado no son un ensayo físico de iPhone.
+
+Evidencia privada en `.local/vercel-optimization-20261101`: verify.log, pwa.log,
+browser.log, measurements.local.json, cleanup-verification.local.json,
+inventarios anteriores/posteriores, respuestas de retención y capturas.
+El primer intento del nuevo caso PWA utilizó por defecto una compilación anterior
+en el puerto 3100 y falló por precargas. La aceptación final usa expresamente la
+compilación actual en 3001; no se cambia la exigencia de cero precargas privadas.
+Dos interrupciones ECONNRESET detuvieron la limpieza y se reanudaron desde el
+registro, sin repetir las retiradas confirmadas. Las mediciones de tiempos del
+guion comparativo incluyen una espera fija y no se usan como prueba de rapidez.
+
+El consumo observado del panel era 5,11 GB para gymindex y 4,79 GB para staging.
+La documentación oficial relaciona Functions Storage con versiones, tamaño y
+regiones. No equivale a crecimiento por alumno ni permite declarar escalabilidad.
+La reducción histórica en GB, el barrido automático y la carga real con usuarios
+necesitan observación posterior. Procedimiento y fuentes en OPERATIONS_V5.
+Sin cambios en los planes contratados, cobros deportivos o activación facial.
+
 ## 01/11/2026. Acceso a Vercel y preparación de la activación
 
 8f9c3a0 publicado en gymindex.app y staging.gymindex.app. CI 41321145590
