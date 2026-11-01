@@ -1,5 +1,27 @@
 # Estado vigente de gymindex
 
+## 01/11/2026. Revisión operativa para publicación
+
+Sesenta recorridos completos aprobados sobre compilación de producción local,
+con Chrome y WebKit a 320 px. Incluyen alumnos, dos academias, clases, cuotas
+manuales, inventario, fotos, firma remota y retirada. Puerta de 129 unitarias,
+128 DB, tipos, lint y build aprobada. Sin migración nueva.
+
+Corregido un estado Square que pedía volver a asignar una sede ya asignada
+cuando los cobros estaban desactivados. Conserva el bloqueo financiero. El
+arnés ahora usa el servidor compilado, una fecha real para exportar pagos y
+restaura los precios simulados entre casos. Las suscripciones de prueba
+externas llevan origen local, también comprobado en la factura.
+
+Se contrastaron 72 avisos de staging con Stripe y sus operaciones exclusivas
+locales. Clasificados por el mecanismo existente, conservando su auditoría,
+sin cambiar cobros. La consulta posterior no muestra pendientes en ese ámbito.
+26 recorridos de SaaS aprobados sobre servidor compilado, con ampliaciones en
+Stripe Sandbox externo, y cuatro de configuración de cuotas con metadatos
+Square simulados. Se comprueba el origen local en las suscripciones y facturas.
+Square Production y biometría conservan sus controles cerrados. Publicación,
+resultados finales de pagos y límites efectivos en RELEASE_READINESS.
+
 ## 01/11/2026. Preparación facial sin exigir firmas anticipadas
 
 f069614 publicado en gymindex.app y staging.gymindex.app. CI 41272382277 y puertas propias del mismo SHA aprobadas.
@@ -22,8 +44,9 @@ Solo se alteró el ámbito privado de staging. Mislata conserva sus quince ficha
 
 Square sigue cerrado en producción. Retorno Production guardado. Las lecturas
 actuales de ES/IE confirman tres pagos de ensayo anteriores y bajas sin renovación,
-sin repetir cargos. El secreto local y la configuración real siguen pendientes;
-el control del navegador no estuvo disponible al retomar esa copia autorizada.
+sin repetir cargos. El secreto Production existente ya está copiado al archivo
+local ignorado autorizado, con cifrado independiente y contexto exacto. Siguen
+pendientes el webhook Production, vendedor habilitado y apertura autorizada.
 Esto no bloquea publicar el código preparado. Estado por recorrido y límites
 en RELEASE_READINESS.md.
 

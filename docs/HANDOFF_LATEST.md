@@ -1,5 +1,32 @@
 # Entrega y reanudación
 
+## 01/11/2026. Regresión operativa sobre servidor compilado
+
+Leer primero RELEASE_READINESS. La nueva revisión conserva precios, permisos,
+integraciones y migración 102. Corrección de estado Square y arnés reproducible
+para publicación. npm run test:release compila antes de ejecutar sesenta casos
+con Supabase local, Chrome y WebKit. No usar la configuración de pasarelas
+desactivadas para las ampliaciones externas de Stripe. Los comandos separados
+están en RELEASE_ACCEPTANCE. Las pruebas compiladas pasan los sesenta casos;
+los fallos anteriores del servidor de desarrollo se conservan y distinguen.
+Las pasadas finales de pagos tienen 26 casos SaaS y cuatro de configuración
+de cuotas aprobados. Ampliaciones en Stripe Sandbox externo; conexiones Square
+simuladas en esta pasada. No equivalen a pruebas de cobros reales.
+
+Se han clasificado 72 eventos Sandbox exclusivamente locales que habían llegado
+a staging sin etiqueta de instalación. La prueba cruza el evento real de Stripe,
+operación local y ausencia de cuenta/operación correspondiente en staging.
+No repetir la clasificación en bloque ni ocultar eventos desconocidos. La fixture
+de ampliación ahora etiqueta local y verifica esa marca en la factura.
+Evidencia privada en .local/release-completion-20261101. Sin cobros reales.
+
+El secreto existente de Square Production está en .env.square-live.local, junto
+con cifrado independiente y contexto exacto. No repetir su creación o copiar el
+token personal del vendedor. No está en Vercel y no existe webhook Production.
+Las claves de AWS tampoco se instalan en esta revisión. Firmas posteriores
+permitidas con el motor apagado; el piloto privado cerrado no se reutiliza.
+La publicación efectiva y sus comprobaciones se registran en RELEASE_READINESS.
+
 ## 01/11/2026. Preparación de Mislata publicada
 
 Leer primero RELEASE_READINESS y RECOGNITION_PRODUCTION_PREPARATION. Cambios
@@ -21,9 +48,11 @@ se conservan durante el plazo firmado y los originales del propietario no se bor
 No ejecutar inspect.mjs porque sustituye la captura previa del cierre.
 
 Square: retorno https://gymindex.app/api/square/oauth/callback guardado y
-confirmado visualmente. Copia del secreto existente a .env.square-live.local
-autorizada, pero no completada por interrupción y posterior indisponibilidad del
-navegador. No usar el token personal del vendedor, habilitar el webhook ni tocar
+confirmado visualmente. Copia autorizada del secreto existente a
+.env.square-live.local completada mediante transferencia cifrada. Candidato
+local con contexto exacto y cifrado separado, sin instalación en Vercel. El
+webhook Production todavía no existe. No usar el token personal del vendedor,
+habilitar el webhook ni tocar
 cuotas actuales. squareLiveRelease.enabled sigue false.
 
 La fiscalidad y facturación se gestionan por el titular, que confirma EUR.

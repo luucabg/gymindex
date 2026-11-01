@@ -10,10 +10,11 @@ async function subscribed(interval:'month'|'year',discounted=false,partial=false
  expect(platform).toBe('acct_1URcU7LTwBWJk28b');
  maintenance(`update public.saas_accounts set trial_ends_at=now()-interval '1 day' where organization_id='${a.org.id}'`);
  const op=await a.db.rpc('prepare_billing_operation',{p_org:a.org.id,p_kind:'saas_checkout',p_target:a.org.id,p_interval:interval});expect(op.error).toBeNull();
+ const prices=await saasPrices(stripe,interval);
  const customer=await stripe.customers.create({name:'Fictional location expansion test',email:a.email,metadata:{gymindex_organization:a.org.id}});
  const pm=await stripe.paymentMethods.attach('pm_card_visa',{customer:customer.id});
- const prices=await saasPrices(stripe,interval),coupon=discounted?await stripe.coupons.create({percent_off:100,duration:'forever',name:'Fictional expansion test'}):undefined;
- const sub=await stripe.subscriptions.create({customer:customer.id,default_payment_method:pm.id,items:[{price:prices.base,quantity:1}],metadata:{gymindex_operation:op.data!.id},...(coupon?{discounts:[{coupon:coupon.id}]}:{}),...(partial?{billing_cycle_anchor:Math.floor(Date.now()/1000)+14*86400,proration_behavior:'create_prorations' as const}:{})});expect(sub.livemode).toBe(false);expect(sub.status).toBe('active');
+ const coupon=discounted?await stripe.coupons.create({percent_off:100,duration:'forever',name:'Fictional expansion test'}):undefined;
+ const sub=await stripe.subscriptions.create({customer:customer.id,default_payment_method:pm.id,items:[{price:prices.base,quantity:1}],metadata:{gymindex_operation:op.data!.id,gymindex_installation:'local'},...(coupon?{discounts:[{coupon:coupon.id}]}:{}),...(partial?{billing_cycle_anchor:Math.floor(Date.now()/1000)+14*86400,proration_behavior:'create_prorations' as const}:{})});expect(sub.livemode).toBe(false);expect(sub.status).toBe('active');expect(sub.metadata.gymindex_installation).toBe('local');
  expect((await a.admin.rpc('bind_saas_customer',{p_org:a.org.id,p_customer:customer.id})).error).toBeNull();
  const event=await a.admin.rpc('ingest_stripe_event',{p_account:platform,p_platform:platform,p_event:`evt_fixture_${randomUUID()}`,p_type:'customer.subscription.updated',p_object:sub.id});expect(event.error).toBeNull();
  const jobs=await a.admin.rpc('claim_provider_event_by_id',{p_id:event.data!});expect(jobs.error).toBeNull();
@@ -57,7 +58,7 @@ for(const scenario of [{interval:'month' as const,discounted:false,partial:false
    expect((await a.db.from('saas_accounts').select('seat_limit').eq('organization_id',a.org.id).single()).data?.seat_limit).toBe(2);
    const updated=await a.stripe.subscriptions.retrieve(a.sub.id);expect(updated.billing_cycle_anchor).toBe(a.sub.billing_cycle_anchor);expect(updated.items.data.reduce((n,i)=>n+(i.quantity||0),0)).toBe(2);
    expect((await a.stripe.subscriptions.list({customer:a.customer.id})).data.length).toBe(1);
-   await page.reload();const after=await a.stripe.invoices.list({customer:a.customer.id});expect(after.data.length).toBe(invoicesBefore.data.length+1);expect(after.data[0].amount_paid).toBe(quote.quote_amount);
+   await page.reload();const after=await a.stripe.invoices.list({customer:a.customer.id});expect(after.data.length).toBe(invoicesBefore.data.length+1);expect(after.data[0].amount_paid).toBe(quote.quote_amount);expect(after.data[0].parent?.subscription_details?.metadata?.gymindex_installation).toBe('local');
    await page.getByRole('link',{name:'Añadir sede 2',exact:true}).click();await page.getByLabel('Nombre de la sede',{exact:true}).fill('Segunda sede ficticia');await page.getByRole('button',{name:'Guardar sede 2',exact:true}).click();
    await expect(page.locator('.location-list')).toContainText('Segunda sede ficticia');await page.reload();await expect(page.locator('.location-list')).toContainText('Segunda sede ficticia');
    expect((await a.db.from('locations').select('id').eq('organization_id',a.org.id)).data).toHaveLength(2);

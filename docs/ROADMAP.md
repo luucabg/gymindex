@@ -1,5 +1,18 @@
 # Roadmap vigente
 
+## 01/11/2026. Regresión operativa y preparación Square
+
+La aceptación privada compila y utiliza el servidor de producción local, con
+Auth aislado y pasarelas desactivadas. Stripe Sandbox y configuración de cuotas
+se prueban por separado. Se corrigen el estado de sede Square asignada, la fecha
+fija del informe y la contaminación de precios entre pruebas. No cambian reglas
+financieras, permisos ni migraciones. Se conserva la compilación anterior como
+referencia de reversión. Resultado y versión publicados en RELEASE_READINESS.
+
+El candidato OAuth de Square Production ya está guardado fuera de Git, sin
+despliegue de claves ni cobros reales. Siguen separados el webhook y vendedor
+Production y la apertura supervisada de biometría de Mislata tras sus permisos.
+
 ## 01/11/2026. Separar preparación y uso facial
 
 Preparación de Mislata, acceso AWS limitado y cierre físico del ensayo privado

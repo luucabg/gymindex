@@ -1,5 +1,48 @@
 # Aceptación del piloto
 
+## 01/11/2026. Regresión operativa reproducible
+
+Con Supabase local iniciado y su estado en .local/supabase.env:
+
+```powershell
+npm run test:release
+```
+
+El puerto 3001 debe estar libre. La configuración release ejecuta sesenta casos
+en doce módulos, con Chrome y WebKit de 320 px. El lanzador desactiva las
+pasarelas, rechaza proyectos alojados, compila y arranca su propio servidor
+de producción local, sin recargas de desarrollo. Incluye
+alumnos, dos academias, clases, cobros manuales, inventario, fotos, firma remota
+y disponibilidad de cobros. No realiza análisis AWS ni peticiones a pasarelas.
+
+Para los recorridos separados de pagos, detener ese servidor y arrancar:
+
+```powershell
+node scripts/local-v3.mjs start
+```
+
+En otro terminal, con las configuraciones propias .env.stripe.local y
+.env.square.local de Sandbox ya preparadas:
+
+```powershell
+node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.saas.config.ts
+node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.tuition.config.ts
+```
+
+La primera configuración combina retorno y reintentos con Stripe simulado y
+ampliaciones de sedes contra Stripe Sandbox externo. La segunda utiliza
+metadatos ficticios de conexión Square y Auth local, sin peticiones a Square.
+No confundir estos tres niveles de evidencia. Las variables de precios
+simuladas se restauran tras cada caso, y una configuración incorrecta se
+rechaza antes de crear clientes de prueba. Nunca sustituir las claves por
+credenciales reales para conseguir que pasen las pruebas.
+
+El informe de pagos utiliza la fecha efectiva del ensayo en Madrid, también
+después de cambiar de mes. No se altera el rango del informe de producción.
+El estado Square distingue una sede asignada con cobros deshabilitados de
+una sede que realmente falta por asignar. Prueba roja previa conservada;
+resultados y versión de la repetición en RELEASE_READINESS.
+
 ## 01/11/2026. Firmas posteriores y apertura independiente
 
 El código se puede publicar antes de recoger las firmas reales. Criterios de

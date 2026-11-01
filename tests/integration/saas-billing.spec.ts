@@ -3,6 +3,11 @@ import type Stripe from 'stripe';
 import {academy,maintenance,login} from './fixtures';
 import {saasCheckout} from '../../src/lib/payments/saas-checkout';
 
+const savedPrices=new Map(['STRIPE_PRICE_MONTH_BASE','STRIPE_PRICE_MONTH_EXTRA','STRIPE_PRICE_YEAR_BASE','STRIPE_PRICE_YEAR_EXTRA'].map(key=>[key,process.env[key]]));
+test.afterEach(()=>{
+ for(const [key,value] of savedPrices){if(value===undefined)delete process.env[key];else process.env[key]=value;}
+});
+
 test('Synthetic Stripe with real Auth/DB: parallel checkout retries, period replacement, 23h30 and a completed-payment race',async()=>{
  const owner=await academy();
  Object.assign(process.env,{STRIPE_PRICE_MONTH_BASE:'price_month_base',STRIPE_PRICE_MONTH_EXTRA:'price_month_extra',STRIPE_PRICE_YEAR_BASE:'price_year_base',STRIPE_PRICE_YEAR_EXTRA:'price_year_extra'});

@@ -1,5 +1,29 @@
 # Auditoría UX/UI de gymindex
 
+## 01/11/2026. Disponibilidad de cobros y verificación de publicación
+
+Defecto comprobado: una conexión Square con sede ya asignada mostraba Falta
+asignar sede cuando el proveedor estaba desactivado en ese entorno. Ahora muestra
+Cobros no habilitados. Se conservan asignación, permisos y bloqueo de acciones
+financieras; efectivo y transferencia siguen disponibles. ES/EN/PT comprobados
+con datos ficticios, Chrome y WebKit a 320 px. Capturas reales revisadas en
+.local/release-test-results/tuition-availability. Se conserva la prueba roja
+previa y una regresión que verifica que no aparece el botón para activar cuotas.
+
+Impeccable y Unslop aplicados al estado modificado, sin rediseñar la pantalla ni
+añadir componentes. El detector mecánico no registra hallazgos en el archivo.
+La captura completa móvil incluye la barra fija en su posición de ventana;
+no demuestra por sí sola cómo se descubre cada acción al desplazar la pantalla.
+
+La revisión amplia conserva todos los fallos del arnés: rango de informe anclado
+a octubre, configuración de pasarelas desactivada, precios simulados que
+contaminaban otra prueba y un bloqueo de estabilidad al volver a iniciar sesión
+en WebKit. El último caso pasó tres veces aislado, sin forzar clics ni ampliar
+tiempos. Durante la repetición de pagos se observaron recargas continuas del
+servidor de desarrollo y se interrumpió ese intento. La nueva configuración
+release compila y usa el servidor de producción local para la aceptación.
+Resultados finales, publicación y límites en RELEASE_READINESS.
+
 ## 01/11/2026. Preparar y firmar con el motor desactivado
 
 Alcance limitado a los recorridos existentes de documento, firma, recuperación

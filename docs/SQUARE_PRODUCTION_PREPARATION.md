@@ -4,10 +4,11 @@
 
 Square Production conserva el modo cerrado. La aplicación gymindex tiene ya
 guardado https://gymindex.app/api/square/oauth/callback como retorno de OAuth,
-confirmado en la consola. Copiar el secreto de aplicación existente a
-.env.square-live.local está autorizado, pero la copia queda pendiente por la
-indisponibilidad del control del navegador al retomarla. No se reemplaza la clave,
-no se copia el token personal del vendedor ni se instala ningún secreto en Vercel.
+confirmado en la consola. El secreto de aplicación existente ya se ha guardado
+en .env.square-live.local mediante transferencia cifrada, junto con una clave
+de cifrado independiente y el contexto exacto de producción. Archivo ignorado
+y sin instalación en Vercel. No se ha reemplazado la clave de Square ni copiado
+el token personal del vendedor.
 
 Auditoría de staging con veinticuatro lecturas del proveedor y cero mutaciones
 financieras. ES/IE conservan la configuración esperada. Tres suscripciones previas
@@ -17,7 +18,7 @@ una prueba de renovación futura. Diez recorridos Chrome/WebKit con SDK/API
 simulados cubren tarjeta y recuperación; no sustituyen Safari físico ni Square
 Production. Evidencia privada en .local/production-preparation-20261101.
 
-Siguen pendientes un vendedor real habilitado, credenciales y webhook Production,
+Siguen pendientes un vendedor real habilitado, instalación autorizada y webhook Production,
 apertura autorizada y cargo real acotado. La preparación del código se publica
 sin exigir al propietario activar su cuenta de vendedor ni involucrar a Felipe.
 
@@ -60,7 +61,8 @@ node --experimental-strip-types scripts/check-square-readiness.mjs --live --enti
 ```
 
 Lee .env.payment-staging.local o .env.square-live.local según el modo. El segundo
-archivo está ignorado y aún sin configurar. Rechaza otro dominio, base o
+archivo está ignorado y contiene el candidato OAuth local, con el proveedor
+desactivado y sin clave de firma del webhook. Rechaza otro dominio, base o
 aplicación antes de consultar Square. Inspecciona exactamente la entidad indicada,
 la política, identidad OAuth, vigencia y sedes. No renueva tokens, solicita OAuth,
 cobra, crea clientes ni registra webhooks. No usar claves de otra cuenta ni

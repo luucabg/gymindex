@@ -56,11 +56,12 @@ Abrir http://127.0.0.1:3000/es, http://127.0.0.1:3000/en o http://127.0.0.1:3000
 | `node scripts/check-mail-domain.mjs cloudflare` | Comprueba DMARC, SPF, selector DKIM y MX de gymindex. No demuestra entrega de correo. |
 | `npm run test:db` | Migraciones, permisos y transacciones en PostgreSQL/PGlite. |
 | `npm run test:private` | Pruebas privadas en Supabase local, en escritorio y móvil. Requiere Docker, `E2E_PRIVATE_ENABLED=1` y credenciales del entorno local. Rechaza proyectos alojados. |
+| `npm run test:release` | Compila y prueba recorridos críticos con Auth local, Chrome y WebKit móvil de 320 px. Sin peticiones a pasarelas externas. |
 | `npm run test:e2e` | Recorridos de escritorio y móvil con Playwright. |
 
 Las pruebas de navegador usan Google Chrome instalado. La configuración puede adaptarse al Chromium de Playwright en CI. El servidor de pruebas se inicia automáticamente si no existe uno local.
 
-Para los recorridos privados, arrancar Supabase local y guardar `supabase status -o env` en `.local/supabase.env`. Ejecutar `node scripts/local-v3.mjs script node_modules/@playwright/test/cli.js test --config playwright.private.config.ts --payments-disabled`. El lanzador carga exclusivamente ese Supabase, usa el puerto 3001 y desactiva pagos externos. No usar credenciales alojadas para las fixtures.
+Para los recorridos críticos privados, arrancar Supabase local y guardar `supabase status -o env` en `.local/supabase.env`. Ejecutar `npm run test:release` con el puerto 3001 libre. El lanzador carga exclusivamente ese Supabase y desactiva pagos externos. Las pruebas de pasarelas necesitan sus configuraciones Sandbox separadas, descritas en RELEASE_ACCEPTANCE. No usar credenciales alojadas para las fixtures.
 
 La página pública incluye ES/EN/PT, demos de alumnos y clases, revisión fotográfica simulada, calculadora de precios y preguntas frecuentes. Los cambios de las demos se pierden al recargar. El área privada utiliza Supabase y una prueba de siete días autorizada en servidor. No hay reconocimiento facial real habilitado.
 

@@ -6,6 +6,7 @@ import {mkdirSync} from 'node:fs';
 // Real Supabase Auth and RLS. No network mocks. Run only with playwright.private.config.ts.
 // Test users remain in the named development project for inspection. No reset or bulk deletion.
 test('real identity, resumable onboarding, student, class, payments, panels and revoked instructor scope',async({page},testInfo)=>{
+ const reportFrom=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());
  const url=process.env.NEXT_PUBLIC_SUPABASE_URL!,key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
  const admin=createClient(url,process.env.SUPABASE_SECRET_KEY!,{auth:{persistSession:false,autoRefreshToken:false}});
  const tag=randomUUID().slice(0,8),email=`owner+${tag}@example.test`,password=randomBytes(24).toString('base64url');
@@ -40,7 +41,8 @@ test('real identity, resumable onboarding, student, class, payments, panels and 
  await page.getByRole('link',{name:'Pagos recibidos',exact:true}).click();const refund=page.locator('details').filter({has:page.locator('input[value="refund"]')});
  await refund.locator('summary').click();await refund.getByLabel('Importe (EUR)',{exact:true}).fill('10');await refund.getByLabel('Motivo',{exact:true}).fill('Devolución de prueba');await refund.getByRole('button',{name:'Confirmar devolución',exact:true}).click();await expect(refund.getByRole('status')).toHaveText('Guardado');
  await page.getByRole('link',{name:'Cuotas',exact:true}).click();await expect(page).toHaveURL(/view=fees/);await page.reload();await expect(page.getByRole('cell',{name:'Pendiente',exact:true})).toBeVisible();
- const csv=await page.request.get(`/api/reports?org=${new URL(base).pathname.split('/').at(-1)}&kind=payments&from=2026-10-01&to=2026-10-31`);
+ const reportTo=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());
+ const csv=await page.request.get(`/api/reports?org=${new URL(base).pathname.split('/').at(-1)}&kind=payments&from=${reportFrom}&to=${reportTo}`);
  expect(csv.status()).toBe(200);expect(csv.headers()['content-type']).toContain('text/csv');expect(await csv.text()).toContain('5000');
  mkdirSync('.local/qa',{recursive:true});
  await page.screenshot({path:`.local/qa/payments-${testInfo.project.name}.png`,fullPage:true,caret:'initial'});

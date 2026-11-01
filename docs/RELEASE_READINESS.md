@@ -1,5 +1,42 @@
 # Preparación del piloto de gymindex
 
+## 01/11/2026. Regresión operativa sobre compilación de producción
+
+Publicación de esta revisión pendiente de CI y de las puertas del propio commit.
+Sin migración ni cambios de reglas financieras, permisos o precios.
+
+| Alcance | Implementación | Prueba local | Sandbox externo | Publicado | Validación pendiente y evidencia |
+| --- | --- | --- | --- | --- | --- |
+| Alumnos, clases, cobros manuales, inventario, fotos y firma | Funciones existentes conservadas; nuevo comando de aceptación con servidor compilado | 60 casos aprobados en Chrome y WebKit a 320 px, incluidos dos equipos, tutor con dos alumnos, retirada, reintentos, importación y última unidad | Esta pasada no procesa fotos en AWS ni completa pagos deportivos | Pendiente de esta revisión | Safari/PWA físico sigue separado. release-built-browser.log y RELEASE_ACCEPTANCE |
+| Disponibilidad Square | Una sede asignada muestra Cobros no habilitados si el proveedor está cerrado | Prueba roja previa y regresión ES/EN/PT aprobada en ambos navegadores; cuatro recorridos de configuración aprobados con conexión simulada y sin peticiones Square | No se abre Production ni se conecta vendedor | Pendiente de esta revisión | Webhook, vendedor elegible, instalación autorizada y prueba real acotada siguen pendientes |
+| Stripe SaaS | Se conservan contratación EUR, prueba restante y ampliaciones con prorrateo; precios simulados aislados entre pruebas | 26 casos de retorno, exportación y ampliaciones aprobados; las ampliaciones usan Stripe Sandbox externo, los transportes simulados se identifican en las pruebas | Cuenta real devuelve charges_enabled y payouts_enabled; precios, portal y webhook correctos. Auditor sale 1 porque requirements no está disponible | Runtime anterior conserva SaaS habilitado | No se acredita un cargo positivo ni un ingreso bancario real en esta revisión |
+| Separación de ensayos Stripe | Las suscripciones de prueba manuales incluyen origen local, comprobado también en la factura | Sin cambio en la conciliación del producto | 72 avisos contrastados con Stripe y operaciones locales, sin operación ni cuenta correspondientes en staging; clasificados con RPC existente. Cero pendientes posteriores en el conjunto, sin mutaciones financieras | La corrección es del arnés de pruebas | Los eventos y la prueba de procedencia se conservan en stripe-origin-proof.local.json y stripe-origin-result.local.json |
+| Biometría de Mislata | Preparación publicada anterior y motor cerrado conservados; firmas independientes de AWS | Asignación desconocida, retirada y aislamiento usan respuestas simuladas | No hay nuevos análisis ni referencias. Ensayo privado anterior sigue cerrado | Preparación f069614 conservada | Documento de sede revisado, permisos y cupo autorizado antes de abrir el procesamiento |
+
+Puerta completa: 129 unitarias, 128 DB, tipos, lint y build aprobados. Tipos y
+lint repetidos tras ajustar el arnés. Dos clientes vacíos del Sandbox, creados
+antes de validar los precios durante el primer fallo del arnés, retirados tras
+comprobar ausencia de suscripciones y facturas. No se tocaron cuentas reales.
+
+Fallos conservados en .local/release-completion-20261101: la primera selección
+mezcló pruebas que requieren pasarelas con un servidor desactivado, además del
+rango fijo de octubre. Otra repetición reveló precios simulados compartidos.
+La pasada de desarrollo tuvo 59 de 60 correctos y un bloqueo de estabilidad en
+el segundo inicio de sesión de WebKit; tres repeticiones aisladas pasaron sin
+cambios. Se interrumpieron dos suites durante recargas continuas del servidor
+de desarrollo. La pasada final compilada sí tiene los 60 casos aprobados.
+Esto no demuestra la causa interna de WebKit ni sustituye un iPhone físico.
+Las repeticiones finales sobre servidor compilado terminaron con 26 de 26
+casos SaaS y cuatro de cuatro de configuración de cuotas. La revisión posterior
+de eventos Sandbox sigue sin pendientes en el ámbito del ensayo. Evidencias en
+saas-built-final.log, tuition-built-final.log y stripe-origin-inspection-after.local.json.
+
+Square Production: retorno y secreto existente guardados en el candidato local
+ignorado, con cifrado propio. Sin webhook nuevo, vendedor conectado o instalación
+de claves reales. RELEASE_ACCEPTANCE contiene los comandos reproducibles;
+SQUARE_PRODUCTION_PREPARATION y RECOGNITION_PRODUCTION_PREPARATION delimitan
+la activación pendiente. Las firmas posteriores no bloquean publicar el código.
+
 ## 01/11/2026. Preparación facial y cierre del ensayo privado
 
 f069614 publicado en gymindex.app y staging.gymindex.app. CI 41272382277 y puertas propias del mismo SHA aprobadas.
@@ -15,7 +52,7 @@ no bloquean publicar la preparación, pero sí el procesamiento de sus participa
 | Recogida de firmas | Documento base, firma presencial y remota existentes, independientes del motor | Firma, recuperación de red y retirada a 320 px; no crea referencias al firmar | Diez justificantes del lote cerrado conservan huella y fecha | f069614, ambos dominios | Responsable local revisa hechos y permisos antes del uso. consent-usability y biometric-consent |
 | Auditoría operativa | Solo lectura de una sede, cuenta AWS, documentos, permisos, fotos y cupo | Siete pruebas y rechazo de datos caducados, retirados y ajenos | Configuración de proveedor y R2, identidad y exclusión AWS confirmadas; preparación de uso bloqueada como corresponde | f069614, script incluido en el código publicado | No acredita identidad, cobertura de la foto, precisión ni ejecutor de producción |
 | Cierre privado | Permisos retirados, sede deshabilitada y cupo agotado, clase de ensayo cancelada | Regresiones de revocación, límites y aislamiento | Seis referencias borradas, AWS sin vectores, siete objetos borrados, catorce claves R2 ausentes y ocho asistencias retiradas | Estado aplicado solo a staging | Diez justificantes siguen su plazo firmado; originales del propietario no borrados |
-| Square | Se conservan modo real cerrado, OAuth, cifrado, conciliación y bajas | Diez recorridos SDK/API simulados Chrome/WebKit aprobados | Veinticuatro lecturas: ES/IE, tres pagos anteriores y bajas coherentes; cero mutaciones financieras. Retorno Production guardado | Código existente; no apertura comercial | Secreto Production local, webhook y vendedor real aún pendientes. No se ha probado un cargo real |
+| Square | Se conservan modo real cerrado, OAuth, cifrado, conciliación y bajas | Diez recorridos SDK/API simulados Chrome/WebKit aprobados | Veinticuatro lecturas: ES/IE, tres pagos anteriores y bajas coherentes; cero mutaciones financieras. Retorno Production guardado y secreto existente copiado al candidato local ignorado | Código existente; no apertura comercial ni claves reales instaladas | Webhook Production, vendedor real y autorización de apertura pendientes. No se ha probado un cargo real |
 
 Evidencia privada en .local/production-preparation-20261101. La clave nueva de AWS
 está solo en .env.rekognition-live.local y no está instalada en Vercel. La aprobación

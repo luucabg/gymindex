@@ -1,3 +1,5 @@
 import {defineConfig,devices} from '@playwright/test';
+import {squareConfigured} from './src/lib/payments/square-config';
 if(process.env.NEXT_PUBLIC_SUPABASE_URL!=='http://127.0.0.1:54321'||process.env.APP_ENV!=='development'||process.env.APP_URL!=='http://127.0.0.1:3001')throw new Error('Tuition tests require the isolated local runner.');
+if(process.env.TUITION_PAYMENTS_PROVIDER!=='square_sandbox'||!squareConfigured())throw new Error('Tuition settings tests require gymindex Square Sandbox configuration. Use tuition-availability.spec.ts with payments disabled for the closed release.');
 export default defineConfig({testDir:'./tests/integration',testMatch:'tuition-settings.spec.ts',workers:1,timeout:120000,expect:{timeout:15000},reporter:'list',outputDir:'.local/tuition-test-results',use:{baseURL:'http://127.0.0.1:3001',trace:'off',video:'off',screenshot:'off'},projects:[{name:'collection-desktop',use:{...devices['Desktop Chrome'],channel:'chrome'}},{name:'collection-mobile',use:{...devices['iPhone 13'],browserName:'webkit'}}]});
