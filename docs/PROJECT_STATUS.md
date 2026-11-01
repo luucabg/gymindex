@@ -2,7 +2,8 @@
 
 ## 01/11/2026. Preparación facial sin exigir firmas anticipadas
 
-Candidato local pendiente de publicación. Se conserva la migración 102.
+f069614 publicado en gymindex.app y staging.gymindex.app. CI 41272382277 y puertas propias del mismo SHA aprobadas.
+Se conserva la migración 102. Doce controles públicos móviles posteriores aprobados.
 El propietario confirma que los permisos individuales de Mislata se firmarán
 después. Preparar documentos y recoger firmas no requiere habilitar AWS; crear
 referencias o analizar fotos sí mantiene los controles de sede, permiso y cupo.

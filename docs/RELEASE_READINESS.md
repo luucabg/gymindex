@@ -2,16 +2,18 @@
 
 ## 01/11/2026. Preparación facial y cierre del ensayo privado
 
-Candidato local, pendiente de publicar. Esta sección sustituye las instrucciones
+f069614 publicado en gymindex.app y staging.gymindex.app. CI 41272382277 y puertas propias del mismo SHA aprobadas.
+gymindex: dpl_F4qieu4TsAoB5rfjZFgdi5TGor4m. gymindex-staging: dpl_G22n6YnP1mDH6uVN2JGPkuvczVyw.
+Esta sección sustituye las instrucciones
 anteriores para el lote privado. No se debe reabrir con sus firmas retiradas.
 Las firmas de Mislata se recogerán más adelante por indicación del propietario;
 no bloquean publicar la preparación, pero sí el procesamiento de sus participantes.
 
 | Recorrido | Implementación | Local | Externo | Publicado | Validación pendiente y evidencia |
 | --- | --- | --- | --- | --- | --- |
-| Preparación de producción | Instalación exacta, autorización de versión cerrada, rechazo a claves AWS de producción sin apertura autorizada | Candidato, entorno ajeno, credenciales y sedes inválidas probados | STS y colección vacía de Mislata comprobados; acceso a otras colecciones rechazado | Pendiente, sin migración nueva | Documento y activación supervisada separados. config.ts, check-deployment y recognition-readiness.test.ts |
-| Recogida de firmas | Documento base, firma presencial y remota existentes, independientes del motor | Firma, recuperación de red y retirada a 320 px; no crea referencias al firmar | Diez justificantes del lote cerrado conservan huella y fecha | Recorrido existente; regresiones nuevas pendientes de publicación | Responsable local revisa hechos y permisos antes del uso. consent-usability y biometric-consent |
-| Auditoría operativa | Solo lectura de una sede, cuenta AWS, documentos, permisos, fotos y cupo | Siete pruebas y rechazo de datos caducados, retirados y ajenos | Configuración de proveedor y R2, identidad y exclusión AWS confirmadas; preparación de uso bloqueada como corresponde | Script nuevo pendiente | No acredita identidad, cobertura de la foto, precisión ni ejecutor de producción |
+| Preparación de producción | Instalación exacta, autorización de versión cerrada, rechazo a claves AWS de producción sin apertura autorizada | Candidato, entorno ajeno, credenciales y sedes inválidas probados | STS y colección vacía de Mislata comprobados; acceso a otras colecciones rechazado | f069614 en ambos dominios, sin migración nueva | Documento y activación supervisada separados. config.ts, check-deployment y recognition-readiness.test.ts |
+| Recogida de firmas | Documento base, firma presencial y remota existentes, independientes del motor | Firma, recuperación de red y retirada a 320 px; no crea referencias al firmar | Diez justificantes del lote cerrado conservan huella y fecha | f069614, ambos dominios | Responsable local revisa hechos y permisos antes del uso. consent-usability y biometric-consent |
+| Auditoría operativa | Solo lectura de una sede, cuenta AWS, documentos, permisos, fotos y cupo | Siete pruebas y rechazo de datos caducados, retirados y ajenos | Configuración de proveedor y R2, identidad y exclusión AWS confirmadas; preparación de uso bloqueada como corresponde | f069614, script incluido en el código publicado | No acredita identidad, cobertura de la foto, precisión ni ejecutor de producción |
 | Cierre privado | Permisos retirados, sede deshabilitada y cupo agotado, clase de ensayo cancelada | Regresiones de revocación, límites y aislamiento | Seis referencias borradas, AWS sin vectores, siete objetos borrados, catorce claves R2 ausentes y ocho asistencias retiradas | Estado aplicado solo a staging | Diez justificantes siguen su plazo firmado; originales del propietario no borrados |
 | Square | Se conservan modo real cerrado, OAuth, cifrado, conciliación y bajas | Diez recorridos SDK/API simulados Chrome/WebKit aprobados | Veinticuatro lecturas: ES/IE, tres pagos anteriores y bajas coherentes; cero mutaciones financieras. Retorno Production guardado | Código existente; no apertura comercial | Secreto Production local, webhook y vendedor real aún pendientes. No se ha probado un cargo real |
 
@@ -31,6 +33,14 @@ fotos y firma y las diez de Square de la preparación previa conservan sus logs.
 El filtro inicial de una repetición no encontró pruebas; se corrigió el selector
 y se ejecutaron los casos, sin retirar aserciones. No acredita Safari físico ni
 una integración Production habilitada.
+
+Doce controles públicos posteriores aprobados en Chrome/WebKit a 320 px: ES/EN/PT,
+PWA, entrada personal y rutas anónimas denegadas. El webhook Square sin firma
+permanece rechazado. El ejecutor de reconocimiento de producción devuelve
+recognition_disabled con autenticación válida, sin lanzar análisis. La copia
+firmada se verificó con datos ficticios en local; la comprobación alojada adicional
+no se ejecutó porque el arnés no encontró un justificante retenido dentro de su
+selección de fichas ficticias. No se usaron justificantes reales para sustituirlo.
 
 ## 01/11/2026. Ampliación internacional
 

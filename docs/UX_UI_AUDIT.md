@@ -15,7 +15,9 @@ La revisión detecta un aviso reproducible: la copia web declaraba una altura fi
 de 180 px para firmas PNG de otras dimensiones. Se usan las dimensiones del PNG
 validado para conservar su proporción y reservar el espacio correcto, sin cambiar
 sus píxeles ni el justificante. Se añade regresión de dimensiones y avisos del
-navegador. La verificación final y publicación se anotan en RELEASE_READINESS.
+navegador. Seis verificaciones finales PT/BR/GE aprobadas en Chrome/WebKit. Runtime f069614
+publicado en ambos dominios con CI y puertas propias aprobadas. Doce controles
+públicos móviles posteriores aprobados. Evidencia en RELEASE_READINESS.
 
 Capturas antes y después en .local/consent-six y
 .local/consent-usability-20261029. No se presenta esta emulación WebKit como una

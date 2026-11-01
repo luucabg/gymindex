@@ -2,6 +2,9 @@
 
 ## Alcance del 1 de noviembre de 2026
 
+f069614 publicado en gymindex.app y staging.gymindex.app. CI 41272382277 y puertas propias del mismo SHA aprobadas.
+La publicación del código no habilita el procesamiento de caras.
+
 El propietario elige Barão Jiu-Jitsu Mislata como primera sede. La identificación
 exacta se conserva fuera de Git. No se incluyen otras sedes, no se transfieren
 firmas del ensayo privado y no se amplía automáticamente el cupo de análisis.

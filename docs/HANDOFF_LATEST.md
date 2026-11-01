@@ -1,9 +1,9 @@
 # Entrega y reanudación
 
-## 01/11/2026. Preparación de Mislata y publicación pendiente
+## 01/11/2026. Preparación de Mislata publicada
 
 Leer primero RELEASE_READINESS y RECOGNITION_PRODUCTION_PREPARATION. Cambios
-locales de configuración, auditoría de solo lectura, etiquetas AWS y regresiones.
+publicados de configuración, auditoría de solo lectura, etiquetas AWS y regresiones.
 Sin migración nueva. El propietario indica que los alumnos firmarán después:
 no pedir firmas para terminar el código ni inventar permisos para abrir el motor.
 
@@ -39,8 +39,8 @@ pruebas conservados; los casos finales sí se ejecutaron. Un primer cierre del
 ensayo chocó con la FK de attendance_access_checks y se revirtió por completo;
 se corrigió el orden y se verificó el cierre final. No repetir la limpieza.
 
-Queda publicar el commit de código, comprobar CI y puertas propias del mismo SHA
-y verificar los alias y las rutas públicas. .local/production-preparation-20261101
+f069614 publicado en gymindex.app y staging.gymindex.app. CI 41272382277 y puertas propias del mismo SHA aprobadas.
+gymindex: dpl_F4qieu4TsAoB5rfjZFgdi5TGor4m. gymindex-staging: dpl_G22n6YnP1mDH6uVN2JGPkuvczVyw. Doce controles públicos móviles posteriores aprobados. .local/production-preparation-20261101
 contiene release.mjs y smoke-release.mjs, ambos sujetos a la versión guardada.
 No confundir la configuración candidata preparada con una autorización de uso.
 
