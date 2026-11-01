@@ -2,8 +2,9 @@
 
 ## 01/11/2026. Vercel y preparación de activación
 
-Bloque verificado localmente. Leer la primera sección de RELEASE_READINESS para
-su publicación final. El 403 se debía a la sesión de .local/vercel-auth/auth.json
+8f9c3a0 publicado en ambos dominios. CI 41321145590 y puertas propias aprobadas.
+Doce recorridos públicos posteriores aprobados. Leer RELEASE_READINESS para los
+límites de WebKit y de activación. El 403 se debía a .local/vercel-auth/auth.json
 caducada, no a una conexión de GitHub distinta. La CLI oficial 64.4.0 renovó la
 sesión y las mismas peticiones REST volvieron a funcionar. No copiar tokens al
 chat, pasarlos por argumentos ni crear otra clave por esta incidencia.
@@ -34,6 +35,17 @@ dos recorridos sobre compilación aprobados, con Auth/base locales y respuestas
 Square y faciales simuladas. Configuración acotada en playwright.config.mjs del
 directorio del bloque. No sustituye la evidencia externa de solo lectura ni el
 ensayo físico. Capturas de firma, revisión y tarjeta inspeccionadas.
+
+El guion original de staging y su repetición instrumentada detectaron un aviso
+de WebKit al sustituir un documento con precargas RSC pendientes. La observación
+local controlada del script existente reproduce esa familia con cero errores de
+window. No se declara corregido el motor ni se filtran sus mensajes para obtener
+verde. public-functional.mjs comprueba seis recorridos publicados independientes
+y cambios de idioma mediante enlaces, con pageerror estricto vacío y sin cambiar
+la aplicación. Publicación: producción dpl_7VvmK7kYFyFVYpd67TjRhXd912r6 y staging
+dpl_5E3NMB2cKcaS5cugGtiFXnj2FZBH. Los logs fallidos se conservan. El corte del
+seguidor de CI fue de red; el resultado final consultado es success para 8f9c3a0.
+Ninguna prueba de esta entrega acredita un iPhone físico o pagos deportivos reales.
 
 ## 01/11/2026. Simplificación de operación móvil y PWA
 

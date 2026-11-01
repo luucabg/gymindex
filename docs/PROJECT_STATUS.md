@@ -8,7 +8,11 @@ dos proyectos y sus alias actuales. Se añade renovación controlada al helper
 operativo y se separan preparación técnica, autorización y requisitos humanos
 en los informes Square y facial. Puerta aprobada con 133 unitarias, 128 DB,
 tipos, lint y build. Treinta y dos recorridos Chrome/WebKit sobre servidor
-compilado aprobados; publicación pendiente de comprobar en RELEASE_READINESS.
+compilado aprobados. 8f9c3a0 publicado en ambos dominios, CI 41321145590 y puertas
+propias aprobadas. Doce recorridos públicos posteriores aprobados. El guion de
+sustitución completa de documentos de staging tuvo un aviso nativo WebKit;
+la navegación con enlaces reales pasa, sin declararlo una corrección del motor.
+Evidencia y límites en RELEASE_READINESS.
 
 Mislata no tiene entidad cobradora asignada ni documento facial publicado en la
 consulta acotada. El propietario no dispone aún de sus datos de responsable,

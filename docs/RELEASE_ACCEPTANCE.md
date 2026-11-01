@@ -21,6 +21,15 @@ la CLI oficial y las peticiones REST posteriores a los dos proyectos. Las
 lecturas externas de AWS, Supabase y Square se describen separadamente de los
 casos simulados en .local/activation-preparation-20261101.
 
+Publicación 8f9c3a0: CI 41321145590 y puertas propias aprobadas, ambos dominios
+READY y alias comprobados. Seis recorridos públicos de producción y seis de
+staging aprobados. En staging se usa public-functional.mjs del directorio del
+bloque, con contextos independientes y cambio de idioma por enlaces reales.
+El guion de sustitución completa de documentos y su diagnóstico instrumentado
+fallaron por aviso de WebKit durante una precarga interrumpida; se conservan
+ambos fallos. No se declara corregido ese aviso ni aprobada esa prueba de estrés.
+La inferencia y el diagnóstico controlado están en RELEASE_READINESS.
+
 ## Comandos vigentes para la simplificación de móvil del 01/11/2026
 
 6a0b43d publicado en ambos dominios, CI 41285846511 aprobada. Treinta casos

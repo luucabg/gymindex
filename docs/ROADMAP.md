@@ -4,8 +4,10 @@
 
 Renovación de la sesión existente de Vercel y comprobación de ambos proyectos.
 Herramientas separan preparación técnica de autorización y datos de la academia.
-Puerta completa y 32 recorridos Chrome/WebKit aprobados. Publicación pendiente
-de comprobar, registrada en RELEASE_READINESS.
+Puerta completa y 32 recorridos Chrome/WebKit aprobados. 8f9c3a0 publicado en
+ambos dominios, CI y puertas propias aprobadas. Doce recorridos públicos
+posteriores aprobados. El aviso de WebKit al sustituir documentos con precargas
+interrumpidas se conserva como límite, según RELEASE_READINESS.
 Los datos del responsable y entidad cobradora de Mislata siguen pendientes.
 No se abre Square Production ni el reconocimiento de personas reales.
 

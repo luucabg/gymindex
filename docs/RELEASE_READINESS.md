@@ -2,7 +2,10 @@
 
 ## 01/11/2026. Acceso a Vercel y preparación de la activación
 
-Bloque verificado localmente, pendiente de confirmar su publicación.
+8f9c3a0 publicado en gymindex.app y staging.gymindex.app. CI 41321145590
+aprobada y puertas propias del mismo commit aprobadas en ambos proyectos.
+Producción dpl_7VvmK7kYFyFVYpd67TjRhXd912r6 y staging
+dpl_5E3NMB2cKcaS5cugGtiFXnj2FZBH, ambos READY y alias comprobados.
 No habilita cobros deportivos ni procesamiento facial de producción.
 
 | Alcance | Implementación y comprobación | Entorno y límite pendiente |
@@ -35,6 +38,28 @@ La inicialización adicional con una ruta CLI local incorrecta falló sin modifi
 la base; el servicio local ya respondía 200 y los 32 recorridos usaron ese entorno.
 Logs readiness-green.log, gate.log y browser.log, y comprobación acotada
 inspection.local.json. No hay migraciones, mutaciones financieras ni análisis.
+
+Aceptación publicada: seis recorridos de producción y seis de staging aprobados,
+Chrome y WebKit a 320 px, ES/EN/PT, entrada de alumno, PWA e instalación con regreso.
+En staging se añaden cambios de idioma por los enlaces reales y se comprueba que
+no se sustituye el documento. Rutas anónimas y origen ajeno denegados, webhooks sin
+firma rechazados; Square en producción conserva 503. El ejecutor facial autenticado
+sigue cerrado y la política de Square de la base mantiene live_authorized=false.
+
+Limitación preservada: dos pasadas del guion de staging con sustituciones completas
+de documento emiten un aviso nativo de WebKit sobre una precarga RSC interrumpida.
+El diagnóstico local existente reproduce la misma familia de aviso sin errores de
+window y con la petición rechazada antes de salir. La observación publicada sucede
+al iniciar la siguiente navegación, con precargas del documento anterior canceladas.
+La atribución al mismo mecanismo nativo es una inferencia; no se declara corregido
+WebKit ni aprobado ese guion de sustituciones. La aceptación funcional usa contextos
+independientes y enlaces reales de idioma y conserva la exigencia de cero pageerror,
+sin filtros de mensajes. Seis recorridos de staging así comprobados pasan completos.
+El fallo y diagnóstico quedan en published-stage-first-failed.log,
+stage-network-diagnostic.local.json y native-diagnostic-current.local.json.
+Resultados finales en release.local.json, published-main-smoke.local.json y
+published-stage-functional.local.json. ci-watch.log conserva un corte transitorio
+del seguimiento; la consulta posterior confirma success del mismo SHA.
 
 ## 01/11/2026. Simplificación de móvil y PWA
 
