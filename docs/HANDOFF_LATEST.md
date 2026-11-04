@@ -2,11 +2,11 @@
 
 ## 04/11/2026. Período pagado fuera de gymindex
 
-Leer primero RELEASE_READINESS. Migración 103 aplicada en ambas bases; interfaz pendiente de publicar. El profesor registra procedencia y fechas antes de asignar cuota y confirma que el otro sistema no renovará. Conserva acceso sin nuevo ingreso. Matrícula pagada fuera o alta anterior elegidas expresamente.
+Leer primero RELEASE_READINESS. dee33f1 y migración 103 publicados en ambos dominios, con CI 41880281607 y puertas del mismo commit aprobadas. Alias verificados. El profesor registra procedencia y fechas antes de asignar cuota y confirma que el otro sistema no renovará. Conserva acceso sin nuevo ingreso. Matrícula pagada fuera o alta anterior elegidas expresamente.
 
 Archivos: student-opening-form.tsx, student-billing.tsx, contract-payment-fields.tsx, payer-page.tsx, billing/actions.ts, wrappers de checkout, migración 103 y tipos. Sin dependencias nuevas. Stripe deportivo heredado y Square único esperan starts_on para cobrar. Stripe SaaS intacto. El nuevo RPC exige acceso financiero y usa el bloqueo por alumno de importación/contratación.
 
-Evidencia ignorada: .local/paid-period-20261104. verify-final.log: 134 unitarias y 131 DB; se detuvo por starts_on nullable, corregido y seguido de tipos/lint/build aprobados. Logs de navegador conservan selectores y espera corregidos. browser-paid-verified.log: cuatro recorridos nuevos aprobados. CSV WebKit repetido sin cambios tras un clic inestable. Capturas antes/después, escritorio y WebKit de 320 px, ES/EN/PT. Detector Impeccable sin hallazgos. Falta actualizar ensayo final y publicación.
+Evidencia ignorada: .local/paid-period-20261104. verify-final.log: 134 unitarias y 131 DB; se detuvo por starts_on nullable, corregido y seguido de tipos/lint/build aprobados. Logs de navegador conservan selectores y espera corregidos. browser-paid-verified.log: cuatro recorridos nuevos aprobados. CSV WebKit repetido sin cambios tras un clic inestable. Capturas antes/después, escritorio y WebKit de 320 px, ES/EN/PT. Detector Impeccable sin hallazgos. release.local.json acredita publicación. published-paid.local.json: cuatro recorridos publicados con datos ficticios y sin errores; el primer ensayo navegó antes de terminar la redirección del login y se corrigió la espera del script.
 
 Comandos reproducibles:
 
@@ -18,6 +18,8 @@ Comandos reproducibles:
 Square externo: square-future-verified.log. Dos alumnos ficticios, 75 EUR, matrícula pagada fuera, inicio 01/12/2026 Madrid/Dublín. Una suscripción por contrato, sin invoices ni dues. Cancelación aceptada para 01/12/2026 y baja local; estado externo todavía PENDING. No repetir contratación: square-future.local.json conserva IDs y enlaces privados; no imprimirlo. El script verifica los ensayos cerrados. Fallos iniciales del ensayo conservados en logs.
 
 Ensayo final: browser-final.log, 14/14 aprobados contra servidor compilado, con capturas revisadas. build-payer-final.log y lint-payer-final.log aprobados tras unir los avisos del pagador. Las dos bajas ficticias muestran renews=false y cancellation_sync_pending=false; Square mantiene PENDING con fecha de cancelación futura.
+
+Después de publicar: stage-smoke.log y main-functional.log, seis recorridos públicos por dominio aprobados; published-paid-retest.log, cuatro recorridos de ficha/pagador aprobados en staging. Se revisaron sus capturas. main-smoke.log conserva el aviso nativo WebKit de sustitución de documentos, ya documentado en el bloque anterior; la prueba con enlaces reales pasó sin ese error. No presentar el aviso como resuelto. production-recognition-guard.local.json acredita 503 aun con ejecutor autenticado. Square deportivo continúa deshabilitado en producción. No hubo cargos reales ni activación biométrica.
 
 Copias de funciones y comprobación de integridad en stage-schema-before.local.json, main-schema-before.local.json y sendos migration-verified.local.json. No se exportaron alumnos de producción ni cambiaron contratos actuales. Mantener los controles de activación anteriores.
 

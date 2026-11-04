@@ -2,7 +2,7 @@
 
 ## 04/11/2026. Incorporación sin repetir el período pagado
 
-Registro individual de cobertura previa junto al CSV existente. Base, Auth, móvil y Square Sandbox ES/IE comprobados. Migración 103 aplicada sin reescribir registros actuales. Interfaz pendiente de publicación; estado exacto en RELEASE_READINESS. El traslado real requiere comprobar fechas y detener renovaciones anteriores. No activa Square deportivo real.
+Registro individual de cobertura previa junto al CSV existente. Base, Auth, móvil y Square Sandbox ES/IE comprobados. dee33f1 y migración 103 publicados en ambos dominios, con CI y puertas propias aprobadas, sin reescribir registros actuales. Cuatro recorridos de ficha/pagador comprobados en staging publicado. Estado exacto en RELEASE_READINESS. El traslado real requiere comprobar fechas y detener renovaciones anteriores. No activa Square deportivo real.
 
 ## 01/11/2026. Reducir almacenamiento de versiones y precargas
 

@@ -8,6 +8,8 @@ Cobertura: apertura, validación, día siguiente visible, guardado real, pérdid
 
 Errores comprobados: faltaba registro individual del período previo y su explicación al pagador; los caminos de cobro inmediato no esperaban un inicio futuro. Hipótesis de usabilidad: fechas junto al importe reducen dudas; no es una medición con profesores. Preferencia reversible: desplegable para tres campos. No se declara revisada toda la aplicación ni probado un iPhone físico. Publicación y resultados en RELEASE_READINESS.
 
+dee33f1 publicado en ambos dominios. Sesión final local de catorce recorridos aprobada y cuatro recorridos de ficha/pagador aprobados en staging publicado. Capturas de Madrid y Dublín revisadas en WebKit a 320 px, sin desbordamiento horizontal ni botón de nueva contratación tras cancelar. Doce recorridos públicos móviles posteriores aprobados. El aviso nativo WebKit con reemplazo de documentos se conserva como limitación en RELEASE_READINESS.
+
 ## 01/11/2026. Coste de navegación privada
 
 0765be8 publicado en ambos dominios, con CI y puertas propias aprobadas y doce
