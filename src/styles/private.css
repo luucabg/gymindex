@@ -271,6 +271,7 @@
 .membership-summary dl{display:grid;gap:8px;margin:0}
 .membership-summary dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 .membership-summary dt{color:var(--ink);min-width:0}
+.membership-summary dt small{display:block;color:var(--muted);font-size:13px;font-weight:400}
 .membership-summary dd{margin:0;flex-shrink:0;font-variant-numeric:tabular-nums}
 .membership-summary dl>div:last-child{padding-top:8px;border-top:1px solid var(--line)}
 .membership-summary p{margin:12px 0 0}

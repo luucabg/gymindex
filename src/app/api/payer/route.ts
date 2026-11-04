@@ -78,7 +78,7 @@ export async function POST(request:NextRequest){
   if(action==='card')return reply({url:await payerCardPortal(db,hash,challenge,`${appOrigin()}/${locale}/pay`)});
   throw new Error('invalid_request');
  }catch(error){
-  const allowed=['invalid_payer_link','invalid_code','code_unavailable','verification_required','confirmation_pending','checkout_expired','contract_start_expired','card_declined','card_change_complete'];
+  const allowed=['invalid_payer_link','invalid_code','code_unavailable','verification_required','confirmation_pending','checkout_expired','contract_not_started','contract_start_expired','card_declined','card_change_complete'];
   const message=error instanceof Error?error.message:'';
   const code=message==='payer_verification_required'?'verification_required':allowed.includes(message)?message:'operation_unavailable';
   return NextResponse.json({error:code},{status:400,headers});

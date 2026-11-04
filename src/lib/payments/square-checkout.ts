@@ -8,7 +8,7 @@ import {squareSandboxMailRecipients} from './staging-policy.mjs';
 
 export async function prepareSquareCheckout(db:SupabaseClient<Database>,hash:string,terms:string,recurring:boolean){
  const config=squareConfig();const result=await db.rpc('prepare_square_checkout',{p_hash:hash,p_terms:terms,p_recurring:recurring,p_allowed_payers:squareSandboxMailRecipients(process.env)});
- if(result.error)throw new Error(result.error.message==='contract_start_expired'?'contract_start_expired':'confirmation_pending');
+ if(result.error)throw new Error(['contract_start_expired','contract_not_started'].includes(result.error.message)?result.error.message:'confirmation_pending');
  const context=result.data as {operation:string;entity:string;location:string;merchant:string;intent:'STORE'|'CHARGE';amount:number};
  return{...context,environment:config.environment,applicationId:config.applicationId};
 }

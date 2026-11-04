@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 04/11/2026. Incorporación sin repetir el período pagado
+
+Registro individual de cobertura previa junto al CSV existente. Base, Auth, móvil y Square Sandbox ES/IE comprobados. Migración 103 aplicada sin reescribir registros actuales. Interfaz pendiente de publicación; estado exacto en RELEASE_READINESS. El traslado real requiere comprobar fechas y detener renovaciones anteriores. No activa Square deportivo real.
+
 ## 01/11/2026. Reducir almacenamiento de versiones y precargas
 
 Limpieza recuperable de 164 versiones y retención de siete días aplicadas y

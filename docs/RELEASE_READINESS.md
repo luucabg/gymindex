@@ -1,5 +1,22 @@
 # Preparación del piloto de gymindex
 
+## 04/11/2026. Incorporar alumnos que ya pagaron fuera
+
+Migración 202611040103 aplicada en producción y staging, con copia previa de funciones y comprobación transaccional de que veinte tablas mantienen sus registros. Interfaz pendiente de publicar; actualizar tras verificar CI, puertas del mismo commit y alias.
+
+| Recorrido | Implementación | Prueba local | Sandbox externo | Publicado | Validación humana, bloqueo y evidencia |
+| --- | --- | --- | --- | --- | --- |
+| Período ya pagado individual | Ficha, Cuota y acceso, Ya ha pagado fuera de gymindex. Procedencia, primer día y último incluido. Confirma el cese de renovación antes de guardar | Permisos financieros, aislamiento, solo lectura, reintento, conflicto y auditoría. Conserva cobertura sin crear deuda, ingreso ni contrato | Dos alumnos ficticios de staging | Migración 103 en ambos entornos. Interfaz pendiente | El profesor comprueba fechas y detiene la renovación anterior. Gymindex no cancela otra plataforma |
+| Nueva cuota | Inicio posterior al período anterior, mínimo en formulario y rechazo en base. Matrícula seleccionable. Fecha e importe visibles | Mensualidad 75 EUR, matrícula de 30 EUR pagada fuera: primer importe 75 EUR. El ciclo anterior al inicio no genera cuotas | Square ES/IE: tarjeta ficticia, suscripción PENDING el 01/12/2026 en Madrid/Dublín, sin facturas ni cuotas. Una suscripción por contrato. Reintento previo conserva operación; prepare posterior se rechaza | Square deportivo real sigue deshabilitado | Cancelación del ensayo aceptada para el 01/12/2026. Siguen PENDING; no se afirma CANCELED ni un cobro futuro verificado |
+| Pagador | Explica cobertura anterior y próximo pago. Square mensual puede guardar tarjeta; los caminos que cobran inmediatamente esperan al inicio, también en servidor | Oferta, intentos de prepago, fin de mes, dos contratos con el mismo correo sin mezclar identidades | Respuesta real de Square, sin cargos positivos | Protección en base aplicada. Interfaz pendiente | Cada pagador autoriza la nueva tarjeta. No se importan tarjetas o suscripciones previas. El enlace de pago único puede necesitar renovarse al llegar su fecha |
+| Regresión y móvil | Conserva CSV, bajas, historial, idiomas y componentes | 134 unitarias, 131 DB, tipos, lint y build aprobados. Sesión final: 14 recorridos Chrome/WebKit a 320 px aprobados, con conexión, ES/EN/PT, CSV, cobertura y permisos | Sin alumnos reales ni biometría | Pendiente de publicación del código | Evidencia en .local/paid-period-20261104. La emulación no prueba un iPhone físico |
+
+Fallos conservados: prueba antigua de baja con octubre fijo, corregida para un período vigente sin cambiar sus exigencias. Primera sesión dev con recargas, sustituida por servidor compilado. En el ensayo nuevo se corrigieron selectores anidados, espera de guardado y token. Un clic CSV WebKit no quedó estable y pasó al repetirlo sin rebajar controles. El script externo corrigió ruta, expectativa de prepare ya completado y consulta student_id en payments; no eran fallos de la aplicación.
+
+Límites: no reconstruye facturas o ingresos anteriores, no migra contratos reales ni calcula otro prorrateo. Cobertura inicial de la disciplina principal y sede, según el modelo existente. CSV conserva el camino por lotes; se añade el individual. Contratos, deudas o excepciones anteriores exigen revisión y no se sobrescriben.
+
+Referencia comprobada con Context7: [Square, inicio futuro de suscripciones](https://developer.squareup.com/docs/subscriptions-api/manage-subscriptions). PENDING y ausencia de facturas comprobados además en Sandbox.
+
 ## 01/11/2026. Consumo de Vercel y navegación privada
 
 0765be8 publicado en gymindex.app y staging.gymindex.app. CI 41327947739 y

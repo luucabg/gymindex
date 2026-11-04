@@ -1,5 +1,11 @@
 # Estado vigente de gymindex
 
+## 04/11/2026. Cuotas pagadas antes de incorporar una academia
+
+Estado vigente y evidencia en el primer bloque de RELEASE_READINESS. Registro individual de período anterior junto al CSV existente. Conserva acceso sin nuevo ingreso y sitúa la cuota nueva después del período cubierto. La matrícula sigue siendo una decisión expresa. Square mensual admite guardar tarjeta con fecha futura; los caminos de cobro inmediato esperan al inicio.
+
+Migración 103 en ambas bases, sin cambiar registros existentes de veinte tablas comprobadas. 134 unitarias y 131 DB aprobadas; tipos, lint, build, Auth local y móvil comprobados. Square Sandbox ES/IE: PENDING sin facturas, fecha y zona correctas, cancelación del ensayo registrada. Interfaz pendiente de publicación. No activa Square real ni biometría, no mueve cuotas actuales ni cambia Stripe SaaS.
+
 ## 01/11/2026. Optimización del consumo de Vercel
 
 Retiradas 164 versiones antiguas mediante borrado recuperable, manteniendo las

@@ -1,5 +1,18 @@
 # Aceptación del piloto
 
+## 04/11/2026. Incorporación con cuota anterior
+
+Con datos ficticios y roles de Supabase local:
+
+1. Crear alumno y tarifa de 75 EUR mensuales con matrícula de 30 EUR.
+2. Abrir Ya ha pagado fuera de gymindex, indicar procedencia y período hasta fin de mes. Sin confirmar el cese no debe guardar.
+3. Confirmar y probar sin conexión. Recuperarla y guardar: conserva campos y muestra cobertura, sin nuevo ingreso.
+4. Asignar cuota: inicio al día siguiente. Elegir matrícula pagada fuera; primer importe 75 EUR.
+5. Abrir el enlace en otra sesión: fecha, importe, cobertura previa y ausencia de petición de pago inmediato.
+6. Repetir registro concurrentemente y desde otro equipo: una sola situación inicial y rechazo al ajeno. No restaurar cobertura revocada mediante reintento.
+
+Automatización versionada: tests/db/previous-paid-period.test.ts y tests/integration/previous-paid-period.spec.ts, incluido en release. Regresiones de CSV, bajas y permisos. Ensayo externo Square Sandbox ES/IE, sin cobros reales. Evidencia y estado en RELEASE_READINESS.
+
 ## 01/11/2026. Preparación de activación y sesión Vercel
 
 Pruebas dirigidas de herramientas:

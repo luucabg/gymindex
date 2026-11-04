@@ -1,0 +1,75 @@
+import {test,expect} from '@playwright/test';
+import {randomUUID,randomBytes,createHash} from 'node:crypto';
+import {mkdirSync} from 'node:fs';
+import {academy,login} from './fixtures';
+
+test('already-paid student: mobile dates, offline retry, no duplicate income, next membership and payer information',async({page,context,browser},info)=>{
+ const actor=await academy(),student=randomUUID(),plan=randomUUID();
+ expect((await actor.db.rpc('save_student',{p_org:actor.org.id,p_location:actor.location,p_id:student,p_name:'Alumno con cuota anterior',p_discipline:'BJJ',p_grade:'white',p_active:true})).error).toBeNull();
+ expect((await actor.db.rpc('save_billing_entity',{p_org:actor.org.id,p_location:actor.location,p_id:randomUUID(),p_name:'Entidad ficticia',p_country:'ES'})).error).toBeNull();
+ expect((await actor.db.rpc('create_membership_plan',{p_org:actor.org.id,p_location:actor.location,p_id:plan,p_name:'BJJ mensual ficticio',p_amount:7500,p_interval:'month',p_enrolment_fee:3000})).error).toBeNull();
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date()),first=today.slice(0,8)+'01';
+ const boundary=new Date(today+'T12:00:00Z');boundary.setUTCMonth(boundary.getUTCMonth()+1,1);const next=boundary.toISOString().slice(0,10);boundary.setUTCDate(0);const last=boundary.toISOString().slice(0,10);
+ await login(page,actor,`${actor.base}/students/${student}#billing`);
+ const billing=page.locator('#billing'),opening=page.locator('.previous-paid-period');
+ await opening.getByText('Ya ha pagado fuera de gymindex',{exact:true}).click();
+ await opening.getByLabel('Dónde pagó',{exact:true}).fill('Plataforma ficticia');
+ await opening.getByLabel('Primer día pagado',{exact:true}).fill(first);
+ await opening.getByLabel('Pagado hasta, incluido',{exact:true}).fill(last);
+ await expect(opening.getByRole('status')).toContainText('No se volverán a cobrar estos días');
+ await opening.getByRole('button',{name:'Guardar período pagado',exact:true}).click();
+ expect((await actor.db.from('student_opening_positions').select('student_id').eq('student_id',student)).data).toHaveLength(0);
+ await opening.getByRole('checkbox').check();
+ await opening.getByLabel('Dónde pagó',{exact:true}).focus();
+ mkdirSync('.local/paid-period-20261104/screenshots',{recursive:true});
+ await opening.scrollIntoViewIfNeeded();await page.screenshot({path:`.local/paid-period-20261104/screenshots/${info.project.name}-dates.png`,fullPage:false});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await context.setOffline(true);await opening.getByRole('button',{name:'Guardar período pagado',exact:true}).click();
+ await expect(opening.getByRole('alert')).toContainText('Sin conexión');await expect(opening.getByLabel('Pagado hasta, incluido',{exact:true})).toHaveValue(last);
+ await context.setOffline(false);await opening.getByRole('button',{name:'Guardar período pagado',exact:true}).click();
+ await expect(opening).toHaveCount(0);await expect(billing).toContainText('Acceso autorizado');
+ await expect(billing.getByLabel('Inicio de la cuota',{exact:true})).toHaveValue(next);
+ await expect(billing.getByLabel('Inicio de la cuota',{exact:true})).toHaveAttribute('min',next);
+ await billing.getByRole('combobox',{name:'Plan',exact:true}).selectOption(plan);
+ await billing.getByRole('combobox',{name:'Matrícula de este alumno',exact:true}).selectOption('paid_elsewhere');
+ await expect(billing.locator('.membership-summary strong')).toHaveText('75,00 €');
+ await billing.getByLabel('Correo del pagador',{exact:true}).fill('same-parent@example.test');
+ await billing.getByLabel('Condiciones acordadas',{exact:true}).fill('75 euros al mes desde la fecha indicada. Matrícula ya pagada.');
+ await billing.getByRole('checkbox',{name:'He comprobado el plan'}).check();
+ await billing.getByRole('button',{name:'Guardar contratación',exact:true}).click();
+ await expect(billing.getByText('Primera cuota prevista',{exact:false})).toBeVisible();
+ await expect(billing.getByRole('button',{name:'Guardar contratación',exact:true})).toHaveCount(0);
+ const contracts=await actor.db.from('student_contracts').select('id,starts_on,amount,enrolment_fee').eq('student_id',student);expect(contracts.error).toBeNull();expect(contracts.data).toHaveLength(1);
+ const contract=contracts.data![0];expect(contract.starts_on).toBe(next);expect(contract.amount).toBe(7500);expect(contract.enrolment_fee).toBe(0);
+ for(const table of ['payments','dues','billing_operations'])expect((await actor.admin.from(table).select('id',{count:'exact',head:true}).eq('organization_id',actor.org.id)).count).toBe(0);
+ const token=randomBytes(32).toString('hex'),hash=createHash('sha256').update(token).digest('hex');
+ expect((await actor.db.rpc('issue_payer_link',{p_contract:contract.id,p_hash:hash})).error).toBeNull();
+ const payerContext=await browser.newContext({baseURL:'http://127.0.0.1:3001',viewport:page.viewportSize()!});const payer=await payerContext.newPage();
+ await payer.goto('/es/pay#'+token);await expect(payer.getByRole('heading',{name:'Tu cuota',exact:true})).toBeVisible();
+ await expect(payer.getByText('Tu academia ha registrado el período pagado',{exact:false})).toBeVisible();
+ await expect(payer.getByRole('status')).toContainText('El primer pago será a partir del');
+ await expect(payer.getByText('Realiza el pago por el medio acordado',{exact:false})).toHaveCount(0);
+ await expect(payer.getByText('Tu cobertura se actualizará',{exact:false})).toHaveCount(0);
+ expect(await payer.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await payer.screenshot({path:`.local/paid-period-20261104/screenshots/${info.project.name}-payer.png`,fullPage:true});await payerContext.close();
+});
+
+test('individual opening: translated form, concurrent retry and tenant boundaries',async({page},info)=>{
+ mkdirSync('.local/paid-period-20261104/screenshots',{recursive:true});
+ const actor=await academy(),other=await academy(),student=randomUUID();
+ expect((await actor.db.rpc('save_student',{p_org:actor.org.id,p_location:actor.location,p_id:student,p_name:'Alumno multilingüe ficticio',p_discipline:'BJJ',p_grade:'white',p_active:true})).error).toBeNull();
+ await login(page,actor,`${actor.base}/students/${student}#billing`);
+ for(const [locale,label,source] of [['en','Already paid outside gymindex','Where they paid'],['pt','Já pagou fora do gymindex','Onde pagou']]){
+  await page.goto(`/${locale}/app/o/${actor.org.slug}/students/${student}#billing`);
+  const form=page.locator('.previous-paid-period');await form.getByText(label,{exact:true}).click();await expect(form.getByLabel(source,{exact:true})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await form.scrollIntoViewIfNeeded();await page.screenshot({path:`.local/paid-period-20261104/screenshots/${info.project.name}-${locale}.png`});
+ }
+ const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());
+ const args={p_student:student,p_source:'Banco ficticio',p_from:date,p_through:date,p_legacy_stopped:true};
+ expect((await other.db.rpc('record_student_opening',args)).error?.message).toContain('access_denied');
+ const results=await Promise.all([1,2].map(()=>actor.db.rpc('record_student_opening',args)));for(const result of results)expect(result.error).toBeNull();
+ expect((await actor.db.from('student_opening_positions').select('student_id').eq('student_id',student)).data).toHaveLength(1);
+ expect((await actor.db.from('audit_events').select('id').eq('organization_id',actor.org.id).eq('action','students.opening_recorded')).data).toHaveLength(1);
+ expect((await actor.db.rpc('record_student_opening',{...args,p_source:'Otro banco'})).error?.message).toContain('opening_conflict');
+});

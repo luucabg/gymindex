@@ -53,6 +53,17 @@ test('synthetic transport: two children with the same payer and amount retain se
  assert.notEqual(a.bindings.subscription_id,b.bindings.subscription_id);
  const customers=h.requests.filter(r=>r.path==='/v2/customers');assert.equal(customers[0].body.email_address,customers[1].body.email_address);assert.notEqual(customers[0].body.reference_id,customers[1].body.reference_id);
 });
+test('synthetic transport: a prepaid student stores a card with the exact future monthly start and no immediate payment',async()=>{
+ for(const timezone of ['Europe/Madrid','Europe/Dublin']){
+  const h=harness(),r={...request('prepaid-'+timezone),amount:7500,start:'2030-01-31',timezone};
+  await completeSquareJourney(h.square,r,'cnon:synthetic',async()=>{});
+  const subscription=h.requests.find(x=>x.path==='/v2/subscriptions')!.body;
+  assert.equal(subscription.start_date,'2030-01-31');assert.equal(subscription.timezone,timezone);
+  assert.ok(r.bindings.card_id);assert.equal(r.bindings.payment_id,null);
+  assert.equal(h.requests.filter(x=>x.path==='/v2/payments'||x.path==='/v2/orders').length,0);
+  assert.equal(subscription.monthly_billing_anchor_date,undefined);
+ }
+});
 test('synthetic transport: lost response replays the exact subscription request, without a second subscription',async()=>{
  const h=harness(),r=request('retry');h.dropNext();
  await assert.rejects(completeSquareJourney(h.square,r,'cnon:original',async()=>{}),/lost response/);

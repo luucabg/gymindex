@@ -1,5 +1,7 @@
 # Etapa B: importación y modelo de alumnos
 
+Actualización 04/11/2026: también hay registro individual de situación inicial desde la ficha, antes de asignar cuota. Procedencia, período pagado y confirmación de cese de renovación. Sin pagos o ingresos nuevos. Reutiliza cobertura y auditoría; no sobrescribe fichas con contrato, deuda o excepción. Nueva cuota posterior al período cubierto y matrícula elegida por el profesor. Estado y evidencia en RELEASE_READINESS.
+
 Primera entrega implementada: importación CSV de fichas de alumnos, revisión paginada, validación por fila y confirmación antes de guardar. Acceso desde Alumnos, Importar CSV. Reutiliza los permisos y el alta existentes. No envía invitaciones ni crea contratos, cuotas o pagos. Los avisos económicos habituales del responsable siguen activos.
 
 Formato definido y probado con CSV sintético: ID externo, nombre y disciplina; grado y activo opcionales. Plantillas ES/EN/PT, UTF-8, coma o punto y coma, hasta 250 filas y 128 KB. Nombre de lista y sede definen la procedencia. La migración 54 conserva el ID externo, huella y lote sin guardar el CSV. Repetir una fila idéntica no modifica la ficha, incluso si luego se editó manualmente; un cambio de contenido con el mismo ID requiere revisar la ficha. Los nombres coincidentes exigen confirmación expresa y nunca se fusionan. Las filas incorrectas pueden corregirse sin repetir las ya aceptadas.

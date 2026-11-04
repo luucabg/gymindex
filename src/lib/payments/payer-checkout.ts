@@ -5,7 +5,7 @@ import {sandboxStripe} from './stripe.ts';
 export async function payerCheckout(db:SupabaseClient<Database>,hash:string,terms:string,recurring:boolean,returnUrl:string){
  const {stripe,platform}=await sandboxStripe();
  const claim=await db.rpc('claim_payer_checkout',{p_hash:hash,p_terms_version:terms,p_recurring:recurring});
- if(claim.error)throw new Error('checkout_not_allowed');
+ if(claim.error)throw new Error(claim.error.message==='contract_not_started'?'contract_not_started':'checkout_not_allowed');
  const op=claim.data as {operation_id:string;contract_id:string;account_id:string;customer_id:string|null;payer_name:string;payer_email:string|null;amount:number;interval:string;plan:string;external_id:string|null};
  if(op.account_id===platform||!op.payer_email?.endsWith('@example.test')||op.interval!=='month')throw new Error('checkout_not_available');
  const opts={stripeAccount:op.account_id,idempotencyKey:`gymindex-payer-checkout-${op.operation_id}`};

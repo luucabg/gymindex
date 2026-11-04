@@ -1,5 +1,13 @@
 # Auditoría UX/UI de gymindex
 
+## 04/11/2026. Alumno con días ya pagados
+
+Cambio acotado con Impeccable y revisión unslop. En Cuota y acceso, desplegable nativo para la cobertura previa antes de contratar. Reutiliza ActionForm, fechas nativas, avisos y espera, sin otro modal. La confirmación explica que la academia debe detener el cobro automático anterior.
+
+Cobertura: apertura, validación, día siguiente visible, guardado real, pérdida de conexión, acceso, fecha mínima, exención de matrícula, contratación y enlace anónimo. Chrome/WebKit a 320 px y ES/EN/PT. Ancho y capturas en .local/paid-period-20261104/screenshots, antes y después. Avisos de cobertura y próxima cuota unificados para evitar recuadros contiguos. Ningún retorno del navegador confirma dinero.
+
+Errores comprobados: faltaba registro individual del período previo y su explicación al pagador; los caminos de cobro inmediato no esperaban un inicio futuro. Hipótesis de usabilidad: fechas junto al importe reducen dudas; no es una medición con profesores. Preferencia reversible: desplegable para tres campos. No se declara revisada toda la aplicación ni probado un iPhone físico. Publicación y resultados en RELEASE_READINESS.
+
 ## 01/11/2026. Coste de navegación privada
 
 0765be8 publicado en ambos dominios, con CI y puertas propias aprobadas y doce

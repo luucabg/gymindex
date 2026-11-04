@@ -56,15 +56,17 @@ test('V3: coverage respects gaps, service periods, partial payments, refunds, di
 });
 test('V3: scheduled cancellation persists through SaaS suspension and preserves paid service and old debt',async()=>{
  const f=await fixture();try{
- const s=await f.student(),c=await f.contract(s),current=await f.due(c,'2026-10-01','2026-11-01');
- await f.db.query("select public.record_payment($1,$2,12000,'cash','2026-10-01T12:00:00Z','')",[current,randomUUID()]);
+ // The cancellation is received now, so its paid period must still be current.
+ const dates=(await f.db.query<{first:string;end:string;following:string}>("select to_char(date_trunc('month',now() at time zone 'Europe/Dublin'),'YYYY-MM-DD') first,to_char(date_trunc('month',now() at time zone 'Europe/Dublin')+interval '1 month','YYYY-MM-DD') as end,to_char(date_trunc('month',now() at time zone 'Europe/Dublin')+interval '2 months','YYYY-MM-DD') following")).rows[0];
+ const s=await f.student(),c=await f.contract(s),current=await f.due(c,dates.first,dates.end);
+ await f.db.query("select public.record_payment($1,$2,12000,'cash',$3,'')",[current,randomUUID(),dates.first+'T12:00:00Z']);
  await f.db.exec('reset role');await f.db.query("update public.saas_accounts set trial_ends_at=now()-interval '1 day' where organization_id=$1",[f.org]);await asUser(f.db,f.owner);
  const id=randomUUID();for(let i=0;i<2;i++)await f.db.query("select public.communicate_cancellation($1,$2,'end_of_period',null,'')",[c,id]);
- const notice=(await f.db.query<{effective_on:string}>('select effective_on::text from public.contract_notices where id=$1',[id])).rows[0];assert.equal(notice.effective_on,'2026-11-01');
- assert.equal((await f.position(s)).decision,'allowed');assert.equal((await f.position(s,'2026-11-01T00:01:00Z')).decision,'blocked');
+ const notice=(await f.db.query<{effective_on:string}>('select effective_on::text from public.contract_notices where id=$1',[id])).rows[0];assert.equal(notice.effective_on,dates.end);
+ assert.equal((await f.position(s,dates.first+'T12:00:00Z')).decision,'allowed');assert.equal((await f.position(s,dates.end+'T00:01:00Z')).decision,'blocked');
  assert.equal((await f.db.query('select * from public.contract_notices where contract_id=$1',[c])).rows.length,1);
  await f.db.exec('reset role');await f.db.query("update public.saas_accounts set trial_ends_at=now()+interval '1 day' where organization_id=$1",[f.org]);await asUser(f.db,f.owner);
- await assert.rejects(f.due(c,'2026-11-01','2026-12-01'),/contract_ended/);
+ await assert.rejects(f.due(c,dates.end,dates.following),/contract_ended/);
  assert.equal((await f.db.query('select * from public.dues where contract_id=$1',[c])).rows.length,1);
  }finally{await f.db.close();}
 });
