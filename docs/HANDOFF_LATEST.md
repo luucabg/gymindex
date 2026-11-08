@@ -13,7 +13,9 @@ Comandos ejecutados:
 - node scripts/local-v3.mjs verify --payments-disabled. 134 unitarias, 132 DB, tipos, lint y build aprobados.
 - Herramientas locales migrate.mjs stage y migrate.mjs main. Copias de funciones y comprobación transaccional, sin exportar registros personales.
 
-El monitor de staging ha enviado una apertura corregida, delivered y localizada en Gmail. observe.mjs toma lecturas sin ejecutar el trabajador, y su modo final exige diez minutos y un monitor posterior al último ciclo. release.mjs comprueba CI, puerta propia y alias del mismo commit. La revisión de conservación real de esa cuenta sigue pendiente; no eliminar datos o evidencias para ocultarla. No se prueban pagos reales ni se activan motores.
+El monitor de staging ha enviado una apertura corregida, delivered y localizada en Gmail. observe.mjs toma lecturas sin ejecutar el trabajador, y su modo final exige diez minutos y un monitor posterior al último ciclo. release.mjs comprueba CI, puerta propia y alias del mismo commit. Las revisiones de conservación siguen pendientes; no eliminar datos o evidencias para ocultarlas. No se prueban pagos reales ni se activan motores.
+
+Cierre: 27d28d6 publicado y verificado en ambos dominios, CI 42495712265 y puertas propias aprobadas. published.local.json acredita diez controles HTTP, ninguna entrega operativa antigua en cola y biometría de producción cerrada incluso con credencial del ejecutor. La observación alojada mantiene una sola apertura aunque vencen otras dos pruebas protegidas; el guion local se adapta a ese total variable sin quitar la comprobación de avisos únicos ni de recuperaciones falsas. No cambia la regresión versionada. Evidencia de plazos en stage-hold-transitions.local.json.
 
 ## 04/11/2026. Período pagado fuera de gymindex
 

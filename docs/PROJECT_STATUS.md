@@ -4,7 +4,7 @@
 
 Migración 104 aplicada en ambos entornos, con copia de funciones y veintiuna tablas conservadas por comprobación transaccional. La revisión de conservación se calcula sobre todas las cuentas retenidas, de modo que cambiar de lote no anuncia una recuperación falsa. El aviso explica Conservación de datos y mantiene ese contexto al recuperarse.
 
-Regresión con 51 academias ficticias observada roja y después aprobada. Puerta completa: 134 unitarias, 132 DB, tipos, lint y build aprobados. Aviso corregido entregado por el monitor de staging y localizado en Gmail. Una cuenta sigue retenida por seguridad; no se ha borrado ni se han silenciado las alertas. Cobros deportivos reales y biometría conservan sus controles cerrados. Matriz, observaciones y publicación en RELEASE_READINESS.
+Regresión con 51 academias ficticias observada roja y después aprobada. Puerta completa: 134 unitarias, 132 DB, tipos, lint y build aprobados. Aviso corregido entregado por el monitor de staging y localizado en Gmail. Las cuentas que necesitan revisión siguen retenidas por seguridad; no se han borrado ni se han silenciado las alertas. Cobros deportivos reales y biometría conservan sus controles cerrados. Código 27d28d6 publicado en ambos dominios, con CI 42495712265, puertas propias y alias comprobados. Matriz y observaciones en RELEASE_READINESS.
 
 ## 04/11/2026. Cuotas pagadas antes de incorporar una academia
 
