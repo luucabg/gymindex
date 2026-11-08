@@ -1,5 +1,20 @@
 # Preparación del piloto de gymindex
 
+## 08/11/2026. Portada, entrada y PWA pública
+
+Alcance acotado a la web comercial, su navegación, demo, precios y entradas a cuenta. Sin cambios de planes, contratos, datos o activaciones. Evidencia y revisión en [qa/20261108-public-entry/review.md](qa/20261108-public-entry/review.md). No hay porcentaje global de preparación.
+
+| Recorrido | Implementación | Prueba local | Sandbox externo | Entorno publicado | Validación humana pendiente | Bloqueo, evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Academia conoce y prueba | Hero con registro visible, condiciones sin tarjeta, coste posterior y demo directa; FAQ de inicio e incorporación | ES/EN/PT, registro sin enviar formulario, ida y vuelta, 320 px y teclado. 56 recorridos públicos totales aprobados sobre compilación final | No corresponde: no se inicia Checkout ni se invoca una pasarela | PUBLIC_ENTRY_PUBLICATION_PENDING | Comprensión de un entrenador y lectura en iPhone físico | Capturas antes/después y tests/e2e/public-entry.spec.ts |
+| Alumno encuentra su acceso | Soy alumno en portada y menú; conserva destino personal al entrar o registrarse | Comprobado en tres idiomas y dos motores. Sin crear cuentas ni enviar correos | No corresponde | Pendiente comprobar alias del mismo commit | Primera entrada real desde una invitación, fuera de este cambio | No se ha repetido la prueba de una cuenta con dos academias; el código privado se conserva |
+| Precios e inclusiones | Menos énfasis en ahorro repetido, mismos importes, sedes, períodos e inclusiones; activaciones pendientes explícitas | Cálculo hasta diez sedes y anual, sin peticiones a Stripe/Square, movimiento reducido | No repetido: transporte y contratos no cambian | Pendiente comprobar alias del mismo commit | Confirmar comprensión de precio por sede | Stripe SaaS conserva su configuración. Square deportivo real y biometría siguen cerrados |
+| Navegación móvil y PWA | Cierre fuera y Escape, tipografía legible y etiquetas separadas; instalación y caché existentes | Seis comprobaciones públicas de PWA aprobadas. Siete anchuras medidas y capturas abiertas, sin desbordamiento | No corresponde | Pendiente comprobar alias del mismo commit | Safari instalado y teclado físico real | WebKit de Windows no es un iPhone físico. La suite privada completa de PWA no se ejecuta aquí |
+| Descubrimiento público | Metadatos indexables y canonical/idiomas solo en producción principal; privado mantiene noindex | Metadatos locales y de acceso comprobados; build final aprobado | No corresponde | Pendiente comprobar index/follow en principal y noindex en staging | No hay evidencia de indexación efectiva en buscadores | No cambia permisos de acceso; indexar no es un control de privacidad |
+
+Verificación local: node scripts/local-v3.mjs verify --payments-disabled, con 142 unitarias y 134 DB. Ajuste posterior acotado a CSS/metadatos: build, tipos y lint repetidos y navegador final aprobado. CI y puertas propias del commit publicado pendientes de comprobar. Fuente reproducible nueva: playwright.public.config.ts, que permite solo orígenes explícitos y nunca envía formularios ni cobra. Comandos y límites en RELEASE_ACCEPTANCE.
+
+
 ## 08/11/2026. Precio mensual individual
 
 Decisión confirmada por el propietario: aplicar el nuevo importe desde la próxima renovación, conservando el período pagado. El plan general y el importe original del contrato no se reescriben. Un precio especial puede durar sin fecha de fin o hasta un día incluido. Un último período mixto combina días a cada precio y redondea una vez en céntimos; después vuelve al precio original del contrato. La confirmación muestra importes y fechas, y registra la declaración del profesor de haberlo acordado con el pagador. No es una firma atribuida al alumno.

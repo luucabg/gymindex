@@ -1,5 +1,16 @@
 # Aceptación del piloto
 
+## 08/11/2026. Entrada pública y contratación sin tarjeta
+
+Pruebas versionadas: tests/e2e/public-entry.spec.ts, public-header.spec.ts y public-site.spec.ts. La nueva configuración pública se ejecuta con node node_modules/@playwright/test/cli.js test --config playwright.public.config.ts. Arranca su servidor local con proveedores desactivados. Para usar la compilación ya arrancada, definir GYMINDEX_PUBLIC_BASE_URL=http://127.0.0.1:3001. También acepta únicamente los dos dominios autorizados; los casos son de lectura y demos locales, sin enviar formularios de cuenta o pago. No representa una nueva prueba de alta real con correo.
+
+Se ejecutaron 56 casos sobre compilación final con Chrome escritorio/móvil y WebKit táctil. El caso original de tabulación se conserva en Chrome; WebKit omite esa premisa porque Tab no recorre enlaces con su configuración predeterminada, también en la versión anterior publicada. Escape, idiomas y retorno al foco sí se prueban allí. Los metadatos se contrastan por host: principal indexable, staging y acceso noindex.
+
+PWA pública: nodo local con --payments-disabled, configuración PWA existente y filtro de las pruebas forms wait for hydration y localized installation, valid icons. Seis casos aprobados con Chrome, Android y WebKit: manifiestos, iconos, instrucciones y caché limitada a icono/fallback sin datos privados. Requiere la configuración local aislada existente; no se ha ejecutado la parte privada con fixtures de alumnos.
+
+Guion de recepción en iPhone: abrir /es y localizar Probar 7 días gratis, condiciones y precio; abrir Soy alumno y comprobar que no se ofrece crear equipo como destino; volver a la demo y tocar Alumnos/Clases/Cobros; calcular dos sedes y anual; abrir y cerrar menú tocando fuera. La prueba física y comprensión con un entrenador siguen pendientes. No se solicita contratar ni hacer cargos. Publicación pendiente de verificar; cierre exacto en RELEASE_READINESS.
+
+
 ## 08/11/2026. Mensualidad individual
 
 Automatización versionada: tests/student-price.test.ts y tests/db/student-prices.test.ts, diez casos dirigidos. La suite de interfaz local es tests/integration/student-price.spec.ts; se incluye en el proyecto WebKit. Su variante con Supabase local queda pendiente porque Docker no arranca. El equivalente completo se ha ejecutado contra Auth/base aislados de staging, con tres navegadores/tamaños y datos ficticios. Puerta completa: 142 unitarias, 134 DB, tipos, lint y build aprobados.

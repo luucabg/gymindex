@@ -1,0 +1,83 @@
+import {expect,test} from '@playwright/test';
+
+for (const [locale,trial,student,noCard] of [
+  ['es','Probar 7 días gratis','Soy alumno','Sin tarjeta. Tú decides si continúas.'],
+  ['en','Try 7 days free','I am a student','No card. You decide whether to continue.'],
+  ['pt','Experimentar 7 dias grátis','Sou aluno','Sem cartão. Tu decides se continuas.'],
+]) {
+  test(`Academy trial and student access are separate and reachable in ${locale}`,async({page})=>{
+    const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.setViewportSize({width:320,height:844});
+    await page.goto(`/${locale}`);
+    const hero=page.locator('.hero-copy'),start=hero.getByRole('link',{name:trial,exact:true});
+    await expect(start).toBeInViewport({ratio:1});
+    await expect(start).toHaveAttribute('href',`/${locale}/register`);
+    await expect(hero.getByText(noCard,{exact:true})).toBeVisible();
+    await expect(hero.locator('.hero-price')).toContainText('49');
+    await expect(hero.getByRole('link',{name:student,exact:true})).toBeInViewport({ratio:1});
+    expect((await start.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+    await start.click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/register$`));
+    await expect(page.locator('input[name=email]')).toBeVisible();
+    await expect(page.locator('input[autocomplete=new-password]')).toBeVisible();
+    await expect(page.locator('.auth-area-choice a[aria-current=page]')).toHaveAttribute('href',new RegExp('area%3Dmanage'));
+    await page.goBack();
+    await hero.getByRole('link',{name:student,exact:true}).click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/login\\?next=%2F${locale}%2Ftraining$`));
+    await expect(page.locator('.auth-area-choice a[aria-current=page]')).toHaveText(student);
+    await expect(page.locator('input[autocomplete=current-password]')).toBeVisible();
+    const register=page.locator('.auth-links a').last();
+    await expect(register).toHaveAttribute('href',`/${locale}/register?next=%2F${locale}%2Ftraining`);
+    expect(errors).toEqual([]);
+  });
+}
+
+test('Mobile navigation dismisses outside, by Escape and after following a section',async({page})=>{
+  await page.setViewportSize({width:390,height:844});await page.goto('/es');
+  const header=page.getByRole('banner'),menu=header.locator('.menu-toggle');
+  await menu.click();await expect(menu).toHaveAttribute('aria-expanded','true');
+  await expect(header.getByRole('link',{name:'Soy alumno',exact:true})).toBeVisible();
+  await page.mouse.click(5,700);await expect(menu).toHaveAttribute('aria-expanded','false');
+  await menu.click();await page.keyboard.press('Escape');await expect(menu).toBeFocused();
+  await menu.click();await header.getByRole('link',{name:'Precios',exact:true}).click();
+  await expect(menu).toHaveAttribute('aria-expanded','false');await expect(page).toHaveURL(/#planes$/);
+});
+
+test('Trial conditions and payment availability are explicit without starting payments',async({page})=>{
+  const paymentRequests:string[]=[];
+  page.on('request',r=>{if(/\/api\/(square|stripe)\//.test(r.url()))paymentRequests.push(r.url());});
+  await page.goto('/es');const pricing=page.locator('#planes');
+  await expect(pricing.locator('.pricing-trial-note')).toContainText('sin tarjeta');
+  await expect(pricing.locator('.pricing-availability')).toContainText('pendientes de activación');
+  await pricing.getByRole('button',{name:'Añadir una sede',exact:true}).click();
+  await expect(pricing.locator('.price-amount .sr-only')).toContainText('78');
+  await pricing.getByRole('button',{name:'Anual',exact:true}).click();
+  await expect(pricing.locator('.price-amount .sr-only')).toContainText('780');
+  await expect(pricing.locator('.annual-savings-card')).toContainText('156');
+  const trial=page.locator('.faq-list details').filter({has:page.getByText('¿Necesito tarjeta para probarlo?',{exact:true})});
+  await expect(trial).toHaveAttribute('open');await expect(trial).toContainText('No hay ningún cobro automático');
+  await page.getByText('¿Y si mis alumnos ya han pagado en otra plataforma?',{exact:true}).click();
+  await expect(page.locator('.faq-list details[open]')).toContainText('debes detener la renovación');
+  expect(paymentRequests).toEqual([]);
+});
+
+test('Demo navigation labels stay separated on the narrowest mobile screen',async({page})=>{
+  await page.setViewportSize({width:320,height:844});
+  for(const locale of ['es','en','pt']){
+    await page.goto(`/${locale}`);await page.evaluate(()=>document.fonts.ready);
+    const rects=await page.locator('.preview-tab-short').evaluateAll(elements=>elements.map(e=>{
+      const range=document.createRange();range.selectNodeContents(e);const r=range.getBoundingClientRect();
+      return {text:e.textContent,left:r.left,right:r.right,top:r.top,bottom:r.bottom};
+    }));
+    const cramped=rects.flatMap((a,i)=>rects.slice(i+1).filter(b=>Math.abs(a.top-b.top)<2&&b.left>=a.left&&b.left-a.right<4).map(b=>[a.text,b.text]));
+    expect(cramped,locale).toEqual([]);
+  }
+});
+
+test('Only the production homepage can be indexed, sign-in stays private',async({page})=>{
+  await page.goto('/es');const production=new URL(page.url()).hostname==='gymindex.app';
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content',production?'index, follow':'noindex, nofollow');
+  if(production)await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://gymindex.app/es');
+  await page.goto('/es/login');await expect(page.locator('meta[name=robots]')).toHaveAttribute('content','noindex, nofollow');
+});

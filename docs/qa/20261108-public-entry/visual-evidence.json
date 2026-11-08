@@ -1,0 +1,63 @@
+{
+  "at": "2026-11-08T21:01:33.863Z",
+  "evidence": [
+    {
+      "engine": "chrome",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "h1X": 100,
+      "copyX": 100,
+      "primaryHeight": 52
+    },
+    {
+      "engine": "chrome",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "h1X": 48,
+      "copyX": 48,
+      "primaryHeight": 52
+    },
+    {
+      "engine": "chrome",
+      "width": 960,
+      "scrollWidth": 960,
+      "h1X": 32,
+      "copyX": 32,
+      "primaryHeight": 52
+    },
+    {
+      "engine": "chrome",
+      "width": 820,
+      "scrollWidth": 820,
+      "h1X": 32,
+      "copyX": 32,
+      "primaryHeight": 52
+    },
+    {
+      "engine": "chrome",
+      "width": 768,
+      "scrollWidth": 768,
+      "h1X": 20,
+      "copyX": 20,
+      "primaryHeight": 52
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "scrollWidth": 390,
+      "h1X": 20,
+      "copyX": 20,
+      "primaryHeight": 52
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "scrollWidth": 320,
+      "h1X": 20,
+      "copyX": 20,
+      "primaryHeight": 52
+    }
+  ],
+  "pageErrors": 0,
+  "physicalDevice": false
+}

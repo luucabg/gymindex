@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Check, Minus, Plus, Users, BadgePercent } from "lucide-react";
+import { Check, Minus, Plus, Users } from "lucide-react";
 import { copy, type Locale } from "@/content/public-site";
 import { estimatePlan, formatMoney } from "@/lib/pricing";
 
@@ -35,12 +35,13 @@ export function Pricing({ locale }: { locale: Locale }) {
       <div className="price-amount" aria-live="polite" aria-atomic="true"><span className="sr-only">{formatMoney(price.total, locale)} {annual ? t.periodYear : t.periodMonth}</span><RollingPrice cents={price.total} locale={locale} reduced={Boolean(reduce)}/><span aria-hidden="true">{annual ? t.periodYear : t.periodMonth}</span></div>
       <div className="price-comparison"><AnimatePresence initial={false} mode="wait"><motion.span key={annual ? "annual" : "monthly"} initial={{ opacity: 0, y: reduce ? 0 : 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : .08 }}>{annual ? <><s>{formatMoney(monthlyPrice.total * 12, locale)}</s><span>{t.compare}</span></> : <span>{t.afterTrial}</span>}</motion.span></AnimatePresence></div>
       <div className="annual-savings-card">
-        <div className="annual-savings-icon"><BadgePercent size={23}/></div><div><span>{annual ? t.save : t.savePotential}</span><strong>{formatMoney(savings, locale)}<small>{t.periodYear}</small></strong><p>{t.annualLabel}</p></div><span className="annual-savings-percent">{percentage}</span>
+        <span>{annual ? t.save : t.savePotential} <strong>{formatMoney(savings, locale)}<small>{t.periodYear}</small></strong> {t.annualLabel.toLocaleLowerCase(locale)}</span>
       </div>
       <div className="location-counter"><span>{t.sites}</span><div><button type="button" disabled={locations === 1} aria-label={t.subtract} onClick={() => setLocations(value => value - 1)}><Minus size={16}/></button><output aria-label={t.sites}>{locations}</output><button type="button" disabled={locations === 10} aria-label={t.add} onClick={() => setLocations(value => value + 1)}><Plus size={16}/></button></div></div>
       <div className="price-breakdown"><span>{t.first}</span><span>{formatMoney(price.first, locale)}</span><span>{locations > 1 ? `${t.additional} (${locations - 1})` : t.noAdditional}</span><span>{formatMoney(price.additional, locale)}</span></div>
       <a className="button button-blue" href={`/${locale}/register`}>{t.cta}</a>
+      <p className="pricing-trial-note">{copy[locale].conversion.trialNote}</p>
     </div>
-    <div className="pricing-included"><h3>{t.included}</h3><p className="member-capacity"><Users size={21} aria-hidden="true"/><strong>{price.members.toLocaleString({ es: "es-ES", en: "en-IE", pt: "pt-PT" }[locale])}</strong><span>{t.members}</span></p><ul>{t.features.map(feature => <li key={feature}><Check size={16}/>{feature}</li>)}</ul><div className="extra-location"><span>{t.perSite}</span><strong>{formatMoney(annual ? 29000 : 2900, locale)}<small>{annual ? t.periodYear : t.periodMonth}</small></strong></div><p>{t.note}</p></div>
+    <div className="pricing-included"><h3>{t.included}</h3><p className="member-capacity"><Users size={21} aria-hidden="true"/><strong>{price.members.toLocaleString({ es: "es-ES", en: "en-IE", pt: "pt-PT" }[locale])}</strong><span>{t.members}</span></p><ul>{t.features.map(feature => <li key={feature}><Check size={16} aria-hidden="true"/>{feature}</li>)}</ul><p className="pricing-availability">{copy[locale].conversion.availability}</p><div className="extra-location"><span>{t.perSite}</span><strong>{formatMoney(annual ? 29000 : 2900, locale)}<small>{annual ? t.periodYear : t.periodMonth}</small></strong></div><p>{t.note}</p></div>
   </div>;
 }

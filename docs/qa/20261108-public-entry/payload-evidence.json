@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-08T21:05:05.033Z",
+  "scope": "JSON props of SiteHeader only, not whole page or billed traffic",
+  "beforeBytes": 8455,
+  "afterBytes": 239,
+  "newStylesGzipBytes": 1807,
+  "newDependencies": 0
+}

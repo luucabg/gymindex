@@ -1,0 +1,109 @@
+/* Public entry paths inherit the brand without changing private app density. */
+.landing-main .hero { padding-top: 64px; }
+.hero-intro { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: 40px; }
+.landing-main .hero-copy { text-align: left; }
+.landing-main .headline-wrap { margin-inline: 0; }
+.landing-main .hero h1 { font-size: clamp(42px, 4.2vw, 62px); }
+.landing-main .hero-copy > p { padding: 0; }
+.landing-main .hero-copy > p:not(.hero-trial):not(.hero-price) { margin: 24px 0 0; max-width: 440px; font-size: 17px; line-height: 1.7; color: var(--ink); }
+.landing-main .hero-actions { justify-content: flex-start; flex-wrap: wrap; gap: 12px; margin: 28px 0 12px; }
+.landing-main .hero-actions .button { font-size: 14px; padding-inline: 20px; min-height: 52px; }
+.landing-main .hero-copy > .hero-trial { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.landing-main .hero-trial:hover { text-decoration: none; }
+.landing-main .hero-copy > .hero-price { margin: 20px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 410px; }
+.hero-price a, .hero-student a { display: inline-block; color: var(--blue); text-decoration: underline; text-underline-offset: 4px; padding-block: 8px; }
+.hero-student { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; color: var(--muted); font-size: 14px; }
+.hero-student a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 650; }
+.landing-main .hero-product { display: block; padding: 16px; border: 1px solid #dce2ed; border-radius: 18px; background: #edf0f8; overflow: visible; }
+.landing-main .hero-product .product-preview { border-radius: 10px; border-bottom: 1px solid #d9dfe7; box-shadow: none; }
+.hero-demo-hint { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.5; text-align: center; }
+.landing-main .preview-nav-group { font-size: 12px; letter-spacing: 0; }
+.landing-main .preview-tabs button { font-size: 12px; }
+.landing-main .discipline-strip { padding-block: 32px; }
+.landing-main .discipline-strip > div { gap: 16px 24px; flex-wrap: wrap; margin: 0; }
+.landing-main .discipline-strip > div > span { font-size: 14px; font-weight: 500; color: var(--muted); }
+.landing-main .product-section { padding-block: 80px; }
+.product-benefits { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.landing-main .hero-photo { min-height: 480px; }
+.landing-main .feature-explanations { display: flex; flex-direction: column; gap: 32px; margin: 0; }
+.landing-main .feature-explanations article { display: flex; align-items: flex-start; gap: 20px; }
+.landing-main .feature-explanations article > svg { margin-top: 4px; }
+.landing-main .feature-explanations h3 { margin: 0; font-size: 21px; font-weight: 600; }
+.landing-main .feature-explanations p { margin-top: 10px; font-size: 16px; line-height: 1.7; max-width: 420px; }
+.landing-main .recognition-copy > p:not(.recognition-note), .landing-main .academy-panel-copy > p, .landing-main .inventory-copy p { font-size: 16px; line-height: 1.8; }
+.landing-main .recognition-steps h3, .landing-main .recognition-steps p, .landing-main .recognition-note, .landing-main .academy-panel-copy li { font-size: 14px; }
+.landing-main .pricing-included > h3 { font-size: 17px; }
+.landing-main .annual-discount { font-size: 12px; }
+.landing-main .pricing-included li { font-size: 14px; align-items: flex-start; line-height: 1.6; }
+.landing-main .pricing-included li svg { margin-top: 3px; }
+.landing-main .pricing-included > .pricing-availability { margin: 0 0 24px; font-size: 14px; line-height: 1.7; color: var(--muted); }
+.landing-main .annual-savings-card { margin-top: 12px; padding: 0; min-height: 44px; border: 0; border-radius: 0; background: transparent; color: var(--success); }
+.landing-main .annual-savings-card span, .landing-main .annual-savings-card strong, .landing-main .annual-savings-card strong small { font-size: 14px; line-height: 1.6; letter-spacing: 0; }
+.landing-main .annual-savings-card strong { font-weight: 650; }
+.landing-main .annual-savings-card strong small { margin-left: 0; }
+.landing-main .pricing-refined.annual-plan { border-color: #d9dfe7; box-shadow: 0 20px 50px #23304808; }
+.landing-main .pricing-refined.annual-plan .pricing-included { background: #fafbfef7; }
+.landing-main .pricing-refined.annual-plan .button-blue { background: var(--blue); }
+.landing-main .pricing-refined.annual-plan .button-blue:hover { background: var(--blue-dark); }
+.landing-main .pricing-trial-note { margin: 12px 0 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.landing-main .price-breakdown { font-size: 14px; line-height: 1.6; }
+.landing-main .faq-list summary { font-size: 16px; line-height: 1.6; min-height: 64px; }
+.landing-main .faq-list details > p { font-size: 16px; line-height: 1.8; max-width: 64ch; }
+.landing-main .final-copy p { font-size: 16px; }
+.main-nav .nav-student { color: var(--blue); }
+
+@media (max-width: 1100px) {
+  .hero-intro { gap: 24px; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+  .landing-main .hero h1 { font-size: clamp(38px, 4.2vw, 52px); }
+  .landing-main .hero-actions .button { padding-inline: 16px; }
+  .landing-main .hero-product { padding: 12px; }
+  .landing-main .hero-product .compact .preview-body { grid-template-columns: 140px minmax(0, 1fr); }
+  .product-benefits { gap: 40px; }
+}
+@media (min-width: 801px) and (max-width: 960px) {
+  .header-inner { gap: 16px; }
+  .main-nav { gap: 12px; }
+  .main-nav a { font-size: 12px; }
+  .header-login { padding-inline: 14px; }
+}
+@media (max-width: 960px) {
+  .hero-intro { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .landing-main .hero-copy { max-width: 600px; }
+  .landing-main .hero h1 { font-size: clamp(42px, 7vw, 62px); }
+  .landing-main .hero-copy > p:not(.hero-trial):not(.hero-price) { max-width: 500px; }
+  .landing-main .hero-product .compact .preview-body { grid-template-columns: 172px minmax(0, 1fr); }
+}
+@media (max-width: 800px) {
+  .landing-main .hero { padding-top: 40px; }
+  .landing-main .product-section { padding-block: 64px; }
+  .landing-main .hero-photo { min-height: 400px; }
+  .product-benefits { gap: 32px; }
+}
+@media (max-width: 540px) {
+  .landing-main .hero h1 { font-size: clamp(35px, 10.2vw, 48px); }
+  .landing-main .hero-copy > p:not(.hero-trial):not(.hero-price) { font-size: 16px; margin-top: 20px; }
+  .landing-main .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+  .landing-main .hero-actions .button { width: 100%; }
+  .landing-main .hero-copy > .hero-trial { font-size: 13px; }
+  .landing-main .hero-copy > .hero-price { margin-top: 12px; }
+  .hero-student { margin-top: 8px; }
+  .landing-main .hero-product { padding: 8px; border-radius: 14px; }
+  .landing-main .hero-product .compact .preview-body { grid-template-columns: minmax(0, 1fr); }
+  .hero-demo-hint { font-size: 12px; margin-block: 10px 2px; }
+  .landing-main .discipline-strip { padding-block: 28px; }
+  .product-benefits { grid-template-columns: minmax(0, 1fr); }
+  .landing-main .hero-photo { min-height: 320px; }
+  .landing-main .feature-explanations { gap: 28px; }
+  .landing-main .feature-explanations h3 { font-size: 19px; }
+  .landing-main .feature-explanations article { gap: 16px; }
+  .landing-main .recognition-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .landing-main .recognition-steps li { flex-direction: row; gap: 12px; }
+  .landing-main .recognition-steps p { max-width: none; }
+  .landing-main .pricing-main, .landing-main .pricing-included { padding: 24px; }
+  .landing-main .pricing-refined .billing-toggle { grid-template-columns: .8fr 1.2fr; }
+  .landing-main .price-breakdown { font-size: 13px; }
+  .landing-main .final-copy h2 { font-size: 30px; }
+}
+@media (max-width: 360px) {
+  .landing-main .preview-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+}

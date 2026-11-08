@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, CircleDollarSign, GraduationCap, Play, ScanFace, ShieldCheck, Shirt, Users } from "lucide-react";
+import { Check, CircleDollarSign, GraduationCap, Play, ShieldCheck, Shirt, Users } from "lucide-react";
 import { copy, type Locale } from "@/content/public-site";
 import { SiteHeader } from "./site-header";
 import { Brand } from "./brand";
@@ -9,36 +9,39 @@ import { PhotoDemo } from "./photo-demo";
 import { AcademyTabs } from "./academy-tabs";
 import { tr } from "@/content/private-app";
 import { Pricing } from "./pricing";
+import "@/styles/landing.css";
 
 export function LandingPage({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const featureIcons = [Users, GraduationCap, CircleDollarSign];
+  const studentHref = `/${locale}/login?next=${encodeURIComponent(`/${locale}/training`)}`;
   return <>
     <a className="skip-link" href="#main">{t.skip}</a>
-    <SiteHeader locale={locale} t={t}/>
-    <main id="main">
+    <SiteHeader locale={locale} t={{nav:t.nav,signIn:t.signIn,menu:t.menu,closeMenu:t.closeMenu,language:t.language,navigation:t.labels.navigation,student:t.conversion.student}}/>
+    <main id="main" className="landing-main">
       <section className="hero section-width" aria-labelledby="hero-title">
-        <div className="hero-copy"><p className="hero-eyebrow"><ScanFace size={28} aria-hidden="true"/><span>{t.eyebrow}</span></p><HeroHeadline locale={locale}/><p>{t.intro}</p><div className="hero-actions"><a className="button button-blue" href="#asistencia">{t.primary}<span className="button-square" aria-hidden="true"><PlusMark/></span></a><a href="#producto" className="button button-text"><Play size={15} fill="currentColor"/>{t.secondary}</a></div><Link className="hero-trial" href={`/${locale}/register`}>{t.trial}</Link></div>
-        <div className="hero-showcase">
-          <div className="hero-photo">
-            {/* Fixed, pre-sized assets avoid on-demand image transformations. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/tatami-progress-960-v1.webp" srcSet="/images/tatami-progress-480-v1.webp 480w, /images/tatami-progress-960-v1.webp 960w" sizes="(max-width: 800px) 100vw, 36vw" alt={t.photoAlt} width={960} height={1200} loading="eager" fetchPriority="high"/>
-            <div className="hero-photo-copy"><span className="photo-line"/><strong>{t.photoCaption}<br/>{t.photoSub}</strong></div>
-          </div>
-          <div className="hero-product" id="producto"><h2 className="sr-only">{t.preview}</h2><div className="hero-product-grid" aria-hidden="true"/><ProductPreview locale={locale}/></div>
+        <div className="hero-intro">
+          <div className="hero-copy"><HeroHeadline locale={locale}/><p>{t.intro}</p><div className="hero-actions"><Link prefetch={false} className="button button-blue" href={`/${locale}/register`}>{t.primary}</Link><a href="#producto" className="button button-outline"><Play size={15} aria-hidden="true"/>{t.secondary}</a></div><p className="hero-trial">{t.conversion.noCard}</p><p className="hero-price">{t.conversion.price} <a href="#planes">{t.conversion.viewPrices}</a></p><div className="hero-student"><span>{t.conversion.studentIntro}</span><Link prefetch={false} href={studentHref}>{t.conversion.student}</Link></div></div>
+          <div className="hero-product" id="producto" data-ui="academy-demo"><h2 className="sr-only">{t.preview}</h2><ProductPreview locale={locale}/><p className="hero-demo-hint">{t.conversion.demoHint}</p></div>
         </div>
         <div className="discipline-strip"><div>{t.disciplines.map((discipline) => <span key={discipline}>{discipline}</span>)}</div></div>
       </section>
 
       <section className="product-section section-width" aria-labelledby="product-title">
         <div className="split-heading"><h2 id="product-title">{t.productTitle[0]}<br/><span>{t.productTitle[1]}</span></h2></div>
-
-        <div className="feature-explanations">{t.features.map((feature, index) => { const Icon = featureIcons[index]; return <article key={feature.title}><Icon size={23} strokeWidth={1.5}/><h3>{feature.title}</h3><p>{feature.text}</p></article>; })}</div>
+        <div className="product-benefits">
+          <div className="hero-photo">
+            {/* Fixed, pre-sized assets avoid on-demand image transformations. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/tatami-progress-960-v1.webp" srcSet="/images/tatami-progress-480-v1.webp 480w, /images/tatami-progress-960-v1.webp 960w" sizes="(max-width: 800px) 100vw, 42vw" alt={t.photoAlt} width={960} height={1200} loading="lazy"/>
+            <div className="hero-photo-copy"><span className="photo-line"/><strong>{t.photoCaption}<br/>{t.photoSub}</strong></div>
+          </div>
+          <div className="feature-explanations">{t.features.map((feature, index) => { const Icon = featureIcons[index]; return <article key={feature.title}><Icon size={23} strokeWidth={1.5} aria-hidden="true"/><div><h3>{feature.title}</h3><p>{feature.text}</p></div></article>; })}</div>
+        </div>
       </section>
 
       <section className="recognition-section" id="asistencia" aria-labelledby="recognition-title"><div className="section-width recognition-layout">
-        <div className="recognition-copy"><p className="section-eyebrow">{t.recognition.eyebrow}</p><h2 id="recognition-title">{t.recognition.title[0]}<br/><span>{t.recognition.title[1]}</span></h2><p>{t.recognition.body}</p><ol className="recognition-steps">{t.recognition.steps.map((step, index) => <li key={step}><span className="step-number">{index + 1}</span><div><h3>{step}</h3><p>{t.recognition.captions[index]}</p></div></li>)}</ol><p className="recognition-note"><ShieldCheck size={18}/>{t.recognition.note}</p></div>
+        <div className="recognition-copy"><h2 id="recognition-title">{t.recognition.title[0]}<br/><span>{t.recognition.title[1]}</span></h2><p>{t.recognition.body}</p><ol className="recognition-steps">{t.recognition.steps.map((step, index) => <li key={step}><span className="step-number">{index + 1}</span><div><h3>{step}</h3><p>{t.recognition.captions[index]}</p></div></li>)}</ol><p className="recognition-note"><ShieldCheck size={18}/>{t.recognition.note}</p></div>
         <PhotoDemo locale={locale}/>
       </div></section>
 
@@ -48,9 +51,9 @@ export function LandingPage({ locale }: { locale: Locale }) {
 
       <section className="pricing-section" id="planes" aria-labelledby="pricing-title"><div className="section-width"><div className="center-heading"><h2 id="pricing-title">{t.pricing.title[0]}<br/><span>{t.pricing.title[1]}</span></h2><p>{t.pricing.body}</p></div><Pricing locale={locale}/></div></section>
 
-      <section className="faq-section section-width" id="preguntas" aria-labelledby="faq-title"><h2 id="faq-title">{t.faqTitle}</h2><div className="faq-list">{t.faqs.map((faq, index) => <details key={faq.q} name="faq" open={index === 0}><summary>{faq.q}<span><PlusMark/></span></summary><p>{faq.a}</p></details>)}</div></section>
+      <section className="faq-section section-width" id="preguntas" aria-labelledby="faq-title"><h2 id="faq-title">{t.faqTitle}</h2><div className="faq-list">{[...t.conversion.faqs,...t.faqs].map((faq, index) => <details key={faq.q} name="faq" open={index === 0}><summary>{faq.q}<span><PlusMark/></span></summary><p>{faq.a}</p></details>)}</div></section>
 
-      <section className="final-section section-width" aria-labelledby="final-title"><div className="final-copy"><h2 id="final-title">{t.final[0]}<br/><span>{t.final[1]}</span></h2><p>{t.finalBody}</p><Link className="button button-light" href={`/${locale}/register`}>{t.finalCta}</Link></div><div className="final-mats" aria-hidden="true"><span/><span/><span/><span/></div></section>
+      <section className="final-section section-width" aria-labelledby="final-title"><div className="final-copy"><h2 id="final-title">{t.final[0]}<br/><span>{t.final[1]}</span></h2><p>{t.finalBody} {t.conversion.noCard}</p><Link prefetch={false} className="button button-light" href={`/${locale}/register`}>{t.finalCta}</Link></div><div className="final-mats" aria-hidden="true"><span/><span/><span/><span/></div></section>
     </main>
     <footer className="site-footer section-width"><div className="footer-top"><Link href={`/${locale}`} aria-label="gymindex"><Brand/></Link><nav aria-label={t.labels.footer}>{t.nav.map((label, index) => <a key={label} href={`#${["producto", "academias", "planes", "preguntas"][index]}`}>{label}</a>)}</nav></div><div className="footer-bottom"><span>© 2026 {t.copyright}</span><Link href={`/${locale}/legal/terms`}>{tr(locale,"Condiciones","Terms","Condições")}</Link><Link href={`/${locale}/legal/privacy`}>{tr(locale,"Privacidad","Privacy","Privacidade")}</Link><Link href={`/${locale}/legal/notice`}>{tr(locale,'Aviso legal','Legal notice','Aviso legal')}</Link><Link href={`/${locale}/legal/cookies`}>Cookies</Link><a href="mailto:soporte@gymindex.app">{tr(locale,"Contacto","Contact","Contacto")}</a></div></footer>
   </>;

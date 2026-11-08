@@ -1,5 +1,10 @@
 # Estado vigente de gymindex
 
+## 08/11/2026. Portada orientada al primer uso
+
+Registro gratuito visible, precio posterior sin tarjeta, demo en primer plano y acceso de alumno separado. Se corrigen Escape en WebKit y etiquetas pegadas de demo a 320 px. Precio e idiomas conservados. Metadatos de la portada habilitados solo en producción principal; las rutas privadas siguen noindex. 56 recorridos públicos y seis públicos de PWA aprobados; 142 unitarias, 134 DB, tipos, lint y build aprobados, con compilación de nuevo tras el ajuste final. Publicación pendiente de verificar. Estado por recorrido, evidencia y límites en RELEASE_READINESS, sección Portada, entrada y PWA pública. Sin migración ni activaciones nuevas.
+
+
 ## 08/11/2026. Mensualidad individual
 
 Leer primero RELEASE_READINESS, sección Precio mensual individual. Implementados precio especial por contrato desde la próxima renovación, duración opcional, último mes proporcional, revisión antes de confirmar, historial y anulación. Plan general, matrícula, deuda y períodos anteriores conservados. Migraciones 105 y 106 aplicadas en staging y producción con copia previa y 24 tablas conservadas en la migración principal. Código publicado y comprobado en ambos dominios, con versión, CI y alias en RELEASE_READINESS.

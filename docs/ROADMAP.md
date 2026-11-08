@@ -1,5 +1,10 @@
 # Roadmap vigente
 
+## 08/11/2026. Claridad de contratación y acceso
+
+Implementados portada con prueba sin tarjeta, registro prioritario, acceso personal, precio e inclusiones legibles y metadatos públicos acotados. Navegador, PWA pública y controles de código aprobados. Publicación pendiente de verificar; estado efectivo en RELEASE_READINESS. La activación de Square y biometría conserva sus requisitos previos.
+
+
 ## 08/11/2026. Precio individual de una mensualidad
 
 Implementado cambio desde próxima renovación, temporal o indefinido, con vista previa, acuerdo, recuperación y anulación. Migraciones 105/106 en ambos entornos. Planes y cuotas existentes conservados. Pruebas de DB, móvil y Square Sandbox ES/IE en RELEASE_READINESS; el cobro de la renovación futura todavía no ha transcurrido. Código publicado y verificado en ambos dominios, con CI y puertas propias del mismo commit aprobadas; cierre exacto en RELEASE_READINESS. No habilita cobros deportivos reales.

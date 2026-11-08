@@ -1,5 +1,12 @@
 # Entrega y reanudación
 
+## 08/11/2026. Portada y accesos públicos
+
+Leer primero RELEASE_READINESS, sección Portada, entrada y PWA pública. Cambios en landing-page, site-header, pricing, public-site, landing.css y metadatos de la página pública. Nuevo playwright.public.config.ts reproducible, con orígenes permitidos, sin envíos de formularios ni operaciones externas. 56 recorridos y seis comprobaciones públicas de PWA aprobados. Artefactos y crítica/auditoría/revisión secuencial en docs/qa/20261108-public-entry. Publicación pendiente de verificar. Sin migración ni cambios privados. Square real y biometría siguen cerrados.
+
+Limitaciones: no es una revisión nueva de todos los paneles; no demuestra conversión comercial, iPhone físico ni nueva entrega de correo. Un caso original de teclado se ejecuta en Chrome y se excluye de la variante WebKit por su configuración de tabulación, reproducida igual en la versión anterior. Se conserva el caso y su aserción. Los fallos del inspector general de estilo no se presentan como aprobados; motivos y correcciones en review.md. Cerrar servidores locales y comprobar alias y CI antes de entregar.
+
+
 ## 08/11/2026. Precio individual desde próxima renovación
 
 Requisito económico confirmado: desde la próxima renovación, sin devolución ni modificación del período pagado. Mantener planes y contratos originales. Nuevos archivos: student-price.tsx, student-price-actions.ts, payments/student-price.ts, student-price.css y migraciones 105/106. Conciliación Square, creación de cuotas manuales, exportación y bajas utilizan la misma regla. El pagador ve su próximo importe mediante su enlace existente.

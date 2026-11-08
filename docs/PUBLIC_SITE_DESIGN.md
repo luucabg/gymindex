@@ -1,5 +1,21 @@
 # Dirección de la web pública
 
+## Revisión de entrada y contratación, 08/11/2026
+
+Alcance: portada, navegación pública, calculadora de precios y entrada a registro o portal del alumno. Se conserva la marca, Manrope, azul, fotografía aportada y demostraciones. No cambia planes, contratos, permisos ni activaciones. La autorización del propietario permite implementar y publicar las correcciones verificadas. Las revisiones se ejecutan en el agente principal.
+
+Comprobado antes de editar: a 1440 y 390 px, la acción principal lleva a #asistencia, el registro es un enlace de 7 días y el acceso de alumno no está en la portada. La calculadora mensual dedica un bloque destacado al ahorro anual. Son hechos observados; que la nueva jerarquía convierta mejor es una hipótesis, no una venta demostrada.
+
+Dirección: el producto demuestra su utilidad. Titular y registro a la izquierda, demo interactiva legible a la derecha; en móvil, acción y condiciones primero, producto después. La fotografía deportiva acompaña los beneficios más abajo. Se hereda el sistema visual existente. El sorteo de tasteskill ofreció type-only-statement, quiet-instrument y product-performs; se elige el tercero por el panel funcional ya disponible. Se descartan las fotografías de cielo y la tabla de varios planes del sorteo: no corresponden a esta marca ni a su único plan. No se añaden activos ni bibliotecas.
+
+Argumento y prueba: gestión de academia desde móvil, demostrada por alumnos y clases de ejemplo; seguimiento, demostrado por la ficha y los grados; precio, demostrado por la calculadora de sedes; prueba sin tarjeta, contrastada con el alta existente. Sin testimonios, cifras de adopción ni promesas de reconocimiento o cobros deportivos activos.
+
+Referencias ejecutadas: captura real de gymdesk.com, adoptando el registro explícito y la explicación de la tarjeta, sin copiar composición, vídeos ni prueba social. Consulta autenticada gratuita de 21st: `gym management SaaS hero product demo free trial pricing`. Inspeccionado el preview de pricing de rlzee, https://cdn.21st.dev/user_2xC9dg7Ft8vciGp8PLVswJWVPhx/pricing/default/preview.1750814683163.png. Se adopta la proximidad de importe, acción e inclusiones; se rechazan el tema oscuro, dos planes y el hero con escultura de kedhareswer. Sin recuperar código ni gastar créditos. Arc MCP no está expuesto en esta sesión: catálogo público consultado y referencia accordion como alternativa; se conservan details/summary nativos.
+
+Base de criterio: [NN/g, diseño de portadas](https://www.nngroup.com/articles/homepage-design-principles/), [reconocimiento frente a recuerdo](https://www.nngroup.com/articles/recognition-and-recall/) y [divulgación progresiva](https://www.nngroup.com/articles/progressive-disclosure/). Se aplican a acciones visibles, vocabulario concreto y detalle bajo demanda. No prueban por sí solos una mejora comercial de GymIndex. Context7 no está expuesto; se consulta [Next.js Link](https://nextjs.org/docs/app/api-reference/components/link) para precarga y navegación.
+
+Verificación ejecutada: 56 recorridos públicos y seis públicos de PWA, siete anchuras, capturas abiertas y correcciones de alineación, lectura y navegación. Estado alojado y límites en RELEASE_READINESS. La cronología que sigue conserva el encargo de octubre; no sustituye el estado comercial vigente.
+
 Encargo del 16 de octubre de 2026. Página explicativa con animaciones y referencias aportadas por el propietario. No desarrolla el panel ni los proveedores.
 
 ## Direction contract

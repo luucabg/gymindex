@@ -91,3 +91,11 @@ Estas referencias describen APIs. No prueban una conexión realizada ni autoriza
 La documentación y la aceptación de Sandbox no sustituyen observar una factura de la renovación futura. La API del proyecto conserva Square-Version 2026-09-16.
 
 - https://react.dev/learn/manipulating-the-dom-with-refs . Consultado el 08/11/2026 para enfocar un nodo después de que React actualice el DOM.
+
+## Portada y entrada pública, 08/11/2026
+
+NN/g: https://www.nngroup.com/articles/homepage-design-principles/, https://www.nngroup.com/articles/recognition-and-recall/ y https://www.nngroup.com/articles/progressive-disclosure/. Guían claridad y reconocimiento; no acreditan resultados comerciales de Gymindex.
+
+Next.js, documentación oficial consultada: https://nextjs.org/docs/app/api-reference/components/link y https://nextjs.org/docs/app/api-reference/functions/generate-metadata. Context7 no está disponible en esta sesión. Las precargas de cuenta se desactivan y los metadatos de portada se limitan al entorno principal.
+
+Arc: catálogo https://uiarc.dev/r/catalog.json y https://uiarc.dev/components/accordion/markdown, como alternativa pública al MCP no expuesto. Consulta real de 21st y visita de Gymdesk en PUBLIC_SITE_DESIGN. Sin compra ni recuperación de código.

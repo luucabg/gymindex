@@ -58,6 +58,7 @@ Abrir http://127.0.0.1:3000/es, http://127.0.0.1:3000/en o http://127.0.0.1:3000
 | `npm run test:private` | Pruebas privadas en Supabase local, en escritorio y móvil. Requiere Docker, `E2E_PRIVATE_ENABLED=1` y credenciales del entorno local. Rechaza proyectos alojados. |
 | `npm run test:release` | Compila y prueba recorridos críticos con Auth local, Chrome y WebKit móvil de 320 px. Sin peticiones a pasarelas externas. |
 | `npm run test:e2e` | Recorridos de escritorio y móvil con Playwright. |
+| `node node_modules/@playwright/test/cli.js test --config playwright.public.config.ts` | Portada, demo, precios y accesos en Chrome y WebKit. Solo lectura y ejemplos locales, sin enviar formularios. |
 
 Las pruebas de navegador usan Google Chrome instalado. La configuración puede adaptarse al Chromium de Playwright en CI. El servidor de pruebas se inicia automáticamente si no existe uno local.
 

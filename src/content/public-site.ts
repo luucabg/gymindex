@@ -2,14 +2,22 @@ export type Locale = "es" | "en" | "pt";
 
 export const copy = {
   es: {
+    conversion: {
+      noCard: "Sin tarjeta. Tú decides si continúas.", price: "Después, 49 €/mes por la primera sede.", viewPrices: "Ver precios", student: "Soy alumno", studentIntro: "¿Vienes a entrenar?", demoHint: "Prueba las pestañas y conoce tu próximo panel.", trialNote: "Prueba sin tarjeta. Elige tu plan solo si decides continuar.", availability: "Cobros automáticos con Square y reconocimiento facial: pendientes de activación.",
+      faqs: [
+        { q: "¿Necesito tarjeta para probarlo?", a: "No. Creas tu cuenta y los 7 días empiezan al crear tu equipo. No hay ningún cobro automático al terminar. Si decides continuar, contratas desde tu panel. Si no, conservas 30 días para descargar tus datos antes del borrado, con los avisos y límites de conservación aplicables." },
+        { q: "¿Y si mis alumnos ya han pagado en otra plataforma?", a: "Puedes importar sus fichas por CSV y registrar hasta qué día están pagados. La cuota nueva empieza después de ese período. Antes, debes detener la renovación en la plataforma anterior; gymindex no la cancela por ti." },
+        { q: "¿Se cobran automáticamente las cuotas de mis alumnos?", a: "Ya puedes gestionar cuotas, registrar pagos recibidos y localizar pendientes. La conexión de Square para cobros automáticos sigue pendiente de activación. Pagar la suscripción de gymindex con Stripe no activa los cobros de tus alumnos." },
+      ],
+    },
     metaTitle: "gymindex | Menos gestión. Más tatami.",
     metaDescription: "Gestiona alumnos, clases, asistencias, grados y cuotas de tu academia desde un solo lugar.",
     skip: "Saltar al contenido", nav: ["Producto", "Tu academia", "Precios", "Preguntas"], signIn: "Iniciar sesión", preview: "Explorar gymindex", menu: "Abrir menú", closeMenu: "Cerrar menú", language: "Cambiar idioma",
     labels: { navigation: "Navegación principal", footer: "Navegación del pie", inventory: "Ejemplo visual de inventario", academyType: "Tipo de academia", nextWeek: "Tu próxima semana", academy: "Tu academia", weekdays: ["L", "M", "X", "J", "V"], billing: "Periodo de facturación", demo: "Secciones de la demostración" },
     hero: ["Menos gestión.", "Más"], heroWords: ["tatami.", "equipo.", "progreso."], heroAccessible: "Menos gestión. Más tatami.",
     eyebrow: "Tu academia, organizada",
-    intro: "Registra asistencias, sigue sus grados y controla cuotas y renovaciones.", trial: "7 días gratis",
-    primary: "Ver cómo funciona", secondary: "Explorar la plataforma",
+    intro: "Alumnos, clases, asistencias y cuotas de tu academia. En el móvil y en el ordenador.", trial: "7 días gratis",
+    primary: "Probar 7 días gratis", secondary: "Ver la demo",
     photoAlt: "Dos practicantes de jiu-jitsu entrenando con kimono en el tatami", photoCaption: "La clase termina.", photoSub: "Su progreso continúa.",
     disciplines: ["Jiu-jitsu", "Judo", "Muay Thai", "MMA", "Grappling", "Karate", "Taekwondo", "Kickboxing", "Aikido", "Lucha", "Fitness"],
     productTitle: ["Cada clase cuenta.", "Cada alumno, también."],
@@ -42,7 +50,7 @@ export const copy = {
     },
     inventory: { title: "Y ese kimono, ¿está pagado?", body: "Controla el stock de kimonos y equipación, los pagos y las entregas pendientes.", product: "Kimono de entrenamiento", variant: "Azul / A2", stock: "En stock", unit: "unidades disponibles", sale: "Venta de kimono", paid: "Pagada", delivery: "Pendiente de entrega" },
     pricing: {
-      title: ["Una academia en orden.", "Un precio claro."], body: "Empieza con una sede. Añade más cuando tu equipo crezca.", monthly: "Mensual", annual: "Anual", annualSaving: "Ahorra 2 meses con el pago anual", plan: "Tu academia", periodMonth: "/mes", periodYear: "/año", afterTrial: "Después de la prueba gratuita", sites: "Número de sedes", subtract: "Quitar una sede", add: "Añadir una sede", included: "Tu día a día, en un solo lugar", perSite: "Cada sede adicional", members: "alumnos activos incluidos", features: ["Alumnos, clases y seguimiento de grados", "Asistencia manual y fotos de clase", "Cuotas, pagos y renovaciones", "Inventario y gestión de varias sedes"], cta: "Empezar 7 días gratis", first: "Primera sede", additional: "Sedes adicionales", noAdditional: "Sin sedes adicionales", savings: "de ahorro al año", save: "Ahorras", savePotential: "Ahorra", discount: "menos", annualLabel: "Con el plan anual", compare: "frente al pago mensual", billed: "Facturación anual", annualTotal: "Total anual", note: "Las comisiones por cobrar a tus alumnos dependen de tu proveedor.",
+      title: ["Un precio claro.", "Para tu academia."], body: "Empieza con una sede. Añade más cuando tu equipo crezca.", monthly: "Mensual", annual: "Anual", annualSaving: "Ahorra 2 meses con el pago anual", plan: "Tu academia", periodMonth: "/mes", periodYear: "/año", afterTrial: "Después de la prueba gratuita", sites: "Número de sedes", subtract: "Quitar una sede", add: "Añadir una sede", included: "Tu día a día, en un solo lugar", perSite: "Cada sede adicional", members: "alumnos activos incluidos", features: ["Alumnos, clases y seguimiento de grados", "Asistencia manual y fotos de clase", "Cuotas, pagos y renovaciones", "Inventario y gestión de varias sedes"], cta: "Empezar 7 días gratis", first: "Primera sede", additional: "Sedes adicionales", noAdditional: "Sin sedes adicionales", savings: "de ahorro al año", save: "Ahorras", savePotential: "Ahorra", discount: "menos", annualLabel: "Con el plan anual", compare: "frente al pago mensual", billed: "Facturación anual", annualTotal: "Total anual", note: "Las comisiones por cobrar a tus alumnos dependen de tu proveedor.",
     },
     faqTitle: "Resolvemos tus dudas.",
     faqs: [
@@ -53,16 +61,24 @@ export const copy = {
       { q: "¿Sirve para varias disciplinas o sedes?", a: "Sí. Puedes organizar BJJ, judo, Muay Thai, MMA, karate y otras actividades dentro de la misma academia, y consultar cada sede por separado." },
       { q: "¿Cómo cambia el precio al añadir sedes?", a: "La primera sede cuesta 49 € al mes y cada sede adicional, 29 €. Con pago anual son 490 € y 290 €, respectivamente. Cada sede incluye 500 alumnos activos. Las comisiones por cobrar a tus alumnos dependen de tu proveedor." },
     ],
-    final: ["La próxima clase", "merece toda tu atención."], finalBody: "Prueba gymindex gratis durante 7 días.", finalCta: "Empezar 7 días gratis", copyright: "gymindex. Todos los derechos reservados.",
+    final: ["Tu academia.", "A tu ritmo."], finalBody: "Prueba gymindex gratis durante 7 días.", finalCta: "Empezar 7 días gratis", copyright: "gymindex. Todos los derechos reservados.",
   },
   en: {
+    conversion: {
+      noCard: "No card. You decide whether to continue.", price: "Then €49/month for your first location.", viewPrices: "View pricing", student: "I am a student", studentIntro: "Here to train?", demoHint: "Try the tabs and explore your next dashboard.", trialNote: "Try without a card. Choose a plan only if you decide to continue.", availability: "Automatic Square payments and facial recognition are awaiting activation.",
+      faqs: [
+        { q: "Do I need a card to try it?", a: "No. Create your account; the 7 days start when you create your team. There is no automatic charge at the end. If you want to continue, subscribe from your dashboard. Otherwise, you have 30 days to download your data before deletion, subject to the applicable retention notices and safeguards." },
+        { q: "What if students have already paid on another platform?", a: "Import their records by CSV and record the date they are paid through. Their new fee starts after that period. You must stop renewal on the previous platform first; gymindex does not cancel it for you." },
+        { q: "Are my students charged automatically?", a: "You can already manage fees, record payments received and find outstanding amounts. The Square connection for automatic collection is still awaiting activation. Paying for gymindex through Stripe does not activate student payments." },
+      ],
+    },
     metaTitle: "gymindex | Less admin. More mat time.",
     metaDescription: "Manage your academy’s students, classes, attendance, grades and fees in one place.",
     skip: "Skip to content", nav: ["Product", "Your academy", "Pricing", "Questions"], signIn: "Sign in", preview: "Explore gymindex", menu: "Open menu", closeMenu: "Close menu", language: "Change language",
     labels: { navigation: "Main navigation", footer: "Footer navigation", inventory: "Inventory visual example", academyType: "Academy type", nextWeek: "Your next week", academy: "Your academy", weekdays: ["M", "T", "W", "T", "F"], billing: "Billing period", demo: "Demo sections" },
     hero: ["Less admin.", "More"], heroWords: ["mat time.", "progress.", "team time."], heroAccessible: "Less admin. More mat time.",
     eyebrow: "Your academy, organised",
-    intro: "Record attendance, track grades and manage fees and renewals.", trial: "7 days free", primary: "See how it works", secondary: "Explore the platform",
+    intro: "Your academy’s students, classes, attendance and fees. On your phone and computer.", trial: "7 days free", primary: "Try 7 days free", secondary: "Try the demo",
     photoAlt: "Two jiu-jitsu practitioners training in gis on the mats", photoCaption: "The class ends.", photoSub: "Their progress continues.",
     disciplines: ["Jiu-jitsu", "Judo", "Muay Thai", "MMA", "Grappling", "Karate", "Taekwondo", "Kickboxing", "Aikido", "Wrestling", "Fitness"],
     productTitle: ["Every class counts.", "So does every student."],
@@ -92,7 +108,7 @@ export const copy = {
     },
     inventory: { title: "Has that gi been paid for?", body: "Track gi and equipment stock, payments and pending deliveries.", product: "Training gi", variant: "Blue / A2", stock: "In stock", unit: "units available", sale: "Gi sale", paid: "Paid", delivery: "Awaiting delivery" },
     pricing: {
-      title: ["An organised academy.", "A clear price."], body: "Start with one location. Add more as your team grows.", monthly: "Monthly", annual: "Annual", annualSaving: "Save 2 months with annual billing", plan: "Your academy", periodMonth: "/month", periodYear: "/year", afterTrial: "After your free trial", sites: "Number of locations", subtract: "Remove a location", add: "Add a location", included: "Your day to day, in one place", perSite: "Each additional location", members: "active students included", features: ["Students, classes and grade tracking", "Manual attendance and class photos", "Fees, payments and renewals", "Inventory and multiple locations"], cta: "Start 7 days free", first: "First location", additional: "Additional locations", noAdditional: "No additional locations", savings: "saved per year", save: "You save", savePotential: "Save", discount: "less", annualLabel: "With annual billing", compare: "compared with monthly billing", billed: "Billed annually", annualTotal: "Annual total", note: "Fees for collecting student payments depend on your provider.",
+      title: ["One clear price.", "Your whole academy."], body: "Start with one location. Add more as your team grows.", monthly: "Monthly", annual: "Annual", annualSaving: "Save 2 months with annual billing", plan: "Your academy", periodMonth: "/month", periodYear: "/year", afterTrial: "After your free trial", sites: "Number of locations", subtract: "Remove a location", add: "Add a location", included: "Your day to day, in one place", perSite: "Each additional location", members: "active students included", features: ["Students, classes and grade tracking", "Manual attendance and class photos", "Fees, payments and renewals", "Inventory and multiple locations"], cta: "Start 7 days free", first: "First location", additional: "Additional locations", noAdditional: "No additional locations", savings: "saved per year", save: "You save", savePotential: "Save", discount: "less", annualLabel: "With annual billing", compare: "compared with monthly billing", billed: "Billed annually", annualTotal: "Annual total", note: "Fees for collecting student payments depend on your provider.",
     },
     faqTitle: "Your questions, answered.",
     faqs: [
@@ -103,9 +119,17 @@ export const copy = {
       { q: "Does it support multiple disciplines or locations?", a: "Yes. You can organise BJJ, judo, Muay Thai, MMA, karate and other activities within the same academy, and view each location separately." },
       { q: "How does adding locations affect the price?", a: "The first location is €49 per month and each additional location is €29. Annual billing is €490 and €290 respectively. Each location includes 500 active students. Fees for collecting student payments depend on your provider." },
     ],
-    final: ["Your next class", "deserves your full attention."], finalBody: "Try gymindex free for 7 days.", finalCta: "Start 7 days free", copyright: "gymindex. All rights reserved.",
+    final: ["Your academy.", "At your pace."], finalBody: "Try gymindex free for 7 days.", finalCta: "Start 7 days free", copyright: "gymindex. All rights reserved.",
   },
   pt: {
+    conversion: {
+      noCard: "Sem cartão. Tu decides se continuas.", price: "Depois, 49 €/mês pela primeira academia.", viewPrices: "Ver preços", student: "Sou aluno", studentIntro: "Vens treinar?", demoHint: "Experimenta os separadores e conhece o teu próximo painel.", trialNote: "Experimenta sem cartão. Escolhe um plano apenas se decidires continuar.", availability: "Cobranças automáticas com Square e reconhecimento facial: aguardam ativação.",
+      faqs: [
+        { q: "Preciso de cartão para experimentar?", a: "Não. Cria a tua conta; os 7 dias começam quando crias a tua equipa. Não há cobrança automática no fim. Se quiseres continuar, subscreve no teu painel. Caso contrário, tens 30 dias para descarregar os dados antes da eliminação, com os avisos e as salvaguardas de conservação aplicáveis." },
+        { q: "E se os alunos já pagaram noutra plataforma?", a: "Podes importar as fichas por CSV e registar até que dia estão pagas. A nova mensalidade começa depois desse período. Antes, deves parar a renovação na plataforma anterior; o gymindex não a cancela por ti." },
+        { q: "As mensalidades dos alunos são cobradas automaticamente?", a: "Já podes gerir mensalidades, registar pagamentos recebidos e encontrar valores em falta. A ligação ao Square para cobrança automática aguarda ativação. Pagar a subscrição do gymindex com Stripe não ativa as cobranças dos alunos." },
+      ],
+    },
     "metaTitle": "gymindex | Menos gestão. Mais tatami.",
     "metaDescription": "Gere alunos, aulas, presenças, graduações e quotas da tua academia num só lugar.",
     "skip": "Saltar para o conteúdo",
@@ -148,10 +172,10 @@ export const copy = {
     ],
     "heroAccessible": "Menos gestão. Mais tatami.",
     "eyebrow": "A tua academia, organizada",
-    "intro": "Regista presenças, acompanha graduações e gere quotas e renovações.",
+    "intro": "Alunos, aulas, presenças e mensalidades da tua academia. No telemóvel e no computador.",
     "trial": "7 dias grátis",
-    "primary": "Ver como funciona",
-    "secondary": "Explorar a plataforma",
+    "primary": "Experimentar 7 dias grátis",
+    "secondary": "Ver a demo",
     "photoAlt": "Dois praticantes de jiu-jitsu a treinar de quimono no tatami",
     "photoCaption": "A aula termina.",
     "photoSub": "O progresso continua.",
@@ -331,8 +355,8 @@ export const copy = {
     },
     "pricing": {
       "title": [
-        "Uma academia organizada.",
-        "Um preço claro."
+        "Um preço claro.",
+        "A tua academia."
       ],
       "body": "Começa com uma academia. Acrescenta mais quando a equipa crescer.",
       "monthly": "Mensal",
@@ -396,8 +420,8 @@ export const copy = {
       }
     ],
     "final": [
-      "A próxima aula",
-      "merece toda a tua atenção."
+      "A tua academia.",
+      "Ao teu ritmo."
     ],
     "finalBody": "Experimenta o gymindex grátis durante 7 dias.",
     "finalCta": "Começar 7 dias grátis",

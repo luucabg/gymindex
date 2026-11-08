@@ -1,5 +1,12 @@
 # Auditoría UX/UI de gymindex
 
+## 08/11/2026. Portada y entradas
+
+Cobertura: portada, menú, demo, precios, FAQ y entradas a registro, academia y alumno en ES/EN/PT. No se declaran revisados de nuevo todos los módulos privados. Se aplican Impeccable, referencias gratuitas Arc/21st y revisión de composición y contenido de Unslop, con comprobación de interacción Emil en el mismo agente. Investigación, elección y rechazos en PUBLIC_SITE_DESIGN; evaluaciones y dictamen acotado en qa/20261108-public-entry/review.md.
+
+Corregidos el registro relegado a enlace secundario, navegación inicial que llevaba a una función pendiente, condiciones de prueba poco visibles y acceso personal ausente de portada. La hipótesis de mejorar conversión no se presenta como resultado medido. Regresiones observadas y corregidas: Escape tras clic sin foco en WebKit y etiquetas juntas a 320 px; pruebas fallidas conservadas en los registros locales y repetidas con éxito. Detector estático limpio; revisión visual en siete anchuras y 56 recorridos públicos aprobados. Seis públicos de PWA aprobados. Capturas antes/después en la carpeta QA. Publicación pendiente de verificar; cierre en RELEASE_READINESS.
+
+
 ## 08/11/2026. Cambiar solo la mensualidad de un alumno
 
 Intervención acotada en la ficha, Cuota y acceso. El profesor ve precio general, período actual y próxima cuota confirmada; el diálogo existente contiene precio y duración y pasa a una revisión económica antes de guardar. Reutiliza TaskDialog con cierre opcional para la ficha, fechas y validación nativas, foco, espera y conservación del borrador. La anulación requiere otra confirmación y el precio del otro alumno no cambia. No se añaden cargos ni correos automáticos.
