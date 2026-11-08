@@ -8,7 +8,9 @@ Se ejecutaron 56 casos sobre compilación final con Chrome escritorio/móvil y W
 
 PWA pública: nodo local con --payments-disabled, configuración PWA existente y filtro de las pruebas forms wait for hydration y localized installation, valid icons. Seis casos aprobados con Chrome, Android y WebKit: manifiestos, iconos, instrucciones y caché limitada a icono/fallback sin datos privados. Requiere la configuración local aislada existente; no se ha ejecutado la parte privada con fixtures de alumnos.
 
-Guion de recepción en iPhone: abrir /es y localizar Probar 7 días gratis, condiciones y precio; abrir Soy alumno y comprobar que no se ofrece crear equipo como destino; volver a la demo y tocar Alumnos/Clases/Cobros; calcular dos sedes y anual; abrir y cerrar menú tocando fuera. La prueba física y comprensión con un entrenador siguen pendientes. No se solicita contratar ni hacer cargos. Publicación pendiente de verificar; cierre exacto en RELEASE_READINESS.
+Guion de recepción en iPhone: abrir /es y localizar Probar 7 días gratis, condiciones y precio; abrir Soy alumno y comprobar que no se ofrece crear equipo como destino; volver a la demo y tocar Alumnos/Clases/Cobros; calcular dos sedes y anual; abrir y cerrar menú tocando fuera. La prueba física y comprensión con un entrenador siguen pendientes. No se solicita contratar ni hacer cargos. Publicado y comprobado en producción y staging, con CI, puertas propias y alias del mismo commit aprobados; cierre exacto en RELEASE_READINESS.
+
+Cierre: 4888e214b22276fddb83cf5451efdb2539fba4b7 publicado; catorce recorridos públicos nuevos aprobados por dominio y prueba táctil WebKit en producción. Sin envíos de formularios ni cobros. Versión, despliegues, evidencia y límites en RELEASE_READINESS.
 
 
 ## 08/11/2026. Mensualidad individual

@@ -2,7 +2,9 @@
 
 ## 08/11/2026. Portada orientada al primer uso
 
-Registro gratuito visible, precio posterior sin tarjeta, demo en primer plano y acceso de alumno separado. Se corrigen Escape en WebKit y etiquetas pegadas de demo a 320 px. Precio e idiomas conservados. Metadatos de la portada habilitados solo en producción principal; las rutas privadas siguen noindex. 56 recorridos públicos y seis públicos de PWA aprobados; 142 unitarias, 134 DB, tipos, lint y build aprobados, con compilación de nuevo tras el ajuste final. Publicación pendiente de verificar. Estado por recorrido, evidencia y límites en RELEASE_READINESS, sección Portada, entrada y PWA pública. Sin migración ni activaciones nuevas.
+Registro gratuito visible, precio posterior sin tarjeta, demo en primer plano y acceso de alumno separado. Se corrigen Escape en WebKit y etiquetas pegadas de demo a 320 px. Precio e idiomas conservados. Metadatos de la portada habilitados solo en producción principal; las rutas privadas siguen noindex. 56 recorridos públicos y seis públicos de PWA aprobados; 142 unitarias, 134 DB, tipos, lint y build aprobados, con compilación de nuevo tras el ajuste final. Publicado y comprobado en producción y staging, con CI, puertas propias y alias del mismo commit aprobados. Estado por recorrido, evidencia y límites en RELEASE_READINESS, sección Portada, entrada y PWA pública. Sin migración ni activaciones nuevas.
+
+Cierre: 4888e214b22276fddb83cf5451efdb2539fba4b7 publicado; catorce recorridos públicos nuevos aprobados por dominio y prueba táctil WebKit en producción. Sin envíos de formularios ni cobros. Versión, despliegues, evidencia y límites en RELEASE_READINESS.
 
 
 ## 08/11/2026. Mensualidad individual

@@ -2,9 +2,11 @@
 
 ## 08/11/2026. Portada y accesos públicos
 
-Leer primero RELEASE_READINESS, sección Portada, entrada y PWA pública. Cambios en landing-page, site-header, pricing, public-site, landing.css y metadatos de la página pública. Nuevo playwright.public.config.ts reproducible, con orígenes permitidos, sin envíos de formularios ni operaciones externas. 56 recorridos y seis comprobaciones públicas de PWA aprobados. Artefactos y crítica/auditoría/revisión secuencial en docs/qa/20261108-public-entry. Publicación pendiente de verificar. Sin migración ni cambios privados. Square real y biometría siguen cerrados.
+Leer primero RELEASE_READINESS, sección Portada, entrada y PWA pública. Cambios en landing-page, site-header, pricing, public-site, landing.css y metadatos de la página pública. Nuevo playwright.public.config.ts reproducible, con orígenes permitidos, sin envíos de formularios ni operaciones externas. 56 recorridos y seis comprobaciones públicas de PWA aprobados. Artefactos y crítica/auditoría/revisión secuencial en docs/qa/20261108-public-entry. Publicado y comprobado en producción y staging, con CI, puertas propias y alias del mismo commit aprobados. Sin migración ni cambios privados. Square real y biometría siguen cerrados.
 
-Limitaciones: no es una revisión nueva de todos los paneles; no demuestra conversión comercial, iPhone físico ni nueva entrega de correo. Un caso original de teclado se ejecuta en Chrome y se excluye de la variante WebKit por su configuración de tabulación, reproducida igual en la versión anterior. Se conserva el caso y su aserción. Los fallos del inspector general de estilo no se presentan como aprobados; motivos y correcciones en review.md. Cerrar servidores locales y comprobar alias y CI antes de entregar.
+Limitaciones: no es una revisión nueva de todos los paneles; no demuestra conversión comercial, iPhone físico ni nueva entrega de correo. Un caso original de teclado se ejecuta en Chrome y se excluye de la variante WebKit por su configuración de tabulación, reproducida igual en la versión anterior. Se conserva el caso y su aserción. Los fallos del inspector general de estilo no se presentan como aprobados; motivos y correcciones en review.md. Servidores y sesiones de navegador locales cerrados. Alias y CI comprobados antes de entregar.
+
+Cierre: 4888e214b22276fddb83cf5451efdb2539fba4b7 publicado; catorce recorridos públicos nuevos aprobados por dominio y prueba táctil WebKit en producción. Sin envíos de formularios ni cobros. Versión, despliegues, evidencia y límites en RELEASE_READINESS.
 
 
 ## 08/11/2026. Precio individual desde próxima renovación

@@ -2,7 +2,9 @@
 
 ## 08/11/2026. Claridad de contratación y acceso
 
-Implementados portada con prueba sin tarjeta, registro prioritario, acceso personal, precio e inclusiones legibles y metadatos públicos acotados. Navegador, PWA pública y controles de código aprobados. Publicación pendiente de verificar; estado efectivo en RELEASE_READINESS. La activación de Square y biometría conserva sus requisitos previos.
+Implementados portada con prueba sin tarjeta, registro prioritario, acceso personal, precio e inclusiones legibles y metadatos públicos acotados. Navegador, PWA pública y controles de código aprobados. Publicado y comprobado en producción y staging, con CI, puertas propias y alias del mismo commit aprobados; estado efectivo en RELEASE_READINESS. La activación de Square y biometría conserva sus requisitos previos.
+
+Cierre: 4888e214b22276fddb83cf5451efdb2539fba4b7 publicado; catorce recorridos públicos nuevos aprobados por dominio y prueba táctil WebKit en producción. Sin envíos de formularios ni cobros. Versión, despliegues, evidencia y límites en RELEASE_READINESS.
 
 
 ## 08/11/2026. Precio individual de una mensualidad

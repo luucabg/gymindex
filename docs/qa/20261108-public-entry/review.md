@@ -19,7 +19,7 @@ PRODUCT.md y DESIGN.md conservan la marca. La composición de esta portada queda
 | Móvil | Adaptación comprobada | Siete anchuras de 320 a 1440, sin desbordamiento. Demo a tres columnas en la anchura mínima, sin etiquetas pegadas |
 | Acceso personal | Comprobado | Soy alumno conserva el destino training al entrar o registrarse |
 | Precio | Comprobado | Importes 49/29 y 490/290 conservados, cálculo de sedes y ahorro, sin contratar al seleccionar |
-| Metadatos | Implementado | Solo el host principal en entorno production permite indexar la portada. Staging, desarrollo, previews y rutas de acceso conservan noindex; contraste alojado pendiente |
+| Metadatos | Comprobado | Solo el host principal en entorno production permite indexar la portada. Staging, desarrollo, previews y rutas de acceso conservan noindex; contraste alojado aprobado en los tres idiomas de ambos dominios |
 
 ## ceiling
 
@@ -27,7 +27,7 @@ Se mantiene la expresión visual existente. No se añaden adornos, prueba social
 
 ## material_fixes
 
-Resueltos: titular centrado dentro de un bloque alineado a la izquierda; encabezado de precio demasiado largo; descuento y grupos de demo pequeños; Escape fuera de header en WebKit; etiquetas pegadas a 320 px. Las dos últimas correcciones tienen reproducción fallida y repetición aprobada. La política de indexación se contrasta de nuevo en los dominios publicados antes del cierre.
+Resueltos: titular centrado dentro de un bloque alineado a la izquierda; encabezado de precio demasiado largo; descuento y grupos de demo pequeños; Escape fuera de header en WebKit; etiquetas pegadas a 320 px. Las dos últimas correcciones tienen reproducción fallida y repetición aprobada. La política de indexación se ha contrastado en los dominios publicados: principal indexable y staging noindex.
 
 ## keep
 
@@ -42,3 +42,96 @@ Se conserva la prueba original de tabulación en Chrome. WebKit móvil omite por
 Las tipografías se ven más finas en este WebKit de Windows tanto antes como después, con pesos calculados 570/650 y la misma fuente cargada. No se introduce una corrección global de fuente sin reproducirlo en iPhone físico. Las capturas no sustituyen la validación del teléfono ni del entrenador.
 
 Medición de alcance limitado: props JSON de la cabecera de 8455 a 239 bytes; no equivale al tamaño total de la página ni a ahorro facturado. CSS nuevo comprimido: 1807 bytes. Sin dependencias nuevas. Los borradores, cuentas, cuotas, pagos, RLS y retención no cambian.
+
+## Publicación comprobada
+
+Cierre de publicación: código 4888e214b22276fddb83cf5451efdb2539fba4b7, CI 42524396727 aprobada. Producción dpl_DQAcRLwpaTnADvsh6bmzZ8kcky7L y staging dpl_BJhnkpysPPd1Cc1ALbU8AgGwoKUQ, ambos READY, puerta propia del mismo commit aprobada y alias comprobados. Diecisiete controles HTTP, metadatos ES/EN/PT y esquema 106 comprobados. Veintiocho recorridos públicos adicionales aprobados en los dos dominios, Chrome y WebKit, sin enviar formularios. Toques de WebKit comprobados en producción para registro, alumno, menú y precio anual de dos sedes. Sin errores de página. No equivale a iPhone físico, nueva contratación real ni una prueba privada completa. Square deportivo real y biometría siguen cerrados.
+
+Captura .local/conversion-20261108/published-mobile.png revisada con el código publicado. La validación del teléfono físico sigue pendiente.
+
+El commit de cierre cambia únicamente siete archivos Markdown. Conserva los artefactos del código verificado y utiliza [skip ci] para no repetir la suite por el registro de resultados. La CI citada corresponde al commit de código exacto de ambos despliegues, con sus dos puertas independientes aprobadas. No se modifica la configuración de publicación ni sus controles.
+
+Evidencia saneada del cierre:
+
+```json
+{
+  "at": "2026-11-08T21:42:19.457Z",
+  "sourceCommit": "4888e214b22276fddb83cf5451efdb2539fba4b7",
+  "ci": {
+    "id": 42524396727,
+    "conclusion": "success"
+  },
+  "deployments": [
+    {
+      "name": "gymindex",
+      "id": "dpl_DQAcRLwpaTnADvsh6bmzZ8kcky7L",
+      "state": "READY",
+      "gate": true,
+      "aliased": true
+    },
+    {
+      "name": "gymindex-staging",
+      "id": "dpl_BJhnkpysPPd1Cc1ALbU8AgGwoKUQ",
+      "state": "READY",
+      "gate": true,
+      "aliased": true
+    }
+  ],
+  "httpChecks": 17,
+  "hostedBrowserTests": 28,
+  "publicMetadata": [
+    {
+      "host": "gymindex.app",
+      "locale": "es",
+      "robots": "index, follow"
+    },
+    {
+      "host": "gymindex.app",
+      "locale": "en",
+      "robots": "index, follow"
+    },
+    {
+      "host": "gymindex.app",
+      "locale": "pt",
+      "robots": "index, follow"
+    },
+    {
+      "host": "staging.gymindex.app",
+      "locale": "es",
+      "robots": "noindex, nofollow"
+    },
+    {
+      "host": "staging.gymindex.app",
+      "locale": "en",
+      "robots": "noindex, nofollow"
+    },
+    {
+      "host": "staging.gymindex.app",
+      "locale": "pt",
+      "robots": "noindex, nofollow"
+    }
+  ],
+  "schemaVersion": 106,
+  "productionRecognitionDisabled": true,
+  "noRealPaymentsActivated": true,
+  "touch": {
+    "at": "2026-11-08T21:30:16.283Z",
+    "host": "gymindex.app",
+    "engine": "WebKit",
+    "synthesizedTouch": true,
+    "physicalPhone": false,
+    "trialEntry": true,
+    "studentEntry": true,
+    "menuOutsideAndAnchor": true,
+    "annualTwoLocations": 780,
+    "pageErrors": 0,
+    "formsSubmitted": false,
+    "realCharges": false
+  },
+  "limitations": [
+    "Physical iPhone not tested",
+    "No new account, email or payment submitted",
+    "No private dashboard audit in this change"
+  ]
+}
+```
