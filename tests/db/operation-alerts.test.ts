@@ -4,6 +4,53 @@ import {database,identity,asUser,createOrg} from './harness.ts';
 import {readFile} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 
+test('retention review stays open across different batches and recovers only when the held account is resolved',async()=>{
+ const db=await database();try{
+  await db.exec('select public.configure_trial_policy(true)');
+  const accounts:string[]=[];
+  for(let i=0;i<51;i++){
+   await db.exec('reset role');
+   const owner=await identity(db,`retention-batch-${i}@example.test`);await asUser(db,owner);
+   accounts.push(await createOrg(db,'Retention batch '+i));
+  }
+  await db.exec(`reset role;
+   update public.trial_retention set trial_ends_at=now()-interval '1 day',delete_after=now()+interval '29 days',checked_at='2001-01-01';
+   update private.operation_monitor_config set enabled=true,environment='staging',origin='https://staging.gymindex.app',recipient='operator@example.org',allowed_recipients=array['operator@example.org'];`);
+  const heldAccount=accounts[0];
+  await db.query("update public.trial_retention set trial_ends_at=now()-interval '31 days',delete_after=now()-interval '1 day',checked_at='2000-01-01' where organization_id=$1",[heldAccount]);
+  await db.query("update public.saas_accounts set stripe_customer_id='cus_synthetic_retention_hold' where organization_id=$1",[heldAccount]);
+  const cycle=async()=>{
+   const result=(await db.query<{v:{processed:number;held:number}}>('select public.advance_trial_retention() v')).rows[0].v;
+   // The billing worker uses this RPC result for its operational status.
+   const error=result.held>0?'trial_retention_requires_review':null;
+   await db.query("select public.record_operation('billing',0,0,$1)",[error]);
+   await db.query("insert into private.operation_dispatches(task,status_code) values('billing',$1) on conflict(task) do update set status_code=excluded.status_code",[error?503:200]);
+   await db.exec('select private.sync_operation_alerts()');
+   return result;
+  };
+  assert.deepEqual(await cycle(),{processed:25,held:1});
+  assert.equal((await cycle()).held,1,'A batch without the held account must not claim that the incident recovered');
+  const message=(await db.query<{v:{subject:string;text:string}}>("select private.operation_notice_message(id) v from private.operation_notices where task='billing'")).rows[0].v;
+  assert.match(message.subject,/conservaci.n de datos/i);
+  assert.match(message.text,/datos se conservan/i);
+  assert.ok(!message.text.includes(heldAccount),'The operational email does not expose account identifiers');
+  for(let i=0;i<4;i++)assert.equal((await cycle()).held,1);
+  assert.deepEqual((await db.query("select kind,count(*)::int total from private.operation_notices where task='billing' group by kind")).rows,[{kind:'opened',total:1}]);
+  assert.equal((await db.query<{total:number}>('select count(*)::int total from public.organizations')).rows[0].total,51,'No academy is deleted to silence the warning');
+  assert.equal((await db.query<{state:string;reason:string}>('select state,hold_reason reason from public.trial_retention where organization_id=$1',[heldAccount])).rows[0].reason,'records_require_review');
+  // A confirmed subscription resolves the synthetic retention hold. All other
+  // accounts have a later checkpoint so the next batch processes that change.
+  await db.query("update public.saas_accounts set status='active',stripe_subscription_id='sub_synthetic_retention_hold' where organization_id=$1",[heldAccount]);
+  await db.query("update public.trial_retention set checked_at='1999-01-01' where organization_id=$1",[heldAccount]);
+  assert.equal((await cycle()).held,0);
+  assert.equal((await cycle()).held,0);
+  assert.deepEqual((await db.query("select kind,count(*)::int total from private.operation_notices where task='billing' group by kind order by kind")).rows,[{kind:'opened',total:1},{kind:'recovered',total:1}]);
+  const recovery=(await db.query<{v:{subject:string}}>("select private.operation_notice_message(id) v from private.operation_notices where task='billing' and kind='recovered'")).rows[0].v;
+  assert.match(recovery.subject,/Recuperado: Conservaci.n de datos/);
+  assert.equal((await db.query<{state:string}>('select state from public.trial_retention where organization_id=$1',[heldAccount])).rows[0].state,'converted');
+ }finally{await db.close();}
+});
+
 test('conditional mail workers tolerate fresh work after idle while stale work and continuous billing remain monitored',async()=>{
  const db=await database();try{
   const health=async()=>(await db.query<{v:Array<{task:string;attention:boolean;reasons:string[]}>}>('select public.operation_health() v')).rows[0].v;

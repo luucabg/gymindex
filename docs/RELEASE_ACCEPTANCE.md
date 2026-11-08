@@ -1,5 +1,11 @@
 # Aceptación del piloto
 
+## 08/11/2026. Avisos de conservación entre lotes
+
+Automatización: tests/db/operation-alerts.test.ts. Crear 51 academias ficticias con política habilitada; una tiene registros que impiden el borrado y las restantes siguen dentro de conservación. Procesar al menos dos lotes distintos y comprobar que el segundo no anuncia recuperación. Seis ciclos deben conservar un solo aviso abierto. Confirmar la suscripción ficticia y procesar esa cuenta: se emite una sola recuperación, con asunto Conservación de datos. No se elimina ninguna academia para resolver la alerta.
+
+Ejecutado en PostgreSQL/PGlite: regresión roja y verde; cuatro casos de alertas y trece casos dirigidos aprobados. La puerta completa aprueba 134 unitarias, 132 DB, tipos, lint y build. El envío corregido del monitor de staging se ha encontrado en Gmail. La comprobación alojada observa ciclos naturales y registros de entrega, sin invocar cobros ni crear fallos artificiales. Alcance publicado y evidencias en RELEASE_READINESS.
+
 ## 04/11/2026. Incorporación con cuota anterior
 
 Con datos ficticios y roles de Supabase local:

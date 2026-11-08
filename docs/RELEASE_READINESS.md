@@ -1,5 +1,19 @@
 # Preparación del piloto de gymindex
 
+## 08/11/2026. Avisos repetidos de recuperación en staging
+
+Versión del cambio: migración 202611080104 y prueba de regresión en operation-alerts.test.ts. Ambas bases tienen la migración aplicada, con copia previa de las dos funciones y comprobación transaccional de veintiuna tablas conservadas. No se cambian cuentas, fechas de borrado, consentimientos ni registros financieros.
+
+| Recorrido | Implementación | Prueba local | Sandbox externo | Entorno publicado | Validación humana, bloqueo y evidencia |
+| --- | --- | --- | --- | --- | --- |
+| Revisión de conservación | advance_trial_retention devuelve las retenciones pendientes de todos los lotes, conservando el máximo de 25 cuentas procesadas y sus protecciones | Regresión roja con 51 academias ficticias: el segundo lote declaraba cero retenciones. Corregida: seis ciclos mantienen una apertura y la conversión confirmada genera una sola recuperación | No requiere una llamada nueva a Stripe, Square o AWS | Migración 104 aplicada a staging y producción; veintiuna tablas sin cambios comprobadas en cada base | Una cuenta de staging sigue retenida por records_require_review. Su revisión no se resuelve borrando sus evidencias ni desactivando el monitor |
+| Aviso al propietario | Asunto Conservación de datos y explicación del borrado retenido. La recuperación conserva el mismo contexto de la apertura | Aviso sin identificadores de cuentas; deduplicación, errores, permisos y reintentos anteriores conservados | El monitor alojado envió una apertura con el texto corregido; entregada por Resend y encontrada en Gmail | Ejecuciones naturales de staging observadas, sin invocar cobros ni fabricar fallos | Evidencia y tiempos en .local/alert-noise-20261108; las observaciones sucesivas no equivalen a vigilancia indefinida |
+| Verificación de la entrega | Migración compatible, sin dependencias ni cambios de interfaz | 134 unitarias, 132 DB, tipos de base y rutas, TypeScript, lint y build aprobados. Trece casos dirigidos de alertas, conservación y permisos aprobados | No se repiten pagos ni reconocimiento | Copias, versión y registros conservados en sendos migration-verified.local.json | CI, despliegues y alias se comprueban en release.local.json. El guion final de observación exige al menos diez minutos y monitor posterior a la ejecución más reciente |
+
+Causa comprobada: el error trial_retention_requires_review dependía únicamente de las cuentas incluidas en cada lote. Con una revisión pendiente, los lotes que no la incluían devolvían éxito y el monitor enviaba una recuperación falsa. Los avisos de staging alternaban cada cinco minutos. En la consulta inicial de producción no había alertas activas. Se conservan la cuenta retenida y el sistema de alertas; Square real y reconocimiento de producción siguen cerrados.
+
+Comandos y resultados: regression-red.log, alerts-green.log, affected-db.log y gate.log. La fixture se ajustó antes de reproducir el defecto para respetar fechas válidas y disponer de 51 propietarios distintos. No se rebajó la aserción que detecta una recuperación falsa. La comprobación alojada no modifica alumnos ni firma documentos.
+
 ## 04/11/2026. Incorporar alumnos que ya pagaron fuera
 
 dee33f13e02db1350e8e1d93ada397d545629e42 publicado en producción y staging. CI 41880281607 aprobada, puertas del mismo commit aprobadas y alias comprobados. Producción dpl_HxmZ5ChcDLrGJLW5Dpvkd2YuguQ1; staging dpl_77NsVWfXmRjVEcYBVpt9s5N2DVEf, ambos READY. Migración 202611040103 aplicada en ambos, con copia previa de funciones y comprobación transaccional de que veinte tablas mantienen sus registros.

@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 08/11/2026. Estabilidad de alertas operativas
+
+Migración 104 aplicada en ambas bases. La revisión de conservación permanece abierta al cambiar de lote y el correo describe su causa. Regresión con 51 academias ficticias y puerta completa aprobadas. El monitor de staging y la recepción en Gmail acreditan el aviso corregido. La cuenta protegida conserva su revisión pendiente; publicación y observaciones sucesivas en RELEASE_READINESS.
+
 ## 04/11/2026. Incorporación sin repetir el período pagado
 
 Registro individual de cobertura previa junto al CSV existente. Base, Auth, móvil y Square Sandbox ES/IE comprobados. dee33f1 y migración 103 publicados en ambos dominios, con CI y puertas propias aprobadas, sin reescribir registros actuales. Cuatro recorridos de ficha/pagador comprobados en staging publicado. Estado exacto en RELEASE_READINESS. El traslado real requiere comprobar fechas y detener renovaciones anteriores. No activa Square deportivo real.

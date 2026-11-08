@@ -1,5 +1,20 @@
 # Entrega y reanudación
 
+## 08/11/2026. Repetición de correos de recuperación
+
+Leer el primer bloque de RELEASE_READINESS. Migración 202611080104 aplicada a staging y producción. Cambia solo el resultado agregado de advance_trial_retention y el texto de private.operation_notice_message. Copias previas y veintiuna tablas conservadas en .local/alert-noise-20261108. No se cambian los ejecutores, credenciales, límites, plazos ni condiciones de borrado.
+
+La incidencia aparece cuando una cuenta retenida queda fuera del siguiente lote de 25. El resultado anterior held=0 producía una recuperación falsa. La regresión usa 51 academias y sus propietarios ficticios, mantiene una apertura durante seis ciclos y comprueba una única recuperación tras la conversión confirmada. El aviso de recuperación toma su contexto de la apertura del mismo episodio.
+
+Comandos ejecutados:
+
+- node --experimental-strip-types --test --test-name-pattern="retention review stays" tests/db/operation-alerts.test.ts. Rojo antes de la migración; verde después.
+- node --experimental-strip-types --test --test-concurrency=1 tests/db/operation-alerts.test.ts tests/db/trial-lifecycle.test.ts tests/db/legal-retention.test.ts tests/db/operations-v5.test.ts. Trece aprobados.
+- node scripts/local-v3.mjs verify --payments-disabled. 134 unitarias, 132 DB, tipos, lint y build aprobados.
+- Herramientas locales migrate.mjs stage y migrate.mjs main. Copias de funciones y comprobación transaccional, sin exportar registros personales.
+
+El monitor de staging ha enviado una apertura corregida, delivered y localizada en Gmail. observe.mjs toma lecturas sin ejecutar el trabajador, y su modo final exige diez minutos y un monitor posterior al último ciclo. release.mjs comprueba CI, puerta propia y alias del mismo commit. La revisión de conservación real de esa cuenta sigue pendiente; no eliminar datos o evidencias para ocultarla. No se prueban pagos reales ni se activan motores.
+
 ## 04/11/2026. Período pagado fuera de gymindex
 
 Leer primero RELEASE_READINESS. dee33f1 y migración 103 publicados en ambos dominios, con CI 41880281607 y puertas del mismo commit aprobadas. Alias verificados. El profesor registra procedencia y fechas antes de asignar cuota y confirma que el otro sistema no renovará. Conserva acceso sin nuevo ingreso. Matrícula pagada fuera o alta anterior elegidas expresamente.

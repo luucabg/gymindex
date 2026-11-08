@@ -1,5 +1,13 @@
 # Operación V5, etapa A
 
+## 08/11/2026. Revisión de conservación y episodios de aviso
+
+Desde la migración 104, held en advance_trial_retention significa el total persistente de cuentas retenidas cuando la política está habilitada. processed continúa limitado al lote de 25. Un lote sin la cuenta protegida no cierra el episodio. Al deshabilitar la política se conserva el retorno anterior de cero; no se cambia su autorización ni se incorporan cuentas antiguas.
+
+El aviso distingue Conservación de datos de la conciliación de pagos. Una retención por registros o por aviso previo sin comprobar conserva los datos. Revisar su causa antes de autorizar cualquier eliminación; no borrar documentos, modificar sus fechas o desactivar la supervisión para silenciar un correo. El monitor conserva sus claves de deduplicación, reintentos y prueba de entrega.
+
+Para diagnosticar repeticiones, comparar operation_runs, los motivos del snapshot de operation_notices y trial_retention sin extraer datos de alumnos ni secretos. El 08/11 se comprobó la alternancia de cinco minutos en staging y la ausencia de alertas activas de producción en la consulta inicial. Copia de funciones, datos conservados y lecturas posteriores en .local/alert-noise-20261108.
+
 ## 01/11/2026. Almacenamiento y tráfico de Vercel
 
 La consulta del panel atribuye 5,11 GB de Functions Storage a gymindex y
