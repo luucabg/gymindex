@@ -1,5 +1,19 @@
 # Auditoría UX/UI de gymindex
 
+## 08/11/2026. Cambiar solo la mensualidad de un alumno
+
+Intervención acotada en la ficha, Cuota y acceso. El profesor ve precio general, período actual y próxima cuota confirmada; el diálogo existente contiene precio y duración y pasa a una revisión económica antes de guardar. Reutiliza TaskDialog con cierre opcional para la ficha, fechas y validación nativas, foco, espera y conservación del borrador. La anulación requiere otra confirmación y el precio del otro alumno no cambia. No se añaden cargos ni correos automáticos.
+
+Consultas realizadas: búsqueda gratuita autenticada de 21st.dev, subscription price adjustment confirmation form, y catálogo público uiarc.dev/r/catalog.json. Se rechazaron los prompts de mejora de plan y urgencia de renovación de 21st porque no representan esta tarea. Se tomó como referencia de Arc la acción con espera y estado anunciados. No se descargó código ni se consumieron créditos. Impeccable mantiene la marca; revisión unslop y detector manual final sin hallazgos en nuevo componente/CSS. El índice de diseño anterior se señala como desactualizado, sin repararlo fuera de alcance.
+
+Pruebas reales de interfaz: Chrome escritorio, WebKit iPhone y Chrome de 320 px, con compilación de producción, Auth/base de staging y datos ficticios. Revisar fechas/importes, cerrar y recuperar borrador, editar, desconectar/reconectar, acuerdo obligatorio, guardar, portal del pagador, otro alumno, anular y ES/EN/PT. Tres aprobados, sin desbordamiento horizontal ni errores de página en navegación habitual. Dos capturas adicionales del código publicado anterior en staging. Imágenes revisadas en docs/qa/20261108-student-price. No equivale a una prueba en un iPhone físico ni a validación con entrenadores.
+
+Correcciones comprobadas: el nuevo formulario necesitaba la clase app-form para conservar tamaño de campos y casillas; se corrigió. Los colores y tamaños se ajustaron a las variables existentes tras el detector. La espera usa un indicador con respeto a movimiento reducido. Hipótesis de usabilidad: revisar el próximo importe junto a su fecha evita confundir un descuento futuro con devolución inmediata. No se presenta como una medición de comportamiento.
+
+El ensayo que fuerza recargas completas en WebKit conserva el aviso nativo de recordatorios ya documentado. Se localizó al reemplazo de documentos, no al guardado. Se mantiene la evidencia fallida y se prueba aparte el recorrido normal por los enlaces de la aplicación; no se filtran errores ni se alteran políticas de red. Alcance publicado, versión y bloqueos en RELEASE_READINESS.
+
+Regresiones adicionales de interfaz: la repetición sin salir de la ficha detectó un estado de éxito que ocultaba el formulario después de anular. Se eliminó esa condición y se reinicia la operación al recibir su resultado. El foco se mueve tras el commit de React, en vez de depender del siguiente fotograma. Prueba roja conservada y tres recorridos verdes con dos cambios consecutivos, anulación y reapertura; acuerdo desmarcado al preparar otro cambio.
+
 ## 04/11/2026. Alumno con días ya pagados
 
 Cambio acotado con Impeccable y revisión unslop. En Cuota y acceso, desplegable nativo para la cobertura previa antes de contratar. Reutiliza ActionForm, fechas nativas, avisos y espera, sin otro modal. La confirmación explica que la academia debe detener el cobro automático anterior.

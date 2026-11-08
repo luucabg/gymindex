@@ -1,5 +1,11 @@
 # Estado vigente de gymindex
 
+## 08/11/2026. Mensualidad individual
+
+Leer primero RELEASE_READINESS, sección Precio mensual individual. Implementados precio especial por contrato desde la próxima renovación, duración opcional, último mes proporcional, revisión antes de confirmar, historial y anulación. Plan general, matrícula, deuda y períodos anteriores conservados. Migraciones 105 y 106 aplicadas en staging y producción con copia previa y 24 tablas conservadas en la migración principal. Código pendiente de comprobar publicado al cerrar esta entrega.
+
+142 unitarias, 134 DB, tipos, lint y build aprobados. Tres recorridos completos de interfaz con Auth aislado de staging en escritorio, WebKit y 320 px. Square Sandbox ES/IE programa el cambio, conserva la factura de 75 EUR, recupera una respuesta perdida y permite anular la acción propia; pruebas cerradas. La próxima renovación no ha transcurrido. Square real y biometría siguen cerrados. La variante de Auth local no se ejecutó por Docker; no confundir con las pruebas de Auth alojado que sí se ejecutaron.
+
 ## 08/11/2026. Corrección de avisos repetidos de staging
 
 Migración 104 aplicada en ambos entornos, con copia de funciones y veintiuna tablas conservadas por comprobación transaccional. La revisión de conservación se calcula sobre todas las cuentas retenidas, de modo que cambiar de lote no anuncia una recuperación falsa. El aviso explica Conservación de datos y mantiene ese contexto al recuperarse.

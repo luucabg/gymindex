@@ -1,5 +1,20 @@
 # Aceptación del piloto
 
+## 08/11/2026. Mensualidad individual
+
+Automatización versionada: tests/student-price.test.ts y tests/db/student-prices.test.ts, diez casos dirigidos. La suite de interfaz local es tests/integration/student-price.spec.ts; se incluye en el proyecto WebKit. Su variante con Supabase local queda pendiente porque Docker no arranca. El equivalente completo se ha ejecutado contra Auth/base aislados de staging, con tres navegadores/tamaños y datos ficticios. Puerta completa: 142 unitarias, 134 DB, tipos, lint y build aprobados.
+
+Guion para el profesor en un equipo de prueba, sin cobro automático real:
+
+1. Crear dos alumnos del mismo pagador y un plan mensual de 75 EUR.
+2. En la ficha del primero, Cuota y acceso, pulsar Cambiar precio para este alumno. Indicar 50 y elegir duración.
+3. Revisar fecha de próxima renovación, último período proporcional si corresponde y vuelta al precio general. Sin marcar el acuerdo no se guarda.
+4. Perder conexión antes de revisar y recuperarla: el importe y la fecha deben conservarse. Cerrar y abrir el diálogo también conserva el borrador.
+5. Confirmar y comprobar que el período corriente sigue a 75, el siguiente indica 50 y el otro alumno conserva 75. El plan no cambia.
+6. Abrir el enlace del pagador y comprobar el próximo importe. Anular el cambio con su confirmación: vuelve al importe previamente confirmado.
+
+Square externo: usar solo vendedores Sandbox ES/IE y tarjeta ficticia. Verificar la acción SWAP_PLAN única y su fecha exacta, sin nueva suscripción ni cambio de ancla. Simular una respuesta perdida después de que el proveedor acepte: el reintento debe recuperar esa acción, no crear otra. Retirar la acción propia y comunicar baja; cerrar las suscripciones ficticias. La factura inicial de 75 EUR se conserva. La factura futura y la vuelta automática siguen pendientes de transcurrir, aunque sus fases se verifiquen en catálogo y su cálculo se pruebe en DB.
+
 ## 08/11/2026. Avisos de conservación entre lotes
 
 Automatización: tests/db/operation-alerts.test.ts. Crear 51 academias ficticias con política habilitada; una tiene registros que impiden el borrado y las restantes siguen dentro de conservación. Procesar al menos dos lotes distintos y comprobar que el segundo no anuncia recuperación. Seis ciclos deben conservar un solo aviso abierto. Confirmar la suscripción ficticia y procesar esa cuenta: se emite una sola recuperación, con asunto Conservación de datos. No se elimina ninguna academia para resolver la alerta.

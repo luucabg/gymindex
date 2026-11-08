@@ -52,7 +52,11 @@ export class SquareClient {
   await this.verifyMerchant();
   return this.request('/v2/online-checkout/payment-links','POST',{idempotency_key:offer.operation,order:{location_id:this.config.locationId,reference_id:offer.contract,line_items:[{name:offer.name,quantity:'1',base_price_money:{amount:offer.amount,currency:'EUR'}}]},checkout_options:{redirect_url:offer.returnUrl,...(offer.variation?{subscription_plan_id:offer.variation}:{})}});
  }
- async subscription(id:string){await this.verifyMerchant();const result=await this.request(`/v2/subscriptions/${encodeURIComponent(id)}`);if(result.subscription?.location_id!==this.config.locationId)throw new Error('square_subscription_scope');return result.subscription;}
+ async subscriptionState(id:string,includeActions=false){await this.verifyMerchant();const result=await this.request(`/v2/subscriptions/${encodeURIComponent(id)}${includeActions?'?include=actions':''}`);if(result.subscription?.location_id!==this.config.locationId)throw new Error('square_subscription_scope');return result;}
+ async subscription(id:string){return (await this.subscriptionState(id)).subscription;}
+ async catalogObject(id:string){await this.verifyMerchant();const result=await this.request(`/v2/catalog/object/${encodeURIComponent(id)}`);if(result.object?.id!==id)throw new Error('square_plan_mismatch');return result.object;}
+ async swapPlan(id:string,variation:string){await this.subscription(id);return this.request(`/v2/subscriptions/${encodeURIComponent(id)}/swap-plan`,'POST',{new_plan_variation_id:variation});}
+ async deleteSubscriptionAction(id:string,action:string){await this.subscription(id);return this.request(`/v2/subscriptions/${encodeURIComponent(id)}/actions/${encodeURIComponent(action)}`,'DELETE');}
  // Unmapped notifications can refer to another location of the same seller.
  // Read only its identity for classification; bound reads and writes stay pinned.
  async resourceReference(kind:'subscription'|'order'|'payment',id:string){
@@ -80,9 +84,11 @@ export class SquareClient {
   if(result.catalog_object?.type!=='SUBSCRIPTION_PLAN'||!result.catalog_object.id)throw new Error('square_plan_mismatch');return result.catalog_object.id as string;
  }
  async createVariation(operation:string,plan:string,name:string,amount:number,enrolmentFee=0){
-  const phases=enrolmentFee>0?
-   [{cadence:'MONTHLY',ordinal:0,periods:1,pricing:{type:'STATIC',price_money:{amount:amount+enrolmentFee,currency:'EUR'}}},{cadence:'MONTHLY',ordinal:1,pricing:{type:'STATIC',price_money:{amount,currency:'EUR'}}}]:
-   [{cadence:'MONTHLY',ordinal:0,pricing:{type:'STATIC',price_money:{amount,currency:'EUR'}}}];
+  return this.createPriceVariation(operation,plan,name,enrolmentFee>0?[{amount:amount+enrolmentFee,periods:1},{amount}]:[{amount}]);
+ }
+ async createPriceVariation(operation:string,plan:string,name:string,prices:ReadonlyArray<{amount:number;periods?:number}>){
+  if(!prices.length||prices.length>3||prices.some((p,i)=>!Number.isSafeInteger(p.amount)||p.amount<100||p.amount>10000000||p.periods!==undefined&&(!Number.isSafeInteger(p.periods)||p.periods<1||p.periods>120)||i<prices.length-1&&p.periods===undefined))throw new Error('square_price_schedule_invalid');
+  const phases=prices.map((p,ordinal)=>({cadence:'MONTHLY',ordinal,...(p.periods!==undefined?{periods:p.periods}:{}),pricing:{type:'STATIC',price_money:{amount:p.amount,currency:'EUR'}}}));
   const result=await this.request('/v2/catalog/object','POST',{idempotency_key:squareIdempotency(operation,'variation'),object:{type:'SUBSCRIPTION_PLAN_VARIATION',id:'#variation',subscription_plan_variation_data:{name,subscription_plan_id:plan,phases}}});
   if(result.catalog_object?.type!=='SUBSCRIPTION_PLAN_VARIATION'||!result.catalog_object.id)throw new Error('square_plan_mismatch');return result.catalog_object.id as string;
  }

@@ -1,0 +1,42 @@
+{
+  "at": "2026-11-08T17:26:08.685Z",
+  "externalSquareSandbox": [
+    {
+      "country": "ES",
+      "nextRenewal": "2026-12-08",
+      "temporary": true,
+      "nativeSwapConfirmed": true,
+      "sameSubscription": true,
+      "originalInvoice7500": true,
+      "payerPortalPriceVerified": true,
+      "lostAcknowledgementRecovered": true,
+      "ownPriceCancellationVerified": true
+    },
+    {
+      "country": "ES",
+      "nextRenewal": "2026-12-08",
+      "temporary": false,
+      "nativeSwapConfirmed": true,
+      "sameSubscription": true,
+      "originalInvoice7500": true,
+      "payerPortalPriceVerified": true,
+      "lostAcknowledgementRecovered": false,
+      "ownPriceCancellationVerified": false
+    },
+    {
+      "country": "IE",
+      "nextRenewal": "2026-12-08",
+      "temporary": true,
+      "nativeSwapConfirmed": true,
+      "sameSubscription": true,
+      "originalInvoice7500": true,
+      "payerPortalPriceVerified": true,
+      "lostAcknowledgementRecovered": false,
+      "ownPriceCancellationVerified": true
+    }
+  ],
+  "closedSyntheticSubscriptions": 4,
+  "priceActionsAllClosed": true,
+  "realCharges": false,
+  "limitation": "Only scheduling, initial invoices, cancellation and recovery were observed externally. Future renewal and restoration phases have not elapsed."
+}

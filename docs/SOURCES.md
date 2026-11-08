@@ -80,3 +80,14 @@ Consultas de documentación oficial mediante Context7, contrastadas con los tipo
 - [Supabase TOTP](https://supabase.com/docs/guides/auth/auth-mfa/totp): inscripción, desafío y verificación del segundo factor. Consultado mediante Context7 el 16 de octubre de 2026.
 
 Estas referencias describen APIs. No prueban una conexión realizada ni autorizan costes, datos reales o despliegue.
+
+## 08/11/2026. Precio individual y renovación Square
+
+- https://developer.squareup.com/docs/subscriptions-api/swap-plan-variations . SwapPlan programa la variación para la siguiente renovación.
+- https://developer.squareup.com/docs/subscriptions-api/plans-and-variations . Fases STATIC finitas y fase final indefinida.
+- https://developer.squareup.com/reference/square/subscriptions-api/RetrieveSubscription . Lectura de acciones para recuperar una respuesta perdida.
+- https://developer.squareup.com/docs/subscriptions-api/actions-events . Acción propia y retirada antes de su efecto.
+
+La documentación y la aceptación de Sandbox no sustituyen observar una factura de la renovación futura. La API del proyecto conserva Square-Version 2026-09-16.
+
+- https://react.dev/learn/manipulating-the-dom-with-refs . Consultado el 08/11/2026 para enfocar un nodo después de que React actualice el DOM.

@@ -1,5 +1,19 @@
 # Entrega y reanudación
 
+## 08/11/2026. Precio individual desde próxima renovación
+
+Requisito económico confirmado: desde la próxima renovación, sin devolución ni modificación del período pagado. Mantener planes y contratos originales. Nuevos archivos: student-price.tsx, student-price-actions.ts, payments/student-price.ts, student-price.css y migraciones 105/106. Conciliación Square, creación de cuotas manuales, exportación y bajas utilizan la misma regla. El pagador ve su próximo importe mediante su enlace existente.
+
+Pruebas: node --experimental-strip-types --test tests/student-price.test.ts tests/db/student-prices.test.ts. Diez casos dirigidos aprobados; dos incluyen múltiples escenarios DB. node scripts/local-v3.mjs verify --payments-disabled: 142 unitarias, 134 DB, tipos, lint y build aprobados. Tipos/lint y DB dirigidas repetidos tras revisar. Tres recorridos con compilación de producción y base/Auth staging, más dos capturas del código publicado anterior. Evidencias privadas en .local/individual-pricing-20261108; capturas y resumen saneado en docs/qa/20261108-student-price.
+
+Square Sandbox: dos alumnos ES, mismo correo de pagador, precios separados 50/55 EUR; otra suscripción IE a 50 EUR temporal. Variaciones y acciones exactas, misma suscripción, ancla original e importe inicial 75 EUR. Respuesta perdida recuperada, anulación ES/IE y cuatro suscripciones de aceptación cerradas. No ha transcurrido el 08/12/2026: no atribuir a estas pruebas una renovación futura cobrada ni el retorno futuro al precio base.
+
+La migración principal conserva 24 tablas en cada entorno y copia cinco funciones antes de ampliarlas. La 106 añade retirada durable de acciones de precio futuras al comunicar la baja. Producción conserva todos sus registros y no abre Square real ni biometría. Pendiente comprobar CI, puertas y alias del commit que publique esta entrega.
+
+Docker local sigue con error sailor-ingest.sock. La prueba versionada de Auth local está preparada, no ejecutada. WebKit conserva el aviso nativo en recargas de documento con consulta en curso; el recorrido habitual por enlaces pasa sin filtrarlo. Impeccable: detector final sin hallazgos en el nuevo componente y CSS. El índice de diseño anterior sigue desactualizado; no se repara fuera de alcance.
+
+Regresiones adicionales de interfaz: la repetición sin salir de la ficha detectó un estado de éxito que ocultaba el formulario después de anular. Se eliminó esa condición y se reinicia la operación al recibir su resultado. El foco se mueve tras el commit de React, en vez de depender del siguiente fotograma. Prueba roja conservada y tres recorridos verdes con dos cambios consecutivos, anulación y reapertura; acuerdo desmarcado al preparar otro cambio.
+
 ## 08/11/2026. Repetición de correos de recuperación
 
 Leer el primer bloque de RELEASE_READINESS. Migración 202611080104 aplicada a staging y producción. Cambia solo el resultado agregado de advance_trial_retention y el texto de private.operation_notice_message. Copias previas y veintiuna tablas conservadas en .local/alert-noise-20261108. No se cambian los ejecutores, credenciales, límites, plazos ni condiciones de borrado.

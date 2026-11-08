@@ -9,7 +9,7 @@ export function nextSquareMonth(anchor:string,date:string){
  const boundary=(n:number)=>{const first=new Date(Date.UTC(year,month-1+n,1)),last=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();first.setUTCDate(Math.min(day,last));return first.toISOString().slice(0,10);};
  if(offset<0||offset>120||boundary(offset)!==date)throw new Error('square_period_unverified');return boundary(offset+1);
 }
-export function squareInvoicePeriod(invoice:SquareInvoice,sub:SquareSubscription,amount:number,enrolmentFee=0){
+export function squareInvoiceDates(invoice:SquareInvoice,sub:SquareSubscription){
  if(invoice.subscription_id!==sub.id||invoice.location_id!==sub.location_id||invoice.primary_recipient?.customer_id!==sub.customer_id)throw new Error('square_invoice_mismatch');
  const requests=invoice.payment_requests;
  if(requests?.length!==1||requests[0].computed_amount_money?.currency!=='EUR')throw new Error('square_invoice_amount_mismatch');
@@ -34,8 +34,12 @@ export function squareInvoicePeriod(invoice:SquareInvoice,sub:SquareSubscription
   if(new Intl.DateTimeFormat('sv-SE',{timeZone:invoice.timezone}).format(new Date(instant))===due)candidates.push(start);
  }
  if(candidates.length!==1)throw new Error('square_period_unverified');
- if(requests[0].computed_amount_money.amount!==amount+(candidates[0]===sub.start_date?enrolmentFee:0))throw new Error('square_invoice_amount_mismatch');
  return{start:candidates[0],end:nextSquareMonth(sub.start_date,candidates[0]),due};
+}
+export function squareInvoicePeriod(invoice:SquareInvoice,sub:SquareSubscription,amount:number,enrolmentFee=0){
+ const period=squareInvoiceDates(invoice,sub);
+ if(invoice.payment_requests![0].computed_amount_money!.amount!==amount+(period.start===sub.start_date?enrolmentFee:0))throw new Error('square_invoice_amount_mismatch');
+ return period;
 }
 export function squarePaymentEvidence(payment:SquarePayment,order:SquareOrder,customer:string){
  if(!payment.id||payment.location_id!==order.location_id||payment.order_id!==order.id||payment.customer_id!==customer||payment.amount_money?.currency!=='EUR'||!Number.isSafeInteger(payment.amount_money.amount)||payment.amount_money.amount<=0||!Number.isFinite(Date.parse(payment.created_at)))throw new Error('square_payment_mismatch');

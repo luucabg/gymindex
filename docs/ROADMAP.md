@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 08/11/2026. Precio individual de una mensualidad
+
+Implementado cambio desde próxima renovación, temporal o indefinido, con vista previa, acuerdo, recuperación y anulación. Migraciones 105/106 en ambos entornos. Planes y cuotas existentes conservados. Pruebas de DB, móvil y Square Sandbox ES/IE en RELEASE_READINESS; el cobro de la renovación futura todavía no ha transcurrido. Publicación del código y CI pendientes de comprobación al cerrar esta entrega. No habilita cobros deportivos reales.
+
 ## 08/11/2026. Estabilidad de alertas operativas
 
 Migración 104 aplicada en ambas bases. La revisión de conservación permanece abierta al cambiar de lote y el correo describe su causa. Regresión con 51 academias ficticias y puerta completa aprobadas. El monitor de staging y la recepción en Gmail acreditan el aviso corregido. La cuenta protegida conserva su revisión pendiente; publicación y observaciones sucesivas en RELEASE_READINESS.

@@ -1,7 +1,7 @@
 import type {SupabaseClient} from '@supabase/supabase-js';
 import type {Database} from '../db/database.types.ts';
 import type {SquareClient} from './square-sandbox.ts';
-import {nextSquareMonth,squareInvoicePeriod,squarePaymentEvidence,type SquareInvoice,type SquareOrder,type SquarePayment,type SquareSubscription} from './square-evidence.ts';
+import {nextSquareMonth,squareInvoiceDates,squareInvoicePeriod,squarePaymentEvidence,type SquareInvoice,type SquareOrder,type SquarePayment,type SquareSubscription} from './square-evidence.ts';
 type Job=Database['public']['Tables']['provider_events']['Row'];
 type Binding=Database['public']['Tables']['square_contracts']['Row'];
 const done=(r:{error:unknown})=>{if(r.error)throw new Error('square_reconciliation_failed');};
@@ -70,8 +70,9 @@ export async function reconcileSquareEvent(db:SupabaseClient<Database>,connect:(
    done(await db.rpc('apply_square_adjustment',{p_event:job.id,p_attempt:job.attempts,p_merchant:b.merchant_id,p_payment:payment.id,p_external:refund.id,p_amount:refund.amount_money.amount,p_kind:'refund',p_status:refund.status}));
   }
  };
- const syncPeriod=async(id:string,period:{start:string|null;end:string|null;due:string},invoice?:SquareInvoice)=>{
-  const amount=c.amount+(period.start===c.starts_on?(c.enrolment_fee??0):0);
+ const syncPeriod=async(id:string,period:{start:string|null;end:string|null;due:string},invoice?:SquareInvoice,expectedAmount?:number)=>{
+  const amount=expectedAmount??c.amount+(period.start===c.starts_on?(c.enrolment_fee??0):0);
+  if(typeof amount!=='number'||!Number.isSafeInteger(amount)||amount<100)throw new Error('square_invoice_amount_mismatch');
   const order:SquareOrder=await api.order(invoice?invoice.order_id:id);
   // Subscription invoice orders can omit customer_id. Their authoritative
   // subscription and invoice recipient were already matched to this contract.
@@ -92,7 +93,9 @@ export async function reconcileSquareEvent(db:SupabaseClient<Database>,connect:(
  let sub:SquareSubscription|undefined;
  if(b.subscription_id){
   sub=await api.subscription(b.subscription_id);
-  if(!sub||sub.customer_id!==b.customer_id||sub.location_id!==b.square_location_id||sub.plan_variation_id!==b.variation_id||sub.start_date!==c.starts_on||(sub.price_override_money&&sub.price_override_money.amount!==c.amount))throw new Error('square_subscription_mismatch');
+  const prices=await db.from('student_price_changes').select('square_variation_id,starts_on').eq('contract_id',c.id).not('confirmed_at','is',null).neq('status','cancelled');done(prices);
+  const ownVariation=prices.data?.some(p=>p.square_variation_id===sub?.plan_variation_id);
+  if(!sub||sub.id!==b.subscription_id||sub.customer_id!==b.customer_id||sub.location_id!==b.square_location_id||(!ownVariation&&sub.plan_variation_id!==b.variation_id)||sub.start_date!==c.starts_on||(sub.price_override_money&&(ownVariation||sub.price_override_money.amount!==c.amount)))throw new Error('square_subscription_mismatch');
   if(c.cancellation_received_at&&!sub.canceled_date&&!['CANCELED','DEACTIVATED'].includes(sub.status)){
    // This API ends renewal at the current cycle; paid coverage is kept in our ledger.
    done(await db.rpc('guard_square_event',{p_event:job.id,p_attempt:job.attempts,p_merchant:job.account_id}));
@@ -104,8 +107,13 @@ export async function reconcileSquareEvent(db:SupabaseClient<Database>,connect:(
   for(const id of ids){
    if(completed.has(id))continue;
    if(Date.now()>deadline-5000){done(await db.rpc('checkpoint_provider_event',{p_id:job.id,p_attempt:job.attempts,p_invoices:[...completed],p_yield:true}));return false;}
-   const invoice:SquareInvoice=await api.invoice(id),period=squareInvoicePeriod(invoice,sub,c.amount,c.enrolment_fee);
-   await syncPeriod(id,period,invoice);completed.add(id);
+   const invoice:SquareInvoice=await api.invoice(id),dates=squareInvoiceDates(invoice,sub);
+   // Ordinary memberships retain the original constant-price path. Only an
+   // actual individual rule needs an extra authoritative price lookup.
+   let amount=c.amount+(dates.start===c.starts_on?(c.enrolment_fee??0):0);
+   if(prices.data?.length){const expected=await db.rpc('student_period_price',{p_contract:c.id,p_start:dates.start,p_end:dates.end});done(expected);if(!expected.data)throw new Error('square_invoice_amount_mismatch');amount=expected.data;}
+   const period=squareInvoicePeriod(invoice,sub,amount);
+   await syncPeriod(id,period,invoice,amount);completed.add(id);
    done(await db.rpc('checkpoint_provider_event',{p_id:job.id,p_attempt:job.attempts,p_invoices:[...completed]}));
   }
  }else if(b.order_id&&b.payment_id){

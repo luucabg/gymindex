@@ -8,6 +8,7 @@ import {reconcileSquareEvent} from './square-reconcile.ts';
 import {revokeSquareToken} from './square-sandbox.ts';
 import {executeSquareCheckout} from './square-checkout.ts';
 import type {SquareCheckoutRequest} from './square-journey.ts';
+import {runStudentPrice} from './student-price.ts';
 export async function drainBilling(db:SupabaseClient<Database>){
  const claim=await db.rpc('claim_billing_cycle');if(claim.error)throw new Error('billing_claim_failed');
  if(!claim.data)return{busy:true,processed:0,failed:0};const lease=claim.data,deadline=Date.now()+40000;
@@ -24,6 +25,10 @@ export async function drainBilling(db:SupabaseClient<Database>){
    return context;
   };
   const providers=['stripe','square'].filter(p=>p==='stripe'?saasStripeConfigured():squareConfigured());
+  if(squareConfigured()&&Date.now()<deadline-18000){
+   if(await runStudentPrice(db,undefined,Math.min(deadline-12000,Date.now()+20000)))processed++;
+  }
+  const prices=await db.rpc('student_price_attention');if(prices.error||prices.data)error='events_require_attention';
   for(let turn=0;turn<30&&Date.now()<deadline-5000&&providers.length;turn++){
     const claimed=await db.rpc('claim_next_billing_event',{p_providers:providers});if(claimed.error)throw new Error('event_claim_failed');const job=claimed.data?.[0];if(!job)break;
     const provider=job.provider;
