@@ -14,6 +14,10 @@ El ensayo que fuerza recargas completas en WebKit conserva el aviso nativo de re
 
 Regresiones adicionales de interfaz: la repetición sin salir de la ficha detectó un estado de éxito que ocultaba el formulario después de anular. Se eliminó esa condición y se reinicia la operación al recibir su resultado. El foco se mueve tras el commit de React, en vez de depender del siguiente fotograma. Prueba roja conservada y tres recorridos verdes con dos cambios consecutivos, anulación y reapertura; acuerdo desmarcado al preparar otro cambio.
 
+Cierre de publicación: ceed77c61f008cf5412dd0923c1cb7291a195ebb, CI 42508389175 aprobada. Producción dpl_3yzmt3i13WP1GsGmubW4UtoQE7sE y staging dpl_CCwRvHg9vWPnC6FppVrmmePZ5euR, ambos READY, puerta propia del mismo commit aprobada y alias comprobados. Once controles HTTP y esquema 106 verificados; cinco funciones de precios/pagador coinciden entre bases. Producción sin atención operativa y sin cambios de precio pendientes de revisión. Square real y biometría siguen cerrados.
+
+Prueba adicional en staging publicado: WebKit móvil completó desde la web el cambio de 75 a 50 EUR, consulta del pagador y anulación a 75 EUR en 21,2 segundos. Lectura independiente de Square confirma la misma suscripción, ancla original y retirada de su acción. Quinta suscripción sintética de aceptación cerrada. Dos repeticiones adicionales de la interfaz local en WebKit aprobadas. El servidor local de QA se ha detenido. La renovación futura no ha transcurrido; los límites de iPhone físico y Auth local se conservan.
+
 ## 04/11/2026. Alumno con días ya pagados
 
 Cambio acotado con Impeccable y revisión unslop. En Cuota y acceso, desplegable nativo para la cobertura previa antes de contratar. Reutiliza ActionForm, fechas nativas, avisos y espera, sin otro modal. La confirmación explica que la academia debe detener el cobro automático anterior.

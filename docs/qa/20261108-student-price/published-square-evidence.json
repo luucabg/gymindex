@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-08T18:22:18.130Z",
+  "environment": "staging",
+  "provider": "Square Sandbox",
+  "mobileWebKit": true,
+  "authenticatedPriceChangeConfirmed": true,
+  "payerPortalConfirmed": true,
+  "priceCancellationConfirmed": true,
+  "realCharge": false,
+  "sha": "ceed77c61f008cf5412dd0923c1cb7291a195ebb",
+  "sameSubscriptionVerifiedDirectly": true,
+  "originalAnchorPreserved": true,
+  "nativePriceActionRemoved": true,
+  "syntheticSubscriptionClosed": true
+}

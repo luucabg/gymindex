@@ -8,11 +8,17 @@ Pruebas: node --experimental-strip-types --test tests/student-price.test.ts test
 
 Square Sandbox: dos alumnos ES, mismo correo de pagador, precios separados 50/55 EUR; otra suscripción IE a 50 EUR temporal. Variaciones y acciones exactas, misma suscripción, ancla original e importe inicial 75 EUR. Respuesta perdida recuperada, anulación ES/IE y cuatro suscripciones de aceptación cerradas. No ha transcurrido el 08/12/2026: no atribuir a estas pruebas una renovación futura cobrada ni el retorno futuro al precio base.
 
-La migración principal conserva 24 tablas en cada entorno y copia cinco funciones antes de ampliarlas. La 106 añade retirada durable de acciones de precio futuras al comunicar la baja. Producción conserva todos sus registros y no abre Square real ni biometría. Pendiente comprobar CI, puertas y alias del commit que publique esta entrega.
+La migración principal conserva 24 tablas en cada entorno y copia cinco funciones antes de ampliarlas. La 106 añade retirada durable de acciones de precio futuras al comunicar la baja. Producción conserva todos sus registros y no abre Square real ni biometría. CI, puertas y alias comprobados; ver cierre de esta sección.
 
 Docker local sigue con error sailor-ingest.sock. La prueba versionada de Auth local está preparada, no ejecutada. WebKit conserva el aviso nativo en recargas de documento con consulta en curso; el recorrido habitual por enlaces pasa sin filtrarlo. Impeccable: detector final sin hallazgos en el nuevo componente y CSS. El índice de diseño anterior sigue desactualizado; no se repara fuera de alcance.
 
 Regresiones adicionales de interfaz: la repetición sin salir de la ficha detectó un estado de éxito que ocultaba el formulario después de anular. Se eliminó esa condición y se reinicia la operación al recibir su resultado. El foco se mueve tras el commit de React, en vez de depender del siguiente fotograma. Prueba roja conservada y tres recorridos verdes con dos cambios consecutivos, anulación y reapertura; acuerdo desmarcado al preparar otro cambio.
+
+Cierre de publicación: ceed77c61f008cf5412dd0923c1cb7291a195ebb, CI 42508389175 aprobada. Producción dpl_3yzmt3i13WP1GsGmubW4UtoQE7sE y staging dpl_CCwRvHg9vWPnC6FppVrmmePZ5euR, ambos READY, puerta propia del mismo commit aprobada y alias comprobados. Once controles HTTP y esquema 106 verificados; cinco funciones de precios/pagador coinciden entre bases. Producción sin atención operativa y sin cambios de precio pendientes de revisión. Square real y biometría siguen cerrados.
+
+Prueba adicional en staging publicado: WebKit móvil completó desde la web el cambio de 75 a 50 EUR, consulta del pagador y anulación a 75 EUR en 21,2 segundos. Lectura independiente de Square confirma la misma suscripción, ancla original y retirada de su acción. Quinta suscripción sintética de aceptación cerrada. Dos repeticiones adicionales de la interfaz local en WebKit aprobadas. El servidor local de QA se ha detenido. La renovación futura no ha transcurrido; los límites de iPhone físico y Auth local se conservan.
+
+Si se revierte código, conservar las migraciones y los cambios de precio aceptados. El importe original del contrato no sustituye al precio acordado por período. No eliminar variaciones, registros o evidencias para resolver una revisión.
 
 ## 08/11/2026. Repetición de correos de recuperación
 

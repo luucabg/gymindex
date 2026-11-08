@@ -2,9 +2,13 @@
 
 ## 08/11/2026. Mensualidad individual
 
-Leer primero RELEASE_READINESS, sección Precio mensual individual. Implementados precio especial por contrato desde la próxima renovación, duración opcional, último mes proporcional, revisión antes de confirmar, historial y anulación. Plan general, matrícula, deuda y períodos anteriores conservados. Migraciones 105 y 106 aplicadas en staging y producción con copia previa y 24 tablas conservadas en la migración principal. Código pendiente de comprobar publicado al cerrar esta entrega.
+Leer primero RELEASE_READINESS, sección Precio mensual individual. Implementados precio especial por contrato desde la próxima renovación, duración opcional, último mes proporcional, revisión antes de confirmar, historial y anulación. Plan general, matrícula, deuda y períodos anteriores conservados. Migraciones 105 y 106 aplicadas en staging y producción con copia previa y 24 tablas conservadas en la migración principal. Código publicado y comprobado en ambos dominios, con versión, CI y alias en RELEASE_READINESS.
 
 142 unitarias, 134 DB, tipos, lint y build aprobados. Tres recorridos completos de interfaz con Auth aislado de staging en escritorio, WebKit y 320 px. Square Sandbox ES/IE programa el cambio, conserva la factura de 75 EUR, recupera una respuesta perdida y permite anular la acción propia; pruebas cerradas. La próxima renovación no ha transcurrido. Square real y biometría siguen cerrados. La variante de Auth local no se ejecutó por Docker; no confundir con las pruebas de Auth alojado que sí se ejecutaron.
+
+Cierre de publicación: ceed77c61f008cf5412dd0923c1cb7291a195ebb, CI 42508389175 aprobada. Producción dpl_3yzmt3i13WP1GsGmubW4UtoQE7sE y staging dpl_CCwRvHg9vWPnC6FppVrmmePZ5euR, ambos READY, puerta propia del mismo commit aprobada y alias comprobados. Once controles HTTP y esquema 106 verificados; cinco funciones de precios/pagador coinciden entre bases. Producción sin atención operativa y sin cambios de precio pendientes de revisión. Square real y biometría siguen cerrados.
+
+Prueba adicional en staging publicado: WebKit móvil completó desde la web el cambio de 75 a 50 EUR, consulta del pagador y anulación a 75 EUR en 21,2 segundos. Lectura independiente de Square confirma la misma suscripción, ancla original y retirada de su acción. Quinta suscripción sintética de aceptación cerrada. Dos repeticiones adicionales de la interfaz local en WebKit aprobadas. El servidor local de QA se ha detenido. La renovación futura no ha transcurrido; los límites de iPhone físico y Auth local se conservan.
 
 ## 08/11/2026. Corrección de avisos repetidos de staging
 
