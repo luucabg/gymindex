@@ -20,6 +20,7 @@ import { SessionPhoto } from "./session-photo";
 import { ActionForm } from "./action-form";
 import { ContextFields,LocationField } from "./fields";
 import { OrganizationName } from "./organization-name";
+import {OrganizationSports} from './organization-sports';
 import {LocationPhotoEditor} from "./location-photo";
 import { LocationSetup } from "./location-setup";
 import { coreAction } from "@/modules/core/actions";
@@ -91,28 +92,38 @@ export async function Classes(props:PageProps){
 
 export async function Settings(props:PageProps){
  const {locale,context,query}=props,{org,member,saas,locations}=context,t=privateCopy[locale],base=basePath(props);
- const platform=optional(await context.db.from("platform_roles").select("user_id").eq("user_id",context.user.id).maybeSingle());
  const canManage=["owner","admin"].includes(member.role);
+ const canEditSports=canManage&&context.writable;
+ const [platformResult,sportsResult]=await Promise.all([
+  context.db.from('platform_roles').select('user_id').eq('user_id',context.user.id).maybeSingle(),
+  canEditSports?context.db.rpc('organization_sport_usage',{p_org:org.id}):null,
+ ]);
+ const platform=optional(platformResult),sportUsage=sportsResult?.data;
  const subscriptionStatus=complimentaryAccess(saas)?tr(locale,'Acceso gratuito sin caducidad','Complimentary access with no expiry','Acesso gratuito sem prazo de validade'):saas.status==="trialing"?  `${context.writable?tr(locale,"Prueba gratuita hasta el","Free trial until","Teste gratuito até"):tr(locale,"Prueba finalizada el","Trial ended on","Teste terminado em")} ${new Intl.DateTimeFormat(locale,{dateStyle:"long",timeZone:org.timezone}).format(new Date(saas.trial_ends_at))}`:
   tr(locale,...(subscriptionStatuses[saas.status]||["Estado no disponible","Status unavailable","Estado indisponível"]));
  return <><Heading title={t.settings}/><SettingsSections>
-  <details className="settings-group"><summary><h2>{tr(locale,'Equipo y sedes','Team and locations','Equipa e locais')}</h2><span>{org.name}</span></summary><div id="team" className="settings-group-content">
-   <dl><dt>{t.location}</dt><dd>{locations.map(l=>l.name).join(", ")}</dd><dt>{t.discipline}</dt><dd>{org.disciplines.join(", ")}</dd><dt>{t.role}</dt><dd>{t[member.role]}</dd></dl>
+  <details id="team" className="settings-group"><summary id={canEditSports?'team-logo':undefined}><h2>{tr(locale,'Equipo y sedes','Team and locations','Equipa e locais')}</h2><span>{org.name}</span></summary><div className="settings-group-content">
+   <dl><dt>{t.location}</dt><dd>{locations.map(l=>l.name).join(", ")}</dd><dt>{t.role}</dt><dd>{t[member.role]}</dd></dl>
    {canManage&&<Link className="button button-outline" href={base+'/team'}>{tr(locale,'Gestionar sedes y personal','Manage locations and staff','Gerir locais e pessoal')}</Link>}
    {context.writable&&canManage&&<><details className="app-details"><summary>{tr(locale,"Cambiar el nombre del equipo","Change team name","Alterar o nome da equipa")}</summary><OrganizationName locale={locale} id={org.id} name={org.name}/></details><LocationPhotoEditor locale={locale} organizationId={org.id} photoId={org.logo_id} name={org.name} team/></>}
   </div></details>
-  <details className="settings-group" open={saas.status==='past_due'}><summary><h2>{tr(locale,"Suscripción a gymindex","gymindex subscription","Subscrição gymindex")}</h2><span>{subscriptionStatus}</span></summary><section id="subscription" className="settings-group-content">
+  <details id="sports" className="settings-group"><summary><h2>{tr(locale,'Deportes','Sports','Modalidades')}</h2><span>{org.disciplines.join(', ')}</span></summary><section className="settings-group-content">
+   {sportUsage&&<OrganizationSports key={org.disciplines.join('\0')} locale={locale} org={org.id} base={base} disciplines={org.disciplines} usage={sportUsage}/>}
+   {canEditSports&&!sportUsage&&<p role="status" className="field-hint">{tr(locale,'No se pueden editar los deportes ahora. Actualiza la página para volver a intentarlo.','Sports editing is temporarily unavailable. Refresh the page to try again.','A edição das modalidades está temporariamente indisponível. Atualize a página e tente novamente.')}</p>}
+   {!canEditSports&&<p>{org.disciplines.join(', ')}</p>}
+  </section></details>
+  <details id="subscription" className="settings-group" open={saas.status==='past_due'}><summary><h2>{tr(locale,"Suscripción a gymindex","gymindex subscription","Subscrição gymindex")}</h2><span>{subscriptionStatus}</span></summary><section className="settings-group-content">
    <p>{subscriptionStatus}</p><p>{tr(locale,"Este es el plan de tu equipo. Las cuotas de alumnos se gestionan en Cuotas y cobros.","This is your team’s plan. Student fees are managed under Fees and payments.","Este é o plano da equipa. As quotas dos alunos são geridas em Quotas e pagamentos.")}</p><SaasControls locale={locale} context={context}/>
   </section></details>
   <details className="settings-group"><summary><h2>{tr(locale,'Fotos y reconocimiento','Photos and recognition','Fotografias e reconhecimento')}</h2><span>{tr(locale,'Permisos de alumnos y revisión de fotos','Student consent and photo review','Consentimentos dos alunos e revisão de fotografias')}</span></summary><div className="settings-group-content settings-actions">
    <Link className="button button-blue" href={base+'/photos'}>{tr(locale,'Fotos de clase','Class photos','Fotografias de aula')}</Link><Link className="button button-outline" href={base+'/recognition'}>{tr(locale,"Ver estado y revisiones","View status and reviews","Ver estado e revisões")}</Link>
   </div></details>
-  <details className="settings-group"><summary><h2>{t.account}</h2><span>{context.user.email}</span></summary><section id="account" className="settings-group-content">
+  <details id="account" className="settings-group"><summary><h2>{t.account}</h2><span>{context.user.email}</span></summary><section className="settings-group-content">
    <AccountEmail locale={locale}/><Link className="back-link" href={`/${locale}/forgot-password`}>{t.recover}</Link>
    <div className="settings-actions"><Link className="button button-outline" href={`/${locale}/install?next=${encodeURIComponent(base+'/settings'+(query.location?'?location='+query.location:'')+'#account')}`}>{tr(locale,"Instalar en mi móvil","Install on my phone","Instalar no meu telemóvel")}</Link>{platform&&<Link href={`/${locale}/platform`}>{tr(locale,"Administración de gymindex","gymindex administration","Administração do gymindex")}</Link>}</div>
    <form action={signOut} className="app-section"><input type="hidden" name="locale" value={locale}/><button className="button button-outline">{t.signout}</button></form>
   </section></details>
-  {member.role==="owner"&&<details className="settings-group"><summary><h2>{tr(locale,'Descargar tus datos','Download your data','Transferir os seus dados')}</h2><span>{tr(locale,'Alumnos y copia de los registros','Students and a copy of your records','Alunos e cópia dos registos')}</span></summary><div className="settings-group-content"><DataExport org={org.id} locale={locale}/></div></details>}
+  {member.role==="owner"&&<details id="data-export" className="settings-group"><summary><h2>{tr(locale,'Descargar tus datos','Download your data','Transferir os seus dados')}</h2><span>{tr(locale,'Alumnos y copia de los registros','Students and a copy of your records','Alunos e cópia dos registos')}</span></summary><div className="settings-group-content"><DataExport org={org.id} locale={locale}/></div></details>}
  </SettingsSections></>;
 }
 

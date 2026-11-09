@@ -22,7 +22,7 @@ export function LocationPhotoEditor({locale,organizationId,locationId,photoId,na
   try{const response=await fetch(`/api/files/${photoId}`,{method:"DELETE",signal:controller.signal});if(!response.ok)throw new Error("remove");router.refresh();}
   catch{setError(true);}finally{clearTimeout(timeout);setBusy(false);}
  }
- return <section className="location-photo-editor" id={team?"team-logo":undefined} aria-label={team?tr(locale,"Logo del equipo","Team logo","Logótipo da equipa"):tr(locale,"Foto de perfil de la sede","Location profile photo","Fotografia de perfil do local")}>
+ return <section className="location-photo-editor" aria-label={team?tr(locale,"Logo del equipo","Team logo","Logótipo da equipa"):tr(locale,"Foto de perfil de la sede","Location profile photo","Fotografia de perfil do local")}>
   <h3>{team?tr(locale,"Logo del equipo","Team logo","Logótipo da equipa"):tr(locale,"Foto de perfil","Profile photo","Fotografia de perfil")}</h3>
   <div className="location-photo-current"><LocationPhoto id={photoId} name={name} team={team}/>{photoId&&<button type="button" className="button button-outline" onClick={()=>void remove()} disabled={busy}>{busy?tr(locale,"Quitando…","Removing…","A remover…"):tr(locale,"Quitar foto actual","Remove current photo","Remover fotografia atual")}</button>}</div>
   {error&&<p role="alert" className="form-message error">{tr(locale,"No se ha podido quitar. Actualiza la página y vuelve a intentarlo.","Could not remove the photo. Refresh the page and try again.","Não foi possível remover. Atualize a página e tente novamente.")}</p>}

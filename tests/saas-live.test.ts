@@ -5,6 +5,7 @@ import {liveSaas,liveStripeReady} from '../src/lib/payments/live-policy.mjs';
 import {stripeConfigured,saasStripeConfigured,saasCheckoutEnabled,verifyStripeEvent} from '../src/lib/payments/stripe.ts';
 import {deploymentErrors} from '../scripts/check-deployment.mjs';
 import {billingTemplate} from '../src/lib/mail/template.ts';
+import {businessContact,businessDetails} from '../src/lib/business.mjs';
 const env={NODE_ENV:'test' as const,BUSINESS_DETAILS_CONFIRMED:'true',BUSINESS_LEGAL_NAME:'Synthetic merchant',BUSINESS_TAX_ID:'synthetic',BUSINESS_ADDRESS:'Synthetic address',SUPPORT_EMAIL:'support@example.test',APP_ENV:'production',VERCEL:'1',VERCEL_ENV:'production',VERCEL_PROJECT_ID:liveSaas.project,APP_URL:liveSaas.origin,NEXT_PUBLIC_SUPABASE_URL:liveSaas.database,STRIPE_EXPECTED_ACCOUNT_ID:liveSaas.account,SAAS_PAYMENTS_PROVIDER:'stripe_live',STRIPE_SECRET_KEY:'rk_live_synthetic',STRIPE_WEBHOOK_SECRET:'whsec_synthetic',PAYMENTS_PROVIDER:'disabled',TUITION_PAYMENTS_PROVIDER:'disabled',FACIAL_RECOGNITION_ENABLED:'false',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'synthetic',OBJECT_STORAGE_PROVIDER:'disabled',SUPABASE_SECRET_KEY:'synthetic',CRON_SECRET:'synthetic'.repeat(8)};
 test('Live SaaS requires every identity and never enables tuition; checkout can close while reconciliation remains enabled',()=>{
  assert.equal(liveStripeReady(env),true);assert.equal(stripeConfigured(env),false);assert.equal(saasStripeConfigured(env),true);
@@ -23,6 +24,16 @@ test('Signed Stripe events must match the expected mode, even when their signatu
   assert.equal(verifyStripeEvent(Buffer.from(raw),signature,'whsec_synthetic',live).livemode,live);
   assert.throws(()=>verifyStripeEvent(Buffer.from(raw),signature,'whsec_synthetic',!live),/environment_mismatch/);
  }
+});
+test('Contact-only pages have no tax identifier or address and checkout requires approved details',()=>{
+ assert.deepEqual(businessContact(env),{name:'Synthetic merchant',email:'support@example.test'});
+ assert.equal(businessDetails(env)?.address,'Synthetic address');
+ const incomplete={...env,BUSINESS_DETAILS_CONFIRMED:'false',SAAS_CHECKOUT_ENABLED:'true'};
+ assert.equal(businessContact(incomplete),null);
+ assert.equal(businessDetails(incomplete),null);
+ assert.equal(saasCheckoutEnabled(incomplete),false);
+ assert.equal(saasStripeConfigured(incomplete),true);
+ assert.ok(deploymentErrors(incomplete).some(error=>error.includes('Public merchant details')));
 });
 test('SaaS lifecycle emails include branding and a private settings link in all languages, without passwords',()=>{
  for(const locale of ['es','en','pt'])for(const state of ['trialing','active','past_due','cancelled'])for(const cancel of [false,true]){

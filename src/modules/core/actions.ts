@@ -24,6 +24,18 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
       result=await db.rpc("create_organization",{p_name:value("name"),p_country:value("country"),p_timezone:value("timezone"),p_locale:locale,p_disciplines:form.getAll("disciplines").map(String)}); break;
     }
     case "organization-name": result=await db.rpc("save_organization_name",{p_org:org,p_name:value("name")}); break;
+    case 'organization-sports': {
+      result=await db.rpc('save_organization_sports',{
+        p_org:org,
+        p_expected:form.getAll('expected_sports').map(String),
+        p_disciplines:form.getAll('disciplines').map(String),
+      });
+      const error=result.error?.message;
+      if(error?.includes('sport_in_use'))return {error:tr(locale,'Un deporte sigue en uso. Actualiza la página y revisa sus clases, alumnos y cuotas.','A sport is still in use. Refresh the page and review its classes, students and fees.','Uma modalidade continua em uso. Atualize a página e verifique as aulas, os alunos e as quotas.')};
+      if(error?.includes('sports_changed'))return {error:tr(locale,'Otro miembro ha cambiado los deportes. Actualiza la página antes de guardar.','Another member changed the sports. Refresh the page before saving.','Outro membro alterou as modalidades. Atualize a página antes de guardar.')};
+      if(error?.includes('invalid_sports'))return {error:tr(locale,'Elige entre 1 y 12 deportes distintos, con un nombre de hasta 60 caracteres.','Choose 1 to 12 different sports, with names up to 60 characters.','Escolha 1 a 12 modalidades diferentes, com nomes até 60 caracteres.')};
+      break;
+    }
     case "onboarding": result=await db.rpc("save_onboarding",{p_org:org,p_step:Number(value("step")),p_team:value("team_size")||null,p_students:value("student_range")||null,p_priorities:form.getAll("priorities").map(String)}); break;
     case "location": result=await db.rpc("save_location_details",{p_org:org,p_id:value("id"),p_name:value("name"),p_timezone:value("timezone"),p_responsible:value('responsible_name')}); break;
     case "student": {

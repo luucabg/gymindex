@@ -205,6 +205,7 @@ export type Database = { public: { Tables: {
 "mark_square_revoked": { Args: {"p_event"?: string | null;"p_attempt"?: number | null}; Returns: undefined };
 "operation_backlog": { Args: {"p_task"?: string | null}; Returns: Json };
 "operation_health": { Args: Record<string, never>; Returns: Json };
+"organization_sport_usage": { Args: {"p_org"?: string | null}; Returns: {"discipline":string;"schedules":number;"upcoming":number;"students":number;"contracts":number}[] };
 "payer_cancellation": { Args: {"p_hash"?: string | null;"p_challenge"?: string | null;"p_id"?: string | null;"p_kind"?: string | null;"p_reason"?: string | null}; Returns: Json };
 "payer_management_context": { Args: {"p_hash"?: string | null;"p_challenge"?: string | null}; Returns: Json };
 "payer_offer": { Args: {"p_hash"?: string | null}; Returns: Json };
@@ -284,6 +285,7 @@ export type Database = { public: { Tables: {
 "save_location_details": { Args: {"p_org"?: string | null;"p_id"?: string | null;"p_name"?: string | null;"p_timezone"?: string | null;"p_responsible"?: string | null}; Returns: string };
 "save_onboarding": { Args: {"p_org"?: string | null;"p_step"?: number | null;"p_team"?: string | null;"p_students"?: string | null;"p_priorities"?: string[] | null}; Returns: undefined };
 "save_organization_name": { Args: {"p_org"?: string | null;"p_name"?: string | null}; Returns: undefined };
+"save_organization_sports": { Args: {"p_org"?: string | null;"p_expected"?: string[] | null;"p_disciplines"?: string[] | null}; Returns: undefined };
 "save_session": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_id"?: string | null;"p_title"?: string | null;"p_discipline"?: string | null;"p_local_start"?: string | null;"p_duration"?: number | null;"p_status"?: string | null}; Returns: string };
 "save_student": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_id"?: string | null;"p_name"?: string | null;"p_discipline"?: string | null;"p_grade"?: string | null;"p_active"?: boolean | null}; Returns: string };
 "save_student_details": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_id"?: string | null;"p_name"?: string | null;"p_discipline"?: string | null;"p_grade"?: string | null;"p_active"?: boolean | null;"p_birth_date"?: string | null;"p_identity"?: string | null;"p_color"?: string | null;"p_degrees"?: number | null}; Returns: string };

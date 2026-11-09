@@ -1,9 +1,9 @@
 import {expect,test} from '@playwright/test';
 
 for (const [locale,trial,student,noCard] of [
-  ['es','Probar 7 días gratis','Soy alumno','Sin tarjeta. Tú decides si continúas.'],
-  ['en','Try 7 days free','I am a student','No card. You decide whether to continue.'],
-  ['pt','Experimentar 7 dias grátis','Sou aluno','Sem cartão. Tu decides se continuas.'],
+  ['es','Probar 7 días gratis','Soy alumno','Sin tarjeta.'],
+  ['en','Try 7 days free','I am a student','No card needed.'],
+  ['pt','Experimentar 7 dias grátis','Sou aluno','Sem cartão.'],
 ]) {
   test(`Academy trial and student access are separate and reachable in ${locale}`,async({page})=>{
     const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
@@ -12,9 +12,9 @@ for (const [locale,trial,student,noCard] of [
     const hero=page.locator('.hero-copy'),start=hero.getByRole('link',{name:trial,exact:true});
     await expect(start).toBeInViewport({ratio:1});
     await expect(start).toHaveAttribute('href',`/${locale}/register`);
-    await expect(hero.getByText(noCard,{exact:true})).toBeVisible();
+    await expect(hero.locator('.hero-price')).toContainText(noCard);
     await expect(hero.locator('.hero-price')).toContainText('49');
-    await expect(hero.getByRole('link',{name:student,exact:true})).toBeInViewport({ratio:1});
+    await expect(hero.getByRole('link',{name:student,exact:true})).toHaveCount(0);
     expect((await start.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
     await start.click();
@@ -23,7 +23,9 @@ for (const [locale,trial,student,noCard] of [
     await expect(page.locator('input[autocomplete=new-password]')).toBeVisible();
     await expect(page.locator('.auth-area-choice a[aria-current=page]')).toHaveAttribute('href',new RegExp('area%3Dmanage'));
     await page.goBack();
-    await hero.getByRole('link',{name:student,exact:true}).click();
+    const header=page.getByRole('banner');
+    await header.locator('.menu-toggle').click();
+    await header.getByRole('link',{name:student,exact:true}).click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/login\\?next=%2F${locale}%2Ftraining$`));
     await expect(page.locator('.auth-area-choice a[aria-current=page]')).toHaveText(student);
     await expect(page.locator('input[autocomplete=current-password]')).toBeVisible();

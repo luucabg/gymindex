@@ -1,5 +1,9 @@
 # Estado vigente de gymindex
 
+## 09/11/2026. Portada, aviso legal y deportes
+
+La portada prioriza prueba y demo. El acceso personal está en la navegación. El Aviso legal vigente conserva los datos identificativos aprobados del prestador y el acceso directo desde el pie. Configuración permite cambiar los deportes cuando no existen dependencias activas y conserva las clases pasadas. Consultar RELEASE_READINESS para versión, pruebas y publicación. La migración 107 es aditiva. Stripe SaaS activo, con nuevos ensayos en Sandbox de Stripe y Square. Square real y biometría siguen pendientes de la habilitación de cada sede.
+
 ## 08/11/2026. Portada orientada al primer uso
 
 Registro gratuito visible, precio posterior sin tarjeta, demo en primer plano y acceso de alumno separado. Se corrigen Escape en WebKit y etiquetas pegadas de demo a 320 px. Precio e idiomas conservados. Metadatos de la portada habilitados solo en producción principal; las rutas privadas siguen noindex. 56 recorridos públicos y seis públicos de PWA aprobados; 142 unitarias, 134 DB, tipos, lint y build aprobados, con compilación de nuevo tras el ajuste final. Publicado y comprobado en producción y staging, con CI, puertas propias y alias del mismo commit aprobados. Estado por recorrido, evidencia y límites en RELEASE_READINESS, sección Portada, entrada y PWA pública. Sin migración ni activaciones nuevas.

@@ -3,7 +3,8 @@ import {useEffect,useRef,useSyncExternalStore,type ReactNode} from 'react';
 import {useSearchParams} from 'next/navigation';
 const subscribe=()=>()=>{};
 
-// Keep existing links to a setting useful even when its section is collapsed.
+// Fragment targets sit outside collapsed content so the browser can scroll
+// without opening details before React attaches.
 export function SettingsSections({children}:{children:ReactNode}){
  const root=useRef<HTMLDivElement>(null);
  const ready=useSyncExternalStore(subscribe,()=>true,()=>false);
@@ -15,7 +16,7 @@ export function SettingsSections({children}:{children:ReactNode}){
    if(!id)return;
    const target=document.getElementById(id);
    if(!target||!root.current?.contains(target))return;
-   let parent=target.parentElement;
+   let parent:HTMLElement|null=target;
    while(parent&&parent!==root.current){if(parent instanceof HTMLDetailsElement)parent.open=true;parent=parent.parentElement;}
    target.scrollIntoView({block:'start'});
   };

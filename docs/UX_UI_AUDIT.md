@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 09/11/2026. Portada y configuración de deportes
+
+Se reutiliza la dirección de diseño de la portada del 08/11. La introducción y la prueba sin tarjeta se acortan. El acceso de alumno permanece en el menú y el Aviso legal tiene un enlace directo en el pie. Revisión Impeccable y Unslop de las capturas. Las comprobaciones de composición y tamaño táctil pasaron en 15 combinaciones de anchura e idioma. Los 14 recorridos públicos específicos pasaron en Chrome y WebKit.
+
+Deportes se edita en su grupo de Configuración. El formulario muestra el motivo de bloqueo y el enlace a la tarea correspondiente. Se comprobó que una clase creada desde otra sesión bloquea el guardado aun con el formulario abierto. Se reprodujo un aviso de hidratación al recargar un enlace interno y se corrigió moviendo los destinos al exterior del contenido plegado. Los dos recorridos de Deportes con Auth de staging volvieron a pasar en Chrome y WebKit con el aviso ausente. Resultados de los otros accesos y límites en RELEASE_READINESS. Sin prueba en dispositivo físico en este bloque.
+
 ## 08/11/2026. Portada y entradas
 
 Cobertura: portada, menú, demo, precios, FAQ y entradas a registro, academia y alumno en ES/EN/PT. No se declaran revisados de nuevo todos los módulos privados. Se aplican Impeccable, referencias gratuitas Arc/21st y revisión de composición y contenido de Unslop, con comprobación de interacción Emil en el mismo agente. Investigación, elección y rechazos en PUBLIC_SITE_DESIGN; evaluaciones y dictamen acotado en qa/20261108-public-entry/review.md.

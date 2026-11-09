@@ -57,9 +57,9 @@ test('mobile account and installation return to the same task without offering a
  const task=`${actor.base}/students?location=${actor.location}&status=active`;
  await login(page,actor,task);await page.getByRole('button',{name:'Menú',exact:true}).click();
  const menu=page.getByRole('dialog');await expect(menu.getByRole('button',{name:'Cerrar sesión',exact:true})).toBeVisible();
- await menu.getByRole('link',{name:'Mi cuenta',exact:true}).click();await expect(page.locator('#account')).toBeVisible();
+ await menu.getByRole('link',{name:'Mi cuenta',exact:true}).click();await expect(page.locator('#account')).toHaveAttribute('open','');
  await page.getByRole('link',{name:'Instalar en mi móvil',exact:true}).click();
- await page.getByRole('link',{name:'Volver a gymindex',exact:true}).click();await expect(page).toHaveURL(new RegExp(`/settings\\?location=${actor.location}#account$`));await expect(page.locator('#account')).toBeVisible();
+ await page.getByRole('link',{name:'Volver a gymindex',exact:true}).click();await expect(page).toHaveURL(new RegExp(`/settings\\?location=${actor.location}#account$`));await expect(page.locator('#account')).toHaveAttribute('open','');
  await page.goto(task);await page.getByRole('button',{name:'Menú',exact:true}).click();
  await menu.getByRole('link',{name:'Instalar gymindex',exact:true}).click();
  await page.getByRole('link',{name:'Volver a gymindex',exact:true}).click();await expect(page).toHaveURL(new RegExp(`/students\\?location=${actor.location}&status=active$`));

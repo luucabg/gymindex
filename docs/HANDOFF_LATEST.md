@@ -1,5 +1,9 @@
 # Entrega y reanudación
 
+## 09/11/2026. Aviso legal, deportes y comprobación de salida
+
+Leer las dos secciones del 09/11/2026 en RELEASE_READINESS. El domicilio y NIF existentes se conservan únicamente en el Aviso legal vigente, accesible desde el pie. La contratación Stripe sigue activa. La migración 107 añade los controles del catálogo de deportes y conserva registros anteriores. Verificación privada, capturas y comandos en `.local/launch-20261109`. Los borradores de Square Production y la preparación facial de Mislata quedan separados de las activaciones, que conservan los requisitos registrados.
+
 ## 08/11/2026. Portada y accesos públicos
 
 Leer primero RELEASE_READINESS, sección Portada, entrada y PWA pública. Cambios en landing-page, site-header, pricing, public-site, landing.css y metadatos de la página pública. Nuevo playwright.public.config.ts reproducible, con orígenes permitidos, sin envíos de formularios ni operaciones externas. 56 recorridos y seis comprobaciones públicas de PWA aprobados. Artefactos y crítica/auditoría/revisión secuencial en docs/qa/20261108-public-entry. Publicado y comprobado en producción y staging, con CI, puertas propias y alias del mismo commit aprobados. Sin migración ni cambios privados. Square real y biometría siguen cerrados.

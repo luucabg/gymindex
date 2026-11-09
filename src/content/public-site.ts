@@ -3,7 +3,7 @@ export type Locale = "es" | "en" | "pt";
 export const copy = {
   es: {
     conversion: {
-      noCard: "Sin tarjeta. Tú decides si continúas.", price: "Después, 49 €/mes por la primera sede.", viewPrices: "Ver precios", student: "Soy alumno", studentIntro: "¿Vienes a entrenar?", demoHint: "Prueba las pestañas y conoce tu próximo panel.", trialNote: "Prueba sin tarjeta. Elige tu plan solo si decides continuar.", availability: "Cobros automáticos con Square y reconocimiento facial: pendientes de activación.",
+      noCard: "Sin tarjeta.", price: "Después, 49 €/mes por la primera sede.", student: "Soy alumno", demoHint: "Prueba las pestañas y conoce tu próximo panel.", trialNote: "Prueba sin tarjeta. Elige tu plan solo si decides continuar.", availability: "Cobros automáticos con Square y reconocimiento facial: pendientes de activación.",
       faqs: [
         { q: "¿Necesito tarjeta para probarlo?", a: "No. Creas tu cuenta y los 7 días empiezan al crear tu equipo. No hay ningún cobro automático al terminar. Si decides continuar, contratas desde tu panel. Si no, conservas 30 días para descargar tus datos antes del borrado, con los avisos y límites de conservación aplicables." },
         { q: "¿Y si mis alumnos ya han pagado en otra plataforma?", a: "Puedes importar sus fichas por CSV y registrar hasta qué día están pagados. La cuota nueva empieza después de ese período. Antes, debes detener la renovación en la plataforma anterior; gymindex no la cancela por ti." },
@@ -16,7 +16,7 @@ export const copy = {
     labels: { navigation: "Navegación principal", footer: "Navegación del pie", inventory: "Ejemplo visual de inventario", academyType: "Tipo de academia", nextWeek: "Tu próxima semana", academy: "Tu academia", weekdays: ["L", "M", "X", "J", "V"], billing: "Periodo de facturación", demo: "Secciones de la demostración" },
     hero: ["Menos gestión.", "Más"], heroWords: ["tatami.", "equipo.", "progreso."], heroAccessible: "Menos gestión. Más tatami.",
     eyebrow: "Tu academia, organizada",
-    intro: "Alumnos, clases, asistencias y cuotas de tu academia. En el móvil y en el ordenador.", trial: "7 días gratis",
+    intro: "Alumnos, clases, asistencia y cuotas en un solo sitio.", trial: "7 días gratis",
     primary: "Probar 7 días gratis", secondary: "Ver la demo",
     photoAlt: "Dos practicantes de jiu-jitsu entrenando con kimono en el tatami", photoCaption: "La clase termina.", photoSub: "Su progreso continúa.",
     disciplines: ["Jiu-jitsu", "Judo", "Muay Thai", "MMA", "Grappling", "Karate", "Taekwondo", "Kickboxing", "Aikido", "Lucha", "Fitness"],
@@ -65,7 +65,7 @@ export const copy = {
   },
   en: {
     conversion: {
-      noCard: "No card. You decide whether to continue.", price: "Then €49/month for your first location.", viewPrices: "View pricing", student: "I am a student", studentIntro: "Here to train?", demoHint: "Try the tabs and explore your next dashboard.", trialNote: "Try without a card. Choose a plan only if you decide to continue.", availability: "Automatic Square payments and facial recognition are awaiting activation.",
+      noCard: "No card needed.", price: "Then €49/month for your first location.", student: "I am a student", demoHint: "Try the tabs and explore your next dashboard.", trialNote: "Try without a card. Choose a plan only if you decide to continue.", availability: "Automatic Square payments and facial recognition are awaiting activation.",
       faqs: [
         { q: "Do I need a card to try it?", a: "No. Create your account; the 7 days start when you create your team. There is no automatic charge at the end. If you want to continue, subscribe from your dashboard. Otherwise, you have 30 days to download your data before deletion, subject to the applicable retention notices and safeguards." },
         { q: "What if students have already paid on another platform?", a: "Import their records by CSV and record the date they are paid through. Their new fee starts after that period. You must stop renewal on the previous platform first; gymindex does not cancel it for you." },
@@ -78,7 +78,7 @@ export const copy = {
     labels: { navigation: "Main navigation", footer: "Footer navigation", inventory: "Inventory visual example", academyType: "Academy type", nextWeek: "Your next week", academy: "Your academy", weekdays: ["M", "T", "W", "T", "F"], billing: "Billing period", demo: "Demo sections" },
     hero: ["Less admin.", "More"], heroWords: ["mat time.", "progress.", "team time."], heroAccessible: "Less admin. More mat time.",
     eyebrow: "Your academy, organised",
-    intro: "Your academy’s students, classes, attendance and fees. On your phone and computer.", trial: "7 days free", primary: "Try 7 days free", secondary: "Try the demo",
+    intro: "Students, classes, attendance and fees in one place.", trial: "7 days free", primary: "Try 7 days free", secondary: "Try the demo",
     photoAlt: "Two jiu-jitsu practitioners training in gis on the mats", photoCaption: "The class ends.", photoSub: "Their progress continues.",
     disciplines: ["Jiu-jitsu", "Judo", "Muay Thai", "MMA", "Grappling", "Karate", "Taekwondo", "Kickboxing", "Aikido", "Wrestling", "Fitness"],
     productTitle: ["Every class counts.", "So does every student."],
@@ -123,7 +123,7 @@ export const copy = {
   },
   pt: {
     conversion: {
-      noCard: "Sem cartão. Tu decides se continuas.", price: "Depois, 49 €/mês pela primeira academia.", viewPrices: "Ver preços", student: "Sou aluno", studentIntro: "Vens treinar?", demoHint: "Experimenta os separadores e conhece o teu próximo painel.", trialNote: "Experimenta sem cartão. Escolhe um plano apenas se decidires continuar.", availability: "Cobranças automáticas com Square e reconhecimento facial: aguardam ativação.",
+      noCard: "Sem cartão.", price: "Depois, 49 €/mês pela primeira academia.", student: "Sou aluno", demoHint: "Experimenta os separadores e conhece o teu próximo painel.", trialNote: "Experimenta sem cartão. Escolhe um plano apenas se decidires continuar.", availability: "Cobranças automáticas com Square e reconhecimento facial: aguardam ativação.",
       faqs: [
         { q: "Preciso de cartão para experimentar?", a: "Não. Cria a tua conta; os 7 dias começam quando crias a tua equipa. Não há cobrança automática no fim. Se quiseres continuar, subscreve no teu painel. Caso contrário, tens 30 dias para descarregar os dados antes da eliminação, com os avisos e as salvaguardas de conservação aplicáveis." },
         { q: "E se os alunos já pagaram noutra plataforma?", a: "Podes importar as fichas por CSV e registar até que dia estão pagas. A nova mensalidade começa depois desse período. Antes, deves parar a renovação na plataforma anterior; o gymindex não a cancela por ti." },
@@ -172,7 +172,7 @@ export const copy = {
     ],
     "heroAccessible": "Menos gestão. Mais tatami.",
     "eyebrow": "A tua academia, organizada",
-    "intro": "Alunos, aulas, presenças e mensalidades da tua academia. No telemóvel e no computador.",
+    "intro": "Alunos, aulas, presenças e mensalidades num só lugar.",
     "trial": "7 dias grátis",
     "primary": "Experimentar 7 dias grátis",
     "secondary": "Ver a demo",

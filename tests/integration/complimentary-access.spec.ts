@@ -22,7 +22,7 @@ for(const [locale,message,students,add] of [
   await page.locator('.app-language-menu').getByRole('link',{name:locale==='en'?'English':'Português',exact:true}).click();
   await expect(page).toHaveURL(new RegExp('/'+locale+'/app/'));
   await expect(page.locator('#subscription')).toBeAttached();
-  if(!await page.locator('#subscription').isVisible())await page.locator('details.settings-group').filter({has:page.locator('#subscription')}).locator('summary').click();
+  if(await page.locator('#subscription').getAttribute('open')===null)await page.locator('#subscription > summary').click();
  }
  await expect(page.getByRole('status').filter({hasText:message})).toBeVisible();
  await expect(page.locator('button').filter({hasText:/Continuar al pago seguro|Continue to secure checkout|Continuar para pagamento seguro/})).toHaveCount(0);

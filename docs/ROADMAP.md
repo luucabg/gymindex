@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 09/11/2026. Incorporación y preparación de sede
+
+Portada simplificada, datos del prestador centralizados en el Aviso legal y catálogo editable de deportes. Los cambios de catálogo protegen horarios, alumnos, cuotas y clases previas. Resultados y publicación en RELEASE_READINESS. Square real queda pendiente de validar el webhook y conectar un vendedor autorizado. Para el primer uso facial, el responsable de la sede debe completar su revisión y permisos. Falta autorizar el cupo inicial.
+
 ## 08/11/2026. Claridad de contratación y acceso
 
 Implementados portada con prueba sin tarjeta, registro prioritario, acceso personal, precio e inclusiones legibles y metadatos públicos acotados. Navegador, PWA pública y controles de código aprobados. Publicado y comprobado en producción y staging, con CI, puertas propias y alias del mismo commit aprobados; estado efectivo en RELEASE_READINESS. La activación de Square y biometría conserva sus requisitos previos.

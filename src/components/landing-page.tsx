@@ -14,14 +14,21 @@ import "@/styles/landing.css";
 export function LandingPage({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const featureIcons = [Users, GraduationCap, CircleDollarSign];
-  const studentHref = `/${locale}/login?next=${encodeURIComponent(`/${locale}/training`)}`;
   return <>
     <a className="skip-link" href="#main">{t.skip}</a>
     <SiteHeader locale={locale} t={{nav:t.nav,signIn:t.signIn,menu:t.menu,closeMenu:t.closeMenu,language:t.language,navigation:t.labels.navigation,student:t.conversion.student}}/>
     <main id="main" className="landing-main">
       <section className="hero section-width" aria-labelledby="hero-title">
         <div className="hero-intro">
-          <div className="hero-copy"><HeroHeadline locale={locale}/><p>{t.intro}</p><div className="hero-actions"><Link prefetch={false} className="button button-blue" href={`/${locale}/register`}>{t.primary}</Link><a href="#producto" className="button button-outline"><Play size={15} aria-hidden="true"/>{t.secondary}</a></div><p className="hero-trial">{t.conversion.noCard}</p><p className="hero-price">{t.conversion.price} <a href="#planes">{t.conversion.viewPrices}</a></p><div className="hero-student"><span>{t.conversion.studentIntro}</span><Link prefetch={false} href={studentHref}>{t.conversion.student}</Link></div></div>
+          <div className="hero-copy">
+            <HeroHeadline locale={locale}/>
+            <p className="hero-description">{t.intro}</p>
+            <div className="hero-actions">
+              <Link prefetch={false} className="button button-blue" href={`/${locale}/register`}>{t.primary}</Link>
+              <a href="#producto" className="button button-outline"><Play size={15} aria-hidden="true"/>{t.secondary}</a>
+            </div>
+            <p className="hero-price">{t.conversion.noCard} {t.conversion.price}</p>
+          </div>
           <div className="hero-product" id="producto" data-ui="academy-demo"><h2 className="sr-only">{t.preview}</h2><ProductPreview locale={locale}/><p className="hero-demo-hint">{t.conversion.demoHint}</p></div>
         </div>
         <div className="discipline-strip"><div>{t.disciplines.map((discipline) => <span key={discipline}>{discipline}</span>)}</div></div>
@@ -55,7 +62,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
 
       <section className="final-section section-width" aria-labelledby="final-title"><div className="final-copy"><h2 id="final-title">{t.final[0]}<br/><span>{t.final[1]}</span></h2><p>{t.finalBody} {t.conversion.noCard}</p><Link prefetch={false} className="button button-light" href={`/${locale}/register`}>{t.finalCta}</Link></div><div className="final-mats" aria-hidden="true"><span/><span/><span/><span/></div></section>
     </main>
-    <footer className="site-footer section-width"><div className="footer-top"><Link href={`/${locale}`} aria-label="gymindex"><Brand/></Link><nav aria-label={t.labels.footer}>{t.nav.map((label, index) => <a key={label} href={`#${["producto", "academias", "planes", "preguntas"][index]}`}>{label}</a>)}</nav></div><div className="footer-bottom"><span>© 2026 {t.copyright}</span><Link href={`/${locale}/legal/terms`}>{tr(locale,"Condiciones","Terms","Condições")}</Link><Link href={`/${locale}/legal/privacy`}>{tr(locale,"Privacidad","Privacy","Privacidade")}</Link><Link href={`/${locale}/legal/notice`}>{tr(locale,'Aviso legal','Legal notice','Aviso legal')}</Link><Link href={`/${locale}/legal/cookies`}>Cookies</Link><a href="mailto:soporte@gymindex.app">{tr(locale,"Contacto","Contact","Contacto")}</a></div></footer>
+    <footer className="site-footer section-width"><div className="footer-top"><Link href={`/${locale}`} aria-label="gymindex"><Brand/></Link><nav aria-label={t.labels.footer}>{t.nav.map((label, index) => <a key={label} href={`#${["producto", "academias", "planes", "preguntas"][index]}`}>{label}</a>)}</nav></div><div className="footer-bottom"><span>© 2026 {t.copyright}</span><Link href={`/${locale}/legal/terms`}>{tr(locale,"Condiciones","Terms","Condições")}</Link><Link href={`/${locale}/legal/privacy`}>{tr(locale,"Privacidad","Privacy","Privacidade")}</Link><Link prefetch={false} href={`/${locale}/legal/notice`}>{tr(locale,'Aviso legal','Legal notice','Aviso legal')}</Link><Link href={`/${locale}/legal/cookies`}>Cookies</Link><a href="mailto:soporte@gymindex.app">{tr(locale,"Contacto","Contact","Contacto")}</a></div></footer>
   </>;
 }
 

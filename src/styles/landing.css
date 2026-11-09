@@ -5,15 +5,10 @@
 .landing-main .headline-wrap { margin-inline: 0; }
 .landing-main .hero h1 { font-size: clamp(42px, 4.2vw, 62px); }
 .landing-main .hero-copy > p { padding: 0; }
-.landing-main .hero-copy > p:not(.hero-trial):not(.hero-price) { margin: 24px 0 0; max-width: 440px; font-size: 17px; line-height: 1.7; color: var(--ink); }
+.landing-main .hero-copy > .hero-description { margin: 24px 0 0; max-width: 440px; font-size: 17px; line-height: 1.7; color: var(--ink); }
 .landing-main .hero-actions { justify-content: flex-start; flex-wrap: wrap; gap: 12px; margin: 28px 0 12px; }
 .landing-main .hero-actions .button { font-size: 14px; padding-inline: 20px; min-height: 52px; }
-.landing-main .hero-copy > .hero-trial { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
-.landing-main .hero-trial:hover { text-decoration: none; }
-.landing-main .hero-copy > .hero-price { margin: 20px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 410px; }
-.hero-price a, .hero-student a { display: inline-block; color: var(--blue); text-decoration: underline; text-underline-offset: 4px; padding-block: 8px; }
-.hero-student { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; color: var(--muted); font-size: 14px; }
-.hero-student a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 650; }
+.landing-main .hero-copy > .hero-price { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 410px; }
 .landing-main .hero-product { display: block; padding: 16px; border: 1px solid #dce2ed; border-radius: 18px; background: #edf0f8; overflow: visible; }
 .landing-main .hero-product .product-preview { border-radius: 10px; border-bottom: 1px solid #d9dfe7; box-shadow: none; }
 .hero-demo-hint { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.5; text-align: center; }
@@ -70,7 +65,7 @@
   .hero-intro { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .landing-main .hero-copy { max-width: 600px; }
   .landing-main .hero h1 { font-size: clamp(42px, 7vw, 62px); }
-  .landing-main .hero-copy > p:not(.hero-trial):not(.hero-price) { max-width: 500px; }
+  .landing-main .hero-copy > .hero-description { max-width: 500px; }
   .landing-main .hero-product .compact .preview-body { grid-template-columns: 172px minmax(0, 1fr); }
 }
 @media (max-width: 800px) {
@@ -81,12 +76,9 @@
 }
 @media (max-width: 540px) {
   .landing-main .hero h1 { font-size: clamp(35px, 10.2vw, 48px); }
-  .landing-main .hero-copy > p:not(.hero-trial):not(.hero-price) { font-size: 16px; margin-top: 20px; }
+  .landing-main .hero-copy > .hero-description { font-size: 16px; margin-top: 20px; }
   .landing-main .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
   .landing-main .hero-actions .button { width: 100%; }
-  .landing-main .hero-copy > .hero-trial { font-size: 13px; }
-  .landing-main .hero-copy > .hero-price { margin-top: 12px; }
-  .hero-student { margin-top: 8px; }
   .landing-main .hero-product { padding: 8px; border-radius: 14px; }
   .landing-main .hero-product .compact .preview-body { grid-template-columns: minmax(0, 1fr); }
   .hero-demo-hint { font-size: 12px; margin-block: 10px 2px; }

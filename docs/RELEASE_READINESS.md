@@ -1,5 +1,31 @@
 # Preparación del piloto de gymindex
 
+## 09/11/2026. Portada, identificación pública y deportes
+
+| Recorrido | Implementación | Prueba local | Sandbox externo | Entorno publicado | Validación humana pendiente | Bloqueo, evidencia y versión |
+| --- | --- | --- | --- | --- | --- | --- |
+| Entrada a gymindex | Portada con prueba y demo como acciones principales. El acceso personal sigue en la navegación | 14 pruebas de entrada y 15 combinaciones de anchura e idioma. Chrome y WebKit, de 320 a 1440 px | No corresponde | En verificación | Lectura en un móvil físico | Capturas y comprobación de anchura en `.local/launch-20261109` |
+| Identificación del prestador | NIF y domicilio solo en el Aviso legal vigente, accesible desde el pie y marcado noindex. Otras condiciones muestran nombre y correo de contacto | 33 respuestas en ES/EN/PT comprobadas con marcadores ficticios, incluidas versiones archivadas. La prueba unitaria conserva la exigencia de datos aprobados para Checkout | No corresponde | En verificación | Confirmar cualquier futuro cambio de domicilio o titular | El aviso permanece público. [Artículo 10 de la LSSI](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a10) |
+| Editar deportes | Configuración, Deportes. Permite añadir y retirar disciplinas con permisos de propietario o administrador. Si hay horarios, clases futuras, alumnos activos o cuotas asociadas, exige gestionarlos antes. El historial permanece | Regresión SQL con permisos y datos anteriores. Dos recorridos de navegador con Auth de staging, aviso, cancelación desde la sesión y retirada. Se probó también un formulario desactualizado | No corresponde | Migración 107 aplicada en ambos entornos. La interfaz está en verificación | Recorrido con un entrenador | Bloqueo en base de datos, enlaces de resolución y capturas en `.local/launch-20261109` |
+
+Los enlaces directos a los grupos de Configuración conservan sus destinos. Los fragmentos apuntan a elementos visibles para evitar que el navegador abra el grupo antes de la hidratación. El pago de la suscripción conserva sus controles y su configuración.
+
+La comprobación completa local aprobó configuración, 143 unitarias, 135 DB, tipos, lint y compilación. Dieciséis casos privados de configuración, roles, acceso gratuito, exportación y navegación pasaron entre la ejecución inicial y la repetición dirigida. Dos casos iniciales cambiaban de sede antes de completar la navegación a Cuenta. La repetición espera ese paso y conserva todas las comprobaciones. El ejercicio de Deportes también espera el guardado de la clase antes de navegar. Se conserva el primer fallo de carga de WebKit al reemplazar el documento durante el guardado, junto a la repetición aprobada sin filtrar errores.
+
+Migración 107 validada en PostgreSQL local, staging y producción. En las bases alojadas se compararon los registros de trece tablas en la misma transacción. Se guardó una copia acotada del catálogo y las definiciones afectadas antes de aplicar en producción. Las variables identificativas de staging se sustituyeron por datos ficticios antes de iniciar el nuevo despliegue. Ambos proyectos conservan protección de las URL generadas de Vercel.
+
+## 09/11/2026. Comprobación operativa y pagos
+
+Stripe SaaS está activo en gymindex.app. La consola del prestador muestra Pagos y transferencias activos y ninguna tarea de verificación pendiente. La auditoría de API confirmó los cuatro precios, el portal y el webhook de la cuenta de Gymindex. El campo de requisitos no estaba disponible mediante esa clave y se comprobó en la consola. La base publicó 96 eventos Stripe reales completados y cero pendientes en la observación de salida. Este recuento es de avisos, no de cobros bancarios.
+
+Los dos ensayos de pago utilizaron staging y cuentas Sandbox de Gymindex con datos ficticios. En Stripe se reutilizó una sesión, se pagó una factura de 49 EUR, el retorno mostró la suscripción activa y la baja al vencimiento se concilió conservando el período. En Square se observó una factura PAID, un pago COMPLETED y una cuota de 105 EUR con matrícula. El aviso firmado se concilió en el alojamiento. La baja dejó la cobertura hasta el 09/12/2026 y la renovación desactivada. El simulador de autenticación de Square volvió a emitir un TypeError, aunque terminó la prueba. Este fallo sigue en la evidencia. Los dos ensayos corresponden a la aplicación publicada 4888e21 y al esquema 106.
+
+El monitor de producción retuvo una cuenta por aviso final cancelado con recipient_suppressed. La consulta acotada confirmó la supresión del destinatario. La cola de Stripe estaba al día. El expediente requiere revisar el aviso antes de cualquier borrado.
+
+El borrador del webhook Square Production contiene el destino publicado, la versión de API del cliente y los quince eventos que admite la aplicación. Falta registrar el receptor y comprobar su firma. Square real sigue pendiente de un vendedor elegible, su autorización y la validación inicial. El titular de Mislata conectará su cuenta más adelante. La preparación técnica de su colección facial está comprobada y sigue vacía. El responsable de la academia puede completar la evaluación, el documento y los permisos. También falta autorizar el cupo inicial.
+
+Evidencia privada y comandos reproducibles en .local/launch-20261109. [Salida de Stripe](https://docs.stripe.com/get-started/checklist/go-live), [webhooks Square](https://developer.squareup.com/docs/webhooks/movetoprod) y [criterio biométrico de la AEPD](https://www.aepd.es/informes-y-resoluciones/criterios-juridicos-aepd/adecuacion-y-proporcionalidad-sistemas-biometricos-para-autenticacion).
+
 ## 08/11/2026. Portada, entrada y PWA pública
 
 Alcance acotado a la web comercial, su navegación, demo, precios y entradas a cuenta. Sin cambios de planes, contratos, datos o activaciones. Evidencia y revisión en [qa/20261108-public-entry/review.md](qa/20261108-public-entry/review.md). No hay porcentaje global de preparación.
