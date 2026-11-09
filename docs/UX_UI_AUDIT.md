@@ -6,6 +6,8 @@ Se reutiliza la dirección de diseño de la portada del 08/11. La introducción 
 
 Deportes se edita en su grupo de Configuración. El formulario muestra el motivo de bloqueo y el enlace a la tarea correspondiente. Se comprobó que una clase creada desde otra sesión bloquea el guardado aun con el formulario abierto. Se reprodujo un aviso de hidratación al recargar un enlace interno y se corrigió moviendo los destinos al exterior del contenido plegado. Los dos recorridos de Deportes con Auth de staging volvieron a pasar en Chrome y WebKit con el aviso ausente. Resultados de los otros accesos y límites en RELEASE_READINESS. Sin prueba en dispositivo físico en este bloque.
 
+Revisión publicada con 56 pruebas públicas en producción, catorce de entrada y dos de Deportes en staging. La prueba de idiomas conservó sus pasos y ahora comprueba el texto vigente de prueba sin tarjeta. La de registro pulsa la acción visible de alta y pasó en los tres idiomas en escritorio y móvil emulado con correo local. Las seis comprobaciones públicas de PWA pasaron en Chrome, Android emulado y WebKit.
+
 ## 08/11/2026. Portada y entradas
 
 Cobertura: portada, menú, demo, precios, FAQ y entradas a registro, academia y alumno en ES/EN/PT. No se declaran revisados de nuevo todos los módulos privados. Se aplican Impeccable, referencias gratuitas Arc/21st y revisión de composición y contenido de Unslop, con comprobación de interacción Emil en el mismo agente. Investigación, elección y rechazos en PUBLIC_SITE_DESIGN; evaluaciones y dictamen acotado en qa/20261108-public-entry/review.md.
