@@ -18,10 +18,11 @@ test("Language changes preserve the reading position and Portuguese works throug
     await expect(page.locator("html")).toHaveAttribute("lang", code);
     await expect(page.locator(".language-menu")).not.toHaveAttribute("open");
   }
-  for (const [name, code] of [["Português", "pt"], ["English", "en"], ["Español", "es"]]) {
+  for (const [name, code, trial] of [["Português", "pt", "Sem cartão."], ["English", "en", "No card needed."], ["Español", "es", "Sin tarjeta."]]) {
     await changeLanguage(name, code);
     await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
-    await expect(page.locator(".hero-trial")).toBeVisible();
+    await expect(page.locator(".hero-price")).toBeVisible();
+    await expect(page.locator(".hero-price")).toContainText(trial);
   }
   await showLanguageControl(page);
   await page.locator(".language-menu summary").focus();

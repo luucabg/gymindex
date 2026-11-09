@@ -3,6 +3,7 @@ import {test, expect} from '@playwright/test';
 import {randomBytes, randomUUID} from 'node:crypto';
 import {client} from './fixtures';
 import {privateCopy} from '../../src/content/private-app';
+import {copy as publicCopy} from '../../src/content/public-site';
 
 for (const locale of ['es', 'en', 'pt'] as const) {
 test(`${locale}: public signup, delivered confirmation, scanner-safe link and seven days without a card`, async ({page, browser, request, baseURL}, testInfo) => {
@@ -16,7 +17,7 @@ test(`${locale}: public signup, delivered confirmation, scanner-safe link and se
   pt: ['Confirmar e continuar', 'A sua equipa', 'Nome da equipa', 'Continuar para os meus locais', 'Nome do local', 'Guardar local 1', 'Continuar para os horários', 'Terminar e abrir o meu painel'],
  }[locale];
  await page.goto(`/${locale}`);
- await page.locator('.hero-trial').click();
+ await page.locator('.hero-actions').getByRole('link',{name:publicCopy[locale].primary,exact:true}).click();
  await expect(page).toHaveURL(`${baseURL}/${locale}/register`);
  await expect(page.getByText(/7 (días|days|dias)|7-day/).first()).toBeVisible();
  await page.getByLabel(copy.email, {exact: true}).fill(email);
