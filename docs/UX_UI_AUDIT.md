@@ -4,7 +4,7 @@
 
 Se mantiene la composición y la marca de la portada. Impeccable y Unslop se aplicaron al mensaje, la prueba, la demo y el flujo privado de pasar lista. Se comprobó una demo de asistencia que mezclaba cuotas y una lista manual que guardaba cada fila. El nuevo bloque separa ambos recorridos. La lista distingue «Sin marcar» de «Ausente» y deja el guardado como acción principal. Tras revisar la primera captura se redujo la altura de las filas móviles. Los campos de entrada de 16 px en móvil evitan el zoom involuntario al editar. No se sustituyeron componentes ajenos al encargo.
 
-La cobertura, los resultados y las capturas de la compilación local se detallan en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md). No hay mediciones de conversión ni pruebas en un iPhone físico de esta entrega.
+La cobertura, los resultados y las capturas se detallan en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md). Pasaron nueve recorridos públicos en gymindex.app y el guardado de una lista ficticia en staging, en WebKit a 320 px. Quedan pendientes las mediciones de conversión y la prueba en un iPhone físico.
 
 ## 09/11/2026. Portada y configuración de deportes
 

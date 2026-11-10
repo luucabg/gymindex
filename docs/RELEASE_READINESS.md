@@ -1,8 +1,10 @@
 # Preparación del piloto de gymindex
 
-## 10/11/2026. V2 de asistencia por foto en local
+## 10/11/2026. V2 de asistencia por foto publicada
 
-La portada, la lista manual, Hoy y los cambios de facturación V2 permanecen en el repositorio local. La evidencia por criterio y los comandos están en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md). El reconocimiento real requiere una validación nueva del procedimiento de captura, la privacidad, el proveedor y el borrado. Las evidencias alojadas de los apartados siguientes corresponden a versiones anteriores.
+La portada, Hoy, la lista manual y la separación de precios y contratos se publicaron en gymindex.app y staging desde `382419670ba17286f5901452dc1e9702b263512a`. Producción `dpl_F9JTya4JErPeDkBcsAoPqGLQscXz` y staging `dpl_3jYAqA1AphhvaLxecTQw9uMMKZHw` quedaron listos, con su propia verificación y alias comprobados. [CI de main](https://github.com/luucabg/gymindex/actions/runs/42738060431).
+
+Migraciones 108 a 110 aplicadas en ambos entornos, con conservación comprobada de 21 tablas. Trece comprobaciones HTTP, nueve recorridos públicos en producción y guardado de una lista ficticia a 320 px en staging. La evidencia por criterio y los comandos están en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md). El reconocimiento real requiere validar la captura, la privacidad, el proveedor y el borrado antes de habilitarse. Square real sigue desautorizado.
 
 ## 09/11/2026. Portada, identificación pública y deportes
 

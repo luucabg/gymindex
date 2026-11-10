@@ -2,9 +2,9 @@
 
 ## 10/11/2026. Asistencia por foto V2
 
-Partir de [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md) para el encargo vigente, la evidencia reproducible y los límites de activación. La base de trabajo fue `2098ec4` en `codex/square-v4`. Las migraciones 108 a 110 añaden instantáneas de precio, confirmación de asistencia y comprobación del piloto. Validación en Supabase local con datos ficticios. Artefactos en `.local/asistencia-v2`.
+Partir de [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md) para el encargo vigente, la evidencia reproducible y los límites de activación. Versión `3824196` publicada en gymindex.app y staging. Las migraciones 108 a 110 añadieron instantáneas de precio, confirmación de asistencia y comprobación del piloto. Se conservaron 21 tablas y la CI aprobó el mismo commit. Artefactos en `.local/asistencia-v2`.
 
-El piloto necesita revisión profesional, captura verificada por un operador y pruebas externas antes de abrirse. Conservar las cuatro referencias Stripe originales y exigir una decisión comercial antes de elegir otra oferta pública. Esta entrega permanece en local.
+El piloto necesita revisión profesional, captura verificada por un operador y pruebas externas antes de abrirse. Conservar las cuatro referencias Stripe originales y exigir una decisión comercial antes de elegir otra oferta pública.
 
 ## 09/11/2026. Aviso legal, deportes y comprobación de salida
 

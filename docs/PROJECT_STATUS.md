@@ -1,10 +1,10 @@
 # Estado vigente de gymindex
 
-## 10/11/2026. Asistencia por foto V2, entrega local
+## 10/11/2026. Asistencia por foto V2 publicada
 
 El nuevo encargo de producto prioriza asistencia, revisión de cuotas y la pantalla Hoy. La portada separa la demostración ficticia del piloto de reconocimiento. La lista manual se guarda en una operación con control de versiones. Las fotos de perfil y de clase ordinarias quedan fuera del análisis. El piloto real sigue bloqueado a la espera de revisar privacidad, captura controlada y verificación externa. La oferta pública vigente y los contratos anteriores se gestionan por separado.
 
-La auditoría, los criterios de aceptación, las pruebas y los bloqueos de esta entrega están en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md). Las migraciones 108 a 110 se han trabajado en Supabase local. El estado publicado sigue documentado en [Preparación del piloto](RELEASE_READINESS.md).
+El commit `3824196` está publicado en gymindex.app y staging con las migraciones 108 a 110. Se aprobaron nueve recorridos públicos en producción y se guardó una lista ficticia en WebKit a 320 px en staging. La auditoría, los criterios y los bloqueos están en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md). La versión y la evidencia alojada constan en [Preparación del piloto](RELEASE_READINESS.md).
 
 ## 09/11/2026. Portada, aviso legal y deportes
 
