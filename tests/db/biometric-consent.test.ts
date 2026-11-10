@@ -206,20 +206,27 @@ test('Staff permissions isolate consent by location and keep documents away from
 });
 test('Expired consent is rejected at worker completion and human review before cleanup runs',async()=>{
  const db=await database();try{
-  const f=await setup(db),policy=await publish(db,f.loc),id=await sign(db,f.student,policy),session=randomUUID(),object=randomUUID();
+  const f=await setup(db),session=randomUUID(),object=randomUUID();
+  await db.query("select public.save_student_details($1,$2,$3,'Synthetic Student','Judo','White',true,'1990-01-01','')",[f.org,f.loc,f.student]);
+  const policy=await continuing(db,f.loc,randomUUID(),'fixed'),id=await sign(db,f.student,policy);
   await db.query("select public.save_session($1,$2,$3,'Synthetic class','Judo','2026-10-17T18:00',60,'scheduled')",[f.org,f.loc,session]);
   await db.exec('reset role');await db.query("insert into public.recognition_settings values($1,true,'rekognition',now())",[f.org]);
-  await db.query("insert into public.stored_objects(id,organization_id,location_id,session_id,uploaded_by,purpose,staging_key,final_key,status,expected_bytes,expires_at) values($1,$2,$3,$4,$5,'class_photo',$6,$7,'ready',100,now()+interval '1 day')",[object,f.org,f.loc,session,f.user.id,`staging/${f.org}/${object}`,`private/${f.org}/${object}`]);
+  await db.query("insert into public.recognition_locations(location_id,organization_id,enabled,match_threshold,reviewed_at,analysis_remaining,analysis_expires_at) values($1,$2,true,99,now(),10,now()+interval '1 hour')",[f.loc,f.org]);
+  const approval=randomUUID();
+  await db.query("insert into private.facial_pilot_approvals(id,location_id,privacy_review_ref,technical_review_ref,capture_protocol_ref,expires_at) values($1,$2,'test-only-privacy','test-only-tech','test-only-capture',now()+interval '1 hour')",[approval,f.loc]);
+  await db.query("insert into public.stored_objects(id,organization_id,location_id,session_id,uploaded_by,purpose,staging_key,final_key,status,expected_bytes,expires_at) values($1,$2,$3,$4,$5,'face_reference',$6,$7,'ready',100,now()+interval '1 day')",[object,f.org,f.loc,session,f.user.id,`staging/${f.org}/${object}`,`private/${f.org}/${object}`]);
+  await db.query("insert into private.facial_capture_checks(object_id,approval_id,kind,content_sha256,consent_ids) values($1,$2,'class',$3,$4)",[object,approval,'a'.repeat(64),[id]]);
+  await db.exec('update private.facial_pilot_control set enabled=true');
   await asUser(db,f.user);await db.query("select public.set_recognition_permission($1,'granted','signed record')",[f.student]);
   const job=(await db.query<{id:string}>('select public.queue_recognition($1) id',[object])).rows[0].id;
-  await db.exec('reset role');await db.query("insert into public.recognition_locations(location_id,organization_id,enabled,match_threshold,reviewed_at,analysis_remaining,analysis_expires_at) values($1,$2,true,99,now(),10,now()+interval '1 hour')",[f.loc,f.org]);await db.query('update public.recognition_jobs set group_consent_confirmed_at=now() where id=$1',[job]);
+  await db.exec('reset role');await db.query('update public.recognition_jobs set group_consent_confirmed_at=now() where id=$1',[job]);
   await db.exec('reset role;set role service_role');assert.equal((await db.query("select * from public.claim_recognition('rekognition')")).rows.length,1);
   await db.exec('reset role');await db.query("update public.biometric_consents set expires_at=now()-interval '1 second' where id=$1",[id]);await db.exec('set role service_role');
-  const candidates=JSON.stringify([{face_index:0,student_id:f.student,confidence:99}]);
-  await assert.rejects(db.query('select public.finish_recognition($1,1,$2)',[job,candidates]),/invalid_candidate/);
+  const candidates=JSON.stringify([{face_index:0,student_id:null,confidence:null}]);
+  await assert.rejects(db.query('select public.finish_recognition($1,1,$2)',[job,candidates]),/recognition_disabled/);
   await db.exec('reset role');await db.query("update public.biometric_consents set expires_at=now()+interval '1 hour' where id=$1",[id]);await db.exec('set role service_role');await db.query('select public.finish_recognition($1,1,$2)',[job,candidates]);
   await db.exec('reset role');await db.query("update public.biometric_consents set expires_at=now()-interval '1 second' where id=$1",[id]);await asUser(db,f.user);
-  await assert.rejects(db.query('select public.review_recognition($1,$2)',[job,[f.student]]),/invalid_candidate/);
+  await assert.rejects(db.query('select public.review_recognition_faces($1,$2)',[job,JSON.stringify([{face_index:0,student_id:f.student,decision:'assigned'}])]),/recognition_disabled/);
   assert.equal((await db.query('select * from public.attendance_records')).rows.length,0);
  }finally{await db.close();}
 });

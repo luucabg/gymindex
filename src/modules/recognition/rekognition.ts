@@ -76,11 +76,14 @@ export function rekognition(config:FacialConfig,client=new RekognitionClient({re
     }
    }
   },
-  async analyse(bytes:Uint8Array,threshold:number,authorize:()=>Promise<FaceReference[]>){
+  async analyse(bytes:Uint8Array,threshold:number,authorize:()=>Promise<FaceReference[]>,expectedFaces?:number){
    if(!Number.isFinite(threshold)||threshold<0||threshold>100)throw Error('threshold_required');
-   const jpeg=await image(bytes),meta=await sharp(jpeg).metadata();await authorize();await beforeAnalysis();
+   const jpeg=await image(bytes),meta=await sharp(jpeg).metadata();
+   if(!(await authorize()).length)throw Error('no_references');
+   await beforeAnalysis();
    const result=await client.send(new DetectFacesCommand({Image:{Bytes:jpeg},Attributes:['DEFAULT']}),{abortSignal:signal});
    const faces=result.FaceDetails||[];if(!faces.length)throw Error('no_faces');if(faces.length>50)throw Error('too_many_faces');
+   if(expectedFaces!==undefined&&faces.length!==expectedFaces)throw Error('invalid_photo');
    const candidates:FaceCandidate[]=[];let model='';
    for(let i=0;i<faces.length;i++){
     const box=normalizedBox(faces[i].BoundingBox||{}),refs=await authorize();if(!refs.length)throw Error('no_references');
@@ -91,9 +94,9 @@ export function rekognition(config:FacialConfig,client=new RekognitionClient({re
     let matches;try{matches=await client.send(new SearchFacesByImageCommand({CollectionId:id,Image:{Bytes:crop},FaceMatchThreshold:threshold,MaxFaces:2,QualityFilter:'AUTO'}),{abortSignal:signal});}
     catch(error){if(!(error instanceof Error)||error.name!=='InvalidParameterException')throw error;}
     model=matches?.FaceModelVersion||model;
-    const options=(matches?.FaceMatches||[]).filter(m=>refs.some(r=>r.face===m.Face?.FaceId));
-    const best=options[0],ambiguous=options.length>1&&options[1].Similarity===best?.Similarity;
-    const student=!ambiguous&&best?refs.find(r=>r.face===best.Face?.FaceId)?.student:null;
+    const options=matches?.FaceMatches||[],best=options[0];
+    // Multiple candidates above threshold and out-of-cohort hits require human review.
+    const student=options.length===1?refs.find(r=>r.face===best.Face?.FaceId)?.student:null;
     candidates.push({face_index:i,student_id:student||null,confidence:student?best!.Similarity??null:null,box});
    }
    return{candidates:discardDuplicateMatches(candidates),model};

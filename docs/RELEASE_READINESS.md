@@ -1,5 +1,9 @@
 # Preparación del piloto de gymindex
 
+## 10/11/2026. V2 de asistencia por foto en local
+
+La portada, la lista manual, Hoy y los cambios de facturación V2 permanecen en el repositorio local. La evidencia por criterio y los comandos están en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md). El reconocimiento real requiere una validación nueva del procedimiento de captura, la privacidad, el proveedor y el borrado. Las evidencias alojadas de los apartados siguientes corresponden a versiones anteriores.
+
 ## 09/11/2026. Portada, identificación pública y deportes
 
 | Recorrido | Implementación | Prueba local | Sandbox externo | Entorno publicado | Validación humana pendiente | Bloqueo, evidencia y versión |

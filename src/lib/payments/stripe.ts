@@ -2,6 +2,7 @@ import Stripe from 'stripe';
 import {businessDetails} from '../business.mjs';
 import {stagingStripeReady} from './staging-policy.mjs';
 import {liveStripeReady} from './live-policy.mjs';
+import {legacySaasOffer,publicSaasOffer,saasLimits,type SaasOffer} from '../pricing.ts';
 
 export {liveStripeReady};
 export function saasStripeConfigured(env:NodeJS.ProcessEnv=process.env){return stripeConfigured(env)||liveStripeReady(env);}
@@ -32,14 +33,51 @@ export function verifyStripeEvent(raw:Buffer,signature:string,secret:string,live
  if(!event.id||!('id' in event.data.object)||typeof event.data.object.id!=='string')throw new Error('invalid_event');
  return event;
 }
-export async function saasPrices(stripe:Stripe,interval:'month'|'year',env:NodeJS.ProcessEnv=process.env){
- const base=env[interval==='month'?'STRIPE_PRICE_MONTH_BASE':'STRIPE_PRICE_YEAR_BASE'];
- const additional=env[interval==='month'?'STRIPE_PRICE_MONTH_EXTRA':'STRIPE_PRICE_YEAR_EXTRA'];
- if(!base?.startsWith('price_')||!additional?.startsWith('price_'))throw new Error('stripe_prices_not_configured');
- const prices=await Promise.all([stripe.prices.retrieve(base),stripe.prices.retrieve(additional)]);
+type Interval = 'month' | 'year';
+const priceId = /^price_[A-Za-z0-9_]+$/;
+function saasPriceRefs(interval:Interval,offer:SaasOffer,env:Partial<NodeJS.ProcessEnv>) {
+ if(interval!=='month'&&interval!=='year')throw new Error('invalid_interval');
+ // The original keys always refer to the original offer, including for historical operations.
+ const prefix=offer.version===legacySaasOffer.version?'STRIPE':`STRIPE_${offer.version.replaceAll('-','_').toUpperCase()}`;
+ const base=env[`${prefix}_PRICE_${interval.toUpperCase()}_BASE`]||'';
+ const additional=env[`${prefix}_PRICE_${interval.toUpperCase()}_EXTRA`]||'';
+ if(!priceId.test(base)||!priceId.test(additional)||base===additional)throw new Error('stripe_prices_not_configured');
+ return{base,additional,baseAmount:offer[interval].base,additionalAmount:offer[interval].additional};
+}
+
+export type SaasTerms = ReturnType<typeof saasPriceRefs> & {
+ version:string; interval:Interval; currency:'eur'; seats:number; automaticTax:false;
+ studentsPerLocation:number; locationLimit:number; protectedUntil:null;
+};
+
+export function subscribedSaasTerms(
+ operation:{saas_terms?:unknown;saas_terms_required?:boolean;request:unknown},interval:Interval,
+ env:Partial<NodeJS.ProcessEnv>=process.env,
+) {
+ const seats=(operation.request as {seats:number}).seats;
+ if(!operation.saas_terms){
+  if(operation.saas_terms_required)throw new Error('missing_saas_terms');
+  return saasPriceRefs(interval,legacySaasOffer,env);
+ }
+ const terms=operation.saas_terms as SaasTerms;
+ if(terms.interval!==interval||terms.currency!=='eur'||terms.seats!==seats||
+  !priceId.test(terms.base)||!priceId.test(terms.additional)||terms.base===terms.additional||
+  !Number.isSafeInteger(terms.baseAmount)||terms.baseAmount<=0||
+  !Number.isSafeInteger(terms.additionalAmount)||terms.additionalAmount<=0)throw new Error('invalid_saas_terms');
+ return terms;
+}
+
+export async function saasPrices(stripe:Stripe,interval:Interval,env:NodeJS.ProcessEnv=process.env,offer=publicSaasOffer){
+ const refs=saasPriceRefs(interval,offer,env);
+ const prices=await Promise.all([stripe.prices.retrieve(refs.base),stripe.prices.retrieve(refs.additional)]);
  prices.forEach((price,index)=>{
-  const expected=interval==='month'?(index?2900:4900):(index?29000:49000);
+  const expected=index?refs.additionalAmount:refs.baseAmount;
   if(price.livemode!==liveStripeReady(env)||!price.active||price.currency!=='eur'||price.unit_amount!==expected||price.recurring?.interval!==interval||price.recurring.interval_count!==1)throw new Error('stripe_price_mismatch');
- });return{base,additional};
+ });return refs;
+}
+export async function quoteSaasTerms(stripe:Stripe,interval:Interval,seats:number):Promise<SaasTerms>{
+ const prices=await saasPrices(stripe,interval);
+ return{...prices,version:publicSaasOffer.version,interval,currency:'eur',seats,automaticTax:false,
+  studentsPerLocation:saasLimits.studentsPerLocation,locationLimit:saasLimits.locations,protectedUntil:null};
 }
 export const objectId=(value:string|{id:string}|null|undefined)=>typeof value==='string'?value:value?.id;

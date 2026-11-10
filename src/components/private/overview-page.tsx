@@ -2,29 +2,42 @@ import {Camera,CalendarDays,Circle,ChevronRight,ClipboardCheck,Plus,Users,Wallet
 import Link from './academy-link';
 import {Heading,type PageProps} from './academy-pages';
 import {BillingAttention} from './student-billing';
+import {DeferredOverview} from './deferred-overview';
 import {OverviewInsights,type Insights} from './overview-insights';
-import {checked,type Session} from '@/modules/core/data';
+import {checked} from '@/modules/core/data';
 import {privateCopy,tr} from '@/content/private-app';
 import {formatMoney} from '@/lib/payments/money';
 import '@/styles/overview.css';
 
 export async function Overview({locale,context,query}:PageProps){
- const {db,org,locations,member,writable}=context,t=privateCopy[locale],base=`/${locale}/app/o/${org.slug}`;
+ const {db,org,locations,member,user,writable}=context,t=privateCopy[locale],base=`/${locale}/app/o/${org.slug}`;
  const selected=locations.find(l=>l.id===query.location),finance=member.role!=='instructor',now=new Date();
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:org.timezone}).format(now),from=today.slice(0,8)+'01';
- const [summaryResult,nextResult,insightsResult]=await Promise.all([
+ const recentSince=new Date(now.getTime()-7*86400000).toISOString();
+ const scopedClasses=db.from('class_sessions').select('id,location_id,title,discipline,starts_at,duration_minutes')
+  .eq('organization_id',org.id).in('location_id',selected?[selected.id]:locations.map(l=>l.id)).eq('status','scheduled');
+ const [summaryResult,nextResult,recentResult,insightsResult]=await Promise.all([
   db.rpc('academy_overview',{p_org:org.id,p_location:query.location||null}),
-  db.from('class_sessions').select('*').eq('organization_id',org.id).in('location_id',query.location?[query.location]:locations.map(l=>l.id)).eq('status','scheduled').gte('starts_at',now.toISOString()).order('starts_at').order('id').limit(4).returns<Session[]>(),
+  scopedClasses.gt('starts_at',now.toISOString()).order('starts_at').order('id').limit(4),
+  db.from('class_sessions').select('id,location_id,title,discipline,starts_at,duration_minutes')
+   .eq('organization_id',org.id).in('location_id',selected?[selected.id]:locations.map(l=>l.id)).eq('status','scheduled')
+   .gte('starts_at',recentSince).lte('starts_at',now.toISOString()).order('starts_at',{ascending:false}).order('id').limit(30),
   db.rpc('academy_insights',{p_org:org.id,p_location:query.location||null}),
  ]);
  const summary=checked(summaryResult)[0],sessions=checked(nextResult);
+ const recent=checked(recentResult),ends=(session:typeof recent[number])=>Date.parse(session.starts_at)+session.duration_minutes*60000;
+ const current=recent.filter(session=>ends(session)>now.getTime()),pending=recent.filter(session=>ends(session)<=now.getTime());
+ const nextAction=current[0]||pending[0];
+ const attendanceHref=(session:typeof recent[number])=>`${base}/classes/${session.id}?location=${session.location_id}#attendance`;
+ const scope=`${user.id}:${org.id}:${selected?.id||'all'}`;
+ const reviewFees=tr(locale,'Revisar cuotas vencidas','Review overdue fees','Rever quotas vencidas');
  const received=summary.month_received??0,refunded=summary.month_refunded??0,overdueStudents=summary.overdue_students??0,overdueAmount=summary.overdue_amount??0;
  const month=new Intl.DateTimeFormat(locale,{month:'long',timeZone:org.timezone}).format(now);
  const stats=[
   {key:'students',label:tr(locale,'Alumnos activos','Active students','Alunos ativos'),value:String(summary.active_students),hint:selected?.name||t.allLocations,action:tr(locale,'Ver alumnos','View students','Ver alunos'),href:`${base}/students?status=active`,Icon:Users,tone:'students'},
   ...(finance?[
    {key:'income',label:tr(locale,'Cobrado este mes','Collected this month','Recebido este mês'),value:formatMoney(received-refunded,locale),hint:tr(locale,`${month}. Tras devoluciones.`,`${month}. After refunds.`,`${month}. Após reembolsos.`),action:tr(locale,'Ver ingresos','View income','Ver recebimentos'),href:`${base}/reports?from=${from}&to=${today}`,Icon:Wallet,tone:'income'},
-   {key:'overdue',label:tr(locale,'Alumnos con deuda','Students with overdue fees','Alunos com quotas vencidas'),value:String(overdueStudents),hint:overdueStudents?tr(locale,`${formatMoney(overdueAmount,locale)} en cuotas vencidas`,`${formatMoney(overdueAmount,locale)} overdue`,`${formatMoney(overdueAmount,locale)} em quotas vencidas`):tr(locale,'Sin cuotas vencidas','No overdue fees','Sem quotas vencidas'),action:tr(locale,'Revisar cuotas','Review fees','Rever quotas'),href:`${base}/payments?fees=overdue#fees`,Icon:TriangleAlert,tone:overdueStudents?'overdue':'clear'},
+   {key:'overdue',label:tr(locale,'Alumnos con cuotas vencidas','Students with overdue fees','Alunos com quotas vencidas'),value:String(overdueStudents),hint:overdueStudents?tr(locale,`${formatMoney(overdueAmount,locale)} por revisar`,`${formatMoney(overdueAmount,locale)} to review`,`${formatMoney(overdueAmount,locale)} por rever`):tr(locale,'Sin cuotas vencidas','No overdue fees','Sem quotas vencidas'),action:tr(locale,'Revisar cuotas','Review fees','Rever quotas'),href:`${base}/payments?fees=overdue#fees`,Icon:TriangleAlert,tone:overdueStudents?'overdue':'clear'},
   ]:[]),
   {key:'attendance',label:tr(locale,'Asistencias hoy','Attendances today','Presenças hoje'),value:String(summary.attendances_today),hint:summary.classes_today===1?tr(locale,'En 1 clase de hoy','Across 1 class today','Em 1 aula de hoje'):tr(locale,`En ${summary.classes_today} clases de hoy`,`Across ${summary.classes_today} classes today`,`Em ${summary.classes_today} aulas de hoje`),action:tr(locale,'Ver clases','View classes','Ver aulas'),href:`${base}/classes?view=sessions`,Icon:ClipboardCheck,tone:'attendance'},
  ];
@@ -34,29 +47,34 @@ export async function Overview({locale,context,query}:PageProps){
   {done:summary.classes_total>0,href:'classes?view=week',label:tr(locale,'Configurar horario','Set up timetable','Configurar horário'),body:tr(locale,'Las clases se repiten cada semana.','Classes repeat every week.','As aulas repetem-se todas as semanas.'),visible:finance},
  ].filter(step=>step.visible&&!step.done);
  const setup=steps.length>0&&writable;
+ const sessionList=(items:typeof sessions,register=false)=><ul className="overview-sessions">{items.map(session=>{
+  const site=locations.find(l=>l.id===session.location_id),zone=site?.timezone||org.timezone;
+  return <li key={session.id}><Link href={register?attendanceHref(session):`${base}/classes/${session.id}?location=${session.location_id}`}>
+   <time dateTime={session.starts_at}><strong>{new Intl.DateTimeFormat(locale,{hour:'2-digit',minute:'2-digit',timeZone:zone}).format(new Date(session.starts_at))}</strong><span>{new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',timeZone:zone}).format(new Date(session.starts_at))}</span></time>
+   <span className="overview-session-name"><strong>{session.title}</strong><small>{site?.name} / {session.discipline}</small>{register&&<span className="overview-register-link">{writable?tr(locale,'Pasar lista','Take attendance','Registar presenças'):tr(locale,'Ver lista','View register','Ver lista')}</span>}</span><ChevronRight size={18} aria-hidden/>
+  </Link></li>;
+ })}</ul>;
  return <div className="academy-overview">
   <Heading title={selected?.name||tr(locale,'Tu equipo, de un vistazo','Your team at a glance','A sua equipa num relance')} subtitle={new Intl.DateTimeFormat(locale,{dateStyle:'full',timeZone:selected?.timezone||org.timezone}).format(now)}>
-   <div className="overview-heading-actions"><Link className="button button-blue" href={`${base}/photos`}><Camera size={18} aria-hidden/>{writable?tr(locale,'Foto de clase','Class photo','Fotografia de aula'):tr(locale,'Ver fotos','View photos','Ver fotografias')}</Link><Link className="button button-outline" href={`${base}/classes?view=sessions`}><ClipboardCheck size={18} aria-hidden/>{writable?tr(locale,'Pasar lista','Take attendance','Registar presenças'):tr(locale,'Consultar clases','View classes','Consultar aulas')}</Link>{finance&&writable&&<Link className="button button-outline" href={`${base}/students#new`}><Plus size={18} aria-hidden/>{t.addStudent}</Link>}</div>
+   <div className="overview-heading-actions"><Link className="button button-blue" href={nextAction?attendanceHref(nextAction):`${base}/classes?view=sessions`}><ClipboardCheck size={18} aria-hidden/>{writable?tr(locale,'Pasar lista','Take attendance','Registar presenças'):tr(locale,'Consultar clases','View classes','Consultar aulas')}</Link><Link className="button button-outline" href={`${base}/photos`}><Camera size={18} aria-hidden/>{writable?tr(locale,'Foto de clase','Class photo','Fotografia de aula'):tr(locale,'Ver fotos','View photos','Ver fotografias')}</Link>{finance&&writable&&<Link className="button button-outline" href={`${base}/students#new`}><Plus size={18} aria-hidden/>{t.addStudent}</Link>}</div>
   </Heading>
+  <h2 className="overview-summary-title">{tr(locale,'Hoy','Today','Hoje')}</h2>
   <div className="overview-columns overview-daily">
    <section className="overview-agenda" aria-labelledby="overview-agenda-title">
+    {current.length>0&&<div className="overview-deferred"><h3>{tr(locale,'En curso','In progress','Em curso')}</h3>{sessionList(current,true)}</div>}
+    {pending.length>0&&<DeferredOverview locale={locale} scope={`${scope}:registers`} date={today} title={tr(locale,'Listas pendientes','Registers to finish','Listas por concluir')}>{sessionList(pending.slice(0,4),true)}{pending.length>4&&<Link href={`${base}/classes?view=history`}>{tr(locale,'Ver historial de clases','View class history','Ver histórico de aulas')}</Link>}</DeferredOverview>}
     <div className="section-toolbar"><h2 id="overview-agenda-title">{tr(locale,'Próximas clases','Upcoming classes','Próximas aulas')}</h2><Link href={`${base}/classes?view=sessions`}>{tr(locale,'Ver clases','View classes','Ver aulas')}<ChevronRight size={15} aria-hidden/></Link></div>
-    {sessions.length?<ul className="overview-sessions">{sessions.map(session=>{
-     const zone=locations.find(l=>l.id===session.location_id)?.timezone||org.timezone;
-     return <li key={session.id}><Link href={`${base}/classes/${session.id}?location=${session.location_id}`}>
-      <time dateTime={session.starts_at}><strong>{new Intl.DateTimeFormat(locale,{hour:'2-digit',minute:'2-digit',timeZone:zone}).format(new Date(session.starts_at))}</strong><span>{new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',timeZone:zone}).format(new Date(session.starts_at))}</span></time>
-      <span className="overview-session-name"><strong>{session.title}</strong><small>{locations.find(l=>l.id===session.location_id)?.name} / {session.discipline}</small></span><ChevronRight size={18} aria-hidden/>
-     </Link></li>;
-    })}</ul>:<div className="overview-empty"><CalendarDays size={27} aria-hidden/><h3>{tr(locale,'Sin próximas clases','No upcoming classes','Sem próximas aulas')}</h3><p>{tr(locale,'Tu horario prepara las clases de cada semana.','Your timetable prepares each week’s classes.','O horário prepara as aulas de cada semana.')}</p><Link className="button button-outline" href={`${base}/classes?view=week`}>{writable&&finance?tr(locale,'Configurar horario','Set up timetable','Configurar horário'):tr(locale,'Ver horario','View timetable','Ver horário')}</Link></div>}
+    {sessions.length?sessionList(sessions):<div className="overview-empty"><CalendarDays size={27} aria-hidden/><h3>{tr(locale,'Sin próximas clases','No upcoming classes','Sem próximas aulas')}</h3><p>{tr(locale,'Tu horario prepara las clases de cada semana.','Your timetable prepares each week’s classes.','O horário prepara as aulas de cada semana.')}</p><Link className="button button-outline" href={`${base}/classes?view=week`}>{writable&&finance?tr(locale,'Configurar horario','Set up timetable','Configurar horário'):tr(locale,'Ver horario','View timetable','Ver horário')}</Link></div>}
    </section>
    <section className="overview-shortcuts" aria-labelledby="overview-shortcuts-title"><div className="section-toolbar"><h2 id="overview-shortcuts-title">{setup?tr(locale,'Para empezar','Get started','Para começar'):tr(locale,'Accesos rápidos','Quick access','Acessos rápidos')}</h2></div>
-    {setup?<ul className="checklist">{steps.map(step=><li key={step.href}><Circle size={18} aria-hidden/><div><Link href={`${base}/${step.href}`}>{step.label}</Link><small>{step.body}</small></div></li>)}</ul>:<div className="overview-quick-links">
+    {setup?<ul className="checklist">{steps.map(step=><li key={step.href}><Circle size={18} aria-hidden/><div><Link href={`${base}/${step.href}`}>{step.label}</Link>{step.href==='students#new'?<Link href={`${base}/students/import`}>{tr(locale,'Importar alumnos','Import students','Importar alunos')}</Link>:<small>{step.body}</small>}</div></li>)}</ul>:<div className="overview-quick-links">
      <Link href={`${base}/students`}><Users size={19} aria-hidden/><span>{tr(locale,'Buscar un alumno','Find a student','Procurar um aluno')}</span><ChevronRight size={16} aria-hidden/></Link>
      <Link href={`${base}/classes?view=week`}><CalendarDays size={19} aria-hidden/><span>{tr(locale,'Horario semanal','Weekly timetable','Horário semanal')}</span><ChevronRight size={16} aria-hidden/></Link>
-     {finance&&<Link href={`${base}/payments?fees=overdue#fees`}><Wallet size={19} aria-hidden/><span>{tr(locale,'Revisar cuotas vencidas','Review overdue fees','Rever quotas vencidas')}</span><ChevronRight size={16} aria-hidden/></Link>}
+     {finance&&overdueStudents===0&&<Link href={`${base}/payments?fees=overdue#fees`}><Wallet size={19} aria-hidden/><span>{reviewFees}</span><ChevronRight size={16} aria-hidden/></Link>}
     </div>}
    </section>
   </div>
+  {finance&&overdueStudents>0&&<DeferredOverview locale={locale} scope={`${scope}:fees`} date={today} title={tr(locale,'Cuotas por revisar','Fees to review','Quotas por rever')}><p>{overdueStudents} {overdueStudents===1?tr(locale,'alumno con cuotas vencidas','student with overdue fees','aluno com quotas vencidas'):tr(locale,'alumnos con cuotas vencidas','students with overdue fees','alunos com quotas vencidas')}</p><Link className="button button-outline" href={`${base}/payments?fees=overdue#fees`}>{reviewFees}</Link></DeferredOverview>}
   <BillingAttention locale={locale} context={context} locationId={query.location} query={query} basePath={base} compact={!Object.keys(query).some(key=>key.startsWith('incident_'))}/>
   <h2 className="overview-summary-title">{tr(locale,'Tu academia en cifras','Your academy in numbers','A academia em números')}</h2>
   <dl className={`app-stats overview-stats ${finance?'':'overview-stats-compact'}`} aria-label={tr(locale,'Resumen de tu academia','Academy summary','Resumo da academia')}>

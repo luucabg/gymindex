@@ -16,7 +16,9 @@ test('student grade, inactive attendance history, cancellation and expired trial
  const classPath=(await classLink.getAttribute('href'))!;
  await classLink.click();
  await page.getByRole('button',{name:'Marcar presente',exact:true}).click();
- await expect(page.getByRole('button',{name:'Marcar ausente',exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Quitar presencia',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Terminar lista',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Guardar cambios',exact:true})).toBeDisabled();
  await page.goto(`${actor.base}/students/${student}?page=2`);
  await page.getByLabel('Cinturón o grado',{exact:true}).fill('Azul');
  await page.getByRole('combobox',{name:'Estado',exact:true}).selectOption('false');
@@ -27,13 +29,13 @@ test('student grade, inactive attendance history, cancellation and expired trial
  await expect(page.getByRole('combobox',{name:'Estado',exact:true})).toHaveValue('false');
  await expect(page.getByText('Presente',{exact:true})).toBeVisible();
  await page.goto(classPath);
- const row=page.getByRole('row').filter({hasText:'Alumno del historial'});
+ const row=page.locator('#attendance').getByRole('listitem').filter({hasText:'Alumno del historial'});
  await expect(row).toBeVisible();
  await expect(row).toContainText('Presente');
  await expect(row).toContainText('Inactivo');
- await expect(row.getByRole('button',{name:'Marcar ausente',exact:true})).toBeEnabled();
+ await expect(row.getByRole('button',{name:'Quitar presencia',exact:true})).toBeEnabled();
  await expect(page.locator('.section-toolbar .status-pill')).toHaveText('1 / 1');
- // V3 retains historical presence and permits correcting actual attendance even after cancellation.
+ // V3 retains historical presence even when the class is cancelled.
  expect((await actor.db.from('attendance_records').select('present').eq('student_id',student)).data).toEqual([{present:true}]);
  await page.goto(`${actor.base}/students/${student}`);
  await page.getByRole('combobox',{name:'Estado',exact:true}).selectOption('true');
@@ -43,7 +45,7 @@ test('student grade, inactive attendance history, cancellation and expired trial
  await page.getByRole('combobox',{name:'Estado',exact:true}).selectOption('cancelled');
  await page.locator('#new').getByRole('button',{name:'Guardar',exact:true}).click();
  await expect(page.getByRole('status')).toHaveText('Guardado');
- await expect(page.getByRole('button',{name:'Marcar ausente',exact:true})).toBeDisabled();
+ await expect(page.getByRole('button',{name:'Quitar presencia',exact:true})).toHaveCount(0);
  await page.reload();
  await expect(page.getByRole('combobox',{name:'Estado',exact:true})).toHaveValue('cancelled');
  await expect(page.locator('.app-page-heading .status-pill')).toHaveText('Cancelada');
@@ -52,7 +54,7 @@ test('student grade, inactive attendance history, cancellation and expired trial
  await expect(page.locator('.trial-banner')).toContainText('Tus datos siguen disponibles');
  await expect(page.getByText('La carga de nuevas fotos está desactivada porque tu acceso es de solo consulta.',{exact:true})).toBeVisible();
  await expect(page.locator('#new')).toHaveCount(0);
- await expect(page.getByRole('button',{name:'Marcar ausente',exact:true})).toBeDisabled();
+ await expect(page.getByRole('button',{name:'Quitar presencia',exact:true})).toHaveCount(0);
  expect((await actor.db.rpc('save_student',{p_org:actor.org.id,p_location:actor.location,p_id:student,p_name:'Blocked',p_discipline:'BJJ',p_grade:'Azul',p_active:true})).error?.message).toContain('trial_expired');
  maintenance(`update public.saas_accounts set status='cancelled' where organization_id='${actor.org.id}'`);
  await page.reload();await expect(page.locator('.trial-banner')).toContainText('modo de consulta');

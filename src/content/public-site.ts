@@ -1,9 +1,11 @@
+import {formatMoney,publicSaasOffer,saasLimits} from '../lib/pricing.ts';
+
 export type Locale = "es" | "en" | "pt";
 
 export const copy = {
   es: {
     conversion: {
-      noCard: "Sin tarjeta.", price: "Después, 49 €/mes por la primera sede.", student: "Soy alumno", demoHint: "Prueba las pestañas y conoce tu próximo panel.", trialNote: "Prueba sin tarjeta. Elige tu plan solo si decides continuar.", availability: "Cobros automáticos con Square y reconocimiento facial: pendientes de activación.",
+      noCard: "Sin tarjeta.", price: `Después, ${formatMoney(publicSaasOffer.month.base,'es')} al mes por la primera sede.`, student: "Soy alumno", demoHint: "Prueba las pestañas y conoce tu próximo panel.", trialNote: "Prueba sin tarjeta. Elige tu plan solo si decides continuar.", availability: "Cobros automáticos con Square y reconocimiento facial: pendientes de activación.",
       faqs: [
         { q: "¿Necesito tarjeta para probarlo?", a: "No. Creas tu cuenta y los 7 días empiezan al crear tu equipo. No hay ningún cobro automático al terminar. Si decides continuar, contratas desde tu panel. Si no, conservas 30 días para descargar tus datos antes del borrado, con los avisos y límites de conservación aplicables." },
         { q: "¿Y si mis alumnos ya han pagado en otra plataforma?", a: "Puedes importar sus fichas por CSV y registrar hasta qué día están pagados. La cuota nueva empieza después de ese período. Antes, debes detener la renovación en la plataforma anterior; gymindex no la cancela por ti." },
@@ -14,9 +16,9 @@ export const copy = {
     metaDescription: "Gestiona alumnos, clases, asistencias, grados y cuotas de tu academia desde un solo lugar.",
     skip: "Saltar al contenido", nav: ["Producto", "Tu academia", "Precios", "Preguntas"], signIn: "Iniciar sesión", preview: "Explorar gymindex", menu: "Abrir menú", closeMenu: "Cerrar menú", language: "Cambiar idioma",
     labels: { navigation: "Navegación principal", footer: "Navegación del pie", inventory: "Ejemplo visual de inventario", academyType: "Tipo de academia", nextWeek: "Tu próxima semana", academy: "Tu academia", weekdays: ["L", "M", "X", "J", "V"], billing: "Periodo de facturación", demo: "Secciones de la demostración" },
-    hero: ["Menos gestión.", "Más"], heroWords: ["tatami.", "equipo.", "progreso."], heroAccessible: "Menos gestión. Más tatami.",
+    hero: ["Menos tiempo pasando lista.", "Más control de tu academia."],
     eyebrow: "Tu academia, organizada",
-    intro: "Alumnos, clases, asistencia y cuotas en un solo sitio.", trial: "7 días gratis",
+    intro: "Gestiona alumnos, asistencia y cuotas desde un mismo lugar.", trial: "7 días gratis",
     primary: "Probar 7 días gratis", secondary: "Ver la demo",
     photoAlt: "Dos practicantes de jiu-jitsu entrenando con kimono en el tatami", photoCaption: "La clase termina.", photoSub: "Su progreso continúa.",
     disciplines: ["Jiu-jitsu", "Judo", "Muay Thai", "MMA", "Grappling", "Karate", "Taekwondo", "Kickboxing", "Aikido", "Lucha", "Fitness"],
@@ -31,14 +33,6 @@ export const copy = {
       members: "Alumnos activos", today: "Clases de hoy", collected: "Cobrado este mes", schedule: "En el tatami hoy", allClasses: "Ver clases", level: "Todos los niveles", teacher: "Profesor", capacity: "plazas",
       memberTitle: "Conoce su recorrido.", search: "Buscar alumno", active: "Activo", paused: "En pausa", empty: "No hay alumnos con esa búsqueda.", reset: "Limpiar búsqueda", name: "Alumno", discipline: "Disciplina", status: "Estado", progress: "Asistencia", classes: "clases", grade: "Grado", belts: ["Blanco", "Azul", "Morado", "Amarillo"],
       paymentsTitle: "Cuotas y renovaciones.", paid: "Pagado", pending: "Pendiente", amount: "Importe", subscription: "Cuota de octubre", paidOn: "Pago", renewsOn: "Renueva", noPayment: "Sin abonar", checkin: "Marcar asistencia", roster: "Lista de clase", selected: "seleccionados", photo: "Pasar lista con una foto", photoHint: "Reconocimiento facial, revisión y asistencia.",
-    },
-    recognition: {
-      eyebrow: "ASISTENCIA CON RECONOCIMIENTO FACIAL", title: ["Una foto de clase.", "Cada alumno cuenta."],
-      body: "Ya puedes guardar fotos de clase y pasar lista manualmente. El reconocimiento automático aún no está disponible; aquí puedes ver cómo será el recorrido.",
-      steps: ["Haz la foto y súbela", "Revisa los alumnos identificados", "Confirma la asistencia"],
-      captions: ["Selecciona la clase, la fecha y la hora.", "Comprueba las coincidencias y añade a mano a quien falte.", "Consulta la asistencia en su historial y valora su próximo grado."],
-      note: "Reconocimiento automático pendiente de habilitación. La asistencia manual está disponible.",
-      badge: "De la foto a la lista", example: "Ejemplo de clase", action: "Tomar una foto", confirm: "Confirmar selección", reset: "Volver a probar", review: "Alumnos identificados", ready: "Asistencia de la clase", people: "alumnos presentes", present: "Presente", classDate: "16 oct 2026", dateLabel: "Fecha y hora", photoAlt: "Seis personas con kimono posan juntas en una academia", framing: "Encuadrando al equipo", scanning: "Identificando alumnos", captureHint: "Una foto. Asistencia y cuotas a la vista.", paid: "Cuota al día", unpaid: "Cuota pendiente", identified: "alumnos identificados", confirmed: "Lista confirmada", paymentAmount: "Importe pendiente",
     },
     academy: {
       title: ["Tu disciplina.", "Tu forma de enseñar."],
@@ -59,13 +53,13 @@ export const copy = {
       { q: "¿gymindex decide cuándo subir un cinturón?", a: "La decisión es del profesor. El historial de clases, asistencias y grados te da contexto para valorar la constancia del alumno junto a su nivel técnico." },
       { q: "¿Puedo ver quién ha pagado y cuándo renueva?", a: "La ficha de cada alumno reúne su cuota, los pagos registrados y la próxima renovación. Desde cobros puedes localizar las cuotas pendientes sin revisar alumno por alumno." },
       { q: "¿Sirve para varias disciplinas o sedes?", a: "Sí. Puedes organizar BJJ, judo, Muay Thai, MMA, karate y otras actividades dentro de la misma academia, y consultar cada sede por separado." },
-      { q: "¿Cómo cambia el precio al añadir sedes?", a: "La primera sede cuesta 49 € al mes y cada sede adicional, 29 €. Con pago anual son 490 € y 290 €, respectivamente. Cada sede incluye 500 alumnos activos. Las comisiones por cobrar a tus alumnos dependen de tu proveedor." },
+      { q: "¿Cómo cambia el precio al añadir sedes?", a: `La primera sede cuesta ${formatMoney(publicSaasOffer.month.base,'es')} al mes y cada sede adicional, ${formatMoney(publicSaasOffer.month.additional,'es')}. Con pago anual son ${formatMoney(publicSaasOffer.year.base,'es')} y ${formatMoney(publicSaasOffer.year.additional,'es')}, respectivamente. Cada sede incluye ${saasLimits.studentsPerLocation} alumnos activos. Las comisiones por cobrar a tus alumnos dependen de tu proveedor.` },
     ],
     final: ["Tu academia.", "A tu ritmo."], finalBody: "Prueba gymindex gratis durante 7 días.", finalCta: "Empezar 7 días gratis", copyright: "gymindex. Todos los derechos reservados.",
   },
   en: {
     conversion: {
-      noCard: "No card needed.", price: "Then €49/month for your first location.", student: "I am a student", demoHint: "Try the tabs and explore your next dashboard.", trialNote: "Try without a card. Choose a plan only if you decide to continue.", availability: "Automatic Square payments and facial recognition are awaiting activation.",
+      noCard: "No card needed.", price: `Then ${formatMoney(publicSaasOffer.month.base,'en')} per month for your first location.`, student: "I am a student", demoHint: "Try the tabs and explore your next dashboard.", trialNote: "Try without a card. Choose a plan only if you decide to continue.", availability: "Automatic Square payments and facial recognition are awaiting activation.",
       faqs: [
         { q: "Do I need a card to try it?", a: "No. Create your account; the 7 days start when you create your team. There is no automatic charge at the end. If you want to continue, subscribe from your dashboard. Otherwise, you have 30 days to download your data before deletion, subject to the applicable retention notices and safeguards." },
         { q: "What if students have already paid on another platform?", a: "Import their records by CSV and record the date they are paid through. Their new fee starts after that period. You must stop renewal on the previous platform first; gymindex does not cancel it for you." },
@@ -76,7 +70,7 @@ export const copy = {
     metaDescription: "Manage your academy’s students, classes, attendance, grades and fees in one place.",
     skip: "Skip to content", nav: ["Product", "Your academy", "Pricing", "Questions"], signIn: "Sign in", preview: "Explore gymindex", menu: "Open menu", closeMenu: "Close menu", language: "Change language",
     labels: { navigation: "Main navigation", footer: "Footer navigation", inventory: "Inventory visual example", academyType: "Academy type", nextWeek: "Your next week", academy: "Your academy", weekdays: ["M", "T", "W", "T", "F"], billing: "Billing period", demo: "Demo sections" },
-    hero: ["Less admin.", "More"], heroWords: ["mat time.", "progress.", "team time."], heroAccessible: "Less admin. More mat time.",
+    hero: ["Less time taking attendance.", "More control of your academy."],
     eyebrow: "Your academy, organised",
     intro: "Students, classes, attendance and fees in one place.", trial: "7 days free", primary: "Try 7 days free", secondary: "Try the demo",
     photoAlt: "Two jiu-jitsu practitioners training in gis on the mats", photoCaption: "The class ends.", photoSub: "Their progress continues.",
@@ -92,11 +86,6 @@ export const copy = {
       members: "Active students", today: "Today's classes", collected: "Paid this month", schedule: "On the mats today", allClasses: "View classes", level: "All levels", teacher: "Coach", capacity: "places",
       memberTitle: "Know their journey.", search: "Search students", active: "Active", paused: "Paused", empty: "No students match your search.", reset: "Clear search", name: "Student", discipline: "Discipline", status: "Status", progress: "Attendance", classes: "classes", grade: "Grade", belts: ["White", "Blue", "Purple", "Yellow"],
       paymentsTitle: "Fees and renewals.", paid: "Paid", pending: "Pending", amount: "Amount", subscription: "October fee", paidOn: "Payment", renewsOn: "Renews", noPayment: "Unpaid", checkin: "Mark attendance", roster: "Class register", selected: "selected", photo: "Take attendance with a photo", photoHint: "Facial recognition, review and attendance.",
-    },
-    recognition: {
-      eyebrow: "ATTENDANCE WITH FACIAL RECOGNITION", title: ["One class photo.", "Every student counts."], body: "You can already save class photos and record attendance manually. Automatic recognition is not available yet; this example shows the planned workflow.",
-      steps: ["Take and upload a photo", "Review the identified students", "Confirm attendance"], captions: ["Select the class, date and time.", "Check the matches and manually add anyone missing.", "Review attendance history when assessing the next grade."],
-      note: "Automatic recognition is not enabled yet. Manual attendance is available.", badge: "From photo to register", example: "Example class", action: "Take a photo", confirm: "Confirm selection", reset: "Try again", review: "Identified students", ready: "Class attendance", people: "students present", present: "Present", classDate: "16 Oct 2026", dateLabel: "Date and time", photoAlt: "Six people wearing gis pose together in a martial arts academy", framing: "Framing the team", scanning: "Identifying students", captureHint: "One photo. Attendance and fees at a glance.", paid: "Fees up to date", unpaid: "Fee outstanding", identified: "students identified", confirmed: "Register confirmed", paymentAmount: "Outstanding amount",
     },
     academy: {
       title: ["Your discipline.", "Your way of teaching."],
@@ -117,13 +106,13 @@ export const copy = {
       { q: "Does gymindex decide when to promote a student?", a: "The coach makes that decision. Class, attendance and grade history give you context to assess consistency alongside technical ability." },
       { q: "Can I see who has paid and when they renew?", a: "Each student's record brings together their fee, recorded payments and next renewal. The payments view helps you find outstanding fees without checking every student individually." },
       { q: "Does it support multiple disciplines or locations?", a: "Yes. You can organise BJJ, judo, Muay Thai, MMA, karate and other activities within the same academy, and view each location separately." },
-      { q: "How does adding locations affect the price?", a: "The first location is €49 per month and each additional location is €29. Annual billing is €490 and €290 respectively. Each location includes 500 active students. Fees for collecting student payments depend on your provider." },
+      { q: "How does adding locations affect the price?", a: `The first location is ${formatMoney(publicSaasOffer.month.base,'en')} per month and each additional location is ${formatMoney(publicSaasOffer.month.additional,'en')}. Annual billing is ${formatMoney(publicSaasOffer.year.base,'en')} and ${formatMoney(publicSaasOffer.year.additional,'en')} respectively. Each location includes ${saasLimits.studentsPerLocation} active students. Fees for collecting student payments depend on your provider.` },
     ],
     final: ["Your academy.", "At your pace."], finalBody: "Try gymindex free for 7 days.", finalCta: "Start 7 days free", copyright: "gymindex. All rights reserved.",
   },
   pt: {
     conversion: {
-      noCard: "Sem cartão.", price: "Depois, 49 €/mês pela primeira academia.", student: "Sou aluno", demoHint: "Experimenta os separadores e conhece o teu próximo painel.", trialNote: "Experimenta sem cartão. Escolhe um plano apenas se decidires continuar.", availability: "Cobranças automáticas com Square e reconhecimento facial: aguardam ativação.",
+      noCard: "Sem cartão.", price: `Depois, ${formatMoney(publicSaasOffer.month.base,'pt')} por mês pela primeira academia.`, student: "Sou aluno", demoHint: "Experimenta os separadores e conhece o teu próximo painel.", trialNote: "Experimenta sem cartão. Escolhe um plano apenas se decidires continuar.", availability: "Cobranças automáticas com Square e reconhecimento facial: aguardam ativação.",
       faqs: [
         { q: "Preciso de cartão para experimentar?", a: "Não. Cria a tua conta; os 7 dias começam quando crias a tua equipa. Não há cobrança automática no fim. Se quiseres continuar, subscreve no teu painel. Caso contrário, tens 30 dias para descarregar os dados antes da eliminação, com os avisos e as salvaguardas de conservação aplicáveis." },
         { q: "E se os alunos já pagaram noutra plataforma?", a: "Podes importar as fichas por CSV e registar até que dia estão pagas. A nova mensalidade começa depois desse período. Antes, deves parar a renovação na plataforma anterior; o gymindex não a cancela por ti." },
@@ -162,15 +151,9 @@ export const copy = {
       "demo": "Secções da demonstração"
     },
     "hero": [
-      "Menos gestão.",
-      "Mais"
+      "Menos tempo a registar presenças.",
+      "Mais controlo da tua academia."
     ],
-    "heroWords": [
-      "tatami.",
-      "equipa.",
-      "progresso."
-    ],
-    "heroAccessible": "Menos gestão. Mais tatami.",
     "eyebrow": "A tua academia, organizada",
     "intro": "Alunos, aulas, presenças e mensalidades num só lugar.",
     "trial": "7 dias grátis",
@@ -264,45 +247,6 @@ export const copy = {
       "selected": "selecionados",
       "photo": "Registar presenças com uma foto",
       "photoHint": "Reconhecimento facial, revisão e presenças."
-    },
-    "recognition": {
-      "eyebrow": "PRESENÇAS COM RECONHECIMENTO FACIAL",
-      "title": [
-        "Uma foto da aula.",
-        "Cada aluno conta."
-      ],
-      "body": "Já podes guardar fotos de aulas e registar presenças manualmente. O reconhecimento automático ainda não está disponível; este exemplo mostra como será o processo.",
-      "steps": [
-        "Tira e carrega a foto",
-        "Revê os alunos identificados",
-        "Confirma as presenças"
-      ],
-      "captions": [
-        "Seleciona a aula, a data e a hora.",
-        "Verifica as correspondências e acrescenta manualmente quem faltar.",
-        "Consulta o histórico de presenças ao avaliar a próxima graduação."
-      ],
-      "note": "Reconhecimento automático ainda não ativado. O registo manual está disponível.",
-      "badge": "Da foto à lista",
-      "example": "Exemplo de aula",
-      "action": "Tirar uma foto",
-      "confirm": "Confirmar seleção",
-      "reset": "Experimentar de novo",
-      "review": "Alunos identificados",
-      "ready": "Presenças na aula",
-      "people": "alunos presentes",
-      "present": "Presente",
-      "classDate": "16 out 2026",
-      "dateLabel": "Data e hora",
-      "photoAlt": "Seis pessoas com quimono posam juntas numa academia",
-      "framing": "A enquadrar a equipa",
-      "scanning": "A identificar alunos",
-      "captureHint": "Uma foto. Presenças e pagamentos à vista.",
-      "paid": "Mensalidade em dia",
-      "unpaid": "Pagamento em falta",
-      "identified": "alunos identificados",
-      "confirmed": "Lista confirmada",
-      "paymentAmount": "Valor em falta"
     },
     "academy": {
       "title": [
@@ -416,7 +360,7 @@ export const copy = {
       },
       {
         "q": "Como muda o preço ao adicionar academias?",
-        "a": "A primeira academia custa 49 € por mês e cada academia adicional, 29 €. Com pagamento anual são 490 € e 290 €, respetivamente. Cada academia inclui 500 alunos ativos. As comissões por cobrar aos alunos dependem do seu fornecedor."
+        "a": `A primeira academia custa ${formatMoney(publicSaasOffer.month.base,'pt')} por mês e cada academia adicional, ${formatMoney(publicSaasOffer.month.additional,'pt')}. Com pagamento anual são ${formatMoney(publicSaasOffer.year.base,'pt')} e ${formatMoney(publicSaasOffer.year.additional,'pt')}, respetivamente. Cada academia inclui ${saasLimits.studentsPerLocation} alunos ativos. As comissões por cobrar aos alunos dependem do seu fornecedor.`
       }
     ],
     "final": [

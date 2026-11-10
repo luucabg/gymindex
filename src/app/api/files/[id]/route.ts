@@ -15,7 +15,8 @@ export async function GET(request:NextRequest,{params}:Params){try{
  const expiresAt=data?.expires_at==='infinity'?Infinity:Date.parse(data?.expires_at||'');
  if(error||!data||data.status!=="ready"||!data.final_key||!(expiresAt>Date.now()))throw new Error("access_denied");
  const profile=["logo","team_logo"].includes(data.purpose),cache=profile?"private, max-age=300":"private, no-store";
- const store=storage();const url=await store.getUrl(data.final_key,profile,Math.max(1,Math.min(60,Math.floor((expiresAt-Date.now())/1000))));if(url)return new Response(null,{status:302,headers:{Location:url,"Cache-Control":cache,"Referrer-Policy":"no-referrer","Vary":"Cookie"}});
+ // Pilot captures are served only after a fresh permission check, without a transferable URL.
+ const store=storage();const url=data.purpose==='face_reference'?null:await store.getUrl(data.final_key,profile,Math.max(1,Math.min(60,Math.floor((expiresAt-Date.now())/1000))));if(url)return new Response(null,{status:302,headers:{Location:url,"Cache-Control":cache,"Referrer-Policy":"no-referrer","Vary":"Cookie"}});
  const bytes=await store.get(data.final_key);return new Response(new Uint8Array(bytes),{headers:{"Content-Type":"image/webp","X-Content-Type-Options":"nosniff","Content-Security-Policy":"default-src 'none'","Cache-Control":cache,"Vary":"Cookie"}});
  }catch(error){return apiError(error);}}
 export async function DELETE(request:NextRequest,{params}:Params){try{

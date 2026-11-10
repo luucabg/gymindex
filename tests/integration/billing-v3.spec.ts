@@ -62,11 +62,18 @@ test('Local instructor records actual attendance without finance access; inactiv
  expect((await teacher.db.rpc('accept_invitation',{p_token:await invitation(teacher)})).error).toBeNull();
  await login(page,teacher);await expect(page).toHaveURL(new URL(owner.base,'http://127.0.0.1:3001').href);await page.goto(`${owner.base}/classes/${session}`);
  await expect(page.getByText('Revisar en recepción',{exact:true})).toBeVisible();await expect(page.locator('main')).not.toContainText('Deuda vencida');
- await page.getByRole('button',{name:'Marcar presente',exact:true}).click();await expect(page.getByRole('button',{name:'Marcar ausente',exact:true})).toBeVisible();await page.reload();await expect(page.getByRole('button',{name:'Marcar ausente',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Marcar presente',exact:true}).click();await expect(page.getByRole('button',{name:'Quitar presencia',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Terminar lista',exact:true}).click();await expect(page.getByRole('button',{name:'Guardar cambios',exact:true})).toBeDisabled();
+ await page.reload();await expect(page.getByRole('button',{name:'Quitar presencia',exact:true})).toBeVisible();
  expect((await teacher.db.from('billing_incidents').select('id')).data).toEqual([]);expect((await teacher.db.rpc('student_financial_position',{p_student:student})).error).not.toBeNull();
  expect((await owner.db.from('billing_incidents').select('id').eq('student_id',student).eq('kind','attendance')).data).toHaveLength(1);
  expect((await owner.db.rpc('save_student',{p_org:owner.org.id,p_location:owner.location,p_id:student,p_name:'Alumno sin cobertura',p_discipline:'BJJ',p_grade:'Blanco',p_active:false})).error).toBeNull();
- await page.reload();await expect(page.getByText('No autorizado',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Marcar ausente',exact:true}).click();await expect(page.getByRole('button',{name:'Marcar presente',exact:true})).toBeVisible();await page.getByRole('button',{name:'Marcar presente',exact:true}).click();await expect(page.getByRole('button',{name:'Marcar ausente',exact:true})).toBeVisible();
+ await page.reload();await expect(page.getByText('No autorizado',{exact:true})).toBeVisible();
+ for(const toggle of ['Quitar presencia','Marcar presente']){
+  await page.getByRole('button',{name:toggle,exact:true}).click();
+  await page.getByRole('button',{name:'Guardar cambios',exact:true}).click();await expect(page.getByRole('button',{name:'Guardar cambios',exact:true})).toBeDisabled();
+ }
+ await page.reload();await expect(page.getByRole('button',{name:'Quitar presencia',exact:true})).toBeVisible();
  const outside=await academy();expect((await outside.db.rpc('student_access_status',{p_org:owner.org.id,p_students:[student]})).data).toEqual([]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

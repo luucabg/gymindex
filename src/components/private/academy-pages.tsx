@@ -17,6 +17,7 @@ import {PrivateFiles} from "./private-files";
 import { TeamMembers } from "./team-members";
 import { WeeklySchedule } from "./weekly-schedule";
 import { SessionPhoto } from "./session-photo";
+import { AttendanceRegister } from "./attendance-register";
 import { ActionForm } from "./action-form";
 import { ContextFields,LocationField } from "./fields";
 import { OrganizationName } from "./organization-name";
@@ -78,13 +79,24 @@ export async function Classes(props:PageProps){
  const people=session?checked(await db.from("students").select("*").eq("organization_id",org.id).eq("location_id",session.location_id)
   .or(query.include_inactive==="1"?"active.eq.true,active.eq.false":records.length?`active.eq.true,id.in.(${records.map(record=>record.student_id).join(",")})`:"active.eq.true").order("name").order("id").returns<Student[]>()):[]; const zone=locations.find(l=>l.id===session?.location_id)?.timezone||org.timezone;
  const classAccess=session&&people.length?checked(await db.rpc("student_access_status",{p_org:org.id,p_students:people.map(p=>p.id),p_at:session.starts_at,p_discipline:session.discipline})):[];
+ const recordByStudent=new Map(records.map(record=>[record.student_id,record.present]));
+ const accessByStudent=new Map(classAccess.map(status=>[status.student_id,status]));
  const localDate=session?new Intl.DateTimeFormat("sv-SE",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).format(new Date(session.starts_at)).replace(" ","T"):"";
  return <><Heading title={session?.title||t.classes} subtitle={session?`${formatDate(session.starts_at,locale,zone)} (${zone})`:tr(locale,"Abre una sesión para pasar lista o cambiar solo esa fecha.","Open a session to take attendance or change just that date.","Abra uma sessão para registar presenças ou alterar apenas essa data.")}>{session?<span className="status-pill">{t[session.status]}</span>:writable&&<Link href={newHref} className="button button-blue"><Plus size={16}/>{tr(locale,"Añadir sesión puntual","Add one-off session","Adicionar sessão pontual")}</Link>}</Heading>
  {!session&&<>{tabs}<Filters {...props}/>{sessions.length?<SessionTable {...props} sessions={sessions}/>:query.q||query.location||page>0?<p className="app-notice">{t.noResults} <Link href={`${base}/classes`}>{t.reset}</Link></p>:<Empty title={t.emptyClasses} body={t.emptyClassesBody} href={newHref} label={t.addClass} kind="classes" enabled={context.writable}/>}
  <Pagination locale={locale} query={query} page={page} count={response.count??0}/></>}
  {session&&<p className="field-hint"><Link href={base+'/classes/'+session.id+'?include_inactive='+(query.include_inactive==='1'?'0':'1')+'#attendance'}>{query.include_inactive==='1'?tr(locale,'Ocultar alumnos de baja sin asistencia','Hide inactive pupils without attendance','Ocultar alunos inativos sem presença'):tr(locale,'Mostrar también alumnos de baja','Also show inactive pupils','Mostrar também alunos inativos')}</Link></p>}
- {session&&<><SessionPhoto locale={locale} session={session} writable={writable} zone={zone}/><div id="attendance" className="section-toolbar"><h2>{t.attendance}</h2><span className="status-pill good">{records.filter(a=>a.present).length} / {people.length}</span></div>{people.length?<div className="app-table-wrap"><table className="app-table"><thead><tr><th>{t.name}</th><th>{t.grade}</th><th>{t.status}</th><th>{t.attendance}</th></tr></thead><tbody>{people.map(student=>{const present=records.find(a=>a.student_id===student.id)?.present??false;return <tr key={student.id}><td><Link className="student-name" href={`${base}/students/${student.id}`}><StudentPhoto id={student.photo_id} name={student.name}/>{student.name}</Link>{!student.active&&<small>{t.inactive}</small>}</td><td>{student.grade}</td><td><AccessBadge locale={locale} status={classAccess.find(a=>a.student_id===student.id)}/><span className={`status-pill ${present?"good":""}`}>{present?t.present:t.absent}</span></td><td className="inline-attendance"><ActionForm action={coreAction} label={present?tr(locale,"Marcar ausente","Mark absent","Marcar ausente"):tr(locale,"Marcar presente","Mark present","Marcar presente")} locale={locale} disabled={!writable||session.status==="cancelled"}><ContextFields locale={locale} org={org.id} operation="attendance"/><input type="hidden" name="session_id" value={session.id}/><input type="hidden" name="student_id" value={student.id}/><input type="hidden" name="present" value={String(!present)}/></ActionForm></td></tr>})}</tbody></table></div>:<Empty title={t.emptyStudents} body={t.emptyStudentsBody} href={`${base}/students#new`} label={t.addStudent} enabled={context.member.role!=="instructor"&&writable}/>}
- {writable&&session.status==="scheduled"&&<div className="attendance-finish"><p className="field-hint">{tr(locale,"Comprueba quién ha venido y guarda la lista al terminar.","Check who attended and finish the register when ready.","Verifique quem esteve presente e conclua a lista quando terminar.")}</p><ActionForm action={coreAction} locale={locale} label={tr(locale,"Terminar lista","Finish register","Concluir lista")}><ContextFields locale={locale} org={org.id} operation="photo"/><input type="hidden" name="session_id" value={session.id}/><input type="hidden" name="resolution" value="manual"/></ActionForm></div>}<PrivateFiles locale={locale} context={context} sessionId={session.id} locationId={session.location_id} cancelled={session.status==="cancelled"}/>
+ {session&&<>
+  <SessionPhoto locale={locale} session={session} writable={writable} zone={zone}/>
+  {!people.length&&<Empty title={t.emptyStudents} body={t.emptyStudentsBody} href={`${base}/students#new`} label={t.addStudent} enabled={context.member.role!=="instructor"&&writable}/>}
+  <AttendanceRegister key={session.id} locale={locale} session={session.id} organization={org.id}
+    revision={session.attendance_revision} closed={session.status==="completed"} writable={writable&&session.status!=="cancelled"}
+    students={people.map(student=>({
+      id:student.id,name:student.name,active:student.active,grade:student.grade,present:recordByStudent.get(student.id),
+      identity:<Link className="student-name" href={`${base}/students/${student.id}`}><StudentPhoto id={student.photo_id} name={student.name}/>{student.name}</Link>,
+      access:<AccessBadge locale={locale} status={accessByStudent.get(student.id)}/>,
+    }))}/>
+  <PrivateFiles locale={locale} context={context} sessionId={session.id} locationId={session.location_id} cancelled={session.status==="cancelled"}/>
  </>}
  {writable&&session&&<SessionEditor {...props} session={session} localDate={localDate}/>}
  {session&&<Link className="back-link" href={backHref}>{t.back}</Link>}</>;

@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 10/11/2026. Asistencia por foto V2
+
+Se mantiene la composición y la marca de la portada. Impeccable y Unslop se aplicaron al mensaje, la prueba, la demo y el flujo privado de pasar lista. Se comprobó una demo de asistencia que mezclaba cuotas y una lista manual que guardaba cada fila. El nuevo bloque separa ambos recorridos. La lista distingue «Sin marcar» de «Ausente» y deja el guardado como acción principal. Tras revisar la primera captura se redujo la altura de las filas móviles. Los campos de entrada de 16 px en móvil evitan el zoom involuntario al editar. No se sustituyeron componentes ajenos al encargo.
+
+La cobertura, los resultados y las capturas de la compilación local se detallan en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md). No hay mediciones de conversión ni pruebas en un iPhone físico de esta entrega.
+
 ## 09/11/2026. Portada y configuración de deportes
 
 Se reutiliza la dirección de diseño de la portada del 08/11. La introducción y la prueba sin tarjeta se acortan. El acceso de alumno permanece en el menú y el Aviso legal tiene un enlace directo en el pie. Revisión Impeccable y Unslop de las capturas. Las comprobaciones de composición y tamaño táctil pasaron en 15 combinaciones de anchura e idioma. Los 14 recorridos públicos específicos pasaron en Chrome y WebKit.

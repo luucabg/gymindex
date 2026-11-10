@@ -45,7 +45,7 @@ test('V5 A05/A06/A10: real local bytes, 205 expired files, isolated failure, lea
  await db.query("update public.stored_objects set created_at=now()-interval '2 days' where organization_id=$1",[org]);
  // The adapter transports the real worker's RPCs to PostgreSQL. Only the single
  // storage error is injected; deletion, rows, lease guards and retries are real.
- const client={rpc:async(name:string,args:Record<string,unknown>)=>{
+ const client={rpc:async(name:string,args:Record<string,unknown>={})=>{
   const keys=Object.keys(args),sql=`select * from public.${name}(${keys.map((k,i)=>`${k}=>$${i+1}`).join(',')})`;
   try{const r=await db.query<Record<string,unknown>>(sql,Object.values(args));return{error:null,data:name==='claim_expired_files'?r.rows:r.rows[0][name]};}catch(error){return{error,data:null};}
  }} as unknown as SupabaseClient<Database>;
@@ -61,6 +61,17 @@ test('V5 A05/A06/A10: real local bytes, 205 expired files, isolated failure, lea
  await db.query("update public.stored_objects set cleanup_locked_until=now()-interval '1 second' where id=$1",[files[0].id]);
  const last=await cleanupExpiredFiles(client,faulty);assert.equal(last.removed,1);assert.equal(last.pending,0);await assert.rejects(access(safeObjectPath(root,files[0].final)));await access(safeObjectPath(root,files[205].final));
  assert.equal((await db.query("select id from public.stored_objects where status='deleted'")).rows.length,205);
+ const capture=randomUUID(),approval=randomUUID(),stage=`staging/${org}/${capture}`,final=`private/${org}/${capture}`;
+ await store.put(stage,new Uint8Array([3]));await store.put(final,new Uint8Array([4]));
+ await db.query("insert into private.facial_pilot_approvals(id,location_id,privacy_review_ref,technical_review_ref,capture_protocol_ref,expires_at) values($1,$2,'test-only-privacy','test-only-tech','test-only-capture',now()+interval '1 day')",[approval,loc]);
+ await db.query("insert into public.stored_objects(id,organization_id,location_id,uploaded_by,purpose,staging_key,final_key,expected_bytes,status,created_at,expires_at) values($1,$2,$3,$4,'face_reference',$5,$6,1,'ready',now()-interval '2 days',now()+interval '1 day')",[capture,org,loc,owner.id,stage,final]);
+ await db.query("insert into private.facial_capture_checks(object_id,approval_id,kind,content_sha256,consent_ids) values($1,$2,'reference',$3,$4)",[capture,approval,'a'.repeat(64),[randomUUID()]]);
+ const expiring=await cleanupExpiredFiles(client,store);
+ assert.equal(expiring.pending,1);assert.equal(expiring.removed,0);
+ await db.query("update public.stored_objects set expires_at=now()-interval '2 minutes' where id=$1",[capture]);
+ assert.equal((await cleanupExpiredFiles(client,store)).removed,1);
+ await assert.rejects(access(safeObjectPath(root,stage)));await assert.rejects(access(safeObjectPath(root,final)));
+ await access(safeObjectPath(root,files[205].final));
  }finally{await db.close();await rm(root,{recursive:true,force:true});}
 });
 

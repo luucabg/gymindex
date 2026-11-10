@@ -1,7 +1,7 @@
 import type Stripe from 'stripe';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import type {Database} from '../db/database.types.ts';
-import {objectId,saasPrices,liveStripeReady} from './stripe.ts';
+import {objectId,subscribedSaasTerms,liveStripeReady} from './stripe.ts';
 type EventJob=Database['public']['Tables']['provider_events']['Row'];
 const done=(result:{error:unknown})=>{if(result.error)throw new Error('reconciliation_failed');};
 export function subscriptionStatus(status:string,paid:boolean){
@@ -25,7 +25,8 @@ export async function reconcileEvent(db:SupabaseClient<Database>,stripe:Stripe,p
   const items=sub.items.data;if(!items.length||items.length>2||sub.items.has_more)throw new Error('invalid_subscription_items');
   let seats=1;
   if(job.account_id===platform){
-   const request=op.data.request as {interval:'month'|'year';seats:number;free_until?:number};const prices=await saasPrices(stripe,request.interval);
+   const request=op.data.request as {interval:'month'|'year';seats:number;free_until?:number};
+   const prices=subscribedSaasTerms(op.data,request.interval);
    if(request.free_until&&request.free_until>Date.now()/1000&&sub.status==='active'&&items.every(i=>i.current_period_start<request.free_until!)){
     if(sub.billing_cycle_anchor!==request.free_until||(invoice&&(invoice.amount_due!==0||invoice.status!=='paid')))throw new Error('invalid_trial_invoice');
     state='trialing';

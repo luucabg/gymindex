@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, Minus, Plus, Users } from "lucide-react";
 import { copy, type Locale } from "@/content/public-site";
-import { estimatePlan, formatMoney } from "@/lib/pricing";
+import { estimatePlan, formatMoney, publicSaasOffer } from "@/lib/pricing";
 
 // Each decimal place keeps its position while the digit strip rolls to its new value.
 function RollingPrice({ cents, locale, reduced }: { cents: number; locale: Locale; reduced: boolean }) {
@@ -42,6 +42,6 @@ export function Pricing({ locale }: { locale: Locale }) {
       <a className="button button-blue" href={`/${locale}/register`}>{t.cta}</a>
       <p className="pricing-trial-note">{copy[locale].conversion.trialNote}</p>
     </div>
-    <div className="pricing-included"><h3>{t.included}</h3><p className="member-capacity"><Users size={21} aria-hidden="true"/><strong>{price.members.toLocaleString({ es: "es-ES", en: "en-IE", pt: "pt-PT" }[locale])}</strong><span>{t.members}</span></p><ul>{t.features.map(feature => <li key={feature}><Check size={16} aria-hidden="true"/>{feature}</li>)}</ul><p className="pricing-availability">{copy[locale].conversion.availability}</p><div className="extra-location"><span>{t.perSite}</span><strong>{formatMoney(annual ? 29000 : 2900, locale)}<small>{annual ? t.periodYear : t.periodMonth}</small></strong></div><p>{t.note}</p></div>
+    <div className="pricing-included"><h3>{t.included}</h3><p className="member-capacity"><Users size={21} aria-hidden="true"/><strong>{price.members.toLocaleString({ es: "es-ES", en: "en-IE", pt: "pt-PT" }[locale])}</strong><span>{t.members}</span></p><ul>{t.features.map(feature => <li key={feature}><Check size={16} aria-hidden="true"/>{feature}</li>)}</ul><p className="pricing-availability">{copy[locale].conversion.availability}</p><div className="extra-location"><span>{t.perSite}</span><strong>{formatMoney(publicSaasOffer[annual ? 'year' : 'month'].additional, locale)}<small>{annual ? t.periodYear : t.periodMonth}</small></strong></div><p>{t.note}</p></div>
   </div>;
 }

@@ -26,6 +26,32 @@
 .landing-main .feature-explanations h3 { margin: 0; font-size: 21px; font-weight: 600; }
 .landing-main .feature-explanations p { margin-top: 10px; font-size: 16px; line-height: 1.7; max-width: 420px; }
 .landing-main .recognition-copy > p:not(.recognition-note), .landing-main .academy-panel-copy > p, .landing-main .inventory-copy p { font-size: 16px; line-height: 1.8; }
+.landing-main .recognition-copy > .recognition-note { display: block; margin: 14px 0 22px; }
+.photo-pilot-status { display: inline-flex; padding: 5px 10px; margin-bottom: 14px; border-radius: 6px; background: var(--blue-soft); color: var(--blue-dark); font-size: 13px; font-weight: 750; }
+.photo-demo-v2 { min-width: 0; }
+.photo-demo-v2 .capture-scene { aspect-ratio: 2; background: var(--blue-soft); }
+.photo-demo-v2 .photo-demo-illustration { display: block; width: 100%; height: 100%; }
+.photo-demo-v2 .simulation-label { top: 12px; bottom: auto; left: 12px; transform: none; padding: 5px 9px; background: var(--ink); font-size: 12px; font-weight: 650; }
+.photo-demo-v2 .capture-result-area { height: auto; gap: 12px; }
+.photo-demo-v2 .capture-result-area > .button { align-self: start; }
+.photo-demo-v2 .capture-result-heading { min-height: 0; gap: 8px; flex-wrap: wrap; }
+.photo-demo-v2 .capture-actions { margin: 0; flex-wrap: wrap; gap: 8px; }
+.photo-demo-v2 .button { min-height: 44px; white-space: normal; }
+.photo-demo-v2 .button:disabled { opacity: .57; cursor: default; }
+.photo-demo-caption { margin: 0; font-size: 13px; color: var(--muted); }
+.photo-demo-decisions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.photo-demo-select { display: grid; gap: 6px; min-width: 0; font-size: 13px; font-weight: 650; }
+.photo-demo-select select { width: 100%; min-height: 44px; border: 1px solid #9ca8b4; border-radius: 8px; padding-inline: 10px; color: var(--ink); background: var(--white); font: inherit; }
+.photo-demo-select b, .demo-face-index { display: inline-grid; place-items: center; border-radius: 50%; background: var(--blue); color: white; }
+.photo-demo-select b { width: 20px; height: 20px; margin-right: 4px; font-size: 12px; }
+.demo-face-index { position: absolute; width: 26px; height: 26px; transform: translate(-50%,-50%); border: 2px solid white; font-size: 13px; font-weight: 750; }
+.photo-demo-present { display: grid; gap: 7px; margin: 0; padding: 0 0 0 20px; }
+@media (max-width: 420px) {
+  .photo-demo-decisions { grid-template-columns: minmax(0,1fr); }
+  .photo-demo-select select { font-size: 16px; }
+  .landing-main .hero h1 { overflow-wrap: break-word; }
+  .photo-demo-v2 .capture-actions .button { width: 100%; }
+}
 .landing-main .recognition-steps h3, .landing-main .recognition-steps p, .landing-main .recognition-note, .landing-main .academy-panel-copy li { font-size: 14px; }
 .landing-main .pricing-included > h3 { font-size: 17px; }
 .landing-main .annual-discount { font-size: 12px; }

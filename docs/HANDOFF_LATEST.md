@@ -1,5 +1,11 @@
 # Entrega y reanudación
 
+## 10/11/2026. Asistencia por foto V2
+
+Partir de [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md) para el encargo vigente, la evidencia reproducible y los límites de activación. La base de trabajo fue `2098ec4` en `codex/square-v4`. Las migraciones 108 a 110 añaden instantáneas de precio, confirmación de asistencia y comprobación del piloto. Validación en Supabase local con datos ficticios. Artefactos en `.local/asistencia-v2`.
+
+El piloto necesita revisión profesional, captura verificada por un operador y pruebas externas antes de abrirse. Conservar las cuatro referencias Stripe originales y exigir una decisión comercial antes de elegir otra oferta pública. Esta entrega permanece en local.
+
 ## 09/11/2026. Aviso legal, deportes y comprobación de salida
 
 Leer las dos secciones del 09/11/2026 en RELEASE_READINESS. El domicilio y NIF existentes se conservan únicamente en el Aviso legal vigente, accesible desde el pie. La contratación Stripe sigue activa. La migración 107 añade los controles del catálogo de deportes y conserva registros anteriores. Verificación privada, capturas y comandos en `.local/launch-20261109`. Los borradores de Square Production y la preparación facial de Mislata quedan separados de las activaciones, que conservan los requisitos registrados.

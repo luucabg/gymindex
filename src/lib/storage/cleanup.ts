@@ -5,6 +5,8 @@ import type {objectStore} from './store.ts';
 // Bounded work, resumable leases and idempotent deletes. Never log storage keys.
 export async function cleanupExpiredFiles(db:SupabaseClient<Database>,store:Pick<ReturnType<typeof objectStore>,'remove'>){
  const deadline=Date.now()+40000;let processed=0,removed=0,failed=0;
+ const expired=await db.rpc('expire_facial_capture_artifacts');
+ if(expired.error)throw new Error('capture_expiry_failed');
  while(processed<200&&Date.now()<deadline-1000){
   const batch=await db.rpc('claim_expired_files',{p_limit:Math.min(10,200-processed)});
   if(batch.error)throw new Error('expired_files_query_failed');

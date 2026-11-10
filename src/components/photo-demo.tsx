@@ -1,80 +1,107 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { AlertCircle, Camera, Check, RotateCcw, ScanFace } from "lucide-react";
-import { copy, type Locale } from "@/content/public-site";
-import { formatMoney } from "@/lib/pricing";
+import {useEffect,useRef,useState} from "react";
+import {Camera,Check,RotateCcw} from "lucide-react";
+import {photoAttendance} from "@/content/photo-attendance";
+import type {Locale} from "@/content/public-site";
 
-// Illustrative names and payment states, unrelated to the people in the supplied image.
-const candidates = [
-  { name: "Lucas", x: 19.5, y: 27.5, paid: true },
-  { name: "Bruno", x: 31.2, y: 27.8, paid: true },
-  { name: "Álex", x: 39.4, y: 34.8, paid: false },
-  { name: "Diego", x: 49.4, y: 21.3, paid: true },
-  { name: "Hugo", x: 61.6, y: 27.6, paid: true },
-  { name: "Leo", x: 71.5, y: 32, paid: true },
-];
-const timing = { capture: 1800, scan: 1900 };
-type Stage = "idle" | "capture" | "scan" | "review" | "complete";
+const roster=["Aina Lago","Marta Serra","Noor Costa","Leo Vidal"];
+const initial=["Aina Lago","",""];
+const faces=[{x:20,y:43},{x:50,y:34},{x:80,y:43}];
+const ignored="ignore";
 
-export function PhotoDemo({ locale }: { locale: Locale }) {
-  const t = copy[locale].recognition;
-  const reduce = useReducedMotion();
-  const [stage, setStage] = useState<Stage>("idle");
-  const [selected, setSelected] = useState(candidates.map(person => person.name));
-  const control = useRef<HTMLDivElement>(null);
-  const busy = stage === "capture" || stage === "scan";
-  const results = stage === "review" || stage === "complete";
+export function PhotoDemo({locale}:{locale:Locale}){
+  const t=photoAttendance[locale];
+  const [stage,setStage]=useState<"idle"|"review"|"complete">("idle");
+  const [classSelected,setClassSelected]=useState(false);
+  const [assignments,setAssignments]=useState(initial);
+  const [manual,setManual]=useState("");
+  const focus=useRef<HTMLDivElement>(null);
+  const selectClass=useRef<HTMLSelectElement>(null);
+  const moved=useRef(false);
+  const present=[...assignments,manual].filter(name=>name&&name!==ignored);
+  const duplicate=new Set(present).size!==present.length;
 
-  useEffect(() => {
-    if (stage !== "capture" && stage !== "scan") return;
-    const timer = window.setTimeout(() => setStage(stage === "capture" && !reduce ? "scan" : "review"), reduce ? 0 : timing[stage]);
-    return () => window.clearTimeout(timer);
-  }, [stage, reduce]);
+  useEffect(()=>{
+    if(!moved.current)return;
+    if(stage==="idle")selectClass.current?.focus({preventScroll:true});
+    else focus.current?.focus({preventScroll:true});
+  },[stage]);
 
-  useEffect(() => {
-    if (stage === "review" || stage === "complete") control.current?.querySelector<HTMLInputElement | HTMLButtonElement>("input:not(:disabled), button:not(:disabled)")?.focus({ preventScroll: true });
-  }, [stage]);
+  function reset(){
+    setClassSelected(false);
+    setAssignments(initial);
+    setManual("");
+    setStage("idle");
+  }
 
-  function reset() { setStage("idle"); setSelected(candidates.map(person => person.name)); }
-
-  return <div className="photo-demo capture-demo" data-stage={stage}>
+  return <section className="photo-demo capture-demo photo-demo-v2" data-stage={stage} aria-label={t.demo}>
     <div className="capture-scene">
-      <Image src="/images/class-team.webp" alt={t.photoAlt} fill sizes="(max-width: 800px) 100vw, 56vw"/>
-      <div className="photo-demo-top"><span><Camera size={15}/> BJJ Fundamentals</span><span>17:30</span></div>
-      {stage === "capture" && !reduce && <>
-        <motion.div className="capture-phone" aria-hidden="true" initial={{ y: 90, opacity: 0, rotate: -5, scale: .9 }} animate={{ y: [90, 0, 0, 90], opacity: [0, 1, 1, 0], rotate: [-5, 0, 0, 4], scale: [.9, 1, 1, .94] }} transition={{ duration: timing.capture / 1000, times: [0, .34, .74, 1], ease: [.22, 1, .36, 1] }}><PhoneSilhouette/></motion.div>
-        <motion.div className="capture-flash" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: [0, 0, .7, 0, 0] }} transition={{ duration: timing.capture / 1000, times: [0, .59, .62, .72, 1] }}/>
-      </>}
-      {stage === "scan" && !reduce && <motion.div className="capture-scan" aria-hidden="true" initial={{ left: "0%", opacity: 0 }} animate={{ left: "100%", opacity: [0, 1, 1, 0] }} transition={{ duration: timing.scan / 1000, ease: "linear" }}/>}
-      {(stage === "scan" || results) && candidates.map(person => <motion.div key={person.name} className={`identified-face${person.paid ? "" : " unpaid-face"}${selected.includes(person.name) ? "" : " unselected-face"}`} style={{ left: `${person.x}%`, top: `${person.y}%` }} initial={{ opacity: 0, scale: reduce ? 1 : 1.12 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduce ? 0 : .25, delay: stage === "scan" && !reduce ? person.x / 100 * (timing.scan / 1000) : 0 }} aria-hidden="true"><span>{person.name}{!person.paid && <AlertCircle size={11}/>}</span></motion.div>)}
-      <span className="simulation-label">{t.example}</span>
+      <IllustratedClass/>
+      <span className="simulation-label">{t.demo}</span>
+      {stage!=="idle"&&faces.map(({x,y},index)=><span key={x} className="demo-face-index" style={{left:`${x}%`,top:`${y}%`}} aria-hidden>{index+1}</span>)}
     </div>
-    <div className="photo-class-context"><span>{t.dateLabel}</span><time dateTime="2026-10-16T17:30">{t.classDate}, 17:30</time></div>
-    <div className="capture-result-area" ref={control}>
-      {results ? <>
-        <div className="capture-result-heading" role="status"><span>{stage === "complete" ? <Check size={17}/> : <ScanFace size={17}/>}<strong>{stage === "complete" ? t.confirmed : `${candidates.length} ${t.identified}`}</strong></span><span>{selected.length} {t.people}</span></div>
-        <div className="capture-students" role="group" aria-label={t.review}>
-          {candidates.map((person, index) => <motion.label key={person.name} className={`capture-student${person.paid ? "" : " payment-due"}${selected.includes(person.name) ? "" : " student-unselected"}`} initial={{ opacity: 0, y: reduce ? 0 : 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0 : .25, delay: reduce ? 0 : index * .045 }}><span className="capture-student-name"><input type="checkbox" aria-label={person.name} checked={selected.includes(person.name)} disabled={stage === "complete"} onChange={() => setSelected(previous => previous.includes(person.name) ? previous.filter(value => value !== person.name) : [...previous, person.name])}/><strong>{person.name}</strong></span><span className="capture-payment">{person.paid ? <Check size={12}/> : <AlertCircle size={12}/>} {person.paid ? t.paid : t.unpaid}</span>{!person.paid && <span className="capture-debt" aria-label={`${t.paymentAmount}: ${formatMoney(6500, locale)}`}>{formatMoney(6500, locale)}</span>}</motion.label>)}
+    <div className="capture-result-area">
+      {stage==="idle"?<>
+        <p className="photo-demo-caption">{t.demoNote}</p>
+        <label className="photo-demo-select">
+          <span>{t.classLabel}</span>
+          <select ref={selectClass} value={classSelected?"bjj":""} onChange={event=>setClassSelected(event.target.value==="bjj")}>
+            <option value="">{t.choose}</option><option value="bjj">{t.exampleClass}</option>
+          </select>
+        </label>
+        <button className="button button-dark" type="button" disabled={!classSelected} onClick={()=>{moved.current=true;setStage("review");}}>
+          <Camera size={17} aria-hidden/>{t.start}
+        </button>
+      </>:stage==="review"?<>
+        <div className="capture-result-heading" tabIndex={-1} ref={focus}><strong>{t.review}</strong><span>{t.exampleClass}</span></div>
+        <div className="photo-demo-decisions">
+          {assignments.map((value,index)=><label className="photo-demo-select" key={index}>
+            <span><b>{index+1}</b> {index===0?t.proposed:index===1?`${t.ambiguous}. Noor Costa`:t.unknown}</span>
+            <select value={value} onChange={event=>setAssignments(previous=>previous.map((item,position)=>position===index?event.target.value:item))}>
+              <option value="">{t.choose}</option>
+              {roster.map(name=><option key={name}>{name}</option>)}
+              <option value={ignored}>{t.skip}</option>
+            </select>
+          </label>)}
+          <label className="photo-demo-select">
+            <span>{t.manual}</span>
+            <select value={manual} onChange={event=>setManual(event.target.value)}>
+              <option value="">{t.choose}</option>
+              {roster.filter(name=>!assignments.includes(name)||name===manual).map(name=><option key={name}>{name}</option>)}
+            </select>
+          </label>
         </div>
-      </> : <div className="capture-placeholder"><span className={busy ? "capture-progress-icon" : ""}>{stage === "scan" ? <ScanFace size={26}/> : <Camera size={26}/>}</span><strong role="status">{stage === "capture" ? t.framing : stage === "scan" ? t.scanning : t.captureHint}</strong><div className="capture-progress" aria-hidden="true"><span className={stage !== "idle" ? "is-done" : ""}/><span className={stage === "scan" ? "is-done" : ""}/><span/></div></div>}
-      <div className="capture-actions">
-        {stage === "idle" ? <button className="button button-dark" type="button" onClick={() => setStage(reduce ? "review" : "capture")}><Camera size={17}/>{t.action}</button> : busy ? <button className="button button-outline" type="button" onClick={reset}><RotateCcw size={15}/>{t.reset}</button> : stage === "review" ? <button className="button button-dark" type="button" disabled={selected.length === 0} onClick={() => setStage("complete")}><Check size={16}/>{t.confirm}</button> : <button className="button button-outline" type="button" onClick={reset}><RotateCcw size={15}/>{t.reset}</button>}
-      </div>
+        {duplicate&&<p className="photo-demo-caption" role="alert">{t.duplicate}</p>}
+        <div className="capture-actions">
+          <button className="button button-dark" type="button" disabled={duplicate||assignments.includes("")} onClick={()=>setStage("complete")}>
+            <Check size={16} aria-hidden/>{t.confirm}
+          </button>
+          <button className="button button-outline" type="button" onClick={reset}>{t.retry}</button>
+        </div>
+      </>:<>
+        <div className="capture-result-heading" tabIndex={-1} ref={focus} role="status"><span><Check size={17} aria-hidden/>{t.complete}</span></div>
+        <ul className="photo-demo-present">{present.map(name=><li key={name}>{name}</li>)}</ul>
+        <p className="photo-demo-caption">{t.unmarked}</p>
+        <button className="button button-outline" type="button" onClick={reset}><RotateCcw size={15} aria-hidden/>{t.retry}</button>
+      </>}
     </div>
-  </div>;
+  </section>;
 }
 
-function PhoneSilhouette() {
-  return <svg viewBox="0 0 600 365" fill="none" aria-hidden="true">
-    <defs><mask id="phone-window"><rect width="600" height="365" fill="white"/><rect x="117" y="56" width="347" height="182" rx="13" fill="black"/></mask></defs>
-    <g mask="url(#phone-window)"><rect x="94" y="36" width="397" height="222" rx="26" fill="#17232b" fillOpacity=".88" stroke="#dce5e8" strokeWidth="2"/></g>
-      <path d="M434 365L421 311C411 291 402 274 396 252L382 223C377 210 383 198 394 198C402 198 406 205 411 214L423 233L424 152C424 141 430 133 439 135C448 136 449 144 449 153L449 191C452 181 460 178 467 182C473 185 474 194 474 200C478 189 487 189 493 194C498 198 499 208 500 217C505 210 515 214 520 220C529 235 529 260 526 281L521 309L545 365Z" fill="#34454f" fillOpacity=".8" stroke="#dce5e8" strokeOpacity=".45" strokeWidth="2"/>
-      <path d="M58 365L81 307C82 285 89 263 103 247L131 219C140 211 151 214 152 223C154 231 144 241 135 250L129 260L168 251C181 248 190 253 190 263C190 271 181 278 166 282L142 290C140 306 132 320 121 329L112 365Z" fill="#34454f" fillOpacity=".8" stroke="#dce5e8" strokeOpacity=".45" strokeWidth="2"/>
-    <rect x="117" y="56" width="347" height="182" rx="13" stroke="#ffffff" strokeOpacity=".4" strokeWidth="1.5"/>
-    <circle cx="477" cy="147" r="7" stroke="white" strokeOpacity=".65" strokeWidth="2"/>
-    <path d="M137 92V75H154M427 75H444V92M137 202V219H154M427 219H444V202" stroke="white" strokeWidth="2" strokeLinecap="round"/>
+function IllustratedClass(){
+  return <svg className="photo-demo-illustration" viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden>
+    <rect width="480" height="240" fill="#e6ebfb"/>
+    <path d="M0 179h480v61H0z" fill="#c5d1f4"/>
+    <path d="M0 179h480M0 210h480M115 240l53-61m198 61-53-61" fill="none" stroke="#f6f8ff" strokeWidth="2"/>
+    <path d="M0 67h480M0 68l53 111m374 0 53-111" fill="none" stroke="#d1daf4" strokeWidth="2"/>
+    {[{x:96,y:103,color:"#2946cf",head:"#e9b58c"},{x:240,y:82,color:"#303d5c",head:"#a36c4c"},{x:384,y:103,color:"#eef2ff",head:"#d49973"}].map(({x,y,color,head})=><g key={x} transform={`translate(${x},${y})`}>
+      <ellipse cx="0" cy="94" rx="49" ry="11" fill="#aebee8"/>
+      <path d="M-49 90l10-42 19-13h40l19 13 10 42z" fill={color} stroke="#4e5e91" strokeWidth="2"/>
+      <path d="M-21 34 3 62 21 34M3 62l-2 27" fill="none" stroke="#8797c4" strokeWidth="3"/>
+      <path d="M-44 78h88" stroke="#e9b668" strokeWidth="7"/>
+      <rect x="-18" y="-23" width="36" height="49" rx="16" fill={head}/>
+      <path d="M-18-6v-7a18 18 0 0 1 36 0v7c-13 0-19-4-23-8-2 5-6 8-13 8z" fill="#283657"/>
+    </g>)}
   </svg>;
 }

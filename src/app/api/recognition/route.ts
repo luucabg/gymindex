@@ -7,8 +7,8 @@ import {storage,storageConfigured} from '@/lib/storage/runtime';
 import {recordOperation} from '@/lib/operations';
 export const maxDuration=60;
 export async function GET(request:NextRequest){try{
- const {db}=await apiUser(request,false),location=request.nextUrl.searchParams.get('location')||'';if(!uuid(location))throw Error('invalid_location');
- const result=await db.rpc('recognition_roster',{p_location:location,p_search:(request.nextUrl.searchParams.get('q')||'').slice(0,80)});if(result.error)throw Error('roster_unavailable');
+ const {db}=await apiUser(request,false),job=request.nextUrl.searchParams.get('job')||'';if(!uuid(job))throw Error('invalid_job');
+ const result=await db.rpc('facial_capture_roster',{p_job:job,p_search:(request.nextUrl.searchParams.get('q')||'').slice(0,80)});if(result.error)throw Error('roster_unavailable');
  return Response.json(result.data,{headers:{'Cache-Control':'private, no-store'}});
 }catch(error){return apiError(error);}}
 export async function POST(request:NextRequest){try{

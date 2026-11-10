@@ -15,6 +15,28 @@ const identity=(account=config.accountId)=>({send:async()=>({Account:account})})
 // Unit tests explicitly authorize the intercepted transport, never external AWS.
 const rekognition=(config:FacialConfig,client:RekognitionClient,sts:STSClient)=>guardedRekognition(config,client,sts,async()=>{});
 const refs=[{face,student,collection,region:config.region}];
+test('An unexpected face count stops searches and an empty cohort never sends an image',async()=>{
+ const commands:string[]=[];
+ const provider=rekognition(config,sdk(async c=>{
+  commands.push(c.constructor.name);
+  return{FaceDetails:[{BoundingBox:{Left:.1,Top:.1,Width:.2,Height:.3}}]};
+ }),identity());
+ await assert.rejects(provider.analyse(await photo(),99,async()=>[],1),/no_references/);
+ assert.deepEqual(commands,[]);
+ await assert.rejects(provider.analyse(await photo(),99,async()=>refs,2),/invalid_photo/);
+ assert.deepEqual(commands,['DetectFacesCommand']);
+});
+test('Ambiguous or out-of-cohort results require a human choice',async()=>{
+ const outside={Face:{FaceId:randomUUID()},Similarity:99.8},inside={Face:{FaceId:face},Similarity:99.5};
+ let matches=[outside,inside];
+ const provider=rekognition(config,sdk(async c=>c.constructor.name==='DetectFacesCommand'
+  ?{FaceDetails:[{BoundingBox:{Left:0,Top:0,Width:1,Height:1}}]}
+  :{FaceMatches:matches}),identity());
+ const analyse=async()=>(await provider.analyse(await photo(),99,async()=>refs,1)).candidates[0];
+ assert.equal((await analyse()).student_id,null);
+ matches=[outside];assert.equal((await analyse()).student_id,null);
+ matches=[inside];assert.equal((await analyse()).student_id,student);
+});
 test('every paid attempt requires authorization, exhaustion stops searches and deletion still works',async()=>{
  let paid=0,remaining=2,deleted=false;
  const client=sdk(async c=>{

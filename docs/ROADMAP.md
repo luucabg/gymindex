@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 10/11/2026. Asistencia y revisión de cuotas
+
+La entrega local V2 prioriza la primera lista, el alta por CSV, el resumen Hoy y la demo de asistencia por foto. Continúa con el ensayo de captura y retirada en un entorno autorizado, la revisión de privacidad y la medición comparativa con la lista manual. Los precios nuevos requieren una decisión comercial propia. Estado, evidencia y límites en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md).
+
 ## 09/11/2026. Incorporación y preparación de sede
 
 Portada simplificada, datos del prestador centralizados en el Aviso legal y catálogo editable de deportes. Los cambios de catálogo protegen horarios, alumnos, cuotas y clases previas. Resultados y publicación en RELEASE_READINESS. Square real queda pendiente de validar el webhook y conectar un vendedor autorizado. Para el primer uso facial, el responsable de la sede debe completar su revisión y permisos. Falta autorizar el cupo inicial.

@@ -1,5 +1,11 @@
 # Estado vigente de gymindex
 
+## 10/11/2026. Asistencia por foto V2, entrega local
+
+El nuevo encargo de producto prioriza asistencia, revisión de cuotas y la pantalla Hoy. La portada separa la demostración ficticia del piloto de reconocimiento. La lista manual se guarda en una operación con control de versiones. Las fotos de perfil y de clase ordinarias quedan fuera del análisis. El piloto real sigue bloqueado a la espera de revisar privacidad, captura controlada y verificación externa. La oferta pública vigente y los contratos anteriores se gestionan por separado.
+
+La auditoría, los criterios de aceptación, las pruebas y los bloqueos de esta entrega están en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md). Las migraciones 108 a 110 se han trabajado en Supabase local. El estado publicado sigue documentado en [Preparación del piloto](RELEASE_READINESS.md).
+
 ## 09/11/2026. Portada, aviso legal y deportes
 
 La portada prioriza prueba y demo. El acceso personal está en la navegación. El Aviso legal vigente conserva los datos identificativos aprobados del prestador y el acceso directo desde el pie. Configuración permite cambiar los deportes cuando no existen dependencias activas y conserva las clases pasadas. Consultar RELEASE_READINESS para versión, pruebas y publicación. La migración 107 es aditiva. Stripe SaaS activo, con nuevos ensayos en Sandbox de Stripe y Square. Square real y biometría siguen pendientes de la habilitación de cada sede.

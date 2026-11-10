@@ -5,6 +5,7 @@ import { requireUser } from "@/lib/auth/server";
 import { isLocale } from "@/content/public-site";
 import { privateCopy,tr } from "@/content/private-app";
 import type { FormState } from "@/components/private/action-form";
+import type { Json } from "@/lib/db/database.types";
 import {studentListSearch,classListSearch} from '@/lib/academy-view';
 import {LEGAL_VERSION} from '@/content/legal/version';
 import {sendInvitation} from '@/lib/mail/runtime';
@@ -53,6 +54,19 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
     }
     case "session": result=await db.rpc("save_session",{p_org:org,p_location:value("location_id"),p_id:value("id"),p_title:value("title"),p_discipline:value("discipline"),p_local_start:value("starts_at"),p_duration:Number(value("duration_minutes")),p_status:value("status")||"scheduled"}); break;
     case "attendance": result=await db.rpc("record_attendance",{p_session:value("session_id"),p_student:value("student_id"),p_present:value("present")==="true"}); break;
+    case "attendance-register": {
+      let changes:Json;
+      try{changes=JSON.parse(value("changes"));}catch{return {error:t.error};}
+      const revision=value("revision"),elapsed=value("elapsed_seconds");
+      if(!/^\d{1,10}$/.test(revision)||Number(revision)>2147483647||!Array.isArray(changes))return {error:t.error};
+      result=await db.rpc("confirm_attendance_register",{p_session:value("session_id"),p_revision:Number(revision),
+        p_changes:changes,p_elapsed_seconds:/^\d{1,4}$/.test(elapsed)?Number(elapsed):null});
+      if(result.error?.message.includes("attendance_changed"))return {error:tr(locale,
+        "Otro profesor ha cambiado esta lista. Tus cambios siguen aquí. Revisa la lista actual en otra pestaña antes de volver a editar.",
+        "Another instructor changed this register. Your edits are still here. Check the current register in a new tab before editing again.",
+        "Outro professor alterou esta lista. As suas alterações continuam aqui. Veja a lista atual noutro separador antes de voltar a editar.")};
+      break;
+    }
     case "class-program": {
       let slots;try{slots=JSON.parse(value('slots'));}catch{return {error:t.error};}
       result=await db.rpc('save_class_program',{p_org:org,p_location:value('location_id'),p_id:value('id'),p_title:value('title'),p_discipline:value('discipline'),p_color:value('color'),p_slots:slots,p_revision:Number(value('revision')),p_request:value('request')});break;

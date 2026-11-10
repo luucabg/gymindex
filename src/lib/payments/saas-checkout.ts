@@ -1,14 +1,15 @@
 import type Stripe from 'stripe';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import type {Database} from '../db/database.types.ts';
-import {saasPrices,liveStripeReady,objectId} from './stripe.ts';
+import {liveStripeReady,objectId,quoteSaasTerms,saasPrices,subscribedSaasTerms} from './stripe.ts';
+import {legacySaasOffer,publicSaasOffer} from '../pricing.ts';
 import {checkoutDecision} from './checkout-lifecycle.ts';
 import {freePeriod} from './saas-trial.ts';
 
 export async function saasCheckout(db:SupabaseClient<Database>,system:SupabaseClient<Database>,stripe:Stripe,org:string,interval:string,origin:string){
  const live=liveStripeReady();
  for(let attempt=0;attempt<3;attempt++){
-  const prepared=await db.rpc('prepare_billing_operation',{p_org:org,p_kind:'saas_checkout',p_target:org,p_interval:interval});
+  const prepared=await db.rpc('prepare_saas_checkout',{p_org:org,p_interval:interval});
   if(prepared.error||!prepared.data)throw new Error(prepared.error?.message||'operation_unavailable');
   const op=prepared.data,request=op.request as {interval:'month'|'year';seats:number;email?:string;free_until?:number;environment?:string;account_id?:string;checkout_version?:number;promotion_code?:string;installation?:string};
   if((request.environment||'sandbox')!==(live?'live':'sandbox')||(request.account_id&&request.account_id!==process.env.STRIPE_EXPECTED_ACCOUNT_ID)||live&&![2,3].includes(request.checkout_version||0))throw new Error('provider_identity_mismatch');
@@ -22,9 +23,23 @@ export async function saasCheckout(db:SupabaseClient<Database>,system:SupabaseCl
   const bound=request.account_id?await system.rpc('bind_saas_identity',{p_org:org,p_customer:customer,p_account:request.account_id,p_environment:request.environment!}):await system.rpc('bind_saas_customer',{p_org:org,p_customer:customer});
   if(bound.error)throw new Error('customer_assignment_conflict');
   let session:Stripe.Checkout.Session;
-  if(op.external_id)session=await stripe.checkout.sessions.retrieve(op.external_id);
+  if(op.external_id){
+   if(op.saas_terms_required&&!op.saas_terms)throw new Error('missing_saas_terms');
+   session=await stripe.checkout.sessions.retrieve(op.external_id);
+  }
   else{
-   const prices=await saasPrices(stripe,request.interval);
+   let prices;
+   if(op.saas_terms){
+    prices=subscribedSaasTerms(op,request.interval);
+   }else if(op.saas_terms_required){
+    const quote=await quoteSaasTerms(stripe,request.interval,request.seats);
+    const saved=await system.rpc('freeze_saas_terms',{p_id:op.id,p_terms:quote});
+    if(saved.error||!saved.data)throw new Error('operation_conflict');
+    prices=subscribedSaasTerms({...op,saas_terms:saved.data},request.interval);
+   }else{
+    if(publicSaasOffer.version!==legacySaasOffer.version)throw new Error('reconciliation_required');
+    prices=await saasPrices(stripe,request.interval,process.env,legacySaasOffer);
+   }
    const returnUrl=`${origin}/${organization.data.locale}/app/o/${organization.data.slug}/settings`;
    let discount:Stripe.Checkout.SessionCreateParams={};
    if(request.checkout_version===3){
