@@ -145,8 +145,9 @@
 .membership-pause strong { font-size:14px; }
 .membership-pause > div > p { margin:3px 0 0; font-size:13px; color:var(--muted); }
 .membership-pause > .button { min-height:44px; }
-.membership-pause .task-dialog { width:min(450px,calc(100% - 24px)); height:auto; margin:auto; border-radius:14px; }
+.membership-pause .task-dialog { width:min(450px,calc(100% - 24px)); height:fit-content; margin:auto; border-radius:14px; }
 .membership-pause .student-create-content { display:flex; flex-wrap:wrap; align-items:flex-start; gap:12px; }
+.membership-pause .task-dialog .app-form { width:auto; max-width:100%; }
 .membership-pause .task-dialog .task-close { width:auto; margin:0; }
 @media(max-width:540px) {
  .membership-pause .student-create-content { flex-direction:column; align-items:stretch; }

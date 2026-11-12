@@ -25,7 +25,8 @@ test('an academy admin finds the pause from payments, reviews it and schedules a
  const pause=panel.getByRole('button',{name:'Pausar cuota',exact:true});
  await pause.click();await expect(dialog).toHaveAccessibleDescription(/Se conservan las cuotas emitidas y el acceso pagado/);
  await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);await expect(pause).toBeFocused();
- await pause.click();await dialog.screenshot({path:info.outputPath('pausar-cuota.png'),animations:'disabled'});
+ await pause.click();await expect.poll(async()=>(await dialog.boundingBox())?.height??Infinity).toBeLessThan(440);
+ await dialog.screenshot({path:info.outputPath('pausar-cuota.png'),animations:'disabled'});
  await dialog.getByRole('button',{name:'Programar pausa',exact:true}).click();
  await expect(panel.getByRole('status')).toContainText('Pausa desde el');await expect(billing).toContainText('Acceso autorizado');
  await expect(dialog).toHaveCount(0);
