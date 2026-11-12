@@ -1,5 +1,15 @@
 # Preparación del piloto de gymindex
 
+## 12/11/2026. Pausa de mensualidades y textos de operación
+
+La versión `86e8ec3069710eea0245f2fecd2628b6352c9eec` está publicada en gymindex.app desde `dpl_8bP56WRY8VZpA7HDr5oqegr8xpEV`. La CI previa, la de `main` y la verificación de Vercel aprobaron el mismo código. La migración 111 se aplicó primero en staging y después en producción. Las definiciones anteriores quedaron guardadas y se comprobó la conservación de 11 tablas en cada base. [CI previa](https://github.com/luucabg/gymindex/actions/runs/43257215475) y [CI de main](https://github.com/luucabg/gymindex/actions/runs/43259103667).
+
+En local pasaron 147 pruebas unitarias, 138 de base de datos, tipos, lint y compilación. Pasaron 18 recorridos en Chrome y WebKit a 320 px sobre la compilación, además de diez comprobaciones de regresión en Chrome. Se redujo la altura del diálogo y se repitió el recorrido de pausa en los dos navegadores. La prueba alojada de base de datos de staging programó y anuló una pausa con acceso pagado en ambos estados.
+
+Staging sirve el mismo commit en `dpl_Hvu1ojTmnR7jn9ZzhLrpXTs5987Y`. Pasaron diez comprobaciones HTTP entre ambos dominios y coincidieron seis definiciones de base de datos. En staging se programó una pausa ficticia con WebKit a 320 px, sin desbordamiento y con acceso pagado vigente. El ejecutor de producción llegó a la revisión de conservación tras preparar las cuotas. Registró el aviso previo `trial_retention_requires_review`.
+
+El botón se aplica a mensualidades manuales. Las cuotas automáticas se gestionan en su pasarela. Las comprobaciones de producción son de lectura. Las pruebas de acciones usan una academia ficticia en local o staging. [Reglas de la pausa](BILLING_V3.md) y [revisión de interfaz](UX_UI_AUDIT.md).
+
 ## 10/11/2026. V2 de asistencia por foto publicada
 
 La portada, Hoy, la lista manual y la separación de precios y contratos se publicaron en gymindex.app y staging desde `382419670ba17286f5901452dc1e9702b263512a`. Producción `dpl_F9JTya4JErPeDkBcsAoPqGLQscXz` y staging `dpl_3jYAqA1AphhvaLxecTQw9uMMKZHw` quedaron listos, con su propia verificación y alias comprobados. [CI de main](https://github.com/luucabg/gymindex/actions/runs/42738060431).

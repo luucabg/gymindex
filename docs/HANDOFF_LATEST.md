@@ -1,5 +1,11 @@
 # Entrega y reanudación
 
+## 12/11/2026. Pausa de mensualidades
+
+La versión `86e8ec3` incorpora «Pausar cuota» en «Cuota y acceso» para propietarios y administradores. Migración `202611120111`. La confirmación indica la fecha y conserva el acceso pagado. Los períodos omitidos por la pausa quedan sin mensualidad tras reanudar. Las cuotas automáticas se gestionan en su pasarela. [Reglas y pruebas](BILLING_V3.md) y [estado publicado](RELEASE_READINESS.md).
+
+Pruebas con `node scripts/local-v3.mjs verify --payments-disabled` y Playwright en `playwright.release.config.ts` para pausa, gestión y cuenta de alumno. Capturas, registros de migración, copias previas, CI y pruebas alojadas en `.local/student-pause-release`.
+
 ## 10/11/2026. Asistencia por foto V2
 
 Partir de [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md) para el encargo vigente, la evidencia reproducible y los límites de activación. Versión `3824196` publicada en gymindex.app y staging. Las migraciones 108 a 110 añadieron instantáneas de precio, confirmación de asistencia y comprobación del piloto. Se conservaron 21 tablas y la CI aprobó el mismo commit. Artefactos en `.local/asistencia-v2`.

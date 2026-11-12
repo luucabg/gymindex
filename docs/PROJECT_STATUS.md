@@ -1,5 +1,9 @@
 # Estado vigente de gymindex
 
+## 12/11/2026. Pausa de mensualidades publicada
+
+El propietario y el administrador pueden pausar o reanudar una mensualidad manual desde «Cuota y acceso». La fecha se muestra antes de guardar. Se conservan las cuotas emitidas y el acceso pagado. Desde Cobros, el nombre del alumno lleva a esa sección. Se acortaron los textos repetidos de los recorridos habituales en español, inglés y portugués. [Reglas de cobro](BILLING_V3.md) y [evidencia de publicación](RELEASE_READINESS.md).
+
 ## 10/11/2026. Asistencia por foto V2 publicada
 
 El nuevo encargo de producto prioriza asistencia, revisión de cuotas y la pantalla Hoy. La portada separa la demostración ficticia del piloto de reconocimiento. La lista manual se guarda en una operación con control de versiones. Las fotos de perfil y de clase ordinarias quedan fuera del análisis. El piloto real sigue bloqueado a la espera de revisar privacidad, captura controlada y verificación externa. La oferta pública vigente y los contratos anteriores se gestionan por separado.
