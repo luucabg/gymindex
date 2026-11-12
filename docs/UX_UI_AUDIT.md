@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 12/11/2026. Pausa en la ficha y textos de operación
+
+La pausa se separó de la baja y quedó visible en «Cuota y acceso». La confirmación muestra la fecha y el efecto sobre mensualidades y acceso. El nombre del alumno en Cobros abre esa sección. La revisión con Impeccable y Unslop redujo la anchura del diálogo tras la primera captura y recortó texto duplicado en alumnos, cobros, inventario, fotos, horarios, incorporación, enlace del pagador y avisos comunes.
+
+El recorrido `student-pause.spec.ts` usa una cuenta administradora ficticia, comprueba el cierre con Escape y la vuelta del foco, y captura la confirmación y el estado programado. La evidencia y los límites están en [Preparación del piloto](RELEASE_READINESS.md).
+
 ## 10/11/2026. Asistencia por foto V2
 
 Se mantiene la composición y la marca de la portada. Impeccable y Unslop se aplicaron al mensaje, la prueba, la demo y el flujo privado de pasar lista. Se comprobó una demo de asistencia que mezclaba cuotas y una lista manual que guardaba cada fila. El nuevo bloque separa ambos recorridos. La lista distingue «Sin marcar» de «Ausente» y deja el guardado como acción principal. Tras revisar la primera captura se redujo la altura de las filas móviles. Los campos de entrada de 16 px en móvil evitan el zoom involuntario al editar. No se sustituyeron componentes ajenos al encargo.

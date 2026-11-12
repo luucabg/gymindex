@@ -141,6 +141,17 @@
 .access-badge small { flex-basis: 100%; color: inherit; }
 .app-table td > .access-badge { display: flex; width: fit-content; margin-block: 4px; }
 .student-billing .section-toolbar { flex-wrap: wrap; gap: 12px; }
+.membership-pause { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 20px; padding:14px 16px; margin-block:16px; border:1px solid var(--line); border-radius:10px; background:var(--white); }
+.membership-pause strong { font-size:14px; }
+.membership-pause > div > p { margin:3px 0 0; font-size:13px; color:var(--muted); }
+.membership-pause > .button { min-height:44px; }
+.membership-pause .task-dialog { width:min(450px,calc(100% - 24px)); height:auto; margin:auto; border-radius:14px; }
+.membership-pause .student-create-content { display:flex; flex-wrap:wrap; align-items:flex-start; gap:12px; }
+.membership-pause .task-dialog .task-close { width:auto; margin:0; }
+@media(max-width:540px) {
+ .membership-pause .student-create-content { flex-direction:column; align-items:stretch; }
+ .membership-pause .task-dialog .task-close { width:100%; }
+}
 @media (max-width: 600px) {
  .billing-issues > li { grid-template-columns: 20px minmax(0, 1fr); }
  .billing-issues details { grid-column: 2; width: 100%; }

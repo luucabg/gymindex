@@ -18,13 +18,13 @@ export function ActionForm({ action, children, label, locale, className = "", di
   const [state, submit, pending] = useActionState(async(previous:FormState,form:FormData)=>{
     if(!navigator.onLine){
       preserveValues.current=true;
-      return {error:tr(locale,"Sin conexión. Conservamos lo que has escrito en esta página. Vuelve a guardar cuando recuperes la conexión.","Offline. Your entries are still on this page. Save again when your connection returns.","Sem ligação. Mantemos o que escreveu nesta página. Volte a guardar quando recuperar a ligação.")};
+      return {error:tr(locale,"Sin conexión. Vuelve a guardar cuando recuperes la conexión.","Offline. Save again when your connection returns.","Sem ligação. Volte a guardar quando recuperar a ligação.")};
     }
     let result:FormState;
     try{result=await action(previous,form);}catch(error){
       unstable_rethrow(error);
       preserveValues.current=true;
-      return {error:tr(locale,'No hemos podido confirmar el guardado. Conservamos tus datos en esta página. Comprueba la conexión y revisa el estado antes de reintentar.','We could not confirm the save. Your entries remain on this page. Check your connection and the current status before retrying.','Não foi possível confirmar a gravação. Os dados mantêm-se nesta página. Verifique a ligação e o estado antes de tentar novamente.')};
+      return {error:tr(locale,'Guardado sin confirmar. Revisa el estado antes de reintentar.','Save unconfirmed. Check the status before retrying.','Gravação por confirmar. Verifique o estado antes de tentar novamente.')};
     }
     preserveValues.current=Boolean(result.error)||!resetOnSuccess;
     if(result.success&&formRef.current)delete formRef.current.dataset.unsaved;

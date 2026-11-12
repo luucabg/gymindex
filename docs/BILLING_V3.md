@@ -4,6 +4,16 @@ Antecedente de Square V4. Desde el 17 de octubre, [SQUARE_V4_STATUS.md](SQUARE_V
 
 Fecha: 16 de octubre de 2026. Publicación autorizada en gymindex.app, con migraciones 18 a 26 y programador alojado cada cinco minutos. Cuatro recorridos privados y 34 públicos aprobados sobre el dominio. Se conservan controles de staging y proveedores de tarjeta desactivados. La nueva migración separa el contador de invitaciones de los avisos de cobros y conserva el presupuesto global de envío. Resultados y límites de publicación en HANDOFF_LATEST.md; el resto documenta también los ensayos locales previos.
 
+## Pausa de una mensualidad manual
+
+En la ficha del alumno, «Cuota y acceso» muestra la fecha de pausa al propietario o administrador. En «Cuotas y cobros», el nombre del alumno abre esa sección. La pausa empieza en la primera mensualidad aún sin emitir después de las cuotas existentes. Conserva deuda, pagos, acceso pagado y condiciones pactadas.
+
+La pausa dura hasta que se reanuda desde la ficha. Antes de que empiece se puede anular. Tras empezar, se reanuda en la próxima fecha mensual del acuerdo. Los períodos omitidos siguen sin cuota al volver. Las correcciones manuales de períodos también respetan la pausa. El enlace del pagador muestra su estado y la fecha aplicable.
+
+La migración 111 conserva las ventanas de pausa en la exportación de la academia y comprueba permisos y fecha al confirmar. Las cuotas automáticas se gestionan en su pasarela. La antigua opción de pausa se retiró de los formularios de baja y los avisos históricos se conservan. [Pausas de Stripe](https://docs.stripe.com/billing/subscriptions/pause) y [pausas de Square](https://developer.squareup.com/docs/subscriptions-api/pause-resume-cancel-subscriptions).
+
+La prueba `tests/db/student-pauses.test.ts` cubre permisos, deuda, acceso, reintentos, exportación y los meses omitidos por el ejecutor. El recorrido `tests/integration/student-pause.spec.ts` usa Auth local y datos ficticios. La evidencia de publicación se registra en [Preparación del piloto](RELEASE_READINESS.md).
+
 ## Resultado por hallazgo
 
 | Hallazgo | Implementación | Evidencia y límite |

@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 12/11/2026. Pausas de mensualidades
+
+El propietario y el administrador pueden programar, anular y reanudar una mensualidad manual desde la ficha. El enlace del pagador muestra la pausa y su fecha. Reglas y pruebas en [Cobros V3](BILLING_V3.md). La operación automática con tarjeta depende de la pasarela y requiere verificación propia si se integra en la ficha.
+
 ## 10/11/2026. Asistencia y revisión de cuotas
 
 La V2 publicada prioriza la primera lista, el alta por CSV, el resumen Hoy y la demo de asistencia por foto. Continúa con el ensayo de captura y retirada en un entorno autorizado, la revisión de privacidad y la medición comparativa con la lista manual. Los precios nuevos requieren una decisión comercial propia. Estado, evidencia y límites en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md).
