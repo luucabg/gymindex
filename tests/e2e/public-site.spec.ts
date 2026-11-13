@@ -243,7 +243,7 @@ test("Headline has no pause control and pricing calculates annual savings for al
   await expect(price.locator(".price-amount .sr-only")).toContainText("310");
 });
 
-test("Photo demo animates the capture, lets the teacher correct and never uploads", async ({ page }) => {
+test("Photo demo animates the capture, lets the teacher correct and never uploads", async ({ page, browser, baseURL }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/es");
   const demo = page.locator(".photo-demo");
@@ -290,13 +290,24 @@ test("Photo demo animates the capture, lets the teacher correct and never upload
   await expect(demo.getByRole("listitem")).toHaveCount(0);
   expect(requests).toEqual([]);
 
-  await page.route("**/images/class-team.webp", route => route.abort());
-  await page.reload();
-  await start.click();
-  await expect(demo.getByRole("alert")).toContainText("No se ha cargado la foto");
-  await page.unroute("**/images/class-team.webp");
-  await start.click();
-  await expect(demo).toHaveAttribute("data-stage", "review");
+  const isolated = await browser.newContext({ serviceWorkers: "block" });
+  const fresh = await isolated.newPage();
+  const retry = fresh.locator(".photo-demo");
+  const retryButton = retry.getByRole("button", { name: "Probar con esta foto" });
+  const imagePath = "**/images/class-team.webp";
+  let failedDownloads = 0;
+  await fresh.route(imagePath, route => { failedDownloads++; return route.abort(); });
+  try {
+    await fresh.goto(new URL("/es", baseURL).href);
+    await retryButton.click();
+    await expect(retry.getByRole("alert")).toContainText("No se ha cargado la foto");
+    expect(failedDownloads).toBeGreaterThan(0);
+    await fresh.unroute(imagePath);
+    await retryButton.click();
+    await expect(retry).toHaveAttribute("data-stage", "review");
+  } finally {
+    await isolated.close();
+  }
 });
 
 test("Reduced motion opens photo results without a flash or moving phone", async ({ page }) => {
