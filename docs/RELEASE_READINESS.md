@@ -1,5 +1,11 @@
 # Preparación del piloto de gymindex
 
+## 13/11/2026. Primera pantalla completa y demostraciones
+
+Producción sirve `72f8cf2278584d34efa8cdba91245d545e0946e5` en `dpl_8PG8wifR8DqpSCtsmBg3uDRYbpf8`. El alias y la puerta de Vercel se comprobaron junto a la [CI del mismo commit](https://github.com/luucabg/gymindex/actions/runs/43348073603). La entrega no requirió migraciones.
+
+Pasaron 147 unitarias, 138 pruebas de base de datos en la puerta de publicación, tipos, lint, compilación y los 56 casos públicos en local. Los 12 casos sobre la compilación y sobre gymindex.app aprobaron, incluido el reintento de descarga con un contexto sin caché previa. En producción se comprobó el final del inicio a 320, 390, 768 y 1440 px en los tres idiomas y se capturaron el móvil, el barrido y el panel interactivo. Las pruebas usan la foto ficticia y registros de ejemplo en memoria. Evidencia en `.local/landing-20261113`.
+
 ## 13/11/2026. Portada y demostración de asistencia
 
 Producción y staging sirven `c391cfbbd4cd491a453b79c78947a7b5abcbc67a` en `dpl_69ntsSSXfzcBRdngfzBT8M9UmAHU` y `dpl_8QVdXbN73A1vgmCSasDinDW4CiVP`, respectivamente. Se comprobaron ambos alias, la verificación propia de Vercel y la [CI del mismo commit](https://github.com/luucabg/gymindex/actions/runs/43338964886). La compilación intermedia de producción se canceló después de la última corrección de textos. No hay migración.

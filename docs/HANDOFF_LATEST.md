@@ -1,5 +1,9 @@
 # Entrega y reanudación
 
+## 13/11/2026. Primera pantalla completa y panel de ejemplo
+
+La portada publicada desde `72f8cf2` ocupa la primera pantalla y muestra las disciplinas a continuación. Los botones de la demo arrancan una secuencia de 1,8 segundos con foto y marcos ficticios. Team Atlas muestra las secciones de gestión y el portal del alumno. El estado del ejemplo vive en el navegador. [Publicación y evidencia](RELEASE_READINESS.md).
+
 ## 13/11/2026. Portada y demostración de asistencia
 
 Producción sirve `c391cfb`. La cabecera más corta lleva a registro y a la demo fotográfica. Team Atlas y las disciplinas se ven más abajo. La portada identifica la simulación y los precios describen las funciones incluidas. Sin migración ni activación de integraciones.
