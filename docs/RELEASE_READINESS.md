@@ -2,9 +2,9 @@
 
 ## 13/11/2026. Portada y demostración de asistencia
 
-Producción sirve `c391cfbbd4cd491a453b79c78947a7b5abcbc67a` en `dpl_69ntsSSXfzcBRdngfzBT8M9UmAHU`. El alias, la verificación propia de Vercel y la [CI del mismo commit](https://github.com/luucabg/gymindex/actions/runs/43338964886) se comprobaron. La compilación intermedia de producción se canceló después de la última corrección de textos. No hay migración.
+Producción y staging sirven `c391cfbbd4cd491a453b79c78947a7b5abcbc67a` en `dpl_69ntsSSXfzcBRdngfzBT8M9UmAHU` y `dpl_8QVdXbN73A1vgmCSasDinDW4CiVP`, respectivamente. Se comprobaron ambos alias, la verificación propia de Vercel y la [CI del mismo commit](https://github.com/luucabg/gymindex/actions/runs/43338964886). La compilación intermedia de producción se canceló después de la última corrección de textos. No hay migración.
 
-La prueba local final cubrió 147 pruebas unitarias, tipos, lint, compilación y 56 recorridos públicos. La puerta de publicación ejecutó también las 138 comprobaciones de base de datos. Playwright CLI revisó 21 combinaciones de ancho e idioma, con capturas de escritorio y móvil. Nueve pruebas de precio, portada y demo aprobaron contra gymindex.app, y se completó allí la revisión de la foto con datos ficticios. Evidencia y comandos en `.local/landing-20261113` y [auditoría de interfaz](UX_UI_AUDIT.md).
+La prueba local final cubrió 147 pruebas unitarias, tipos, lint, compilación y 56 recorridos públicos. La puerta de publicación ejecutó también las 138 comprobaciones de base de datos. Playwright CLI revisó 21 combinaciones de ancho e idioma, con capturas de escritorio y móvil. Pasaron nueve pruebas de precio, portada y demo en gymindex.app y tres en WebKit contra staging. La revisión de la foto se completó con datos ficticios en ambos dominios. Evidencia y comandos en `.local/landing-20261113` y [auditoría de interfaz](UX_UI_AUDIT.md).
 
 La oferta enumera funciones disponibles y la simulación se identifica junto a la foto. Reconocimiento real y Square conservan sus controles de activación. Sin prueba en teléfono físico ni medición de conversión en esta entrega.
 
