@@ -1,5 +1,11 @@
 # Entrega y reanudación
 
+## 13/11/2026. Portada y demostración de asistencia
+
+Producción sirve `c391cfb`. La cabecera más corta lleva a registro y a la demo fotográfica. Team Atlas y las disciplinas se ven más abajo. La portada identifica la simulación y los precios describen las funciones incluidas. Sin migración ni activación de integraciones.
+
+Para repetir las pruebas públicas, ejecutar `node node_modules/@playwright/test/cli.js test --config playwright.public.config.ts`. Fijar `GYMINDEX_PUBLIC_BASE_URL` al dominio permitido para probar la versión alojada. La suite solo navega y usa las demos en memoria. Capturas, salida de CI y registro de Vercel en `.local/landing-20261113`. [Evidencia y límites](RELEASE_READINESS.md).
+
 ## 12/11/2026. Pausa de mensualidades
 
 La versión `86e8ec3` incorpora «Pausar cuota» en «Cuota y acceso» para propietarios y administradores. Migración `202611120111`. La confirmación indica la fecha y conserva el acceso pagado. Los períodos omitidos por la pausa quedan sin mensualidad tras reanudar. Las cuotas automáticas se gestionan en su pasarela. [Reglas y pruebas](BILLING_V3.md) y [estado publicado](RELEASE_READINESS.md).

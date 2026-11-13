@@ -1,5 +1,13 @@
 # Preparación del piloto de gymindex
 
+## 13/11/2026. Portada y demostración de asistencia
+
+Producción sirve `c391cfbbd4cd491a453b79c78947a7b5abcbc67a` en `dpl_69ntsSSXfzcBRdngfzBT8M9UmAHU`. El alias, la verificación propia de Vercel y la [CI del mismo commit](https://github.com/luucabg/gymindex/actions/runs/43338964886) se comprobaron. La compilación intermedia de producción se canceló después de la última corrección de textos. No hay migración.
+
+La prueba local final cubrió 147 pruebas unitarias, tipos, lint, compilación y 56 recorridos públicos. La puerta de publicación ejecutó también las 138 comprobaciones de base de datos. Playwright CLI revisó 21 combinaciones de ancho e idioma, con capturas de escritorio y móvil. Nueve pruebas de precio, portada y demo aprobaron contra gymindex.app, y se completó allí la revisión de la foto con datos ficticios. Evidencia y comandos en `.local/landing-20261113` y [auditoría de interfaz](UX_UI_AUDIT.md).
+
+La oferta enumera funciones disponibles y la simulación se identifica junto a la foto. Reconocimiento real y Square conservan sus controles de activación. Sin prueba en teléfono físico ni medición de conversión en esta entrega.
+
 ## 12/11/2026. Pausa de mensualidades y textos de operación
 
 La versión `86e8ec3069710eea0245f2fecd2628b6352c9eec` está publicada en gymindex.app desde `dpl_8bP56WRY8VZpA7HDr5oqegr8xpEV`. La CI previa, la de `main` y la verificación de Vercel aprobaron el mismo código. La migración 111 se aplicó primero en staging y después en producción. Las definiciones anteriores quedaron guardadas y se comprobó la conservación de 11 tablas en cada base. [CI previa](https://github.com/luucabg/gymindex/actions/runs/43257215475) y [CI de main](https://github.com/luucabg/gymindex/actions/runs/43259103667).
