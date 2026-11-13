@@ -1,10 +1,8 @@
 export const photoAttendance = {
   es: {
     title: "Asistencia por foto",
-    status: "Piloto en preparación",
-    description: "El reconocimiento facial sugiere quién vino. Tú revisas y confirmas.",
-    note: "La lista manual ya está disponible.",
-    contact: "Preguntar por el piloto",
+    description: "Prueba cómo revisar coincidencias y confirmar quién vino.",
+    contact: "Consultar disponibilidad",
     demo: "Demostración simulada",
     demoPhotoAlt: "Foto ficticia de un grupo de jiu-jitsu en el tatami",
     exampleClass: "BJJ Fundamentos, 17:30",
@@ -25,10 +23,8 @@ export const photoAttendance = {
   },
   en: {
     title: "Photo attendance",
-    status: "Pilot in preparation",
-    description: "Facial recognition suggests who attended. You review and confirm.",
-    note: "Manual attendance is available now.",
-    contact: "Ask about the pilot",
+    description: "Try reviewing matches and confirming who attended.",
+    contact: "Ask about availability",
     demo: "Simulated demonstration",
     demoPhotoAlt: "Fictional photo of a jiu-jitsu group on the mats",
     exampleClass: "BJJ Fundamentals, 17:30",
@@ -49,10 +45,8 @@ export const photoAttendance = {
   },
   pt: {
     title: "Presenças por fotografia",
-    status: "Piloto em preparação",
-    description: "O reconhecimento facial sugere quem esteve na aula. Tu revês e confirmas.",
-    note: "O registo manual já está disponível.",
-    contact: "Saber mais sobre o piloto",
+    description: "Experimenta rever as correspondências e confirmar quem esteve na aula.",
+    contact: "Consultar disponibilidade",
     demo: "Demonstração simulada",
     demoPhotoAlt: "Fotografia fictícia de um grupo de jiu-jitsu no tatami",
     exampleClass: "Fundamentos de BJJ, 17:30",

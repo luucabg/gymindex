@@ -46,12 +46,14 @@ test('Mobile navigation dismisses outside, by Escape and after following a secti
   await expect(menu).toHaveAttribute('aria-expanded','false');await expect(page).toHaveURL(/#planes$/);
 });
 
-test('Trial conditions and payment availability are explicit without starting payments',async({page})=>{
+test('Trial conditions and included features are explicit without starting payments',async({page})=>{
   const paymentRequests:string[]=[];
   page.on('request',r=>{if(/\/api\/(square|stripe)\//.test(r.url()))paymentRequests.push(r.url());});
   await page.goto('/es');const pricing=page.locator('#planes');
   await expect(pricing.locator('.pricing-trial-note')).toContainText('sin tarjeta');
-  await expect(pricing.locator('.pricing-availability')).toContainText('pendientes de activación');
+  const included=pricing.locator('.pricing-included');
+  await expect(included.getByRole('listitem')).toHaveText(['Cuentas de alumno, clases y grados','Asistencia manual y fotos de clase','Cuotas y registro de pagos','Inventario y gestión de varias sedes']);
+  await expect(page.locator('main')).not.toContainText(/en preparación|pendientes de activación/i);
   await pricing.getByRole('button',{name:'Añadir una sede',exact:true}).click();
   await expect(pricing.locator('.price-amount .sr-only')).toContainText('78');
   await pricing.getByRole('button',{name:'Anual',exact:true}).click();
@@ -59,6 +61,8 @@ test('Trial conditions and payment availability are explicit without starting pa
   await expect(pricing.locator('.annual-savings-card')).toContainText('156');
   const trial=page.locator('.faq-list details').filter({has:page.getByText('¿Necesito tarjeta para probarlo?',{exact:true})});
   await expect(trial).toHaveAttribute('open');await expect(trial).toContainText('No hay ningún cobro automático');
+  await page.getByText('¿Qué incluye la asistencia?',{exact:true}).click();
+  await expect(page.locator('.faq-list details[open]')).toContainText('La demo simula la revisión de coincidencias de reconocimiento facial.');
   await page.getByText('¿Y si mis alumnos ya han pagado en otra plataforma?',{exact:true}).click();
   await expect(page.locator('.faq-list details[open]')).toContainText('debes detener la renovación');
   expect(paymentRequests).toEqual([]);

@@ -55,7 +55,7 @@ test("Public preview, calculator, simulated attendance and language work", async
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Tu academia, en un solo lugar.");
   const hero = page.locator(".hero");
   await expect(hero.locator(".hero-eyebrow svg")).toBeVisible();
-  await expect(hero.locator(".hero-eyebrow")).toHaveText("Reconocimiento facial en preparación");
+  await expect(hero.locator(".hero-eyebrow")).toHaveText("Demo de reconocimiento facial");
   await expect(hero).not.toContainText("Team Atlas");
   await expect(hero.getByRole("list")).toHaveCount(0);
   await hero.getByRole("link", { name: "Ver demo de asistencia" }).click();
@@ -102,8 +102,8 @@ test("Public preview, calculator, simulated attendance and language work", async
   await expect(price.getByRole("button", { name: "Quitar una sede" })).toBeDisabled();
 
   const recognition = page.locator("#asistencia");
-  await expect(recognition.getByText("Piloto en preparación", { exact: true })).toBeVisible();
-  await expect(recognition.getByRole("link", { name: "Preguntar por el piloto" })).toHaveAttribute("href", /^mailto:soporte@gymindex\.app\?/);
+  await expect(recognition.getByText("Demostración simulada", { exact: true })).toBeVisible();
+  await expect(recognition.getByRole("link", { name: "Consultar disponibilidad" })).toHaveAttribute("href", /^mailto:soporte@gymindex\.app\?/);
 
   await page.getByRole("tab", { name: "Judo y artes marciales", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Cada grado tiene su recorrido." })).toBeVisible();

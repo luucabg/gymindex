@@ -2,7 +2,7 @@
 
 ## 13/11/2026. Portada y demostración de asistencia
 
-Portada centrada con titular reducido, icono sin fondo y estado del reconocimiento. La prueba sin tarjeta y el precio de la primera sede se ven antes de la demo de asistencia. La demo recupera la foto de grupo ficticia y abre la revisión con un clic. El panel de Team Atlas y la lista centrada de disciplinas aparecen más abajo. La demostración funciona en memoria y el piloto sigue en preparación. Sin migración, nuevas dependencias ni cambios de precios. [Diseño](PUBLIC_SITE_DESIGN.md) y [pruebas de interfaz](UX_UI_AUDIT.md).
+Portada centrada con titular reducido e icono sin fondo que identifica la demo de reconocimiento. La prueba sin tarjeta y el precio de la primera sede se ven antes de la demo de asistencia. La demo recupera la foto de grupo ficticia y abre la revisión con un clic. El panel de Team Atlas y la lista centrada de disciplinas aparecen más abajo. Los precios describen las funciones disponibles y la demostración funciona en memoria. El piloto conserva sus requisitos de habilitación. Sin migración, nuevas dependencias ni cambios de precios. [Diseño](PUBLIC_SITE_DESIGN.md) y [pruebas de interfaz](UX_UI_AUDIT.md).
 
 ## 12/11/2026. Pausa de mensualidades publicada
 

@@ -37,10 +37,8 @@ export function LandingPage({ locale }: { locale: Locale }) {
       <section className="recognition-section" id="asistencia" aria-labelledby="recognition-title">
         <div className="section-width recognition-layout">
           <div className="recognition-copy">
-            <span className="photo-pilot-status">{photo.status}</span>
             <h2 id="recognition-title">{photo.title}</h2>
             <p>{photo.description}</p>
-            <p className="recognition-note">{photo.note}</p>
             <a className="recognition-contact" href={`mailto:soporte@gymindex.app?subject=${encodeURIComponent(photo.title)}`}>{photo.contact}</a>
           </div>
           <PhotoDemo locale={locale}/>
