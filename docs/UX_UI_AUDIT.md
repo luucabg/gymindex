@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 13/11/2026. Primera pantalla y asistencia por foto
+
+Antes de editar, Playwright CLI capturó la portada publicada y el bloque que exigía elegir su única clase. La revisión con Impeccable y Unslop quitó ese paso, mantuvo a la vista la etiqueta de simulación y desplazó el panel de Team Atlas. Al revisar la primera composición se redujo el titular, se quitó el fondo del icono y se equilibraron las filas de disciplinas en móvil. Se inspeccionaron la portada, la foto, la revisión, Team Atlas y las disciplinas a 1440 y 390 px, además de la portada a 320 px en portugués. Capturas en `.local/landing-20261113`.
+
+Pasaron los 56 casos de `playwright.public.config.ts` en Chrome de escritorio, Chrome con emulación móvil y WebKit. Incluyen alta y entrada en tres idiomas, texto visible del piloto, lista de deportes centrada, estados con duplicado y sin presencias, foco de teclado y confirmación simulada sin peticiones de escritura. Se probó la interfaz en emulación móvil. No se han medido ventas ni conversión.
+
 ## 12/11/2026. Pausa en la ficha y textos de operación
 
 La pausa se separó de la baja y quedó visible en «Cuota y acceso». La confirmación muestra la fecha y el efecto sobre mensualidades y acceso. El nombre del alumno en Cobros abre esa sección. La revisión con Impeccable y Unslop redujo la anchura del diálogo tras la primera captura y recortó texto duplicado en alumnos, cobros, inventario, fotos, horarios, incorporación, enlace del pagador y avisos comunes.

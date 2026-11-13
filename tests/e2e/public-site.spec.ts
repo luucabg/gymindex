@@ -39,8 +39,7 @@ test("Language changes preserve the reading position and Portuguese works throug
   await expect(page.locator(".price-amount .sr-only")).toContainText("/ano");
   await expect(page.locator(".annual-savings-card")).toContainText("Poupas");
   const demo = page.locator(".photo-demo");
-  await demo.getByRole("combobox", { name: "Aula de exemplo" }).selectOption("bjj");
-  await demo.getByRole("button", { name: "Usar ilustração de exemplo", exact: true }).click();
+  await demo.getByRole("button", { name: "Experimentar com esta foto", exact: true }).click();
   await expect(demo.getByText("Demonstração simulada", { exact: true })).toBeVisible();
   await expect(demo.getByRole("combobox", { name: /Correspondência por rever/ })).toBeVisible();
   await expect(demo).not.toContainText("Pagamento em falta");
@@ -53,8 +52,30 @@ test("Public preview, calculator, simulated attendance and language work", async
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/es");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Menos tiempo pasando lista. Más control de tu academia.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Tu academia, en un solo lugar.");
+  const hero = page.locator(".hero");
+  await expect(hero.locator(".hero-eyebrow svg")).toBeVisible();
+  await expect(hero.locator(".hero-eyebrow")).toHaveText("Reconocimiento facial en preparación");
+  await expect(hero).not.toContainText("Team Atlas");
+  await expect(hero.getByRole("list")).toHaveCount(0);
+  await hero.getByRole("link", { name: "Ver demo de asistencia" }).click();
+  await expect(page).toHaveURL(/#asistencia$/);
+  await expect(page.locator("#recognition-title")).toBeInViewport();
   const product = page.locator("#producto");
+  const disciplines = page.getByRole("list", { name: "Disciplinas", exact: true });
+  await expect(disciplines.getByRole("listitem")).toHaveCount(11);
+  expect(await disciplines.evaluate(list => {
+    const elements = [document.querySelector("#asistencia")!, document.querySelector("#producto")!, list, document.querySelector("#academias")!];
+    return elements.slice(1).every((element, index) => Boolean(elements[index].compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING));
+  })).toBe(true);
+  expect(await disciplines.evaluate(list => {
+    const container = list.getBoundingClientRect();
+    const items = [...list.children].map(item => item.getBoundingClientRect());
+    return items.every(item => {
+      const row = items.filter(rect => Math.abs(rect.top - item.top) < 1);
+      return Math.abs(Math.min(...row.map(rect => rect.left)) + Math.max(...row.map(rect => rect.right)) - container.left - container.right) < 2;
+    });
+  })).toBe(true);
   await product.getByRole("tab", { name: "Alumnos", exact: true }).click();
   await product.getByRole("textbox", { name: "Buscar alumno" }).fill("sofia");
   await expect(product.getByText("Sofía Costa")).toBeVisible();
@@ -82,7 +103,7 @@ test("Public preview, calculator, simulated attendance and language work", async
 
   const recognition = page.locator("#asistencia");
   await expect(recognition.getByText("Piloto en preparación", { exact: true })).toBeVisible();
-  await expect(recognition.getByRole("link", { name: "Solicitar información del piloto" })).toHaveAttribute("href", /^mailto:soporte@gymindex\.app\?/);
+  await expect(recognition.getByRole("link", { name: "Preguntar por el piloto" })).toHaveAttribute("href", /^mailto:soporte@gymindex\.app\?/);
 
   await page.getByRole("tab", { name: "Judo y artes marciales", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Cada grado tiene su recorrido." })).toBeVisible();
@@ -93,7 +114,7 @@ test("Public preview, calculator, simulated attendance and language work", async
   await page.locator(".language-menu summary").click();
   await page.getByRole("link", { name: "English", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Less time taking attendance. More control of your academy.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Your academy, all in one place.");
   await page.setViewportSize({ width: 320, height: 844 });
   await expect(page.locator("body")).toHaveJSProperty("scrollWidth", 320);
   expect(errors).toEqual([]);
@@ -122,7 +143,7 @@ test("Keyboard navigation and reduced motion preserve all content", async ({ pag
   await expect(page.locator(".hero h1 > span").first()).toHaveCSS("animation-name", "none");
   await expect(page.locator(".product-preview")).toHaveCSS("transform", "none");
   await expect(page.getByRole("button", { name: "Pausar animación del titular" })).toHaveCount(0);
-  await expect(page.locator(".hero h1")).toHaveText("Menos tiempo pasando lista. Más control de tu academia.");
+  await expect(page.locator(".hero h1")).toHaveText("Tu academia, en un solo lugar.");
   expect(errors).toEqual([]);
 });
 
@@ -202,12 +223,15 @@ test("Photo demo uses only fictional data, lets the teacher correct and never up
   page.on("request", request => { if (request.method() !== "GET" || new URL(request.url()).pathname.startsWith("/api/")) requests.push(request.url()); });
   await expect(demo.getByText("Demostración simulada", { exact: true })).toBeVisible();
   await expect(demo.locator('input[type="file"]')).toHaveCount(0);
-  const start = demo.getByRole("button", { name: "Usar ilustración de ejemplo" });
-  await expect(start).toBeDisabled();
-  await demo.getByRole("combobox", { name: "Clase de ejemplo" }).selectOption("bjj");
+  const start = demo.getByRole("button", { name: "Probar con esta foto" });
+  await expect(demo.getByRole("combobox")).toHaveCount(0);
   await start.click();
+  const photo = demo.getByRole("img", { name: "Foto ficticia de un grupo de jiu-jitsu en el tatami" });
+  await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1672);
+  await expect(demo.locator(".demo-face")).toHaveCount(3);
   await expect(demo).toHaveAttribute("data-stage", "review");
   await expect(demo.locator(".capture-result-heading")).toBeFocused();
+  await expect(demo.locator(".capture-result-heading")).toBeInViewport();
   await expect(demo).not.toContainText(/cuotas|euros|€/i);
   const confirm = demo.getByRole("button", { name: "Confirmar lista de ejemplo" });
   await expect(confirm).toBeDisabled();
@@ -223,8 +247,15 @@ test("Photo demo uses only fictional data, lets the teacher correct and never up
   await expect(demo.getByRole("listitem")).toHaveText(["Aina Lago", "Marta Serra", "Leo Vidal"]);
   await expect(demo).toContainText("Quien no está en esta lista sigue sin registro.");
   await demo.getByRole("button", { name: "Volver a probar" }).click();
-  await expect(demo.getByRole("combobox", { name: "Clase de ejemplo" })).toBeFocused();
-  await expect(start).toBeDisabled();
+  await expect(start).toBeFocused();
+  await expect(demo.locator(".demo-face")).toHaveCount(0);
+  await start.click();
+  for (const choice of await demo.getByRole("combobox").all()) {
+    if (await choice.locator('option[value="ignore"]').count()) await choice.selectOption("ignore");
+  }
+  await confirm.click();
+  await expect(demo.getByText("Ninguna presencia registrada.")).toBeVisible();
+  await expect(demo.getByRole("listitem")).toHaveCount(0);
   expect(requests).toEqual([]);
 });
 
@@ -232,8 +263,7 @@ test("Reduced motion opens photo results without a flash or moving phone", async
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/es");
   const demo = page.locator(".photo-demo");
-  await demo.getByRole("combobox", { name: "Clase de ejemplo" }).selectOption("bjj");
-  await demo.getByRole("button", { name: "Usar ilustración de ejemplo" }).click();
+  await demo.getByRole("button", { name: "Probar con esta foto" }).press("Enter");
   await expect(demo).toHaveAttribute("data-stage", "review");
   await expect(demo.locator(".capture-phone, .capture-flash, .capture-scan")).toHaveCount(0);
   await expect(demo.getByRole("combobox")).toHaveCount(4);

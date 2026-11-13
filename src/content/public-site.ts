@@ -5,7 +5,7 @@ export type Locale = "es" | "en" | "pt";
 export const copy = {
   es: {
     conversion: {
-      noCard: "Sin tarjeta.", price: `Después, ${formatMoney(publicSaasOffer.month.base,'es')} al mes por la primera sede.`, student: "Soy alumno", demoHint: "Prueba las pestañas y conoce tu próximo panel.", trialNote: "Prueba sin tarjeta. Elige tu plan solo si decides continuar.", availability: "Cobros automáticos con Square y reconocimiento facial: pendientes de activación.",
+      noCard: "Sin tarjeta.", price: `Si continúas, ${formatMoney(publicSaasOffer.month.base,'es')}/mes por la primera sede.`, student: "Soy alumno", trialNote: "Prueba sin tarjeta. Elige tu plan solo si decides continuar.", availability: "Cobros automáticos con Square y reconocimiento facial: pendientes de activación.",
       faqs: [
         { q: "¿Necesito tarjeta para probarlo?", a: "No. Creas tu cuenta y los 7 días empiezan al crear tu equipo. No hay ningún cobro automático al terminar. Si decides continuar, contratas desde tu panel. Si no, conservas 30 días para descargar tus datos antes del borrado, con los avisos y límites de conservación aplicables." },
         { q: "¿Y si mis alumnos ya han pagado en otra plataforma?", a: "Puedes importar sus fichas por CSV y registrar hasta qué día están pagados. La cuota nueva empieza después de ese período. Antes, debes detener la renovación en la plataforma anterior; gymindex no la cancela por ti." },
@@ -14,19 +14,19 @@ export const copy = {
     },
     metaTitle: "gymindex | Menos gestión. Más tatami.",
     metaDescription: "Gestiona alumnos, clases, asistencias, grados y cuotas de tu academia desde un solo lugar.",
-    skip: "Saltar al contenido", nav: ["Producto", "Tu academia", "Precios", "Preguntas"], signIn: "Iniciar sesión", preview: "Explorar gymindex", menu: "Abrir menú", closeMenu: "Cerrar menú", language: "Cambiar idioma",
-    labels: { navigation: "Navegación principal", footer: "Navegación del pie", inventory: "Ejemplo visual de inventario", academyType: "Tipo de academia", nextWeek: "Tu próxima semana", academy: "Tu academia", weekdays: ["L", "M", "X", "J", "V"], billing: "Periodo de facturación", demo: "Secciones de la demostración" },
-    hero: ["Menos tiempo pasando lista.", "Más control de tu academia."],
-    eyebrow: "Tu academia, organizada",
-    intro: "Gestiona alumnos, asistencia y cuotas desde un mismo lugar.", trial: "7 días gratis",
-    primary: "Probar 7 días gratis", secondary: "Ver la demo",
+    skip: "Saltar al contenido", nav: ["Producto", "Tu academia", "Precios", "Preguntas"], signIn: "Iniciar sesión", preview: "Así se ve tu academia", menu: "Abrir menú", closeMenu: "Cerrar menú", language: "Cambiar idioma",
+    labels: { navigation: "Navegación principal", footer: "Navegación del pie", inventory: "Ejemplo visual de inventario", academyType: "Tipo de academia", disciplines: "Disciplinas", nextWeek: "Tu próxima semana", academy: "Tu academia", weekdays: ["L", "M", "X", "J", "V"], billing: "Periodo de facturación", demo: "Secciones de la demostración" },
+    hero: ["Tu academia,", "en un solo lugar."],
+    eyebrow: "Reconocimiento facial en preparación",
+    intro: "Gestiona clases y cuotas. Da a cada alumno su propia cuenta.", trial: "7 días gratis",
+    primary: "Probar 7 días gratis", secondary: "Ver demo de asistencia",
     photoAlt: "Dos practicantes de jiu-jitsu entrenando con kimono en el tatami", photoCaption: "La clase termina.", photoSub: "Su progreso continúa.",
     disciplines: ["Jiu-jitsu", "Judo", "Muay Thai", "MMA", "Grappling", "Karate", "Taekwondo", "Kickboxing", "Aikido", "Lucha", "Fitness"],
     productTitle: ["Cada clase cuenta.", "Cada alumno, también."],
     features: [
-      { title: "Detecta quién deja de venir.", text: "Consulta el historial de asistencia y retoma el contacto antes de perder a un alumno de vista." },
-      { title: "Un cinturón con historia.", text: "Revisa clases, constancia y grados. Tú decides cuándo está preparado para el siguiente paso." },
-      { title: "Las cuotas, claras.", text: "Quién ha pagado, cuándo lo hizo y cuándo renueva. Localiza los pendientes sin repasar conversaciones." },
+      { title: "Detecta quién deja de venir", text: "Consulta cuándo fue su última clase." },
+      { title: "Un cinturón con historia", text: "Consulta las clases, los grados y los ascensos de cada alumno." },
+      { title: "Cuotas al día", text: "Revisa lo cobrado, los pagos pendientes y las próximas renovaciones." },
     ],
     demo: {
       badge: "DEMO", location: "Sede", locations: ["Mislata", "Cork"], tabs: ["Resumen", "Alumnos", "Clases", "Cobros"], greeting: "Tu academia, al día.", date: "Viernes, 16 de octubre",
@@ -59,7 +59,7 @@ export const copy = {
   },
   en: {
     conversion: {
-      noCard: "No card needed.", price: `Then ${formatMoney(publicSaasOffer.month.base,'en')} per month for your first location.`, student: "I am a student", demoHint: "Try the tabs and explore your next dashboard.", trialNote: "Try without a card. Choose a plan only if you decide to continue.", availability: "Automatic Square payments and facial recognition are awaiting activation.",
+      noCard: "No card needed.", price: `${formatMoney(publicSaasOffer.month.base,'en')}/month for your first location if you continue.`, student: "I am a student", trialNote: "Try without a card. Choose a plan only if you decide to continue.", availability: "Automatic Square payments and facial recognition are awaiting activation.",
       faqs: [
         { q: "Do I need a card to try it?", a: "No. Create your account; the 7 days start when you create your team. There is no automatic charge at the end. If you want to continue, subscribe from your dashboard. Otherwise, you have 30 days to download your data before deletion, subject to the applicable retention notices and safeguards." },
         { q: "What if students have already paid on another platform?", a: "Import their records by CSV and record the date they are paid through. Their new fee starts after that period. You must stop renewal on the previous platform first; gymindex does not cancel it for you." },
@@ -68,18 +68,18 @@ export const copy = {
     },
     metaTitle: "gymindex | Less admin. More mat time.",
     metaDescription: "Manage your academy’s students, classes, attendance, grades and fees in one place.",
-    skip: "Skip to content", nav: ["Product", "Your academy", "Pricing", "Questions"], signIn: "Sign in", preview: "Explore gymindex", menu: "Open menu", closeMenu: "Close menu", language: "Change language",
-    labels: { navigation: "Main navigation", footer: "Footer navigation", inventory: "Inventory visual example", academyType: "Academy type", nextWeek: "Your next week", academy: "Your academy", weekdays: ["M", "T", "W", "T", "F"], billing: "Billing period", demo: "Demo sections" },
-    hero: ["Less time taking attendance.", "More control of your academy."],
-    eyebrow: "Your academy, organised",
-    intro: "Students, classes, attendance and fees in one place.", trial: "7 days free", primary: "Try 7 days free", secondary: "Try the demo",
+    skip: "Skip to content", nav: ["Product", "Your academy", "Pricing", "Questions"], signIn: "Sign in", preview: "See your academy in action", menu: "Open menu", closeMenu: "Close menu", language: "Change language",
+    labels: { navigation: "Main navigation", footer: "Footer navigation", inventory: "Inventory visual example", academyType: "Academy type", disciplines: "Disciplines", nextWeek: "Your next week", academy: "Your academy", weekdays: ["M", "T", "W", "T", "F"], billing: "Billing period", demo: "Demo sections" },
+    hero: ["Your academy,", "all in one place."],
+    eyebrow: "Facial recognition pilot in preparation",
+    intro: "Manage classes and fees. Give every student their own account.", trial: "7 days free", primary: "Try 7 days free", secondary: "See the attendance demo",
     photoAlt: "Two jiu-jitsu practitioners training in gis on the mats", photoCaption: "The class ends.", photoSub: "Their progress continues.",
     disciplines: ["Jiu-jitsu", "Judo", "Muay Thai", "MMA", "Grappling", "Karate", "Taekwondo", "Kickboxing", "Aikido", "Wrestling", "Fitness"],
     productTitle: ["Every class counts.", "So does every student."],
     features: [
-      { title: "Notice when someone stops coming.", text: "Check attendance history and get back in touch before a student drifts away." },
-      { title: "A story behind every belt.", text: "Review classes, consistency and grades. You decide when a student is ready for the next step." },
-      { title: "Know where every fee stands.", text: "See who has paid, when they paid and when they renew. Find outstanding fees without searching through messages." },
+      { title: "Notice when someone stops coming", text: "See when they last attended a class." },
+      { title: "A story behind every belt", text: "See every student’s classes, grades and promotions." },
+      { title: "Keep track of fees", text: "See payments received, outstanding fees and upcoming renewals." },
     ],
     demo: {
       badge: "DEMO", location: "Location", locations: ["Mislata", "Cork"], tabs: ["Overview", "Students", "Classes", "Payments"], greeting: "Your academy at a glance.", date: "Friday, 16 October",
@@ -112,7 +112,7 @@ export const copy = {
   },
   pt: {
     conversion: {
-      noCard: "Sem cartão.", price: `Depois, ${formatMoney(publicSaasOffer.month.base,'pt')} por mês pela primeira academia.`, student: "Sou aluno", demoHint: "Experimenta os separadores e conhece o teu próximo painel.", trialNote: "Experimenta sem cartão. Escolhe um plano apenas se decidires continuar.", availability: "Cobranças automáticas com Square e reconhecimento facial: aguardam ativação.",
+      noCard: "Sem cartão.", price: `Se continuares, ${formatMoney(publicSaasOffer.month.base,'pt')}/mês pela primeira sede.`, student: "Sou aluno", trialNote: "Experimenta sem cartão. Escolhe um plano apenas se decidires continuar.", availability: "Cobranças automáticas com Square e reconhecimento facial: aguardam ativação.",
       faqs: [
         { q: "Preciso de cartão para experimentar?", a: "Não. Cria a tua conta; os 7 dias começam quando crias a tua equipa. Não há cobrança automática no fim. Se quiseres continuar, subscreve no teu painel. Caso contrário, tens 30 dias para descarregar os dados antes da eliminação, com os avisos e as salvaguardas de conservação aplicáveis." },
         { q: "E se os alunos já pagaram noutra plataforma?", a: "Podes importar as fichas por CSV e registar até que dia estão pagas. A nova mensalidade começa depois desse período. Antes, deves parar a renovação na plataforma anterior; o gymindex não a cancela por ti." },
@@ -129,7 +129,7 @@ export const copy = {
       "Perguntas"
     ],
     "signIn": "Iniciar sessão",
-    "preview": "Explorar gymindex",
+    "preview": "Vê a tua academia em ação",
     "menu": "Abrir menu",
     "closeMenu": "Fechar menu",
     "language": "Mudar de idioma",
@@ -138,6 +138,7 @@ export const copy = {
       "footer": "Navegação do rodapé",
       "inventory": "Exemplo visual de inventário",
       "academyType": "Tipo de academia",
+      "disciplines": "Modalidades",
       "nextWeek": "A tua próxima semana",
       "academy": "A tua academia",
       "weekdays": [
@@ -151,14 +152,14 @@ export const copy = {
       "demo": "Secções da demonstração"
     },
     "hero": [
-      "Menos tempo a registar presenças.",
-      "Mais controlo da tua academia."
+      "A tua academia,",
+      "num só lugar."
     ],
-    "eyebrow": "A tua academia, organizada",
-    "intro": "Alunos, aulas, presenças e mensalidades num só lugar.",
+    "eyebrow": "Reconhecimento facial em preparação",
+    "intro": "Gere aulas e mensalidades. Dá a cada aluno a sua própria conta.",
     "trial": "7 dias grátis",
     "primary": "Experimentar 7 dias grátis",
-    "secondary": "Ver a demo",
+    "secondary": "Ver demo de presenças",
     "photoAlt": "Dois praticantes de jiu-jitsu a treinar de quimono no tatami",
     "photoCaption": "A aula termina.",
     "photoSub": "O progresso continua.",
@@ -181,16 +182,16 @@ export const copy = {
     ],
     "features": [
       {
-        "title": "Percebe quem deixou de vir.",
-        "text": "Consulta o histórico de presenças e retoma o contacto antes de perderes um aluno de vista."
+        "title": "Percebe quem deixou de vir",
+        "text": "Vê quando esteve na última aula."
       },
       {
-        "title": "Um cinto com história.",
-        "text": "Revê aulas, assiduidade e graduações. Tu decides quando o aluno está preparado para o próximo passo."
+        "title": "Um cinto com história",
+        "text": "Consulta as aulas, os graus e as promoções de cada aluno."
       },
       {
-        "title": "Mensalidades em dia.",
-        "text": "Vê quem pagou, quando e quando renova. Encontra pagamentos em falta sem procurar em conversas."
+        "title": "Mensalidades em dia",
+        "text": "Vê o que recebeste, os pagamentos em falta e as próximas renovações."
       }
     ],
     "demo": {

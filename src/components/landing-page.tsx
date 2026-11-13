@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, CircleDollarSign, GraduationCap, Play, Shirt, Users } from "lucide-react";
+import { Check, CircleDollarSign, GraduationCap, Play, ScanFace, Shirt, Users } from "lucide-react";
 import { copy, type Locale } from "@/content/public-site";
 import { photoAttendance } from "@/content/photo-attendance";
 import { SiteHeader } from "./site-header";
@@ -20,21 +20,18 @@ export function LandingPage({ locale }: { locale: Locale }) {
     <SiteHeader locale={locale} t={{nav:t.nav,signIn:t.signIn,menu:t.menu,closeMenu:t.closeMenu,language:t.language,navigation:t.labels.navigation,student:t.conversion.student}}/>
     <main id="main" className="landing-main">
       <section className="hero section-width" aria-labelledby="hero-title">
-        <div className="hero-intro">
-          <div className="hero-copy">
-            <div className="headline-wrap">
-              <h1 id="hero-title"><span>{t.hero[0]}</span>{" "}<span className="accent-text">{t.hero[1]}</span></h1>
-            </div>
-            <p className="hero-description">{t.intro}</p>
-            <div className="hero-actions">
-              <Link prefetch={false} className="button button-blue" href={`/${locale}/register`}>{t.primary}</Link>
-              <a href="#asistencia" className="button button-outline"><Play size={15} aria-hidden="true"/>{t.secondary}</a>
-            </div>
-            <p className="hero-price">{t.conversion.noCard} {t.conversion.price}</p>
+        <div className="hero-copy">
+          <p className="hero-eyebrow"><ScanFace size={22} strokeWidth={1.8} aria-hidden="true"/>{t.eyebrow}</p>
+          <div className="headline-wrap">
+            <h1 id="hero-title"><span>{t.hero[0]}</span>{" "}<span className="accent-text">{t.hero[1]}</span></h1>
           </div>
-          <div className="hero-product" id="producto" data-ui="academy-demo"><h2 className="sr-only">{t.preview}</h2><ProductPreview locale={locale}/><p className="hero-demo-hint">{t.conversion.demoHint}</p></div>
+          <p className="hero-description">{t.intro}</p>
+          <div className="hero-actions">
+            <Link prefetch={false} className="button button-blue" href={`/${locale}/register`}>{t.primary}</Link>
+            <a href="#asistencia" className="button button-outline"><Play size={15} aria-hidden="true"/>{t.secondary}</a>
+          </div>
+          <p className="hero-price">{t.conversion.noCard} {t.conversion.price}</p>
         </div>
-        <div className="discipline-strip"><div>{t.disciplines.map((discipline) => <span key={discipline}>{discipline}</span>)}</div></div>
       </section>
 
       <section className="recognition-section" id="asistencia" aria-labelledby="recognition-title">
@@ -44,10 +41,15 @@ export function LandingPage({ locale }: { locale: Locale }) {
             <h2 id="recognition-title">{photo.title}</h2>
             <p>{photo.description}</p>
             <p className="recognition-note">{photo.note}</p>
-            <a className="button button-outline" href={`mailto:soporte@gymindex.app?subject=${encodeURIComponent(photo.title)}`}>{photo.contact}</a>
+            <a className="recognition-contact" href={`mailto:soporte@gymindex.app?subject=${encodeURIComponent(photo.title)}`}>{photo.contact}</a>
           </div>
           <PhotoDemo locale={locale}/>
         </div>
+      </section>
+
+      <section className="product-showcase section-width" id="producto" data-ui="academy-demo" aria-labelledby="showcase-title">
+        <div className="center-heading"><h2 id="showcase-title">{t.preview}</h2></div>
+        <div className="product-showcase-frame"><ProductPreview locale={locale}/></div>
       </section>
 
       <section className="product-section section-width" aria-labelledby="product-title">
@@ -62,6 +64,10 @@ export function LandingPage({ locale }: { locale: Locale }) {
           <div className="feature-explanations">{t.features.map((feature, index) => { const Icon = featureIcons[index]; return <article key={feature.title}><Icon size={23} strokeWidth={1.5} aria-hidden="true"/><div><h3>{feature.title}</h3><p>{feature.text}</p></div></article>; })}</div>
         </div>
       </section>
+
+      <div className="discipline-strip section-width">
+        <ul role="list" aria-label={t.labels.disciplines}>{t.disciplines.map(discipline => <li key={discipline}>{discipline}</li>)}</ul>
+      </div>
 
       <section className="academy-section section-width" id="academias" aria-labelledby="academy-title"><div className="split-heading"><h2 id="academy-title">{t.academy.title[0]}<br/><span>{t.academy.title[1]}</span></h2></div><AcademyTabs locale={locale}/></section>
 

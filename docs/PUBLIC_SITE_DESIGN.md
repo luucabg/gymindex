@@ -1,5 +1,13 @@
 # Dirección de la web pública
 
+## Revisión de portada, 13/11/2026
+
+La cabecera dividida dejaba la primera decisión entre el titular y el panel de Team Atlas. La demostración fotográfica pedía seleccionar su única clase antes de mostrar un resultado. Las capturas de la portada y la demo publicadas a 1440 px sirven de referencia para la comparación.
+
+Dirección de esta revisión. Un titular centrado de hasta 56 px y un icono sin fondo con el estado del reconocimiento abren la portada. En una frase se nombran clases, cuotas y cuentas de alumno. El registro aparece junto a la demo de asistencia. La fotografía ficticia de grupo vuelve en el bloque siguiente. El panel de Team Atlas se muestra después, con espacio para usarlo. La lista de disciplinas queda centrada entre el recorrido de producto y el bloque de academias. Se conservan Manrope, el fondo cálido y los controles de gymindex. El estado del piloto y la etiqueta de simulación siguen visibles.
+
+La consulta autenticada gratuita de 21st.dev devolvió [Product Hero with Demo Panel](https://21st.dev/@felipemenezes098/components/hero-14) y [Scroll Split Product Slider](https://21st.dev/@kedhareswer/components/split-photo-slider). Se inspeccionaron sus vistas. Se toma la jerarquía de acción y prueba del primero y la relación entre texto e imagen del segundo. Se descartan las capas de chat y el desplazamiento dirigido. El [hero de UI Arc](https://uiarc.dev/components/blocks/hero-section/markdown), consultado a través de su catálogo público, aporta la composición centrada. Se prescinde de su fondo animado y sus pasos automáticos. Se usan componentes y fotografía del repositorio.
+
 ## Revisión de entrada y contratación, 08/11/2026
 
 Alcance: portada, navegación pública, calculadora de precios y entrada a registro o portal del alumno. Se conserva la marca, Manrope, azul, fotografía aportada y demostraciones. No cambia planes, contratos, permisos ni activaciones. La autorización del propietario permite implementar y publicar las correcciones verificadas. Las revisiones se ejecutan en el agente principal.

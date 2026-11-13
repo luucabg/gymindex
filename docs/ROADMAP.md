@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 13/11/2026. Portada y asistencia por foto
+
+La portada muestra primero la gestión de clases y cuotas y el acceso personal del alumno. La prueba sin tarjeta y la demostración tienen acciones separadas. La foto de grupo vuelve a la demo y el visitante puede practicar la revisión con datos ficticios. El siguiente hito del piloto conserva los requisitos técnicos y de privacidad descritos en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md).
+
 ## 12/11/2026. Pausas de mensualidades
 
 El propietario y el administrador pueden programar, anular y reanudar una mensualidad manual desde la ficha. El enlace del pagador muestra la pausa y su fecha. Reglas y pruebas en [Cobros V3](BILLING_V3.md). La operación automática con tarjeta depende de la pasarela y requiere verificación propia si se integra en la ficha.
