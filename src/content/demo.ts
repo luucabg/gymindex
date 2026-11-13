@@ -11,10 +11,24 @@ export const demoMembers = [
   { id: "m9", name: "Noah Ryan", initials: "NR", discipline: "BJJ", active: false, location: 1, paid: true, due: 7500, paidOn: "2026-10-02", renewsOn: null, classes: 12, belt: 0 },
 ];
 
-export const demoSessions = [
+export const demoDate = "2026-10-16";
+
+const todaySessions = [
   { id: "c1", name: "BJJ Fundamentals", time: "17:30", end: "18:30", teacher: "Daniel", location: 0, capacity: 24, kind: "bjj" },
   { id: "c2", name: "Judo", time: "18:45", end: "19:45", teacher: "Marta", location: 0, capacity: 20, kind: "judo" },
   { id: "c3", name: "Muay Thai", time: "20:00", end: "21:00", teacher: "Daniel", location: 0, capacity: 16, kind: "grappling" },
   { id: "c4", name: "BJJ Fundamentals", time: "18:00", end: "19:00", teacher: "Sean", location: 1, capacity: 20, kind: "bjj" },
   { id: "c5", name: "Judo", time: "19:15", end: "20:15", teacher: "Aoife", location: 1, capacity: 16, kind: "judo" },
+];
+
+export const demoSessions = [
+  { ...todaySessions[0], id: "c6", date: "2026-10-12" },
+  { ...todaySessions[1], id: "c7", date: "2026-10-14" },
+  { ...todaySessions[3], id: "c8", date: "2026-10-12" },
+  ...todaySessions.map(session => ({ ...session, date: demoDate })),
+];
+
+export const demoStock = [
+  { gis: 8, belts: 12, sale: 7500 },
+  { gis: 5, belts: 7, sale: 6500 },
 ];

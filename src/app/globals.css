@@ -1,6 +1,7 @@
 @import url("../styles/preview.css");
 
 :root {
+  --site-header-height: 83px;
   --paper: #fafaf7;
   --white: #fff;
   --ink: #202a33;
@@ -34,7 +35,7 @@ img { max-width: 100%; }
 .skip-link { position: fixed; top: 12px; left: 12px; z-index: 100; transform: translateY(-150%); background: white; padding: 14px 20px; border: 1px solid var(--blue); border-radius: 8px; }
 .skip-link:focus-visible { transform: none; }
 .site-header { position: sticky; top: 0; z-index: 40; background: #fafaf7f7; border-bottom: 1px solid var(--line); }
-.header-inner { width: min(1240px, calc(100% - 96px)); height: 82px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.header-inner { width: min(1240px, calc(100% - 96px)); height: calc(var(--site-header-height) - 1px); margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 25px; font-weight: 750; letter-spacing: -.04em; }
 .brand svg { width: 29px; height: 29px; color: var(--blue); }
 .brand-period { color: var(--blue); }
@@ -239,9 +240,9 @@ summary::-webkit-details-marker { display: none; }
   .faq-section { gap: 55px; }
 }
 @media (max-width: 800px) {
+  :root { --site-header-height: 71px; }
   html { scroll-padding-top: 90px; }
   .section-width, .header-inner { width: calc(100% - 40px); }
-  .header-inner { height: 70px; }
   .brand { font-size: 23px; }
   .brand svg { width: 25px; height: 25px; }
   .header-actions { gap: 14px; }

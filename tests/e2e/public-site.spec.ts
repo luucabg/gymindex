@@ -58,14 +58,21 @@ test("Public preview, calculator, simulated attendance and language work", async
   await expect(hero.locator(".hero-eyebrow")).toHaveText("Demo de reconocimiento facial");
   await expect(hero).not.toContainText("Team Atlas");
   await expect(hero.getByRole("list")).toHaveCount(0);
+  const firstScreen = await hero.evaluate(section => ({
+    bottom: section.getBoundingClientRect().bottom,
+    viewport: visualViewport?.height ?? innerHeight,
+    staging: document.body.matches("[data-payment-staging]"),
+  }));
+  if (!firstScreen.staging) expect(Math.abs(firstScreen.bottom - firstScreen.viewport)).toBeLessThanOrEqual(2);
   await hero.getByRole("link", { name: "Ver demo de asistencia" }).click();
   await expect(page).toHaveURL(/#asistencia$/);
   await expect(page.locator("#recognition-title")).toBeInViewport();
+  await expect(page.locator(".photo-demo")).toHaveAttribute("data-stage", "review");
   const product = page.locator("#producto");
   const disciplines = page.getByRole("list", { name: "Disciplinas", exact: true });
   await expect(disciplines.getByRole("listitem")).toHaveCount(11);
   expect(await disciplines.evaluate(list => {
-    const elements = [document.querySelector("#asistencia")!, document.querySelector("#producto")!, list, document.querySelector("#academias")!];
+    const elements = [document.querySelector(".hero")!, list, document.querySelector("#asistencia")!, document.querySelector("#producto")!];
     return elements.slice(1).every((element, index) => Boolean(elements[index].compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING));
   })).toBe(true);
   expect(await disciplines.evaluate(list => {
@@ -88,6 +95,12 @@ test("Public preview, calculator, simulated attendance and language work", async
   await product.getByRole("button", { name: /BJJ Fundamentals/ }).click();
   await expect(product.getByRole("tabpanel")).toBeFocused();
   await product.getByRole("button", { name: "Marcar presente: Emma Walsh" }).click();
+  await expect(product.getByText("1 / 3 presentes")).toBeVisible();
+  await product.getByRole("button", { name: "Guardar asistencia" }).click();
+  await expect(product.getByRole("status")).toContainText("Lista guardada en la demo");
+  await product.getByRole("tab", { name: "Resumen", exact: true }).click();
+  await expect(product.locator(".preview-metrics div").filter({ hasText: "Asistencias hoy" })).toContainText("1");
+  await product.getByRole("button", { name: "Pasar lista", exact: true }).click();
   await expect(product.getByText("1 / 3 presentes")).toBeVisible();
   await product.getByRole("button", { name: "Marcar ausente: Emma Walsh" }).click();
   await expect(product.getByText("0 / 3 presentes")).toBeVisible();
@@ -159,7 +172,21 @@ test('preview follows current modules, student details, weekly schedule and inde
  await product.getByRole('tab',{name:'Clases y asistencias',exact:true}).click();
  await product.getByRole('button',{name:'Horario semanal',exact:true}).click();
  await expect(product.getByRole('heading',{name:'Horario semanal',exact:true})).toBeVisible();
- await expect(product.getByText('Viernes',{exact:true})).toHaveCount(3);
+ await expect(product.getByText('viernes',{exact:true})).toHaveCount(3);
+ await expect(product.getByText('lunes',{exact:true})).toBeVisible();
+ await product.getByRole('tab',{name:'Fotos de clase',exact:true}).click();
+ await product.getByRole('button',{name:/Foto recibida/}).click();
+ await expect(product.getByRole('img',{name:'Foto ficticia de una clase de BJJ'})).toBeVisible();
+ await product.getByRole('tab',{name:'Material y ventas',exact:true}).click();
+ await expect(product.getByRole('heading',{name:'Disponible ahora'})).toBeVisible();
+ await product.getByRole('tab',{name:'Informes',exact:true}).click();
+ await expect(product.getByText('Cuotas netas',{exact:true})).toBeVisible();
+ await product.getByRole('tab',{name:'Configuración',exact:true}).click();
+ await product.getByText('Deportes',{exact:true}).click();
+ await expect(product.getByText('BJJ, Judo, Muay Thai',{exact:true})).toBeVisible();
+ await product.getByRole('tab',{name:'Portal del alumno',exact:true}).click();
+ await product.getByText('Mis asistencias',{exact:true}).click();
+ await expect(product.getByText('Presente',{exact:true}).first()).toBeVisible();
  await product.getByRole('tab',{name:'Sedes y personal',exact:true}).click();
  await product.getByRole('button',{name:/Atlas Cork/}).click();
  await expect(product.getByRole('combobox',{name:'Sede',exact:true})).toHaveValue('1');
@@ -216,9 +243,11 @@ test("Headline has no pause control and pricing calculates annual savings for al
   await expect(price.locator(".price-amount .sr-only")).toContainText("310");
 });
 
-test("Photo demo uses only fictional data, lets the teacher correct and never uploads", async ({ page }) => {
+test("Photo demo animates the capture, lets the teacher correct and never uploads", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/es");
   const demo = page.locator(".photo-demo");
+  const photo = demo.getByRole("img", { name: "Foto ficticia de un grupo de jiu-jitsu en el tatami" });
   const requests: string[] = [];
   page.on("request", request => { if (request.method() !== "GET" || new URL(request.url()).pathname.startsWith("/api/")) requests.push(request.url()); });
   await expect(demo.getByText("Demostración simulada", { exact: true })).toBeVisible();
@@ -226,7 +255,9 @@ test("Photo demo uses only fictional data, lets the teacher correct and never up
   const start = demo.getByRole("button", { name: "Probar con esta foto" });
   await expect(demo.getByRole("combobox")).toHaveCount(0);
   await start.click();
-  const photo = demo.getByRole("img", { name: "Foto ficticia de un grupo de jiu-jitsu en el tatami" });
+  await expect(demo.locator(".capture-phone svg")).toBeVisible();
+  await expect(demo.getByRole("button", { name: "Tomando la foto…" })).toHaveAttribute("aria-disabled", "true");
+  await expect(demo.locator(".capture-scan")).toBeVisible();
   await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1672);
   await expect(demo.locator(".demo-face")).toHaveCount(3);
   await expect(demo).toHaveAttribute("data-stage", "review");
@@ -250,6 +281,7 @@ test("Photo demo uses only fictional data, lets the teacher correct and never up
   await expect(start).toBeFocused();
   await expect(demo.locator(".demo-face")).toHaveCount(0);
   await start.click();
+  await expect(demo.getByRole("combobox")).toHaveCount(4);
   for (const choice of await demo.getByRole("combobox").all()) {
     if (await choice.locator('option[value="ignore"]').count()) await choice.selectOption("ignore");
   }
@@ -257,6 +289,14 @@ test("Photo demo uses only fictional data, lets the teacher correct and never up
   await expect(demo.getByText("Ninguna presencia registrada.")).toBeVisible();
   await expect(demo.getByRole("listitem")).toHaveCount(0);
   expect(requests).toEqual([]);
+
+  await page.route("**/images/class-team.webp", route => route.abort());
+  await page.reload();
+  await start.click();
+  await expect(demo.getByRole("alert")).toContainText("No se ha cargado la foto");
+  await page.unroute("**/images/class-team.webp");
+  await start.click();
+  await expect(demo).toHaveAttribute("data-stage", "review");
 });
 
 test("Reduced motion opens photo results without a flash or moving phone", async ({ page }) => {
@@ -266,5 +306,6 @@ test("Reduced motion opens photo results without a flash or moving phone", async
   await demo.getByRole("button", { name: "Probar con esta foto" }).press("Enter");
   await expect(demo).toHaveAttribute("data-stage", "review");
   await expect(demo.locator(".capture-phone, .capture-flash, .capture-scan")).toHaveCount(0);
+  await expect(demo.locator(".demo-face")).toHaveCount(3);
   await expect(demo.getByRole("combobox")).toHaveCount(4);
 });

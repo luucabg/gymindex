@@ -38,4 +38,4 @@ Las seis capturas del propietario son referencias visuales. No se reutilizan sus
 - El 16 de octubre de 2026 el propietario confirma que es una imagen generada con personas ficticias. Puede conservarse como activo sintético en el repositorio privado autorizado.
 - Archivo servido: `public/images/class-team.webp`, 120360 bytes. Conversión a WebP, calidad 88, sin recorte ni modificación de las personas.
 - Uso vigente desde el 13/11/2026. La demo sirve la foto WebP como activo estático, con carga diferida y dimensiones explícitas.
-- La lista y las tres caras marcadas se definen en el código de la demo. Las coincidencias y las correcciones se simulan en el navegador con nombres inventados. La demo funciona sin cámara, proveedor biométrico ni datos de pago.
+- La lista y las tres caras marcadas se definen en el código de la demo. Las coincidencias y las correcciones se simulan en el navegador con nombres inventados. Se reutiliza la silueta vectorial del móvil y las manos para la secuencia de captura. La demo funciona sin cámara, proveedor biométrico ni datos de pago.

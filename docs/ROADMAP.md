@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 13/11/2026. Demostración ampliada
+
+La portada abre con una pantalla completa seguida de las disciplinas. La demo fotográfica recupera la toma animada y el panel público muestra los recorridos de una academia y del portal del alumno. El siguiente hito del piloto sigue descrito en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md).
+
 ## 13/11/2026. Portada y asistencia por foto
 
 La portada muestra primero la gestión de clases y cuotas y el acceso personal del alumno. La prueba sin tarjeta y la demostración tienen acciones separadas. La foto de grupo vuelve a la demo y el visitante puede practicar la revisión con datos ficticios. El siguiente hito del piloto conserva los requisitos técnicos y de privacidad descritos en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md).

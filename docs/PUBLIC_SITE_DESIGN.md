@@ -1,5 +1,11 @@
 # Dirección de la web pública
 
+## Primera pantalla y recorridos de ejemplo, 13/11/2026
+
+El titular y las dos acciones conservan la composición centrada. La cabecera y el inicio ocupan la primera pantalla y el enlace inferior lleva a las disciplinas. La demostración fotográfica recupera el móvil con las manos de la versión anterior. El obturador y la aparición sucesiva de tres marcos muestran la toma y la búsqueda, con una duración total de 1,8 segundos. Con movimiento reducido se abre la revisión directamente.
+
+La vista de Team Atlas se amplió a partir del menú compartido con la aplicación y de las capturas de «Hoy» y de la lista guardadas en `.local/asistencia-v2`. Los ejemplos muestran acciones habituales con datos ficticios, una pantalla cada vez. Se conserva la dirección de composición consultada en 21st.dev y UI Arc para la revisión anterior.
+
 ## Revisión de portada, 13/11/2026
 
 La cabecera dividida dejaba la primera decisión entre el titular y el panel de Team Atlas. La demostración fotográfica pedía seleccionar su única clase antes de mostrar un resultado. Las capturas de la portada y la demo publicadas a 1440 px sirven de referencia para la comparación.

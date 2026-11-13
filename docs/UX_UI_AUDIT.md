@@ -1,5 +1,13 @@
 # Auditoría UX/UI de gymindex
 
+## 13/11/2026. Primera pantalla completa y demostraciones
+
+Impeccable, Unslop y la revisión de movimiento se aplicaron sobre las capturas de Playwright CLI. La cuadrícula del panel dejaba etiquetas demasiado juntas a 320 px. Se ajustaron la cuadrícula y los nombres breves, y se comprobó que cada pestaña deja el panel y el resto de la página en su sitio. La etiqueta de simulación queda visible sobre la animación.
+
+Se inspeccionaron portada, disciplinas, resumen, inventario, portal del alumno y los tres estados de la demo fotográfica. La medición a 320, 390, 768 y 1440 px, en ES, EN y PT, comprobó que el inicio termina al pie de la primera pantalla, la fila de disciplinas empieza a continuación y la prueba sigue visible. Se observó la primera cara marcada antes que las demás. Capturas y registros en `.local/landing-20261113`.
+
+La suite pública pasó 56 recorridos. Los 15 casos relacionados se repitieron tras añadir la espera de la imagen. Incluyen recuperación de una descarga fallida, movimiento reducido, guardado de una lista ficticia y navegación del panel en Chrome y WebKit. La emulación móvil no sustituye una prueba en dispositivo físico.
+
 ## 13/11/2026. Primera pantalla y asistencia por foto
 
 Antes de editar, Playwright CLI capturó la portada publicada y el bloque que exigía elegir su única clase. La revisión con Impeccable y Unslop quitó ese paso, mantuvo a la vista la etiqueta de simulación y desplazó el panel de Team Atlas. Al revisar la primera composición se redujo el titular, se quitó el fondo del icono y se equilibraron las filas de disciplinas en móvil. Se inspeccionaron la portada, la foto, la revisión, Team Atlas y las disciplinas a 1440 y 390 px, además de la portada a 320 px en portugués. Capturas en `.local/landing-20261113`.

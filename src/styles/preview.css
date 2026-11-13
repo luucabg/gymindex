@@ -235,3 +235,47 @@
 
 .preview-tab-short{display:none}@media(max-width:540px){.preview-tabs{overflow:visible;gap:2px}.preview-nav-item{flex:1;min-width:0}.preview-tab-full{display:none}.preview-tab-short{display:inline}.preview-tabs button,.compact .preview-tabs button{min-height:56px;font-size:11px;padding:4px 1px;gap:5px}}
 .preview-attendance-row{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #edf0f4;font-size:12px}.preview-attendance-row>span:nth-child(2){flex:1}.preview-attendance-row small{display:block;color:#596574;margin-top:5px}.preview-attendance-row button{flex-shrink:0;max-width:105px;min-height:44px;padding:6px 8px;border:1px solid #d9dfe7;border-radius:6px;background:white;color:#2946cf;font-size:11px}.preview-attendance-row button[aria-pressed=true]{background:#edf1fc}
+
+.product-preview { height: 610px; }
+.product-preview .preview-body { grid-template-rows: minmax(0, 1fr); }
+.product-preview .preview-sidebar { min-height: 0; overflow: auto; gap: 12px; }
+.product-preview .preview-tabs { gap: 2px; }
+.product-preview .preview-nav-group { padding-block: 8px 4px; }
+.product-preview .preview-tabs button { min-height: 32px; }
+.product-preview .preview-tabs button[aria-selected="true"] { background: #e9effd; color: var(--blue); font-weight: 700; }
+.product-preview .location-select select { min-height: 44px; }
+.product-preview .preview-main { background: #fafbf9; }
+.preview-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.preview-quick .button { min-height: 44px; padding-inline: 12px; gap: 6px; }
+.preview-actions-bottom { margin-top: 16px; }
+.preview-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: 8px; margin: 0; }
+.preview-metrics div { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid #e0e5e9; border-radius: 7px; background: white; }
+.preview-metrics dt { font-size: 12px; color: #526174; }
+.preview-metrics dd { margin: auto 0 0; font-size: 20px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.product-preview .session-row > .status-label { margin-inline-start: auto; }
+.preview-photo { width: min(100%, 360px); overflow: hidden; border-radius: 8px; }
+.preview-photo img { display: block; width: 100%; height: auto; }
+.preview-note { padding: 14px; border: 1px solid #e0e5e9; border-radius: 7px; background: white; font-size: 13px; color: #526174; }
+.preview-records { list-style: none; margin: 5px 0 0; padding: 0; }
+.preview-records li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-block: 12px; border-bottom: 1px solid #e0e5e9; font-size: 13px; }
+.preview-records small { display: block; margin-top: 4px; color: #526174; }
+.preview-settings details { border-bottom: 1px solid #e0e5e9; }
+.preview-settings summary { padding-block: 12px; font-size: 13px; font-weight: 650; cursor: pointer; }
+.preview-settings details > p { margin: 0 0 12px; color: #526174; font-size: 13px; }
+@media (max-width: 620px) {
+  .product-preview { height: 700px; }
+  .product-preview .preview-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .product-preview .preview-sidebar { border-right: 0; border-bottom: 1px solid #e9edf1; padding: 10px 7px 7px; gap: 8px; }
+  .product-preview .preview-team-name, .product-preview .preview-nav-group, .product-preview .preview-tab-full { display: none; }
+  .product-preview .preview-tab-short { display: inline; }
+  .product-preview .preview-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .product-preview .preview-tabs button { justify-content: center; flex-direction: column; gap: 3px; padding: 4px 0; min-height: 46px; font-size: 11px; }
+  .product-preview .preview-tabs button:focus-visible { outline-offset: -2px; }
+  .product-preview .location-select select, .product-preview .demo-search input { font-size: 16px; }
+  .product-preview .preview-main { padding: 15px 12px; }
+  .preview-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-preview .session-row { gap: 8px; }
+}
+@media (max-width: 375px) {
+  .product-preview .preview-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+}

@@ -1,5 +1,9 @@
 # Estado vigente de gymindex
 
+## 13/11/2026. Primera pantalla completa y vista de academia
+
+La cabecera y el inicio ocupan la primera pantalla. Las disciplinas aparecen justo después. La demo de asistencia se inicia desde la portada o desde la foto y muestra la toma, la aparición de los marcos y la revisión. El panel público reúne los apartados de gestión y una muestra del portal del alumno, con registros de ejemplo en memoria. [Dirección de diseño](PUBLIC_SITE_DESIGN.md) y [pruebas de interfaz](UX_UI_AUDIT.md).
+
 ## 13/11/2026. Portada y demostración de asistencia
 
 Portada centrada con titular reducido e icono sin fondo que identifica la demo de reconocimiento. La prueba sin tarjeta y el precio de la primera sede se ven antes de la demo de asistencia. La demo recupera la foto de grupo ficticia y abre la revisión con un clic. El panel de Team Atlas y la lista centrada de disciplinas aparecen más abajo. Los precios describen las funciones disponibles y la demostración funciona en memoria. El piloto conserva sus requisitos de habilitación. Sin migración, nuevas dependencias ni cambios de precios. [Diseño](PUBLIC_SITE_DESIGN.md) y [pruebas de interfaz](UX_UI_AUDIT.md).
