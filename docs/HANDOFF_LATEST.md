@@ -1,5 +1,9 @@
 # Entrega y reanudación
 
+## 14/11/2026. Portada, asistencia por foto y contacto
+
+La portada publicada desde `0da16f4` muestra once disciplinas seleccionables al pie. La ilustración se puede pausar. La demo pública muestra el obturador, el barrido y tres caras ficticias para revisar. La consulta de disponibilidad abre la dirección de soporte y permite copiarla o redactar en Gmail. No requiere migración. [Publicación y pruebas](RELEASE_READINESS.md).
+
 ## 13/11/2026. Primera pantalla completa y panel de ejemplo
 
 La portada publicada desde `72f8cf2` ocupa la primera pantalla y muestra las disciplinas a continuación. Los botones de la demo arrancan una secuencia de 1,8 segundos con foto y marcos ficticios. Team Atlas muestra las secciones de gestión y el portal del alumno. El estado del ejemplo vive en el navegador. [Publicación y evidencia](RELEASE_READINESS.md).

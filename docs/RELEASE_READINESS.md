@@ -1,5 +1,11 @@
 # Preparación del piloto de gymindex
 
+## 14/11/2026. Portada, asistencia por foto y contacto
+
+Producción sirve `0da16f46f6812a875904403e4b7413eb897eca89` en `dpl_FJoBoteiGvBTMrYCqMYfGs447DCH`. Se verificaron el alias gymindex.app, la puerta de Vercel y la [CI del mismo commit](https://github.com/luucabg/gymindex/actions/runs/43558730153). Pasaron 147 pruebas unitarias, 138 de base de datos, tipos, lint y compilación.
+
+Pasaron 62 recorridos públicos sobre la compilación local y 15 sobre gymindex.app en Chrome de escritorio, Chrome con emulación de iPhone y WebKit. Se comprobaron las once ilustraciones, los tres idiomas, el orden de aparición de los marcos, el correo de contacto y la alternativa al portapapeles. Las capturas publicadas están en `.local/landing-20261114/published`. Gmail abrió la pantalla de acceso con el destinatario y el asunto conservados. Queda fuera de esta entrega el envío de un mensaje, la prueba en dispositivo físico y la validación del piloto biométrico. La demo es simulada.
+
 ## 13/11/2026. Primera pantalla completa y demostraciones
 
 Producción sirve `72f8cf2278584d34efa8cdba91245d545e0946e5` en `dpl_8PG8wifR8DqpSCtsmBg3uDRYbpf8`. El alias y la puerta de Vercel se comprobaron junto a la [CI del mismo commit](https://github.com/luucabg/gymindex/actions/runs/43348073603). La entrega no requirió migraciones.
