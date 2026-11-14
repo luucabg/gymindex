@@ -162,16 +162,16 @@ for (const { locale, button, title, close } of videoCopy) {
     await expect(page).toHaveURL(new RegExp(`/${locale}$`));
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole("button", { name: close })).toBeFocused();
-    await expect(player).toHaveAttribute("src", `/media/gymindex-intro-v1-${locale}.mp4`);
-    await expect(player).toHaveAttribute("poster", `/media/gymindex-intro-v1-${locale}.webp`);
+    await expect(player).toHaveAttribute("src", `/media/gymindex-intro-v2-${locale}.mp4`);
+    await expect(player).toHaveAttribute("poster", `/media/gymindex-intro-v2-${locale}.webp`);
     await expect(player.locator("track")).toHaveAttribute("srclang", locale);
     await expect(player).toHaveJSProperty("paused", true);
-    const file = await page.request.get(`/media/gymindex-intro-v1-${locale}.mp4`, { headers: { Range: "bytes=0-255" } });
+    const file = await page.request.get(`/media/gymindex-intro-v2-${locale}.mp4`, { headers: { Range: "bytes=0-255" } });
     expect(file.status()).toBe(206);
     expect(file.headers()["content-type"]).toContain("video/mp4");
     expect(file.headers()["cache-control"]).toContain("immutable");
     expect((await file.body()).subarray(4, 8).toString("ascii")).toBe("ftyp");
-    const captions = await page.request.get(`/media/gymindex-intro-v1-${locale}.vtt`);
+    const captions = await page.request.get(`/media/gymindex-intro-v2-${locale}.vtt`);
     expect(captions.ok()).toBe(true);
     expect(await captions.text()).toMatch(/^WEBVTT/);
     // This Chrome channel decodes H.264. Windows WebKit supplies a mock player.
@@ -197,7 +197,7 @@ test("Introduction video can be retried or bypassed after a playback error", asy
   const { button, title, error, retry } = videoCopy[0];
   let attempts = 0;
   if (browserName === "chromium") {
-    await page.route("**/media/gymindex-intro-v1-es.mp4", route => {
+    await page.route("**/media/gymindex-intro-v2-es.mp4", route => {
       attempts++;
       return attempts === 1 ? route.abort() : route.continue();
     });

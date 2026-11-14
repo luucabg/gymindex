@@ -46,7 +46,7 @@ export function IntroVideo({ locale, onInteractive }: {
   const reduce = usePrefersReducedMotion();
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
-  const media = `/media/gymindex-intro-v1-${locale}`;
+  const media = `/media/gymindex-intro-v2-${locale}`;
 
   function loadVideo() {
     const video = player.current;
