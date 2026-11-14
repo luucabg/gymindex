@@ -3,6 +3,7 @@
 import { Play, X } from "lucide-react";
 import { useId, useRef, useState, type MouseEvent } from "react";
 import { copy, type Locale } from "@/content/public-site";
+import { introMediaBase } from "@/content/intro-media";
 import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
 
 const intro = {
@@ -46,7 +47,7 @@ export function IntroVideo({ locale, onInteractive }: {
   const reduce = usePrefersReducedMotion();
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
-  const media = `/media/gymindex-intro-v2-${locale}`;
+  const media = introMediaBase + locale;
 
   function loadVideo() {
     const video = player.current;
@@ -84,7 +85,7 @@ export function IntroVideo({ locale, onInteractive }: {
           <button className="intro-video-close" type="button" aria-label={t.close} onClick={() => dialog.current?.close()}><X size={22} aria-hidden="true"/></button>
         </div>
         <div className="intro-video-media">
-          <video ref={player} controls playsInline preload="none" poster={open ? media + ".webp" : undefined}
+          <video ref={player} controls playsInline preload="none" crossOrigin="anonymous" poster={open ? media + ".webp" : undefined}
             aria-label={t.title} aria-describedby={id + "-description"} onError={() => { if (dialog.current?.open) setFailed(true); }}>
             {open && <track kind="captions" src={media + ".vtt"} srcLang={locale} label={t.captions}/>}
           </video>

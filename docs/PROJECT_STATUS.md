@@ -1,5 +1,9 @@
 # Estado vigente de gymindex
 
+## 14/11/2026. Alojamiento de la introducción y segunda tanda de anuncios
+
+Los tres vídeos de portada, sus pósteres y los subtítulos se sirven desde Cloudflare mediante peticiones directas tras abrir el reproductor. El código de la web usa este alojamiento y los archivos salen de la carpeta pública de Next.js. El estado de cada entorno consta en [RELEASE_READINESS](RELEASE_READINESS.md). En el Escritorio, `Gymindex - Anuncios Meta - Campana 02` contiene cinco piezas nuevas en español, inglés y portugués, con enlaces a los registros de cada idioma.
+
 ## 14/11/2026. Vídeo de introducción y anuncios
 
 «Ver demo de asistencia» abre una introducción de 17,5 segundos en el idioma de la portada. Muestra la aplicación con una academia ficticia y distingue la simulación de asistencia por foto. Desde el diálogo se puede abrir la demo interactiva. El vídeo se solicita al abrirlo. [Diseño](PUBLIC_SITE_DESIGN.md), [pruebas de interfaz](UX_UI_AUDIT.md) y [estado publicado](RELEASE_READINESS.md).

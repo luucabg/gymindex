@@ -4,7 +4,9 @@
 
 El botón «Ver demo de asistencia» abre un diálogo en la portada. La acción secundaria abre la demo interactiva y la principal lleva a la prueba gratuita. El vídeo usa capturas de gymindex con datos ficticios, planos de entrenamiento de Pexels y música y efectos de Mixkit. Los rótulos se leen con el sonido apagado. La secuencia de asistencia por foto mantiene visible el aviso de simulación. [Licencia de Pexels](https://www.pexels.com/license/) y [licencias de Mixkit](https://mixkit.co/license/).
 
-Se reutilizaron los botones y estilos de la portada y se eligieron un diálogo y un reproductor nativos. Los archivos de vídeo, póster y subtítulos se sirven desde el propio dominio con rutas versionadas. El vídeo de la web es 720p y pesa alrededor de 1,45 MB por idioma. La copia de entrega conserva 1080p.
+Se reutilizaron los botones y estilos de la portada y se eligieron un diálogo y un reproductor nativos. El navegador solicita el vídeo, el póster y los subtítulos a Cloudflare al abrir el diálogo. Las rutas versionadas permiten conservar la caché durante un año. El vídeo de la web es de 720p y pesa entre 1,41 y 1,45 MB por idioma. La copia de entrega conserva 1080p.
+
+La segunda tanda de anuncios verticales presenta el horario, las cuotas, la asistencia y la cuenta del alumno en cada pieza. Las cinco aperturas parten de tareas distintas. Las pantallas se grabaron con una academia ficticia, y la secuencia fotográfica lleva su propio aviso de simulación.
 
 ## Ilustración de disciplinas y asistencia por foto, 14/11/2026
 

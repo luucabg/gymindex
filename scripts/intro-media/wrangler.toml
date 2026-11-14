@@ -1,0 +1,12 @@
+name = "gymindex-media"
+main = "./worker.mjs"
+compatibility_date = "2026-11-14"
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "../../intro-media"
+binding = "ASSETS"
+run_worker_first = ["/gymindex-intro-*.mp4"]
+html_handling = "none"
+not_found_handling = "none"

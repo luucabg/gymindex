@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 14/11/2026. Alojamiento de los vídeos y segunda tanda de anuncios
+
+Entrega del vídeo de portada desde Cloudflare y de cinco anuncios que presentan la academia completa. La validación pendiente del reproductor en un iPhone físico se registra en [RELEASE_READINESS](RELEASE_READINESS.md). El piloto continúa según [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md).
+
 ## 14/11/2026. Introducción en vídeo
 
 La portada ofrece un vídeo en español, inglés y portugués junto con la demostración interactiva. Cinco anuncios verticales muestran el horario, la lista de clase, el registro de pagos recibidos, los ascensos y el portal del alumno. Los anuncios se entregan aparte para su uso en Meta. El siguiente hito del piloto se recoge en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md).

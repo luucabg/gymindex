@@ -11,8 +11,6 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{source:"/images/tatami-progress-:width(480|960)-v1.webp",headers:[
       {key:"Cache-Control",value:"public, max-age=31536000, immutable"},
-    ]},{source:"/media/gymindex-intro-v:version([0-9]+)-:locale(es|en|pt).:format(mp4|vtt|webp)",headers:[
-      {key:"Cache-Control",value:"public, max-age=31536000, immutable"},
     ]},{source:"/:path*",headers:[
       {key:"X-Content-Type-Options",value:"nosniff"},
       {key:"X-Frame-Options",value:"DENY"},

@@ -1,8 +1,16 @@
 # Entrega y reanudación
 
+## 14/11/2026. Alojamiento externo de los vídeos de portada
+
+La web apunta a `gymindex-media.gymindex-app.workers.dev`. Se usa el Worker `gymindex-media` con los archivos versionados de `intro-media`. Si cambian los bytes de un vídeo, póster o subtítulo, sube una versión nueva, conserva la anterior mientras esté en uso y verifica el alojamiento antes de cambiar `src/content/intro-media.ts`. La primera edición se conserva en `intro-media/archive`.
+
+Desde la raíz, publica el Worker con `npx.cmd --yes wrangler@4.162.0 deploy --config scripts/intro-media/wrangler.toml` tras comprobar que la cuenta seleccionada es la de Gymindex. Ejecuta `node scripts/intro-media/verify.mjs https://gymindex-media.gymindex-app.workers.dev`. El script verifica los contenidos, encabezados y rangos. La demo interactiva sigue disponible desde el reproductor si falla el vídeo. [Estado publicado](RELEASE_READINESS.md).
+
+La segunda tanda de anuncios se entrega en el Escritorio, carpeta `Gymindex - Anuncios Meta - Campana 02`. Las fuentes de edición y mediciones se conservan en `.local/gymindex-meta-20261114`.
+
 ## 14/11/2026. Introducción y anuncios
 
-Producción sirve `94ff6ef`. «Ver demo de asistencia» abre un vídeo de 17,5 segundos con subtítulos en español, inglés o portugués y acceso a la demostración interactiva. Los tres vídeos web se cargan bajo demanda desde `public/media/gymindex-intro-v2-*`. Para cambiar el montaje o los subtítulos, incrementar la versión de la ruta por la caché de los archivos.
+La primera publicación del reproductor fue `94ff6ef`. «Ver demo de asistencia» abre un vídeo de 17,5 segundos con subtítulos en español, inglés o portugués y acceso a la demostración interactiva.
 
 Los cinco anuncios y las tres introducciones en 1080p se entregaron en el Escritorio, en `Gymindex - Videos Meta y Web`. Los anuncios se grabaron en una academia ficticia. Los planos de entrenamiento y el audio se documentan en el archivo de licencias de la entrega. Fuentes de montaje, medidas y capturas en `.local/gymindex-films-20261114`. [Verificación de la aplicación](RELEASE_READINESS.md).
 

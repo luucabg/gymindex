@@ -1,5 +1,9 @@
 # Auditoría UX/UI de gymindex
 
+## 14/11/2026. Reproductor con alojamiento externo
+
+Playwright comprobó la reproducción y los subtítulos en Chrome, el diálogo en WebKit de Windows, la recuperación tras un fallo de red y el acceso a la demostración interactiva. En cuatro capturas de Chrome, a 1440, 390 y 320 px y en paisaje a 667 × 375 px, los controles y acciones caben en la pantalla. Se comprobó que las peticiones de vídeo, imagen y subtítulos salen al abrir el diálogo y se dirigen a Cloudflare. Capturas en `.local/gymindex-intro-cdn`. Pendiente comprobar el reproductor en un iPhone físico.
+
 ## 14/11/2026. Reproductor en la portada
 
 Antes, «Ver demo de asistencia» bajaba a la simulación. Ahora abre un diálogo con el vídeo del idioma seleccionado. La revisión con Impeccable y Unslop comprobó los botones táctiles, el encuadre del diálogo y la opción de continuar a la demo interactiva. Playwright CLI reprodujo y adelantó el vídeo a 1440, 390 y 320 px y en paisaje a 667 × 375 px. Las cuatro capturas muestran los controles dentro de la pantalla. Abrir y cerrar restaura el foco.

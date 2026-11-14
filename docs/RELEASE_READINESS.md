@@ -1,8 +1,14 @@
 # Preparación del piloto de gymindex
 
+## 14/11/2026. Introducción alojada en Cloudflare
+
+El Worker `gymindex-media` sirve los tres MP4, tres subtítulos y tres pósteres. La versión `c3eb4a48-9c7c-403b-aea0-4c088a514055` se verificó por igualdad de bytes, tipos de archivo, CORS, caché y doce peticiones parciales, incluidas las de dos bytes. Los archivos se sirvieron por HTTPS desde Cloudflare.
+
+La aplicación local pasó los 74 recorridos públicos con el alojamiento externo. Playwright CLI reprodujo y adelantó el vídeo en cuatro tamaños. La captura de red confirma que las peticiones de los archivos empiezan al abrir el diálogo. Queda pendiente comprobarlo en un iPhone físico.
+
 ## 14/11/2026. Introducción en vídeo de la portada
 
-Producción sirve `94ff6ef629fe834ed7392f31e1cac4cbac443c7a` en `dpl_F9vNPkjMrCRejtcAoygrLJvwabBG`. Se comprobaron el alias, la puerta de Vercel y la [CI del mismo commit](https://github.com/luucabg/gymindex/actions/runs/43566530344). Pasaron 147 pruebas unitarias, 138 de base de datos, tipos, lint y compilación. Esta entrega no requiere migraciones.
+La primera publicación del reproductor fue `94ff6ef629fe834ed7392f31e1cac4cbac443c7a` en `dpl_F9vNPkjMrCRejtcAoygrLJvwabBG`. Se comprobaron el alias, la puerta de Vercel y la [CI del mismo commit](https://github.com/luucabg/gymindex/actions/runs/43566530344). Pasaron 147 pruebas unitarias, 138 de base de datos, tipos, lint y compilación. Esta entrega no requiere migraciones.
 
 Pasaron 74 recorridos públicos en la compilación local y 15 sobre gymindex.app. Se reprodujeron y adelantaron los vídeos en Chrome con vista de escritorio, móvil y paisaje. En WebKit de Windows se verificaron el diálogo, el foco y el aviso de error simulado. Queda pendiente la reproducción en un iPhone físico.
 
