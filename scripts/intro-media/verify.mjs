@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const server = new URL(process.argv[2] ?? 'http://127.0.0.1:8789');
@@ -8,16 +8,20 @@ const get = (path, options) => fetch(new URL(path, server), {
   ...options, redirect: 'error', signal: AbortSignal.timeout(15000),
 });
 
+async function verifyAsset(path, type) {
+  const response = await get('/' + path, { headers: { Origin: 'https://gymindex.app' } });
+  assert.equal(response.status, 200, path);
+  assert.equal(response.headers.get('content-type')?.split(';')[0], type, path);
+  assert.equal(response.headers.get('access-control-allow-origin'), '*', path);
+  assert.match(response.headers.get('cache-control') ?? '', /max-age=31536000, immutable/, path);
+  assert.equal(response.headers.has('x-vercel-id'), false, path);
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()), readFileSync(resolve(directory, path)), path);
+}
+
 for (const locale of ['es', 'en', 'pt']) {
   const name = 'gymindex-intro-v2-' + locale;
   for (const [ext, type] of Object.entries({ mp4: 'video/mp4', vtt: 'text/vtt', webp: 'image/webp' })) {
-    const response = await get(`/${name}.${ext}`, { headers: { Origin: 'https://gymindex.app' } });
-    assert.equal(response.status, 200);
-    assert.equal(response.headers.get('content-type')?.split(';')[0], type);
-    assert.equal(response.headers.get('access-control-allow-origin'), '*');
-    assert.match(response.headers.get('cache-control') ?? '', /max-age=31536000, immutable/);
-    assert.equal(response.headers.has('x-vercel-id'), false);
-    assert.deepEqual(Buffer.from(await response.arrayBuffer()), readFileSync(resolve(directory, `${name}.${ext}`)));
+    await verifyAsset(`${name}.${ext}`, type);
   }
 
   const path = '/' + name + '.mp4';
@@ -48,4 +52,7 @@ const missing = await get('/gymindex-intro-v2-fr.mp4');
 assert.equal(missing.status, 404);
 const write = await get('/gymindex-intro-v2-es.mp4', { method: 'POST' });
 assert.equal(write.status, 405);
-console.log(`Verified nine assets, twelve range responses, HEAD, 416, 404 and 405 on ${server.origin}.`);
+
+const sportClips = readdirSync(resolve(directory, 'sports')).filter(name => name.endsWith('.webp'));
+for (const name of sportClips) await verifyAsset('sports/' + name, 'image/webp');
+console.log(`Verified ${9 + sportClips.length} assets, twelve range responses, HEAD, 416, 404 and 405 on ${server.origin}.`);

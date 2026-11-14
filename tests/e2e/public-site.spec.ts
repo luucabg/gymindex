@@ -238,7 +238,9 @@ test("Sports animation can be paused, selected and replayed", async ({ page }) =
   const initial = await painting();
   const pause = hero.getByRole("button", { name: "Pausar animación" });
   const play = hero.getByRole("button", { name: "Reproducir animación" });
+  await expect.poll(painting).not.toBe(initial);
   await expect(sports.getByRole("button", { name: "Judo", exact: true })).toHaveAttribute("aria-pressed", "true", { timeout: 8000 });
+  await expect(canvas).toHaveAttribute("data-sport", "judo");
   await expect.poll(painting).not.toBe(initial);
   await pause.press("Enter");
   await expect(play).toBeFocused();
@@ -256,6 +258,37 @@ test("Sports animation can be paused, selected and replayed", async ({ page }) =
   await expect(sports.getByRole("button", { name: "Jiu-jitsu" })).toHaveAttribute("aria-pressed", "true");
   await sports.getByRole("button", { name: "Aikido" }).click();
   await expect(sports.getByRole("button", { name: "Aikido" })).toHaveAttribute("aria-pressed", "true");
+  await expect(canvas).toHaveAttribute("data-sport", "aikido");
+  const still = await painting();
+  await page.clock.runFor(900);
+  expect(await painting()).toBe(still);
+});
+
+test("Sports points animate in view and rest outside the viewport", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    const fill = CanvasRenderingContext2D.prototype.fill;
+    CanvasRenderingContext2D.prototype.fill = function (...args: unknown[]) {
+      if (this.canvas.matches(".sport-illustration canvas")) {
+        this.canvas.dataset.draws = String(Number(this.canvas.dataset.draws || 0) + 1);
+      }
+      Reflect.apply(fill, this, args);
+    };
+  });
+  await page.goto("/es");
+  const hero = page.locator(".sport-illustration");
+  const canvas = hero.locator("canvas");
+  await expect(canvas).toHaveAttribute("data-sport", "jiu-jitsu");
+  const draws = () => canvas.evaluate(element => Number(element.getAttribute("data-draws")));
+  const frames = await draws();
+  await expect.poll(draws).toBeGreaterThan(frames);
+  await page.locator("#planes").scrollIntoViewIfNeeded();
+  await expect(canvas).not.toBeInViewport();
+  await page.clock.install();
+  await page.clock.runFor(180);
+  const outside = await draws();
+  await page.clock.runFor(700);
+  expect(await draws()).toBe(outside);
 });
 
 test("Availability opens in-page with copy and webmail options", async ({ page, context }) => {

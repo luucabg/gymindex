@@ -1,5 +1,13 @@
 # Preparación del piloto de gymindex
 
+## 14/11/2026. Portada animada y anuncios de asistencia por foto
+
+La portada dibuja movimientos de once disciplinas a partir de grabaciones de archivo. La ilustración responde al ratón y tiene pausa y una alternativa estática. Se verificaron los once WebP y los nueve recursos del reproductor en la versión `04b6fb4a-1943-47eb-b0a4-601044279ccd` de Cloudflare. Los WebP suman 611 008 bytes. Se cargan al mostrarse la ilustración y se sirve una imagen estática con la preferencia por movimiento reducido.
+
+La puerta local completó 147 pruebas unitarias, 138 de base de datos, tipos, lint y compilación. Se probaron el movimiento y los controles en escritorio y emulación móvil. El documento de [auditoría UX/UI](UX_UI_AUDIT.md) indica dónde consultar las capturas y qué falta probar en un dispositivo físico.
+
+En los tres idiomas la demo confirma la lista de ejemplo a partir de la foto y omite una cara desconocida. Las quince exportaciones verticales enseñan ese recorrido, mantienen el aviso de simulación y se entregan como MP4. Los informes de grabación y sonido están en `.local/gymindex-meta-photo-20261114`.
+
 ## 14/11/2026. Introducción alojada en Cloudflare
 
 El Worker `gymindex-media` sirve los tres MP4, tres subtítulos y tres pósteres. La versión `c3eb4a48-9c7c-403b-aea0-4c088a514055` se verificó por igualdad de bytes, tipos de archivo, CORS, caché y doce peticiones parciales, incluidas las de dos bytes. Los archivos se sirvieron por HTTPS desde Cloudflare.

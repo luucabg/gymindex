@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 14/11/2026. Movimiento deportivo y anuncios de asistencia
+
+Portada con una ilustración por disciplina y entrega externa de cinco anuncios centrados en la asistencia por foto. El estado de las comprobaciones está en [RELEASE_READINESS](RELEASE_READINESS.md). Los pasos del piloto se conservan en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md).
+
 ## 14/11/2026. Alojamiento de los vídeos y segunda tanda de anuncios
 
 Entrega del vídeo de portada desde Cloudflare y de cinco anuncios que presentan la academia completa. La validación pendiente del reproductor en un iPhone físico se registra en [RELEASE_READINESS](RELEASE_READINESS.md). El piloto continúa según [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md).

@@ -3,3 +3,8 @@
   X-Content-Type-Options: nosniff
   X-Robots-Tag: noindex
   Cache-Control: public, max-age=31536000, immutable
+/sports/*
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=31536000, immutable

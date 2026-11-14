@@ -1,89 +1,149 @@
 "use client";
 
 import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { copy, type Locale } from "@/content/public-site";
-import { sportPoses, type Pose } from "@/content/sport-poses";
-import { blendPose, drawSport } from "./sport-illustration";
+import { mediaOrigin } from "@/content/intro-media";
+import type { createSportRenderer, SportClip } from "./sport-illustration";
 import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
 
-const sports: readonly (keyof typeof sportPoses)[] = ["jiuJitsu", "judo", "muayThai", "mma", "grappling", "karate",
+const sports = ["jiu-jitsu", "judo", "muay-thai", "mma", "grappling", "karate",
   "taekwondo", "kickboxing", "aikido", "wrestling", "fitness"];
-const hold = 3400;
-const transition = 620;
+const hold = 3500;
+const frameInterval = 1000 / 30;
+const sportSource = (index: number) => mediaOrigin + "/sports/" + sports[index] + "-v1.webp";
 
 export function SportMotion({ locale, children }: { locale: Locale; children: ReactNode }) {
   const t = copy[locale];
   const reduce = usePrefersReducedMotion();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [cycling, setCycling] = useState(true);
   const [visible, setVisible] = useState(false);
+  const [loaded, setLoaded] = useState(-1);
+  const [failed, setFailed] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const current = useRef<Pose>(sportPoses.jiuJitsu);
-  const last = index === sports.length - 1;
-  const playing = !paused && !last;
+  const renderer = useRef<ReturnType<typeof createSportRenderer>>(undefined);
+  const pointer = useRef<{ x: number; y: number } | null>(null);
+  const clock = useRef({ index: 0, elapsed: 0 });
+  const clips = useRef(new Map<number, Promise<SportClip>>());
 
   useEffect(() => {
     const element = canvas.current;
-    if (!element || reduce || typeof IntersectionObserver === "undefined") return;
+    if (!element || typeof IntersectionObserver === "undefined") return;
     let onScreen = false;
     const update = () => setVisible(onScreen && !document.hidden);
     const observer = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
+      onScreen = entry.intersectionRatio >= .04;
       update();
-    });
+    }, { threshold: .04 });
     observer.observe(element);
     document.addEventListener("visibilitychange", update);
     return () => {
       observer.disconnect();
       document.removeEventListener("visibilitychange", update);
     };
-  }, [reduce]);
-
-  useEffect(() => {
-    if (reduce || !visible || !playing) return;
-    const timer = window.setTimeout(() => setIndex(value => value === index ? index + 1 : value), hold);
-    return () => window.clearTimeout(timer);
-  }, [index, playing, reduce, visible]);
+  }, []);
 
   useEffect(() => {
     const element = canvas.current;
-    if (!element) return;
-    const from = current.current;
-    const target = sportPoses[sports[index]];
-    if (from === target || reduce || document.hidden) {
-      current.current = target;
-      drawSport(element, target);
-      element.dataset.painted = "true";
-      return;
-    }
-    let frame: number;
-    const started = performance.now();
-    const render = (now: number) => {
-      const time = Math.min(1, (now - started) / transition);
-      const amount = time * time * (3 - 2 * time);
-      current.current = time === 1 ? target : blendPose(from, target, amount);
-      drawSport(element, current.current);
-      if (time < 1) frame = requestAnimationFrame(render);
+    if (!element || !visible || (reduce && index === 0 && !renderer.current)) return;
+    let active = true;
+    let frame = 0;
+    let nextTimer = 0;
+    const timer = clock.current;
+    const cache = clips.current;
+    void import("./sport-illustration").then(async ({ createSportRenderer, loadSportClip }) => {
+      if (!active) return;
+      // Reserve bandwidth for the selected sport and the next one in the sequence.
+      const getClip = (position: number) => {
+        const cached = cache.get(position);
+        if (cached) return cached;
+        const request = loadSportClip(sportSource(position)).catch(error => {
+          cache.delete(position);
+          throw error;
+        });
+        cache.set(position, request);
+        return request;
+      };
+      const clip = await getClip(index);
+      if (!active) return;
+      const art = renderer.current ??= createSportRenderer(element);
+      if (!art) return;
+      if (timer.index !== index) {
+        timer.index = index;
+        timer.elapsed = 0;
+      }
+      art.draw(clip, reduce ? 0 : timer.elapsed / 1000, paused ? null : pointer.current, paused || reduce);
+      element.dataset.sport = sports[index];
+      setLoaded(index);
+      setFailed(false);
+      if (paused || reduce) {
+        return;
+      }
+
+      const next = (index + 1) % sports.length;
+      if (cycling) nextTimer = window.setTimeout(() => { void getClip(next).catch(() => {}); }, 1250);
+      let previous = performance.now();
+      const tick = (now: number) => {
+        const delta = now - previous;
+        if (delta >= frameInterval - 1) {
+          timer.elapsed += Math.min(delta, 70);
+          previous = now;
+          if (cycling && timer.elapsed >= hold) {
+            setIndex(next);
+            return;
+          }
+          art.draw(clip, timer.elapsed / 1000, pointer.current, false);
+        }
+        frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    }).catch(() => {
+      if (!active) return;
+      element.removeAttribute("data-painted");
+      renderer.current = undefined;
+      element.getContext("2d")?.clearRect(0, 0, element.width, element.height);
+      setLoaded(-1);
+      setFailed(true);
+      setPaused(true);
+    });
+    return () => {
+      active = false;
+      window.clearTimeout(nextTimer);
+      cancelAnimationFrame(frame);
     };
-    frame = requestAnimationFrame(render);
-    return () => cancelAnimationFrame(frame);
-  }, [index, reduce]);
+  }, [cycling, index, paused, reduce, visible]);
+
+  function move(event: PointerEvent<HTMLCanvasElement>) {
+    if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+    const box = event.currentTarget.getBoundingClientRect();
+    const scale = Math.min(box.width / 232, box.height / 152);
+    const width = 232 * scale, height = 152 * scale;
+    pointer.current = {
+      x: (event.clientX - box.left - (box.width - width) / 2) / width,
+      y: (event.clientY - box.top - (box.height - height) / 2) / height,
+    };
+  }
 
   function toggle() {
-    if (last) setIndex(0);
-    setPaused(playing);
+    if (paused) {
+      if (!cycling || index !== loaded) setIndex(0);
+      setCycling(true);
+    }
+    setPaused(value => !value);
   }
 
   return <>
     <div className="hero-stage">
       {children}
       <div className="sport-illustration">
-        <canvas width={768} height={464} ref={canvas} aria-hidden="true"/>
+        <canvas width={696} height={456} ref={canvas} aria-hidden="true"
+          onPointerMove={move} onPointerLeave={() => { pointer.current = null; }}/>
         <div className="sport-illustration-caption">
-          <span aria-hidden="true">{t.disciplines[index]}</span>
-          <button type="button" className="sport-motion-toggle" aria-label={playing ? t.sportMotion.pause : t.sportMotion.play} onClick={toggle}>
-            {playing ? <Pause size={16} aria-hidden="true"/> : <Play size={16} aria-hidden="true"/>}
+          <span aria-hidden="true">{t.disciplines[Math.max(0, loaded)]}</span>
+          <button type="button" className="sport-motion-toggle" aria-label={paused ? t.sportMotion.play : t.sportMotion.pause} onClick={toggle}>
+            {paused ? <Play size={16} aria-hidden="true"/> : <Pause size={16} aria-hidden="true"/>}
           </button>
         </div>
       </div>
@@ -91,7 +151,8 @@ export function SportMotion({ locale, children }: { locale: Locale; children: Re
     <div id="disciplinas" className="discipline-strip">
       <ul role="list" aria-label={t.labels.disciplines}>{t.disciplines.map((label, position) =>
         <li key={label}><button type="button" aria-pressed={position === index} onClick={() => {
-          setPaused(true);
+          if (failed) setPaused(false);
+          setCycling(false);
           setIndex(position);
         }}>{label}</button></li>
       )}</ul>

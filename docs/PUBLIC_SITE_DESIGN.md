@@ -1,5 +1,13 @@
 # Dirección de la web pública
 
+## Portada de puntos y anuncios de asistencia, 14/11/2026
+
+La ilustración combina puntos en los azules de la marca con movimientos tomados de grabaciones deportivas. Cada pulsación cambia de disciplina y mantiene el movimiento. El ratón desplaza los puntos cercanos, que vuelven a su sitio al apartarlo. En móvil la ilustración queda debajo de las acciones. La pausa y la preferencia por movimiento reducido permiten verla quieta.
+
+La búsqueda de 21st.dev `photo point cloud canvas interaction particle scatter responsive` devolvió [Spider Particles](https://21st.dev/@hyperiux/components/spider-particles) y Klyv Particle Field. Se tomó como referencia la respuesta local al puntero. La conexión del catálogo de Arc devolvió 401 y se consultó su [referencia pública Sand Text](https://uiarc.dev/components/sand-text/markdown) para estudiar la dispersión. Se conservan los controles de la portada y el dibujo se genera con Canvas 2D.
+
+Los cinco nuevos anuncios abren con situaciones distintas, dan paso a la captura y siguen hasta confirmar la lista de ejemplo. La simulación se identifica en pantalla. Después muestran el horario, las cuotas o la cuenta del alumno. Cada versión se puede seguir con el sonido apagado.
+
 ## Introducción en vídeo, 14/11/2026
 
 El botón «Ver demo de asistencia» abre un diálogo en la portada. La acción secundaria abre la demo interactiva y la principal lleva a la prueba gratuita. El vídeo usa capturas de gymindex con datos ficticios, planos de entrenamiento de Pexels y música y efectos de Mixkit. Los rótulos se leen con el sonido apagado. La secuencia de asistencia por foto mantiene visible el aviso de simulación. [Licencia de Pexels](https://www.pexels.com/license/) y [licencias de Mixkit](https://mixkit.co/license/).

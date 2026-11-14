@@ -1,5 +1,9 @@
 # Estado vigente de gymindex
 
+## 14/11/2026. Portada de puntos y campaña de asistencia
+
+La portada muestra once disciplinas en movimiento y los puntos se apartan al pasar el ratón. Los archivos de animación se sirven desde Cloudflare. Los cinco anuncios de `Gymindex - Anuncios Meta - Asistencia por foto` muestran la confirmación de la lista de ejemplo y están disponibles en español, inglés y portugués. [Diseño](PUBLIC_SITE_DESIGN.md), [verificación de interfaz](UX_UI_AUDIT.md) y [estado publicado](RELEASE_READINESS.md).
+
 ## 14/11/2026. Alojamiento de la introducción y segunda tanda de anuncios
 
 Los tres vídeos de portada, sus pósteres y los subtítulos se sirven desde Cloudflare mediante peticiones directas tras abrir el reproductor. El código de la web usa este alojamiento y los archivos salen de la carpeta pública de Next.js. El estado de cada entorno consta en [RELEASE_READINESS](RELEASE_READINESS.md). En el Escritorio, `Gymindex - Anuncios Meta - Campana 02` contiene cinco piezas nuevas en español, inglés y portugués, con enlaces a los registros de cada idioma.

@@ -2,6 +2,12 @@
 
 Fecha: 16 de octubre de 2026.
 
+## Ilustración de disciplinas, 14/11/2026
+
+Los once WebP de `intro-media/sports` ocupan 611 008 bytes. Cada uno contiene 48 fotogramas de tres segundos de movimiento. Cloudflare los sirve como archivos estáticos versionados. La portada carga el deporte visible y prepara el siguiente. `public/images/jiu-jitsu-points-v1.webp` sirve de imagen inicial y de alternativa estática.
+
+Los puntos proceden de las siluetas y la luz de grabaciones de archivo. Las fuentes, las licencias y las atribuciones figuran en `public/sport-credits.txt`, enlazado en el pie de la portada. Las grabaciones originales y el proceso de edición se conservan en `.local/landing-particles-20261114`.
+
 ## Portada actual: fotografía aportada por el propietario
 
 La portada usa `C:/Users/skr/Downloads/pexels-davidgari-11740028.jpg`, aportada expresamente para este uso. No representa clientes de gymindex y no se usa para reconocimiento facial. Original de 3745 por 4681 píxeles y 3385150 bytes, conservado fuera del repositorio.

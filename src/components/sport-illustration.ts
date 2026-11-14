@@ -1,157 +1,114 @@
-import type { Athlete, Point, Pose } from "@/content/sport-poses";
-type Pair = readonly [Point, Point];
+const width = 232;
+const height = 152;
+const columns = 8;
+const rows = 6;
+const frames = columns * rows;
+const fps = 16;
+const duration = (frames - 1) / fps;
+const repeat = duration + 0.38;
 
-function mix(from: Point, to: Point, amount: number): Point {
-  return [from[0] + (to[0] - from[0]) * amount, from[1] + (to[1] - from[1]) * amount];
+const palette = ["#8fa3c3", "#7e94ba", "#6a82a9", "#526e9c", "#405e90", "#304f82", "#263d69"];
+type Pointer = { x: number; y: number };
+export type SportClip = Uint8Array<ArrayBuffer>;
+
+export async function loadSportClip(src: string): Promise<SportClip> {
+  const image = new Image();
+  image.crossOrigin = "anonymous";
+  image.src = src;
+  await image.decode();
+
+  if (image.naturalWidth !== width * columns || image.naturalHeight !== height * rows) {
+    throw new Error("Invalid sport illustration dimensions");
+  }
+
+  const atlas = document.createElement("canvas");
+  atlas.width = image.naturalWidth;
+  atlas.height = image.naturalHeight;
+  const ctx = atlas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) throw new Error("Canvas unavailable");
+
+  ctx.drawImage(image, 0, 0);
+  const rgba = ctx.getImageData(0, 0, atlas.width, atlas.height).data;
+  const shade = new Uint8Array(rgba.length / 4);
+  for (let i = 0; i < shade.length; i++) shade[i] = rgba[i * 4];
+  return shade;
 }
 
-function normal(from: Point, to: Point): Point {
-  const x = to[0] - from[0], y = to[1] - from[1];
-  const length = Math.hypot(x, y) || 1;
-  return [-y / length, x / length];
+function frameOffset(frame: number) {
+  return Math.floor(frame / columns) * height * width * columns + (frame % columns) * width;
 }
 
-function shift(point: Point, direction: Point, distance: number): Point {
-  return [point[0] + direction[0] * distance, point[1] + direction[1] * distance];
-}
-
-export function blendPose(from: Pose, to: Pose, amount: number): Pose {
-  function athlete(start: Athlete, end: Athlete): Athlete {
-    const pair = (key: keyof Omit<Athlete, "head" | "kit">): Pair =>
-      [mix(start[key][0], end[key][0], amount), mix(start[key][1], end[key][1], amount)];
-    return {
-      head: mix(start.head, end.head, amount), kit: amount < .5 ? start.kit : end.kit,
-      shoulders: pair("shoulders"), elbows: pair("elbows"), hands: pair("hands"),
-      hips: pair("hips"), knees: pair("knees"), feet: pair("feet"),
-    };
-  }
-  return [athlete(from[0], to[0]), athlete(from[1], to[1])];
-}
-
-function weave(
-  ctx: CanvasRenderingContext2D,
-  [start, bend, end]: readonly [Point, Point, Point],
-  [upper, middle, lower]: readonly [number, number, number],
-  count = 12,
-) {
-  const first = normal(start, bend), last = normal(bend, end);
-  const across = mix(first, last, .5);
-  for (let strand = 0; strand <= count; strand++) {
-    const position = 2 * strand / count - 1;
-    const a = shift(start, first, upper * position);
-    const b = shift(bend, across, middle * position);
-    const c = shift(end, last, lower * position);
-    ctx.globalAlpha = strand === 0 || strand === count ? .82 : .41 + .21 * Math.sin(strand * 2.1) ** 2;
-    ctx.beginPath();
-    ctx.moveTo(...a);
-    ctx.lineTo(...mix(a, b, .64));
-    ctx.quadraticCurveTo(...b, ...mix(b, c, .33));
-    ctx.lineTo(...c);
-    ctx.stroke();
-  }
-  ctx.globalAlpha = 1;
-}
-
-function drawAthlete(ctx: CanvasRenderingContext2D, athlete: Athlete, ink: string, facing: number) {
-  const { head, shoulders, elbows, hands, hips, knees, feet, kit } = athlete;
-  const gi = kit === "gi";
-  const gloves = kit === "gloves";
-  const neck = mix(...shoulders, .5);
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = .96;
-
-  function arm(side: 0 | 1) {
-    weave(ctx, [mix(shoulders[side], neck, .18), elbows[side], hands[side]], gi ? [10, 8, 5.5] : [8, 6, 4.5]);
-    const [x, y] = hands[side];
-    ctx.beginPath();
-    ctx.ellipse(x, y, gloves ? 9 : 6.5, gloves ? 8 : 4.5, .35 * facing, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.ellipse(x, y, gloves ? 6.8 : 4.2, gloves ? 5.5 : 2.5, .35 * facing, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-
-  function leg(side: 0 | 1) {
-    const rise = mix(hips[side], shoulders[side], .13);
-    weave(ctx, [rise, knees[side], feet[side]], gi ? [12, 10, 7] : [11, 8.5, 4.5]);
-    const [x, y] = feet[side];
-    ctx.beginPath();
-    ctx.ellipse(x + 5 * facing, y + 1, 11, 4, .1 * facing, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.ellipse(x + 5 * facing, y + 1, 8, 2, .1 * facing, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-
-  leg(0);
-  arm(0);
-  for (let strand = 0; strand <= 25; strand++) {
-    const fraction = strand / 25;
-    const top = mix(...shoulders, fraction);
-    const bottom = mix(...hips, fraction);
-    const waist = mix(top, bottom, .61);
-    ctx.globalAlpha = strand === 0 || strand === 25 ? .9 : .45 + .19 * Math.cos(strand * .9) ** 2;
-    ctx.beginPath();
-    ctx.moveTo(...top);
-    ctx.quadraticCurveTo(waist[0] + (fraction - .5) * -9, waist[1], ...bottom);
-    ctx.stroke();
-  }
-  ctx.globalAlpha = 1;
-
-  if (gi) {
-    ctx.lineWidth = 1.7;
-    ctx.beginPath();
-    ctx.moveTo(...mix(...shoulders, .24));
-    ctx.lineTo(...mix(...hips, .77));
-    ctx.moveTo(...mix(...shoulders, .73));
-    ctx.lineTo(...mix(...hips, .33));
-    ctx.moveTo(...mix(shoulders[0], hips[0], .86));
-    ctx.lineTo(...mix(shoulders[1], hips[1], .86));
-    ctx.stroke();
-    ctx.lineWidth = .96;
-  }
-
-  leg(1);
-  arm(1);
-  weave(ctx, [head, mix(head, neck, .65), neck], [6, 6, 7], 7);
-
-  ctx.save();
-  ctx.translate(...head);
-  ctx.rotate(Math.atan2(neck[1] - head[1], neck[0] - head[0]) - Math.PI / 2);
-  ctx.beginPath();
-  ctx.ellipse(0, 0, 13, 16.5, 0, 0, Math.PI * 2);
-  ctx.stroke();
-  for (let strand = -5; strand <= 5; strand++) {
-    const y = strand * 2.75;
-    const width = 13 * Math.sqrt(1 - (y / 16.5) ** 2);
-    ctx.globalAlpha = .53;
-    ctx.beginPath();
-    ctx.moveTo(-width, y);
-    ctx.quadraticCurveTo(1.5 * facing, y + 3.2, width, y);
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-export function drawSport(canvas: HTMLCanvasElement, pose: Pose) {
+export function createSportRenderer(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-  const top = Math.min(...pose.map(({ head, hands, feet }) =>
-    Math.min(head[1] - 18, hands[0][1] - 10, hands[1][1] - 10, feet[0][1] - 5, feet[1][1] - 5),
-  ));
-  const scale = canvas.width / 480;
-  ctx.resetTransform();
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.setTransform(scale, 0, 0, scale, -20 * scale, (145 - (top + 329) / 2) * scale);
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  ctx.strokeStyle = "#a8b3cd";
-  ctx.lineWidth = .7;
-  ctx.beginPath();
-  ctx.ellipse(262, 306, 199, 21, 0, 0, Math.PI * 2);
-  ctx.moveTo(82, 318);
-  ctx.lineTo(440, 318);
-  ctx.stroke();
-  drawAthlete(ctx, pose[1], "#405273", -1);
-  drawAthlete(ctx, pose[0], "#2343bd", 1);
+
+  const points: { x: number; y: number; pixel: number; radius: number; seed: number; value: number; dx: number; dy: number }[] = [];
+  let seed = 34251;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let y = 1; y < height - 1; y += 1.6) {
+    for (let x = 1; x < width - 1; x += 1.6) {
+      const px = x + (random() - .5) * 1.1;
+      const py = y + (random() - .5) * 1.1;
+      points.push({
+        x: px, y: py, pixel: Math.round(py) * width * columns + Math.round(px),
+        radius: .23 + random() * .17, seed: random(), value: 0, dx: 0, dy: 0,
+      });
+    }
+  }
+
+  canvas.width = width * 3;
+  canvas.height = height * 3;
+  ctx.scale(3, 3);
+
+  let hasPainted = false;
+  return {
+    draw(clip: SportClip, seconds: number, pointer: Pointer | null, immediate: boolean) {
+      const time = seconds % repeat;
+      const position = Math.min(time, duration) * fps;
+      const a = Math.floor(position);
+      const b = time >= duration ? 0 : Math.min(a + 1, frames - 1);
+      const mix = time >= duration ? (time - duration) / (repeat - duration) : position - a;
+      const source = frameOffset(a), target = frameOffset(b);
+      const paths = palette.map(() => new Path2D());
+      const blend = immediate || !hasPainted ? 1 : .68;
+      ctx.clearRect(0, 0, width, height);
+
+      for (const point of points) {
+        const next = clip[source + point.pixel] * (1 - mix) + clip[target + point.pixel] * mix;
+        point.value += (next - point.value) * blend;
+        if (point.value < 34) continue;
+
+        let dx = 0, dy = 0;
+        if (pointer && !immediate) {
+          const vx = point.x - pointer.x * width;
+          const vy = point.y - pointer.y * height;
+          const distance = Math.sqrt(vx * vx + vy * vy);
+          if (distance < 40) {
+            const force = (1 - distance / 40) ** 1.25 * (27 + point.seed * 22);
+            dx = vx / (distance || 1) * force;
+            dy = vy / (distance || 1) * force;
+          }
+        }
+        point.dx = immediate ? 0 : point.dx * .66 + dx * .34;
+        point.dy = immediate ? 0 : point.dy * .66 + dy * .34;
+
+        const ink = Math.min(palette.length - 1, Math.floor((point.value - 34) / 33));
+        const displacement = Math.max(Math.abs(point.dx), Math.abs(point.dy));
+        const radius = (point.radius + ink * .035) * (1 - Math.min(.34, displacement * .018));
+        const x = point.x + point.dx, y = point.y + point.dy;
+        const path = paths[ink];
+        path.moveTo(x + radius, y);
+        path.arc(x, y, radius, 0, 2 * Math.PI);
+      }
+      for (let i = 0; i < paths.length; i++) {
+        ctx.fillStyle = palette[i];
+        ctx.fill(paths[i]);
+      }
+      if (!hasPainted) canvas.dataset.painted = "true";
+      hasPainted = true;
+    },
+  };
 }

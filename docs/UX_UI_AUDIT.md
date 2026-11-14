@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 14/11/2026. Ilustración de disciplinas y anuncios de asistencia
+
+Se revisaron capturas reales antes y después en Chrome. A 1440 px la ilustración queda junto al titular. A 390 y 320 px queda debajo de las acciones. La prueba automática cubre reproducción, pausa por teclado, selección, movimiento reducido y detención fuera de la pantalla en Chrome y WebKit. Las capturas y los registros están en `.local/landing-particles-20261114`. Falta comprobar el movimiento en un iPhone físico.
+
+La grabación en español, inglés y portugués pasó por la revisión de coincidencias y la confirmación de la lista de ejemplo en la demo. El navegador registró cero envíos. Los anuncios imprimen los pasos en pantalla y mantienen el aviso durante la simulación. Los fotogramas de comprobación están en `.local/gymindex-meta-photo-20261114/qa`.
+
 ## 14/11/2026. Reproductor con alojamiento externo
 
 Playwright comprobó la reproducción y los subtítulos en Chrome, el diálogo en WebKit de Windows, la recuperación tras un fallo de red y el acceso a la demostración interactiva. En cuatro capturas de Chrome, a 1440, 390 y 320 px y en paisaje a 667 × 375 px, los controles y acciones caben en la pantalla. Se comprobó que las peticiones de vídeo, imagen y subtítulos salen al abrir el diálogo y se dirigen a Cloudflare. Capturas en `.local/gymindex-intro-cdn`. Pendiente comprobar el reproductor en un iPhone físico.

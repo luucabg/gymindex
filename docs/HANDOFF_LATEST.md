@@ -1,5 +1,11 @@
 # Entrega y reanudación
 
+## 14/11/2026. Portada de puntos y anuncios de asistencia por foto
+
+Los escenarios deportivos están en `intro-media/sports`. Los originales, las instrucciones de extracción y las capturas de Playwright se conservan en `.local/landing-particles-20261114`. Usa `node scripts/intro-media/verify.mjs https://gymindex-media.gymindex-app.workers.dev` para comprobar los bytes y encabezados de las ilustraciones y el vídeo. Los créditos de las grabaciones se enlazan desde el pie de página.
+
+El Escritorio contiene `Gymindex - Anuncios Meta - Asistencia por foto`, cinco anuncios con una versión por idioma. La guía contiene los destinos de registro y las licencias. La edición, las pruebas de la demo y los informes de sonido están en `.local/gymindex-meta-photo-20261114`.
+
 ## 14/11/2026. Alojamiento externo de los vídeos de portada
 
 La web apunta a `gymindex-media.gymindex-app.workers.dev`. Se usa el Worker `gymindex-media` con los archivos versionados de `intro-media`. Si cambian los bytes de un vídeo, póster o subtítulo, sube una versión nueva, conserva la anterior mientras esté en uso y verifica el alojamiento antes de cambiar `src/content/intro-media.ts`. La primera edición se conserva en `intro-media/archive`.

@@ -3,7 +3,7 @@
 .hero-stage { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); align-items: center; gap: clamp(16px, 4vw, 64px); padding-block: clamp(30px, 5vh, 68px); }
 .landing-main .hero-copy { max-width: 600px; text-align: left; }
 .sport-illustration { position: relative; width: 100%; max-width: 610px; margin-inline: auto; }
-.sport-illustration canvas { display: block; width: 100%; height: auto; background: url("/images/jiu-jitsu-threads-v1.webp") center / contain no-repeat; }
+.sport-illustration canvas { display: block; width: 100%; height: auto; background: url("/images/jiu-jitsu-points-v1.webp") center / contain no-repeat; }
 .sport-illustration canvas[data-painted] { background-image: none; }
 .sport-illustration-caption { display: flex; align-items: center; justify-content: center; min-height: 44px; gap: 9px; color: var(--muted); font-size: 13px; font-weight: 650; }
 .sport-motion-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: var(--blue-dark); }
