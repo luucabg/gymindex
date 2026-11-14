@@ -66,7 +66,11 @@ test("Public preview, calculator, simulated attendance and language work", async
     staging: document.body.matches("[data-payment-staging]"),
   }));
   if (!firstScreen.staging) expect(Math.abs(firstScreen.bottom - firstScreen.viewport)).toBeLessThanOrEqual(2);
-  await hero.getByRole("link", { name: "Ver demo de asistencia" }).click();
+  await hero.getByRole("button", { name: "Ver demo de asistencia" }).click();
+  const intro = page.getByRole("dialog", { name: "Conoce gymindex" });
+  await expect(intro).toBeVisible();
+  await intro.getByRole("link", { name: "Probar la demo interactiva" }).click();
+  await expect(intro).toBeHidden();
   await expect(page).toHaveURL(/#asistencia$/);
   await expect(page.locator("#recognition-title")).toBeInViewport();
   await expect(page.locator(".photo-demo")).toHaveAttribute("data-stage", "review");
@@ -133,6 +137,87 @@ test("Public preview, calculator, simulated attendance and language work", async
   await page.setViewportSize({ width: 320, height: 844 });
   await expect(page.locator("body")).toHaveJSProperty("scrollWidth", 320);
   expect(errors).toEqual([]);
+});
+
+const videoCopy = [
+  { locale: "es", button: "Ver demo de asistencia", title: "Conoce gymindex", close: "Cerrar vídeo", error: "No se ha podido cargar el vídeo.", retry: "Volver a cargar" },
+  { locale: "en", button: "See the attendance demo", title: "Meet gymindex", close: "Close video", error: "The video could not load.", retry: "Reload video" },
+  { locale: "pt", button: "Ver demo de presenças", title: "Conhece o gymindex", close: "Fechar vídeo", error: "Não foi possível carregar o vídeo.", retry: "Voltar a carregar" },
+] as const;
+
+for (const { locale, button, title, close } of videoCopy) {
+  test(`Introduction video opens locally and uses the ${locale} file`, async ({ page, browserName }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const preOpen: string[] = [];
+    page.on("request", request => {
+      if (new URL(request.url()).pathname.startsWith("/media/")) preOpen.push(request.url());
+    });
+    await page.goto(`/${locale}`);
+    const trigger = page.getByRole("button", { name: button, exact: true });
+    const dialog = page.getByRole("dialog", { name: title });
+    const player = dialog.locator("video");
+    await expect(dialog).toBeHidden();
+    expect(preOpen).toEqual([]);
+    await trigger.click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}$`));
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("button", { name: close })).toBeFocused();
+    await expect(player).toHaveAttribute("src", `/media/gymindex-intro-v1-${locale}.mp4`);
+    await expect(player).toHaveAttribute("poster", `/media/gymindex-intro-v1-${locale}.webp`);
+    await expect(player.locator("track")).toHaveAttribute("srclang", locale);
+    await expect(player).toHaveJSProperty("paused", true);
+    const file = await page.request.get(`/media/gymindex-intro-v1-${locale}.mp4`, { headers: { Range: "bytes=0-255" } });
+    expect(file.status()).toBe(206);
+    expect(file.headers()["content-type"]).toContain("video/mp4");
+    expect(file.headers()["cache-control"]).toContain("immutable");
+    expect((await file.body()).subarray(4, 8).toString("ascii")).toBe("ftyp");
+    const captions = await page.request.get(`/media/gymindex-intro-v1-${locale}.vtt`);
+    expect(captions.ok()).toBe(true);
+    expect(await captions.text()).toMatch(/^WEBVTT/);
+    // This Chrome channel decodes H.264. Windows WebKit supplies a mock player.
+    if (browserName === "chromium") {
+      await player.evaluate(async (video: HTMLVideoElement) => {
+        video.textTracks[0].mode = "hidden";
+        await video.play();
+      });
+      await expect(player).toHaveJSProperty("videoWidth", 1280);
+      await expect.poll(() => player.evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(.25);
+      await expect.poll(() => player.evaluate((video: HTMLVideoElement) => video.textTracks[0].cues?.length ?? 0)).toBeGreaterThan(0);
+    }
+    if (locale === "es") await page.keyboard.press("Escape");
+    else await dialog.getByRole("button", { name: close }).click();
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await expect(page.locator(".intro-video video")).not.toHaveAttribute("src", /./);
+    await expect(page.locator(".intro-video video")).toHaveJSProperty("paused", true);
+  });
+}
+
+test("Introduction video can be retried or bypassed after a playback error", async ({ page, browserName }) => {
+  const { button, title, error, retry } = videoCopy[0];
+  let attempts = 0;
+  if (browserName === "chromium") {
+    await page.route("**/media/gymindex-intro-v1-es.mp4", route => {
+      attempts++;
+      return attempts === 1 ? route.abort() : route.continue();
+    });
+  }
+  await page.goto("/es");
+  await page.getByRole("button", { name: button, exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: title });
+  const player = dialog.locator("video");
+  // Exercise the failure UI directly when the test player bypasses the network.
+  if (browserName === "webkit") await player.dispatchEvent("error");
+  await expect(dialog.getByRole("alert")).toContainText(error);
+  await dialog.getByRole("button", { name: retry }).click();
+  await expect(dialog.getByRole("alert")).toBeHidden();
+  if (browserName === "chromium") {
+    await expect.poll(() => attempts).toBeGreaterThan(1);
+    await expect.poll(() => player.evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(.25);
+  }
+  await dialog.getByRole("link", { name: "Probar la demo interactiva" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.locator(".photo-demo")).toHaveAttribute("data-stage", "review");
 });
 
 test("Sports animation can be paused, selected and replayed", async ({ page }) => {

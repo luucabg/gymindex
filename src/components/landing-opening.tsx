@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { Play, ScanFace } from "lucide-react";
+import { ScanFace } from "lucide-react";
 import { useRef, type MouseEvent } from "react";
 import { copy, type Locale } from "@/content/public-site";
 import { photoAttendance } from "@/content/photo-attendance";
 import { PhotoDemo, type PhotoDemoHandle } from "./photo-demo";
 import { PhotoContact } from "./photo-contact";
 import { SportMotion } from "./sport-motion";
+import { IntroVideo } from "./intro-video";
 
 export function LandingOpening({ locale }: { locale: Locale }) {
   const t = copy[locale];
@@ -34,7 +35,7 @@ export function LandingOpening({ locale }: { locale: Locale }) {
           <p className="hero-description">{t.intro}</p>
           <div className="hero-actions">
             <Link prefetch={false} className="button button-blue" href={`/${locale}/register`}>{t.primary}</Link>
-            <a href="#asistencia" className="button button-outline" onClick={startDemo}><Play size={15} aria-hidden="true"/>{t.secondary}</a>
+            <IntroVideo locale={locale} onInteractive={startDemo}/>
           </div>
           <p className="hero-price">{t.conversion.noCard} {t.conversion.price}</p>
         </div>

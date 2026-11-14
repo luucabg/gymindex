@@ -16,6 +16,19 @@
 .landing-main .hero-actions { justify-content: flex-start; flex-wrap: wrap; gap: 10px; margin: 22px 0 10px; }
 .landing-main .hero-actions .button { font-size: 14px; padding-inline: 20px; min-height: 52px; }
 .landing-main .hero-copy > .hero-price { margin: 0; padding: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.intro-video { width: min(920px, calc(100% - 28px)); max-width: none; max-height: calc(100dvh - 28px); margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 18px; color: var(--ink); background: var(--paper); overflow: auto; overscroll-behavior: contain; }
+.intro-video::backdrop { background: #172331c9; }
+body:has(.intro-video[open]) { overflow: hidden; }
+.intro-video-inner { display: grid; gap: 12px; padding: 16px; text-align: left; }
+.intro-video-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.intro-video-header h2 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+.intro-video-close { display: grid; place-items: center; flex: 0 0 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 0; color: var(--ink); background: var(--white); }
+.intro-video-close:hover { border-color: var(--blue); color: var(--blue-dark); }
+.intro-video-media { position: relative; display: grid; justify-items: center; overflow: hidden; border-radius: 8px; background: var(--ink); }
+.intro-video-media video { display: block; width: min(100%, calc(max(100px, 100dvh - 185px) * 16 / 9)); aspect-ratio: 16 / 9; max-width: 100%; object-fit: contain; }
+.intro-video-error { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 10px; background: var(--ink); color: var(--white); text-align: center; }
+.intro-video-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.landing-main .intro-video-actions .button, .landing-main .intro-video-error .button { min-height: 44px; padding-inline: 14px; }
 .product-showcase { max-width: 1040px; padding-top: clamp(48px, 6vw, 80px); }
 .product-showcase .center-heading { margin-bottom: 24px; }
 .product-showcase h2 { font-size: clamp(26px, 3.2vw, 42px); }
@@ -161,6 +174,9 @@
   .product-benefits { gap: 32px; }
 }
 @media (max-width: 540px) {
+  .intro-video { border-radius: 14px; }
+  .intro-video-inner { padding: 10px; gap: 9px; }
+  .intro-video-actions .button { flex: 1 1 100%; }
   .landing-main .hero h1 { font-size: clamp(29px, 8.3vw, 38px); }
   .landing-main .hero-copy > .hero-eyebrow { font-size: 13px; }
   .landing-main .hero-copy > .hero-description { font-size: 16px; margin-top: 12px; }

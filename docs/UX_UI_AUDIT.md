@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 14/11/2026. Reproductor en la portada
+
+Antes, «Ver demo de asistencia» bajaba a la simulación. Ahora abre un diálogo con el vídeo del idioma seleccionado. La revisión con Impeccable y Unslop comprobó los botones táctiles, el encuadre del diálogo y la opción de continuar a la demo interactiva. Playwright CLI reprodujo y adelantó el vídeo a 1440, 390 y 320 px y en paisaje a 667 × 375 px. Las cuatro capturas muestran los controles dentro de la pantalla. Abrir y cerrar restaura el foco.
+
+Los doce casos específicos comprueban los tres idiomas, subtítulos, descarga por rangos y cierre. Chrome decodifica el vídeo en escritorio y emulación móvil y reintenta después de interrumpir la petición. WebKit de Windows prueba el diálogo y el aviso de error simulado. Queda pendiente la reproducción en un iPhone físico. Capturas y registros en `.local/gymindex-films-20261114`.
+
 ## 14/11/2026. Portada, consulta y revisión fotográfica
 
 La portada publicada usaba una flecha para llegar a las disciplinas y el enlace de disponibilidad dependía de que hubiera un cliente de correo configurado. Las capturas antes y después permitieron corregir una fila de deportes desigual y una portada que se extendía fuera de la primera pantalla a 390 × 664 px. Impeccable y Unslop revisaron la jerarquía, los controles y la transición entre la toma y la lista. Las 18 combinaciones de ancho e idioma comprobadas van de 320 a 1440 px. En 320 × 568 px se conserva el desplazamiento vertical para mantener legibles las acciones y tocar los controles sin recortes.

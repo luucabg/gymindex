@@ -1,5 +1,11 @@
 # Dirección de la web pública
 
+## Introducción en vídeo, 14/11/2026
+
+El botón «Ver demo de asistencia» abre un diálogo en la portada. La acción secundaria abre la demo interactiva y la principal lleva a la prueba gratuita. El vídeo usa capturas de gymindex con datos ficticios, planos de entrenamiento de Pexels y música y efectos de Mixkit. Los rótulos se leen con el sonido apagado. La secuencia de asistencia por foto mantiene visible el aviso de simulación. [Licencia de Pexels](https://www.pexels.com/license/) y [licencias de Mixkit](https://mixkit.co/license/).
+
+Se reutilizaron los botones y estilos de la portada y se eligieron un diálogo y un reproductor nativos. Los archivos de vídeo, póster y subtítulos se sirven desde el propio dominio con rutas versionadas. El vídeo de la web es 720p y pesa alrededor de 1,45 MB por idioma. La copia de entrega conserva 1080p.
+
 ## Ilustración de disciplinas y asistencia por foto, 14/11/2026
 
 La portada conserva la primera pantalla y las dos acciones. La ilustración de hilos se sitúa a la derecha en escritorio y debajo de las acciones en móvil. Cada disciplina selecciona una postura de dos deportistas. La secuencia se puede pausar y termina al llegar a Fitness. Con movimiento reducido, las posturas cambian directamente al seleccionarlas. La imagen estática inicial se genera a partir del mismo dibujo y se sirve desde el repositorio.
