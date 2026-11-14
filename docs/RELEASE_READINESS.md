@@ -1,5 +1,9 @@
 # Preparación del piloto de gymindex
 
+## 14/11/2026. Dispersión de puntos en el contorno
+
+El efecto usa el contorno del fotograma para orientar hacia fuera los puntos cercanos al cursor. En Chrome, la comparación de fotogramas a 1440 px comprobó la salida en el borde, un recorrido máximo de 8,5 px en esa zona y el retorno al retirar el ratón. [Auditoría y capturas](UX_UI_AUDIT.md).
+
 ## 14/11/2026. Puntero sutil y volumen de la demo
 
 Se comparó el movimiento del puntero en Chrome. En la muestra de escritorio, los puntos cercanos se desplazaron hasta 6,16 px, volvieron a su posición y conservaron su tamaño. Toque, pausa y movimiento reducido conservan su comportamiento. [Capturas y comprobaciones](UX_UI_AUDIT.md).

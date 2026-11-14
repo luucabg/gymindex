@@ -32,7 +32,11 @@ export function SportMotion({ locale, children }: { locale: Locale; children: Re
     const element = canvas.current;
     if (!element || typeof IntersectionObserver === "undefined") return;
     let onScreen = false;
-    const update = () => setVisible(onScreen && !document.hidden);
+    const update = () => {
+      const shouldDraw = onScreen && !document.hidden;
+      if (!shouldDraw) pointer.current = null;
+      setVisible(shouldDraw);
+    };
     const observer = new IntersectionObserver(([entry]) => {
       onScreen = entry.intersectionRatio >= .04;
       update();
@@ -126,6 +130,10 @@ export function SportMotion({ locale, children }: { locale: Locale; children: Re
     };
   }
 
+  function clearPointer() {
+    pointer.current = null;
+  }
+
   function toggle() {
     if (paused) {
       if (!cycling || index !== loaded) setIndex(0);
@@ -139,7 +147,7 @@ export function SportMotion({ locale, children }: { locale: Locale; children: Re
       {children}
       <div className="sport-illustration">
         <canvas width={696} height={456} ref={canvas} aria-hidden="true"
-          onPointerMove={move} onPointerLeave={() => { pointer.current = null; }}/>
+          onPointerMove={move} onPointerLeave={clearPointer} onPointerCancel={clearPointer}/>
         <div className="sport-illustration-caption">
           <span aria-hidden="true">{t.disciplines[Math.max(0, loaded)]}</span>
           <button type="button" className="sport-motion-toggle" aria-label={paused ? t.sportMotion.play : t.sportMotion.pause} onClick={toggle}>

@@ -1,5 +1,9 @@
 # Auditoría UX/UI de gymindex
 
+## 14/11/2026. Salida de puntos por el contorno
+
+La prueba en Chrome a 1440 px, con los mismos fotogramas, comparó reposo, centro y borde. El recorrido máximo subió de 6,2 a 6,9 px en el centro. Al apuntar al borde, algunos puntos salieron del contorno y el recorrido máximo fue de 8,5 px. Los puntos conservaron su tamaño y recuperaron su posición al salir el puntero o al cancelar el gesto. La entrada táctil dio la misma imagen que el reposo. Capturas y mediciones en `.local/hero-edge-20261114`.
+
 ## 14/11/2026. Respuesta del puntero y volumen del reproductor
 
 La comparación en Chrome, a 1440 px y con el mismo movimiento, midió un desplazamiento máximo de unos 6 px por punto. La primera calibración daba 4 px y la versión original llegaba a 96 px. La imagen conservó el contorno, el tamaño de los puntos y la respuesta local. Se comprobó el retorno al retirar el ratón y que el gesto táctil deja la figura en su movimiento habitual. Las capturas comparadas están en `.local/intro-hover-20261114`.

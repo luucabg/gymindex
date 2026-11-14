@@ -1,5 +1,9 @@
 # Estado vigente de gymindex
 
+## 14/11/2026. Puntos en el contorno de la portada
+
+El ratón desplaza un poco más los puntos cercanos. Algunos puntos del borde salen de la silueta y vuelven al apartarlo. [Verificación de la entrega](RELEASE_READINESS.md).
+
 ## 14/11/2026. Ajuste de puntos y volumen de la demo
 
 Al pasar el ratón, los puntos más cercanos giran ligeramente alrededor del cursor y recuperan su posición al apartarlo. Los MP4 `gymindex-intro-v3` incorporan una mezcla con 12 dB menos en español, inglés y portugués. [Verificación de la entrega](RELEASE_READINESS.md).

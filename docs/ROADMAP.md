@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 14/11/2026. Respuesta del contorno al ratón
+
+Dispersión localizada y retorno suave de los puntos junto al cursor. [Pruebas y publicación](RELEASE_READINESS.md).
+
 ## 14/11/2026. Interacción y sonido de portada
 
 Movimiento localizado alrededor del cursor y volumen reducido en el vídeo público. [Pruebas y publicación](RELEASE_READINESS.md).
