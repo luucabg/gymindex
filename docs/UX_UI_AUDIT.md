@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 14/11/2026. Respuesta del puntero y volumen del reproductor
+
+La comparación en Chrome, a 1440 px y con el mismo movimiento, midió un desplazamiento máximo de unos 4 px por punto, frente a 96 px en el mismo recorrido anterior. La imagen conservó el contorno, el tamaño de los puntos y la respuesta local. Se comprobó el retorno al retirar el ratón y que el gesto táctil deja la figura en su movimiento habitual. Las capturas comparadas están en `.local/intro-hover-20261114`.
+
+Earshot midió −26,3 LUFS en los tres MP4, frente a −14,1 LUFS en los anteriores. FFmpeg comprobó que la imagen coincide y que el audio queda sincronizado.
+
 ## 14/11/2026. Ilustración de disciplinas y anuncios de asistencia
 
 Se revisaron capturas reales antes y después en Chrome. A 1440 px la ilustración queda junto al titular. A 390 y 320 px queda debajo de las acciones. La prueba automática cubre reproducción, pausa por teclado, selección, movimiento reducido y detención fuera de la pantalla en Chrome y WebKit. Las capturas y los registros están en `.local/landing-particles-20261114`. Falta comprobar el movimiento en un iPhone físico.

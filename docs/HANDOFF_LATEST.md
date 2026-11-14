@@ -1,5 +1,9 @@
 # Entrega y reanudación
 
+## 14/11/2026. Ajuste del puntero y audio del vídeo
+
+`src/components/sport-illustration.ts` concentra el movimiento en un radio de 14 unidades internas. El reproductor usa MP4 v3, con la pista atenuada 12 dB, y carga los pósteres y subtítulos v2. `scripts/intro-media/verify.mjs` valida ambas versiones en Cloudflare. Los informes de sonido y las capturas comparadas se conservan en `.local/intro-hover-20261114`.
+
 ## 14/11/2026. Portada de puntos y anuncios de asistencia por foto
 
 Los escenarios deportivos están en `intro-media/sports`. Los originales, las instrucciones de extracción y las capturas de Playwright se conservan en `.local/landing-particles-20261114`. Usa `node scripts/intro-media/verify.mjs https://gymindex-media.gymindex-app.workers.dev` para comprobar los bytes y encabezados de las ilustraciones y el vídeo. Los créditos de las grabaciones se enlazan desde el pie de página.

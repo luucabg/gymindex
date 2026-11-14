@@ -1,5 +1,11 @@
 # Preparación del piloto de gymindex
 
+## 14/11/2026. Puntero sutil y volumen de la demo
+
+Se comparó el movimiento del puntero en Chrome. En la muestra de escritorio, los puntos cercanos se desplazaron hasta 4,15 px, volvieron a su posición y conservaron su tamaño. Toque, pausa y movimiento reducido conservan su comportamiento. [Capturas y comprobaciones](UX_UI_AUDIT.md).
+
+El vídeo v3 pasó de −14,1 a −26,3 LUFS en español, inglés y portugués. El audio coincidió en tiempo con la pista original y la imagen se copió sin recodificar. Cloudflare sirve la versión `2fe4bc23-18bf-4e0a-a1ee-f295d6499360`. El verificador comparó 23 recursos por bytes y pasó las peticiones por rangos, HEAD, errores y caché. Los archivos de vídeo v2 siguen disponibles para clientes con la versión anterior de la web.
+
 ## 14/11/2026. Portada animada y anuncios de asistencia por foto
 
 La portada dibuja movimientos de once disciplinas a partir de grabaciones de archivo. La ilustración responde al ratón y tiene pausa y una alternativa estática. Se verificaron los once WebP y los nueve recursos del reproductor en la versión `04b6fb4a-1943-47eb-b0a4-601044279ccd` de Cloudflare. Los WebP suman 611 008 bytes. Se cargan al mostrarse la ilustración y se sirve una imagen estática con la preferencia por movimiento reducido.

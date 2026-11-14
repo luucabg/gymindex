@@ -145,6 +145,7 @@ const videoCopy = [
   { locale: "pt", button: "Ver demo de presenças", title: "Conhece o gymindex", close: "Fechar vídeo", error: "Não foi possível carregar o vídeo.", retry: "Voltar a carregar" },
 ] as const;
 const mediaBase = 'https://gymindex-media.gymindex-app.workers.dev/gymindex-intro-v2-';
+const videoBase = 'https://gymindex-media.gymindex-app.workers.dev/gymindex-intro-v3-';
 
 for (const { locale, button, title, close } of videoCopy) {
   test(`Introduction video opens in place and plays the ${locale} file from the media host`, async ({ page, browserName }) => {
@@ -158,18 +159,19 @@ for (const { locale, button, title, close } of videoCopy) {
     const dialog = page.getByRole("dialog", { name: title });
     const player = dialog.locator("video");
     const media = mediaBase + locale;
+    const video = videoBase + locale + ".mp4";
     await expect(dialog).toBeHidden();
     expect(preOpen).toEqual([]);
     await trigger.click();
     await expect(page).toHaveURL(new RegExp(`/${locale}$`));
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole("button", { name: close })).toBeFocused();
-    await expect(player).toHaveAttribute("src", media + ".mp4");
+    await expect(player).toHaveAttribute("src", video);
     await expect(player).toHaveAttribute("poster", media + ".webp");
     await expect(player).toHaveAttribute("crossorigin", "anonymous");
     await expect(player.locator("track")).toHaveAttribute("srclang", locale);
     await expect(player).toHaveJSProperty("paused", true);
-    const file = await page.request.get(media + ".mp4", { headers: { Range: "bytes=0-255" } });
+    const file = await page.request.get(video, { headers: { Range: "bytes=0-255" } });
     expect(file.status()).toBe(206);
     expect(file.headers()["content-type"]).toContain("video/mp4");
     expect(file.headers()["cache-control"]).toContain("immutable");
@@ -203,7 +205,7 @@ test("Introduction video can be retried or bypassed after a playback error", asy
   const { button, title, error, retry } = videoCopy[0];
   let attempts = 0;
   if (browserName === "chromium") {
-    await page.route("**/gymindex-intro-v2-es.mp4", route => {
+    await page.route(videoBase + "es.mp4", route => {
       attempts++;
       return attempts === 1 ? route.abort() : route.continue();
     });

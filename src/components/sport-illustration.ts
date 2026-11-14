@@ -6,6 +6,7 @@ const frames = columns * rows;
 const fps = 16;
 const duration = (frames - 1) / fps;
 const repeat = duration + 0.38;
+const pointerRadiusSquared = 14 ** 2;
 
 const palette = ["#8fa3c3", "#7e94ba", "#6a82a9", "#526e9c", "#405e90", "#304f82", "#263d69"];
 type Pointer = { x: number; y: number };
@@ -74,30 +75,34 @@ export function createSportRenderer(canvas: HTMLCanvasElement) {
       const source = frameOffset(a), target = frameOffset(b);
       const paths = palette.map(() => new Path2D());
       const blend = immediate || !hasPainted ? 1 : .68;
+      const cursor = pointer && !immediate ? { x: pointer.x * width, y: pointer.y * height } : null;
       ctx.clearRect(0, 0, width, height);
 
       for (const point of points) {
         const next = clip[source + point.pixel] * (1 - mix) + clip[target + point.pixel] * mix;
         point.value += (next - point.value) * blend;
-        if (point.value < 34) continue;
+        if (point.value < 34) {
+          point.dx = point.dy = 0;
+          continue;
+        }
 
         let dx = 0, dy = 0;
-        if (pointer && !immediate) {
-          const vx = point.x - pointer.x * width;
-          const vy = point.y - pointer.y * height;
-          const distance = Math.sqrt(vx * vx + vy * vy);
-          if (distance < 40) {
-            const force = (1 - distance / 40) ** 1.25 * (27 + point.seed * 22);
-            dx = vx / (distance || 1) * force;
-            dy = vy / (distance || 1) * force;
+        if (cursor) {
+          const vx = point.x - cursor.x;
+          const vy = point.y - cursor.y;
+          const distanceSquared = vx * vx + vy * vy;
+          if (distanceSquared < pointerRadiusSquared) {
+            // Bend the dots around the pointer with a small outward drift.
+            const bend = (1 - distanceSquared / pointerRadiusSquared) ** 2 * (.3 + point.seed * .12);
+            dx = (.35 * vx - vy) * bend;
+            dy = (vx + .35 * vy) * bend;
           }
         }
-        point.dx = immediate ? 0 : point.dx * .66 + dx * .34;
-        point.dy = immediate ? 0 : point.dy * .66 + dy * .34;
+        point.dx = immediate ? 0 : point.dx + (dx - point.dx) * .42;
+        point.dy = immediate ? 0 : point.dy + (dy - point.dy) * .42;
 
         const ink = Math.min(palette.length - 1, Math.floor((point.value - 34) / 33));
-        const displacement = Math.max(Math.abs(point.dx), Math.abs(point.dy));
-        const radius = (point.radius + ink * .035) * (1 - Math.min(.34, displacement * .018));
+        const radius = point.radius + ink * .035;
         const x = point.x + point.dx, y = point.y + point.dy;
         const path = paths[ink];
         path.moveTo(x + radius, y);

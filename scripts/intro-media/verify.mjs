@@ -24,8 +24,10 @@ for (const locale of ['es', 'en', 'pt']) {
     await verifyAsset(`${name}.${ext}`, type);
   }
 
-  const path = '/' + name + '.mp4';
-  const original = readFileSync(resolve(directory, name + '.mp4'));
+  const activeVideo = `gymindex-intro-v3-${locale}.mp4`;
+  await verifyAsset(activeVideo, 'video/mp4');
+  const path = '/' + activeVideo;
+  const original = readFileSync(resolve(directory, activeVideo));
   for (const [range, start, end] of [
     ['bytes=0-1', 0, 1],
     ['bytes=128-255', 128, 255],
@@ -48,11 +50,11 @@ for (const locale of ['es', 'en', 'pt']) {
   await pastEnd.body?.cancel();
 }
 
-const missing = await get('/gymindex-intro-v2-fr.mp4');
+const missing = await get('/gymindex-intro-v3-fr.mp4');
 assert.equal(missing.status, 404);
-const write = await get('/gymindex-intro-v2-es.mp4', { method: 'POST' });
+const write = await get('/gymindex-intro-v3-es.mp4', { method: 'POST' });
 assert.equal(write.status, 405);
 
 const sportClips = readdirSync(resolve(directory, 'sports')).filter(name => name.endsWith('.webp'));
 for (const name of sportClips) await verifyAsset('sports/' + name, 'image/webp');
-console.log(`Verified ${9 + sportClips.length} assets, twelve range responses, HEAD, 416, 404 and 405 on ${server.origin}.`);
+console.log(`Verified ${12 + sportClips.length} assets, twelve range responses, HEAD, 416, 404 and 405 on ${server.origin}.`);

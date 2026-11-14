@@ -1,5 +1,9 @@
 # Estado vigente de gymindex
 
+## 14/11/2026. Ajuste de puntos y volumen de la demo
+
+Al pasar el ratón, los puntos más cercanos giran ligeramente alrededor del cursor y recuperan su posición al apartarlo. Los MP4 `gymindex-intro-v3` incorporan una mezcla con 12 dB menos en español, inglés y portugués. [Verificación de la entrega](RELEASE_READINESS.md).
+
 ## 14/11/2026. Portada de puntos y campaña de asistencia
 
 La portada muestra once disciplinas en movimiento y los puntos se apartan al pasar el ratón. Los archivos de animación se sirven desde Cloudflare. Los cinco anuncios de `Gymindex - Anuncios Meta - Asistencia por foto` muestran la confirmación de la lista de ejemplo y están disponibles en español, inglés y portugués. [Diseño](PUBLIC_SITE_DESIGN.md), [verificación de interfaz](UX_UI_AUDIT.md) y [estado publicado](RELEASE_READINESS.md).

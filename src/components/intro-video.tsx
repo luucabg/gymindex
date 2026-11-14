@@ -3,7 +3,7 @@
 import { Play, X } from "lucide-react";
 import { useId, useRef, useState, type MouseEvent } from "react";
 import { copy, type Locale } from "@/content/public-site";
-import { introMediaBase } from "@/content/intro-media";
+import { introMediaBase, introVideoBase } from "@/content/intro-media";
 import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
 
 const intro = {
@@ -53,7 +53,7 @@ export function IntroVideo({ locale, onInteractive }: {
     const video = player.current;
     if (!video) return;
     setFailed(false);
-    video.src = media + ".mp4";
+    video.src = introVideoBase + locale + ".mp4";
     if (reduce) video.load();
     else void video.play().catch(() => {});
   }
