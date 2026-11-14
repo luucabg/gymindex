@@ -93,9 +93,9 @@ export function createSportRenderer(canvas: HTMLCanvasElement) {
           const distanceSquared = vx * vx + vy * vy;
           if (distanceSquared < pointerRadiusSquared) {
             // Bend the dots around the pointer with a small outward drift.
-            const bend = (1 - distanceSquared / pointerRadiusSquared) ** 2 * (.3 + point.seed * .12);
-            dx = (.35 * vx - vy) * bend;
-            dy = (vx + .35 * vy) * bend;
+            const bend = (1 - distanceSquared / pointerRadiusSquared) ** 2 * (.42 + point.seed * .17);
+            dx = (.5 * vx - vy) * bend;
+            dy = (vx + .5 * vy) * bend;
           }
         }
         point.dx = immediate ? 0 : point.dx + (dx - point.dx) * .42;

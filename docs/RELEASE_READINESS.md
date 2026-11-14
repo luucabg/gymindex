@@ -2,7 +2,7 @@
 
 ## 14/11/2026. Puntero sutil y volumen de la demo
 
-Se comparó el movimiento del puntero en Chrome. En la muestra de escritorio, los puntos cercanos se desplazaron hasta 4,15 px, volvieron a su posición y conservaron su tamaño. Toque, pausa y movimiento reducido conservan su comportamiento. [Capturas y comprobaciones](UX_UI_AUDIT.md).
+Se comparó el movimiento del puntero en Chrome. En la muestra de escritorio, los puntos cercanos se desplazaron hasta 6,16 px, volvieron a su posición y conservaron su tamaño. Toque, pausa y movimiento reducido conservan su comportamiento. [Capturas y comprobaciones](UX_UI_AUDIT.md).
 
 El vídeo v3 pasó de −14,1 a −26,3 LUFS en español, inglés y portugués. El audio coincidió en tiempo con la pista original y la imagen se copió sin recodificar. Cloudflare sirve la versión `2fe4bc23-18bf-4e0a-a1ee-f295d6499360`. El verificador comparó 23 recursos por bytes y pasó las peticiones por rangos, HEAD, errores y caché. Los archivos de vídeo v2 siguen disponibles para clientes con la versión anterior de la web.
 

@@ -2,7 +2,7 @@
 
 ## 14/11/2026. Respuesta del puntero y volumen del reproductor
 
-La comparación en Chrome, a 1440 px y con el mismo movimiento, midió un desplazamiento máximo de unos 4 px por punto, frente a 96 px en el mismo recorrido anterior. La imagen conservó el contorno, el tamaño de los puntos y la respuesta local. Se comprobó el retorno al retirar el ratón y que el gesto táctil deja la figura en su movimiento habitual. Las capturas comparadas están en `.local/intro-hover-20261114`.
+La comparación en Chrome, a 1440 px y con el mismo movimiento, midió un desplazamiento máximo de unos 6 px por punto. La primera calibración daba 4 px y la versión original llegaba a 96 px. La imagen conservó el contorno, el tamaño de los puntos y la respuesta local. Se comprobó el retorno al retirar el ratón y que el gesto táctil deja la figura en su movimiento habitual. Las capturas comparadas están en `.local/intro-hover-20261114`.
 
 Earshot midió −26,3 LUFS en los tres MP4, frente a −14,1 LUFS en los anteriores. FFmpeg comprobó que la imagen coincide y que el audio queda sincronizado.
 
