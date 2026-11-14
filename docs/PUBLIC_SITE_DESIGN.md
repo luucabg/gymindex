@@ -1,5 +1,13 @@
 # Dirección de la web pública
 
+## Ilustración de disciplinas y asistencia por foto, 14/11/2026
+
+La portada conserva la primera pantalla y las dos acciones. La ilustración de hilos se sitúa a la derecha en escritorio y debajo de las acciones en móvil. Cada disciplina selecciona una postura de dos deportistas. La secuencia se puede pausar y termina al llegar a Fitness. Con movimiento reducido, las posturas cambian directamente al seleccionarlas. La imagen estática inicial se genera a partir del mismo dibujo y se sirve desde el repositorio.
+
+La búsqueda gratuita de 21st.dev `Editorial SaaS hero with animated line illustration and discipline controls` devolvió [SaaS Hero Section with 3D Sculpture](https://21st.dev/@kedhareswer/components/ink-orbit-hero). Se conserva la relación entre las acciones y una sola ilustración a su lado. Se prescinde de la rotación del titular, el fondo oscuro y el arrastre. La segunda búsqueda, `Photo camera product walkthrough capture and review`, devolvió [Product Tour](https://21st.dev/@laziekiki/components/product-tour). La demo mantiene el paso de captura, búsqueda y revisión en la misma superficie. Se consultaron `hero-section`, `tabs` y `stepper` en el catálogo público de UI Arc y la [referencia de su portada](https://uiarc.dev/components/blocks/hero-section/markdown). Se conservaron los controles nativos y los componentes propios.
+
+La demo usa la fotografía ficticia existente. El dedo pulsa el obturador y el barrido va marcando caras de izquierda a derecha. La etiqueta de simulación permanece visible. La consulta de disponibilidad abre un desplegable con la dirección de soporte, una acción para copiarla y un enlace para redactar en Gmail.
+
 ## Primera pantalla y recorridos de ejemplo, 13/11/2026
 
 El titular y las dos acciones conservan la composición centrada. La cabecera y el inicio ocupan la primera pantalla y el enlace inferior lleva a las disciplinas. La demostración fotográfica recupera el móvil con las manos de la versión anterior. El obturador y la aparición sucesiva de tres marcos muestran la toma y la búsqueda, con una duración total de 1,8 segundos. Con movimiento reducido se abre la revisión directamente.

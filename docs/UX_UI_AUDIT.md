@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 14/11/2026. Portada, consulta y revisión fotográfica
+
+La portada publicada usaba una flecha para llegar a las disciplinas y el enlace de disponibilidad dependía de que hubiera un cliente de correo configurado. Las capturas antes y después permitieron corregir una fila de deportes desigual y una portada que se extendía fuera de la primera pantalla a 390 × 664 px. Impeccable y Unslop revisaron la jerarquía, los controles y la transición entre la toma y la lista. Las 18 combinaciones de ancho e idioma comprobadas van de 320 a 1440 px. En 320 × 568 px se conserva el desplazamiento vertical para mantener legibles las acciones y tocar los controles sin recortes.
+
+Playwright comprueba la pausa, la selección y la reproducción, movimiento reducido, foco de teclado, recuperación de una imagen fallida y confirmación de la lista ficticia sin escrituras. También se comprobó el portapapeles en Chrome, la selección manual cuando se deniega el acceso y la apertura del acceso de Gmail con destinatario y asunto. Las pruebas no enviaron mensajes. Capturas y mediciones en `.local/landing-20261114`. La prueba móvil usa emulación.
+
 ## 13/11/2026. Primera pantalla completa y demostraciones
 
 Impeccable, Unslop y la revisión de movimiento se aplicaron sobre las capturas de Playwright CLI. La cuadrícula del panel dejaba etiquetas demasiado juntas a 320 px. Se ajustaron la cuadrícula y los nombres breves, y se comprobó que cada pestaña deja el panel y el resto de la página en su sitio. La etiqueta de simulación queda visible sobre la animación.

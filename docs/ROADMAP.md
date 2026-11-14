@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 14/11/2026. Portada y consulta de disponibilidad
+
+Animación de disciplinas, consulta de disponibilidad desde la web y secuencia de captura y revisión en la demo. El próximo hito del piloto se recoge en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md).
+
 ## 13/11/2026. Demostración ampliada
 
 La portada abre con una pantalla completa seguida de las disciplinas. La demo fotográfica recupera la toma animada y el panel público muestra los recorridos de una academia y del portal del alumno. El siguiente hito del piloto sigue descrito en [Asistencia por foto V2](ATTENDANCE_PHOTO_V2.md).

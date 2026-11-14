@@ -1,22 +1,26 @@
 "use client";
 
 import {useCallback,useEffect,useId,useImperativeHandle,useRef,useState,type CSSProperties,type Ref} from "react";
-import {useReducedMotion} from "motion/react";
-import {Check,RotateCcw,ScanFace} from "lucide-react";
+import {Camera,Check,RotateCcw,ScanFace} from "lucide-react";
 import {photoAttendance} from "@/content/photo-attendance";
 import type {Locale} from "@/content/public-site";
+import {usePrefersReducedMotion} from "./use-prefers-reduced-motion";
 
 const roster=["Aina Lago","Marta Serra","Noor Costa","Leo Vidal"];
 const initial=["Aina Lago","",""];
-const faces=[{x:19.5,y:27.5},{x:49.4,y:21.3},{x:71.5,y:32}];
+const faces=[
+  {x:19.5,y:27.5,status:"proposed"},
+  {x:49.4,y:21.3,status:"ambiguous"},
+  {x:71.5,y:32,status:"unknown"},
+];
 const ignored="ignore";
-const timing={capture:960,scan:840};
+const timing={capture:1180,scan:1020};
 type Stage="idle"|"loading"|"capture"|"scan"|"review"|"complete";
 export type PhotoDemoHandle={start:()=>void};
 
 export function PhotoDemo({locale,ref}:{locale:Locale;ref:Ref<PhotoDemoHandle>}){
   const t=photoAttendance[locale];
-  const reduce=useReducedMotion();
+  const reduce=usePrefersReducedMotion();
   const [stage,setStage]=useState<Stage>("idle");
   const [assignments,setAssignments]=useState(initial);
   const [manual,setManual]=useState("");
@@ -52,9 +56,8 @@ export function PhotoDemo({locale,ref}:{locale:Locale;ref:Ref<PhotoDemoHandle>})
     let current=true;
     photo.current?.decode().then(()=>{
       if(!current)return;
-      const skipMotion=Boolean(reduce)||window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      moveFocus.current=skipMotion&&document.activeElement===startButton.current;
-      setStage(skipMotion?"review":"capture");
+      moveFocus.current=reduce&&document.activeElement===startButton.current;
+      setStage(reduce?"review":"capture");
     },()=>{
       if(!current)return;
       setPhotoError(true);
@@ -93,9 +96,12 @@ export function PhotoDemo({locale,ref}:{locale:Locale;ref:Ref<PhotoDemoHandle>})
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img key={photoAttempt} ref={photo} src="/images/class-team.webp" alt={t.demoPhotoAlt} width={1672} height={941} loading={stage==="loading"?"eager":"lazy"} decoding="async"/>
       <span className="simulation-label">{t.demo}</span>
-      {stage==="capture"&&<div className="capture-phone" aria-hidden="true"><PhoneSilhouette/></div>}
+      {stage==="capture"&&<div className="capture-phone" aria-hidden="true"><CameraViewfinder/></div>}
       {stage==="scan"&&<span className="capture-scan" aria-hidden="true"/>}
-      {(stage==="scan"||stage==="review")&&faces.map(({x,y},index)=><span key={x} className="demo-face" style={{left:`${x}%`,top:`${y}%`,animationDelay:`${Math.round(timing.scan*x/100)}ms`}} aria-hidden="true"><span className="demo-face-index">{index+1}</span></span>)}
+      {(stage==="scan"||stage==="review")&&faces.map(({x,y,status},index)=><span key={status} className="demo-face" data-match={status} style={{left:`${x}%`,top:`${y}%`,animationDelay:`${Math.round(timing.scan*x/100)}ms`}} aria-hidden="true">
+        <svg viewBox="0 0 42 48" fill="none" preserveAspectRatio="none"><path d="M1 12V1H12M30 1H41V12M41 36V47H30M12 47H1V36" vectorEffect="non-scaling-stroke"/></svg>
+        <span className="demo-face-index">{index+1}</span>
+      </span>)}
     </div>
     <div className="capture-result-area">
       <span className="sr-only" aria-live="polite" aria-atomic="true">{progress}</span>
@@ -106,7 +112,7 @@ export function PhotoDemo({locale,ref}:{locale:Locale;ref:Ref<PhotoDemoHandle>})
           scene.current?.scrollIntoView({block:"nearest",behavior:"instant"});
           start();
         }}>
-          <ScanFace size={17} aria-hidden/>{progress||t.start}
+          {stage==="scan"?<ScanFace size={17} aria-hidden/>:<Camera size={17} aria-hidden/>}{progress||t.start}
         </button>
         {photoError&&<p className="photo-demo-error" role="alert">{t.photoError}</p>}
       </div>:stage==="review"?<>
@@ -147,15 +153,35 @@ export function PhotoDemo({locale,ref}:{locale:Locale;ref:Ref<PhotoDemoHandle>})
   </section>;
 }
 
-function PhoneSilhouette(){
+function CameraViewfinder(){
   const mask=useId();
-  return <svg viewBox="0 0 600 365" fill="none" aria-hidden="true">
-    <defs><mask id={mask}><rect width="600" height="365" fill="white"/><rect x="117" y="56" width="347" height="182" rx="13" fill="black"/></mask></defs>
-    <rect x="94" y="36" width="397" height="222" rx="26" fill="#17232b" stroke="#dce5e8" strokeWidth="2" mask={`url(#${mask})`}/>
-    <path d="M434 365L421 311C411 291 402 274 396 252L382 223C377 210 383 198 394 198C402 198 406 205 411 214L423 233L424 152C424 141 430 133 439 135C448 136 449 144 449 153L449 191C452 181 460 178 467 182C473 185 474 194 474 200C478 189 487 189 493 194C498 198 499 208 500 217C505 210 515 214 520 220C529 235 529 260 526 281L521 309L545 365Z" fill="#34454f" stroke="#bac6cd" strokeWidth="2"/>
-    <path d="M58 365L81 307C82 285 89 263 103 247L131 219C140 211 151 214 152 223C154 231 144 241 135 250L129 260L168 251C181 248 190 253 190 263C190 271 181 278 166 282L142 290C140 306 132 320 121 329L112 365Z" fill="#34454f" stroke="#bac6cd" strokeWidth="2"/>
-    <rect x="117" y="56" width="347" height="182" rx="13" stroke="#ffffff" strokeOpacity=".55" strokeWidth="1.5"/>
-    <circle className="capture-shutter" cx="477" cy="147" r="7" stroke="white" strokeWidth="2"/>
-    <path d="M137 92V75H154M427 75H444V92M137 202V219H154M427 219H444V202" stroke="white" strokeWidth="2" strokeLinecap="round"/>
+  return <svg viewBox="0 0 600 338" fill="none" aria-hidden="true">
+    <defs>
+      <mask id={mask}>
+        <rect width="600" height="338" fill="white"/>
+        <rect x="97" y="61" width="406" height="198" rx="12" fill="black"/>
+      </mask>
+    </defs>
+    <g className="capture-viewfinder">
+      <rect x="62" y="48" width="480" height="233" rx="28" fill="#10171e" opacity=".45" mask={`url(#${mask})`}/>
+      <rect x="64" y="42" width="479" height="236" rx="26" fill="#1b2632" stroke="#7b8b9e" strokeWidth="2" mask={`url(#${mask})`}/>
+      <rect x="69" y="47" width="469" height="226" rx="22" stroke="#4e5d6c"/>
+      <path d="M155 42h44m15 0h30" stroke="#95a2b0" strokeWidth="3" strokeLinecap="round"/>
+      <rect x="97" y="61" width="406" height="198" rx="12" stroke="#d6dfeb" strokeOpacity=".55"/>
+      <path d="M110 95V76h20m340 0h20v19M110 225v19h20m340 0h20v-19" stroke="#f8fafc" strokeWidth="2" strokeLinecap="round"/>
+      <path d="M232 76v168m136-168v168M110 127h380m-380 66h380" stroke="#f8fafc" strokeOpacity=".24"/>
+      <circle cx="82" cy="160" r="4" fill="#0e1924" stroke="#576b83"/>
+      <circle cx="522" cy="160" r="13" stroke="#f4f7fa" strokeWidth="1.8"/>
+      <circle className="capture-shutter" cx="522" cy="160" r="8.5" fill="#e4edfa"/>
+      <rect className="capture-exposure" x="98" y="62" width="404" height="196" rx="11" fill="#fff8e8"/>
+      <path d="M42 338l24-59c1-18 8-36 21-50l30-29c8-7 20-6 21 4 1 7-6 16-14 25l-16 19 32-10c11-3 22 1 23 10 1 9-7 14-16 17l-29 9c-4 13-13 29-26 38l-7 26Z" fill="#c59579" stroke="#8b6053" strokeWidth="1.5"/>
+      <path d="M84 284c9-4 16-11 19-22m4-14 20-5m-18-33 8 7" stroke="#a57260" strokeWidth="1.4" strokeLinecap="round"/>
+      <path d="M38 338l12-36 52 18-7 18Z" fill="#243857" stroke="#172737" strokeWidth="1.5"/>
+      <g className="capture-finger">
+        <path d="M485 338l9-47c-10-16-18-32-23-47l-11-21c-5-8-2-17 6-20 7-2 14 3 19 10l13 17 4-68c1-10 6-16 14-16 8 1 11 6 11 15l-1 41c5-9 14-10 20-4l3 12c5-6 13-5 17 1l2 11c8-1 14 3 17 12 6 19 1 47-11 68l-1 36Z" fill="#c59579" stroke="#8b6053" strokeWidth="1.5"/>
+        <path d="M511 154c4-3 9-2 11 3l-1 9c-4 3-8 2-11-1Zm14 47-2 21m25-12-2 18m20-8-1 14m-69 1c10 6 16 14 19 24" stroke="#a57260" strokeWidth="1.4" strokeLinecap="round"/>
+        <path d="M485 338l5-23 86 1 2 22Z" fill="#243857" stroke="#172737" strokeWidth="1.5"/>
+      </g>
+    </g>
   </svg>;
 }

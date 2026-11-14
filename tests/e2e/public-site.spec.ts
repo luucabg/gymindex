@@ -55,9 +55,11 @@ test("Public preview, calculator, simulated attendance and language work", async
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Tu academia, en un solo lugar.");
   const hero = page.locator(".hero");
   await expect(hero.locator(".hero-eyebrow svg")).toBeVisible();
-  await expect(hero.locator(".hero-eyebrow")).toHaveText("Demo de reconocimiento facial");
+  await expect(hero.locator(".hero-eyebrow")).toHaveText("Reconocimiento facial por foto");
   await expect(hero).not.toContainText("Team Atlas");
-  await expect(hero.getByRole("list")).toHaveCount(0);
+  const disciplines = hero.getByRole("list", { name: "Disciplinas", exact: true });
+  await expect(disciplines.getByRole("listitem")).toHaveCount(11);
+  await expect(hero.getByRole("link", { name: "Disciplinas", exact: true })).toHaveCount(0);
   const firstScreen = await hero.evaluate(section => ({
     bottom: section.getBoundingClientRect().bottom,
     viewport: visualViewport?.height ?? innerHeight,
@@ -69,10 +71,10 @@ test("Public preview, calculator, simulated attendance and language work", async
   await expect(page.locator("#recognition-title")).toBeInViewport();
   await expect(page.locator(".photo-demo")).toHaveAttribute("data-stage", "review");
   const product = page.locator("#producto");
-  const disciplines = page.getByRole("list", { name: "Disciplinas", exact: true });
-  await expect(disciplines.getByRole("listitem")).toHaveCount(11);
   expect(await disciplines.evaluate(list => {
-    const elements = [document.querySelector(".hero")!, list, document.querySelector("#asistencia")!, document.querySelector("#producto")!];
+    const hero = list.closest(".hero")!;
+    if (hero.lastElementChild !== list.parentElement || hero.nextElementSibling?.id !== "asistencia") return false;
+    const elements = [list, document.querySelector("#asistencia")!, document.querySelector("#producto")!];
     return elements.slice(1).every((element, index) => Boolean(elements[index].compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING));
   })).toBe(true);
   expect(await disciplines.evaluate(list => {
@@ -116,7 +118,7 @@ test("Public preview, calculator, simulated attendance and language work", async
 
   const recognition = page.locator("#asistencia");
   await expect(recognition.getByText("Demostración simulada", { exact: true })).toBeVisible();
-  await expect(recognition.getByRole("link", { name: "Consultar disponibilidad" })).toHaveAttribute("href", /^mailto:soporte@gymindex\.app\?/);
+  await expect(recognition.getByText("Consultar disponibilidad", { exact: true })).toBeVisible();
 
   await page.getByRole("tab", { name: "Judo y artes marciales", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Cada grado tiene su recorrido." })).toBeVisible();
@@ -131,6 +133,67 @@ test("Public preview, calculator, simulated attendance and language work", async
   await page.setViewportSize({ width: 320, height: 844 });
   await expect(page.locator("body")).toHaveJSProperty("scrollWidth", 320);
   expect(errors).toEqual([]);
+});
+
+test("Sports animation can be paused, selected and replayed", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.clock.install();
+  await page.goto("/es");
+  const hero = page.locator(".hero");
+  const sports = hero.getByRole("list", { name: "Disciplinas" });
+  const canvas = hero.locator("canvas");
+  const painting = () => canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL());
+  await expect(canvas).toHaveAttribute("data-painted", "true");
+  const initial = await painting();
+  const pause = hero.getByRole("button", { name: "Pausar animación" });
+  const play = hero.getByRole("button", { name: "Reproducir animación" });
+  await expect(sports.getByRole("button", { name: "Judo", exact: true })).toHaveAttribute("aria-pressed", "true", { timeout: 8000 });
+  await expect.poll(painting).not.toBe(initial);
+  await pause.press("Enter");
+  await expect(play).toBeFocused();
+  await sports.getByRole("button", { name: "Taekwondo" }).press("Enter");
+  await expect(sports.getByRole("button", { name: "Taekwondo" })).toHaveAttribute("aria-pressed", "true");
+  await expect(play).toBeVisible();
+  await sports.getByRole("button", { name: "Fitness" }).click();
+  await expect(sports.getByRole("button", { name: "Fitness" })).toHaveAttribute("aria-pressed", "true");
+  await play.press("Enter");
+  await expect(sports.getByRole("button", { name: "Jiu-jitsu" })).toHaveAttribute("aria-pressed", "true");
+  await expect(pause).toBeFocused();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(pause).toBeHidden();
+  await page.clock.runFor(4000);
+  await expect(sports.getByRole("button", { name: "Jiu-jitsu" })).toHaveAttribute("aria-pressed", "true");
+  await sports.getByRole("button", { name: "Aikido" }).click();
+  await expect(sports.getByRole("button", { name: "Aikido" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("Availability opens in-page with copy and webmail options", async ({ page, context }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: () => Promise.reject(new Error("Clipboard blocked")) },
+    });
+  });
+  await context.route("https://mail.google.com/**", route => route.fulfill({ body: "Webmail destination" }));
+  await page.goto("/es");
+  const contact = page.locator(".photo-contact");
+  const address = contact.getByText("soporte@gymindex.app", { exact: true });
+  await expect(address).toBeHidden();
+  const open = contact.getByText("Consultar disponibilidad", { exact: true });
+  await open.press("Enter");
+  await expect(address).toBeVisible();
+  await contact.getByRole("button", { name: "Copiar correo" }).click();
+  await expect(address).toBeFocused();
+  await expect(contact.getByRole("status")).toHaveText("Puedes copiar la dirección seleccionada.");
+  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe("soporte@gymindex.app");
+  const [gmail] = await Promise.all([context.waitForEvent("page"), contact.getByRole("link", { name: "Abrir Gmail" }).click()]);
+  await gmail.waitForLoadState();
+  const compose = new URL(gmail.url());
+  expect(compose.origin).toBe("https://mail.google.com");
+  expect(compose.searchParams.get("to")).toBe("soporte@gymindex.app");
+  expect(compose.searchParams.get("su")).toBe("Asistencia por foto");
+  await gmail.close();
+  await open.press("Enter");
+  await expect(address).toBeHidden();
 });
 
 test("Keyboard navigation and reduced motion preserve all content", async ({ page, isMobile }) => {
@@ -204,7 +267,7 @@ test("Product tabs keep the page fixed and show actual grades, attendance and fe
   const geometry = () => page.evaluate(() => ({
     height: document.documentElement.scrollHeight,
     frame: document.querySelector(".product-preview")!.getBoundingClientRect().height,
-    next: document.querySelector(".discipline-strip")!.getBoundingClientRect().top + scrollY,
+    next: document.querySelector("#academias")!.getBoundingClientRect().top + scrollY,
   }));
   const before = await geometry();
   for (const name of ["Alumnos", "Clases y asistencias", "Cuotas y cobros", "Sedes y personal", "Resumen"]) {
@@ -311,8 +374,10 @@ test("Photo demo animates the capture, lets the teacher correct and never upload
 });
 
 test("Reduced motion opens photo results without a flash or moving phone", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/es");
+  await expect(page.getByRole("button", { name: "Pausar animación" })).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const demo = page.locator(".photo-demo");
   await demo.getByRole("button", { name: "Probar con esta foto" }).press("Enter");
   await expect(demo).toHaveAttribute("data-stage", "review");

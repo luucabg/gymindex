@@ -1,5 +1,9 @@
 # Estado vigente de gymindex
 
+## 14/11/2026. Portada, contacto y demostración de asistencia
+
+Las once disciplinas se eligen al pie de la primera pantalla. La ilustración se puede pausar. El bloque de asistencia muestra la toma, el barrido y la revisión sobre la foto ficticia. «Consultar disponibilidad» muestra el correo y permite copiarlo o abrir Gmail. [Dirección de diseño](PUBLIC_SITE_DESIGN.md) y [pruebas de interfaz](UX_UI_AUDIT.md). El estado publicado se registra en [Preparación del piloto](RELEASE_READINESS.md).
+
 ## 13/11/2026. Primera pantalla completa y vista de academia
 
 La cabecera y el inicio ocupan la primera pantalla. Las disciplinas aparecen justo después. La demo de asistencia se inicia desde la portada o desde la foto y muestra la toma, la aparición de los marcos y la revisión. El panel público reúne los apartados de gestión y una muestra del portal del alumno, con registros de ejemplo en memoria. [Dirección de diseño](PUBLIC_SITE_DESIGN.md) y [pruebas de interfaz](UX_UI_AUDIT.md).
