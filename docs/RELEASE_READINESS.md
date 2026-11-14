@@ -4,6 +4,8 @@
 
 El efecto usa el contorno del fotograma para orientar hacia fuera los puntos cercanos al cursor. En Chrome, la comparación de fotogramas a 1440 px comprobó la salida en el borde, un recorrido máximo de 8,5 px en esa zona y el retorno al retirar el ratón. [Auditoría y capturas](UX_UI_AUDIT.md).
 
+Producción y staging sirven el commit `22990469c356bbbae494965adf0500b3ad617f19`. Se verificaron ambos dominios, las comprobaciones de Vercel y la [CI del commit](https://github.com/luucabg/gymindex/actions/runs/43623356752). Pasaron 18 pruebas del reproductor y de la animación sobre gymindex.app. La prueba geométrica en los dos entornos confirmó la salida y el retorno de los puntos, la respuesta limitada al área del cursor y la imagen sin desplazamiento al tocar. Se usó WebKit emulado para la comprobación móvil.
+
 ## 14/11/2026. Puntero sutil y volumen de la demo
 
 Se comparó el movimiento del puntero en Chrome. En la muestra de escritorio, los puntos cercanos se desplazaron hasta 6,16 px, volvieron a su posición y conservaron su tamaño. Toque, pausa y movimiento reducido conservan su comportamiento. [Capturas y comprobaciones](UX_UI_AUDIT.md).
