@@ -1,5 +1,11 @@
 # Entrega y reanudación
 
+## 14/11/2026. Introducción y anuncios
+
+Producción sirve `94ff6ef`. «Ver demo de asistencia» abre un vídeo de 17,5 segundos con subtítulos en español, inglés o portugués y acceso a la demostración interactiva. Los tres vídeos web se cargan bajo demanda desde `public/media/gymindex-intro-v2-*`. Para cambiar el montaje o los subtítulos, incrementar la versión de la ruta por la caché de los archivos.
+
+Los cinco anuncios y las tres introducciones en 1080p se entregaron en el Escritorio, en `Gymindex - Videos Meta y Web`. Los anuncios se grabaron en una academia ficticia. Los planos de entrenamiento y el audio se documentan en el archivo de licencias de la entrega. Fuentes de montaje, medidas y capturas en `.local/gymindex-films-20261114`. [Verificación de la aplicación](RELEASE_READINESS.md).
+
 ## 14/11/2026. Portada, asistencia por foto y contacto
 
 La portada publicada desde `0da16f4` muestra once disciplinas seleccionables al pie. La ilustración se puede pausar. La demo pública muestra el obturador, el barrido y tres caras ficticias para revisar. La consulta de disponibilidad abre la dirección de soporte y permite copiarla o redactar en Gmail. No requiere migración. [Publicación y pruebas](RELEASE_READINESS.md).

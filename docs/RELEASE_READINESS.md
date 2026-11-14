@@ -1,5 +1,13 @@
 # Preparación del piloto de gymindex
 
+## 14/11/2026. Introducción en vídeo de la portada
+
+Producción sirve `94ff6ef629fe834ed7392f31e1cac4cbac443c7a` en `dpl_F9vNPkjMrCRejtcAoygrLJvwabBG`. Se comprobaron el alias, la puerta de Vercel y la [CI del mismo commit](https://github.com/luucabg/gymindex/actions/runs/43566530344). Pasaron 147 pruebas unitarias, 138 de base de datos, tipos, lint y compilación. Esta entrega no requiere migraciones.
+
+Pasaron 74 recorridos públicos en la compilación local y 15 sobre gymindex.app. Se reprodujeron y adelantaron los vídeos en Chrome con vista de escritorio, móvil y paisaje. En WebKit de Windows se verificaron el diálogo, el foco y el aviso de error simulado. Queda pendiente la reproducción en un iPhone físico.
+
+Los nueve archivos del reproductor coinciden con el commit por SHA-256. Los tres MP4 responden por rangos y pesan entre 1,41 y 1,45 MB. El vídeo se descarga al abrir el diálogo. La prueba de asistencia por foto es una simulación. Capturas y registros de publicación en `.local/gymindex-films-20261114`.
+
 ## 14/11/2026. Portada, asistencia por foto y contacto
 
 Producción sirve `0da16f46f6812a875904403e4b7413eb897eca89` en `dpl_FJoBoteiGvBTMrYCqMYfGs447DCH`. Se verificaron el alias gymindex.app, la puerta de Vercel y la [CI del mismo commit](https://github.com/luucabg/gymindex/actions/runs/43558730153). Pasaron 147 pruebas unitarias, 138 de base de datos, tipos, lint y compilación.
