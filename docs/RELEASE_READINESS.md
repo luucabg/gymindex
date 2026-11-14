@@ -6,6 +6,8 @@ La portada dibuja movimientos de once disciplinas a partir de grabaciones de arc
 
 La puerta local completó 147 pruebas unitarias, 138 de base de datos, tipos, lint y compilación. Se probaron el movimiento y los controles en escritorio y emulación móvil. El documento de [auditoría UX/UI](UX_UI_AUDIT.md) indica dónde consultar las capturas y qué falta probar en un dispositivo físico.
 
+Producción sirve `c0926f553a40e6f3779689328a57687ecd97dc8f` en `dpl_45eoUdJiM4F9B6msUJjB29MyfBNs`. Se comprobaron el dominio, la puerta del mismo despliegue y la [CI del commit](https://github.com/luucabg/gymindex/actions/runs/43616603842). Pasaron 77 recorridos sobre la compilación local y 24 sobre gymindex.app. El navegador confirmó el origen de las ilustraciones, la publicación de sus créditos y la reproducción del vídeo por idioma. Al registrar esta evidencia, staging compilaba el mismo commit en `dpl_7vUieFaCxAanU3u8T1nSSySp59Xy`.
+
 En los tres idiomas la demo confirma la lista de ejemplo a partir de la foto y omite una cara desconocida. Las quince exportaciones verticales enseñan ese recorrido, mantienen el aviso de simulación y se entregan como MP4. Los informes de grabación y sonido están en `.local/gymindex-meta-photo-20261114`.
 
 ## 14/11/2026. Introducción alojada en Cloudflare

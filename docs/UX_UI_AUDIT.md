@@ -4,6 +4,8 @@
 
 Se revisaron capturas reales antes y después en Chrome. A 1440 px la ilustración queda junto al titular. A 390 y 320 px queda debajo de las acciones. La prueba automática cubre reproducción, pausa por teclado, selección, movimiento reducido y detención fuera de la pantalla en Chrome y WebKit. Las capturas y los registros están en `.local/landing-particles-20261114`. Falta comprobar el movimiento en un iPhone físico.
 
+La inspección local comprobó las once disciplinas y la recuperación tras interrumpir la descarga. Con movimiento reducido las ilustraciones adicionales se descargaron al elegirlas. En las capturas del puntero se vació la zona cercana al ratón y los puntos volvieron al retirarlo. En la primera pasada en desarrollo la prueba de precios superó el límite de tiempo en Chrome móvil. Pasó al repetirla y también en la compilación local y en producción.
+
 La grabación en español, inglés y portugués pasó por la revisión de coincidencias y la confirmación de la lista de ejemplo en la demo. El navegador registró cero envíos. Los anuncios imprimen los pasos en pantalla y mantienen el aviso durante la simulación. Los fotogramas de comprobación están en `.local/gymindex-meta-photo-20261114/qa`.
 
 ## 14/11/2026. Reproductor con alojamiento externo
