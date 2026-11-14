@@ -6,6 +6,12 @@ El Worker `gymindex-media` sirve los tres MP4, tres subtítulos y tres pósteres
 
 La aplicación local pasó los 74 recorridos públicos con el alojamiento externo. Playwright CLI reprodujo y adelantó el vídeo en cuatro tamaños. La captura de red confirma que las peticiones de los archivos empiezan al abrir el diálogo. Queda pendiente comprobarlo en un iPhone físico.
 
+Producción sirve `cddc1c239c57186ad3374cb0a6cdef7365980d21` en `dpl_FGXHrxoPz4PEsjyGJ3aip9C9tEhT`. Pasaron la [CI del mismo commit](https://github.com/luucabg/gymindex/actions/runs/43608368773), la puerta de Vercel con 147 pruebas unitarias, 138 de base de datos, tipos, lint y compilación, y 15 recorridos sobre gymindex.app. Las seis rutas antiguas de los MP4 en Vercel devuelven 404. El navegador descarga el contenido directamente de Cloudflare. El registro de red y las capturas publicadas están en `.local/gymindex-intro-cdn`.
+
+Staging sirve el mismo commit en `dpl_8mPBQ93Nph9kaXB1k4Yb3cTivhDz`. Pasaron la puerta de Vercel y doce pruebas del reproductor en staging.gymindex.app.
+
+Los cinco anuncios nuevos tienen versiones en español, inglés y portugués. FFmpeg decodificó las quince entregas en 1080 × 1920. La revisión de fotogramas comprobó las acciones, textos y cierre en cada idioma. Earshot midió el audio a −14,0 LUFS, con picos entre −2,8 y −2,1 dBTP. Las páginas de registro devuelven 200 en los tres idiomas. El rendimiento de la campaña se medirá con altas reales cuando se publique en Meta. Archivos y guía en el Escritorio, carpeta `Gymindex - Anuncios Meta - Campana 02`.
+
 ## 14/11/2026. Introducción en vídeo de la portada
 
 La primera publicación del reproductor fue `94ff6ef629fe834ed7392f31e1cac4cbac443c7a` en `dpl_F9vNPkjMrCRejtcAoygrLJvwabBG`. Se comprobaron el alias, la puerta de Vercel y la [CI del mismo commit](https://github.com/luucabg/gymindex/actions/runs/43566530344). Pasaron 147 pruebas unitarias, 138 de base de datos, tipos, lint y compilación. Esta entrega no requiere migraciones.
