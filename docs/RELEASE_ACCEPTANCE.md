@@ -1,5 +1,13 @@
 # Aceptación del piloto
 
+## 18/11/2026. Aceptación física de la primera clase y Square
+
+Comparadas las capturas del iPhone con el registro de asistencia y los estados del contrato, la factura, la tarjeta y la baja. La lectura de esta prueba ficticia se puede repetir desde la raíz con `node --experimental-strip-types .local/iphone-acceptance-20261118/payment-status.mjs`. El registro local está en `.local/iphone-acceptance-20261118/latest-payment-status.local.json`. [Resultados y límites](RELEASE_READINESS.md).
+
+El titular confirmó la apertura desde el icono instalado.
+
+La regresión de la segunda factura de Dublín está en `tests/square-evidence.test.ts`. `tests/db/square-ledger.test.ts` comprueba acceso en revisión sin pago, confirmación posterior y registro único en la base. En staging se usó una suscripción ficticia anterior con una renovación ya cobrada en Sandbox, avisos firmados generados para la prueba y un contrato ficticio aparte para el rechazo de tarjeta. La comprobación posterior de ese contrato es de lectura. [Alcance y resultados](RELEASE_READINESS.md).
+
 ## 08/11/2026. Entrada pública y contratación sin tarjeta
 
 Pruebas versionadas: tests/e2e/public-entry.spec.ts, public-header.spec.ts y public-site.spec.ts. La nueva configuración pública se ejecuta con node node_modules/@playwright/test/cli.js test --config playwright.public.config.ts. Arranca su servidor local con proveedores desactivados. Para usar la compilación ya arrancada, definir GYMINDEX_PUBLIC_BASE_URL=http://127.0.0.1:3001. También acepta únicamente los dos dominios autorizados; los casos son de lectura y demos locales, sin enviar formularios de cuenta o pago. No representa una nueva prueba de alta real con correo.

@@ -1,5 +1,11 @@
 # Entrega y reanudación
 
+## 18/11/2026. Renovación de Dublín y prueba física en iPhone
+
+La primera lista y el primer pago de prueba, cambio de tarjeta y baja de Square Sandbox tienen evidencia física y de servidor. El titular confirmó la apertura desde el icono instalado.
+
+`squareInvoiceDates` concilia la segunda factura de Dublín con el período mensual acordado. Un aviso de pago y otro de fallo tardío, ambos repetidos, dejaron una sola renovación confirmada. Se conservan los eventos originales para auditoría. Sigue pendiente la validación con un vendedor real y su abono autorizado. [Resultados, versión y alcance](RELEASE_READINESS.md).
+
 ## 18/11/2026. Vídeo, demo por foto y primera clase
 
 `LandingOpening` enlaza la simulación con foto de ejemplo y abre por separado el reproductor del idioma. `SportMotion` conserva la disciplina seleccionada en pantallas estrechas o táctiles y pausa el dibujo bajo el reproductor. Los recursos siguen en Cloudflare y el despliegue usa el esquema de base de datos vigente.

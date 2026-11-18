@@ -1,5 +1,11 @@
 # Preparación de Square real
 
+## Actualización del 18 de noviembre de 2026
+
+El iPhone físico pasó el primer pago, el cambio de tarjeta y la baja en Sandbox. La segunda factura de una suscripción anterior en Dublín se recuperó con el conciliador corregido y amplió el acceso hasta el 18/12. Los avisos repetidos y tardíos conservaron los dos pagos ya hechos en Sandbox, uno por ciclo. La tarjeta de rechazo se comprobó en el alta alojada y se simuló el rechazo de una renovación en la base aislada. [Ficha de aceptación](RELEASE_READINESS.md).
+
+La activación sigue condicionada al vendedor, la sede y la comprobación del abono. El código de la renovación carece de cambios en configuración de cobros o esquemas de base de datos. [Condiciones para activar](#condiciones-pendientes-para-activar).
+
 ## Actualización del 1 de noviembre de 2026
 
 El informe separa `pending.preparation`, `pending.authorization` y
@@ -83,13 +89,12 @@ no contiene secretos ni datos de pagadores.
 
 ## Condiciones pendientes para activar
 
-1. Completar Safari físico y demostrar los recorridos de autenticación, fechas,
-   renovación, rechazo y baja. La respuesta de soporte no es un requisito por sí
-   misma. El error del simulador STORE y las fechas antiguas deben quedar resueltos
-   o delimitados con evidencia suficiente para el alcance que se autorice; no se
-   ocultan errores ni se trasladan desfases de un día a contratos reales.
+1. Revisar el alcance autorizado a partir de la segunda factura de Dublín ya
+   conciliada, el rechazo comprobado en el alta y la renovación rechazada simulada
+   en base aislada. El error del simulador STORE y las discrepancias históricas
+   ajenas a este contrato requieren una revisión para el alcance que se autorice.
    [Consulta pública sin identificadores](https://developer.squareup.com/forums/t/sandbox-store-challenge-typeerror-and-monthly-cancellation-date-mismatch/28325)
-   conservada. SQUARE_SANDBOX_INCIDENTS distingue las correcciones propias y lo
+   y SQUARE_SANDBOX_INCIDENTS distinguen las correcciones propias y lo
    que aún no se ha verificado. Un token OK no sustituye un pago confirmado.
 2. Identificar vendedor y sede reales habilitados. Puede ser otro vendedor
    distinto de Felipe. No declarar una categoría jurídica falsa ni deducir

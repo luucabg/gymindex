@@ -110,8 +110,17 @@ test('Square contracts isolate siblings and merchants; leases, idempotency, arre
   for(let i=0;i<4;i++){
    const invoice='invoice-'+i;await db.query("select public.bind_square_resource($1,$2,$3,'invoice',$4)",[job.id,job.attempts,a.id,invoice]);
    if(i===3)await db.query("select public.bind_square_resource($1,$2,$3,'payment','payment-current')",[job.id,job.attempts,a.id]);
-   const apply=()=>db.query("select public.apply_square_period($1,$2,$3,$4,12000,(((now() at time zone 'Europe/Madrid')::date-1)+($5-3)*interval '1 month')::date,(((now() at time zone 'Europe/Madrid')::date-1)+($5-3)*interval '1 month')::date,(((now() at time zone 'Europe/Madrid')::date-1)+($5-2)*interval '1 month')::date,$6,false,$7)",[job.id,job.attempts,a.id,invoice,i,i===3?'confirmed':'failed',JSON.stringify(i===3?[{id:'payment-current',amount:12000,paid_at:new Date().toISOString()}]:[])]);
-   await apply();await apply();
+   const apply=(paid:boolean)=>db.query("select public.apply_square_period($1,$2,$3,$4,12000,(((now() at time zone 'Europe/Madrid')::date-1)+($5-3)*interval '1 month')::date,(((now() at time zone 'Europe/Madrid')::date-1)+($5-3)*interval '1 month')::date,(((now() at time zone 'Europe/Madrid')::date-1)+($5-2)*interval '1 month')::date,$6,false,$7)",[job.id,job.attempts,a.id,invoice,i,paid?'confirmed':'failed',JSON.stringify(paid?[{id:'payment-current',amount:12000,paid_at:new Date().toISOString()}]:[])]);
+   if(i===3){
+    await apply(false);
+    await db.query("select public.apply_square_sync($1,$2,$3,'ACTIVE',null)",[job.id,job.attempts,a.id]);
+    await asUser(db,owner);
+    const refused=(await db.query<{data:{decision:string;reason:string;valid_until:string|null}}>('select public.student_financial_position($1) data',[a.student])).rows[0].data;
+    assert.deepEqual([refused.decision,refused.reason,refused.valid_until],['review','failed',null]);
+    assert.equal((await db.query('select id from public.payments')).rows.length,0);
+    await db.exec('reset role;set role service_role');
+   }
+   await apply(i===3);await apply(i===3);
   }
   await db.query("select public.apply_square_sync($1,$2,$3,'ACTIVE',null)",[job.id,job.attempts,a.id]);
   await asUser(db,owner);let position=(await db.query<{data:{overdue_amount:number;decision:string}}>('select public.student_financial_position($1) data',[a.student])).rows[0].data;

@@ -9,6 +9,24 @@ export function nextSquareMonth(anchor:string,date:string){
  const boundary=(n:number)=>{const first=new Date(Date.UTC(year,month-1+n,1)),last=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();first.setUTCDate(Math.min(day,last));return first.toISOString().slice(0,10);};
  if(offset<0||offset>120||boundary(offset)!==date)throw new Error('square_period_unverified');return boundary(offset+1);
 }
+
+function matchesInvoicedPeriod(invoiceId:string,sub:SquareSubscription,end:string){
+ const {invoice_ids:invoices,charged_through_date:through}=sub;
+ if(!invoices||!through)return false;
+ const laterInvoices=invoices.indexOf(invoiceId);
+ if(laterInvoices<0||laterInvoices>120||laterInvoices!==invoices.lastIndexOf(invoiceId))return false;
+ // Square lists the newest invoice first. Its invoiced-through date must agree
+ // with the candidate period and the number of newer invoices.
+ for(let i=0;i<laterInvoices;i++){
+  if(end>=through)return false;
+  end=nextSquareMonth(sub.start_date,end);
+ }
+ // Sandbox has also returned the next boundary itself. Both values identify
+ // the same period; payment confirmation still comes from the completed tender.
+ const lastDay=new Date(Date.parse(end+'T00:00:00Z')-86400000).toISOString().slice(0,10);
+ return through===lastDay||through===end;
+}
+
 export function squareInvoiceDates(invoice:SquareInvoice,sub:SquareSubscription){
  if(invoice.subscription_id!==sub.id||invoice.location_id!==sub.location_id||invoice.primary_recipient?.customer_id!==sub.customer_id)throw new Error('square_invoice_mismatch');
  const requests=invoice.payment_requests;
@@ -17,24 +35,28 @@ export function squareInvoiceDates(invoice:SquareInvoice,sub:SquareSubscription)
  if(!due||!/^\d{4}-\d{2}-\d{2}$/.test(due)||(sub.monthly_billing_anchor_date&&sub.monthly_billing_anchor_date!==Number(sub.start_date.slice(-2))))throw new Error('square_period_unverified');
  // The invoice and subscription have independent timezones. Square Sandbox uses
  // UTC invoices even for a European subscription, so midnight can be the day before.
- // Match an unchanged monthly boundary, never a payment timestamp or array order.
- const candidates:string[]=[];
+ // Match an unchanged monthly boundary without using the payment timestamp.
+ const candidates:{start:string;end:string}[]=[];
  for(const shift of [-1,0,1]){
   const date:Date=new Date(due+'T00:00:00Z');date.setUTCDate(date.getUTCDate()+shift);const start:string=date.toISOString().slice(0,10);
-  try{nextSquareMonth(sub.start_date,start);}catch{continue;}
+  let end:string;
+  try{end=nextSquareMonth(sub.start_date,start);}catch{continue;}
   if(invoice.sale_or_service_date&&invoice.sale_or_service_date!==start)continue;
   // A due date already on the unchanged calendar anchor is authoritative too.
   // Sandbox invoices generated after UTC midnight retain this date instead of
   // the previous UTC date observed for invoices generated before midnight.
-  if(start===due){candidates.push(start);continue;}
+  if(start===due){candidates.push({start,end});continue;}
   if(!sub.timezone||!invoice.timezone)continue;
   const midnight=Date.parse(start+'T00:00:00Z');let instant=midnight;
   const formatter=new Intl.DateTimeFormat('en-GB',{timeZone:sub.timezone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
   for(let n=0;n<3;n++){const p=Object.fromEntries(formatter.formatToParts(new Date(instant)).map(p=>[p.type,p.value]));const local=Date.parse(`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}Z`);instant+=midnight-local;}
-  if(new Intl.DateTimeFormat('sv-SE',{timeZone:invoice.timezone}).format(new Date(instant))===due)candidates.push(start);
+  const matchesLocalMidnight=new Intl.DateTimeFormat('sv-SE',{timeZone:invoice.timezone}).format(new Date(instant))===due;
+  if(matchesLocalMidnight){candidates.push({start,end});continue;}
+  // A renewal can retain the old UTC billing slot after a clock change.
+  if(shift===1&&start!==sub.start_date&&invoice.timezone==='UTC'&&sub.timezone!=='UTC'&&matchesInvoicedPeriod(invoice.id,sub,end))candidates.push({start,end});
  }
  if(candidates.length!==1)throw new Error('square_period_unverified');
- return{start:candidates[0],end:nextSquareMonth(sub.start_date,candidates[0]),due};
+ return{...candidates[0],due};
 }
 export function squareInvoicePeriod(invoice:SquareInvoice,sub:SquareSubscription,amount:number,enrolmentFee=0){
  const period=squareInvoiceDates(invoice,sub);

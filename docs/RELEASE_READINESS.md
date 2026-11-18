@@ -1,5 +1,27 @@
 # Preparación del piloto de gymindex
 
+## 18/11/2026. Renovación Square de Dublín
+
+| Recorrido | Implementación y prueba local | Sandbox alojado | Entorno publicado, bloqueo y evidencia |
+| --- | --- | --- | --- |
+| Renovación de 12 € tras el cambio de hora | `square-evidence.ts` exige que la factura pertenezca al historial ordenado por Square y que su posición y la fecha facturada indiquen el mismo período mensual. La regresión reproduce el rechazo original y falla si hay fechas, importes o relaciones incompatibles. | La factura que Square ya había cobrado el 17/11 UTC quedó conciliada con el ejecutor corregido. La cobertura se amplió del 18/11 al 18/12. Quedaron dos períodos y dos pagos, uno inicial y uno de renovación. | `dublin-replay-local.local.json`. No requiere migración. El caso corresponde a otra suscripción que la del iPhone. |
+| Aviso repetido y fallo recibido después del pago | El conciliador consulta la factura y los pagos de Square; solo el importe confirmado concede cobertura. Una prueba de DB comprueba que un período rechazado queda en revisión, y pasa a autorizado cuando se confirma el pago, incluso si se repite la conciliación. | El receptor alojado aceptó dos entregas idénticas por aviso y guardó una fila por identificador. Se procesaron tanto el aviso de pago como el fallo tardío simulado contra la factura ya pagada en Sandbox. Hubo dos pagos en total tras ambas operaciones. La firma inválida recibió HTTP 400. | `dublin-replay-local.local.json` y `tests/db/square-ledger.test.ts`. Se conserva el fallo original para auditoría. |
+| Tarjeta rechazada en el alta | El intento rechazado se retira y permite probar otra tarjeta. | Chrome con tamaño de iPhone en staging y tarjeta oficial de Sandbox. La página indicó el rechazo, ofreció reiniciar el pago seguro y, al actualizar el estado, la cuota seguía sin confirmar. La base confirma cero cobros, cero suscripciones y cero cobertura. | `dublin-decline-result.local.json` y capturas en `.local/iphone-acceptance-20261118`. Se simuló el rechazo en una renovación automática en la base aislada. El rechazo externo corresponde al alta. |
+
+La verificación local completó 148 pruebas unitarias, 138 pruebas de base de datos, tipos, lint y compilación. La salida está en `renewal-final-gate.log` en la misma carpeta de pruebas.
+
+El análisis previo encontró 60 avisos fallidos históricos en Sandbox, de los cuales 17 procedían de esta suscripción. La comprobación por recursos encontró cero en la cuota del iPhone. Se recuperó la factura concreta de Dublín y se conservaron las incidencias históricas. Antes de abrir cobros reales queda verificar la sede, el vendedor y el primer abono de producción con autorización específica. [Condiciones para activar](SQUARE_PRODUCTION_PREPARATION.md#condiciones-pendientes-para-activar).
+
+## 18/11/2026. Primera clase y Square en un iPhone físico
+
+Las capturas del titular muestran la presencia marcada durante la desconexión, la marca conservada al volver la red y «Lista guardada» con 1/1. En staging se comprobó el alta terminada, la clase realizada y una sola presencia manual en la base.
+
+El iPhone completó un pago ficticio de 12 € y mostró «Acceso autorizado» después de la conciliación, unos cuatro minutos después de confirmarse el pago en Square Sandbox. El cambio de la Visa de prueba a la Mastercard quedó en la misma suscripción. Se comprobaron una factura pagada, un pago y una sola suscripción. Gymindex y Square muestran la baja al final del período el 18/12/2026. Se conserva el período pagado y el justificante figura como enviado.
+
+Una primera apertura mostró el aviso de enlace caducado. Se reprodujo el mismo texto en una sesión nueva que abre la página sin el enlace completo. El enlace de esta cuota siguió vigente en las comprobaciones posteriores y permitió completar el recorrido. La causa exacta de la primera apertura queda sin confirmar.
+
+El ensayo se realizó en staging con datos ficticios y Square Sandbox. El titular confirmó la apertura desde el icono instalado en el iPhone. La activación de cobros reales requiere completar la verificación del vendedor propio en Square. [Guion y registro técnico](RELEASE_ACCEPTANCE.md).
+
 ## 18/11/2026. Vídeo, demo por foto y alta hasta la primera clase
 
 El commit `dd4e8887b91f45984b19b504c48e3c37dabb8af4` está publicado en gymindex.app y staging.gymindex.app. Ambos alias apuntan a despliegues que completaron la verificación de ese commit. Producción usa `dpl_BPbbvceLMMHFRzeL1w1BygcD3PRA` y staging `dpl_CWWMmVyern8AivpjCH3UuV1emyRB`. [CI del commit](https://github.com/luucabg/gymindex/actions/runs/44315429471).

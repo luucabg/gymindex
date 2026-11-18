@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 18/11/2026. Cierre de la comprobación móvil y la renovación de Dublín
+
+El titular confirmó la apertura desde el icono instalado. En Sandbox se comprobó la renovación de Dublín con un desfase de fecha, la conservación del acceso al repetir avisos y el rechazo de una tarjeta durante el alta. Para el piloto de cobros reales queda verificar el vendedor, la sede y el primer abono autorizado. [Evidencia y pendientes](RELEASE_READINESS.md).
+
 ## 18/11/2026. Del registro a la primera clase
 
 Abrir el panel tras guardar una sede, mantener disponible el horario semanal y mostrar las tareas iniciales desde el Resumen. En portada, separar vídeo y simulación por foto y limitar las descargas de la animación táctil a las disciplinas que se ven. [Verificación y publicación](RELEASE_READINESS.md).

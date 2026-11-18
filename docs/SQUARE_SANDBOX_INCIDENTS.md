@@ -1,5 +1,9 @@
 # Incidencias de Square Sandbox, 24/10/2026
 
+## 18/11/2026. Renovación posterior al cambio de hora en Dublín
+
+Se recuperó la segunda factura de una suscripción ficticia iniciada en octubre. El período y el pago permanecieron correctos tras repetir un aviso de pago y otro de fallo tardío. El cambio de tarjeta en iPhone se completó en otra suscripción ficticia. [Resultados, condiciones y límites actuales](RELEASE_READINESS.md).
+
 ## 27/10/2026. Resultado publicado del intento independiente
 
 ff57543 publicado en ambos dominios, CI 40520816272 y puertas de despliegue

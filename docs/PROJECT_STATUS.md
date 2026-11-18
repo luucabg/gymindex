@@ -1,5 +1,9 @@
 # Estado vigente de gymindex
 
+## 18/11/2026. Renovación de Square y aceptación en iPhone
+
+El titular completó la primera lista tras perder la conexión, abrió staging desde el icono instalado y probó el pago, cambio de tarjeta y baja en Square Sandbox. Se corrigió la conciliación de una suscripción distinta cuya renovación de noviembre en Dublín quedó fechada un día antes en Square. Los avisos repetidos y tardíos conservaron un pago de renovación. [Evidencia y alcance](RELEASE_READINESS.md).
+
 ## 18/11/2026. Vídeo, demo por foto y alta hasta la primera clase
 
 La portada abre el vídeo de presentación o la simulación con foto de ejemplo desde dos acciones distintas. La simulación conserva la etiqueta de piloto y usa datos ficticios. En móvil se anima la disciplina seleccionada y se descargan otras al elegirlas. La animación se detiene mientras se ve el vídeo o cuando sale de pantalla.
