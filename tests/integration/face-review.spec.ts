@@ -55,7 +55,7 @@ test('lost confirmation can be retried without duplicating attendance',async({pa
  await page.route('**/recognition?*',async route=>{
   if(route.request().method()==='POST'&&!lost){lost=true;await route.fetch();await route.abort('failed');}else await route.continue();
  });
- await save.click();await expect(form.getByRole('alert')).toContainText('No hemos podido confirmar');
+ await save.click();await expect(form.getByRole('alert')).toHaveText('Guardado sin confirmar. Revisa el estado antes de reintentar.');
  expect(lost).toBe(true);expect((await owner.db.from('attendance_records').select('student_id',{count:'exact'}).eq('session_id',session)).count).toBe(1);
  await expect(unknown.getByRole('combobox')).toHaveValue('ignore');
  await save.click();await expect(page.locator('.face-review-list')).toHaveCount(0);await page.reload();

@@ -1,5 +1,11 @@
 # Estado vigente de gymindex
 
+## 18/11/2026. Primera lista, selección de clase y fotos pendientes
+
+Las marcas de una lista se conservan al volver o recargar en la misma pestaña. El borrador pertenece al usuario, academia y clase. Se elimina al confirmar la asistencia, descartarlo o cerrar sesión desde la academia. Si otro entrenador ha guardado, se muestran las marcas pendientes para que el usuario las revise antes de confirmar.
+
+En Hoy se elige la clase cuando hay varias en curso o, si no hay ninguna en curso, varias listas pendientes. El filtro de nombre solo se aplica al buscador de clases. Se conserva la sede al cambiar de pestaña o volver de una clase. La compilación usa Next.js 16.4.6. [Preparación del piloto](RELEASE_READINESS.md).
+
 ## 14/11/2026. Puntos en el contorno de la portada
 
 El ratón desplaza un poco más los puntos cercanos. Algunos puntos del borde salen de la silueta y vuelven al apartarlo. [Verificación de la entrega](RELEASE_READINESS.md).

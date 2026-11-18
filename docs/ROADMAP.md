@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 18/11/2026. Primera clase desde el móvil
+
+Recuperar las marcas de la lista tras cambiar de pantalla o recargar, elegir entre clases simultáneas y mantener las fotos pendientes libres del filtro por nombre. La prueba recorre el alta de la academia, el primer alumno, la primera clase y la confirmación tras recuperar la conexión. [Verificación y publicación](RELEASE_READINESS.md).
+
 ## 14/11/2026. Respuesta del contorno al ratón
 
 Dispersión localizada y retorno suave de los puntos junto al cursor. [Pruebas y publicación](RELEASE_READINESS.md).

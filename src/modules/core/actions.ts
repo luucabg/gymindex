@@ -62,9 +62,9 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
       result=await db.rpc("confirm_attendance_register",{p_session:value("session_id"),p_revision:Number(revision),
         p_changes:changes,p_elapsed_seconds:/^\d{1,4}$/.test(elapsed)?Number(elapsed):null});
       if(result.error?.message.includes("attendance_changed"))return {error:tr(locale,
-        "Otro profesor ha cambiado esta lista. Tus cambios siguen aquí. Revisa la lista actual en otra pestaña antes de volver a editar.",
-        "Another instructor changed this register. Your edits are still here. Check the current register in a new tab before editing again.",
-        "Outro professor alterou esta lista. As suas alterações continuam aqui. Veja a lista atual noutro separador antes de voltar a editar.")};
+        "Otro profesor ha cambiado esta lista. Recarga la página para revisar tus marcas.",
+        "Another instructor changed this register. Reload this page to review your marks.",
+        "Outro professor alterou esta lista. Recarregue a página para rever as suas marcações.")};
       break;
     }
     case "class-program": {

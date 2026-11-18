@@ -1,9 +1,9 @@
 import {test,expect} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 import {mkdirSync} from 'node:fs';
-import {academy,identity,invitation,login} from './fixtures';
+import {academy,identity,invitation,login,maintenance} from './fixtures';
 
-test('Today opens the current class, preserves draft on a stale save, and records only confirmed rows',async({page,browser},info)=>{
+test('Today opens the current class and a stale save preserves the marks for review after reload',async({page,browser},info)=>{
  const owner=await academy(),coach=await identity('register-coach');
  const students=[{id:randomUUID(),name:'Ángela de prueba'},{id:randomUUID(),name:'Víctor de prueba'}];
  for(const student of students)expect((await owner.db.rpc('save_student',{p_org:owner.org.id,p_location:owner.location,p_id:student.id,p_name:student.name,p_discipline:'BJJ',p_grade:'Blanco'})).error).toBeNull();
@@ -54,15 +54,81 @@ test('Today opens the current class, preserves draft on a stale save, and record
  await expect(register.getByRole('alert')).toBeFocused();
  await expect(register.getByRole('button',{name:'Quitar presencia'})).toBeVisible();
  await page.reload();
- await expect(register.getByText('Sin marcar',{exact:true})).toHaveCount(1);
+ await expect(register.getByText('La lista cambió. Revisa tus marcas antes de guardar.')).toBeVisible();
  const marked=register.getByRole('listitem').filter({hasText:students[1].name});
  await expect(marked.getByText('Presente',{exact:true})).toBeVisible();
+ await expect(register.getByRole('status').first()).toHaveText('2 / 2');
+ await register.getByRole('button',{name:'Guardar mis marcas',exact:true}).click();
+ await expect(register.getByRole('button',{name:'Guardar cambios',exact:true})).toBeDisabled();
  await marked.getByRole('button',{name:'Quitar presencia'}).click();
  await register.getByRole('button',{name:'Guardar cambios',exact:true}).click();
  await expect(register.getByRole('button',{name:'Guardar cambios',exact:true})).toBeDisabled();
  await page.reload();await expect(marked.getByText('Ausente',{exact:true})).toBeVisible();
- await expect(register.getByText('Sin marcar',{exact:true})).toHaveCount(1);
- expect((await owner.db.from('attendance_records').select('student_id,present').eq('session_id',sessions[0].id)).data).toEqual([{student_id:students[1].id,present:false}]);
+ const rows=await owner.db.from('attendance_records').select('student_id,present').eq('session_id',sessions[0].id);
+ expect(rows.error).toBeNull();
+ expect(rows.data).toHaveLength(2);
+ expect(rows.data).toEqual(expect.arrayContaining([{student_id:students[0].id,present:true},{student_id:students[1].id,present:false}]));
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
  await register.scrollIntoViewIfNeeded();await page.screenshot({path:`.local/asistencia-v2/lista-${info.project.name}.png`});
+ await marked.getByRole('button',{name:'Marcar presente',exact:true}).click();
+ await expect(register.getByText('Cambios sin guardar',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Menú',exact:true}).click();
+ await page.getByRole('dialog').getByRole('button',{name:'Cerrar sesión',exact:true}).click();
+ await expect(page).toHaveURL(/\/es\/login$/);
+ expect(await page.evaluate(()=>Object.keys(sessionStorage).filter(key=>key.startsWith('gymindex:attendance-draft:')))).toEqual([]);
+});
+
+test('Today offers simultaneous classes by site and pending photos ignores the name search',async({page},info)=>{
+ const owner=await academy(),other=randomUUID();
+ maintenance(`update public.saas_accounts set seat_limit=2 where organization_id='${owner.org.id}'`);
+ expect((await owner.db.rpc('save_location',{p_org:owner.org.id,p_id:other,p_name:'Sede Río sintética',p_timezone:'Europe/Madrid'})).error).toBeNull();
+ const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+ const sessions=[
+  {id:randomUUID(),site:owner.location,name:'Kimono Norte sintético',minutes:8},
+  {id:randomUUID(),site:other,name:'Kimono Río sintético',minutes:15},
+ ];
+ for(const session of sessions)expect((await owner.db.rpc('save_session',{p_org:owner.org.id,p_location:session.site,p_id:session.id,p_title:session.name,p_discipline:'BJJ',p_local_start:date.format(new Date(Date.now()-session.minutes*60000)).replace(' ','T'),p_duration:60})).error).toBeNull();
+ await login(page,owner,owner.base);
+ const top=page.locator('.overview-heading-actions');
+ const choose=top.getByRole('button',{name:'Pasar lista',exact:true});
+ await choose.click();
+ const dialog=page.getByRole('dialog',{name:'Pasar lista',exact:true});
+ const first=dialog.getByRole('link',{name:/Kimono Norte sintético/}),second=dialog.getByRole('link',{name:/Kimono Río sintético/});
+ await expect(first).toContainText('Sede sintética');
+ await expect(second).toContainText('Sede Río sintética');
+ await expect(first.locator('time')).toBeVisible();
+ await expect(page).toHaveURL(new RegExp(owner.base+'$'));
+ await page.screenshot({path:info.outputPath('class-choice.png'),scale:'css',animations:'disabled'});
+ await page.keyboard.press('Escape');
+ await expect(dialog).toBeHidden();await expect(choose).toBeFocused();
+ await choose.click();await second.click();
+ await expect(page).toHaveURL(new RegExp(`/classes/${sessions[1].id}\\?location=${other}#attendance$`));
+ await expect(page.getByRole('heading',{name:sessions[1].name,exact:true})).toBeVisible();
+ await page.goto(owner.base+'?location='+owner.location);
+ await expect(top.getByRole('link',{name:'Pasar lista',exact:true})).toHaveAttribute('href',new RegExp(`/classes/${sessions[0].id}`));
+
+ await page.goto(owner.base+'/photos?location='+other);
+ const tabs=page.getByRole('navigation',{name:'Fotos de clase',exact:true});
+ const photos=page.locator('.photo-class-list');
+ await tabs.getByRole('link',{name:'Buscar una clase',exact:true}).click();
+ const search=page.getByRole('searchbox',{name:'Nombre de la clase',exact:true});
+ await search.fill('ZZ sin coincidencia');await search.press('Enter');
+ await expect(page.getByRole('heading',{name:'No encontramos esa clase',exact:true})).toBeVisible();
+ await tabs.getByRole('link',{name:'Fotos pendientes',exact:true}).click();
+ await expect(photos.getByRole('heading',{name:sessions[1].name,exact:true})).toBeVisible();
+ await expect(photos.getByRole('heading',{name:sessions[0].name,exact:true})).toHaveCount(0);
+ expect(new URL(page.url()).searchParams.has('q')).toBe(false);
+ await page.goto(owner.base+`/photos?view=pending&location=${other}&q=Antiguo`);
+ await expect(photos.getByRole('heading',{name:sessions[1].name,exact:true})).toBeVisible();
+ await page.screenshot({path:info.outputPath('pending-photos.png'),scale:'css'});
+ await tabs.getByRole('link',{name:'Buscar una clase',exact:true}).click();
+ await search.fill('Kimono');await search.press('Enter');
+ await photos.getByRole('link',{name:'Tomar o subir foto',exact:true}).click();
+ await page.getByRole('link',{name:'Volver a fotos de clase',exact:true}).click();
+ await expect(search).toHaveValue('Kimono');
+ expect(new URL(page.url()).searchParams.get('location')).toBe(other);
+ await page.getByRole('link',{name:'Limpiar búsqueda',exact:true}).click();
+ await expect(search).toHaveValue('');
+ await expect(photos.getByRole('heading',{name:sessions[1].name,exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

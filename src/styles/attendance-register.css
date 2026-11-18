@@ -16,6 +16,9 @@
 .attendance-rows .button { min-height: 44px; justify-content: center; }
 .attendance-toggle.is-present { background: var(--blue-soft); border-color: #cad4f5; color: var(--blue-dark); }
 .attendance-form > fieldset > .field-hint { margin-block: 4px 0; }
+.attendance-draft { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2px 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--blue-soft); }
+.attendance-draft p { margin: 0; font-size: 13px; font-weight: 650; }
+.attendance-form .attendance-draft .button { width: auto; min-height: 44px; padding-inline: 0; font-size: 13px; }
 @media (max-width: 560px) {
   .attendance-search input { font-size: 16px; }
   .attendance-rows > li { grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "name toggle" "state state"; gap: 7px 8px; padding: 10px 12px; }

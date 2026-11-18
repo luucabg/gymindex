@@ -125,6 +125,8 @@
 .overview-session-name strong { font-size:14px; font-weight:650; }
 .overview-session-name small { font-size:12px; line-height:1.5; color:var(--muted); }
 .overview-sessions a>svg { flex:none; color:var(--blue); }
+.overview-heading-actions .task-dialog { width:min(480px,calc(100vw - 24px)); height:fit-content; margin:auto; border-radius:16px; }
+.overview-heading-actions .task-dialog .overview-sessions a { min-height:60px; padding-block:11px; }
 .overview-empty { padding:24px 0 8px; }
 .overview-empty>svg { color:var(--blue); margin-bottom:14px; }
 .overview-empty p { font-size:13px; color:var(--muted); max-width:40ch; margin:10px 0 20px; line-height:1.7; }

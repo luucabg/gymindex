@@ -4,6 +4,7 @@ import {Heading,type PageProps} from './academy-pages';
 import {BillingAttention} from './student-billing';
 import {DeferredOverview} from './deferred-overview';
 import {OverviewInsights,type Insights} from './overview-insights';
+import {TaskDialog} from './task-dialog';
 import {checked} from '@/modules/core/data';
 import {privateCopy,tr} from '@/content/private-app';
 import {formatMoney} from '@/lib/payments/money';
@@ -27,7 +28,7 @@ export async function Overview({locale,context,query}:PageProps){
  const summary=checked(summaryResult)[0],sessions=checked(nextResult);
  const recent=checked(recentResult),ends=(session:typeof recent[number])=>Date.parse(session.starts_at)+session.duration_minutes*60000;
  const current=recent.filter(session=>ends(session)>now.getTime()),pending=recent.filter(session=>ends(session)<=now.getTime());
- const nextAction=current[0]||pending[0];
+ const registerOptions=current.length?current:pending;
  const attendanceHref=(session:typeof recent[number])=>`${base}/classes/${session.id}?location=${session.location_id}#attendance`;
  const scope=`${user.id}:${org.id}:${selected?.id||'all'}`;
  const reviewFees=tr(locale,'Revisar cuotas vencidas','Review overdue fees','Rever quotas vencidas');
@@ -47,22 +48,26 @@ export async function Overview({locale,context,query}:PageProps){
   {done:summary.classes_total>0,href:'classes?view=week',label:tr(locale,'Configurar horario','Set up timetable','Configurar horário'),body:tr(locale,'Las clases se repiten cada semana.','Classes repeat every week.','As aulas repetem-se todas as semanas.'),visible:finance},
  ].filter(step=>step.visible&&!step.done);
  const setup=steps.length>0&&writable;
- const sessionList=(items:typeof sessions,register=false)=><ul className="overview-sessions">{items.map(session=>{
+ const registerLabel=writable?tr(locale,'Pasar lista','Take attendance','Registar presenças'):tr(locale,'Ver lista','View register','Ver lista');
+ const sessionList=(items:typeof sessions,variant:'upcoming'|'register'|'chooser'='upcoming')=><ul className="overview-sessions">{items.map(session=>{
   const site=locations.find(l=>l.id===session.location_id),zone=site?.timezone||org.timezone;
-  return <li key={session.id}><Link href={register?attendanceHref(session):`${base}/classes/${session.id}?location=${session.location_id}`}>
+  return <li key={session.id}><Link href={variant!=='upcoming'?attendanceHref(session):`${base}/classes/${session.id}?location=${session.location_id}`}>
    <time dateTime={session.starts_at}><strong>{new Intl.DateTimeFormat(locale,{hour:'2-digit',minute:'2-digit',timeZone:zone}).format(new Date(session.starts_at))}</strong><span>{new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',timeZone:zone}).format(new Date(session.starts_at))}</span></time>
-   <span className="overview-session-name"><strong>{session.title}</strong><small>{site?.name} / {session.discipline}</small>{register&&<span className="overview-register-link">{writable?tr(locale,'Pasar lista','Take attendance','Registar presenças'):tr(locale,'Ver lista','View register','Ver lista')}</span>}</span><ChevronRight size={18} aria-hidden/>
+   <span className="overview-session-name"><strong>{session.title}</strong><small>{site?.name} / {session.discipline}</small>{variant==='register'&&<span className="overview-register-link">{registerLabel}</span>}</span><ChevronRight size={18} aria-hidden/>
   </Link></li>;
  })}</ul>;
+ const registerAction=registerOptions.length>1
+  ? <TaskDialog locale={locale} primary title={registerLabel} description={tr(locale,'Elige una clase.','Choose a class.','Escolha uma aula.')} closeLabel={tr(locale,'Cancelar','Cancel','Cancelar')}>{sessionList(registerOptions,'chooser')}</TaskDialog>
+  : <Link className="button button-blue" href={registerOptions[0]?attendanceHref(registerOptions[0]):`${base}/classes?view=sessions`}><ClipboardCheck size={18} aria-hidden/>{registerOptions.length?registerLabel:tr(locale,'Ver clases','View classes','Ver aulas')}</Link>;
  return <div className="academy-overview">
   <Heading title={selected?.name||tr(locale,'Tu equipo, de un vistazo','Your team at a glance','A sua equipa num relance')} subtitle={new Intl.DateTimeFormat(locale,{dateStyle:'full',timeZone:selected?.timezone||org.timezone}).format(now)}>
-   <div className="overview-heading-actions"><Link className="button button-blue" href={nextAction?attendanceHref(nextAction):`${base}/classes?view=sessions`}><ClipboardCheck size={18} aria-hidden/>{writable?tr(locale,'Pasar lista','Take attendance','Registar presenças'):tr(locale,'Consultar clases','View classes','Consultar aulas')}</Link><Link className="button button-outline" href={`${base}/photos`}><Camera size={18} aria-hidden/>{writable?tr(locale,'Foto de clase','Class photo','Fotografia de aula'):tr(locale,'Ver fotos','View photos','Ver fotografias')}</Link>{finance&&writable&&<Link className="button button-outline" href={`${base}/students#new`}><Plus size={18} aria-hidden/>{t.addStudent}</Link>}</div>
+   <div className="overview-heading-actions">{registerAction}<Link className="button button-outline" href={`${base}/photos`}><Camera size={18} aria-hidden/>{writable?tr(locale,'Foto de clase','Class photo','Fotografia de aula'):tr(locale,'Ver fotos','View photos','Ver fotografias')}</Link>{finance&&writable&&<Link className="button button-outline" href={`${base}/students#new`}><Plus size={18} aria-hidden/>{t.addStudent}</Link>}</div>
   </Heading>
   <h2 className="overview-summary-title">{tr(locale,'Hoy','Today','Hoje')}</h2>
   <div className="overview-columns overview-daily">
    <section className="overview-agenda" aria-labelledby="overview-agenda-title">
-    {current.length>0&&<div className="overview-deferred"><h3>{tr(locale,'En curso','In progress','Em curso')}</h3>{sessionList(current,true)}</div>}
-    {pending.length>0&&<DeferredOverview locale={locale} scope={`${scope}:registers`} date={today} title={tr(locale,'Listas pendientes','Registers to finish','Listas por concluir')}>{sessionList(pending.slice(0,4),true)}{pending.length>4&&<Link href={`${base}/classes?view=history`}>{tr(locale,'Ver historial de clases','View class history','Ver histórico de aulas')}</Link>}</DeferredOverview>}
+    {current.length>0&&<div className="overview-deferred"><h3>{tr(locale,'En curso','In progress','Em curso')}</h3>{sessionList(current,'register')}</div>}
+    {pending.length>0&&<DeferredOverview locale={locale} scope={`${scope}:registers`} date={today} title={tr(locale,'Listas pendientes','Registers to finish','Listas por concluir')}>{sessionList(pending.slice(0,4),'register')}{pending.length>4&&<Link href={`${base}/classes?view=history`}>{tr(locale,'Ver historial de clases','View class history','Ver histórico de aulas')}</Link>}</DeferredOverview>}
     <div className="section-toolbar"><h2 id="overview-agenda-title">{tr(locale,'Próximas clases','Upcoming classes','Próximas aulas')}</h2><Link href={`${base}/classes?view=sessions`}>{tr(locale,'Ver clases','View classes','Ver aulas')}<ChevronRight size={15} aria-hidden/></Link></div>
     {sessions.length?sessionList(sessions):<div className="overview-empty"><CalendarDays size={27} aria-hidden/><h3>{tr(locale,'Sin próximas clases','No upcoming classes','Sem próximas aulas')}</h3><p>{tr(locale,'Tu horario prepara las clases de cada semana.','Your timetable prepares each week’s classes.','O horário prepara as aulas de cada semana.')}</p><Link className="button button-outline" href={`${base}/classes?view=week`}>{writable&&finance?tr(locale,'Configurar horario','Set up timetable','Configurar horário'):tr(locale,'Ver horario','View timetable','Ver horário')}</Link></div>}
    </section>

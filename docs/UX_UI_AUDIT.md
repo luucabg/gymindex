@@ -1,5 +1,13 @@
 # Auditoría UX/UI de gymindex
 
+## 18/11/2026. Primera lista en móvil
+
+La revisión anterior reprodujo tres fallos. Al salir de la clase se perdían las marcas sin guardar, Hoy elegía una sede por el profesor y Fotos pendientes podía quedar vacío por una búsqueda invisible. La lista ahora conserva el borrador al navegar o recargar. La selección muestra hora, clase y sede. El buscador muestra cómo borrar el nombre y conserva la sede al abrir una clase y volver.
+
+En la compilación de producción local, Chrome y WebKit completaron el alta, la creación de alumno y clase, la recuperación tras un fallo de red y el guardado de una sola presencia. WebKit a 320 px comprobó además el foco al cerrar el diálogo, las clases simultáneas en dos sedes, una revisión concurrente y el borrado del borrador al salir de la cuenta. La pantalla confirma «Lista guardada» al volver a abrir el registro. Los datos eran ficticios.
+
+Las capturas anteriores están en `.local/audit-20261118`. Las del borrador, lista confirmada, selector y fotos pendientes están en `.local/class-release-20261118/browser`. La comprobación móvil usó emulación.
+
 ## 14/11/2026. Salida de puntos por el contorno
 
 La prueba en Chrome a 1440 px, con los mismos fotogramas, comparó reposo, centro y borde. El recorrido máximo subió de 6,2 a 6,9 px en el centro. Al apuntar al borde, algunos puntos salieron del contorno y el recorrido máximo fue de 8,5 px. Los puntos conservaron su tamaño y recuperaron su posición al salir el puntero o al cancelar el gesto. La entrada táctil dio la misma imagen que el reposo. Capturas y mediciones en `.local/hero-edge-20261114`.

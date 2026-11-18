@@ -29,7 +29,7 @@ test('daily actions lead to the selected location, before reports and charts',as
  await expect(page).toHaveURL(new RegExp(`/payments\\?view=attention&location=${actor.location}`));
  await expect(page.locator('.billing-attention')).toContainText('Alumno ficticio de recepción');
  await page.getByRole('link',{name:'gymindex, ir al resumen',exact:true}).click();
- await page.getByRole('link',{name:'Pasar lista',exact:true}).click();
+ await page.locator('.overview-heading-actions').getByRole('link',{name:'Ver clases',exact:true}).click();
  await expect(page).toHaveURL(new RegExp(`/classes\\?view=sessions&location=${actor.location}`));
  await page.getByRole('link',{name:'gymindex, ir al resumen',exact:true}).click();
  await page.getByRole('link',{name:'Foto de clase',exact:true}).click();
@@ -91,7 +91,7 @@ test('coach shortcuts keep financial and owner controls private',async({page})=>
  maintenance(`insert into public.organization_memberships(organization_id,user_id,role) values('${actor.org.id}','${coach.id}','instructor'); insert into public.staff_location_scopes values('${actor.org.id}','${coach.id}','${actor.location}');`);
  await login(page,coach,actor.base);
  await expect(page.getByRole('link',{name:'Foto de clase',exact:true})).toBeVisible();
- await expect(page.getByRole('link',{name:'Pasar lista',exact:true})).toBeVisible();
+ await expect(page.locator('.overview-heading-actions').getByRole('link',{name:'Ver clases',exact:true})).toBeVisible();
  await expect(page.locator('.overview-heading-actions')).not.toContainText('Añadir alumno');
  await expect(page.locator('.overview-stat.income,.overview-attention')).toHaveCount(0);
  await page.goto(`${actor.base}/settings`);

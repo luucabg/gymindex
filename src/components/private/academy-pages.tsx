@@ -25,7 +25,7 @@ import {OrganizationSports} from './organization-sports';
 import {LocationPhotoEditor} from "./location-photo";
 import { LocationSetup } from "./location-setup";
 import { coreAction } from "@/modules/core/actions";
-import { signOut } from "@/modules/auth/actions";
+import { AcademySignOut } from "./academy-sign-out";
 import { checked,optional,type OrganizationContext,type Student,type Session,type Attendance } from "@/modules/core/data";
 
 export type PageProps={locale:Locale;context:OrganizationContext;query:Record<string,string|undefined>;id?:string};
@@ -89,8 +89,8 @@ export async function Classes(props:PageProps){
  {session&&<>
   <SessionPhoto locale={locale} session={session} writable={writable} zone={zone}/>
   {!people.length&&<Empty title={t.emptyStudents} body={t.emptyStudentsBody} href={`${base}/students#new`} label={t.addStudent} enabled={context.member.role!=="instructor"&&writable}/>}
-  <AttendanceRegister key={session.id} locale={locale} session={session.id} organization={org.id}
-    revision={session.attendance_revision} closed={session.status==="completed"} writable={writable&&session.status!=="cancelled"}
+  <AttendanceRegister key={session.id} locale={locale} session={session.id} organization={org.id} user={context.user.id}
+    revision={session.attendance_revision} closed={session.status==="completed"} confirmed={Boolean(session.attendance_confirmed_at)} writable={writable&&session.status!=="cancelled"}
     students={people.map(student=>({
       id:student.id,name:student.name,active:student.active,grade:student.grade,present:recordByStudent.get(student.id),
       identity:<Link className="student-name" href={`${base}/students/${student.id}`}><StudentPhoto id={student.photo_id} name={student.name}/>{student.name}</Link>,
@@ -133,7 +133,7 @@ export async function Settings(props:PageProps){
   <details id="account" className="settings-group"><summary><h2>{t.account}</h2><span>{context.user.email}</span></summary><section className="settings-group-content">
    <AccountEmail locale={locale}/><Link className="back-link" href={`/${locale}/forgot-password`}>{t.recover}</Link>
    <div className="settings-actions"><Link className="button button-outline" href={`/${locale}/install?next=${encodeURIComponent(base+'/settings'+(query.location?'?location='+query.location:'')+'#account')}`}>{tr(locale,"Instalar en mi móvil","Install on my phone","Instalar no meu telemóvel")}</Link>{platform&&<Link href={`/${locale}/platform`}>{tr(locale,"Administración de gymindex","gymindex administration","Administração do gymindex")}</Link>}</div>
-   <form action={signOut} className="app-section"><input type="hidden" name="locale" value={locale}/><button className="button button-outline">{t.signout}</button></form>
+   <AcademySignOut locale={locale} className="app-section"><button className="button button-outline">{t.signout}</button></AcademySignOut>
   </section></details>
   {member.role==="owner"&&<details id="data-export" className="settings-group"><summary><h2>{tr(locale,'Descargar tus datos','Download your data','Transferir os seus dados')}</h2><span>{tr(locale,'Alumnos y copia de los registros','Students and a copy of your records','Alunos e cópia dos registos')}</span></summary><div className="settings-group-content"><DataExport org={org.id} locale={locale}/></div></details>}
  </SettingsSections></>;
