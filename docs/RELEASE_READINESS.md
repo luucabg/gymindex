@@ -1,5 +1,15 @@
 # Preparación del piloto de gymindex
 
+## 18/11/2026. Primera lista y fotos pendientes
+
+El código `0b63752b9e9df1c2d5a2e6a3a541c7337e8326bd` está publicado en gymindex.app y staging.gymindex.app. Se comprobaron los alias y la verificación del mismo commit en ambos despliegues. Producción usa `dpl_GaxdL8iowg2rmqjWKQy9aHWNkKNC` y staging `dpl_6Q1UDTjzkWJcUY3JtXbvsR6FsqwX`. [CI del commit](https://github.com/luucabg/gymindex/actions/runs/44208579098).
+
+La verificación local completó 147 unitarias, 138 de base de datos, tipos, lint y compilación con Next.js 16.4.6. La auditoría de dependencias de producción salió sin avisos. Pasaron 14 recorridos privados sobre esa compilación y seis de PWA. La primera clase se creó desde la interfaz con datos ficticios. A 320 px en WebKit se recuperó una marca tras desconectar y recargar, se confirmó y se volvió a consultar. Otra prueba perdió la respuesta después de guardar y encontró una sola asistencia confirmada. Se comprobaron el borrador en ES, EN y PT y el aviso de salida cuando el almacenamiento de la pestaña estaba bloqueado.
+
+En el dominio de staging se repitieron la pérdida de red, el cambio de pantalla y la recarga. Se confirmó una presencia ficticia y el segundo alumno quedó sin registro. El buscador dejó de ocultar Fotos pendientes. Pasaron 16 comprobaciones HTTP entre los dos dominios y siete recorridos públicos de WebKit en producción. La prueba privada se ejecutó en staging y en local con equipos ficticios. El móvil se comprobó con emulación. La entrega usa el esquema vigente.
+
+Registros en `.local/class-release-20261118`. [Auditoría y capturas](UX_UI_AUDIT.md).
+
 ## 14/11/2026. Dispersión de puntos en el contorno
 
 El efecto usa el contorno del fotograma para orientar hacia fuera los puntos cercanos al cursor. En Chrome, la comparación de fotogramas a 1440 px comprobó la salida en el borde, un recorrido máximo de 8,5 px en esa zona y el retorno al retirar el ratón. [Auditoría y capturas](UX_UI_AUDIT.md).

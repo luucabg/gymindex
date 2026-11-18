@@ -1,5 +1,9 @@
 # Entrega y reanudación
 
+## 18/11/2026. Primera lista y fotos pendientes
+
+El borrador de asistencia se conserva durante la sesión de la pestaña y se distingue de la lista confirmada. Hoy ofrece una selección con hora y sede cuando hay varias clases disponibles. La búsqueda por nombre pertenece al buscador de clase. Se añadió cobertura en `academy.spec.ts` y `attendance-register.spec.ts` sobre la compilación de producción local. [Versión publicada y comprobaciones](RELEASE_READINESS.md).
+
 ## 14/11/2026. Ajuste del puntero y audio del vídeo
 
 `src/components/sport-illustration.ts` concentra el movimiento en un radio de 14 unidades internas. El reproductor usa MP4 v3, con la pista atenuada 12 dB, y carga los pósteres y subtítulos v2. `scripts/intro-media/verify.mjs` valida ambas versiones en Cloudflare. Los informes de sonido y las capturas comparadas se conservan en `.local/intro-hover-20261114`.
