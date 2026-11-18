@@ -1,6 +1,7 @@
 export const photoAttendance = {
   es: {
     title: "Asistencia por foto",
+    tryExample: "Probar con foto de ejemplo",
     description: "Prueba cómo revisar coincidencias y confirmar quién vino.",
     contact: "Consultar disponibilidad",
     copyEmail: "Copiar correo",
@@ -31,6 +32,7 @@ export const photoAttendance = {
   },
   en: {
     title: "Photo attendance",
+    tryExample: "Try an example photo",
     description: "Try reviewing matches and confirming who attended.",
     contact: "Ask about availability",
     copyEmail: "Copy email address",
@@ -61,6 +63,7 @@ export const photoAttendance = {
   },
   pt: {
     title: "Presenças por fotografia",
+    tryExample: "Testar foto de exemplo",
     description: "Experimenta rever as correspondências e confirmar quem esteve na aula.",
     contact: "Consultar disponibilidade",
     copyEmail: "Copiar endereço",

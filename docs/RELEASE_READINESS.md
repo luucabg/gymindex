@@ -1,5 +1,13 @@
 # Preparación del piloto de gymindex
 
+## 18/11/2026. Vídeo, demo por foto y alta hasta la primera clase
+
+La portada ofrece dos acciones. La prueba con foto usa datos ficticios y el vídeo se carga cuando se abre su reproductor. El alta termina al guardar una sede y abrir el panel. El horario semanal sigue disponible y se puede retomar. No requiere migración.
+
+Pasaron la verificación local de 147 pruebas unitarias, 138 de base de datos, tipos, lint y compilación. En Playwright pasaron 80 pruebas públicas y 32 casos privados e internacionales entre Chrome y WebKit. Se repitió en Chrome la prueba integrada de primera clase y permisos tras un fallo en la consulta de alumnos. La repetición aislada pasó. Los cuatro casos internacionales pasaron con su servidor de datos legales ficticios. La verificación privada usó datos ficticios y no envió solicitudes a pasarelas de pago externas.
+
+En un móvil emulado con conexión limitada y caché vacía, la animación de portada solicitó cuatro clips en producción anterior y un clip en local, unos 245 y 84 kB respectivamente. Solo se midieron los clips de disciplinas y la primera carga. Capturas y registros en `.local/onboarding-release-20261118`. [Auditoría de interfaz](UX_UI_AUDIT.md).
+
 ## 18/11/2026. Primera lista y fotos pendientes
 
 El código `0b63752b9e9df1c2d5a2e6a3a541c7337e8326bd` está publicado en gymindex.app y staging.gymindex.app. Se comprobaron los alias y la verificación del mismo commit en ambos despliegues. Producción usa `dpl_GaxdL8iowg2rmqjWKQy9aHWNkKNC` y staging `dpl_6Q1UDTjzkWJcUY3JtXbvsR6FsqwX`. [CI del commit](https://github.com/luucabg/gymindex/actions/runs/44208579098).

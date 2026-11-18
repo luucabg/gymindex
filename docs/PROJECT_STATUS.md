@@ -1,5 +1,11 @@
 # Estado vigente de gymindex
 
+## 18/11/2026. Vídeo, demo por foto y alta hasta la primera clase
+
+La portada abre el vídeo de presentación o la simulación con foto de ejemplo desde dos acciones distintas. La simulación conserva la etiqueta de piloto y usa datos ficticios. En móvil se anima la disciplina seleccionada y se descargan otras al elegirlas. La animación se detiene mientras se ve el vídeo o cuando sale de pantalla.
+
+El alta permite abrir el panel al guardar la primera sede. El horario semanal es opcional y se puede retomar desde Clases. En una academia nueva, el Resumen da acceso directo al primer alumno, la importación y la primera clase. [Pruebas, versiones y entornos](RELEASE_READINESS.md).
+
 ## 18/11/2026. Primera lista, selección de clase y fotos pendientes
 
 Las marcas de una lista se conservan al volver o recargar en la misma pestaña. El borrador pertenece al usuario, academia y clase. Se elimina al confirmar la asistencia, descartarlo o cerrar sesión desde la academia. Si otro entrenador ha guardado, se muestran las marcas pendientes para que el usuario las revise antes de confirmar.

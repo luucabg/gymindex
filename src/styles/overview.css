@@ -153,6 +153,8 @@
  .overview-heading-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
  .overview-heading-actions .button { padding-inline:10px; min-height:48px; font-size:13px; white-space:normal; text-align:center; }
  .overview-heading-actions .button-blue { grid-column:1/-1; }
+ .overview-heading-setup .button { grid-column:1/-1; }
+ .overview-heading-setup .button-text { justify-self:start; }
  .overview-attention { display:grid; grid-template-columns:auto minmax(0,1fr); padding:18px; }
  .overview-attention .button { grid-column:1/-1; }
  .app-stats.overview-stats { gap:10px; }

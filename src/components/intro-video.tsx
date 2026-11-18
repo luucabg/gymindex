@@ -36,9 +36,10 @@ const intro = {
   },
 };
 
-export function IntroVideo({ locale, onInteractive }: {
+export function IntroVideo({ locale, onInteractive, onOpenChange }: {
   locale: Locale;
   onInteractive: (event: MouseEvent<HTMLAnchorElement>) => void;
+  onOpenChange: (open: boolean) => void;
 }) {
   const t = intro[locale];
   const id = useId();
@@ -62,11 +63,13 @@ export function IntroVideo({ locale, onInteractive }: {
     event.currentTarget.focus({ preventScroll: true });
     dialog.current?.showModal();
     setOpen(true);
+    onOpenChange(true);
     loadVideo();
   }
 
   function reset() {
     setOpen(false);
+    onOpenChange(false);
     const video = player.current;
     video?.pause();
     video?.removeAttribute("src");
@@ -74,7 +77,7 @@ export function IntroVideo({ locale, onInteractive }: {
   }
 
   return <>
-    <button className="button button-outline" type="button" aria-haspopup="dialog" aria-controls={id} onClick={show}>
+    <button className="hero-video-trigger" type="button" aria-haspopup="dialog" aria-controls={id} onClick={show}>
       <Play size={15} aria-hidden="true"/>{copy[locale].secondary}
     </button>
     <dialog className="intro-video" id={id} ref={dialog} aria-labelledby={id + "-title"}

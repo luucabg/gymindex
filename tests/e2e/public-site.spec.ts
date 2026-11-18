@@ -50,12 +50,16 @@ test("Language changes preserve the reading position and Portuguese works throug
 
 test("Public preview, calculator, simulated attendance and language work", async ({ page, isMobile }) => {
   const errors: string[] = [];
+  const videoRequests: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
+  page.on("request", request => {
+    if (new URL(request.url()).pathname.includes("/gymindex-intro-")) videoRequests.push(request.url());
+  });
   await page.goto("/es");
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Tu academia, en un solo lugar.");
   const hero = page.locator(".hero");
   await expect(hero.locator(".hero-eyebrow svg")).toBeVisible();
-  await expect(hero.locator(".hero-eyebrow")).toHaveText("Reconocimiento facial por foto");
+  await expect(hero.locator(".hero-eyebrow")).toHaveText("Asistencia por foto (piloto)");
   await expect(hero).not.toContainText("Team Atlas");
   const disciplines = hero.getByRole("list", { name: "Disciplinas", exact: true });
   await expect(disciplines.getByRole("listitem")).toHaveCount(11);
@@ -66,14 +70,14 @@ test("Public preview, calculator, simulated attendance and language work", async
     staging: document.body.matches("[data-payment-staging]"),
   }));
   if (!firstScreen.staging) expect(Math.abs(firstScreen.bottom - firstScreen.viewport)).toBeLessThanOrEqual(2);
-  await hero.getByRole("button", { name: "Ver demo de asistencia" }).click();
   const intro = page.getByRole("dialog", { name: "Conoce gymindex" });
-  await expect(intro).toBeVisible();
-  await intro.getByRole("link", { name: "Probar la demo interactiva" }).click();
+  await expect(hero.getByRole("button", { name: "Ver vídeo de gymindex", exact: true })).toBeVisible();
+  await hero.getByRole("link", { name: "Probar con foto de ejemplo", exact: true }).click();
   await expect(intro).toBeHidden();
   await expect(page).toHaveURL(/#asistencia$/);
   await expect(page.locator("#recognition-title")).toBeInViewport();
   await expect(page.locator(".photo-demo")).toHaveAttribute("data-stage", "review");
+  expect(videoRequests).toEqual([]);
   const product = page.locator("#producto");
   expect(await disciplines.evaluate(list => {
     const hero = list.closest(".hero")!;
@@ -140,14 +144,14 @@ test("Public preview, calculator, simulated attendance and language work", async
 });
 
 const videoCopy = [
-  { locale: "es", button: "Ver demo de asistencia", title: "Conoce gymindex", close: "Cerrar vídeo", error: "No se ha podido cargar el vídeo.", retry: "Volver a cargar" },
-  { locale: "en", button: "See the attendance demo", title: "Meet gymindex", close: "Close video", error: "The video could not load.", retry: "Reload video" },
-  { locale: "pt", button: "Ver demo de presenças", title: "Conhece o gymindex", close: "Fechar vídeo", error: "Não foi possível carregar o vídeo.", retry: "Voltar a carregar" },
+  { locale: "es", button: "Ver vídeo de gymindex", demo: "Probar con foto de ejemplo", title: "Conoce gymindex", close: "Cerrar vídeo", error: "No se ha podido cargar el vídeo.", retry: "Volver a cargar" },
+  { locale: "en", button: "Watch the gymindex video", demo: "Try an example photo", title: "Meet gymindex", close: "Close video", error: "The video could not load.", retry: "Reload video" },
+  { locale: "pt", button: "Ver vídeo do gymindex", demo: "Testar foto de exemplo", title: "Conhece o gymindex", close: "Fechar vídeo", error: "Não foi possível carregar o vídeo.", retry: "Voltar a carregar" },
 ] as const;
 const mediaBase = 'https://gymindex-media.gymindex-app.workers.dev/gymindex-intro-v2-';
 const videoBase = 'https://gymindex-media.gymindex-app.workers.dev/gymindex-intro-v3-';
 
-for (const { locale, button, title, close } of videoCopy) {
+for (const { locale, button, demo, title, close } of videoCopy) {
   test(`Introduction video opens in place and plays the ${locale} file from the media host`, async ({ page, browserName }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     const preOpen: string[] = [];
@@ -161,6 +165,7 @@ for (const { locale, button, title, close } of videoCopy) {
     const media = mediaBase + locale;
     const video = videoBase + locale + ".mp4";
     await expect(dialog).toBeHidden();
+    await expect(page.locator(".hero").getByRole("link", { name: demo, exact: true })).toHaveAttribute("href", "#asistencia");
     expect(preOpen).toEqual([]);
     await trigger.click();
     await expect(page).toHaveURL(new RegExp(`/${locale}$`));
@@ -228,7 +233,7 @@ test("Introduction video can be retried or bypassed after a playback error", asy
   await expect(page.locator(".photo-demo")).toHaveAttribute("data-stage", "review");
 });
 
-test("Sports animation can be paused, selected and replayed", async ({ page }) => {
+test("Sports animation can be paused, selected and replayed", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.clock.install();
   await page.goto("/es");
@@ -241,7 +246,9 @@ test("Sports animation can be paused, selected and replayed", async ({ page }) =
   const pause = hero.getByRole("button", { name: "Pausar animación" });
   const play = hero.getByRole("button", { name: "Reproducir animación" });
   await expect.poll(painting).not.toBe(initial);
-  await expect(sports.getByRole("button", { name: "Judo", exact: true })).toHaveAttribute("aria-pressed", "true", { timeout: 8000 });
+  const judo = sports.getByRole("button", { name: "Judo", exact: true });
+  if (isMobile) await judo.click();
+  await expect(judo).toHaveAttribute("aria-pressed", "true", { timeout: 8000 });
   await expect(canvas).toHaveAttribute("data-sport", "judo");
   await expect.poll(painting).not.toBe(initial);
   await pause.press("Enter");
@@ -252,12 +259,13 @@ test("Sports animation can be paused, selected and replayed", async ({ page }) =
   await sports.getByRole("button", { name: "Fitness" }).click();
   await expect(sports.getByRole("button", { name: "Fitness" })).toHaveAttribute("aria-pressed", "true");
   await play.press("Enter");
-  await expect(sports.getByRole("button", { name: "Jiu-jitsu" })).toHaveAttribute("aria-pressed", "true");
+  const resumed = sports.getByRole("button", { name: isMobile ? "Fitness" : "Jiu-jitsu" });
+  await expect(resumed).toHaveAttribute("aria-pressed", "true");
   await expect(pause).toBeFocused();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(pause).toBeHidden();
   await page.clock.runFor(4000);
-  await expect(sports.getByRole("button", { name: "Jiu-jitsu" })).toHaveAttribute("aria-pressed", "true");
+  await expect(resumed).toHaveAttribute("aria-pressed", "true");
   await sports.getByRole("button", { name: "Aikido" }).click();
   await expect(sports.getByRole("button", { name: "Aikido" })).toHaveAttribute("aria-pressed", "true");
   await expect(canvas).toHaveAttribute("data-sport", "aikido");
@@ -266,7 +274,7 @@ test("Sports animation can be paused, selected and replayed", async ({ page }) =
   expect(await painting()).toBe(still);
 });
 
-test("Sports points animate in view and rest outside the viewport", async ({ page }) => {
+test("Sports points pause under the video and outside the viewport", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.addInitScript(() => {
     const fill = CanvasRenderingContext2D.prototype.fill;
@@ -284,13 +292,42 @@ test("Sports points animate in view and rest outside the viewport", async ({ pag
   const draws = () => canvas.evaluate(element => Number(element.getAttribute("data-draws")));
   const frames = await draws();
   await expect.poll(draws).toBeGreaterThan(frames);
+  await page.clock.install();
+  await page.getByRole("button", { name: videoCopy[0].button, exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: videoCopy[0].title });
+  await expect(dialog).toBeVisible();
+  await page.clock.runFor(180);
+  const covered = await draws();
+  await page.clock.runFor(700);
+  expect(await draws()).toBe(covered);
+  await dialog.getByRole("button", { name: videoCopy[0].close }).click();
+  await expect.poll(draws).toBeGreaterThan(covered);
   await page.locator("#planes").scrollIntoViewIfNeeded();
   await expect(canvas).not.toBeInViewport();
-  await page.clock.install();
   await page.clock.runFor(180);
   const outside = await draws();
   await page.clock.runFor(700);
   expect(await draws()).toBe(outside);
+});
+
+test("Compact sports animation downloads only the visible and selected disciplines", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.clock.install();
+  const clips = new Set<string>();
+  page.on("request", request => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith("/sports/")) clips.add(path);
+  });
+  await page.goto("/es");
+  const canvas = page.locator(".sport-illustration canvas");
+  await expect(canvas).toHaveAttribute("data-sport", "jiu-jitsu");
+  await page.clock.runFor(4500);
+  expect([...clips]).toEqual(["/sports/jiu-jitsu-v1.webp"]);
+  await page.getByRole("list", { name: "Disciplinas", exact: true }).getByRole("button", { name: "Judo", exact: true }).click();
+  await expect(canvas).toHaveAttribute("data-sport", "judo");
+  await page.clock.runFor(2000);
+  expect([...clips]).toEqual(["/sports/jiu-jitsu-v1.webp", "/sports/judo-v1.webp"]);
 });
 
 test("Availability opens in-page with copy and webmail options", async ({ page, context }) => {

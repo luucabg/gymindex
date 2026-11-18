@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "
 import { copy, type Locale } from "@/content/public-site";
 import { mediaOrigin } from "@/content/intro-media";
 import type { createSportRenderer, SportClip } from "./sport-illustration";
-import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
+import { useCompactMotion, usePrefersReducedMotion } from "./use-prefers-reduced-motion";
 
 const sports = ["jiu-jitsu", "judo", "muay-thai", "mma", "grappling", "karate",
   "taekwondo", "kickboxing", "aikido", "wrestling", "fitness"];
@@ -13,12 +13,14 @@ const hold = 3500;
 const frameInterval = 1000 / 30;
 const sportSource = (index: number) => mediaOrigin + "/sports/" + sports[index] + "-v1.webp";
 
-export function SportMotion({ locale, children }: { locale: Locale; children: ReactNode }) {
+export function SportMotion({ locale, children, suspended }: { locale: Locale; children: ReactNode; suspended: boolean }) {
   const t = copy[locale];
   const reduce = usePrefersReducedMotion();
+  const compact = useCompactMotion();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [cycling, setCycling] = useState(true);
+  const rotate = cycling && !compact;
   const [visible, setVisible] = useState(false);
   const [loaded, setLoaded] = useState(-1);
   const [failed, setFailed] = useState(false);
@@ -51,7 +53,8 @@ export function SportMotion({ locale, children }: { locale: Locale; children: Re
 
   useEffect(() => {
     const element = canvas.current;
-    if (!element || !visible || (reduce && index === 0 && !renderer.current)) return;
+    if (suspended) pointer.current = null;
+    if (!element || !visible || suspended || (reduce && index === 0 && !renderer.current)) return;
     let active = true;
     let frame = 0;
     let nextTimer = 0;
@@ -59,7 +62,7 @@ export function SportMotion({ locale, children }: { locale: Locale; children: Re
     const cache = clips.current;
     void import("./sport-illustration").then(async ({ createSportRenderer, loadSportClip }) => {
       if (!active) return;
-      // Reserve bandwidth for the selected sport and the next one in the sequence.
+      // Touch and narrow layouts keep animating the selected clip without fetching the rest.
       const getClip = (position: number) => {
         const cached = cache.get(position);
         if (cached) return cached;
@@ -87,14 +90,14 @@ export function SportMotion({ locale, children }: { locale: Locale; children: Re
       }
 
       const next = (index + 1) % sports.length;
-      if (cycling) nextTimer = window.setTimeout(() => { void getClip(next).catch(() => {}); }, 1250);
+      if (rotate) nextTimer = window.setTimeout(() => { void getClip(next).catch(() => {}); }, 1250);
       let previous = performance.now();
       const tick = (now: number) => {
         const delta = now - previous;
         if (delta >= frameInterval - 1) {
           timer.elapsed += Math.min(delta, 70);
           previous = now;
-          if (cycling && timer.elapsed >= hold) {
+          if (rotate && timer.elapsed >= hold) {
             setIndex(next);
             return;
           }
@@ -117,7 +120,7 @@ export function SportMotion({ locale, children }: { locale: Locale; children: Re
       window.clearTimeout(nextTimer);
       cancelAnimationFrame(frame);
     };
-  }, [cycling, index, paused, reduce, visible]);
+  }, [index, paused, reduce, rotate, suspended, visible]);
 
   function move(event: PointerEvent<HTMLCanvasElement>) {
     if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
@@ -136,7 +139,7 @@ export function SportMotion({ locale, children }: { locale: Locale; children: Re
 
   function toggle() {
     if (paused) {
-      if (!cycling || index !== loaded) setIndex(0);
+      if (!compact && (!cycling || index !== loaded)) setIndex(0);
       setCycling(true);
     }
     setPaused(value => !value);

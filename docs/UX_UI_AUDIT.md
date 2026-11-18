@@ -1,5 +1,13 @@
 # Auditoría UX/UI de gymindex
 
+## 18/11/2026. Portada y acceso a la primera clase
+
+La portada separa el botón principal de alta, la demo interactiva y el vídeo. Se revisaron capturas en español, inglés y portugués a 320, 390 y 1440 px. Los tres controles quedan dentro del primer pantallazo y ofrecen al menos 44 px de alto. La demo no solicita el vídeo. El reproductor usa el vídeo del idioma y devuelve el foco al cerrar. En móvil, cambiar de disciplina solicita solo su animación. Con movimiento reducido se usa el fotograma fijo al entrar.
+
+Al guardar la primera sede, abrir el panel es la acción principal y configurar el horario semanal queda como opción. El nombre de equipo se propone para la primera sede y se puede modificar. El Resumen de una academia nueva ofrece crear o importar alumnos y crear su primera clase. Se revisaron las capturas de la decisión tras guardar la sede y del Resumen a 320 px. La comprobación móvil usó emulación. [Resultados y versiones](RELEASE_READINESS.md).
+
+Capturas y registros en `.local/onboarding-release-20261118`.
+
 ## 18/11/2026. Primera lista en móvil
 
 La revisión anterior reprodujo tres fallos. Al salir de la clase se perdían las marcas sin guardar. Hoy abría una clase sin que el profesor eligiera entre las que estaban en curso. Fotos pendientes podía quedar vacío por una búsqueda invisible. La lista ahora conserva el borrador al navegar o recargar. La selección muestra hora, clase y sede. El buscador muestra cómo borrar el nombre y conserva la sede al abrir una clase y volver.

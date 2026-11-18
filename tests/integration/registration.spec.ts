@@ -12,9 +12,9 @@ test(`${locale}: public signup, delivered confirmation, scanner-safe link and se
  const db = client();
  const copy = privateCopy[locale];
  const labels = {
-  es: ['Confirmar y continuar', 'Tu equipo', 'Nombre del equipo', 'Continuar a mis sedes', 'Nombre de la sede', 'Guardar sede 1', 'Continuar a los horarios', 'Terminar y abrir mi panel'],
-  en: ['Confirm and continue', 'Your team', 'Team name', 'Continue to my locations', 'Location name', 'Save location 1', 'Continue to timetables', 'Finish and open my dashboard'],
-  pt: ['Confirmar e continuar', 'A sua equipa', 'Nome da equipa', 'Continuar para os meus locais', 'Nome do local', 'Guardar local 1', 'Continuar para os horários', 'Terminar e abrir o meu painel'],
+  es: ['Confirmar y continuar', 'Tu equipo', 'Nombre del equipo', 'Continuar a mis sedes', 'Nombre de la sede', 'Guardar sede 1', 'Abrir mi panel'],
+  en: ['Confirm and continue', 'Your team', 'Team name', 'Continue to my locations', 'Location name', 'Save location 1', 'Open my dashboard'],
+  pt: ['Confirmar e continuar', 'A sua equipa', 'Nome da equipa', 'Continuar para os meus locais', 'Nome do local', 'Guardar local 1', 'Abrir o meu painel'],
  }[locale];
  await page.goto(`/${locale}`);
  await page.locator('.hero-actions').getByRole('link',{name:publicCopy[locale].primary,exact:true}).click();
@@ -72,10 +72,9 @@ test(`${locale}: public signup, delivered confirmation, scanner-safe link and se
   await confirmed.getByLabel(labels[2], {exact: true}).fill('Registro público sintético');
   await confirmed.locator('[name="terms_accepted"]').check();
   await confirmed.getByRole('button', {name: labels[3], exact: true}).click();
-  await confirmed.getByLabel(labels[4], {exact: true}).fill('Sede de prueba');
+  await expect(confirmed.getByLabel(labels[4], {exact: true})).toHaveValue('Registro público sintético');
   await confirmed.getByRole('button', {name: labels[5], exact: true}).click();
   await confirmed.getByRole('button', {name: labels[6], exact: true}).click();
-  await confirmed.getByRole('button', {name: labels[7], exact: true}).click();
   expect((await db.auth.signInWithPassword({email, password})).error).toBeNull();
   const acceptances=await db.from('account_terms_acceptances').select('version,scope,locale,accepted_at');
   expect(acceptances.error).toBeNull();expect(acceptances.data).toHaveLength(2);

@@ -42,9 +42,12 @@ export async function Overview({locale,context,query}:PageProps){
   ]:[]),
   {key:'attendance',label:tr(locale,'Asistencias hoy','Attendances today','Presenças hoje'),value:String(summary.attendances_today),hint:summary.classes_today===1?tr(locale,'En 1 clase de hoy','Across 1 class today','Em 1 aula de hoje'):tr(locale,`En ${summary.classes_today} clases de hoy`,`Across ${summary.classes_today} classes today`,`Em ${summary.classes_today} aulas de hoje`),action:tr(locale,'Ver clases','View classes','Ver aulas'),href:`${base}/classes?view=sessions`,Icon:ClipboardCheck,tone:'attendance'},
  ];
+ const firstClass=writable&&finance&&locations.length>0&&summary.classes_total===0;
+ const firstStudent=firstClass&&summary.active_students===0;
+ const importStudents=tr(locale,'Importar alumnos','Import students','Importar alunos');
  const steps=[
   {done:locations.length>0,href:'team#new-location',label:t.newLocation,body:tr(locale,'Cada sede con su propio horario.','Each location has its own timetable.','Cada local com o seu horário.'),visible:['owner','admin'].includes(member.role)},
-  {done:summary.active_students>0,href:'students#new',label:t.addStudent,body:tr(locale,'Añádelos uno a uno o importa un CSV.','Add students individually or import a CSV.','Adicione um a um ou importe um CSV.'),visible:finance},
+  {done:summary.active_students>0,href:'students/import',label:importStudents,body:tr(locale,'Sube un CSV si ya tienes un listado.','Upload a CSV if you already have a list.','Carregue um CSV se já tiver uma lista.'),visible:finance&&!firstStudent},
   {done:summary.classes_total>0,href:'classes?view=week',label:tr(locale,'Configurar horario','Set up timetable','Configurar horário'),body:tr(locale,'Las clases se repiten cada semana.','Classes repeat every week.','As aulas repetem-se todas as semanas.'),visible:finance},
  ].filter(step=>step.visible&&!step.done);
  const setup=steps.length>0&&writable;
@@ -59,9 +62,19 @@ export async function Overview({locale,context,query}:PageProps){
  const registerAction=registerOptions.length>1
   ? <TaskDialog locale={locale} primary title={registerLabel} description={tr(locale,'Elige una clase.','Choose a class.','Escolha uma aula.')} closeLabel={tr(locale,'Cancelar','Cancel','Cancelar')}>{sessionList(registerOptions,'chooser')}</TaskDialog>
   : <Link className="button button-blue" href={registerOptions[0]?attendanceHref(registerOptions[0]):`${base}/classes?view=sessions`}><ClipboardCheck size={18} aria-hidden/>{registerOptions.length?registerLabel:tr(locale,'Ver clases','View classes','Ver aulas')}</Link>;
+ const classAction=firstClass&&<Link className={`button ${firstStudent?'button-outline':'button-blue'}`} href={`${base}/classes?view=new`}><CalendarDays size={18} aria-hidden/>{tr(locale,'Crear primera clase','Create your first class','Criar a primeira aula')}</Link>;
+ const studentAction=finance&&writable&&<Link className={`button ${firstStudent?'button-blue':'button-outline'}`} href={`${base}/students#new`}><Plus size={18} aria-hidden/>{firstStudent?tr(locale,'Añadir primer alumno','Add your first student','Adicionar o primeiro aluno'):t.addStudent}</Link>;
  return <div className="academy-overview">
   <Heading title={selected?.name||tr(locale,'Tu equipo, de un vistazo','Your team at a glance','A sua equipa num relance')} subtitle={new Intl.DateTimeFormat(locale,{dateStyle:'full',timeZone:selected?.timezone||org.timezone}).format(now)}>
-   <div className="overview-heading-actions">{registerAction}<Link className="button button-outline" href={`${base}/photos`}><Camera size={18} aria-hidden/>{writable?tr(locale,'Foto de clase','Class photo','Fotografia de aula'):tr(locale,'Ver fotos','View photos','Ver fotografias')}</Link>{finance&&writable&&<Link className="button button-outline" href={`${base}/students#new`}><Plus size={18} aria-hidden/>{t.addStudent}</Link>}</div>
+   <div className={`overview-heading-actions${firstClass?' overview-heading-setup':''}`}>
+    {firstStudent&&studentAction}
+    {firstClass?classAction:<>
+     {registerAction}
+     <Link className="button button-outline" href={`${base}/photos`}><Camera size={18} aria-hidden/>{writable?tr(locale,'Foto de clase','Class photo','Fotografia de aula'):tr(locale,'Ver fotos','View photos','Ver fotografias')}</Link>
+    </>}
+    {!firstStudent&&studentAction}
+    {firstStudent&&<Link className="button button-text" href={`${base}/students/import`}>{importStudents}</Link>}
+   </div>
   </Heading>
   <h2 className="overview-summary-title">{tr(locale,'Hoy','Today','Hoje')}</h2>
   <div className="overview-columns overview-daily">
@@ -72,7 +85,7 @@ export async function Overview({locale,context,query}:PageProps){
     {sessions.length?sessionList(sessions):<div className="overview-empty"><CalendarDays size={27} aria-hidden/><h3>{tr(locale,'Sin próximas clases','No upcoming classes','Sem próximas aulas')}</h3><p>{tr(locale,'Tu horario prepara las clases de cada semana.','Your timetable prepares each week’s classes.','O horário prepara as aulas de cada semana.')}</p><Link className="button button-outline" href={`${base}/classes?view=week`}>{writable&&finance?tr(locale,'Configurar horario','Set up timetable','Configurar horário'):tr(locale,'Ver horario','View timetable','Ver horário')}</Link></div>}
    </section>
    <section className="overview-shortcuts" aria-labelledby="overview-shortcuts-title"><div className="section-toolbar"><h2 id="overview-shortcuts-title">{setup?tr(locale,'Para empezar','Get started','Para começar'):tr(locale,'Accesos rápidos','Quick access','Acessos rápidos')}</h2></div>
-    {setup?<ul className="checklist">{steps.map(step=><li key={step.href}><Circle size={18} aria-hidden/><div><Link href={`${base}/${step.href}`}>{step.label}</Link>{step.href==='students#new'?<Link href={`${base}/students/import`}>{tr(locale,'Importar alumnos','Import students','Importar alunos')}</Link>:<small>{step.body}</small>}</div></li>)}</ul>:<div className="overview-quick-links">
+    {setup?<ul className="checklist">{steps.map(step=><li key={step.href}><Circle size={18} aria-hidden/><div><Link href={`${base}/${step.href}`}>{step.label}</Link><small>{step.body}</small></div></li>)}</ul>:<div className="overview-quick-links">
      <Link href={`${base}/students`}><Users size={19} aria-hidden/><span>{tr(locale,'Buscar un alumno','Find a student','Procurar um aluno')}</span><ChevronRight size={16} aria-hidden/></Link>
      <Link href={`${base}/classes?view=week`}><CalendarDays size={19} aria-hidden/><span>{tr(locale,'Horario semanal','Weekly timetable','Horário semanal')}</span><ChevronRight size={16} aria-hidden/></Link>
      {finance&&overdueStudents===0&&<Link href={`${base}/payments?fees=overdue#fees`}><Wallet size={19} aria-hidden/><span>{reviewFees}</span><ChevronRight size={16} aria-hidden/></Link>}

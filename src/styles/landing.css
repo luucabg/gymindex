@@ -16,6 +16,8 @@
 .landing-main .hero-actions { justify-content: flex-start; flex-wrap: wrap; gap: 10px; margin: 22px 0 10px; }
 .landing-main .hero-actions .button { font-size: 14px; padding-inline: 20px; min-height: 52px; }
 .landing-main .hero-copy > .hero-price { margin: 0; padding: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.hero-video-trigger { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 2px; padding: 0; border: 0; background: transparent; color: var(--blue-dark); font-size: 14px; font-weight: 650; }
+.hero-video-trigger:hover { text-decoration: underline; text-underline-offset: 4px; }
 .intro-video { width: min(920px, calc(100% - 28px)); max-width: none; max-height: calc(100dvh - 28px); margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 18px; color: var(--ink); background: var(--paper); overflow: auto; overscroll-behavior: contain; }
 .intro-video::backdrop { background: #172331c9; }
 body:has(.intro-video[open]) { overflow: hidden; }
@@ -202,7 +204,8 @@ body:has(.intro-video[open]) { overflow: hidden; }
   .landing-main .hero-copy > .hero-eyebrow { margin-bottom: 9px; }
   .landing-main .hero-copy > .hero-description { margin-top: 9px; }
   .landing-main .hero-actions { margin-top: 13px; margin-bottom: 8px; }
-  .sport-illustration canvas { height: clamp(120px, 22svh, 150px); }
+  .hero-video-trigger { margin-top: 0; }
+  .sport-illustration canvas { height: clamp(106px, 19svh, 134px); }
 }
 @media (max-width: 420px) {
   .photo-demo-decisions { grid-template-columns: minmax(0, 1fr); }

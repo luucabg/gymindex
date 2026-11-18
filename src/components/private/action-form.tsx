@@ -6,9 +6,9 @@ import { privateCopy,tr } from "@/content/private-app";
 
 export type FormState = { error?: string; success?: string };
 const subscribe = () => () => {};
-export function ActionForm({ action, children, label, locale, className = "", disabled = false,saveAndExit=false,pendingLabel,submitDisabled=false,resetOnSuccess=true,dirty=false }: {
+export function ActionForm({ action, children, label, locale, className = "", disabled = false,saveAndExit=false,pendingLabel,submitDisabled=false,resetOnSuccess=true,dirty=false,submitVariant="blue" }: {
   action: (state: FormState, form: FormData) => Promise<FormState>;
-  children: React.ReactNode; label: string; locale: Locale; className?: string; disabled?: boolean;saveAndExit?:boolean;pendingLabel?:string;submitDisabled?:boolean;resetOnSuccess?:boolean;dirty?:boolean;
+  children: React.ReactNode; label: string; locale: Locale; className?: string; disabled?: boolean;saveAndExit?:boolean;pendingLabel?:string;submitDisabled?:boolean;resetOnSuccess?:boolean;dirty?:boolean;submitVariant?:"blue"|"outline";
 }) {
   const preserveValues = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -35,7 +35,7 @@ export function ActionForm({ action, children, label, locale, className = "", di
   // React resets resolved form actions, including returned validation errors.
   return <form ref={formRef} action={submit} aria-busy={pending} data-unsaved={dirty?'true':undefined} onInput={event=>{event.currentTarget.dataset.unsaved='true';}} onChange={event=>{event.currentTarget.dataset.unsaved='true';}} onReset={event=>{if(preserveValues.current)event.preventDefault();else delete event.currentTarget.dataset.unsaved;}} className={`app-form ${className}`}>
     <fieldset disabled={!ready || pending || disabled}>{children}
-      <button type="submit" className="button button-blue" disabled={pending || disabled || submitDisabled}>{pending ? pendingLabel||privateCopy[locale].saving : label}</button>
+      <button type="submit" className={`button button-${submitVariant}`} disabled={pending || disabled || submitDisabled}>{pending ? pendingLabel||privateCopy[locale].saving : label}</button>
       {saveAndExit&&<button type="submit" name="exit" value="true" className="button button-outline" disabled={pending||disabled}>{tr(locale,'Guardar y salir','Save and exit','Guardar e sair')}</button>}
     </fieldset>
     {!pending&&state.error && <p ref={feedback} tabIndex={-1} role="alert" className="form-message error">{state.error}</p>}

@@ -6,7 +6,7 @@ import {academy,identity,login} from './fixtures';
 test('onboarding saves a weekly timetable, repeats each class and preserves individual changes',async({page},testInfo)=>{
  const actor=await identity('timetable');await login(page,actor);
  await page.getByLabel('Nombre del equipo',{exact:true}).fill('Academia de horarios sintética');await page.locator('input[name="terms_accepted"]').check();await page.getByRole('button',{name:'Continuar a mis sedes',exact:true}).click();
- await page.getByLabel('Nombre de la sede',{exact:true}).fill('Tatami sintético');await page.getByRole('button',{name:'Guardar sede 1',exact:true}).click();await page.getByRole('button',{name:'Continuar a los horarios',exact:true}).click();
+ await page.getByLabel('Nombre de la sede',{exact:true}).fill('Tatami sintético');await page.getByRole('button',{name:'Guardar sede 1',exact:true}).click();await page.getByRole('button',{name:'Configurar horario semanal',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Horarios',exact:true})).toBeVisible();
  const form=page.locator('#schedule-editor');await page.getByRole('link',{name:'Añadir clase semanal',exact:true}).click();
  await form.getByLabel('Nombre de la clase',{exact:true}).fill('Kimono sintético');await form.getByLabel('martes',{exact:true}).check();await form.getByRole('button',{name:'Guardar clase y horarios',exact:true}).click();

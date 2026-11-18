@@ -20,7 +20,7 @@ test('country selection updates the editable timezone, survives a save error and
  // An interrupted submission must retain the country and the chosen local time.
  await page.route('**/onboarding**', route => route.request().method() === 'POST' ? route.abort('failed') : route.continue());
  await page.getByRole('button', {name: 'Continuar a mis sedes', exact: true}).click();
- await expect(page.getByRole('alert').filter({hasText: 'No hemos podido confirmar el guardado'})).toBeVisible();
+ await expect(page.getByRole('alert').filter({hasText: 'Guardado sin confirmar'})).toBeVisible();
  await expect(page.getByRole('button', {name: 'Continuar a mis sedes', exact: true})).toBeEnabled();
  await expect(country).toHaveValue('US');
  await expect(timezone).toHaveValue('America/Phoenix');
@@ -40,7 +40,7 @@ test('country selection updates the editable timezone, survives a save error and
  expect(acceptance.data?.version).toBe('2026-10-31');
  await page.getByLabel('Nombre de la sede', {exact: true}).fill('Sede internacional ficticia');
  await page.getByRole('button', {name: 'Guardar sede 1', exact: true}).click();
- await page.getByRole('button', {name: 'Continuar a los horarios', exact: true}).click();
+ await page.getByRole('button', {name: 'Configurar horario semanal', exact: true}).click();
  await page.getByRole('button', {name: 'Terminar y abrir mi panel', exact: true}).click();
  const organization = await actor.db.from('organizations').select('id,slug').single();
  expect(organization.error).toBeNull();

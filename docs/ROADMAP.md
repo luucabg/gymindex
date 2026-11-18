@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 18/11/2026. Del registro a la primera clase
+
+Abrir el panel tras guardar una sede, mantener disponible el horario semanal y mostrar las tareas iniciales desde el Resumen. En portada, separar vídeo y simulación por foto y limitar las descargas de la animación táctil a las disciplinas que se ven. [Verificación y publicación](RELEASE_READINESS.md).
+
 ## 18/11/2026. Primera clase desde el móvil
 
 Recuperar las marcas de la lista tras cambiar de pantalla o recargar, elegir entre clases simultáneas y mantener las fotos pendientes libres del filtro por nombre. La prueba recorre el alta de la academia, el primer alumno, la primera clase y la confirmación tras recuperar la conexión. [Verificación y publicación](RELEASE_READINESS.md).
