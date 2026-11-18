@@ -10,6 +10,10 @@
 
 La verificación local completó 148 pruebas unitarias, 138 pruebas de base de datos, tipos, lint y compilación. La salida está en `renewal-final-gate.log` en la misma carpeta de pruebas.
 
+Publicado el commit `d1b526d013515db4d4845e5688865bcfd3679d62` en gymindex.app y staging.gymindex.app. Vercel completó la verificación del mismo commit y asignó ambos alias. Se comprobaron 18 respuestas públicas. El receptor de Square real respondió HTTP 503 y staging rechazó la firma inválida. Despliegues `dpl_7DHXMC4GnupDKJ5YuJj2ALojwf76` y `dpl_AbBcyNoxJFqBCLdEWbG1EESxsHXF`. [CI del commit](https://github.com/luucabg/gymindex/actions/runs/44356713081).
+
+En staging publicado, el ejecutor programado procesó el aviso tardío simulado en un intento, unos cuatro minutos después de recibirlo por duplicado. La lectura posterior de Square y de la base confirmó los mismos dos pagos de 12 € y la cobertura hasta el siguiente vencimiento, el 18/12. La cobertura del 17/11 seguía correspondiendo al período anterior. Evidencias en `dublin-replay-hosted.local.json`, `published-http.local.json` y `publish-release.local.json`.
+
 El análisis previo encontró 60 avisos fallidos históricos en Sandbox, de los cuales 17 procedían de esta suscripción. La comprobación por recursos encontró cero en la cuota del iPhone. Se recuperó la factura concreta de Dublín y se conservaron las incidencias históricas. Antes de abrir cobros reales queda verificar la sede, el vendedor y el primer abono de producción con autorización específica. [Condiciones para activar](SQUARE_PRODUCTION_PREPARATION.md#condiciones-pendientes-para-activar).
 
 ## 18/11/2026. Primera clase y Square en un iPhone físico
