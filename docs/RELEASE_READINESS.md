@@ -2,11 +2,15 @@
 
 ## 18/11/2026. Vídeo, demo por foto y alta hasta la primera clase
 
+El commit `dd4e8887b91f45984b19b504c48e3c37dabb8af4` está publicado en gymindex.app y staging.gymindex.app. Ambos alias apuntan a despliegues que completaron la verificación de ese commit. Producción usa `dpl_BPbbvceLMMHFRzeL1w1BygcD3PRA` y staging `dpl_CWWMmVyern8AivpjCH3UuV1emyRB`. [CI del commit](https://github.com/luucabg/gymindex/actions/runs/44315429471).
+
 La portada ofrece dos acciones. La prueba con foto usa datos ficticios y el vídeo se carga cuando se abre su reproductor. El alta termina al guardar una sede y abrir el panel. El horario semanal sigue disponible y se puede retomar. No requiere migración.
 
 Pasaron la verificación local de 147 pruebas unitarias, 138 de base de datos, tipos, lint y compilación. En Playwright pasaron 80 pruebas públicas y 32 casos privados e internacionales entre Chrome y WebKit. Se repitió en Chrome la prueba integrada de primera clase y permisos tras un fallo en la consulta de alumnos. La repetición aislada pasó. Los cuatro casos internacionales pasaron con su servidor de datos legales ficticios. La verificación privada usó datos ficticios y no envió solicitudes a pasarelas de pago externas.
 
-En un móvil emulado con conexión limitada y caché vacía, la animación de portada solicitó cuatro clips en producción anterior y un clip en local, unos 245 y 84 kB respectivamente. Solo se midieron los clips de disciplinas y la primera carga. Capturas y registros en `.local/onboarding-release-20261118`. [Auditoría de interfaz](UX_UI_AUDIT.md).
+En el dominio de staging se dio de alta una academia ficticia desde WebKit a 320 px. Se guardaron la primera sede, el primer alumno y una clase de Kickboxing sin configurar el horario. Tras recargar la lista se comprobó una única presencia y la prueba gratuita quedó sin suscripción de Stripe. Pasaron 16 comprobaciones HTTP entre ambos dominios y 18 pruebas de portada en producción con Chrome y WebKit.
+
+En gymindex.app, la animación en móvil emulado pasó de cuatro clips y 245 kB a un clip y 84 kB durante la medición inicial, una reducción del 66 %. La comparación usó caché vacía, 150 ms de latencia, 200 kB/s, CPU a un cuarto de velocidad y 10,5 segundos de observación tras cargar la página. Con movimiento reducido se descargaron cero clips. Ninguna de estas cargas solicitó el vídeo. También pasaron nueve combinaciones de tamaño e idioma en producción. La prueba móvil se hizo con emulación. Capturas y registros en `.local/onboarding-release-20261118`. [Auditoría de interfaz](UX_UI_AUDIT.md).
 
 ## 18/11/2026. Primera lista y fotos pendientes
 

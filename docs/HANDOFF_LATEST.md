@@ -1,5 +1,11 @@
 # Entrega y reanudación
 
+## 18/11/2026. Vídeo, demo por foto y primera clase
+
+`LandingOpening` enlaza la simulación con foto de ejemplo y abre por separado el reproductor del idioma. `SportMotion` conserva la disciplina seleccionada en pantallas estrechas o táctiles y pausa el dibujo bajo el reproductor. Los recursos siguen en Cloudflare y el despliegue usa el esquema de base de datos vigente.
+
+Tras guardar la primera sede, se puede terminar el alta o configurar el horario semanal. El Resumen de una academia nueva enlaza el alta del primer alumno, su importación y el formulario de primera clase. En WebKit a 320 px se comprobó en staging el alta ficticia de Kickboxing y una sola asistencia guardada. [Versión publicada y evidencias](RELEASE_READINESS.md).
+
 ## 18/11/2026. Primera lista y fotos pendientes
 
 El borrador de asistencia se conserva durante la sesión de la pestaña y se distingue de la lista confirmada. Hoy ofrece una selección con hora y sede cuando hay varias clases disponibles. La búsqueda por nombre pertenece al buscador de clase. Se añadió cobertura en `academy.spec.ts` y `attendance-register.spec.ts` sobre la compilación de producción local. [Versión publicada y comprobaciones](RELEASE_READINESS.md).
