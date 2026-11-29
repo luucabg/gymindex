@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 30/11/2026. Diplomas y copias cifradas
+
+La ficha y el historial personal permiten descargar el diploma de un ascenso confirmado. El guion de copia cifrada tiene un ensayo de restauración aislado. Para las copias diarias quedan pendientes el destino privado y el ejecutor alojado. [Pruebas y alcance](RELEASE_READINESS.md).
+
 ## 29/11/2026. Graduación avanzada de BJJ
 
 El 9.º es el último ascenso ofrecido en la ficha. Para registrar el 10.º se pide la federación que lo acredita. [Versión y comprobaciones](RELEASE_READINESS.md).

@@ -194,6 +194,7 @@ export type Database = { public: { Tables: {
 "forget_student_history": { Args: {"p_student"?: string | null}; Returns: undefined };
 "freeze_saas_terms": { Args: {"p_id"?: string | null;"p_terms"?: Json | null}; Returns: Json };
 "fulfill_stock": { Args: {"p_order"?: string | null;"p_action"?: string | null}; Returns: undefined };
+"graduation_diploma": { Args: {"p_student"?: string | null;"p_history"?: number | null}; Returns: {"student_name":string;"academy":string;"location":string;"discipline":string;"grade":string;"degrees":number;"grade_color":string;"effective_on":string;"professor":string}[] };
 "grant_access_exception": { Args: {"p_id"?: string | null;"p_student"?: string | null;"p_start"?: string | null;"p_end"?: string | null;"p_kind"?: string | null;"p_reason"?: string | null}; Returns: string };
 "guard_square_checkout": { Args: {"p_operation"?: string | null;"p_lease"?: string | null}; Returns: undefined };
 "guard_square_event": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_merchant"?: string | null}; Returns: undefined };

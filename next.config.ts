@@ -5,9 +5,9 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || '.next',
   devIndicators: false,
   poweredByHeader: false,
-  outputFileTracingIncludes: {'/api/consent-document':['./src/assets/fonts/*.ttf'],'/api/pdf-worker':['./node_modules/pdfjs-dist/build/pdf.worker.min.mjs']},
+  outputFileTracingIncludes: {'/api/consent-document':['./src/assets/fonts/*.ttf'],'/api/graduation-diploma':['./src/assets/fonts/*.ttf'],'/api/pdf-worker':['./node_modules/pdfjs-dist/build/pdf.worker.min.mjs']},
   // Auth and private file routes can carry one-time credentials or a private search.
-  logging: { incomingRequests: { ignore: [/^\/(?:es|en|pt)\/(?:auth|invite|student-invite|login|register|forgot-password|set-password)(?:\/|\?|$)/,/^\/api\/square\/oauth\//,/^\/api\/(?:recognition|files|consent-document|consent-signature)(?:\/|\?|$)/] } },
+  logging: { incomingRequests: { ignore: [/^\/(?:es|en|pt)\/(?:auth|invite|student-invite|login|register|forgot-password|set-password)(?:\/|\?|$)/,/^\/api\/square\/oauth\//,/^\/api\/(?:recognition|files|consent-document|consent-signature|graduation-diploma)(?:\/|\?|$)/] } },
   async headers() {
     return [{source:"/images/tatami-progress-:width(480|960)-v1.webp",headers:[
       {key:"Cache-Control",value:"public, max-age=31536000, immutable"},

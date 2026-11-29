@@ -1,9 +1,50 @@
 import {ActionForm} from './action-form';
 import {ContextFields} from './fields';
+import {GraduationDiplomaLink} from './graduation-diploma-link';
 import {studentAccountAction} from '@/modules/student-account/actions';
 import {tr} from '@/content/private-app';
 import type {Locale} from '@/content/public-site';
-export function GradeAttestation({locale,id,date,confirmation,canConfirm}:{locale:Locale;id:number;date:string|null;confirmation?:{professor:string};canConfirm:boolean}){
- const t=(es:string,en:string,pt:string)=>tr(locale,es,en,pt);
- return <div className="grade-attestation">{confirmation?<><p className="history-confirmed">{t('Graduación confirmada','Promotion confirmed','Graduação confirmada')}. {t('Profesor','Instructor','Professor')}: {confirmation.professor}</p>{canConfirm&&<details><summary>{t('Retirar confirmación','Withdraw confirmation','Retirar confirmação')}</summary><p>{t('El registro se conserva, pero dejará de mostrarse como confirmado.','The record stays but will no longer appear as confirmed.','O registo mantém-se, mas deixa de aparecer como confirmado.')}</p><ActionForm action={studentAccountAction} locale={locale} label={t('Retirar confirmación','Withdraw confirmation','Retirar confirmação')}><ContextFields locale={locale} operation="withdraw-attestation"/><input type="hidden" name="history" value={id}/></ActionForm></details>}</>:canConfirm&&date?<details><summary>{t('Confirmar graduación y profesor','Confirm promotion and instructor','Confirmar graduação e professor')}</summary><p>{t('Confirma solo si tu academia puede acreditar esta graduación. Esta confirmación podrá acompañar al historial si el alumno decide compartirlo.','Only confirm if your academy can substantiate this promotion. This confirmation may accompany the history if the student chooses to share it.','Confirme apenas se a academia puder comprovar esta graduação. A confirmação pode acompanhar o histórico se o aluno decidir partilhá-lo.')}</p><ActionForm locale={locale} action={studentAccountAction} label={t('Confirmar graduación','Confirm promotion','Confirmar graduação')}><ContextFields locale={locale} operation="attest"/><input type="hidden" name="history" value={id}/><label>{t('Profesor que realizó la graduación','Instructor who awarded the promotion','Professor que atribuiu a graduação')}<input name="professor" minLength={2} maxLength={120} required autoComplete="off"/></label><label className="choice"><input type="checkbox" name="confirmed" required/><span>{t('Confirmo el nivel, la fecha y el profesor en nombre de la academia.','I confirm the rank, date and instructor on behalf of the academy.','Confirmo o nível, a data e o professor em nome da academia.')}</span></label></ActionForm></details>:<small>{t('Registro sin confirmación de graduación','Record without promotion confirmation','Registo sem confirmação de graduação')}</small>}</div>;
+
+export function GradeAttestation({locale, student, id, date, confirmation, canConfirm}: {
+  locale: Locale; student: string; id: number; date: string | null; confirmation?: {professor: string}; canConfirm: boolean;
+}) {
+  const t = (es: string, en: string, pt: string) => tr(locale, es, en, pt);
+  const withdraw = t('Retirar confirmación', 'Withdraw confirmation', 'Retirar confirmação');
+  if (confirmation) return <div className="grade-attestation">
+    <p className="history-confirmed">{t('Graduación confirmada', 'Promotion confirmed', 'Graduação confirmada')}. {confirmation.professor}</p>
+    {date && <GraduationDiplomaLink locale={locale} student={student} history={id}/>}
+    {canConfirm && <details>
+      <summary>{withdraw}</summary>
+      <p>{t('Se conservará el nivel como anotación del historial.', 'The rank will remain in the history as a recorded entry.', 'O nível será conservado como registo no histórico.')}</p>
+      <ActionForm action={studentAccountAction} locale={locale} label={withdraw}>
+        <ContextFields locale={locale} operation="withdraw-attestation"/>
+        <input type="hidden" name="history" value={id}/>
+      </ActionForm>
+    </details>}
+  </div>;
+
+  if (!canConfirm || !date) return <small>{t(
+    'Registro sin confirmación de graduación',
+    'Record without promotion confirmation',
+    'Registo sem confirmação de graduação',
+  )}</small>;
+
+  const confirm = t('Confirmar graduación', 'Confirm promotion', 'Confirmar graduação');
+  return <div className="grade-attestation">
+    <details>
+      <summary>{t('Confirmar para emitir diploma', 'Confirm to issue diploma', 'Confirmar para emitir diploma')}</summary>
+      <ActionForm locale={locale} action={studentAccountAction} label={confirm}>
+        <ContextFields locale={locale} operation="attest"/>
+        <input type="hidden" name="history" value={id}/>
+        <label>{t('Profesor que concedió el ascenso', 'Instructor who awarded the promotion', 'Professor que atribuiu a graduação')}
+          <input name="professor" minLength={2} maxLength={120} required autoComplete="off"/>
+        </label>
+        <label className="choice"><input type="checkbox" name="confirmed" required/><span>{t(
+          'Confirmo el nivel, la fecha y el profesor en nombre de la academia.',
+          'I confirm the rank, date and instructor on behalf of the academy.',
+          'Confirmo o nível, a data e o professor em nome da academia.',
+        )}</span></label>
+      </ActionForm>
+    </details>
+  </div>;
 }

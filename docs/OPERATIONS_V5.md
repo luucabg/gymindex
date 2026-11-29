@@ -1,5 +1,15 @@
 # Operación V5, etapa A
 
+## 30/11/2026. Copia cifrada de la base
+
+`scripts/backup-database.sh` genera un archivo de PostgreSQL cifrado con GnuPG. El ejecutor usa un juego de claves que solo contiene la clave pública y una conexión con TLS y verificación de nombre. La clave privada de recuperación se custodia por separado del ejecutor y del depósito.
+
+En el ejecutor, configura `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGSSLMODE=verify-full` y la CA correspondiente. Guarda la contraseña en un `PGPASSFILE` con permisos de lectura exclusivos para el usuario del proceso. Genera un destino nuevo para cada ejecución y utiliza un depósito privado con caducidad. El guion incluye los datos de Auth necesarios para recuperar las cuentas y excluye sesiones y flujos efímeros. Los archivos R2, Vault, los secretos del despliegue y los programadores se recuperan mediante el procedimiento de recuperación alojada.
+
+El ensayo descifró en flujo con `gpg --decrypt` y restauró con `pg_restore --exit-on-error` y su lista de objetos, omitiendo la creación del esquema `public` que ya existe en un PostgreSQL nuevo. En un proyecto gestionado selecciona también los objetos compatibles de Auth y Storage según el ensayo alojado. Comprueba que el destino está aislado, que los ejecutores permanecen detenidos y que los efectos externos se concilian antes de reactivar las colas.
+
+El acceso actual de Cloudflare cubre Workers y carece de permiso para listar depósitos R2. Aún falta designar un ejecutor alojado y un depósito privado de producción. [Ensayo alojado de recuperación](HOSTED_RECOVERY_REHEARSAL.md).
+
 ## 08/11/2026. Revisión de conservación y episodios de aviso
 
 Desde la migración 104, held en advance_trial_retention significa el total persistente de cuentas retenidas cuando la política está habilitada. processed continúa limitado al lote de 25. Un lote sin la cuenta protegida no cierra el episodio. Al deshabilitar la política se conserva el retorno anterior de cero; no se cambia su autorización ni se incorporan cuentas antiguas.

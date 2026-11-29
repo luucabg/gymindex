@@ -1,5 +1,9 @@
 # Estado vigente de gymindex
 
+## 30/11/2026. Diploma de graduación
+
+La ficha ofrece la confirmación de la academia junto al nivel actual. Al confirmar el profesor, se puede descargar un diploma A4 del nivel, con la academia, la sede y la fecha del ascenso. El alumno vinculado encuentra la misma opción en su historial personal. [Pruebas y alcance](RELEASE_READINESS.md).
+
 ## 29/11/2026. Último ascenso de BJJ y registro del 10.º grado
 
 «Siguiente grado» termina en el 9.º. El 10.º se registra manualmente al dar de alta al alumno o al editar su nivel. La federación acreditadora queda en la ficha y en el historial deportivo, con los permisos existentes. Los grados registrados antes de esta entrega conservan su valor. [Pruebas y publicación](RELEASE_READINESS.md).

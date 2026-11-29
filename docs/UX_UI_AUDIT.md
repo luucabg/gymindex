@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 30/11/2026. Diploma de graduación
+
+La ficha ofrece la confirmación y la descarga junto al cinturón actual. También se puede descargar un ascenso anterior desde el historial. El portal personal muestra la acción en su registro correspondiente. El diploma toma de la academia el nombre del profesor, el cinturón y la fecha registrados.
+
+Las capturas de la ficha y el portal se revisaron en WebKit a 320 px. La página conservó su ancho. Chrome verificó la impresión en una página con un nombre japonés. Se revisaron muestras en español, inglés y portugués, incluido un nombre georgiano. Evidencia ficticia en `.local/diploma-20261130`. [Estado de la entrega](RELEASE_READINESS.md).
+
 ## 29/11/2026. Edición del cinturón rojo de BJJ
 
 En staging se reprodujo que el 9.º ofrecía ascender al 10.º. Tras el cambio, «Siguiente grado» permite confirmar el 9.º y deja de aparecer. En el alta y la edición, el campo de federación solo aparece al elegir el 10.º. Se comprobó que el formulario lleva al campo vacío y que el texto escrito se conserva al alternar entre el 9.º y el 10.º.

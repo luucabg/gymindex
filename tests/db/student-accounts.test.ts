@@ -11,8 +11,16 @@ test('student accounts require explicit verified invitations and isolate sports 
   await db.query("select save_student_details($1,$2,$3,'Minor synthetic','BJJ','White',true,'2020-01-01','')",[org,loc,minor]);
   await db.query("select save_student_discipline($1,'BJJ','Red',10,'2025-01-01',true,1,null,'Synthetic federation')",[s]);
   const h=(await db.query<{id:number}>('select id from student_grade_history order by id desc limit 1')).rows[0].id;
+  const diploma=()=>db.query('select * from public.graduation_diploma($1,$2)',[s,h]);
+  assert.equal((await diploma()).rows.length,0,'a recorded rank is not a diploma');
   await db.query("select attest_student_grade($1,'Professor synthetic')",[h]);
   await db.query("select attest_student_grade($1,'Professor synthetic')",[h]);
+  const expectedDiploma={
+   student_name:'Adult synthetic',academy:'Source synthetic',location:'Source mat',discipline:'BJJ',
+   grade:'Red',degrees:10,grade_color:null,effective_on:new Date('2025-01-01T00:00:00Z'),professor:'Professor synthetic',
+  };
+  assert.deepEqual((await diploma()).rows,[expectedDiploma]);
+  assert.equal((await db.query('select * from public.graduation_diploma($1,$2)',[minor,h])).rows.length,0);
   const manifest=(await db.query<{v:{tables:string[]}}>('select export_organization_page($1) v',[org])).rows[0].v;
   assert.ok(manifest.tables.includes('student_grade_attestations'));
   assert.equal((await db.query<{v:unknown[]}>('select export_organization_page($1,$2) v',[org,'student_grade_attestations'])).rows[0].v.length,1);
@@ -25,6 +33,7 @@ test('student accounts require explicit verified invitations and isolate sports 
   await asUser(db,unverified);await assert.rejects(db.query('select student_account_home()'),/access_denied/);
   await asUser(db,pupil);assert.equal((await db.query('select * from student_invitation_preview($1)',[token])).rows.length,1);
   await db.query("select accept_student_account($1,'2026-10-19')",[token]);await db.query("select accept_student_account($1,'2026-10-19')",[token]);
+  assert.deepEqual((await diploma()).rows,[expectedDiploma],'the linked adult can download their own diploma');
   assert.equal((await db.query('select * from organization_memberships')).rows.length,0,'no administrative membership granted');
   assert.equal((await db.query('select * from students')).rows.length,0,'raw academy rows remain private');
   await assert.rejects(db.query('select * from student_account_invitations'),/permission denied/);
@@ -43,10 +52,13 @@ test('student accounts require explicit verified invitations and isolate sports 
   assert.equal((await db.query<{v:unknown[]}>('select export_organization_page($1,$2) v',[org2,'student_grade_attestations'])).rows[0].v.length,0,'sharing cannot copy another academy attestation into a tenant export');
   assert.equal(shared.total,2);assert.equal(shared.items[0].professor,'Professor synthetic');
   assert.equal(shared.items[0].grade_federation,'Synthetic federation');
+  assert.equal((await diploma()).rows.length,0,'permission to see shared history does not grant access to its diploma');
   assert.deepEqual(Object.keys(shared.items[0]).sort(),['id','student_id','academy','location','discipline','grade','degrees','color','effective_on','recorded_at','professor','confirmed_at','captured_at','frozen_at','withdrawn_at','grade_federation'].sort());
   assert.ok(!JSON.stringify(shared).includes('SECRET'));await assert.rejects(db.query("select attest_student_grade($1,'Intruder')",[h]),/access_denied/);
   await asUser(db,outsider);await assert.rejects(db.query('select student_sports_history($1)',[s2]),/access_denied/);assert.equal((await db.query<{v:{total:number}}>('select student_sports_history() v')).rows[0].v.total,0);
   await asUser(db,owner);await db.query("select attest_student_grade($1,'',true)",[h]);await asUser(db,other);assert.equal((await db.query<{v:{items:{professor:string|null}[]}}>('select student_sports_history($1) v',[s2])).rows[0].v.items[0].professor,null);
+  await asUser(db,owner);assert.equal((await diploma()).rows.length,0,'withdrawing the confirmation stops new downloads');
+  await asUser(db,pupil);assert.equal((await diploma()).rows.length,0);
   await asUser(db,pupil);await db.query('select share_student_history($1,$2,true)',[s,s2]);await asUser(db,other);assert.equal((await db.query<{v:{total:number}}>('select student_sports_history($1) v',[s2])).rows[0].v.total,0);
   await asUser(db,pupil);await db.query('select share_student_history($1,$2)',[s,s2]);await db.exec('reset role');await db.exec("update student_history_shares set expires_at=now()-interval '1 second'");await asUser(db,other);assert.equal((await db.query<{v:{total:number}}>('select student_sports_history($1) v',[s2])).rows[0].v.total,0);
   await asUser(db,pupil);await db.query('select share_student_history($1,$2)',[s,s2]);await db.query('select disconnect_student_account($1)',[s]);

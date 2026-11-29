@@ -1,5 +1,11 @@
 # Entrega y reanudación
 
+## 30/11/2026. Diplomas de academia y copias
+
+La migración aditiva `202611300113` permite consultar el diploma al personal de la academia con acceso a la ficha y al alumno adulto vinculado. Retirar la confirmación impide nuevas descargas. El PDF se genera al solicitarlo. Los nombres que requieren otras fuentes disponen de una vista imprimible con las del navegador. [Pruebas y alcance](RELEASE_READINESS.md).
+
+El guion de copia cifra la salida de PostgreSQL con una clave pública. La restauración sintética se probó en un PostgreSQL aislado. La copia recurrente de producción sigue pendiente. [Operación](OPERATIONS_V5.md).
+
 ## 29/11/2026. Registro manual del 10.º de BJJ
 
 `nextBjjRank` termina en el 9.º. La migración `202611290112` valida el 10.º, conserva la federación en el historial y admite las llamadas anteriores a las funciones de guardado. La vuelta a una versión anterior de la web puede conservar las columnas añadidas. [Pruebas, versión y entornos](RELEASE_READINESS.md).
