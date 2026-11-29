@@ -29,7 +29,7 @@ trap 'rm -f -- "$temporary"' EXIT
 pg_dump --no-password --format=custom --lock-wait-timeout=20s \
   --schema=public --schema=private --schema=auth --schema=storage --schema=supabase_migrations \
   --exclude-table-data=auth.sessions --exclude-table-data=auth.refresh_tokens \
-  --exclude-table-data=auth.one_time_tokens --exclude-table-data=auth.flow_state \
+  --exclude-table-data=auth.one_time_tokens --exclude-table-data=auth.flow_state --exclude-table-data=auth.saml_relay_states \
   --exclude-table-data=auth.mfa_challenges --exclude-table-data=auth.mfa_amr_claims \
   --exclude-table-data=auth.oauth_authorizations \
   | gpg --homedir "$keyring" --batch --no-tty --trust-model always --cipher-algo AES256 \
