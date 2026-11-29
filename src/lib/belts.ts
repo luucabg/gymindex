@@ -37,7 +37,7 @@ export function degreeText(degrees:number,locale:Locale){return locale==='es'?`$
 // This records an instructor's decision, never determines eligibility by attendance.
 export function nextBjjRank(grade:string,degrees:number){
  const rank=beltPreset(grade);
- if(!rank||rank.group==='kids'||!Number.isInteger(degrees)||degrees<rank.min||degrees>rank.max)return null;
+ if(!rank||rank.group==='kids'||rank.key==='red'||!Number.isInteger(degrees)||degrees<rank.min||degrees>rank.max)return null;
  if(degrees<rank.max)return {grade:rank.value,degrees:degrees+1};
  const order=['white','blue','purple','brown','black','red-black','red-white','red'];
  const next=bjjBelts.find(b=>b.key===order[order.indexOf(rank.key)+1]);

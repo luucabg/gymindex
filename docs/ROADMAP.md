@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 29/11/2026. Graduación avanzada de BJJ
+
+El 9.º es el último ascenso ofrecido en la ficha. Para registrar el 10.º se pide la federación que lo acredita. [Versión y comprobaciones](RELEASE_READINESS.md).
+
 ## 18/11/2026. Cierre de la comprobación móvil y la renovación de Dublín
 
 El titular confirmó la apertura desde el icono instalado. En Sandbox se comprobó la renovación de Dublín con un desfase de fecha, la conservación del acceso al repetir avisos y el rechazo de una tarjeta durante el alta. Para el piloto de cobros reales queda verificar el vendedor, la sede y el primer abono autorizado. [Evidencia y pendientes](RELEASE_READINESS.md).

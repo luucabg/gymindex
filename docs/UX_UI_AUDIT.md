@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 29/11/2026. Edición del cinturón rojo de BJJ
+
+En staging se reprodujo que el 9.º ofrecía ascender al 10.º. Tras el cambio, «Siguiente grado» permite confirmar el 9.º y deja de aparecer. En el alta y la edición, el campo de federación solo aparece al elegir el 10.º. Se comprobó que el formulario lleva al campo vacío y que el texto escrito se conserva al alternar entre el 9.º y el 10.º.
+
+Se probó con datos ficticios en Chrome a 1440 px y en WebKit con tamaño de móvil a 320 px. Se revisaron la ficha recargada, el historial y las etiquetas en español, inglés y portugués. Las capturas y registros están en `.local/bjj-tenth-20261129`. [Estado de la entrega](RELEASE_READINESS.md).
+
 ## 18/11/2026. Portada y acceso a la primera clase
 
 La portada separa el botón principal de alta, la demo interactiva y el vídeo. Se revisaron capturas en español, inglés y portugués a 320, 390 y 1440 px. Los tres controles quedan dentro del primer pantallazo y ofrecen al menos 44 px de alto. La demo no solicita el vídeo. El reproductor usa el vídeo del idioma y devuelve el foco al cerrar. En móvil, cambiar de disciplina solicita solo su animación. Con movimiento reducido se usa el fotograma fijo al entrar.

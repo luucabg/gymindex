@@ -21,7 +21,7 @@ test('BJJ senior colours share the Black category while retaining their precise 
  assert.equal(beltCategoryKey('Rojo','Judo'),'red');assert.equal(beltCategoryKey('Custom','BJJ'),undefined);assert.equal(beltName('Red / Black','es'),'Negro / Rojo');
 });
 
-test('BJJ promotion follows explicit stripes and senior colours, ending at honorary tenth degree',()=>{
+test('BJJ promotion follows explicit stripes and senior colours and stops at ninth degree',()=>{
  for(const grade of ['white','Blue','Morado','marrom']){
   for(let i=0;i<4;i++)assert.equal(nextBjjRank(grade,i)?.degrees,i+1);
   assert.equal(nextBjjRank(grade,4)?.degrees,0);
@@ -32,7 +32,6 @@ test('BJJ promotion follows explicit stripes and senior colours, ending at honor
  assert.deepEqual(nextBjjRank('negro',6),{grade:'Red / Black',degrees:7});
  assert.deepEqual(nextBjjRank('Red / Black',7),{grade:'Red / White',degrees:8});
  assert.deepEqual(nextBjjRank('Red / White',8),{grade:'Red',degrees:9});
- assert.deepEqual(nextBjjRank('Red',9),{grade:'Red',degrees:10});
- for(const [g,d] of [['Red',10],['Grey',2],['Custom',0],['',0],['White',-1],['White',1.5]] as const)assert.equal(nextBjjRank(g,d),null);
+ for(const [g,d] of [['Red',9],['Rojo',9],['Red',10],['Grey',2],['Custom',0],['',0],['White',-1],['White',1.5]] as const)assert.equal(nextBjjRank(g,d),null);
  assert.equal(beltPreset('red')?.max,10);assert.equal(isBjj('BJJ Gi'),true);
 });

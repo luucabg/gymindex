@@ -9,7 +9,7 @@ test('student accounts require explicit verified invitations and isolate sports 
   await asUser(db,owner);const org=await createOrg(db,'Source synthetic'),loc=await location(db,org,'Source mat'),s=randomUUID(),minor=randomUUID();
   await db.query("select save_student_details($1,$2,$3,'Adult synthetic','BJJ','White',true,'2000-01-01','SECRETID')",[org,loc,s]);
   await db.query("select save_student_details($1,$2,$3,'Minor synthetic','BJJ','White',true,'2020-01-01','')",[org,loc,minor]);
-  await db.query("select save_student_discipline($1,'BJJ','Blue',2,'2025-01-01',true,1)",[s]);
+  await db.query("select save_student_discipline($1,'BJJ','Red',10,'2025-01-01',true,1,null,'Synthetic federation')",[s]);
   const h=(await db.query<{id:number}>('select id from student_grade_history order by id desc limit 1')).rows[0].id;
   await db.query("select attest_student_grade($1,'Professor synthetic')",[h]);
   await db.query("select attest_student_grade($1,'Professor synthetic')",[h]);
@@ -42,7 +42,8 @@ test('student accounts require explicit verified invitations and isolate sports 
   await asUser(db,other);const shared=(await db.query<{v:{total:number;items:Record<string,unknown>[]}}>('select student_sports_history($1) v',[s2])).rows[0].v;
   assert.equal((await db.query<{v:unknown[]}>('select export_organization_page($1,$2) v',[org2,'student_grade_attestations'])).rows[0].v.length,0,'sharing cannot copy another academy attestation into a tenant export');
   assert.equal(shared.total,2);assert.equal(shared.items[0].professor,'Professor synthetic');
-  assert.deepEqual(Object.keys(shared.items[0]).sort(),['id','student_id','academy','location','discipline','grade','degrees','color','effective_on','recorded_at','professor','confirmed_at','captured_at','frozen_at','withdrawn_at'].sort());
+  assert.equal(shared.items[0].grade_federation,'Synthetic federation');
+  assert.deepEqual(Object.keys(shared.items[0]).sort(),['id','student_id','academy','location','discipline','grade','degrees','color','effective_on','recorded_at','professor','confirmed_at','captured_at','frozen_at','withdrawn_at','grade_federation'].sort());
   assert.ok(!JSON.stringify(shared).includes('SECRET'));await assert.rejects(db.query("select attest_student_grade($1,'Intruder')",[h]),/access_denied/);
   await asUser(db,outsider);await assert.rejects(db.query('select student_sports_history($1)',[s2]),/access_denied/);assert.equal((await db.query<{v:{total:number}}>('select student_sports_history() v')).rows[0].v.total,0);
   await asUser(db,owner);await db.query("select attest_student_grade($1,'',true)",[h]);await asUser(db,other);assert.equal((await db.query<{v:{items:{professor:string|null}[]}}>('select student_sports_history($1) v',[s2])).rows[0].v.items[0].professor,null);

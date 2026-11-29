@@ -1,5 +1,13 @@
 # Preparación del piloto de gymindex
 
+## 29/11/2026. Graduación de BJJ hasta el 9.º
+
+| Recorrido | Implementación y prueba | Entorno y evidencia |
+| --- | --- | --- |
+| Ascenso del 8.º al 9.º | Confirmación desde la ficha y desaparición de «Siguiente grado» al llegar al 9.º. Pruebas de los grados superiores y sus alias. | `tests/belts.test.ts` y Playwright con Chrome y WebKit. |
+| Registro manual del 10.º | Campo obligatorio en el alta y la corrección de nivel. La base rechaza un nombre vacío y los reintentos conservan un único registro. La federación figura en la ficha, el historial y la exportación. La academia registra el nombre de la federación. | `tests/db/belts.test.ts`, capturas y recorrido con alumnos ficticios de staging en `.local/bjj-tenth-20261129`. |
+| Historial anterior y copia personal | La migración conserva los grados previos y exige federación si se corrige un 10.º anterior. La copia personal conserva la federación al volver a enlazar la cuenta. | `tests/db/student-archive.test.ts` y migración `202611290112`. Las tres columnas nuevas son opcionales para los registros previos. Se comprobó el esquema y los permisos en Supabase de staging. |
+
 ## 18/11/2026. Renovación Square de Dublín
 
 | Recorrido | Implementación y prueba local | Sandbox alojado | Entorno publicado, bloqueo y evidencia |

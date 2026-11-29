@@ -1,5 +1,9 @@
 # Entrega y reanudación
 
+## 29/11/2026. Registro manual del 10.º de BJJ
+
+`nextBjjRank` termina en el 9.º. La migración `202611290112` valida el 10.º, conserva la federación en el historial y admite las llamadas anteriores a las funciones de guardado. La vuelta a una versión anterior de la web puede conservar las columnas añadidas. [Pruebas, versión y entornos](RELEASE_READINESS.md).
+
 ## 18/11/2026. Renovación de Dublín y prueba física en iPhone
 
 La primera lista y el primer pago de prueba, cambio de tarjeta y baja de Square Sandbox tienen evidencia física y de servidor. El titular confirmó la apertura desde el icono instalado.

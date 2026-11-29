@@ -1,5 +1,9 @@
 # Estado vigente de gymindex
 
+## 29/11/2026. Último ascenso de BJJ y registro del 10.º grado
+
+«Siguiente grado» termina en el 9.º. El 10.º se registra manualmente al dar de alta al alumno o al editar su nivel. La federación acreditadora queda en la ficha y en el historial deportivo, con los permisos existentes. Los grados registrados antes de esta entrega conservan su valor. [Pruebas y publicación](RELEASE_READINESS.md).
+
 ## 18/11/2026. Renovación de Square y aceptación en iPhone
 
 El titular completó la primera lista tras perder la conexión, abrió staging desde el icono instalado y probó el pago, cambio de tarjeta y baja en Square Sandbox. Se corrigió la conciliación de una suscripción distinta cuya renovación de noviembre en Dublín quedó fechada un día antes en Square. Los avisos repetidos y tardíos conservaron un pago de renovación. [Evidencia y alcance](RELEASE_READINESS.md).

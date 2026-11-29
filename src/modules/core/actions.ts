@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/server";
 import { isLocale } from "@/content/public-site";
-import { privateCopy,tr } from "@/content/private-app";
+import { gradeFederationErrors,privateCopy,tr } from "@/content/private-app";
 import type { FormState } from "@/components/private/action-form";
 import type { Json } from "@/lib/db/database.types";
 import {studentListSearch,classListSearch} from '@/lib/academy-view';
@@ -40,7 +40,7 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
     case "onboarding": result=await db.rpc("save_onboarding",{p_org:org,p_step:Number(value("step")),p_team:value("team_size")||null,p_students:value("student_range")||null,p_priorities:form.getAll("priorities").map(String)}); break;
     case "location": result=await db.rpc("save_location_details",{p_org:org,p_id:value("id"),p_name:value("name"),p_timezone:value("timezone"),p_responsible:value('responsible_name')}); break;
     case "student": {
-      const details={p_org:org,p_location:value('location_id'),p_id:value('id'),p_name:value('name'),p_discipline:value('discipline'),p_grade:value('grade'),p_birth_date:value('birth_date')||null,p_identity:value('identity_number'),p_color:value('grade_color')||null,p_degrees:Number(value('degrees'))};
+      const details={p_org:org,p_location:value('location_id'),p_id:value('id'),p_name:value('name'),p_discipline:value('discipline'),p_grade:value('grade'),p_birth_date:value('birth_date')||null,p_identity:value('identity_number'),p_color:value('grade_color')||null,p_degrees:Number(value('degrees')),p_federation:form.get('grade_federation')?.toString().trim()??null};
       if(value('open')==='true'){
         const created=await db.rpc('create_student_with_invitation',{...details,p_email:value('invite_email'),p_locale:locale});
         const saved=created.data as {student_id:string;invitation_id:string|null;invitation_status:string|null;invitation_sent:boolean}|null;
@@ -87,6 +87,7 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
   if(result.error?.message.includes('invalid_birth_date'))return {error:tr(locale,'Revisa la fecha de nacimiento: debe estar entre 1900 y hoy. Puedes dejarla vacía si no la conoces.','Check the date of birth: it must be between 1900 and today. Leave it empty if unknown.','Verifique a data de nascimento: deve estar entre 1900 e hoje. Pode deixar em branco se não a souber.')};
   if(operation==='student'&&result.error){
     const errors:Record<string,[string,string,string]>={
+      ...gradeFederationErrors,
       adult_birth_date_required:['Para invitar, indica una fecha de nacimiento de una persona de 18 años o más. Puedes dejar el correo vacío y guardar su ficha.','To invite, enter a date of birth for someone aged 18 or older. You can leave the email blank and save the profile.','Para convidar, indique uma data de nascimento de uma pessoa com 18 anos ou mais. Pode deixar o email vazio e guardar a ficha.'],
       invalid_email:['Revisa el correo del alumno.','Check the student email.','Verifique o email do aluno.'],
       rate_limited:['Se ha alcanzado el límite de invitaciones. Deja el correo vacío para guardar la ficha y envía la invitación más tarde.','The invitation limit has been reached. Leave the email blank to save the profile and send the invitation later.','Foi atingido o limite de convites. Deixe o email vazio para guardar a ficha e envie o convite mais tarde.'],

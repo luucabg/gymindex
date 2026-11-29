@@ -58,10 +58,12 @@ test('unlink freezes copies, relink is idempotent, age corrections and account d
   await asUser(db,owner);const org=await createOrg(db,'Freeze synthetic'),loc=await location(db,org,'Freeze mat'),s=randomUUID();
   await db.query("select save_student_details($1,$2,$3,'Adult synthetic','BJJ','White',true,'2000-01-01','')",[org,loc,s]);
   const invite=async()=>{await asUser(db,owner);const id=(await db.query<{id:string}>("select invite_student_account($1,'freeze-person@example.test','es') id",[s])).rows[0].id;await db.exec('reset role');const token=(await db.query<{token:string}>("select payload->>'token' token from email_outbox where dedupe_key=$1",[id])).rows[0].token;await asUser(db,pupil);await db.query("select accept_student_account($1,'2026-10-19.2')",[token]);};
-  await invite();await db.query('select disconnect_student_account($1)',[s]);await asUser(db,owner);await db.query("select save_student_discipline($1,'BJJ','Blue',1,'2025-01-01',true,1)",[s]);
+  await invite();await db.query('select disconnect_student_account($1)',[s]);await asUser(db,owner);await db.query("select save_student_discipline($1,'BJJ','Red',10,'2025-01-01',true,1,null,'Federación ficticia')",[s]);
   await asUser(db,pupil);assert.equal((await db.query<{v:{total:number}}>('select student_sports_history() v')).rows[0].v.total,1,'updates after unlink do not change frozen copy');
   await db.exec('reset role');await db.exec("update student_account_invitations set created_at=now()-interval '2 minutes'");await invite();
-  assert.equal((await db.query<{v:{total:number}}>('select student_sports_history() v')).rows[0].v.total,2,'relink catches up without duplicates');
+  const relinked=(await db.query<{v:{total:number;items:{degrees:number;grade_federation:string|null}[]}}>('select student_sports_history() v')).rows[0].v;
+  assert.equal(relinked.total,2,'relink catches up without duplicates');
+  assert.equal(relinked.items.find(rank=>rank.degrees===10)?.grade_federation,'Federación ficticia');
   await db.query('select forget_student_history($1)',[s]);await asUser(db,owner);await db.query("select save_student_discipline($1,'BJJ','Blue',2,'2025-01-02',true,2)",[s]);await db.exec('reset role');assert.equal((await db.query('select * from student_sports_records')).rows.length,0,'forget must stop future copies');
   await asUser(db,pupil);await db.query("select retain_student_history($1,'2026-10-19.2','es')",[s]);
   await asUser(db,owner);await db.query("select save_student_details($1,$2,$3,'Corrected minor','BJJ','White',true,'2020-01-01','')",[org,loc,s]);

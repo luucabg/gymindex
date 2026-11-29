@@ -1,5 +1,10 @@
 import type { Locale } from "./public-site";
 export const tr = (locale: Locale, es: string, en: string, pt: string) => ({ es, en, pt })[locale];
+export const gradeFederationLabel = (locale: Locale) => tr(locale, 'Federación acreditadora', 'Accrediting federation', 'Federação acreditadora');
+export const gradeFederationErrors = {
+  bjj_tenth_federation_required: ['Indica la federación que acredita el 10.º grado.', 'Enter the federation that awarded the 10th degree.', 'Indique a federação que atribuiu o 10.º grau.'],
+  invalid_belt_federation: ['El nombre de la federación admite hasta 120 caracteres.', 'The federation name can be up to 120 characters.', 'O nome da federação pode ter até 120 caracteres.'],
+} satisfies Record<string, [string, string, string]>;
 export const privateCopy = {
   es: {
     login: "Entrar", register: "Crear mi cuenta", email: "Correo electrónico", password: "Contraseña", forgot: "¿Has olvidado tu contraseña?",
