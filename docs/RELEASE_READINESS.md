@@ -8,6 +8,10 @@
 | Registro manual del 10.º | Campo obligatorio en el alta y la corrección de nivel. La base rechaza un nombre vacío y los reintentos conservan un único registro. La federación figura en la ficha, el historial y la exportación. La academia registra el nombre de la federación. | `tests/db/belts.test.ts`, capturas y recorrido con alumnos ficticios de staging en `.local/bjj-tenth-20261129`. |
 | Historial anterior y copia personal | La migración conserva los grados previos y exige federación si se corrige un 10.º anterior. La copia personal conserva la federación al volver a enlazar la cuenta. | `tests/db/student-archive.test.ts` y migración `202611290112`. Las tres columnas nuevas son opcionales para los registros previos. Se comprobó el esquema y los permisos en Supabase de staging. |
 
+Producción sirve `64c4cef6c1658a888e3630f32de026afe0034fe8`, despliegue `dpl_4F7nxL7b5CsJDySgTLkVmDvK6jKd`. La migración está aplicada en ambos entornos y conserva los permisos de las tablas. Pasaron 148 pruebas unitarias, 139 de base de datos, tipos, lint y compilación con `node scripts/verify-release.mjs`. La portada, el acceso y el manifiesto respondieron HTTP 200 en el dominio publicado. [CI del mismo commit](https://github.com/luucabg/gymindex/actions/runs/46320523047).
+
+El recorrido privado se verificó con la aplicación local y la base aislada de staging. Al cerrar la entrega, el despliegue de la web de staging todavía se estaba construyendo.
+
 ## 18/11/2026. Renovación Square de Dublín
 
 | Recorrido | Implementación y prueba local | Sandbox alojado | Entorno publicado, bloqueo y evidencia |
