@@ -10,6 +10,16 @@ El ensayo descifró en flujo con `gpg --decrypt` y restauró con `pg_restore --e
 
 El acceso actual de Cloudflare cubre Workers y carece de permiso para listar depósitos R2. Aún falta designar un ejecutor alojado y un depósito privado de producción. [Ensayo alojado de recuperación](HOSTED_RECOVERY_REHEARSAL.md).
 
+La primera copia de producción se guardó cifrada bajo `%LOCALAPPDATA%\Gymindex\DatabaseRecovery\archives`, fuera del repositorio. La descarga autenticó el servidor de Supabase con su CA y la comprobación posterior descifró el flujo en memoria con la clave de recuperación. La clave privada y su contraseña protegida por Windows están bajo la cuenta local. Antes de automatizar la copia, queda custodiar la clave de recuperación de forma independiente del equipo y configurar el destino alojado.
+
+## 30/11/2026. Alojamiento comercial
+
+El titular prefiere mantener el gasto en Vercel en cero. Se compiló Gymindex con OpenNext en Linux. En el entorno local de Workers respondieron la portada, el registro, el acceso y el manifiesto. El validador de imágenes falló al cargar Sharp tanto con la dependencia nativa como al añadir su variante WebAssembly.
+
+En un contenedor Linux con Node 24, el mismo validador convirtió la imagen ficticia a WebP. La compilación de la entrega se probó con Auth de staging y completó la descarga y la retirada del diploma en WebKit móvil. Para cambiar el alojamiento queda elegir una instalación comercial, definir su identidad en las comprobaciones de Stripe y Square, verificar pagos y archivos en staging y trasladar los dominios. El servidor también puede ejecutar la copia diaria. [Límites de Workers](https://developers.cloudflare.com/workers/platform/limits/).
+
+Las tres retenciones revisadas en producción tienen un aviso final a un destinatario reservado `.test`. Dos están pendientes de evidencia de aviso y una de revisión de sus registros. Se conservan para seguimiento.
+
 ## 08/11/2026. Revisión de conservación y episodios de aviso
 
 Desde la migración 104, held en advance_trial_retention significa el total persistente de cuentas retenidas cuando la política está habilitada. processed continúa limitado al lote de 25. Un lote sin la cuenta protegida no cierra el episodio. Al deshabilitar la política se conserva el retorno anterior de cero; no se cambia su autorización ni se incorporan cuentas antiguas.

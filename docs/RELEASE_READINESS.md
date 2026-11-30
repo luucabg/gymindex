@@ -10,6 +10,10 @@
 
 Evidencia ficticia en `.local/diploma-20261130`. La academia emite su propio diploma. El trámite federativo corresponde al organismo que acredita el grado. [Certificación de la IBJJF](https://help.ibjjf.com/black-belt-certification/).
 
+La versión `fd3dab9` está publicada en gymindex.app y staging.gymindex.app. La migración `202611300113` coincide en ambas bases. GitHub y la compilación de cada despliegue aprobaron ese commit. En staging se repitieron el ascenso, la descarga y la retirada con Chrome y WebKit móvil. En producción respondieron la portada, el acceso y el manifiesto. La ruta del diploma devolvió 401 sin sesión y marcó la respuesta como privada. [Verificación de GitHub](https://github.com/luucabg/gymindex/actions/runs/46326483162).
+
+La primera copia cifrada de la base de producción se guardó en Windows y se comprobó con la clave de recuperación. El ensayo de restauración utilizó datos ficticios. La copia diaria alojada sigue pendiente. [Operación](OPERATIONS_V5.md).
+
 ## 29/11/2026. Graduación de BJJ hasta el 9.º
 
 | Recorrido | Implementación y prueba | Entorno y evidencia |

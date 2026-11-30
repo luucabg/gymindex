@@ -2,7 +2,7 @@
 
 ## 30/11/2026. Diploma de graduación
 
-La ficha ofrece la confirmación de la academia junto al nivel actual. Al confirmar el profesor, se puede descargar un diploma A4 del nivel, con la academia, la sede y la fecha del ascenso. El alumno vinculado encuentra la misma opción en su historial personal. [Pruebas y alcance](RELEASE_READINESS.md).
+La ficha ofrece la confirmación de la academia junto al nivel actual. Al confirmar el profesor, se puede descargar un diploma A4 del nivel, con la academia, la sede y la fecha del ascenso. El alumno vinculado encuentra la misma opción en su historial personal. Está disponible en gymindex.app. [Pruebas, versión y alcance](RELEASE_READINESS.md).
 
 ## 29/11/2026. Último ascenso de BJJ y registro del 10.º grado
 

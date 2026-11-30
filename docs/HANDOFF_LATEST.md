@@ -4,7 +4,7 @@
 
 La migración aditiva `202611300113` permite consultar el diploma al personal de la academia con acceso a la ficha y al alumno adulto vinculado. Retirar la confirmación impide nuevas descargas. El PDF se genera al solicitarlo. Los nombres que requieren otras fuentes disponen de una vista imprimible con las del navegador. [Pruebas y alcance](RELEASE_READINESS.md).
 
-El guion de copia cifra la salida de PostgreSQL con una clave pública. La restauración sintética se probó en un PostgreSQL aislado. La copia recurrente de producción sigue pendiente. [Operación](OPERATIONS_V5.md).
+La versión `fd3dab9` está publicada en producción y staging. El guion de copia cifra la salida de PostgreSQL con una clave pública. La restauración sintética se probó en aislamiento y la primera copia de producción se verificó en Windows. La copia recurrente sigue pendiente. [Operación](OPERATIONS_V5.md).
 
 ## 29/11/2026. Registro manual del 10.º de BJJ
 
