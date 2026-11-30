@@ -14,6 +14,8 @@ La versión `fd3dab9` está publicada en gymindex.app y staging.gymindex.app. La
 
 La primera copia cifrada de la base de producción se guardó en Windows y se comprobó con la clave de recuperación. El ensayo de restauración utilizó datos ficticios. La copia diaria alojada sigue pendiente. [Operación](OPERATIONS_V5.md).
 
+La versión `fc3ec4b` amplía el cinturón de los diplomas y dibuja los grados registrados. Se revisaron seis PDF A4 y la vista imprimible. WebKit móvil descargó el diploma de una ficha ficticia en la compilación de producción local y Chrome comprobó una sola página al imprimir. GitHub y la compilación de Vercel de ese commit aprobaron. Se verificó su publicación en gymindex.app y el 401 sin sesión en la descarga. [Verificación de GitHub](https://github.com/luucabg/gymindex/actions/runs/46330647158).
+
 ## 29/11/2026. Graduación de BJJ hasta el 9.º
 
 | Recorrido | Implementación y prueba | Entorno y evidencia |
