@@ -4,18 +4,66 @@ import fontkit from '@pdf-lib/fontkit';
 import {PDFDocument, rgb, type PDFFont} from 'pdf-lib';
 import {tr} from '../../content/private-app.ts';
 import type {Locale} from '../../content/public-site.ts';
-import {beltName, beltPaint, beltPreset, degreeText} from '../../lib/belts.ts';
+import {beltName, beltPaint, beltPreset, degreeText, isBjj} from '../../lib/belts.ts';
 import type {Database} from '../../lib/db/database.types.ts';
 
-type Diploma = Database['public']['Functions']['graduation_diploma']['Returns'][number];
+type DiplomaRow = Database['public']['Functions']['graduation_diploma']['Returns'][number];
+type Diploma = Omit<DiplomaRow, 'grade_color'> & {grade_color: string | null};
+type BeltLayer = {x: number; y: number; width: number; height: number; color: string};
 let fontBytes: Promise<Buffer[]> | undefined;
+
+export function graduationBelt({grade, grade_color, discipline, degrees}: Pick<Diploma, 'grade' | 'grade_color' | 'discipline' | 'degrees'>) {
+  const width = 320;
+  const height = 34;
+  const preset = beltPreset(grade);
+  const color = beltPaint(grade, grade_color);
+  const layers: BeltLayer[] = [{x: 0, y: 0, width, height, color}];
+  const bjj = isBjj(discipline);
+
+  if (bjj && preset?.group === 'senior') {
+    const accent = preset.accent;
+    if (accent) {
+      const segment = width / 9;
+      for (let index = 1; index < 9; index += 2) {
+        layers.push({x: index * segment, y: 0, width: segment, height, color: accent});
+      }
+    }
+    return {width, height, layers};
+  }
+
+  if (preset?.accent) {
+    layers.push({x: 0, y: 12, width, height: 10, color: preset.accent});
+  }
+  if (bjj) {
+    const black = preset?.key === 'black';
+    const tabWidth = 100;
+    const tabEnd = width - 18;
+    const tabStart = tabEnd - tabWidth;
+    layers.push({x: tabStart, y: 0, width: tabWidth, height, color: black ? '#ad2835' : '#20262e'});
+
+    if (black) {
+      const edging = '#f1ede6';
+      layers.push({x: tabStart, y: 0, width: 2.5, height, color: edging});
+      layers.push({x: tabEnd - 2.5, y: 0, width: 2.5, height, color: edging});
+    }
+    const marks = Math.max(0, Math.min(20, degrees));
+    const slotWidth = (tabWidth - 12) / Math.max(black ? 6 : 4, marks);
+    const stripeWidth = Math.min(4, slotWidth * .46);
+    for (let index = 0; index < marks; index++) {
+      const centre = tabEnd - 6 - slotWidth * (index + .5);
+      layers.push({x: centre - stripeWidth / 2, y: 3, width: stripeWidth, height: height - 6, color: '#ffffff'});
+    }
+  }
+  return {width, height, layers};
+}
 
 export function graduationDiplomaCopy(record: Diploma, locale: Locale) {
   const t = (es: string, en: string, pt: string) => tr(locale, es, en, pt);
   const rankName = beltName(record.grade, locale);
   const belt = beltPreset(record.grade);
   const colourName = rankName.toLocaleLowerCase(locale);
-  const rank = belt ? t(`Cinturón ${colourName}`, `${rankName} belt`, `Faixa ${colourName}`) : rankName;
+  const portugueseColour = colourName.replace(/\b(branc|pret|amarel|rox|castanh|vermelh|cinzent)o\b/g, '$1a').replace(' / ', ' e ');
+  const rank = belt ? t(`Cinturón ${colourName}`, `${rankName} belt`, `Faixa ${portugueseColour}`) : rankName;
   return {
     title: t('Diploma de graduación', 'Graduation diploma', 'Diploma de graduação'),
     recipientLabel: t('Otorgado a', 'Awarded to', 'Atribuído a'),
@@ -89,10 +137,20 @@ export async function graduationDiploma(record: Diploma, locale: Locale) {
 
   centred(copy.level, centre, 251, 665, 30, blue);
   centred(record.discipline, centre, 218, 645, 17);
-  const beltColor = beltPaint(record.grade, record.grade_color);
-  const accent = beltPreset(record.grade)?.accent;
-  page.drawRectangle({x: centre - 82, y: 190, width: 164, height: 8, color: paint(beltColor), borderColor: line, borderWidth: .65});
-  if (accent) page.drawRectangle({x: centre - 35, y: 191, width: 70, height: 6, color: paint(accent)});
+  const belt = graduationBelt(record);
+  const beltX = centre - belt.width / 2;
+  const beltY = 171;
+  for (const layer of belt.layers) {
+    page.drawRectangle({x: beltX + layer.x, y: beltY + belt.height - layer.y - layer.height,
+      width: layer.width, height: layer.height, color: paint(layer.color)});
+  }
+  page.drawRectangle({x: beltX, y: beltY + belt.height - 3, width: belt.width, height: 3, color: rgb(1, 1, 1), opacity: .17});
+  page.drawRectangle({x: beltX, y: beltY, width: belt.width, height: 3, color: ink, opacity: .12});
+  page.drawRectangle({x: beltX, y: beltY, width: belt.width, height: belt.height, borderColor: muted, borderOpacity: .6, borderWidth: .6});
+  for (const inset of [2, belt.height - 2]) {
+    page.drawLine({start: {x: beltX + 5, y: beltY + inset}, end: {x: beltX + belt.width - 5, y: beltY + inset},
+      color: muted, opacity: .46, thickness: .45, dashArray: [1.2, 1.8]});
+  }
 
   const left = centre - 177;
   const right = centre + 177;

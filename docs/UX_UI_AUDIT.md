@@ -6,6 +6,8 @@ La ficha ofrece la confirmación y la descarga junto al cinturón actual. Tambi�
 
 Las capturas de la ficha y el portal se revisaron en WebKit a 320 px. La página conservó su ancho. Chrome verificó la impresión en una página con un nombre japonés. Se revisaron muestras en español, inglés y portugués, incluido un nombre georgiano. Evidencia ficticia en `.local/diploma-20261130`. [Estado de la entrega](RELEASE_READINESS.md).
 
+El nuevo dibujo ocupa 320 × 34 puntos. Se revisaron en una sola página A4 las muestras de cinturón blanco, azul con dos grados, negro con seis, ambos corales y rojo. La banda tiene margen al extremo y rayas finas. La vista imprimible usa el mismo dibujo. Muestras en `.local/diploma-belt-20261130`.
+
 ## 29/11/2026. Edición del cinturón rojo de BJJ
 
 En staging se reprodujo que el 9.º ofrecía ascender al 10.º. Tras el cambio, «Siguiente grado» permite confirmar el 9.º y deja de aparecer. En el alta y la edición, el campo de federación solo aparece al elegir el 10.º. Se comprobó que el formulario lleva al campo vacío y que el texto escrito se conserva al alternar entre el 9.º y el 10.º.
