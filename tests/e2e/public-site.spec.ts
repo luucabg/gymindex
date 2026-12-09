@@ -71,7 +71,7 @@ test("Public preview, calculator, simulated attendance and language work", async
   }));
   if (!firstScreen.staging) expect(Math.abs(firstScreen.bottom - firstScreen.viewport)).toBeLessThanOrEqual(2);
   const intro = page.getByRole("dialog", { name: "Conoce gymindex" });
-  await expect(hero.getByRole("button", { name: "Ver vídeo de gymindex", exact: true })).toBeVisible();
+  await expect(hero.getByRole("button", { name: "Ver presentación", exact: true })).toBeVisible();
   await hero.getByRole("link", { name: "Probar con foto de ejemplo", exact: true }).click();
   await expect(intro).toBeHidden();
   await expect(page).toHaveURL(/#asistencia$/);
@@ -144,12 +144,11 @@ test("Public preview, calculator, simulated attendance and language work", async
 });
 
 const videoCopy = [
-  { locale: "es", button: "Ver vídeo de gymindex", demo: "Probar con foto de ejemplo", title: "Conoce gymindex", close: "Cerrar vídeo", error: "No se ha podido cargar el vídeo.", retry: "Volver a cargar" },
-  { locale: "en", button: "Watch the gymindex video", demo: "Try an example photo", title: "Meet gymindex", close: "Close video", error: "The video could not load.", retry: "Reload video" },
-  { locale: "pt", button: "Ver vídeo do gymindex", demo: "Testar foto de exemplo", title: "Conhece o gymindex", close: "Fechar vídeo", error: "Não foi possível carregar o vídeo.", retry: "Voltar a carregar" },
+  { locale: "es", button: "Ver presentación", demo: "Probar con foto de ejemplo", title: "Conoce gymindex", close: "Cerrar vídeo", error: "No se ha podido cargar el vídeo.", retry: "Volver a cargar" },
+  { locale: "en", button: "Watch presentation", demo: "Try an example photo", title: "Meet gymindex", close: "Close video", error: "The video could not load.", retry: "Reload video" },
+  { locale: "pt", button: "Ver apresentação", demo: "Testar foto de exemplo", title: "Conheça o gymindex", close: "Fechar vídeo", error: "Não foi possível carregar o vídeo.", retry: "Voltar a carregar" },
 ] as const;
-const mediaBase = 'https://gymindex-media.gymindex-app.workers.dev/gymindex-intro-v2-';
-const videoBase = 'https://gymindex-media.gymindex-app.workers.dev/gymindex-intro-v3-';
+const mediaBase = 'https://gymindex-media.gymindex-app.workers.dev/gymindex-intro-v4-';
 
 for (const { locale, button, demo, title, close } of videoCopy) {
   test(`Introduction video opens in place and plays the ${locale} file from the media host`, async ({ page, browserName }) => {
@@ -163,7 +162,7 @@ for (const { locale, button, demo, title, close } of videoCopy) {
     const dialog = page.getByRole("dialog", { name: title });
     const player = dialog.locator("video");
     const media = mediaBase + locale;
-    const video = videoBase + locale + ".mp4";
+    const video = media + ".mp4";
     await expect(dialog).toBeHidden();
     await expect(page.locator(".hero").getByRole("link", { name: demo, exact: true })).toHaveAttribute("href", "#asistencia");
     expect(preOpen).toEqual([]);
@@ -174,7 +173,7 @@ for (const { locale, button, demo, title, close } of videoCopy) {
     await expect(player).toHaveAttribute("src", video);
     await expect(player).toHaveAttribute("poster", media + ".webp");
     await expect(player).toHaveAttribute("crossorigin", "anonymous");
-    await expect(player.locator("track")).toHaveAttribute("srclang", locale);
+    await expect(player.locator("track")).toHaveAttribute("srclang", locale === "pt" ? "pt-BR" : locale);
     await expect(player).toHaveJSProperty("paused", true);
     const file = await page.request.get(video, { headers: { Range: "bytes=0-255" } });
     expect(file.status()).toBe(206);
@@ -193,7 +192,7 @@ for (const { locale, button, demo, title, close } of videoCopy) {
         video.textTracks[0].mode = "hidden";
         await video.play();
       });
-      await expect(player).toHaveJSProperty("videoWidth", 1280);
+      await expect(player).toHaveJSProperty("videoWidth", 1920);
       await expect.poll(() => player.evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(.25);
       await expect.poll(() => player.evaluate((video: HTMLVideoElement) => video.textTracks[0].cues?.length ?? 0)).toBeGreaterThan(0);
     }
@@ -210,7 +209,7 @@ test("Introduction video can be retried or bypassed after a playback error", asy
   const { button, title, error, retry } = videoCopy[0];
   let attempts = 0;
   if (browserName === "chromium") {
-    await page.route(videoBase + "es.mp4", route => {
+    await page.route(mediaBase + "es.mp4", route => {
       attempts++;
       return attempts === 1 ? route.abort() : route.continue();
     });

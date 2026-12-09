@@ -19,13 +19,14 @@ async function verifyAsset(path, type) {
 }
 
 for (const locale of ['es', 'en', 'pt']) {
-  const name = 'gymindex-intro-v2-' + locale;
+  const name = 'gymindex-intro-v4-' + locale;
   for (const [ext, type] of Object.entries({ mp4: 'video/mp4', vtt: 'text/vtt', webp: 'image/webp' })) {
     await verifyAsset(`${name}.${ext}`, type);
+    await verifyAsset(`gymindex-intro-v2-${locale}.${ext}`, type);
   }
 
-  const activeVideo = `gymindex-intro-v3-${locale}.mp4`;
-  await verifyAsset(activeVideo, 'video/mp4');
+  await verifyAsset(`gymindex-intro-v3-${locale}.mp4`, 'video/mp4');
+  const activeVideo = `${name}.mp4`;
   const path = '/' + activeVideo;
   const original = readFileSync(resolve(directory, activeVideo));
   for (const [range, start, end] of [
@@ -50,11 +51,11 @@ for (const locale of ['es', 'en', 'pt']) {
   await pastEnd.body?.cancel();
 }
 
-const missing = await get('/gymindex-intro-v3-fr.mp4');
+const missing = await get('/gymindex-intro-v4-fr.mp4');
 assert.equal(missing.status, 404);
-const write = await get('/gymindex-intro-v3-es.mp4', { method: 'POST' });
+const write = await get('/gymindex-intro-v4-es.mp4', { method: 'POST' });
 assert.equal(write.status, 405);
 
 const sportClips = readdirSync(resolve(directory, 'sports')).filter(name => name.endsWith('.webp'));
 for (const name of sportClips) await verifyAsset('sports/' + name, 'image/webp');
-console.log(`Verified ${12 + sportClips.length} assets, twelve range responses, HEAD, 416, 404 and 405 on ${server.origin}.`);
+console.log(`Verified ${21 + sportClips.length} assets, twelve range responses, HEAD, 416, 404 and 405 on ${server.origin}.`);

@@ -1,5 +1,11 @@
 # Estado vigente de gymindex
 
+## 09/12/2026. Presentación comercial de la portada
+
+«Ver presentación» selecciona una pieza de 32,5 segundos en español de España, inglés internacional o portugués de Brasil. Las grabaciones muestran el registro de asistencia, los pagos y cuotas pendientes y el historial de ascensos con datos ficticios. El segmento de asistencia por foto lleva la indicación de piloto y demostración simulada.
+
+El reproductor carga el MP4 de 1080p, el cartel y los subtítulos al abrirse. Cloudflare sirve las copias web de entre 6,9 y 7,1 MB en la versión `80e1ce76-ee55-46c9-bdd4-e154a579ba41`. La presentación anterior se conserva en sus rutas originales y en una copia comprobada. [Revisión de la interfaz](UX_UI_AUDIT.md).
+
 ## 30/11/2026. Diploma de graduación
 
 La ficha ofrece la confirmación de la academia junto al nivel actual. Al confirmar el profesor, se puede descargar un diploma A4 del nivel, con la academia, la sede y la fecha del ascenso. El alumno vinculado encuentra la misma opción en su historial personal. Está disponible en gymindex.app. [Pruebas, versión y alcance](RELEASE_READINESS.md).

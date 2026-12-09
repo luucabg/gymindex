@@ -1,5 +1,13 @@
 # Auditoría UX/UI de gymindex
 
+## 09/12/2026. Presentación y acceso desde la portada
+
+El botón se titula «Ver presentación» y abre el diálogo existente en el idioma seleccionado. El cartel, el vídeo y los subtítulos comparten versión. El título, la descripción accesible y la pista de portugués corresponden a la edición brasileña. Se mantienen los controles para pausar, cerrar, reintentar y continuar en la demo de asistencia.
+
+La revisión del montaje comprobó las seis escenas de cada idioma. En la escena de foto se ajustó el encuadre del componente real para leer la indicación de simulación. El rodaje se realizó con datos ficticios en un entorno local separado. [Estado de la presentación](PROJECT_STATUS.md).
+
+Pasaron 80 pruebas locales de la portada en Chrome de escritorio, Chrome con emulación móvil y WebKit. Chrome descodificó los tres MP4 en 1080p. En WebKit de Windows se comprobó la interfaz con una respuesta de vídeo simulada. Las pruebas verifican la carga tras pulsar el botón, la pista de cada idioma, el cierre y el reintento tras un error.
+
 ## 30/11/2026. Diploma de graduación
 
 La ficha ofrece la confirmación y la descarga junto al cinturón actual. También se puede descargar un ascenso anterior desde el historial. El portal personal muestra la acción en su registro correspondiente. El diploma toma de la academia el nombre del profesor, el cinturón y la fecha registrados.

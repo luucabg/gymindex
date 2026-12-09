@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 09/12/2026. Presentación comercial localizada
+
+La portada ofrece grabaciones del producto con tres ediciones. El vídeo sigue la lista de asistencia, la revisión de cuotas y el progreso del alumno. La prueba gratis enlaza con el registro existente. Las piezas y el proyecto de producción se conservan por separado. [Estado y alcance](PROJECT_STATUS.md).
+
 ## 30/11/2026. Diplomas y copias cifradas
 
 La ficha y el historial personal permiten descargar el diploma de un ascenso confirmado. El guion de copia cifrada tiene un ensayo de restauración aislado. Para las copias diarias quedan pendientes el destino privado y el ejecutor alojado. [Pruebas y alcance](RELEASE_READINESS.md).

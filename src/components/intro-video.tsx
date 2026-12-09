@@ -3,7 +3,7 @@
 import { Play, X } from "lucide-react";
 import { useId, useRef, useState, type MouseEvent } from "react";
 import { copy, type Locale } from "@/content/public-site";
-import { introMediaBase, introVideoBase } from "@/content/intro-media";
+import { introMediaBase } from "@/content/intro-media";
 import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
 
 const intro = {
@@ -13,7 +13,7 @@ const intro = {
     interactive: "Probar la demo interactiva",
     error: "No se ha podido cargar el vídeo.",
     retry: "Volver a cargar",
-    description: "El vídeo muestra el horario, la lista de clase, las cuotas, los ascensos, el portal del alumno y el material. La asistencia por foto es una simulación.",
+    description: "El vídeo muestra cómo guardar la asistencia, revisar cuotas y consultar los ascensos en la cuenta del alumno. Incluye una demostración simulada del piloto de asistencia por foto.",
     captions: "Español",
   },
   en: {
@@ -22,17 +22,17 @@ const intro = {
     interactive: "Try the interactive demo",
     error: "The video could not load.",
     retry: "Reload video",
-    description: "The video shows the schedule, class register, fees, promotions, student portal and inventory. The photo attendance example is a simulation.",
+    description: "The video shows how to take attendance, review outstanding fees and see promotions in a student account. It includes a simulated demonstration of the photo attendance pilot.",
     captions: "English",
   },
   pt: {
-    title: "Conhece o gymindex",
+    title: "Conheça o gymindex",
     close: "Fechar vídeo",
-    interactive: "Experimentar a demo interativa",
+    interactive: "Testar a demonstração interativa",
     error: "Não foi possível carregar o vídeo.",
     retry: "Voltar a carregar",
-    description: "O vídeo mostra o horário, a lista de presenças, as mensalidades, as graduações, o portal do aluno e o material. O exemplo de presenças por foto é uma simulação.",
-    captions: "Português",
+    description: "O vídeo mostra como fazer a chamada, conferir mensalidades pendentes e ver graduações na conta do aluno. Inclui uma demonstração simulada do piloto de chamada por foto.",
+    captions: "Português do Brasil",
   },
 };
 
@@ -54,7 +54,7 @@ export function IntroVideo({ locale, onInteractive, onOpenChange }: {
     const video = player.current;
     if (!video) return;
     setFailed(false);
-    video.src = introVideoBase + locale + ".mp4";
+    video.src = media + ".mp4";
     if (reduce) video.load();
     else void video.play().catch(() => {});
   }
@@ -90,7 +90,7 @@ export function IntroVideo({ locale, onInteractive, onOpenChange }: {
         <div className="intro-video-media">
           <video ref={player} controls playsInline preload="none" crossOrigin="anonymous" poster={open ? media + ".webp" : undefined}
             aria-label={t.title} aria-describedby={id + "-description"} onError={() => { if (dialog.current?.open) setFailed(true); }}>
-            {open && <track kind="captions" src={media + ".vtt"} srcLang={locale} label={t.captions}/>}
+            {open && <track kind="captions" src={media + ".vtt"} srcLang={locale === "pt" ? "pt-BR" : locale} label={t.captions}/>}
           </video>
           <p id={id + "-description"} className="sr-only">{t.description}</p>
           {failed && <div className="intro-video-error"><p role="alert">{t.error}</p><button className="button button-light" type="button" onClick={loadVideo}>{t.retry}</button></div>}
