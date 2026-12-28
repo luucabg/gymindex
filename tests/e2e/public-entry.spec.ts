@@ -81,9 +81,19 @@ test('Demo navigation labels stay separated on the narrowest mobile screen',asyn
   }
 });
 
-test('Only the production homepage can be indexed, sign-in stays private',async({page})=>{
-  await page.goto('/es');const production=new URL(page.url()).hostname==='gymindex.app';
-  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content',production?'index, follow':'noindex, nofollow');
-  if(production)await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://gymindex.app/es');
-  await page.goto('/es/login');await expect(page.locator('meta[name=robots]')).toHaveAttribute('content','noindex, nofollow');
+test('Production search previews cover public pages and keep sign-in private',async({page,baseURL})=>{
+  const production=baseURL==='https://gymindex.app';
+  const privateRules=['nofollow','noindex'];
+  const publicRules=production?['follow','index','max-image-preview:large']:privateRules;
+  for(const path of ['/es','/es/control-cuotas-academias','/es/login']){
+    const response=await page.goto(path);
+    expect(response?.status()).toBe(200);
+    const robots=page.locator('meta[name=robots]');
+    await expect(robots).toHaveCount(1);
+    const rules=(await robots.getAttribute('content'))?.split(',').map(rule=>rule.trim()).sort();
+    expect(rules,path).toEqual(path==='/es/login'?privateRules:publicRules);
+    if(production&&path!=='/es/login'){
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://gymindex.app'+path);
+    }
+  }
 });

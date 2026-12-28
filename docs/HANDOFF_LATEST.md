@@ -1,5 +1,13 @@
 # Entrega y reanudación
 
+## 28/12/2026 · Captura supervisada y lista manual
+
+En la migración 117 se reserva una toma con la sesión del supervisor. El servidor completa el registro solo si los permisos siguen vigentes. Al revisar incidencias, comprobar primero la sesión con segundo factor, la sede, los consentimientos de adultos, la autorización, el cupo con vencimiento y el estado del archivo. Confirmar que no se guardó antes de repetir una subida interrumpida. El proceso de limpieza de archivos también descarta permisos de captura caducados. No reutilizar permisos de staging.
+
+La [guía de captura](RECOGNITION_PRODUCTION_PREPARATION.md) indica quién puede emitir un permiso y qué falta para abrir cada sede. La [verificación de la entrega](RELEASE_READINESS.md) separa las pruebas reales de las simuladas. Para volver al código anterior, usar los despliegues previos de cada proyecto y mantener la migración aditiva. Conservar cerrados los interruptores, el acceso a claves y los cobros de alumnos. Ningún cambio en Stripe SaaS.
+
+Pruebas específicas en `tests/db/supervised-capture.test.ts`, `tests/supervised-upload.test.ts`, `tests/recognition-readiness.test.ts` y `tests/rekognition.test.ts`. Antes de modificar el diagnóstico, comprobar que el resultado sigue siendo agregado y que una foto de perfil sigue sin acreditar una referencia facial.
+
 ## 28/12/2026 · SEO y páginas de producto
 
 El inventario traducido está en `src/content/solutions.ts` y la política de publicación en `src/lib/public-search.ts`. Antes de modificar rutas existentes, conservar la dirección anterior mediante redirección. Si cambia un titular, con la web local en el puerto 3000 ejecutar `node --experimental-strip-types scripts/share-images.mjs`, revisar las imágenes y actualizar la versión de sus URL cuando proceda. Los controles están en `tests/public-search.test.ts` y la prueba pública «Solution pages». Comprobar `robots.txt`, `sitemap.xml`, HTML y acceso al registro en ambos entornos. La etiqueta pública de verificación de Google se limita a las portadas de producción. Mantenerla mientras se utilice esa propiedad en Search Console. Una reversión del despliegue no requiere operaciones sobre datos.

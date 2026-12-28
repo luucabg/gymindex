@@ -1,5 +1,11 @@
 # Estado vigente de gymindex
 
+## 28/12/2026 · Captura supervisada publicada con la biometría desactivada
+
+[Versión de aplicación 1123c3b](https://github.com/luucabg/gymindex/commit/1123c3b3a448226870438a86f905480e22bef2c0) y migración 117 en staging y producción. Con autorización, la ficha permite tomar una referencia individual y la clase una foto del grupo. Cada captura requiere un supervisor con segundo factor, un permiso de un uso, una sede aprobada, adultos con consentimiento vigente y cupo. La asistencia solo se guarda tras la revisión. Las fotos de perfil y las subidas ordinarias siguen separadas.
+
+La sede piloto sigue pendiente de autorización, participantes verificados, aprobación del gasto y ensayo externo. La demo pública se mantiene simulada y la lista manual disponible. El [estado de las pruebas](RELEASE_READINESS.md) y el [procedimiento para el primer ensayo](RECOGNITION_PRODUCTION_PREPARATION.md) distinguen lo publicado de lo pendiente. Sin activación de Square real ni cambios en la suscripción SaaS.
+
 ## 28/12/2026 · Búsqueda y entrada a la demo
 
 La portada y seis recorridos por idioma cubren academias de BJJ, asistencia, cuotas, varias sedes, portal del alumno y material deportivo. Cada página abre la función correspondiente del panel ficticio. El sitemap y los enlaces canónicos se limitan a las 21 páginas públicas en el dominio de producción. Cada versión tiene idioma, título, descripción, enlaces equivalentes, datos de sitio y una imagen propia para compartir. Sin cambios en cuentas, base de datos, proveedores, publicidad ni analítica. La comprobación de indexación y resultados en buscadores requiere datos posteriores a la publicación.

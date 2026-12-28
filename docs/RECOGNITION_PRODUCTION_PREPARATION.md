@@ -1,5 +1,19 @@
 # Preparación del reconocimiento facial en producción
 
+## 28/12/2026 · Captura supervisada y límites de la primera activación
+
+El código de la migración `202612280117_supervised_capture` permite preparar una captura presencial. En producción siguen cerrados el interruptor de la aplicación y el de base de datos. El alta de una academia, la firma de un documento y una foto de perfil no abren la cámara. Hasta validar la activación de la sede, usar la lista manual. Las pruebas de noviembre describen la instalación que se ensayó entonces.
+
+### Procedimiento para una sede autorizada
+
+1. Completar los [pasos de activación](#pasos-que-faltan-para-la-activación) con evidencia de la revisión profesional y técnica, autorización de la sede y presupuesto limitado. Antes de probar el recorrido alojado, comprobar el ejecutor de análisis y el de borrado, también con el cupo a cero. La identidad STS esperada es el usuario IAM dedicado al entorno. Una coincidencia de cuenta por sí sola resulta insuficiente.
+2. El operador de la plataforma, desde el entorno restringido, comprueba los justificantes locales de adultos, quién supervisará y qué clase se observará. Solo entonces emite una fila en `private.facial_capture_permits`. La aplicación carece de permisos de emisión, incluso con `service_role`. Usar la autorización vigente en `approval_id`, el usuario supervisor en `operator_id`, los consentimientos exactos en `consent_ids` y una caducidad breve en `expires_at`, en las 24 horas desde la emisión. Mantener vacíos `object_id` y `operator_session`. Para una referencia individual se deja `session_id` vacío y se indica un único consentimiento. Para una foto de grupo se indica la sesión de la sede, de 1 a 20 adultos distintos y al menos una referencia válida en el grupo.
+3. El supervisor inicia sesión con segundo factor, abre la ficha o la clase y coteja presencialmente cada identidad con la lista. Si hay un tercero, una duda o alguien que prefiere pasar lista a mano, descartar la captura y ofrecer la vía manual. El control de identidad y encuadre es humano. El número de caras detectadas no lo demuestra.
+4. Revisar la foto y confirmar el encuadre. El servidor admite JPEG hasta 4 000 000 bytes, valida el tamaño real, vuelve a codificar la imagen como WebP y genera la huella de los bytes privados. La reserva dura dos minutos. Al terminar comprueba de nuevo sesión, autorización, atribuciones, presupuesto y consentimientos. Una operación interrumpida queda sujeta a limpieza. Comprobar si la foto se guardó antes de repetir. Al completarse se consume el permiso de captura.
+5. Solicitar el análisis por separado y revisar cada propuesta antes de confirmar. La captura caduca, como máximo, a las 24 horas o al vencer la aprobación si ocurre antes. La caducidad corta el acceso. El borrado físico depende de la limpieza y debe verificarse por separado. Ante una retirada, seguir el [procedimiento de revocación](ATTENDANCE_PHOTO_V2.md#puertas-del-piloto-y-datos) y comprobar el borrado en los dos proveedores. Retirar un permiso de cámara pendiente no revoca por sí mismo una referencia anterior.
+
+El diagnóstico de solo lectura usa `facial_location_readiness` con resultados agregados por sede. Una foto ordinaria jamás cuenta como referencia. Los resultados acreditan las condiciones comprobadas en ese instante. No demuestran precisión, validez jurídica, acceso activo del personal ni borrado en el proveedor.
+
 ## Alcance del 1 de noviembre de 2026
 
 Actualización operativa: el informe distingue `preparationPassed` y

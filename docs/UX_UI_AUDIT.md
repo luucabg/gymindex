@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 28/12/2026 · Cámara supervisada
+
+En la ficha y en la clase se presenta el grupo previsto para la captura autorizada. El supervisor puede revisar o descartar la foto. Guardar exige confirmar el encuadre y no inicia el análisis. Al ocultar la pestaña se descarta la previsualización pendiente. La carga ordinaria y la lista manual se mantienen separadas.
+
+Prueba local del componente aislado con Playwright, datos ficticios y respuesta de guardado simulada. Chrome a 1366 px en español y 320 px en portugués con cámara sintética. Se revisaron encuadre, confirmación, descarte, error y reintento. WebKit a 390 px en inglés permitió comprobar la salida sin envío al no disponer de cámara. Capturas en `.local/production-117/camera-1366-es.png`, `camera-320-pt.png` y `camera-390-en.png`. Falta el recorrido con cámara física en iPhone, sesión real de supervisor y proveedores autorizados.
+
 ## 28/12/2026 · Búsquedas, demostración y alta
 
 Antes de los cambios se comprobó la portada publicada en Chrome, a 1366 y 390 píxeles. Los dos archivos de descubrimiento respondían 404. La comprobación local incluye 1440, 390 y 320 píxeles, navegación por idioma, enlace desde la demo, filtro de pendientes, apertura de otra tarea, guardado de asistencia con teclado y entrada al formulario de alta sin enviarlo. La transición al registro desde las páginas nuevas carga el documento de destino para evitar metadatos duplicados que se observaron al navegar rápidamente entre idiomas.

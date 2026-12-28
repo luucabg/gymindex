@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## V5 · 28/12/2026 · Asistencia por foto
+
+Se ha implementado la captura supervisada de referencia y de grupo con un permiso por toma y revisión humana. La lista manual sigue disponible. El siguiente hito es un ensayo autorizado de la nueva cámara en una sede, con el responsable identificado, revisión profesional, participantes adultos verificados, tope de gasto y vencimiento. Comprobar el ejecutor, las correcciones, la retirada y el borrado físico en iPhone y proveedores antes de ampliar el acceso. Medir el tiempo total frente a la lista manual, contando preparación y correcciones.
+
 ## V5 · 28/12/2026 · Descubrimiento del producto
 
 Las 21 entradas comerciales salen de un inventario común. La siguiente revisión debe contrastar en Search Console las consultas y los clics por página e idioma. Evaluar las pruebas iniciadas por academia solo con atribución disponible y autorizada. Mantener el panel y los ejemplos sincronizados cuando cambien los datos de demostración.
