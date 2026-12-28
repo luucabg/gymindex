@@ -1,5 +1,13 @@
 # Preparación del piloto de gymindex
 
+## 28/12/2026 · Comprobaciones previas a la apertura
+
+Base de retorno 4fadddce0 en Git. Antes del cambio se comprobaron los alias de staging (dpl_BPNrQVQ21PUbfyi6u37Au6JywRgr) y producción (dpl_EEFbKAvYML3vWoaDeHYDH8eicraL). Los entornos están separados. No se requieren cambios de esquema ni de configuración de proveedores. Los dos ficheros de pruebas específicas pasan con Node 24, diez pruebas en total.
+
+Lectura agregada de producción sin leer fotos ni fichas. Ninguna sede habilitada para análisis, control global desactivado y sin autorizaciones de sede. Ningún trabajo biométrico pendiente. Sin eventos live pendientes ni correos no sintéticos atrasados en la consulta. Hay tres retenciones de cuentas con borrado bloqueado por los controles de conservación. Mantener el aviso y revisar los casos con el responsable. Los mensajes de @example.test quedan excluidos del envío.
+
+La apertura cubre la asistencia manual, el archivo temporal de fotos y el registro de importes recibidos. No se ha certificado identificación real, facturado alumnos ni validado un ciclo comercial real. Los pasos de activación siguen en RECOGNITION_PRODUCTION_PREPARATION.md y SQUARE_V4_STATUS.md.
+
 ## 30/11/2026. Diploma de graduación y preparación de la copia diaria
 
 | Recorrido | Comprobación | Estado |

@@ -1,3 +1,11 @@
+import type {SquareEnvironment} from './square-environment.ts';
+
+// Student Stripe connections are sandbox-only. The SaaS subscription is separate.
+export function tuitionSetup(stripeSandbox:boolean,environment:SquareEnvironment|null,country?:string) {
+ const square=environment!==null&&(country==='ES'||country==='IE');
+ return {stripe:stripeSandbox,square,sandbox:stripeSandbox||(square&&environment==='sandbox')};
+}
+
 export type TuitionProvider = 'manual' | 'stripe' | 'square';
 export type TuitionOptions = {
  preferred: TuitionProvider | null;

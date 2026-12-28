@@ -13,7 +13,7 @@ const intro = {
     interactive: "Probar la demo interactiva",
     error: "No se ha podido cargar el vídeo.",
     retry: "Volver a cargar",
-    description: "El vídeo muestra cómo guardar la asistencia, revisar cuotas y consultar los ascensos en la cuenta del alumno. Incluye una demostración simulada del piloto de asistencia por foto.",
+    description: "El vídeo muestra cómo guardar la asistencia, revisar cuotas y consultar los ascensos en la cuenta del alumno. Incluye una simulación de la asistencia por foto.",
     captions: "Español",
   },
   en: {
@@ -22,7 +22,7 @@ const intro = {
     interactive: "Try the interactive demo",
     error: "The video could not load.",
     retry: "Reload video",
-    description: "The video shows how to take attendance, review outstanding fees and see promotions in a student account. It includes a simulated demonstration of the photo attendance pilot.",
+    description: "The video shows how to take attendance, review outstanding fees and see promotions in a student account. It includes a simulation of photo attendance.",
     captions: "English",
   },
   pt: {
@@ -31,7 +31,7 @@ const intro = {
     interactive: "Testar a demonstração interativa",
     error: "Não foi possível carregar o vídeo.",
     retry: "Voltar a carregar",
-    description: "O vídeo mostra como fazer a chamada, conferir mensalidades pendentes e ver graduações na conta do aluno. Inclui uma demonstração simulada do piloto de chamada por foto.",
+    description: "O vídeo mostra como fazer a chamada, conferir mensalidades pendentes e ver graduações na conta do aluno. Inclui uma simulação da chamada por foto.",
     captions: "Português do Brasil",
   },
 };

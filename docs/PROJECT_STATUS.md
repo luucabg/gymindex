@@ -1,5 +1,13 @@
 # Estado vigente de gymindex
 
+## 28/12/2026 · Preparación de la apertura de academias
+
+La portada lleva al panel interactivo y explica el alcance de la simulación con foto. En el panel se puede pasar lista a mano, guardar fotos privadas y registrar cuotas en efectivo o por transferencia. La suscripción de la academia a gymindex es independiente. Se presentan las conexiones de cobro de alumnos solo si están configuradas para el entorno y país. Ningún cargo real ni cambio de proveedor.
+
+La consulta agregada de producción muestra 114 migraciones, cero eventos de pago live sin completar, cero correos pendientes con más de 30 minutos fuera del dominio de pruebas y tres bloqueos de conservación que requieren revisión. No se ha eliminado ningún dato ni silenciado el aviso. El panel de operaciones orienta sobre la revisión de los avisos previos y la obligación de conservar registros.
+
+El reconocimiento facial sigue desactivado. No hay activación global, aprobaciones de sede, cuota ni consentimientos vigentes en producción. No se ha conectado Rekognition. La página de estado respeta la selección de sede y ofrece la vía manual. Ver los requisitos en RECOGNITION_PRODUCTION_PREPARATION.md y la evidencia en RELEASE_READINESS.md.
+
 ## 28/12/2026. Publicación de la PWA y del correo de la aplicación
 
 La versión [7be4c2b](https://github.com/luucabg/gymindex/commit/7be4c2b864894bb6e2068f85dff2849455ff7d39) está publicada en [gymindex.app](https://gymindex.app/es/install) tras comprobarla en staging. Pasaron 42 controles públicos por dominio, además de la actualización desde v1 a v2 en un navegador con la página abierta, la caída de red y la vuelta a la pantalla de acceso. La aplicación sirve las imágenes nuevas y conserva las antiguas.

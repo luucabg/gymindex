@@ -3,7 +3,8 @@ import {ScanFace,ClipboardCheck} from 'lucide-react';
 import {Heading,type PageProps} from './academy-pages';
 import {FaceReview} from './face-review';
 import {RecognitionRefresh,RecognitionPaused,RecognitionFailure} from './recognition-controls';
-import {facialConfig,analysisAvailable} from '@/modules/recognition/config';
+import {facialConfig,analysisAvailable,recognitionStatus} from '@/modules/recognition/config';
+import {storageConfigured} from '@/lib/storage/runtime';
 import {privateCopy,tr} from '@/content/private-app';
 import {checked} from '@/modules/core/data';
 import {ConsentPolicies} from './biometric-consent';
@@ -13,10 +14,13 @@ import {uuid} from '@/lib/auth/api';
 export async function RecognitionPage({locale,context,query}:PageProps){
  const {db,org,writable}=context,t=privateCopy[locale];
  if(query.job&&!uuid(query.job))notFound();
+ const scope=context.locations.filter(location=>!query.location||location.id===query.location);
+ const locationIds=scope.map(location=>location.id);
+ const configured=!!facialConfig()&&storageConfigured();
  // Five results of at most 200 faces stay within the Data API's 1000-row cap.
  const pageSize=5,page=Math.max(0,Math.min(10000,Math.floor(Number(query.page)||0)));
  const pageHref=(index:number)=>'?'+new URLSearchParams({...(query.location?{location:query.location}:{}),page:String(index)});
- let request=db.from('recognition_jobs').select('*',{count:'exact'}).eq('organization_id',org.id).in('location_id',query.location?[query.location]:context.locations.map(l=>l.id)).order('created_at',{ascending:false}).order('id',{ascending:false});
+ let request=db.from('recognition_jobs').select('*',{count:'exact'}).eq('organization_id',org.id).in('location_id',locationIds).order('created_at',{ascending:false}).order('id',{ascending:false});
  if(query.job)request=request.eq('id',query.job);
  const response=await request.range(query.job?0:page*pageSize,query.job?0:page*pageSize+pageSize-1),jobs=checked(response);
  if(query.job&&!jobs.length)notFound();
@@ -26,11 +30,28 @@ export async function RecognitionPage({locale,context,query}:PageProps){
  const ids=[...new Set(candidates.map(c=>c.student_id).filter((id):id is string=>!!id))];
  const students=ids.length?checked(await db.from('students').select('id,name').in('id',ids)):[];
  const queued=jobs.filter(j=>['queued','processing'].includes(j.status));
- const settings=queued.length?checked(await db.from('recognition_locations').select('location_id,enabled,analysis_remaining,analysis_expires_at').in('location_id',[...new Set(queued.map(j=>j.location_id))])):[];
+ const settings=configured&&locationIds.length?checked(await db.from('recognition_locations')
+  .select('location_id,enabled,analysis_remaining,analysis_expires_at').eq('organization_id',org.id).in('location_id',locationIds)):[];
+ const status=recognitionStatus(configured,locationIds,settings);
  const processing=queued.some(j=>j.provider==='fixture'||analysisAvailable(settings.find(s=>s.location_id===j.location_id)));
- return <><Heading title={query.job?tr(locale,'Revisar foto de clase','Review class photo','Rever fotografia da aula'):t.recognition} subtitle={query.job?tr(locale,'Comprueba cada persona antes de guardar la asistencia.','Check each person before saving attendance.','Verifique cada pessoa antes de guardar as presenças.'):tr(locale,'Prepara y recoge el permiso de cada alumno que quiera utilizarlo.','Prepare and collect consent from each student who wants to use it.','Prepare e recolha o consentimento de cada aluno que queira utilizá-lo.')}/>
- {!query.job&&<ConsentPolicies locale={locale} context={context} locationId={query.location}/>}
- {!facialConfig()&&<section className="app-notice recognition-availability"><ScanFace size={22} aria-hidden/><h2>{tr(locale,'Procesamiento facial desactivado','Facial processing disabled','Processamento facial desativado')}</h2><p>{tr(locale,'El reconocimiento facial aún no está disponible. Registra la asistencia desde la lista de cada clase.','Facial recognition is not available yet. Record attendance from each class list.','O reconhecimento facial ainda não está disponível. Registe presenças na lista de cada aula.')}</p><Link className="button button-dark" href={`/${locale}/app/o/${org.slug}/classes`}><ClipboardCheck size={18}/>{t.classes}</Link></section>}
+ const heading={
+  off:tr(locale,'Procesamiento facial desactivado','Facial processing disabled','Processamento facial desativado'),
+  paused:tr(locale,'Reconocimiento facial en pausa','Facial recognition paused','Reconhecimento facial em pausa'),
+  partial:tr(locale,'La disponibilidad varía según la sede','Availability varies by location','A disponibilidade varia por local'),
+  available:tr(locale,'Solo fotos autorizadas','Approved photos only','Apenas fotografias autorizadas'),
+ }[status];
+ const guidance=status==='off'||status==='paused'
+  ?tr(locale,'Las fotos de clase se guardan sin identificar a nadie. Abre la clase, marca quién ha venido y guarda la lista.','Class photos are saved without identifying anyone. Open the class, mark who attended and save the register.','As fotografias são guardadas sem identificar ninguém. Abra a aula, assinale quem esteve presente e guarde a lista.')
+  :tr(locale,'Cada foto requiere autorización y permisos vigentes. Revisa las coincidencias antes de guardar la lista.','Each photo requires approval and current consent. Review matches before saving attendance.','Cada fotografia requer autorização e consentimentos válidos. Reveja as correspondências antes de guardar as presenças.');
+ return <><Heading title={query.job?tr(locale,'Revisar foto de clase','Review class photo','Rever fotografia da aula'):t.recognition} subtitle={query.job?tr(locale,'Comprueba cada persona antes de guardar la asistencia.','Check each person before saving attendance.','Verifique cada pessoa antes de guardar as presenças.'):scope.length===1?scope[0].name:t.allLocations}/>
+ {!query.job&&<>
+  <section className="recognition-availability" aria-labelledby="recognition-state">
+   <ScanFace size={23} aria-hidden/>
+   <div><h2 id="recognition-state">{heading}</h2><p>{writable?guidance:tr(locale,'Puedes consultar las listas de asistencia de tus clases.','You can view attendance records for your classes.','Pode consultar os registos de presenças das suas aulas.')}</p></div>
+   <Link className="button button-outline" href={`/${locale}/app/o/${org.slug}/classes`}><ClipboardCheck size={18} aria-hidden/>{tr(locale,'Ver clases','View classes','Ver aulas')}</Link>
+  </section>
+  <ConsentPolicies locale={locale} context={context} locationId={query.location}/>
+ </>}
  {processing&&<RecognitionRefresh locale={locale}/>}
  {queued.length>0&&!processing&&<RecognitionPaused locale={locale}/>}
  {jobs.map(job=><section className="app-editor" key={job.id}><h2>{classes.find(c=>c.id===job.session_id)?.title||tr(locale,'Revisión de clase','Class review','Revisão da aula')}</h2><Link className="back-link" href={`/${locale}/app/o/${org.slug}/classes/${job.session_id}`}>{tr(locale,'Volver a la clase','Back to class','Voltar à aula')}</Link><p className="field-hint">{job.provider==='fixture'?tr(locale,'Prueba de flujo con coincidencias sintéticas. No identifica personas.','Workflow test with synthetic matches. It does not identify people.','Teste do fluxo com correspondências sintéticas. Não identifica pessoas.'):t.recognition}</p><p>{({queued:tr(locale,'En cola','Queued','Em fila'),processing:tr(locale,'Procesando','Processing','A processar'),needs_review:tr(locale,'Pendiente de revisión','Awaiting review','A aguardar revisão'),completed:t.saved,failed:tr(locale,'Análisis no completado','Analysis incomplete','Análise não concluída'),cancelled:tr(locale,'Cancelado','Cancelled','Cancelado')} as Record<string,string>)[job.status]}</p>{job.status==='failed'&&job.error_code&&<RecognitionFailure locale={locale} code={job.error_code}/>}

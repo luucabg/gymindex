@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {checkRecognitionInstallation,recognitionReadiness} from '../scripts/check-recognition-readiness.mjs';
-import {facialConfig,facialProductionRelease,productionFacialCandidateReady} from '../src/modules/recognition/config.ts';
+import {recognitionStatus,facialConfig,facialProductionRelease,productionFacialCandidateReady} from '../src/modules/recognition/config.ts';
 
 const location='12345678-1234-1234-1234-123456789abc',org='12345678-1234-1234-1234-123456789def';
 const env={APP_ENV:'staging',APP_URL:'https://staging.gymindex.app',NEXT_PUBLIC_SUPABASE_URL:'https://qvwxeownfajlfqtkrdtr.supabase.co',SUPABASE_SECRET_KEY:'synthetic-secret',CRON_SECRET:'s'.repeat(40),FACIAL_RECOGNITION_ENABLED:'true',FACIAL_PROVIDER:'rekognition',REKOGNITION_ACCOUNT_ID:'123456789012',REKOGNITION_REGION:'eu-central-1',REKOGNITION_ACCESS_KEY_ID:'synthetic-key',REKOGNITION_SECRET_ACCESS_KEY:'synthetic-aws-secret',REKOGNITION_DATA_USE_OPT_OUT_CONFIRMED:'true',OBJECT_STORAGE_PROVIDER:'r2',R2_ENDPOINT:'https://'+'a'.repeat(32)+'.eu.r2.cloudflarestorage.com',R2_BUCKET_NAME:'synthetic-private',R2_ACCESS_KEY_ID:'synthetic-r2-key',R2_SECRET_ACCESS_KEY:'synthetic-r2-secret'};
@@ -16,6 +16,19 @@ const identity=async()=>({Account:env.REKOGNITION_ACCOUNT_ID,Arn:`arn:aws:iam::$
 test('recognition audit rejects another installation or malformed location before any external read',async()=>{
  for(const patch of [{APP_URL:'https://aimos.pro'},{NEXT_PUBLIC_SUPABASE_URL:'https://other.supabase.co'},{APP_ENV:'production'}])assert.throws(()=>checkRecognitionInstallation({...env,...patch},'staging'),/recognition_installation_mismatch/);
  let calls=0;await assert.rejects(recognitionReadiness({from(){calls++;}},env,'staging','-'.repeat(36),async()=>{calls++;return identity();}),/recognition_location_required/);assert.equal(calls,0);
+});
+
+test('photo attendance status follows the selected locations and never implies permission to process a photo',()=>{
+ const active={location_id:'a',enabled:true,analysis_expires_at:'2099-01-01T00:00:00Z',analysis_remaining:1};
+ const stale={...active,location_id:'b',analysis_expires_at:'2000-01-01T00:00:00Z'};
+ assert.equal(recognitionStatus(false,['a'],[active]),'off');
+ assert.equal(recognitionStatus(true,['a'],[]),'off');
+ assert.equal(recognitionStatus(true,['b'],[active]),'off');
+ assert.equal(recognitionStatus(true,['a'],[{...active,enabled:false}]),'off');
+ assert.equal(recognitionStatus(true,['a'],[{...active,analysis_remaining:0}]),'paused');
+ assert.equal(recognitionStatus(true,['b'],[active,stale]),'paused');
+ assert.equal(recognitionStatus(true,['a','b'],[active,stale]),'partial');
+ assert.equal(recognitionStatus(true,['a'],[active,stale]),'available');
 });
 test('read-only staging audit reports configuration without authorizing activation or disclosing secrets',async()=>{
  const db=database(rows()),report=await recognitionReadiness(db,env,'staging',location,identity);

@@ -17,12 +17,12 @@ export function LandingPage({ locale }: { locale: Locale }) {
     <a className="skip-link" href="#main">{t.skip}</a>
     <SiteHeader locale={locale} t={{nav:t.nav,signIn:t.signIn,menu:t.menu,closeMenu:t.closeMenu,language:t.language,navigation:t.labels.navigation,student:t.conversion.student}}/>
     <main id="main" className="landing-main">
-      <LandingOpening locale={locale}/>
-
-      <section className="product-showcase section-width" id="producto" data-ui="academy-demo" aria-labelledby="showcase-title">
-        <div className="center-heading"><h2 id="showcase-title">{t.preview}</h2></div>
-        <div className="product-showcase-frame"><ProductPreview locale={locale}/></div>
-      </section>
+      <LandingOpening locale={locale}>
+        <section className="product-showcase section-width" id="producto" tabIndex={-1} data-ui="academy-demo" aria-labelledby="showcase-title">
+          <div className="center-heading"><h2 id="showcase-title">{t.preview}</h2></div>
+          <div className="product-showcase-frame"><ProductPreview locale={locale}/></div>
+        </section>
+      </LandingOpening>
 
       <section className="product-section section-width" aria-labelledby="product-title">
         <div className="split-heading"><h2 id="product-title">{t.productTitle[0]}<br/><span>{t.productTitle[1]}</span></h2></div>

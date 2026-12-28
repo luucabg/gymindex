@@ -1,5 +1,14 @@
 # Auditoría UX/UI de gymindex
 
+## 28/12/2026 · Acciones disponibles por entorno
+
+- Portada ES, EN y PT. El segundo enlace lleva al panel, situado antes de la simulación. La presentación conserva acceso a la interacción con foto ficticia. La simulación se identifica en sus distintas fases.
+- Equipo, clases y asistencia. Invitación en el mismo correo, siguiente paso tras guardar la foto, sin sugerir editar una clase cancelada o de solo consulta. Acceso a clases junto al estado de reconocimiento y distinción entre disponibilidad por sede y autorización de una foto concreta.
+- Cuotas. Sin proveedores de alumno configurados, se indica cómo cobrar manualmente. Se preservan las preferencias anteriores y la gestión separada de la suscripción. Operaciones distingue los bloqueos de conservación de los problemas del proveedor.
+- Cobertura de regresión en tests/e2e/public-site.spec.ts, tests/recognition-readiness.test.ts y tests/tuition-options.test.ts. Los resultados de entorno se registran en RELEASE_READINESS.md.
+- Chrome con Playwright. El primer control móvil detectó 17,44 px de exceso vertical. Se acortó la introducción y se ajustó el espacio de la animación conservando los objetivos táctiles. La portada ocupa la altura del primer visor sin desbordamiento horizontal en ES, EN y PT a 320×640, 360×740, 375×812 y 390×844. Se revisaron las capturas a 1440, 390 y 320 px y el flujo de teclado del panel.
+- Los componentes de cobros, estado facial y procesos se renderizaron por separado con datos sintéticos, sin iniciar sesión ni efectuar escrituras. Revisión visual a 1300 y 390 px y recorrido con tabulador hasta 320 px en los tres idiomas. Estas comprobaciones no acreditan una operación autenticada de extremo a extremo.
+
 ## 28/12/2026. Prueba de actualización en los dominios
 
 En staging y en producción se abrió la guía antes del despliegue. Un perfil temporal de Chrome con dimensiones de Android reconoció la aplicación sin errores de instalación. Se observó el paso de la caché v1 a la espera conjunta de v1 y v2. Tras pulsar Actualizar y aceptar el diálogo quedó únicamente v2 con dos rutas, `/offline.html` e `/icons/icon-192.png`. El otro dispositivo mostró la guía de iPhone sin botón de instalación de Android. Se interrumpió la red del navegador, se obtuvo la pantalla pública con estado 503 y se reintentó con éxito hasta `/es/login`. Sin excepciones de página. Se revisaron las capturas del aviso y del selector. No se instaló software en un teléfono físico.

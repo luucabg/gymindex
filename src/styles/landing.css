@@ -31,7 +31,7 @@ body:has(.intro-video[open]) { overflow: hidden; }
 .intro-video-error { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 10px; background: var(--ink); color: var(--white); text-align: center; }
 .intro-video-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
 .landing-main .intro-video-actions .button, .landing-main .intro-video-error .button { min-height: 44px; padding-inline: 14px; }
-.product-showcase { max-width: 1040px; padding-top: clamp(48px, 6vw, 80px); }
+.product-showcase { max-width: 1040px; padding-block: clamp(48px, 6vw, 80px); }
 .product-showcase .center-heading { margin-bottom: 24px; }
 .product-showcase h2 { font-size: clamp(26px, 3.2vw, 42px); }
 .product-showcase-frame { padding: 16px; border: 1px solid #dce2ed; border-radius: 18px; background: #edf0f8; }
@@ -181,7 +181,7 @@ body:has(.intro-video[open]) { overflow: hidden; }
   .intro-video-actions .button { flex: 1 1 100%; }
   .landing-main .hero h1 { font-size: clamp(29px, 8.3vw, 38px); }
   .landing-main .hero-copy > .hero-eyebrow { font-size: 13px; }
-  .landing-main .hero-copy > .hero-description { font-size: 16px; margin-top: 12px; }
+  .landing-main .hero-copy > .hero-description { font-size: 16px; margin-top: 12px; text-wrap: balance; }
   .landing-main .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 360px; margin-top: 18px; }
   .landing-main .hero-actions .button { min-height: 48px; padding-inline: 9px; gap: 7px; font-size: 13px; line-height: 1.3; white-space: normal; }
   .landing-main .hero-actions .button svg { flex-shrink: 0; }
@@ -199,13 +199,21 @@ body:has(.intro-video[open]) { overflow: hidden; }
   .landing-main .price-breakdown { font-size: 13px; }
   .landing-main .final-copy h2 { font-size: 30px; }
 }
-@media (max-width: 540px) and (max-height: 730px) {
+@media (max-width: 540px) and (max-height: 780px) {
   .hero-stage { gap: 4px; padding-block: 7px; }
   .landing-main .hero-copy > .hero-eyebrow { margin-bottom: 9px; }
   .landing-main .hero-copy > .hero-description { margin-top: 9px; }
   .landing-main .hero-actions { margin-top: 13px; margin-bottom: 8px; }
   .hero-video-trigger { margin-top: 0; }
   .sport-illustration canvas { height: clamp(106px, 19svh, 134px); }
+}
+@media (max-width: 350px) {
+  .discipline-strip button { padding-inline: 3px; }
+}
+@media (max-width: 350px) and (max-height: 665px) {
+  .hero-stage { padding-block: 6px; }
+  .sport-illustration canvas { height: 106px; }
+  .landing-main .discipline-strip { padding-block: 0; }
 }
 @media (max-width: 420px) {
   .photo-demo-decisions { grid-template-columns: minmax(0, 1fr); }

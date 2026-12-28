@@ -9,7 +9,7 @@ export function RecognitionRefresh({locale}:{locale:Locale}){
  return <p role="status" className="recognition-pending"><LoaderCircle size={18} className="switcher-spinner" aria-hidden/>{tr(locale,'En proceso. Puedes seguir trabajando y volver a esta ficha.','Processing. You can keep working and return to this page.','Em processamento. Pode continuar a trabalhar e voltar a esta ficha.')}</p>;
 }
 export function RecognitionPaused({locale}:{locale:Locale}){
- return <p role="status" className="field-hint">{tr(locale,'La prueba de reconocimiento está pausada. Puedes conservar la foto, revisar resultados anteriores y pasar lista manualmente.','The recognition trial is paused. You can keep the photo, review earlier results and take attendance manually.','O teste de reconhecimento está em pausa. Pode guardar a fotografia, rever resultados anteriores e registar presenças manualmente.')}</p>;
+ return <p role="status" className="field-hint">{tr(locale,'El reconocimiento está en pausa. Puedes revisar los resultados anteriores y pasar lista a mano.','Recognition is paused. You can review previous results and take attendance manually.','O reconhecimento está em pausa. Pode rever resultados anteriores e registar presenças manualmente.')}</p>;
 }
 export function RecognitionFailure({locale,code}:{locale:Locale;code:string}){
  if(code==='analysis_paused')return <RecognitionPaused locale={locale}/>;
@@ -21,6 +21,6 @@ export function RecognitionStart({locale,kind,id,paused=false}:{locale:Locale;ki
  if(paused)return <RecognitionPaused locale={locale}/>;
  return <div className="recognition-start">{kind==='class'&&<label className="consent-check"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/>{tr(locale,'Solo aparecen personas con permiso biométrico vigente.','Only people with current biometric consent appear.','Só aparecem pessoas com consentimento biométrico válido.')}</label>}
   <button type="button" className="button button-blue" disabled={busy||(kind==='class'&&!confirmed)} onClick={()=>void submit()}>{busy?<LoaderCircle className="switcher-spinner" size={18} aria-hidden/>:<ScanFace size={18} aria-hidden/>}{busy?tr(locale,'Preparando…','Preparing…','A preparar…'):kind==='enroll'?tr(locale,'Preparar su referencia facial','Prepare facial reference','Preparar referência facial'):tr(locale,'Reconocer y revisar','Recognise and review','Reconhecer e rever')}</button>
-  {error&&<p role="alert">{tr(locale,'No se ha podido iniciar el piloto. Revisa la autorización de la captura o pasa lista manualmente.','The pilot could not start. Check the capture approval or use the manual register.','Não foi possível iniciar o piloto. Reveja a autorização da captura ou use a lista manual.')}</p>}
+  {error&&<p role="alert">{tr(locale,'No se ha podido iniciar el reconocimiento. Comprueba los permisos de la foto o pasa lista a mano.','Recognition could not start. Check the capture approval or use the manual register.','Não foi possível iniciar o reconhecimento. Reveja a autorização da captura ou use a lista manual.')}</p>}
  </div>;
 }

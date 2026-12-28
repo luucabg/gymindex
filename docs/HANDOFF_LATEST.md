@@ -1,5 +1,11 @@
 # Entrega y reanudación
 
+## 28/12/2026 · Apertura y disponibilidad
+
+Sin migraciones, credenciales nuevas, cambios de proveedor ni cobros de alumnos. La ruta de inicio ofrece explorar el panel, crear una academia o entrar. En Configuración, Fotos y reconocimiento muestra el estado de la sede antes de la política. La carga de una foto ordinaria no solicita identificación. Un pago en efectivo o por transferencia se registra desde Cuotas y cobros cuando el dinero se ha recibido.
+
+En producción, revisar por separado dos retenciones por aviso previo y una por registros a conservar. No forzar el borrado, no reenviar a cuentas sintéticas ni repetir cobros. El trabajo de seguimiento de la primera sede está en RECOGNITION_PRODUCTION_PREPARATION.md. El correo de acceso de Supabase conserva la versión ya publicada, separada de las plantillas de aplicación.
+
 ## 28/12/2026. PWA publicada y activación de Auth pendiente
 
 El contenido de los 805 archivos de la copia de despliegue coincidió con Git. El proyecto de staging recibió la compilación aislada `dpl_C8s8s3cmK9B4N1nBCXYM66F9UPdz`. Tras probarla, se publicó el mismo árbol en GitHub como `7be4c2b`. Producción quedó en `dpl_EEFbKAvYML3vWoaDeHYDH8eicraL`. Para revertir la web, la referencia anterior en producción era `dpl_3ZsyZG42YC6M25ZG2BAXNgABfBhK`. Sin cambios en base de datos, secretos, permisos, SMTP ni cobros.

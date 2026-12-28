@@ -1,5 +1,11 @@
 # Roadmap vigente
 
+## 28/12/2026 · V5, salida a producción
+
+- Portada, panel, clases y cuotas alineados con lo que puede usar una academia nueva. Conservados los mensajes de prueba en entornos de prueba y la distinción entre simulación y asistencia real.
+- Pendiente de operación la revisión individual de tres bloqueos de conservación. No automatizar el desbloqueo.
+- La primera sede biométrica requiere identificar la academia y el responsable, revisar finalidad y documentación, validar permisos y capturas, aprobar un límite temporal y económico e instalar y validar el servicio y el borrado. Seguir ofreciendo asistencia manual.
+
 ## 28/12/2026. V5. Resultado de publicación
 
 La actualización móvil y la nueva presentación de correos de la aplicación están en los dos dominios. Quedan la activación de los seis cuerpos externos de Supabase Auth tras una entrega comprobada en staging y una prueba de instalación en dispositivos físicos. El historial de entregas de la edición anterior no certifica el diseño nuevo.

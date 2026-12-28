@@ -12,7 +12,19 @@ export function productionFacialCandidateReady(env:Partial<NodeJS.ProcessEnv>){
   &&env.REKOGNITION_DATA_USE_OPT_OUT_CONFIRMED==='true'&&env.OBJECT_STORAGE_PROVIDER==='r2'
   &&Boolean(env.SUPABASE_SECRET_KEY&&env.CRON_SECRET&&env.CRON_SECRET.length>=32);
 }
-export function analysisAvailable(setting:{enabled:boolean;analysis_remaining:number;analysis_expires_at:string|null}|null|undefined){
+type AnalysisSetting={enabled:boolean;analysis_remaining:number;analysis_expires_at:string|null};
+
+// Display only. The database separately checks service, site, capture and participant approvals.
+export function recognitionStatus(configured:boolean,locations:string[],settings:(AnalysisSetting & {location_id:string})[]){
+ if(!configured||!locations.length)return 'off';
+ const selected=settings.filter(row=>row.enabled&&locations.includes(row.location_id));
+ if(!selected.length)return 'off';
+ const available=selected.filter(analysisAvailable).length;
+ if(!available)return 'paused';
+ return available===locations.length?'available':'partial';
+}
+
+export function analysisAvailable(setting:AnalysisSetting|null|undefined){
  return !!setting?.enabled&&setting.analysis_remaining>0&&new Date(setting.analysis_expires_at||'').getTime()>Date.now();
 }
 export function facialConfig(env:Partial<NodeJS.ProcessEnv>=process.env):FacialConfig|null{
