@@ -1,5 +1,11 @@
 # Entrega y reanudación
 
+## 29/12/2026 · Connect y aviso legal
+
+Partida en `648b133`, migración 118. Antes del cambio ambos entornos tenían las mismas doce funciones afectadas, 117 migraciones y cero cuentas conectadas o contratos Stripe de alumnos. Había siete eventos fallidos de la plataforma SaaS en staging y ninguno en producción. No se han descartado ni tratado como avisos de Connect.
+
+Siguiente requisito externo en [STRIPE_CONNECT](STRIPE_CONNECT.md). El intento con la plataforma Sandbox correcta se detuvo al crear la primera cuenta conectada. Falta la configuración de Connect y el destino conectado. No solicitar claves por chat. Mantener el cierre de producción y no convertir las cuentas de prueba en cuentas reales. Las pruebas locales se hicieron con datos ficticios. El alta de Stripe de la academia y el cobro externo por Connect aún no están verificados.
+
 ## 28/12/2026 · Captura supervisada y lista manual
 
 En la migración 117 se reserva una toma con la sesión del supervisor. El servidor completa el registro solo si los permisos siguen vigentes. Al revisar incidencias, comprobar primero la sesión con segundo factor, la sede, los consentimientos de adultos, la autorización, el cupo con vencimiento y el estado del archivo. Confirmar que no se guardó antes de repetir una subida interrumpida. El proceso de limpieza de archivos también descarta permisos de captura caducados. No reutilizar permisos de staging.

@@ -2,9 +2,10 @@
 import {revalidatePath} from "next/cache";
 import {requireUser} from "@/lib/auth/server";
 import {isLocale} from "@/content/public-site";
-import {privateCopy} from "@/content/private-app";
+import {privateCopy,tr} from "@/content/private-app";
 import {parseAmount} from "@/lib/payments/money";
-import {stripeConfigured} from "@/lib/payments/stripe";
+import {payerEmail} from "@/lib/payments/stripe-connect";
+import {connectReady,connectEnvironment} from "@/lib/payments/connect-policy";
 import {squareConfigured} from "@/lib/payments/square-config";
 import type {FormState} from "@/components/private/action-form";
 export async function billingAction(_:FormState,form:FormData):Promise<FormState>{
@@ -13,8 +14,10 @@ export async function billingAction(_:FormState,form:FormData):Promise<FormState
   if(['contract','enrolment','tuition-preference'].includes(v('operation'))){
    const provider=v('provider');
    if(!['manual','stripe','square'].includes(provider))return{error:t.error};
-   if(v('operation')==='enrolment'&&provider==='stripe')return{error:t.error};
-   if((provider==='stripe'&&!stripeConfigured())||(provider==='square'&&!squareConfigured()))return{error:t.accessDenied};
+   if(provider==='stripe'&&v('operation')!=='tuition-preference'&&!payerEmail(v('payer_email'),connectEnvironment()==='live')){
+    return {error:connectEnvironment()==='sandbox'?tr(locale,'Usa un correo de prueba terminado en @example.test.','Use a test email ending in @example.test.','Use um email de teste terminado em @example.test.'):tr(locale,'Para cobrar con Stripe, indica un correo válido del pagador.','Enter a valid payer email for Stripe.','Para cobrar com Stripe, indique um email válido do pagador.')};
+   }
+   if((provider==='stripe'&&!connectReady())||(provider==='square'&&!squareConfigured()))return{error:t.accessDenied};
   }
   let result;
   switch(v("operation")){
@@ -24,7 +27,7 @@ export async function billingAction(_:FormState,form:FormData):Promise<FormState
     result=await db.rpc('save_billing_entity',{p_org:v('organization_id'),p_location:v('location_id'),p_id:existing.data.id,p_name:existing.data.name,p_country:existing.data.country});break;
    }
    case "tuition-preference":result=await db.rpc("set_tuition_preference",{p_entity:v("entity_id"),p_provider:v("provider")});break;
-   case "enrolment":if(v("terms_confirmed")!=="on")return{error:t.error};result=v("provider")==="square"?await db.rpc("create_student_contract",{p_id:v("id"),p_plan:v("plan_id"),p_student:v("student_id"),p_payer_name:v("payer_name"),p_payer_email:v("payer_email"),p_start:v("starts_on"),p_terms:v("terms"),p_provider:"square"}):await db.rpc("create_enrolment",{p_id:v("id"),p_plan:v("plan_id"),p_student:v("student_id"),p_payer_name:v("payer_name"),p_payer_email:v("payer_email"),p_terms:v("terms")});break;
+   case "enrolment":if(v("terms_confirmed")!=="on")return{error:t.error};result=v("provider")!=="manual"?await db.rpc("create_student_contract",{p_id:v("id"),p_plan:v("plan_id"),p_student:v("student_id"),p_payer_name:v("payer_name"),p_payer_email:v("payer_email"),p_start:v("starts_on"),p_terms:v("terms"),p_provider:v("provider")}):await db.rpc("create_enrolment",{p_id:v("id"),p_plan:v("plan_id"),p_student:v("student_id"),p_payer_name:v("payer_name"),p_payer_email:v("payer_email"),p_terms:v("terms")});break;
    case "contract":if(v("terms_confirmed")!=="on")return{error:t.error};result=await db.rpc("create_student_contract",{p_id:v("id"),p_plan:v("plan_id"),p_student:v("student_id"),p_payer_name:v("payer_name"),p_payer_email:v("payer_email"),p_start:v("starts_on"),p_terms:v("terms"),p_provider:v("provider"),p_enrolment_choice:v("enrolment_choice")||null});break;
    case "service-due":result=await db.rpc("create_service_due",{p_id:v("id"),p_contract:v("contract_id"),p_start:v("period_start"),p_end:nextDay(v("period_last")),p_due:v("due_on")});break;
    case "student-pause":result=await db.rpc("change_student_pause",{p_contract:v("contract_id"),p_id:v("id"),p_action:v("pause_action"),p_on:v("pause_on")});break;

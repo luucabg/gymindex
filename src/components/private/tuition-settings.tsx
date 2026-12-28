@@ -8,7 +8,7 @@ import {checked} from '@/modules/core/data';
 import {billingAction} from '@/modules/billing/actions';
 import {stripeAction} from '@/modules/billing/stripe-actions';
 import {squareAction} from '@/modules/billing/square-actions';
-import {stripeConfigured} from '@/lib/payments/stripe';
+import {connectEnvironment,connectReady} from '@/lib/payments/connect-policy';
 import {squareConfigured,squareConfig} from '@/lib/payments/square-config';
 import type {PageProps} from './academy-pages';
 import {tuitionSetup,type TuitionProvider} from '@/lib/payments/tuition-options';
@@ -20,7 +20,7 @@ export async function TuitionSettings({locale,context,query}:PageProps) {
  if(!['owner','admin'].includes(member.role))return <section id="collection-settings" className="app-section"><h2>{tr(locale,'Opciones de cobro','Collection options','Opções de cobrança')}</h2><p>{tr(locale,'El propietario o administrador configura las cuentas de cobro. En la ficha del alumno puedes elegir entre las opciones disponibles para tu sede.','The owner or administrator sets up payment accounts. Choose from your location’s available methods in the student record.','O proprietário ou administrador configura as contas de cobrança. Na ficha do aluno pode escolher as opções disponíveis para o seu local.')}</p></section>;
  const [er,sr,qr,ar,lr]=await Promise.all([
   db.from('billing_entities').select('id,name,country,preferred_tuition_provider').eq('organization_id',org.id).order('name'),
-  db.from('payment_connections').select('billing_entity_id,charges_enabled,details_submitted').eq('organization_id',org.id),
+  db.from('payment_connections').select('billing_entity_id,charges_enabled,details_submitted,environment').eq('organization_id',org.id),
   db.from('square_connections').select('billing_entity_id,status,locations,last_error').eq('organization_id',org.id),
   db.from('square_location_assignments').select('location_id,billing_entity_id,square_location_id').eq('organization_id',org.id),
   db.from('location_billing_entities').select('location_id,billing_entity_id').eq('organization_id',org.id),
@@ -37,13 +37,13 @@ export async function TuitionSettings({locale,context,query}:PageProps) {
  </ActionForm>;
  const stripe=stripeConnections.find(c=>c.billing_entity_id===entity?.id),square=squareConnections.find(c=>c.billing_entity_id===entity?.id);
  const squareEnvironment=squareConfigured()?squareConfig().environment:null;
- const {stripe:stripeEnabled,square:squareEnabled,sandbox}=tuitionSetup(stripeConfigured(),squareEnvironment,entity?.country??org.country);
+ const {stripe:stripeEnabled,square:squareEnabled,sandbox}=tuitionSetup(connectEnvironment(),squareEnvironment,entity?.country??org.country);
  const online=stripeEnabled||squareEnabled;
  const squareConnected=square?.status==='connected'&&!square.last_error;
  const entityLocations=locations.filter(l=>links.some(link=>link.location_id===l.id&&link.billing_entity_id===entity?.id));
  const mapped=entityLocations.filter(l=>assignments.some(a=>a.location_id===l.id&&a.billing_entity_id===entity?.id));
  const squareReady=squareEnabled&&squareConnected&&mapped.length>0;
- const stripeReady=stripeEnabled&&stripe?.charges_enabled&&stripe.details_submitted;
+ const stripeReady=stripeEnabled&&connectReady()&&stripe?.environment===connectEnvironment()&&stripe?.charges_enabled&&stripe.details_submitted;
  const available=(square?.locations||[]) as {id:string;name:string}[];
  const country=entity?new Intl.DisplayNames([locale],{type:'region'}).of(entity.country):'';
  const unassigned=locations.filter(l=>!links.some(link=>link.location_id===l.id));
@@ -59,9 +59,9 @@ export async function TuitionSettings({locale,context,query}:PageProps) {
    {online&&<div className="tuition-provider-grid">
     {stripeEnabled&&<section className="tuition-provider" aria-labelledby="stripe-title" data-preferred={entity.preferred_tuition_provider==='stripe'}>
      <div className="tuition-provider-heading"><h3 id="stripe-title">Stripe</h3><span className={`status-pill ${stripeReady?'good':''}`}>{stripeReady?tr(locale,'Conectado','Connected','Ligado'):stripe?tr(locale,'Revisar conexión','Check connection','Verificar ligação'):tr(locale,'Sin conectar','Not connected','Por ligar')}</span></div>
-     <p>{tr(locale,'Mensualidades con tarjeta. El pagador completa el alta en Stripe.','Monthly card payments. The payer completes checkout on Stripe.','Mensalidades com cartão. O pagador conclui a adesão no Stripe.')}</p>
+     <p>{tr(locale,'Las mensualidades, los meses sueltos y las matrículas se cobran en la cuenta de tu academia.','Monthly fees, single months and enrolment go to your academy’s account.','As mensalidades, os meses avulsos e as inscrições são cobrados na conta da sua academia.')}</p>
      {entity.preferred_tuition_provider==='stripe'&&<p className="tuition-selected"><CheckCircle2 size={16} aria-hidden/>{tr(locale,'Preferido para nuevas cuotas','Preferred for new memberships','Preferido para novas quotas')}</p>}
-      {stripeReady?preference('stripe'):<ActionForm action={stripeAction} locale={locale} label={stripe?tr(locale,'Completar alta en Stripe','Complete Stripe setup','Concluir registo no Stripe'):tr(locale,'Configurar Stripe','Set up Stripe','Configurar Stripe')} disabled={!writable}>
+      {stripeReady?preference('stripe'):stripe?.charges_enabled&&!connectReady()?<p role="status">{tr(locale,'Falta verificar la recepción de pagos en gymindex. Aún no puedes cobrar.','Payment notifications still need verification in gymindex. Payments are paused.','Falta verificar as notificações de pagamento no gymindex. Os pagamentos estão suspensos.')}</p>:<ActionForm action={stripeAction} locale={locale} label={stripe?tr(locale,'Completar alta en Stripe','Complete Stripe setup','Concluir registo no Stripe'):tr(locale,'Configurar Stripe','Set up Stripe','Configurar Stripe')} disabled={!writable}>
        <input type="hidden" name="locale" value={locale}/><input type="hidden" name="organization_id" value={org.id}/><input type="hidden" name="kind" value="connect"/><input type="hidden" name="target_id" value={entity.id}/><input type="hidden" name="request_id" value={crypto.randomUUID()}/>
       </ActionForm>}
     </section>}

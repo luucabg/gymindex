@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 29/12/2026 · Cobros directos de la academia
+
+Se añade el recorrido de Stripe Connect en paralelo con Square y los registros manuales. Validada la lógica local de cobro mensual, matrícula, pagos únicos y conciliación. Pendientes el alta del Sandbox, el destino de eventos de cuentas conectadas, las pruebas externas de [Connect](STRIPE_CONNECT.md) y la autorización independiente para cobros reales. No se han migrado contratos entre proveedores.
+
 ## V5 · 28/12/2026 · Asistencia por foto
 
 Se ha implementado la captura supervisada de referencia y de grupo con un permiso por toma y revisión humana. La lista manual sigue disponible. El siguiente hito es un ensayo autorizado de la nueva cámara en una sede, con el responsable identificado, revisión profesional, participantes adultos verificados, tope de gasto y vencimiento. Comprobar el ejecutor, las correcciones, la retirada y el borrado físico en iPhone y proveedores antes de ampliar el acceso. Medir el tiempo total frente a la lista manual, contando preparación y correcciones.

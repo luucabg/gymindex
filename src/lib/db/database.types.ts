@@ -40,7 +40,7 @@ export type Database = { public: { Tables: {
 "platform_roles": { Row: {"user_id": string;"created_at": string}; Insert: never; Update: never; Relationships: [] };
 "product_variants": { Row: {"id": string;"organization_id": string;"name": string;"variant": string;"sku": string | null;"price": number;"active": boolean}; Insert: never; Update: never; Relationships: [] };
 "profiles": { Row: {"id": string;"display_name": string;"locale": string}; Insert: never; Update: never; Relationships: [] };
-"provider_events": { Row: {"id": string;"provider": string;"environment": string;"account_id": string;"event_id": string;"event_type": string;"object_id": string;"status": string;"attempts": number;"available_at": string;"locked_at": string | null;"error_code": string | null;"created_at": string;"checkpoint": Json;"failure_count": number;"last_claimed_at": string | null}; Insert: never; Update: never; Relationships: [] };
+"provider_events": { Row: {"id": string;"provider": string;"environment": string;"account_id": string;"event_id": string;"event_type": string;"object_id": string;"status": string;"attempts": number;"available_at": string;"locked_at": string | null;"error_code": string | null;"created_at": string;"checkpoint": Json;"failure_count": number;"last_claimed_at": string | null;"connect_account_id": string | null}; Insert: never; Update: never; Relationships: [] };
 "recognition_candidates": { Row: {"job_id": string;"organization_id": string;"location_id": string;"face_index": number;"student_id": string | null;"confidence": number | null;"box": Json | null;"reviewed_student_id": string | null;"reviewed_at": string | null;"decision": string | null}; Insert: never; Update: never; Relationships: [] };
 "recognition_jobs": { Row: {"id": string;"organization_id": string;"location_id": string;"session_id": string;"object_id": string;"requested_by": string;"provider": string;"status": string;"attempts": number;"locked_at": string | null;"created_at": string;"finished_at": string | null;"error_code": string | null;"review_fingerprint": string | null;"group_consent_confirmed_at": string | null;"model_version": string | null;"content_hash": string | null;"reviewed_by": string | null;"analysis_operations": number;"corrected_suggestions": number | null;"unresolved_faces": number | null}; Insert: never; Update: never; Relationships: [] };
 "recognition_locations": { Row: {"location_id": string;"organization_id": string;"enabled": boolean;"match_threshold": number | null;"reviewed_at": string | null;"analysis_remaining": number;"analysis_expires_at": string | null}; Insert: never; Update: never; Relationships: [] };
@@ -87,6 +87,7 @@ export type Database = { public: { Tables: {
 "advance_saas_payment_grace": { Args: Record<string, never>; Returns: number };
 "advance_student_price": { Args: {"p_id"?: string | null;"p_lease"?: string | null;"p_step"?: string | null;"p_value"?: string | null}; Returns: undefined };
 "advance_trial_retention": { Args: Record<string, never>; Returns: Json };
+"apply_connect_payment": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_account"?: string | null;"p_operation"?: string | null;"p_session"?: string | null;"p_customer"?: string | null;"p_payment"?: string | null;"p_amount"?: number | null;"p_paid"?: string | null}; Returns: undefined };
 "apply_payment_dispute": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_account"?: string | null;"p_payment"?: string | null;"p_dispute"?: string | null;"p_amount"?: number | null;"p_status"?: string | null}; Returns: undefined };
 "apply_saas_cancellation": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_subscription"?: string | null;"p_cancel"?: boolean | null}; Returns: undefined };
 "apply_square_adjustment": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_merchant"?: string | null;"p_payment"?: string | null;"p_external"?: string | null;"p_amount"?: number | null;"p_kind"?: string | null;"p_status"?: string | null}; Returns: undefined };
@@ -106,6 +107,7 @@ export type Database = { public: { Tables: {
 "belt_key": { Args: {"p_grade"?: string | null}; Returns: string };
 "billing_incident_page": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_kind"?: string | null;"p_status"?: string | null;"p_search"?: string | null;"p_age"?: string | null;"p_order"?: string | null;"p_page"?: number | null}; Returns: Json };
 "billing_worker_health": { Args: {"p_org"?: string | null}; Returns: Json };
+"bind_connect_account": { Args: {"p_entity"?: string | null;"p_account"?: string | null;"p_environment"?: string | null;"p_enabled"?: boolean | null;"p_submitted"?: boolean | null}; Returns: undefined };
 "bind_contract_customer": { Args: {"p_contract"?: string | null;"p_account"?: string | null;"p_customer"?: string | null}; Returns: undefined };
 "bind_payment_connection": { Args: {"p_entity"?: string | null;"p_account"?: string | null;"p_enabled"?: boolean | null;"p_submitted"?: boolean | null}; Returns: undefined };
 "bind_saas_change_invoice": { Args: {"p_id"?: string | null;"p_invoice"?: string | null}; Returns: undefined };
@@ -148,6 +150,7 @@ export type Database = { public: { Tables: {
 "configure_trial_policy": { Args: {"p_enabled"?: boolean | null}; Returns: undefined };
 "confirm_attendance_register": { Args: {"p_session"?: string | null;"p_revision"?: number | null;"p_changes"?: Json | null;"p_elapsed_seconds"?: number | null}; Returns: undefined };
 "confirm_student_price": { Args: {"p_id"?: string | null;"p_agreed"?: boolean | null}; Returns: string };
+"connect_account_scope": { Args: {"p_entity"?: string | null}; Returns: string };
 "consume_facial_job_operation": { Args: {"p_job"?: string | null;"p_attempt"?: number | null}; Returns: boolean };
 "consume_recognition_operation": { Args: {"p_location"?: string | null}; Returns: boolean };
 "consume_square_oauth": { Args: {"p_hash"?: string | null}; Returns: Json };
@@ -204,6 +207,7 @@ export type Database = { public: { Tables: {
 "guard_student_price": { Args: {"p_id"?: string | null;"p_lease"?: string | null}; Returns: Json };
 "import_student_opening": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_source"?: string | null;"p_cutoff"?: string | null;"p_rows"?: Json | null;"p_confirm"?: boolean | null;"p_names_reviewed"?: boolean | null;"p_legacy_stopped"?: boolean | null;"p_review_token"?: string | null}; Returns: Json };
 "import_students": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_source"?: string | null;"p_rows"?: Json | null;"p_confirm"?: boolean | null;"p_names_reviewed"?: boolean | null}; Returns: Json };
+"ingest_connect_event": { Args: {"p_account"?: string | null;"p_environment"?: string | null;"p_event"?: string | null;"p_type"?: string | null;"p_object"?: string | null}; Returns: string };
 "ingest_saas_stripe_event": { Args: {"p_account"?: string | null;"p_environment"?: string | null;"p_event"?: string | null;"p_type"?: string | null;"p_object"?: string | null}; Returns: string };
 "ingest_square_event": { Args: {"p_merchant"?: string | null;"p_event"?: string | null;"p_type"?: string | null;"p_object"?: string | null}; Returns: string };
 "ingest_stripe_event": { Args: {"p_account"?: string | null;"p_platform"?: string | null;"p_event"?: string | null;"p_type"?: string | null;"p_object"?: string | null}; Returns: string };

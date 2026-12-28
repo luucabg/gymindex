@@ -1,5 +1,13 @@
 # Estado vigente de gymindex
 
+## 29/12/2026 · Connect para cuotas de academias y datos del prestador
+
+La petición del propietario amplía Stripe a las cuotas con Connect, separado de la suscripción SaaS. La migración 118 prepara el cobro directo por titular, con selección de proveedor, matrícula, mensualidades, meses sueltos, conciliación y ruta de avisos independiente. Se conserva Square. El permiso de producción de cada titular está vacío y la apertura real está desactivada en el servidor.
+
+Se han superado en local 183 pruebas unitarias, 148 de base de datos, generación de tipos, TypeScript, ESLint y compilación. Stripe Sandbox identificó la plataforma y bloqueó la primera alta de Connect por configuración pendiente. Siguen sin acreditarse alta externa, cobros, abonos y devoluciones de Connect. [Instrucciones y límites](STRIPE_CONNECT.md).
+
+El domicilio y el NIF continúan accesibles en un apartado del aviso legal vigente. Se reducen las repeticiones del nombre y se distingue la responsabilidad de la cuenta personal de la de la ficha deportiva. Se conserva la versión y el contenido de los acuerdos.
+
 ## 28/12/2026 · Captura supervisada publicada con la biometría desactivada
 
 [Versión de aplicación 1123c3b](https://github.com/luucabg/gymindex/commit/1123c3b3a448226870438a86f905480e22bef2c0) y migración 117 en staging y producción. Con autorización, la ficha permite tomar una referencia individual y la clase una foto del grupo. Cada captura requiere un supervisor con segundo factor, un permiso de un uso, una sede aprobada, adultos con consentimiento vigente y cupo. La asistencia solo se guarda tras la revisión. Las fotos de perfil y las subidas ordinarias siguen separadas.

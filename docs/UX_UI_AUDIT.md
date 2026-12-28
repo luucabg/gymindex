@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 29/12/2026 · Datos legales y cobros con Connect
+
+Chrome mediante Playwright. Producción local con datos ficticios en español a 390 px, inglés a 1200 px y portugués a 360 px. Se han comprobado aviso, privacidad, contratación, tratamiento, cookies y condiciones de alumno, apertura con Intro, cierre con Espacio, ausencia de desbordamiento y separación de datos identificativos. Revisión visual en móvil y escritorio. Los acuerdos antiguos conservan su texto.
+
+El componente de cobros se renderizó con contexto y cuentas sintéticas para cinco estados por idioma a 390, 1140 y 360 px. Se comprobó que la preferencia no se ofrece antes de verificar los eventos. Con el formulario React de contratación se comprobó el desglose de 60 € más 15 € de matrícula, el cambio de plan y la selección manual con teclado. Se conserva la indicación de prueba solo en Sandbox. Capturas locales de prueba excluidas de Git. No se ha simulado un usuario autenticado en una academia real ni dado por probado el alta externa.
+
 ## 28/12/2026 · Cámara supervisada
 
 En la ficha y en la clase se presenta el grupo previsto para la captura autorizada. El supervisor puede revisar o descartar la foto. Guardar exige confirmar el encuadre y no inicia el análisis. Al ocultar la pestaña se descarta la previsualización pendiente. La carga ordinaria y la lista manual se mantienen separadas.

@@ -4,7 +4,7 @@ import {systemClient} from '@/lib/db/system';
 import {appOrigin} from '@/lib/auth/server';
 import {payerCheckout,payerCardPortal} from '@/lib/payments/payer-checkout';
 import {boundedBody} from '@/lib/storage/validation';
-import {stripeConfigured} from '@/lib/payments/stripe';
+import {connectReady} from '@/lib/payments/connect-policy';
 import {squareConfigured} from '@/lib/payments/square-config';
 import {prepareSquareCheckout,chargeSquareCheckout} from '@/lib/payments/square-checkout';
 import {prepareSquareCard,updateSquareCard} from '@/lib/payments/square-card-change';
@@ -31,7 +31,8 @@ export async function POST(request:NextRequest){
   const reply=(body:unknown)=>NextResponse.json(body,{headers});
   if(action==='open'||action==='offer'){
    const offer=await db.rpc('payer_offer',{p_hash:hash});if(offer.error)throw new Error('invalid_payer_link');
-   const response=reply({offer:offer.data,reference,online:(offer.data as {provider?:string})?.provider==='square'?squareConfigured():stripeConfigured()});
+   const provider=(offer.data as {provider?:string})?.provider;
+   const response=reply({offer:offer.data,reference,online:provider==='square'?squareConfigured():provider==='stripe'&&connectReady()});
    if(action==='open'){
     const previous=request.cookies.getAll().filter(c=>/^gymindex_payer_[a-f0-9]{24}$/.test(c.name)&&c.name!==payerCookie);
     for(const old of previous.slice(0,Math.max(0,previous.length-7))){response.cookies.set(old.name,'',{...options,maxAge:0});response.cookies.set(challengeCookie+'_'+old.name.slice(cookie.length+1),'',{...options,maxAge:0});}

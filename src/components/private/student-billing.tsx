@@ -5,8 +5,8 @@ import {StudentMembershipPause,type StudentPause} from './student-membership-pau
 import type {PriceSummary} from '@/modules/billing/student-price-actions';
 import type {TuitionOptions} from '@/lib/payments/tuition-options';
 import Link from './academy-link';
-import {squareConfigured} from '@/lib/payments/square-config';
-import {stripeConfigured} from '@/lib/payments/stripe';
+import {squareConfigured,squareConfig} from '@/lib/payments/square-config';
+import {connectEnvironment,connectReady} from '@/lib/payments/connect-policy';
 import {PayerLink} from './payer-link';
 import {AlertCircle,CheckCircle2,Clock3} from 'lucide-react';
 import type {Locale} from '@/content/public-site';
@@ -81,12 +81,12 @@ export async function StudentBilling({locale,context,student}:{locale:Locale;con
   db.from('dues').select('*').eq('student_id',student.id).eq('voided',false).order('due_on',{ascending:false}).limit(24),
   db.from('access_exceptions').select('*').eq('student_id',student.id).is('revoked_at',null).order('ends_on',{ascending:false}).limit(12),db.rpc('student_enrolment_status',{p_student:student.id}),
   db.rpc('tuition_collection_options',{p_location:student.location_id}),
-  db.from('student_contracts').select('id,amount').eq('student_id',student.id).eq('billing_kind','enrolment').eq('provider','square').order('created_at',{ascending:false}).limit(10),
+  db.from('student_contracts').select('id,amount').eq('student_id',student.id).eq('billing_kind','enrolment').in('provider',['stripe','square']).order('created_at',{ascending:false}).limit(10),
  ]);
  const enrolmentRecorded=checked(enrolmentResult);
  const state=checked(stateResult) as Position,contract=checked(contractResult)[0],plans=checked(plansResult).filter(p=>p.interval!=='enrolment'),enrolments=checked(plansResult).filter(p=>p.interval==='enrolment'),dues=checked(duesResult),exceptions=checked(exceptionsResult);
  const collection=checked(collectionResult) as TuitionOptions;
- const options:TuitionOptions={...collection,stripe_ready:collection.stripe_ready&&stripeConfigured(),square_ready:collection.square_ready&&squareConfigured()};
+ const options:TuitionOptions={...collection,stripe_ready:collection.stripe_ready&&connectReady(),stripe_sandbox:connectEnvironment()==='sandbox',square_sandbox:squareConfigured()&&squareConfig().environment==='sandbox',square_ready:collection.square_ready&&squareConfigured()};
  const settingsHref=`/${locale}/app/o/${org.slug}/payments?setup=collections`;
  const enrolmentContracts=checked(enrolmentContractsResult);
  const zone=context.locations.find(l=>l.id===student.location_id)?.timezone||org.timezone;

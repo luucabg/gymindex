@@ -14,6 +14,7 @@ import {LEGAL_VERSION,legalVersionLabel} from '@/content/legal/version';
 import '@/styles/legal.css';
 
 export const dynamic='force-dynamic';
+export const metadata={robots:{index:false,follow:true,nosnippet:true}};
 export default async function LegalPage({params,searchParams}:{params:Promise<{locale:string;document:string}>;searchParams:Promise<{version?:string|string[];country?:string|string[]}>}){
  const {locale,document}=await params,business=businessContact(),{version,country}=await searchParams;
  if(!isLocale(locale)||!isLegalDocument(document)||(!business&&process.env.NODE_ENV!=='development'))notFound();
@@ -35,7 +36,16 @@ export default async function LegalPage({params,searchParams}:{params:Promise<{l
    <p className={selected?'legal-status':undefined}>{selected&&<><strong>{new Intl.DisplayNames([locale],{type:'region'}).of(selected)}</strong>{selectedIndex>=0&&<> / <a href={`#section-${selectedIndex}`}>{t('Ir al apartado aplicable','Jump to local provisions','Ver a secção aplicável')}</a></>}<br/></>}<Link href={`/${locale}/legal/countries${countryQuery}`}>{t('Contratación por país','Subscriptions by country','Contratação por país')}</Link></p>}
   {!business&&<p className="legal-status">{t('Vista previa local. Faltan los datos confirmados del titular. Este borrador no es válido para contratar.','Local preview. Provider details are unconfirmed. This draft cannot be used to subscribe.','Prévia local. Os dados do prestador não estão confirmados. Este rascunho não é válido para contratar.')}</p>}
   <div className="legal-tools"><PrintConsent locale={locale}/></div>
-  {business&&<section><h2>{document==='notice'?t('Identificación del prestador','Service provider details','Identificação do prestador'):t('Responsable y contacto','Controller and contact','Responsável e contacto')}</h2><p>{business.name}<br/>{disclosure&&<>{t('NIF','Tax ID','NIF')}: {disclosure.taxId}<br/>{disclosure.address}<br/></>}<a href={`mailto:${business.email}`}>{business.email}</a></p>{document!=='notice'&&<p><Link prefetch={false} href={`/${locale}/legal/notice${countryQuery}`}>{t('Aviso legal','Legal notice','Aviso legal')}</Link></p>}</section>}
+  {business&&<section data-nosnippet="">
+   <h2>{document==='notice'?t('Identificación del prestador','Service provider details','Identificação do prestador'):document==='privacy'?t('Responsable y contacto','Controller and contact','Responsável e contacto'):t('Contacto','Contact','Contacto')}</h2>
+   <p>{(archived||document==='privacy'||document==='notice')&&<>{business.name}<br/></>}<a href={`mailto:${business.email}`}>{business.email}</a></p>
+   {document==='terms'&&!archived&&<details className="legal-identity"><summary>{t('Titular de gymindex','Gymindex provider','Titular do gymindex')}</summary><p>{business.name}</p></details>}
+   {disclosure&&<details className="legal-identity">
+    <summary>{t('Domicilio y NIF del prestador','Provider address and tax ID','Morada e NIF do prestador')}</summary>
+    <p>{disclosure.address}<br/>{t('NIF','Tax ID','NIF')} {disclosure.taxId}</p>
+   </details>}
+   {document!=='notice'&&<p><Link prefetch={false} href={`/${locale}/legal/notice${countryQuery}`}>{t('Aviso legal e identificación del prestador','Legal notice and provider details','Aviso legal e identificação do prestador')}</Link></p>}
+  </section>}
   <nav className="legal-index" aria-label={t('Contenido del documento','Document contents','Conteúdo do documento')}>{sections.map((section,i)=><a key={section.title} href={`#section-${i}`}>{section.title}</a>)}</nav>
   {sections.map((section,i)=><section id={`section-${i}`} data-selected-region={selectedIndex===i||undefined} key={section.title}><h2>{section.title}</h2>{section.paragraphs.map((text,j)=><p key={j}>{text}</p>)}</section>)}
   {document==='processing'&&<section><h2>{t('Información de proveedores','Provider information','Informação dos prestadores')}</h2><ul className="legal-provider-links"><li><a href="https://vercel.com/legal/dpa">Vercel</a></li><li><a href="https://supabase.com/legal/customer-resources/data-processing-addendum">Supabase</a></li><li><a href="https://www.cloudflare.com/cloudflarecustomer-dpa/">Cloudflare</a></li><li><a href="https://resend.com/legal/dpa">Resend</a></li></ul></section>}

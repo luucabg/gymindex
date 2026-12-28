@@ -21,7 +21,7 @@ try{
 try{
  const stripe=parseEnv(readFileSync('.env.stripe.local','utf8'));
  if(stripe.STRIPE_SECRET_KEY&&!/^sk_test_/.test(stripe.STRIPE_SECRET_KEY))throw new Error('Only a dedicated Stripe Sandbox key is allowed.');
- for(const key of ['STRIPE_SECRET_KEY','STRIPE_EXPECTED_ACCOUNT_ID','STRIPE_WEBHOOK_SECRET','STRIPE_PRICE_MONTH_BASE','STRIPE_PRICE_MONTH_EXTRA','STRIPE_PRICE_YEAR_BASE','STRIPE_PRICE_YEAR_EXTRA','STRIPE_PORTAL_CONFIGURATION'])if(stripe[key])env[key]=stripe[key];
+ for(const key of ['STRIPE_SECRET_KEY','STRIPE_EXPECTED_ACCOUNT_ID','STRIPE_WEBHOOK_SECRET','STRIPE_CONNECT_WEBHOOK_SECRET','STRIPE_PRICE_MONTH_BASE','STRIPE_PRICE_MONTH_EXTRA','STRIPE_PRICE_YEAR_BASE','STRIPE_PRICE_YEAR_EXTRA','STRIPE_PORTAL_CONFIGURATION'])if(stripe[key])env[key]=stripe[key];
  if(stripe.STRIPE_SECRET_KEY)env.SAAS_PAYMENTS_PROVIDER='stripe_sandbox';
 }catch(error){if(error.code!=='ENOENT')throw error;}
 try{env.CRON_SECRET=readFileSync('.local/billing-cron-secret','utf8').trim();}catch{}

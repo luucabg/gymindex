@@ -33,3 +33,8 @@
 }
 @media(max-width:440px){.legal-country-picker{grid-template-columns:1fr}.legal-country-picker select{width:100%}}
 @media print{.legal-status{border:1px solid currentColor}.legal-provider-links a::after{content:" (" attr(href) ")";font-size:9pt}}
+
+.legal-identity summary{min-height:44px;padding-block:10px;color:var(--blue);cursor:pointer;font-weight:600}
+.legal-identity summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.legal-identity p{padding:10px 16px;border-inline-start:2px solid var(--line);margin-block:0}
+@media print{.legal-identity::details-content{content-visibility:visible;display:block}}

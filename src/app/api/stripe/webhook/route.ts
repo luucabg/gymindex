@@ -11,7 +11,7 @@ export async function POST(request:Request){
  try{
   const db=systemClient(),platform=process.env.STRIPE_EXPECTED_ACCOUNT_ID!;
   if(!('id' in event.data.object))return Response.json({error:'invalid_event'},{status:400});
-  if(live&&event.account&&event.account!==platform)return Response.json({error:'unknown_account'},{status:400});
+  if(event.account&&event.account!==platform)return Response.json({error:'unknown_account'},{status:400});
   if(event.type==='account.updated'&&(!event.account||event.account===platform)&&event.data.object.id===platform)return Response.json({ignored:true});
   const foreign=foreignSandboxOrigin(event);
   if(foreign){

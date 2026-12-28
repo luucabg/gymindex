@@ -1,5 +1,11 @@
 # Preparación del piloto de gymindex
 
+## 29/12/2026 · Preparación de Connect
+
+**Bloqueado para cobros reales a alumnos.** El flujo de Stripe Connect tiene pruebas locales y dos barreras adicionales de apertura, en la versión publicada y por titular en la base de datos. Stripe exige completar Connect en Sandbox. El destino de eventos de cuentas conectadas debe tener firma propia. Véase [lista de comprobación](STRIPE_CONNECT.md). Esta preparación no cambia la contratación SaaS ni habilita biometría.
+
+El aviso legal mantiene los datos obligatorios del titular accesibles sin cuenta. Un desplegable y las indicaciones a buscadores reducen la exposición visual, sin garantizar confidencialidad. Se mantiene la identificación en privacidad según el rol. Antes de cobrar, revisar el encaje fiscal y contractual del prestador y las academias.
+
 ## 28/12/2026 · Captura supervisada y verificación de producción
 
 La versión de aplicación [`1123c3b`](https://github.com/luucabg/gymindex/commit/1123c3b3a448226870438a86f905480e22bef2c0) añade la cámara supervisada, los permisos de un solo uso y la verificación del usuario IAM por entorno. La migración `202612280117_supervised_capture` añade una tabla privada y funciones. No modifica filas de alumnos, cuentas, facturas o asistencias. La copia de código previa a la publicación y las referencias de los dos despliegues anteriores se conservan en `.local/production-117/`. No se exportaron datos de las academias.
