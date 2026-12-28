@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 28/12/2026 · Asistencias con la tipografía de la aplicación
+
+Con Manrope, «Presente» y «Ausente» se partían en dos líneas en español y portugués. En móvil la fecha y el estado comparten una fila. La descripción de la clase y la academia ocupan todo el ancho en la siguiente. La vista de escritorio conserva sus tres columnas.
+
+Prueba aislada con los componentes de la aplicación, tres academias ficticias y sesión simulada. Se compararon 320, 390, 640 y 1024 px en español, inglés y portugués. Pasan las 12 combinaciones con palabras completas, sin desplazamiento horizontal y con los títulos en su propia fila en móvil. Capturas anteriores y posteriores en `.local/learner-release-116/attendance-{old,new}-*.png`. Se añade a la suite privada una comprobación de líneas del texto de estado. Esta suite sigue pendiente de Supabase Auth local.
+
 ## 28/12/2026 · Invitación y cuatro pantallas del alumno
 
 Chrome en escritorio y móvil. Prueba aislada con componentes de la aplicación, acciones del área y PostgreSQL integrado con identidades ficticias de tres academias. Se sustituyeron el enrutador, la sesión, la entrega de correo y el transporte de descarga. Se probó aceptar una ficha, abrir asistencias filtradas, distinguir una clase cancelada, seleccionar y cambiar la academia, volver a confirmar con teclado, retirar el permiso, desvincular, eliminar la copia y cerrar el área. Se comprobó la recuperación de descargas con respuestas 503, 401 y un JSON de prueba. Sin desbordamiento en los tamaños probados de 320, 360 y 1320 píxeles. Capturas locales de invitación, progreso, asistencias, permisos, escritorio y cierre en `.local/learner-release-116/`.

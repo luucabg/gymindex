@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## V5 · 28/12/2026 · Lectura de las asistencias en móvil
+
+Se añade una comprobación para evitar que los estados se dividan a mitad de palabra al cambiar de idioma. La verificación aislada cubre cuatro anchuras y tres idiomas. Sigue pendiente la ejecución de la suite privada completa con Auth local.
+
 ## V5 · 28/12/2026 · Acceso personal, historial y permisos
 
 Se incorporan el control de versión al vincular y conservar, la revocación sin restauración por reintento y el retorno a la pantalla de alumno. Los casos de regresión incluyen cambio de destinatario, vencimiento de 30 días, asistencias canceladas, exportación incompleta y reapertura de una copia con aceptación nueva. Próxima comprobación privada en un entorno con Auth de desarrollo aislado y buzón de pruebas. No habilitar para menores por este cambio.

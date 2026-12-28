@@ -72,6 +72,15 @@ test('an invited student sees their own attendance in two academies and can filt
   await page.getByRole('link',{name:lang,exact:true}).click();await expect(page.getByRole('heading',{name:heading,exact:true})).toBeVisible();
   await page.evaluate(()=>document.fonts.ready);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   expect(await page.locator('.training-nav a span').evaluateAll(items=>items.every(item=>item.scrollWidth<=item.clientWidth+1))).toBe(true);
+  const labels=page.locator('.personal-attendance-list .status-pill');
+  await expect(labels.first()).toBeVisible();
+  expect(await labels.evaluateAll(items=>items.every(item=>{
+   const range=document.createRange();
+   const text=Array.from(item.childNodes).find(node=>node.nodeType===Node.TEXT_NODE&&node.textContent?.trim());
+   if(!text)return false;
+   range.selectNodeContents(text);
+   return range.getClientRects().length<=(text.textContent?.trim().split(/\s+/).length??0);
+  }))).toBe(true);
   await page.screenshot({path:evidence+'/attendance-'+lang+'.png',animations:'disabled',caret:'initial',scale:'css',fullPage:true});
  }
  if(info.project.name.includes('mobile')){

@@ -1,5 +1,9 @@
 # Estado vigente de gymindex
 
+## 28/12/2026 · Comprobación del área del alumno
+
+La migración 116 está aplicada en ambos proyectos de Supabase. Se conservan las políticas por fila, los permisos de cada entorno y los recuentos previos. La versión [f434478](https://github.com/luucabg/gymindex/commit/f4344780c32805da1e0ef165ce45590c476ff54c) pasó primero en staging con 171 pruebas unitarias, 145 de base de datos, 100 controles web y el recorrido de acceso sin sesión en Chrome. Se ajusta además la presentación de las clases para conservar las palabras de estado completas en móvil. Ver [pruebas y límites](UX_UI_AUDIT.md).
+
 ## 28/12/2026 · Revisión del área del alumno
 
 El alta desde una invitación y la conservación solicitada desde Mi progreso usan la revisión que se muestra, `2026-12-28-r2`. La migración 116 conserva las decisiones previas y admite los clientes anteriores. Repetir una invitación usada no vuelve a crear una copia eliminada. Un reintento de un permiso activo mantiene la fecha de caducidad. Las clases canceladas se ven en la lista sin sumar asistencia ni falta. Se conservan el filtro de academia y la página a través del acceso y del cambio de idioma.

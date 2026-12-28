@@ -1,5 +1,9 @@
 # Entrega y reanudación
 
+## 28/12/2026 · Estados de asistencia en móvil
+
+El ajuste posterior a f434478 solo cambia la presentación de asistencias, una prueba de integración y la documentación. No necesita otra migración. La matriz de 12 vistas figura en [la auditoría](UX_UI_AUDIT.md). El acceso previo a la identificación se ha comprobado en staging. El recorrido con tres academias se ejecutó en un entorno aislado con la sesión simulada. El panel de Auth de staging no respondió al intentar preparar una cuenta de prueba. No se modificó la configuración ni se enviaron correos.
+
 ## 28/12/2026 · Área de alumno y permisos
 
 Aplicar `202612280116_student_journey.sql` antes de servir los formularios. En caso de reversión del sitio conservar el esquema compatible y las nuevas aceptaciones. Versiones de web previas al cambio, staging `dpl_3YGBYAXRKbAS1LTqQ61pTEvhCWch` y producción `dpl_4KnmQWep8WmuhAormTMe7uT3sEgB`. Definiciones y recuentos agregados en `.local/learner-release-116/`, fuera del repositorio. Los detalles funcionales y los límites de validación figuran en [Cuenta de alumno](STUDENT_ACCOUNTS.md) y [auditoría](UX_UI_AUDIT.md).
