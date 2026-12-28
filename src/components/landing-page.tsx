@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { Check, CircleDollarSign, GraduationCap, Shirt, Users } from "lucide-react";
 import { copy, type Locale } from "@/content/public-site";
-import { SiteHeader } from "./site-header";
-import { Brand } from "./brand";
+import { PublicFooter, PublicHeader, SolutionLinks } from "./public-navigation";
 import { ProductPreview } from "./product-preview";
 import { LandingOpening } from "./landing-opening";
 import { AcademyTabs } from "./academy-tabs";
@@ -14,13 +13,13 @@ export function LandingPage({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const featureIcons = [Users, GraduationCap, CircleDollarSign];
   return <>
-    <a className="skip-link" href="#main">{t.skip}</a>
-    <SiteHeader locale={locale} t={{nav:t.nav,signIn:t.signIn,menu:t.menu,closeMenu:t.closeMenu,language:t.language,navigation:t.labels.navigation,student:t.conversion.student}}/>
+    <PublicHeader locale={locale}/>
     <main id="main" className="landing-main">
       <LandingOpening locale={locale}>
         <section className="product-showcase section-width" id="producto" tabIndex={-1} data-ui="academy-demo" aria-labelledby="showcase-title">
-          <div className="center-heading"><h2 id="showcase-title">{t.preview}</h2></div>
+          <div className="center-heading"><h2 id="showcase-title">{t.preview}</h2><p>{tr(locale, "Prueba el panel sin registrarte. Los datos son ficticios.", "Try the dashboard without signing up. All data is fictional.", "Experimente o painel sem criar conta. Os dados são fictícios.")}</p></div>
           <div className="product-showcase-frame"><ProductPreview locale={locale}/></div>
+          <SolutionLinks locale={locale}/>
         </section>
       </LandingOpening>
 
@@ -47,7 +46,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
 
       <section className="final-section section-width" aria-labelledby="final-title"><div className="final-copy"><h2 id="final-title">{t.final[0]}<br/><span>{t.final[1]}</span></h2><p>{t.finalBody} {t.conversion.noCard}</p><Link prefetch={false} className="button button-light" href={`/${locale}/register`}>{t.finalCta}</Link></div><div className="final-mats" aria-hidden="true"><span/><span/><span/><span/></div></section>
     </main>
-    <footer className="site-footer section-width"><div className="footer-top"><Link href={`/${locale}`} aria-label="gymindex"><Brand/></Link><nav aria-label={t.labels.footer}>{t.nav.map((label, index) => <a key={label} href={`#${["producto", "academias", "planes", "preguntas"][index]}`}>{label}</a>)}</nav></div><div className="footer-bottom"><span>© 2026 {t.copyright}</span><Link href={`/${locale}/legal/terms`}>{tr(locale,"Condiciones","Terms","Condições")}</Link><Link href={`/${locale}/legal/privacy`}>{tr(locale,"Privacidad","Privacy","Privacidade")}</Link><Link prefetch={false} href={`/${locale}/legal/notice`}>{tr(locale,'Aviso legal','Legal notice','Aviso legal')}</Link><Link href={`/${locale}/legal/countries`}>{tr(locale,'Derechos por país','Rights by country','Direitos por país')}</Link><Link href={`/${locale}/legal/cookies`}>Cookies</Link><a href="mailto:soporte@gymindex.app">{tr(locale,"Contacto","Contact","Contacto")}</a><a href="/sport-credits.txt">{tr(locale,"Créditos de vídeo","Video credits","Créditos dos vídeos")}</a></div></footer>
+    <PublicFooter locale={locale}/>
   </>;
 }
 

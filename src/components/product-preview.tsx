@@ -18,18 +18,19 @@ type Register = Record<string, Mark>;
 type Session = typeof demoSessions[number];
 type Student = typeof demoMembers[number];
 
-export function ProductPreview({ locale }: { locale: Locale }) {
+export function ProductPreview({ locale, initialTab = "overview" }: { locale: Locale; initialTab?: Tab }) {
   const t = copy[locale].demo;
   const app = privateCopy[locale];
   const nav = academyNavigation(locale);
   const id = useId();
   const panel = useRef<HTMLDivElement>(null);
-  const [tab, setTab] = useState<Tab>("overview");
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [location, setLocation] = useState(0);
   const [week, setWeek] = useState(false);
-  const [studentId, setStudentId] = useState<string | null>(null);
+  const [studentId, setStudentId] = useState<string | null>(initialTab === "students" ? demoMembers[0].id : null);
   const [query, setQuery] = useState("");
-  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [sessionId, setSessionId] = useState<string | null>(initialTab === "classes"
+    ? demoSessions.find(item => item.location === 0 && item.date === demoDate)?.id ?? null : null);
   const [draft, setDraft] = useState<Register>({});
   const [registers, setRegisters] = useState<Record<string, Register>>({});
   const [saved, setSaved] = useState(false);

@@ -1,5 +1,9 @@
 # Estado vigente de gymindex
 
+## 28/12/2026 · Búsqueda y entrada a la demo
+
+La portada y seis recorridos por idioma cubren academias de BJJ, asistencia, cuotas, varias sedes, portal del alumno y material deportivo. Cada página abre la función correspondiente del panel ficticio. El sitemap y los enlaces canónicos se limitan a las 21 páginas públicas en el dominio de producción. Cada versión tiene idioma, título, descripción, enlaces equivalentes, datos de sitio y una imagen propia para compartir. Sin cambios en cuentas, base de datos, proveedores, publicidad ni analítica. La comprobación de indexación y resultados en buscadores requiere datos posteriores a la publicación.
+
 ## 28/12/2026 · Presentación de la portada
 
 «Ver presentación» abre una pieza de 36 segundos en español, inglés o portugués. Las pantallas, los titulares y los subtítulos siguen el idioma elegido. Las imágenes se capturaron en la demo pública de Team Atlas y no se accedió a cuentas de alumnos. Se muestran clases, asistencia manual, fichas, cuotas, el portal del alumno y el cambio de sede. Los activos [se sirven desde la propia web](ASSETS.md). El cambio no necesita migraciones ni afecta a los proveedores de pagos.

@@ -1,5 +1,9 @@
 # Entrega y reanudación
 
+## 28/12/2026 · SEO y páginas de producto
+
+El inventario traducido está en `src/content/solutions.ts` y la política de publicación en `src/lib/public-search.ts`. Antes de modificar rutas existentes, conservar la dirección anterior mediante redirección. Si cambia un titular, con la web local en el puerto 3000 ejecutar `node --experimental-strip-types scripts/share-images.mjs`, revisar las imágenes y actualizar la versión de sus URL cuando proceda. Los controles están en `tests/public-search.test.ts` y la prueba pública «Solution pages». Comprobar `robots.txt`, `sitemap.xml`, HTML y acceso al registro en ambos entornos. La etiqueta pública de verificación de Google se limita a las portadas de producción. Mantenerla mientras se utilice esa propiedad en Search Console. Una reversión del despliegue no requiere operaciones sobre datos.
+
 ## 28/12/2026 · Presentación multilingüe
 
 La portada utiliza `src/components/intro-video.tsx` y los nueve archivos de `public/presentations/`. Los tres vídeos tienen la misma duración para permitir cambiar de idioma conservando el momento de reproducción. La URL se construye en `src/content/intro-media.ts`. Antes de modificar un recurso, cambia la versión de su ruta por la caché inmutable. El Worker anterior sigue sirviendo las disciplinas de la portada y los enlaces antiguos. Su verificador en `scripts/intro-media` comprueba la versión anterior.

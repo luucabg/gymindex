@@ -217,6 +217,8 @@ body:has(.intro-video[open]) { overflow: hidden; }
 }
 @media (max-width: 350px) {
   .discipline-strip button { padding-inline: 3px; }
+  .landing-main .hero-copy > .hero-eyebrow { font-size: 12px; letter-spacing: -.025em; gap: 5px; }
+  .landing-main .hero-actions .button { padding-inline: 4px; letter-spacing: -.025em; }
 }
 @media (min-width: 700px) and (max-height: 500px) {
   .intro-video { width: min(calc(100% - 24px), calc((100dvh - 54px) * 16 / 9 + 266px)); }
@@ -235,4 +237,41 @@ body:has(.intro-video[open]) { overflow: hidden; }
 @media (max-width: 420px) {
   .photo-demo-decisions { grid-template-columns: minmax(0, 1fr); }
   .photo-demo .capture-actions .button { width: 100%; }
+}
+
+.solution-links { margin-top: 40px; }
+.solution-links h2 { font-size: clamp(22px, 2.2vw, 29px); line-height: 1.22; letter-spacing: -.04em; }
+.solution-links ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 42px; margin: 20px 0 0; padding: 0; list-style: none; }
+.solution-links li { border-top: 1px solid var(--line); }
+.solution-links a { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 17px; color: var(--blue-dark); font-size: 16px; font-weight: 650; }
+.solution-links a:hover, .solution-path a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.solution-main { max-width: 1040px; padding-block: clamp(26px, 4vw, 56px) 65px; }
+.solution-path, .solution-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.solution-path { font-size: 14px; font-weight: 600; color: var(--muted); }
+.solution-path a { color: var(--blue-dark); }
+.solution-intro { padding-block: 26px clamp(36px, 4vw, 52px); }
+.solution-intro h1 { font-size: clamp(34px, 4.4vw, 58px); font-weight: 680; letter-spacing: -.055em; line-height: 1.1; }
+.solution-intro p { margin: 17px 0 0; max-width: 68ch; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.6; }
+.solution-actions { margin-top: 24px; }
+.solution-intro .solution-price { font-size: 14px; color: var(--muted); margin: 11px 0 0; max-width: none; }
+.solution-price a { color: var(--blue-dark); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.solution-demo h2 { font-size: clamp(21px, 2.3vw, 27px); letter-spacing: -.04em; }
+.solution-demo > p, .solution-walkthrough li p { color: var(--muted); line-height: 1.65; font-size: 16px; margin: 7px 0 0; }
+.solution-demo .product-showcase-frame { margin-top: 20px; }
+.solution-walkthrough { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 7%; padding-block: clamp(48px, 6vw, 84px); border-bottom: 1px solid var(--line); }
+.solution-walkthrough h2 { font-size: clamp(30px, 3.2vw, 44px); font-weight: 680; letter-spacing: -.045em; line-height: 1.13; }
+.solution-walkthrough ol { margin: 0; padding-inline-start: 24px; }
+.solution-walkthrough li { padding-left: 6px; margin: 0 0 26px; }
+.solution-walkthrough li::marker { color: var(--blue); font-size: 17px; font-weight: 700; }
+.solution-walkthrough h3 { font-size: 20px; line-height: 1.25; letter-spacing: -.03em; }
+.solution-main + .site-footer { border-top: 1px solid var(--line); }
+@media (max-width: 740px) {
+  .solution-links ul, .solution-walkthrough { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .solution-links a { padding-block: 15px; }
+  .solution-walkthrough h2 { margin-bottom: 25px; }
+  .solution-intro { padding-top: 20px; }
+  .solution-actions .button { min-height: 48px; padding-inline: 14px; font-size: 14px; }
+  .solution-main { padding-bottom: 40px; }
+  .solution-intro .solution-price { font-size: 13px; }
+  .solution-demo > p { font-size: 15px; }
 }

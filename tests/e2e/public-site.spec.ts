@@ -59,7 +59,7 @@ test("Public preview, calculator, simulated attendance and language work", async
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Tu academia, en un solo lugar.");
   const hero = page.locator(".hero");
   await expect(hero.locator(".hero-eyebrow svg")).toBeVisible();
-  await expect(hero.locator(".hero-eyebrow")).toHaveText("Gestión de academias");
+  await expect(hero.locator(".hero-eyebrow")).toHaveText("Software para academias de artes marciales");
   await expect(hero).not.toContainText(/Team Atlas|piloto|ejemplo privado/i);
   await expect(page.locator("#asistencia")).toContainText("El reconocimiento facial requiere activación");
   const disciplines = hero.getByRole("list", { name: "Disciplinas", exact: true });
@@ -579,4 +579,36 @@ test("Reduced motion opens photo results without a flash or moving phone", async
   await expect(demo.locator(".capture-phone, .capture-flash, .capture-scan")).toHaveCount(0);
   await expect(demo.locator(".demo-face")).toHaveCount(3);
   await expect(demo.getByRole("combobox")).toHaveCount(4);
+});
+
+test("Solution pages open the right task, retain language context and reach registration", async ({ page }) => {
+  await page.goto("/es");
+  const solutions = page.locator(".solution-links");
+  await expect(solutions.getByRole("link")).toHaveCount(6);
+  await solutions.getByRole("link", { name: "Cuotas y cobros" }).click();
+  await expect(page).toHaveURL(/\/es\/control-cuotas-academias$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Controla las cuotas pendientes");
+  const demo = page.locator("#producto");
+  await page.locator(".solution-actions a[href='#producto']").click();
+  await expect(demo.getByRole("tab", { selected: true })).toHaveAttribute("id", /-payments$/);
+  await demo.getByRole("button", { name: "Pendiente", exact: true }).click();
+  await expect(demo.locator("tbody tr")).toHaveCount(1);
+  await expect(demo.locator("tbody")).toContainText("Álex Vidal");
+  await showLanguageControl(page);
+  await page.locator(".language-menu summary").click();
+  await page.getByRole("link", { name: "English", exact: true }).click();
+  await expect(page).toHaveURL(/\/en\/academy-fee-tracking$/);
+  await expect(page).toHaveTitle(/Membership fee tracking/);
+  await expect(demo.getByRole("tab", { selected: true })).toHaveAttribute("id", /-payments$/);
+  await solutions.getByRole("link", { name: "Class attendance" }).click();
+  await expect(page).toHaveURL(/\/en\/gym-attendance-tracking$/);
+  const mark = demo.getByRole("button", { name: "Mark present: Lucas Martín" });
+  await mark.focus();
+  await page.keyboard.press("Enter");
+  await demo.getByRole("button", { name: "Save attendance" }).click();
+  await expect(demo.getByText("Register saved in the demo")).toBeVisible();
+  await page.locator(".solution-intro a[href='/en/register']").click();
+  await expect(page.locator("input[name=email]")).toBeVisible();
+  await expect(page.locator("meta[name=robots]")).toHaveCount(1);
+  await expect(page.locator("meta[name=robots]")).toHaveAttribute("content", /noindex/);
 });

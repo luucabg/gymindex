@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 28/12/2026 · Búsquedas, demostración y alta
+
+Antes de los cambios se comprobó la portada publicada en Chrome, a 1366 y 390 píxeles. Los dos archivos de descubrimiento respondían 404. La comprobación local incluye 1440, 390 y 320 píxeles, navegación por idioma, enlace desde la demo, filtro de pendientes, apertura de otra tarea, guardado de asistencia con teclado y entrada al formulario de alta sin enviarlo. La transición al registro desde las páginas nuevas carga el documento de destino para evitar metadatos duplicados que se observaron al navegar rápidamente entre idiomas.
+
+Pasaron 56 pruebas de la web pública en Chrome de escritorio y móvil, y tres del recorrido nuevo en Chrome y WebKit. Se revisó la composición de las 21 imágenes de vista previa y la versión compacta. Capturas y registros locales en `.local/seo-qa/`. Emulación de navegador, sin cuentas de alumnos, envíos ni cargos reales. No se han medido clics ni conversiones de usuarios finales.
+
 ## 28/12/2026 · Presentación de la portada
 
 En Chrome de escritorio y con emulación móvil se comprobó la apertura sin descargar la pieza antes del clic, los archivos ES, EN y PT, los ocho subtítulos, el idioma al reabrir, la posición de reproducción al cambiar de idioma, la preferencia de movimiento reducido, el cierre y el retorno del foco. También se provocó un fallo de descarga para comprobar el reintento y el acceso a la simulación. Se añadió una ruta GET nativa para que el botón siga funcionando aunque aún no estén disponibles los scripts de la página.

@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## V5 · 28/12/2026 · Descubrimiento del producto
+
+Las 21 entradas comerciales salen de un inventario común. La siguiente revisión debe contrastar en Search Console las consultas y los clics por página e idioma. Evaluar las pruebas iniciadas por academia solo con atribución disponible y autorizada. Mantener el panel y los ejemplos sincronizados cuando cambien los datos de demostración.
+
 ## V5 · 28/12/2026 · Demostración en vídeo
 
 La presentación 16:9 permite pasar de una versión a otra durante la reproducción y abrir la demo interactiva desde el diálogo. Si cambian las pantallas, la duración de la prueba gratuita o los textos comerciales, revisar juntos el montaje, las portadas y los ocho subtítulos de cada idioma. Los [controles de reproducción](UX_UI_AUDIT.md) forman parte de la comprobación de la portada.
