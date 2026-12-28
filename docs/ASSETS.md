@@ -1,5 +1,11 @@
 # Activos de la página pública
 
+## Presentación de producto V5 · 28/12/2026
+
+Las copias de reproducción están en `public/presentations/gymindex-intro-v5-{es,en,pt}` con extensiones MP4, WebP y VTT. Vídeo H.264 1920 × 1080 a 30 fps en 4:2:0, audio AAC estéreo a 48 kHz y metadatos de inicio al principio del fichero. Cada copia web ocupa menos de 9 MB. Las portadas WebP miden 1440 × 810. El proyecto de edición independiente de Remotion, los originales y sus subtítulos se han entregado por separado en `.local/gymindex-presentation-v5/`.
+
+La secuencia parte de las siluetas de jiu-jitsu de la propia web, con [créditos de las disciplinas](../public/sport-credits.txt). El material procede de [RDNE Stock project](https://www.pexels.com/video/men-practicing-martial-arts-8611711/) con [licencia Pexels](https://www.pexels.com/license/). Las capturas son de la simulación pública, con datos ficticios. El montaje, los cinturones animados y los gráficos se crearon para gymindex. La banda instrumental se generó con Sound para esta pieza. El editable incluye la licencia OFL de Manrope.
+
 Fecha: 16 de octubre de 2026.
 
 ## Ilustración de disciplinas, 14/11/2026

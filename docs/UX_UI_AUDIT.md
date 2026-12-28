@@ -1,5 +1,13 @@
 # Auditoría UX/UI de gymindex
 
+## 28/12/2026 · Presentación de la portada
+
+En Chrome de escritorio y con emulación móvil se comprobó la apertura sin descargar la pieza antes del clic, los archivos ES, EN y PT, los ocho subtítulos, el idioma al reabrir, la posición de reproducción al cambiar de idioma, la preferencia de movimiento reducido, el cierre y el retorno del foco. También se provocó un fallo de descarga para comprobar el reintento y el acceso a la simulación. Se añadió una ruta GET nativa para que el botón siga funcionando aunque aún no estén disponibles los scripts de la página.
+
+Se probaron 1440 × 960, 390 × 844, 320 × 640 y 844 × 390 con teclado y entrada táctil emulada. El vídeo se reprodujo al pasar de español a portugués, de portugués a inglés y de inglés a español. Al girar el móvil, los controles se desplazan a la derecha y el vídeo pasa de 364 a 552 píxeles de ancho en la vista horizontal probada. Capturas locales en `.local/video-qa-v5/`.
+
+Se revisaron 16 fotogramas de cada MP4 web y se escuchó el audio completo, idéntico entre los tres idiomas. FFmpeg decodificó los tres archivos y se comprobaron los tiempos de inicio, las pistas y la duración. Las comprobaciones de WebKit en Windows utilizan su reproductor simulado. No prueban la decodificación en un iPhone físico.
+
 ## 28/12/2026 · Asistencias con la tipografía de la aplicación
 
 Con Manrope, «Presente» y «Ausente» se partían en dos líneas en español y portugués. En móvil la fecha y el estado comparten una fila. La descripción de la clase y la academia ocupan todo el ancho en la siguiente. La vista de escritorio conserva sus tres columnas.

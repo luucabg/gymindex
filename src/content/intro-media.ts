@@ -1,2 +1,2 @@
 export const mediaOrigin = 'https://gymindex-media.gymindex-app.workers.dev';
-export const introMediaBase = mediaOrigin + '/gymindex-intro-v4-';
+export const introMediaBase = '/presentations/gymindex-intro-v5-';

@@ -1,5 +1,9 @@
 # Estado vigente de gymindex
 
+## 28/12/2026 · Presentación de la portada
+
+«Ver presentación» abre una pieza de 36 segundos en español, inglés o portugués. Las pantallas, los titulares y los subtítulos siguen el idioma elegido. Las imágenes se capturaron en la demo pública de Team Atlas y no se accedió a cuentas de alumnos. Se muestran clases, asistencia manual, fichas, cuotas, el portal del alumno y el cambio de sede. Los activos [se sirven desde la propia web](ASSETS.md). El cambio no necesita migraciones ni afecta a los proveedores de pagos.
+
 ## 28/12/2026 · Comprobación del área del alumno
 
 La migración 116 está aplicada en ambos proyectos de Supabase. Se conservan las políticas por fila, los permisos de cada entorno y los recuentos previos. La versión [f434478](https://github.com/luucabg/gymindex/commit/f4344780c32805da1e0ef165ce45590c476ff54c) pasó primero en staging con 171 pruebas unitarias, 145 de base de datos, 100 controles web y el recorrido de acceso sin sesión en Chrome. Se ajusta además la presentación de las clases para conservar las palabras de estado completas en móvil. Ver [pruebas y límites](UX_UI_AUDIT.md).

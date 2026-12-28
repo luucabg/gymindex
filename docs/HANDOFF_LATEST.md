@@ -1,5 +1,11 @@
 # Entrega y reanudación
 
+## 28/12/2026 · Presentación multilingüe
+
+La portada utiliza `src/components/intro-video.tsx` y los nueve archivos de `public/presentations/`. Los tres vídeos tienen la misma duración para permitir cambiar de idioma conservando el momento de reproducción. La URL se construye en `src/content/intro-media.ts`. Antes de modificar un recurso, cambia la versión de su ruta por la caché inmutable. El Worker anterior sigue sirviendo las disciplinas de la portada y los enlaces antiguos. Su verificador en `scripts/intro-media` comprueba la versión anterior.
+
+En local, con el servidor de desarrollo encendido, ejecuta `npx playwright test --config=playwright.public.config.ts --grep "Introduction video"` con `GYMINDEX_PUBLIC_BASE_URL` apuntando a la aplicación. En staging y producción, compara los archivos con los del commit, pide un rango del final de cada MP4 y comprueba la reproducción en Chrome con cada portada. Revertir la versión de la web restaura el reproductor anterior sin operaciones en la base de datos.
+
 ## 28/12/2026 · Estados de asistencia en móvil
 
 El ajuste posterior a f434478 solo cambia la presentación de asistencias, una prueba de integración y la documentación. No necesita otra migración. La matriz de 12 vistas figura en [la auditoría](UX_UI_AUDIT.md). El acceso previo a la identificación se ha comprobado en staging. El recorrido con tres academias se ejecutó en un entorno aislado con la sesión simulada. El panel de Auth de staging no respondió al intentar preparar una cuenta de prueba. No se modificó la configuración ni se enviaron correos.

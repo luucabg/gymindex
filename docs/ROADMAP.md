@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## V5 · 28/12/2026 · Demostración en vídeo
+
+La presentación 16:9 permite pasar de una versión a otra durante la reproducción y abrir la demo interactiva desde el diálogo. Si cambian las pantallas, la duración de la prueba gratuita o los textos comerciales, revisar juntos el montaje, las portadas y los ocho subtítulos de cada idioma. Los [controles de reproducción](UX_UI_AUDIT.md) forman parte de la comprobación de la portada.
+
 ## V5 · 28/12/2026 · Lectura de las asistencias en móvil
 
 Se añade una comprobación para evitar que los estados se dividan a mitad de palabra al cambiar de idioma. La verificación aislada cubre cuatro anchuras y tres idiomas. Sigue pendiente la ejecución de la suite privada completa con Auth local.

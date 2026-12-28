@@ -1,6 +1,6 @@
 "use client";
 
-import { Play, X } from "lucide-react";
+import { ChevronDown, Languages, Play, X } from "lucide-react";
 import { useId, useRef, useState, type MouseEvent } from "react";
 import { copy, type Locale } from "@/content/public-site";
 import { introMediaBase } from "@/content/intro-media";
@@ -13,7 +13,8 @@ const intro = {
     interactive: "Probar la demo interactiva",
     error: "No se ha podido cargar el vídeo.",
     retry: "Volver a cargar",
-    description: "El vídeo muestra cómo guardar la asistencia, revisar cuotas y consultar los ascensos en la cuenta del alumno. Incluye una simulación de la asistencia por foto.",
+    language: "Idioma del vídeo",
+    description: "Horarios, asistencia, fichas, cuotas, progreso del alumno y gestión de sedes en 36 segundos. Música instrumental sin locución.",
     captions: "Español",
   },
   en: {
@@ -22,7 +23,8 @@ const intro = {
     interactive: "Try the interactive demo",
     error: "The video could not load.",
     retry: "Reload video",
-    description: "The video shows how to take attendance, review outstanding fees and see promotions in a student account. It includes a simulation of photo attendance.",
+    language: "Video language",
+    description: "A 36-second tour of scheduling, attendance, student profiles, fees, progress and locations. Instrumental music with no narration.",
     captions: "English",
   },
   pt: {
@@ -31,7 +33,8 @@ const intro = {
     interactive: "Testar a demonstração interativa",
     error: "Não foi possível carregar o vídeo.",
     retry: "Voltar a carregar",
-    description: "O vídeo mostra como fazer a chamada, conferir mensalidades pendentes e ver graduações na conta do aluno. Inclui uma simulação da chamada por foto.",
+    language: "Idioma do vídeo",
+    description: "Horários, chamada, fichas, mensalidades, progresso do aluno e gestão de unidades em 36 segundos. Música instrumental sem narração.",
     captions: "Português do Brasil",
   },
 };
@@ -48,23 +51,44 @@ export function IntroVideo({ locale, onInteractive, onOpenChange }: {
   const reduce = usePrefersReducedMotion();
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
-  const media = introMediaBase + locale;
+  const [language, setLanguage] = useState(locale);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const resume = useRef({ time: 0, captions: false });
+  const media = introMediaBase + language;
 
-  function loadVideo() {
+  function loadVideo(next: Locale, keepPosition = false) {
     const video = player.current;
     if (!video) return;
+    const continuing = keepPosition && !video.ended;
+    const play = continuing ? !video.paused : !reduce;
+    resume.current = {
+      time: continuing ? video.currentTime || resume.current.time : 0,
+      captions: keepPosition && video.textTracks[0]?.mode === "showing",
+    };
+    setLanguage(next);
     setFailed(false);
-    video.src = media + ".mp4";
-    if (reduce) video.load();
-    else void video.play().catch(() => {});
+    video.src = introMediaBase + next + ".mp4";
+    if (play) void video.play().catch(() => {});
+    else video.load();
+  }
+
+  function restorePlayback() {
+    const video = player.current;
+    if (!video || !dialog.current?.open) return;
+    if (resume.current.time) video.currentTime = Math.min(resume.current.time, video.duration);
+    if (resume.current.captions && video.textTracks[0]) video.textTracks[0].mode = "showing";
+    resume.current.time = 0;
   }
 
   function show(event: MouseEvent<HTMLButtonElement>) {
+    if (!dialog.current?.showModal) return;
+    event.preventDefault();
     event.currentTarget.focus({ preventScroll: true });
-    dialog.current?.showModal();
+    dialog.current.showModal();
     setOpen(true);
     onOpenChange(true);
-    loadVideo();
+    closeButton.current?.focus({ preventScroll: true });
+    loadVideo(locale);
   }
 
   function reset() {
@@ -77,23 +101,36 @@ export function IntroVideo({ locale, onInteractive, onOpenChange }: {
   }
 
   return <>
-    <button className="hero-video-trigger" type="button" aria-haspopup="dialog" aria-controls={id} onClick={show}>
-      <Play size={15} aria-hidden="true"/>{copy[locale].secondary}
-    </button>
+    {/* A native GET keeps playback available while the landing page hydrates. */}
+    <form method="get" action={introMediaBase + locale + ".mp4"}>
+      <button className="hero-video-trigger" type="submit" aria-haspopup="dialog" aria-controls={id} onClick={show}>
+        <Play size={15} aria-hidden="true"/>{copy[locale].secondary}
+      </button>
+    </form>
     <dialog className="intro-video" id={id} ref={dialog} aria-labelledby={id + "-title"}
       onClose={reset} onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
       <div className="intro-video-inner">
         <div className="intro-video-header">
           <h2 id={id + "-title"}>{t.title}</h2>
-          <button className="intro-video-close" type="button" aria-label={t.close} onClick={() => dialog.current?.close()}><X size={22} aria-hidden="true"/></button>
+          <label className="intro-video-language">
+            <Languages size={17} aria-hidden="true"/>
+            <span aria-hidden="true">{language.toUpperCase()}</span>
+            <ChevronDown size={14} aria-hidden="true"/>
+            <select aria-label={t.language} value={language} onChange={event => loadVideo(event.currentTarget.value as Locale, true)}>
+              {(["es", "en", "pt"] as const).map(code =>
+                <option key={code} value={code} lang={code}>{intro[code].captions}</option>
+              )}
+            </select>
+          </label>
+          <button ref={closeButton} className="intro-video-close" type="button" aria-label={t.close} onClick={() => dialog.current?.close()}><X size={22} aria-hidden="true"/></button>
         </div>
         <div className="intro-video-media">
-          <video ref={player} controls playsInline preload="none" crossOrigin="anonymous" poster={open ? media + ".webp" : undefined}
+          <video ref={player} controls playsInline preload="metadata" onLoadedMetadata={restorePlayback} poster={open ? media + ".webp" : undefined}
             aria-label={t.title} aria-describedby={id + "-description"} onError={() => { if (dialog.current?.open) setFailed(true); }}>
-            {open && <track kind="captions" src={media + ".vtt"} srcLang={locale === "pt" ? "pt-BR" : locale} label={t.captions}/>}
+            {open && <track key={language} kind="captions" src={media + ".vtt"} srcLang={language === "pt" ? "pt-BR" : language} label={intro[language].captions}/>}
           </video>
           <p id={id + "-description"} className="sr-only">{t.description}</p>
-          {failed && <div className="intro-video-error"><p role="alert">{t.error}</p><button className="button button-light" type="button" onClick={loadVideo}>{t.retry}</button></div>}
+          {failed && <div className="intro-video-error"><p role="alert">{t.error}</p><button className="button button-light" type="button" onClick={() => loadVideo(language)}>{t.retry}</button></div>}
         </div>
         <div className="intro-video-actions">
           <a className="button button-outline" href="#asistencia" onClick={event => {

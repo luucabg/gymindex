@@ -1,5 +1,9 @@
 # Dirección de la web pública
 
+## 28/12/2026 · Diálogo de presentación
+
+El visitante abre el vídeo de 36 segundos en el idioma de la portada. El selector ES, EN o PT cambia las pantallas, los titulares, el póster y la pista de texto. La música instrumental permite seguir las acciones sin locución. El control de reproducción es nativo, con subtítulos opcionales y pantalla completa. El vídeo se carga al abrir el diálogo y se libera al cerrarlo. Si se ha solicitado reducir el movimiento, espera a que se pulse reproducir. El formulario de registro y la demo interactiva siguen accesibles si falla la descarga.
+
 ## Portada de puntos y anuncios de asistencia, 14/11/2026
 
 La ilustración combina puntos en los azules de la marca con movimientos tomados de grabaciones deportivas. Cada pulsación cambia de disciplina y mantiene el movimiento. El ratón desplaza los puntos cercanos, que vuelven a su sitio al apartarlo. En móvil la ilustración queda debajo de las acciones. La pausa y la preferencia por movimiento reducido permiten verla quieta.

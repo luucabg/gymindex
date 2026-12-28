@@ -149,10 +149,10 @@ const videoCopy = [
   { locale: "en", button: "Watch presentation", demo: "Explore the dashboard", title: "Meet gymindex", close: "Close video", error: "The video could not load.", retry: "Reload video" },
   { locale: "pt", button: "Ver apresentação", demo: "Explorar o painel", title: "Conheça o gymindex", close: "Fechar vídeo", error: "Não foi possível carregar o vídeo.", retry: "Voltar a carregar" },
 ] as const;
-const mediaBase = 'https://gymindex-media.gymindex-app.workers.dev/gymindex-intro-v4-';
+const mediaBase = '/presentations/gymindex-intro-v5-';
 
 for (const { locale, button, demo, title, close } of videoCopy) {
-  test(`Introduction video opens in place and plays the ${locale} file from the media host`, async ({ page, browserName }) => {
+  test(`Introduction video opens in place and plays the ${locale} file from the site`, async ({ page, browserName }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     const preOpen: string[] = [];
     page.on("request", request => {
@@ -173,19 +173,18 @@ for (const { locale, button, demo, title, close } of videoCopy) {
     await expect(dialog.getByRole("button", { name: close })).toBeFocused();
     await expect(player).toHaveAttribute("src", video);
     await expect(player).toHaveAttribute("poster", media + ".webp");
-    await expect(player).toHaveAttribute("crossorigin", "anonymous");
+    await expect(dialog.getByRole("combobox")).toHaveValue(locale);
     await expect(player.locator("track")).toHaveAttribute("srclang", locale === "pt" ? "pt-BR" : locale);
     await expect(player).toHaveJSProperty("paused", true);
     const file = await page.request.get(video, { headers: { Range: "bytes=0-255" } });
     expect(file.status()).toBe(206);
     expect(file.headers()["content-type"]).toContain("video/mp4");
     expect(file.headers()["cache-control"]).toContain("immutable");
-    expect(file.headers()["access-control-allow-origin"]).toBe("*");
-    expect(file.headers()["x-vercel-id"]).toBeUndefined();
+    expect(new URL(file.url()).origin).toBe(new URL(page.url()).origin);
     expect((await file.body()).subarray(4, 8).toString("ascii")).toBe("ftyp");
     const captions = await page.request.get(media + ".vtt");
     expect(captions.ok()).toBe(true);
-    expect(captions.headers()["access-control-allow-origin"]).toBe("*");
+    expect(captions.headers()["content-type"]).toContain("text/vtt");
     expect(await captions.text()).toMatch(/^WEBVTT/);
     // This Chrome channel decodes H.264. Windows WebKit supplies a mock player.
     if (browserName === "chromium") {
@@ -195,7 +194,20 @@ for (const { locale, button, demo, title, close } of videoCopy) {
       });
       await expect(player).toHaveJSProperty("videoWidth", 1920);
       await expect.poll(() => player.evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(.25);
-      await expect.poll(() => player.evaluate((video: HTMLVideoElement) => video.textTracks[0].cues?.length ?? 0)).toBeGreaterThan(0);
+      await expect(player).toHaveJSProperty("videoHeight", 1080);
+      await expect.poll(() => player.evaluate((video: HTMLVideoElement) => video.textTracks[0].cues?.length ?? 0)).toBe(8);
+      await player.evaluate((video: HTMLVideoElement) => {
+        video.pause();
+        video.currentTime = 12;
+        video.textTracks[0].mode = "showing";
+      });
+      const next = locale === "es" ? "en" : locale === "en" ? "pt" : "es";
+      await dialog.getByRole("combobox").selectOption(next);
+      await expect(player).toHaveAttribute("src", mediaBase + next + ".mp4");
+      await expect(player.locator("track")).toHaveAttribute("src", mediaBase + next + ".vtt");
+      await expect.poll(() => player.evaluate((video: HTMLVideoElement) => video.currentTime)).toBeCloseTo(12, 1);
+      await expect(player).toHaveJSProperty("paused", true);
+      await expect.poll(() => player.evaluate((video: HTMLVideoElement) => video.textTracks[0].mode)).toBe("showing");
     }
     if (locale === "es") await page.keyboard.press("Escape");
     else await dialog.getByRole("button", { name: close }).click();
@@ -203,8 +215,23 @@ for (const { locale, button, demo, title, close } of videoCopy) {
     await expect(trigger).toBeFocused();
     await expect(page.locator(".intro-video video")).not.toHaveAttribute("src", /./);
     await expect(page.locator(".intro-video video")).toHaveJSProperty("paused", true);
+    await trigger.click();
+    await expect(player).toHaveAttribute("src", video);
+    await expect(dialog.getByRole("combobox")).toHaveValue(locale);
+    await expect(player).toHaveJSProperty("currentTime", 0);
+    await dialog.getByRole("button", { name: close }).click();
   });
 }
+
+test.describe("Direct video playback", () => {
+  test.use({ javaScriptEnabled: false });
+  test("Introduction video is reachable before client scripts run", async ({ page }) => {
+    await page.goto("/pt");
+    const request = page.waitForRequest(r => new URL(r.url()).pathname === mediaBase + "pt.mp4" && r.method() === "GET");
+    await page.getByRole("button", { name: videoCopy[2].button, exact: true }).click();
+    await request;
+  });
+});
 
 test("Introduction video can be retried or bypassed after a playback error", async ({ page, browserName }) => {
   const { button, title, error, retry } = videoCopy[0];
