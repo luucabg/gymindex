@@ -24,8 +24,12 @@ export async function authAction(_: FormState, form: FormData): Promise<FormStat
   const db = await createClient();
   const callback = `${appOrigin()}/${locale}/auth/confirm?next=${encodeURIComponent(next)}${operation==='recover'?'&type=recovery':''}`;
   if (operation === "register" || operation === "recover" || operation === "resend") {
+    const studentAccess=/^\/(es|en|pt)\/(student-invite|training)(?:[/?]|$)/.test(next);
     const {error}=operation==='register'
-      ? await db.auth.signUp({ email, password, options: { emailRedirectTo: callback, data: { locale, student_access:/^\/(es|en|pt)\/(student-invite|training)(?:[/?]|$)/.test(next), terms_version:LEGAL_VERSION, terms_accepted:!/^\/(es|en|pt)\/(student-invite|training)(?:[/?]|$)/.test(next) } } })
+      ? await db.auth.signUp({ email, password, options: { emailRedirectTo: callback, data: {
+        locale,student_access:studentAccess,terms_version:LEGAL_VERSION,
+        terms_accepted:!studentAccess,student_terms_accepted:studentAccess,
+      } } })
       : operation==='recover'
         ? await db.auth.resetPasswordForEmail(email, { redirectTo: callback })
         : await db.auth.resend({ type: "signup", email, options: { emailRedirectTo: callback } });
@@ -48,6 +52,7 @@ export async function authAction(_: FormState, form: FormData): Promise<FormStat
 
 export async function confirmEmail(_:FormState,form:FormData):Promise<FormState>{
  const selected=String(form.get('locale')),locale=isLocale(selected)?selected:'es';
+ if(!authConfigured())return {error:privateCopy[locale].configError};
  const hash=String(form.get('token_hash')),type=String(form.get('type'));
  const next=safeReturnPath(form.get('next'),locale);
  if(!/^(?:pkce_)?[a-f0-9]{32,128}$/.test(hash)||!['email','recovery','invite','magiclink','email_change'].includes(type))return{error:privateCopy[locale].authError};

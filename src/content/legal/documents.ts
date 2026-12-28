@@ -1,4 +1,5 @@
 import type {Locale} from '../public-site';
+import {regionalSections} from './regional-sections.ts';
 
 export const legalTitles={
  terms:[
@@ -15,6 +16,11 @@ type Section={title:string;paragraphs:string[]};
 type Translated=[string,string,string];
 
 export function legalSections(locale:Locale,document:LegalDocument):Section[]{
+ return [...legalSections20261031(locale,document),...regionalSections(locale,document)];
+}
+
+// Immutable text for previous acceptances. Add later changes above this layer.
+export function legalSections20261031(locale:Locale,document:LegalDocument):Section[]{
  const index=locale==='es'?0:locale==='en'?1:2;
  const s=(title:Translated,...paragraphs:Translated[]):Section=>({title:title[index],paragraphs:paragraphs.map(p=>p[index])});
  const documents:Record<LegalDocument,Section[]>={

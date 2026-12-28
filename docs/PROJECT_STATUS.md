@@ -1,5 +1,43 @@
 # Estado vigente de gymindex
 
+## 28/12/2026. Supabase de pruebas
+
+Se confirmó la conexión al proyecto autorizado `gymindex-staging` en Frankfurt. El servicio de autenticación responde y admite correo con confirmación. Las altas públicas están desactivadas. El acceso al panel de Supabase y la sesión de un usuario de Gymindex son independientes.
+
+Coinciden 113 identificadores de migración con la carpeta local. La página de registro de staging aún utiliza las condiciones del 31/10/2026. La base admite esa versión y carece de los cambios del 28/12/2026. Mantener el orden de despliegue de la migración `202612280114_regional_legal_terms.sql` y los formularios indicado en la [entrega](HANDOFF_LATEST.md).
+
+La comprobación de integridad no detectó incidencias en las relaciones revisadas de alumnos, clases, asistencia, pagos y existencias. La conciliación de pruebas requiere intervención. En seis horas, las 72 respuestas de facturación fueron HTTP 503 con `events_require_attention`. Hay 65 eventos fallidos de Square y siete de Stripe, todos de Sandbox. Cuatro contratos de Square mantienen pendiente la sincronización de la baja desde el 08/11. El [diagnóstico](HANDOFF_LATEST.md) distingue los eventos históricos de la situación de cada contrato.
+
+Se comprobó con una cuenta ficticia de Auth el acceso a la academia, la reanudación del alta, la ficha del alumno, la asistencia, la foto privada en R2, los cobros manuales, el informe y la reserva de material. Se verificó la retirada de la foto en la aplicación y el estado de limpieza en Supabase. Se corrigió en local la posibilidad de abrir el formulario de registro con una cuota ya saldada. La versión alojada conserva el formulario anterior.
+
+La cuenta de academia recibió 404 en el área de plataforma. Quedan la prueba positiva del perfil de operador y el contraste de permisos con instructor y alumno vinculado. El usuario de prueba se confirmó en el panel de Auth, por lo que no se comprobó la entrega de correo. Las cinco ilustraciones nuevas de correo todavía no están publicadas en staging.
+
+## 28/12/2026. Alineación de la interfaz
+
+Se conservan el diseño y la navegación de los paneles. Se han ajustado las cabeceras, los campos y sus acciones, los indicadores de estado y las tablas en pantallas estrechas. La demo pública permite leer alumnos y cuotas dentro del panel. Una invitación de alumno mal formada muestra el aviso traducido aunque el entorno carezca de configuración de Auth.
+
+La [auditoría de interfaz](UX_UI_AUDIT.md) distingue las pruebas públicas de la revisión privada con datos ficticios. El despliegue sigue pendiente de verificar configuración, copia y sesiones privadas en un entorno aislado.
+
+## 28/12/2026. Rediseño local de correos
+
+Las invitaciones, códigos, bajas, avisos de prueba y suscripción y los seis mensajes de acceso comparten diseño. Se pueden consultar 23 ejemplos en tres idiomas con la [galería de correo](EMAIL_OPERATIONS.md). La web local sirve las seis imágenes verificadas. No se han enviado correos ni cambiado la configuración alojada. Quedan pendientes la prueba de Auth, los buzones de prueba y la validación de configuración y copia previa a publicación.
+
+## 28/12/2026. Documentación legal internacional en local
+
+La [revisión por mercado](LEGAL_REVIEW_2026-12-28.md) cubre España, Brasil, Georgia y Rusia. Las notas públicas se leen en la lengua de cada país. El alta de pilotos incluye Georgia. Rusia dispone de información sin oferta comercial. La creación de organizaciones y pilotos declarados en Rusia queda cerrada en la aplicación y en la migración local. El flujo de nueva suscripción comprueba el país de la organización antes de contactar con Stripe.
+
+La versión contractual de 28/12/2026 distingue la aceptación del alumno, la cuenta profesional y la representación de la academia. Se conservan las versiones anteriores. El correo de desistimiento es una ayuda para redactar la declaración. La presentación directa con acuse, los avisos de renovación cuando procedan y las traducciones contractuales locales requieren validación antes de ampliar el mercado de consumo.
+
+Faltan revisión jurídica por mercado, verificación de proveedores, prueba de Auth local y validación de copia y configuración antes de desplegar. No se han aplicado migraciones a servicios alojados ni se han habilitado pagos o biometría.
+
+## 28/12/2026. Revisión funcional en local
+
+La lista muestra el grado de la disciplina de la clase. Conserva los borradores al cambiar la visibilidad de las bajas y pide revisar o descartar las marcas ocultas antes de guardar. La lectura por lotes permite incluir alumnos de baja en una sede con 500 activos. El historial excluye sesiones futuras y conserva la sede y la búsqueda al volver.
+
+Desde el resumen se puede abrir el informe del mes seleccionado y la pestaña de pagos recibidos. Los registros manuales usan el día de la sede. El CSV comprueba el total de pagos antes de descargarse. La importación de fichas admite líneas iniciales vacías y conserva la numeración de las filas. Los enlaces de confirmación incompletos permiten volver al acceso incluso sin Supabase configurado.
+
+Cambios locales sobre `1fea4de`, sin migraciones ni cambios de dependencias. Quedan pendientes las pruebas con Supabase local, la comprobación de la configuración de despliegue y la copia de producción. [Verificación y límites](HANDOFF_LATEST.md).
+
 ## 09/12/2026. Presentación comercial de la portada
 
 «Ver presentación» selecciona una pieza de 32,5 segundos en español de España, inglés internacional o portugués de Brasil. Las grabaciones muestran el registro de asistencia, los pagos y cuotas pendientes y el historial de ascensos con datos ficticios. El segmento de asistencia por foto lleva la indicación de piloto y demostración simulada.

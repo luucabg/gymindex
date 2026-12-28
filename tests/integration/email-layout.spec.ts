@@ -11,7 +11,7 @@ test('Email layouts keep long academy names, paragraphs, logos and actions insid
    await page.setViewportSize({width,height:844});
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    await expect(page.getByRole('img',{name:'gymindex',exact:true})).toBeVisible();
-   expect(await page.locator('img').evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBe(336);
+   expect(await page.getByRole('img',{name:'gymindex',exact:true}).evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBe(336);
    const link=page.getByRole('link'),box=await link.boundingBox();expect(box!.height).toBeGreaterThanOrEqual(44);
    await expect(link).toHaveAttribute('href',`${origin}/${locale}/invite?token=synthetic`);
   }

@@ -1,96 +1,311 @@
-export const escapeHtml=(value:string)=>value.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]!);
+import { renderMail, type EmailContent } from "./layout.ts";
 
-export function biometricInvitationTemplate(locale:string,link:string,academy:string,expires:string){
- const i=locale==='en'?1:locale==='pt'?2:0,date=new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'UTC'}).format(new Date(expires));
- const title=['Tu academia solicita un permiso opcional','Your academy requests optional consent','A sua academia solicita um consentimento opcional'][i];
- const body=[`${academy} te envía un documento para autorizar, si lo deseas, el reconocimiento facial para registrar asistencia. Puedes leerlo completo, descargarlo y firmarlo desde tu móvil. No necesitas crear una cuenta.\n\nSi firmas por un menor, debes ser su representante legal. La academia comprobará la identidad y representación antes de habilitar el permiso. No basta con recibir este correo. Puedes rechazarlo y utilizar la asistencia manual sin penalización.`,`${academy} sent a document to optionally authorise facial recognition for attendance. Read the full document, download it and sign on your phone. No account is needed.\n\nIf signing for a child, you must be their legal guardian. The academy will verify identity and authority before enabling consent. Receiving this email is not sufficient. You may decline and use manual attendance without penalty.`,`${academy} envia um documento para autorizar, se desejar, o reconhecimento facial para registar presenças. Pode ler o documento completo, descarregar e assinar no telemóvel. Não precisa de criar conta.\n\nSe assinar por um menor, deve ser o representante legal. A academia verificará identidade e representação antes de ativar o consentimento. Receber este email não é suficiente. Pode recusar e usar o registo manual sem penalização.`][i];
- const button=['Leer documento','Read document','Ler documento'][i],footer=[`Enlace personal válido hasta el ${date}. No lo reenvíes. Si no esperabas este correo, ignóralo o contacta con la academia.`,`Personal link valid until ${date}. Do not forward it. If unexpected, ignore this email or contact your academy.`,`Ligação pessoal válida até ${date}. Não a reencaminhe. Se não esperava este email, ignore-o ou contacte a academia.`][i];
- return{subject:title,text:`${title}\n\n${body}\n\n${button}: ${link}\n\n${footer}`,html:emailLayout({locale,title,body,button,link,footer,origin:new URL(link).origin})};
+export { emailLayout, escapeHtml } from "./layout.ts";
+
+function language(value: unknown) {
+  const locale = value === "en" || value === "pt" ? value : "es";
+  const t = (es: string, en: string, pt: string) => locale === "en" ? en : locale === "pt" ? pt : es;
+  return { locale, t };
 }
 
-export function studentInvitationTemplate(locale:string,link:string,academy:string,expires:string){
- const i=locale==='en'?1:locale==='pt'?2:0;
- const title=['Tu academia te invita a gymindex','Your academy invites you to gymindex','A sua academia convida-o para o gymindex'][i];
- const body=[`${academy} te invita a consultar tus deportes, cinturones e historial de graduaciones. Entra con el correo que ha recibido esta invitación. Si no tienes cuenta, elige tu propia contraseña.\n\nPuedes reunir varias academias en una cuenta. Tu historial solo se comparte con otra academia cuando tú lo autorizas. Este acceso de alumno no requiere contratar un plan.`,`${academy} invites you to view your sports, ranks and promotion history. Sign in with the email that received this invitation. If you do not have an account, choose your own password.\n\nYou can link several academies to one account. Your history is only shared with another academy when you authorise it. Student access does not require a subscription.`,`${academy} convida-o a consultar os seus desportos, cintos e histórico de graduações. Entre com o email que recebeu este convite. Se não tem conta, escolha a sua palavra-passe.\n\nPode reunir várias academias numa conta. O seu histórico só é partilhado com outra academia quando o autoriza. O acesso de aluno não exige subscrição.`][i];
- const button=['Ver invitación','View invitation','Ver convite'][i],date=new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'UTC'}).format(new Date(expires));
- const footer=[`Enlace personal, válido hasta el ${date}. Si no esperabas esta invitación, ignora el correo.`,`Personal link, valid until ${date}. If you were not expecting this invitation, ignore this email.`,`Ligação pessoal, válida até ${date}. Se não esperava este convite, ignore o email.`][i];
- return{subject:title,text:`${title}\n\n${body}\n\n${button}: ${link}\n\n${footer}`,html:emailLayout({locale,title,body,button,link,footer,origin:new URL(link).origin})};
+function dateOf(value: unknown) {
+  const date = new Date(String(value));
+  if (!Number.isFinite(date.valueOf())) throw new Error("invalid_template");
+  return date;
 }
 
-export function billingTemplate(template:string,payload:Record<string,unknown>,origin:string){
- const locale=payload.locale==='en'?'en':payload.locale==='pt'?'pt':'es',index=locale==='en'?1:locale==='pt'?2:0;
- let title:string,body:string;
- if(template==='payer_code'){
-  if(typeof payload.code!=='string'||!/^\d{6}$/.test(payload.code))throw new Error('invalid_template');
-  title=['Tu código de verificación','Your verification code','O seu código de verificação'][index];
-  body=[`Código: ${payload.code}\n\nVálido durante 10 minutos para gestionar tu cuota en ${payload.academy}. No compartas este código. Si no lo has solicitado, ignora este correo.`,`Code: ${payload.code}\n\nValid for 10 minutes to manage your membership at ${payload.academy}. Do not share this code. If you did not request it, ignore this email.`,`Código: ${payload.code}\n\nVálido durante 10 minutos para gerir a quota em ${payload.academy}. Não partilhe este código. Se não o pediu, ignore este email.`][index];
- }else if(template==='cancellation_receipt'){
-  const received=new Date(String(payload.received_at)),effective=new Date(String(payload.effective_on)+'T12:00:00Z');if(!Number.isFinite(received.valueOf())||!Number.isFinite(effective.valueOf()))throw new Error('invalid_template');
-  const time=new Intl.DateTimeFormat(locale,{dateStyle:'long',timeStyle:'short',timeZone:'UTC'}).format(received);
-  const end=new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'UTC'}).format(effective);
-  title=['Hemos recibido tu baja','Cancellation notice received','Recebemos o seu cancelamento'][index];
-  body=[`Recibida el ${time} UTC.\nSin renovación desde el ${end}.\nLos períodos pagados se conservan. La academia revisará cualquier ajuste que corresponda.\nReferencia: ${payload.notice_id}`,`Received on ${time} UTC.\nNo renewal from ${end}.\nPaid periods are preserved. Your academy will review any applicable adjustment.\nReference: ${payload.notice_id}`,`Recebido em ${time} UTC.\nSem renovação a partir de ${end}.\nOs períodos pagos são preservados. A academia analisará os ajustes aplicáveis.\nReferência: ${payload.notice_id}`][index];
- }else if(template==='trial_notice'){
-  const trial=new Date(String(payload.trial_ends_at)),until=new Date(String(payload.delete_after));
-  if(!Number.isFinite(trial.valueOf())||!Number.isFinite(until.valueOf()))throw new Error('invalid_template');
-  const format=new Intl.DateTimeFormat(locale,{dateStyle:'long',timeStyle:'short',timeZone:String(payload.timezone||'UTC')});
-  title=payload.stage==='ending'?['Tu prueba de gymindex termina pronto','Your gymindex trial ends soon','O seu teste do gymindex termina em breve'][index]:payload.stage==='final'?['Último aviso para conservar tus datos','Final reminder to keep your data','Último aviso para conservar os seus dados'][index]:['Tu prueba ha terminado. Conserva o exporta tus datos','Your trial has ended. Keep or export your data','O seu teste terminou. Conserve ou exporte os seus dados'][index];
-  const retentionDays=Math.round((until.valueOf()-trial.valueOf())/86400000);
-  if(retentionDays<14)throw new Error('invalid_template');
-  const trialStatus=payload.stage==='ending'
-   ? [`Tu prueba termina el ${format.format(trial)}. Después podrás consultar y exportar los datos durante ${retentionDays} días.`,`Your trial ends on ${format.format(trial)}. You can then view and export your data for ${retentionDays} days.`,`O seu teste termina em ${format.format(trial)}. Depois poderá consultar e exportar os dados durante ${retentionDays} dias.`]
-   : [`Tu prueba terminó el ${format.format(trial)}. Ahora estás en el período de conservación de ${retentionDays} días. Puedes consultar y exportar tus datos.`,`Your trial ended on ${format.format(trial)}. You are now in the ${retentionDays}-day retention period. You can view and export your data.`,`O seu teste terminou em ${format.format(trial)}. Está agora no período de conservação de ${retentionDays} dias. Pode consultar e exportar os seus dados.`];
-  body=[`${payload.academy}\n${trialStatus[0]}\n\nActiva tu suscripción para continuar. Si no continúas, eliminaremos los datos operativos a partir del ${format.format(until)}. Descarga tu copia desde Configuración antes de esa fecha. Los registros que deban conservarse se revisan por separado.`,`${payload.academy}\n${trialStatus[1]}\n\nActivate your subscription to continue. Otherwise, we will delete operational data from ${format.format(until)}. Download your copy from Settings before that date. Records that must be retained are reviewed separately.`,`${payload.academy}\n${trialStatus[2]}\n\nAtive a subscrição para continuar. Caso contrário, eliminaremos os dados operacionais a partir de ${format.format(until)}. Descarregue a sua cópia nas Definições antes dessa data. Os registos que devam ser conservados são revistos separadamente.`][index];
- }else if(template==='saas_notice'){
-  const end=new Date(String(payload.period_end));
-  const date=Number.isFinite(end.valueOf())?new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:String(payload.timezone||'UTC')}).format(end):'';
-  if(payload.state==='cancelled'){
-   title=['Tu suscripción a gymindex ha terminado','Your gymindex subscription has ended','A sua subscrição do gymindex terminou'][index];
-   body=['No se renovará. Puedes consultar tu cuenta y las facturas desde Configuración.','It will not renew. You can view your account and invoices in Settings.','Não será renovada. Pode consultar a conta e as faturas nas Definições.'][index];
-  }else if(payload.state==='past_due'){
-   title=['Revisa el pago de gymindex','Review your gymindex payment','Verifique o pagamento do gymindex'][index];
-   body=['No hemos podido confirmar tu renovación. Abre Configuración para revisar la factura o actualizar la tarjeta. No vuelvas a contratar otra suscripción.','We could not confirm your renewal. Open Settings to review the invoice or update your card. Do not create another subscription.','Não foi possível confirmar a renovação. Abra as Definições para consultar a fatura ou atualizar o cartão. Não crie outra subscrição.'][index];
-   if(payload.grace_ends_at){
-    const until=new Date(String(payload.grace_ends_at));
-    if(!Number.isFinite(until.valueOf()))throw new Error('invalid_template');
-    const deadline=new Intl.DateTimeFormat(locale,{dateStyle:'long',timeStyle:'short',timeZone:String(payload.timezone||'UTC')}).format(until);
-    if(payload.grace_stage==='expired'){
-     title=['Tu equipo está en modo consulta','Your team has view-only access','A sua equipa está em modo de consulta'][index];
-     body+='\n\n'+[`El plazo de cortesía de tres días terminó el ${deadline}. Puedes consultar y exportar tus datos, gestionar tu suscripción y tramitar bajas de alumnos. Al confirmarse el pago se recupera el acceso habitual.`,`The three-day grace period ended on ${deadline}. You can view and export your data, manage your subscription and record student cancellations. Normal access resumes when payment is confirmed.`,`O prazo de tolerância de três dias terminou em ${deadline}. Pode consultar e exportar os dados, gerir a subscrição e registar cancelamentos de alunos. O acesso habitual é recuperado quando o pagamento for confirmado.`][index];
-    }else{
-     if(payload.grace_stage==='ending')title=['Tu plazo de cortesía termina pronto','Your grace period ends soon','O prazo de tolerância termina em breve'][index];
-     body+='\n\n'+[`Dispones de tres días de cortesía desde que detectamos el impago. Puedes seguir trabajando hasta el ${deadline}. Después conservarás el acceso para consultar, exportar y resolver el pago. Los reintentos no amplían este plazo.`,`You have a three-day grace period from when we detect the failed payment. You can keep working until ${deadline}. After that, you retain access to view, export and resolve payment. Retries do not extend this deadline.`,`Dispõe de três dias de tolerância desde a deteção do pagamento em falta. Pode continuar a trabalhar até ${deadline}. Depois mantém o acesso para consultar, exportar e resolver o pagamento. As novas tentativas não prolongam o prazo.`][index];
+function invitation(localeValue: string, link: string, expires?: string) {
+  const { locale, t } = language(localeValue);
+  const details: NonNullable<EmailContent["details"]> = [];
+  if (expires) {
+    const until = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeStyle: "short", timeZone: "UTC" });
+    details.push([t("Caduca el", "Valid until", "Válido até"), until.format(dateOf(expires)) + " UTC"]);
+  }
+  return {
+    locale, t, link, origin: new URL(link).origin, details,
+    footer: t(
+      "Este enlace es personal. Si no esperabas la invitación, puedes ignorar este correo.",
+      "This link is just for you. If you weren’t expecting an invitation, you can ignore this email.",
+      "Este link é pessoal. Se não esperava o convite, pode ignorar este email.",
+    ),
+  };
+}
+
+export function invitationTemplate(localeValue: string, link: string, academy = "gymindex", role = "instructor", expires?: string) {
+  const { t, ...base } = invitation(localeValue, link, expires);
+  const roles: Record<string, string> = {
+    owner: t("Propietario", "Owner", "Proprietário"),
+    admin: t("Administrador", "Administrator", "Administrador"),
+    manager: t("Encargado", "Manager", "Responsável"),
+    instructor: t("Profesor", "Instructor", "Professor"),
+  };
+  const profile = Object.hasOwn(roles, role) ? roles[role] : roles.instructor;
+  return renderMail({
+    ...base, illustration: "team",
+    title: t(`Únete a ${academy}`, `Join ${academy}`, `Junte-se a ${academy}`),
+    preview: t("Tu invitación para formar parte del equipo.", "Your invitation to join the team.", "O seu convite para fazer parte da equipa."),
+    body: t(
+      "Te han invitado a formar parte del equipo en gymindex. Entra con el correo al que llegó la invitación.",
+      "The team has invited you to their academy on gymindex. Sign in with the address that received this email.",
+      "A equipa convidou-o para a academia no gymindex. Entre com o endereço que recebeu este email.",
+    ),
+    details: [[t("Tu rol", "Your role", "O seu perfil"), profile], ...base.details],
+    caption: t(
+      "Si es tu primera vez, elige una contraseña. No necesitas contratar un plan.",
+      "If you’re new, choose a password. You don’t need a subscription to join the team.",
+      "Se é a primeira vez, escolha uma palavra-passe. Não precisa de subscrever um plano para entrar na equipa.",
+    ),
+    button: t("Aceptar invitación", "Accept invitation", "Aceitar convite"),
+  }, t("Invitación a gymindex", "Invitation to gymindex", "Convite para o gymindex"));
+}
+
+export function studentInvitationTemplate(localeValue: string, link: string, academy: string, expires: string) {
+  const { t, ...base } = invitation(localeValue, link, expires);
+  return renderMail({
+    ...base, illustration: "team",
+    title: t("Tu progreso en la academia", "Your progress at the academy", "O seu progresso na academia"),
+    preview: t("Consulta tus deportes, cinturones y graduaciones.", "See your sports, ranks and promotions.", "Consulte os seus desportos, cintos e graduações."),
+    body: t(
+      `${academy} te invita a consultar tus deportes, cinturones y graduaciones en gymindex. Entra con este correo. Si aún no tienes cuenta, elige una contraseña.`,
+      `${academy} invites you to see your sports, ranks and promotion history on gymindex. Sign in with this email address. If you’re new, choose a password.`,
+      `${academy} convida-o a consultar os seus desportos, cintos e graduações no gymindex. Entre com este email. Se ainda não tem conta, escolha uma palavra-passe.`,
+    ),
+    caption: t(
+      "El acceso de alumno es gratuito. Puedes reunir varias academias en una cuenta. Tú decides si compartes tu historial con otra academia.",
+      "Student access is free. You can link several academies to one account. You decide whether to share your history with another academy.",
+      "O acesso de aluno é gratuito. Pode reunir várias academias numa conta. Só partilhamos o seu histórico com outra academia se autorizar.",
+    ),
+    button: t("Ver invitación", "View invitation", "Ver convite"),
+  }, t("Tu academia te invita a gymindex", "Your academy invites you to gymindex", "A sua academia convida-o para o gymindex"));
+}
+
+export function biometricInvitationTemplate(localeValue: string, link: string, academy: string, expires: string) {
+  const { t, ...base } = invitation(localeValue, link, expires);
+  return renderMail({
+    ...base, illustration: "document",
+    title: t("Tú eliges cómo registrar tu asistencia", "Choose how to check in", "Escolha como registar a sua presença"),
+    preview: t("Puedes leer y descargar el documento sin crear una cuenta.", "Read and download the document without an account.", "Pode ler e descarregar o documento sem criar conta."),
+    body: t(
+      `${academy} te pide permiso para usar el reconocimiento facial al registrar la asistencia. Puedes rechazarlo y seguir usando el registro manual sin penalización.\n\nPuedes leer, descargar y firmar el documento desde el móvil sin crear una cuenta.`,
+      `${academy} asks for permission to use facial recognition for attendance. You can decline and use manual attendance without penalty.\n\nRead, download and sign the document on your phone without creating an account.`,
+      `${academy} pede autorização para usar o reconhecimento facial no registo de presenças. Pode recusar e continuar a usar o registo manual sem penalização.\n\nPode ler, descarregar e assinar o documento no telemóvel sem criar conta.`,
+    ),
+    caption: t(
+      "Solo el representante legal puede firmar por un menor. La academia comprobará la identidad y la representación antes de activar el permiso. Recibir este correo no lo activa.",
+      "Only a legal guardian can sign for a child. The academy will verify identity and authority before enabling consent. Receiving this email does not enable it.",
+      "Só o representante legal pode assinar por um menor. A academia verificará a identidade e a representação antes de ativar o consentimento. Receber este email não o ativa.",
+    ),
+    button: t("Leer documento", "Read document", "Ler documento"),
+    footer: t(
+      "No reenvíes este enlace personal. Si no esperabas el correo, ignóralo o contacta con la academia.",
+      "Do not forward this personal link. If this email was unexpected, ignore it or contact the academy.",
+      "Não reencaminhe este link pessoal. Se não esperava o email, ignore-o ou contacte a academia.",
+    ),
+  }, t("Tu academia solicita un permiso opcional", "Your academy requests optional consent", "A sua academia solicita um consentimento opcional"));
+}
+
+type Payload = Record<string, unknown>;
+
+export function billingTemplate(template: string, payload: Payload, origin: string) {
+  const { locale, t } = language(payload.locale);
+  const base = { locale, origin: new URL(origin).origin };
+  const academy = typeof payload.academy === "string" ? payload.academy.trim() : "";
+
+  if (template === "payer_code") {
+    if (typeof payload.code !== "string" || !/^\d{6}$/.test(payload.code)) throw new Error("invalid_template");
+    return renderMail({
+      ...base, illustration: "access",
+      title: t("Tu código de verificación", "Your verification code", "O seu código de verificação"),
+      preview: t("Tienes 10 minutos para verificar el acceso a tu cuota.", "Verify access to your membership within 10 minutes.", "Tem 10 minutos para verificar o acesso à sua quota."),
+      body: t(
+        `Para gestionar tu cuota en ${academy}, introduce este código en la página donde lo solicitaste.`,
+        `To manage your membership at ${academy}, enter this code on the page where you requested it.`,
+        `Para gerir a sua quota em ${academy}, introduza este código na página onde o pediu.`,
+      ),
+      code: payload.code,
+      caption: t("El código caduca en 10 minutos.", "This code expires in 10 minutes.", "O código expira em 10 minutos."),
+      footer: t("No compartas este código. Si no lo has pedido, ignora el correo.", "Do not share this code. If you didn’t request it, ignore this email.", "Não partilhe este código. Se não o pediu, ignore este email."),
+    });
+  }
+
+  if (template === "cancellation_receipt") {
+    const received = dateOf(payload.received_at);
+    const effective = dateOf(`${payload.effective_on}T12:00:00Z`);
+    if (typeof payload.notice_id !== "string" || !payload.notice_id.trim()) throw new Error("invalid_template");
+    const time = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeStyle: "short", timeZone: "UTC" });
+    const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" });
+    return renderMail({
+      ...base, illustration: "document",
+      title: t("Hemos recibido tu baja", "Cancellation notice received", "Recebemos o seu cancelamento"),
+      preview: t("Guarda el justificante con la fecha y la referencia de tu solicitud.", "Keep this receipt with your cancellation date and reference.", "Guarde este comprovativo com a data e a referência do pedido."),
+      body: t(
+        "Tu solicitud ha quedado registrada. Conservas los periodos ya pagados y la academia revisará los ajustes que correspondan.",
+        "We’ve recorded your request. You keep the periods you’ve paid for. Your academy will review any adjustments due.",
+        "Registámos o seu pedido. Mantém os períodos já pagos e a academia vai analisar os ajustes aplicáveis.",
+      ),
+      details: [
+        [t("Baja recibida", "Received", "Pedido recebido"), time.format(received) + " UTC"],
+        [t("Sin renovación desde", "No renewal from", "Sem renovação a partir de"), date.format(effective)],
+        [t("Referencia", "Reference", "Referência"), payload.notice_id],
+      ],
+      footer: t("Guarda este correo como justificante de tu solicitud.", "Keep this email as a receipt for your request.", "Guarde este email como comprovativo do pedido."),
+    });
+  }
+
+  if (template === "billing_digest") {
+    return renderMail({
+      ...base, illustration: "document",
+      title: t("Cobros que requieren atención", "Billing needs attention", "Cobranças que requerem atenção"),
+      preview: t("Tu equipo tiene incidencias de cobro pendientes.", "Your team has open billing issues.", "A sua equipa tem questões de cobrança pendentes."),
+      body: t(
+        "Tu equipo tiene incidencias pendientes. En el panel puedes revisar las cuotas vencidas, las bajas y las asistencias sin cobertura.",
+        "Your team has outstanding issues. Open the dashboard to review overdue fees, cancellations and attendance without coverage.",
+        "A sua equipa tem ocorrências pendentes. Consulte o painel para rever as quotas vencidas, os cancelamentos e as presenças sem cobertura.",
+      ),
+      button: t("Abrir el panel", "Open dashboard", "Abrir o painel"),
+      link: `${base.origin}/${locale}/app`,
+    });
+  }
+
+  const settings = typeof payload.slug === "string" && /^[a-f0-9]{16}$/.test(payload.slug)
+    ? `${base.origin}/${locale}/app/o/${payload.slug}/settings` : undefined;
+  const timeZone = String(payload.timezone || "UTC");
+  const time = (date: Date) => new Intl.DateTimeFormat(locale, {
+    day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit", timeZone, timeZoneName: "shortOffset",
+  }).format(date);
+  const details: NonNullable<EmailContent["details"]> = academy ? [[t("Academia", "Academy", "Academia"), academy]] : [];
+
+  if (template === "trial_notice") {
+    const trial = dateOf(payload.trial_ends_at);
+    const until = dateOf(payload.delete_after);
+    const days = Math.round((until.valueOf() - trial.valueOf()) / 86400000);
+    if (days < 14) throw new Error("invalid_template");
+    const ending = payload.stage === "ending";
+    const title = ending
+      ? t("Tu prueba de gymindex termina pronto", "Your gymindex trial ends soon", "O seu teste do gymindex termina em breve")
+      : payload.stage === "final"
+        ? t("Último aviso para conservar tus datos", "Final reminder to keep your data", "Último aviso para conservar os seus dados")
+        : t("Tu prueba de gymindex ha terminado", "Your gymindex trial has ended", "O seu teste do gymindex terminou");
+    const end = time(trial);
+    return renderMail({
+      ...base, title, illustration: "calendar",
+      preview: t("Activa la suscripción o descarga una copia de tus datos desde Configuración.", "Subscribe or download your data from Settings.", "Ative a subscrição ou descarregue os dados nas Definições."),
+      body: ending ? t(
+        `Tu prueba termina el ${end}.\nDespués podrás consultar y exportar tus datos durante ${days} días.`,
+        `Your trial ends on ${end}.\nYou can then view and export your data for ${days} days.`,
+        `O seu teste termina em ${end}.\nDepois poderá consultar e exportar os dados durante ${days} dias.`,
+      ) : t(
+        `Tu prueba terminó el ${end}.\nPuedes consultar y exportar tus datos durante los ${days} días posteriores al fin de la prueba.`,
+        `Your trial ended on ${end}.\nYou can view and export your data for ${days} days after your trial ended.`,
+        `O seu teste terminou em ${end}.\nPode consultar e exportar os dados nos ${days} dias após o fim do teste.`,
+      ),
+      details: [...details, [t("Borrado a partir del", "Deletion from", "Eliminação a partir de"), time(until)]],
+      caption: t(
+        "Activa la suscripción para continuar. Si decides no seguir, descarga una copia desde Configuración antes de la fecha indicada.",
+        "Activate your subscription to continue. If you decide to leave, download a copy from Settings before the date above.",
+        "Ative a subscrição para continuar. Se decidir não continuar, descarregue uma cópia nas Definições antes da data indicada.",
+      ),
+      footer: t(
+        "Si no continúas, eliminaremos los datos operativos a partir de esa fecha. Revisamos por separado los registros que deban conservarse.",
+        "If you don’t continue, we’ll delete operational data from that date. Records that must be retained are reviewed separately.",
+        "Se não continuar, eliminaremos os dados operacionais a partir dessa data. Os registos que devam ser conservados são revistos separadamente.",
+      ),
+      button: t("Ir a la exportación", "Go to data export", "Ir para a exportação"),
+      link: settings && `${settings}#data-export`,
+    });
+  }
+
+  if (template !== "saas_notice") throw new Error("invalid_template");
+  const subscription = {
+    ...base, details, link: settings && `${settings}#subscription`,
+    button: t("Ver suscripción", "View subscription", "Ver subscrição"),
+    preview: t("Consulta los detalles de tu suscripción en Configuración.", "Review your subscription in Settings.", "Consulte os dados da sua subscrição nas Definições."),
+  };
+  if (payload.state === "cancelled") {
+    return renderMail({
+      ...subscription, illustration: "document",
+      title: t("Tu suscripción a gymindex ha terminado", "Your gymindex subscription has ended", "A sua subscrição do gymindex terminou"),
+      body: t(
+        "Ya no se renovará. Puedes consultar tu cuenta y las facturas en Configuración.",
+        "It will not renew. You can view your account and invoices in Settings.",
+        "Não será renovada. Pode consultar a conta e as faturas nas Definições.",
+      ),
+    });
+  }
+  if (payload.state === "past_due") {
+    const expired = payload.grace_stage === "expired" && !!payload.grace_ends_at;
+    let title = t("Revisa el pago de gymindex", "Review your gymindex payment", "Verifique o pagamento do gymindex");
+    let caption;
+    if (payload.grace_ends_at) {
+      const deadline = time(dateOf(payload.grace_ends_at));
+      details.push([t("Fin de la cortesía", "Grace period end", "Fim da tolerância"), deadline]);
+      if (expired) {
+        title = t("Tu equipo está en modo consulta", "Your team has view-only access", "A sua equipa está em modo de consulta");
+        caption = t(
+          "El plazo de cortesía de tres días ha terminado. Puedes consultar y exportar datos, gestionar la suscripción y tramitar bajas de alumnos. Recuperarás el acceso habitual cuando se confirme el pago.",
+          "The three-day grace period has ended. You can view and export data, manage your subscription and record student cancellations. Normal access resumes when payment is confirmed.",
+          "O prazo de tolerância de três dias terminou. Pode consultar e exportar dados, gerir a subscrição e registar cancelamentos de alunos. O acesso habitual é recuperado quando o pagamento for confirmado.",
+        );
+      } else {
+        if (payload.grace_stage === "ending") {
+          title = t("Tu plazo de cortesía termina pronto", "Your grace period ends soon", "O prazo de tolerância termina em breve");
+        }
+        caption = t(
+          "Puedes seguir trabajando durante los tres días de cortesía desde que detectamos el impago. Después podrás consultar y exportar datos y resolver el pago. Los reintentos no amplían el plazo.",
+          "You can keep working for three days from when we detect the failed payment. After that, you can still view and export data and resolve payment. Retries do not extend the deadline.",
+          "Pode continuar a trabalhar nos três dias após a deteção do pagamento em falta. Depois poderá consultar e exportar dados e resolver o pagamento. As novas tentativas não prolongam o prazo.",
+        );
+      }
     }
-   }
-  }else if(payload.cancel===true){
-   title=['Tu baja de gymindex está programada','Your gymindex cancellation is scheduled','O cancelamento do gymindex está agendado'][index];
-   body=[`Conservas el acceso hasta el ${date}. No habrá una nueva renovación. Puedes consultar o cambiar tu decisión en Configuración.`,`Your access continues until ${date}. There will be no further renewal. You can review or change your decision in Settings.`,`Mantém o acesso até ${date}. Não haverá nova renovação. Pode consultar ou alterar a decisão nas Definições.`][index];
-  }else if(payload.state==='trialing'){
-   title=['Tu suscripción está preparada','Your subscription is ready','A sua subscrição está preparada'][index];
-   body=[`Conservas los días gratuitos. El primer cobro está previsto para el ${date}. Puedes gestionar la tarjeta, consultar las condiciones o cancelar desde Configuración.`,`Your remaining free days are preserved. The first charge is scheduled for ${date}. Manage your card, review the terms or cancel in Settings.`,`Os dias gratuitos restantes mantêm-se. A primeira cobrança está prevista para ${date}. Pode gerir o cartão, consultar as condições ou cancelar nas Definições.`][index];
-  }else if(payload.state==='active'){
-   title=['Tu suscripción a gymindex está activa','Your gymindex subscription is active','A sua subscrição do gymindex está ativa'][index];
-   body=[`Ya puedes continuar con ${payload.academy}. Consulta tu próxima renovación, tarjeta y facturas en Configuración.`,`You can continue with ${payload.academy}. Review your next renewal, card and invoices in Settings.`,`Pode continuar com ${payload.academy}. Consulte a próxima renovação, o cartão e as faturas nas Definições.`][index];
-  }else throw new Error('invalid_template');
- }else if(template==='billing_digest'){
-  title=['Cobros que requieren atención','Billing needs attention','Cobranças que requerem atenção'][index];
-  body=['Hay incidencias pendientes en tu equipo. Consulta el panel para revisar cuotas vencidas, bajas y asistencias sin cobertura.','Your team has outstanding issues. Open the dashboard to review overdue fees, cancellations and attendance without coverage.','Existem ocorrências pendentes na sua equipa. Consulte o painel para rever quotas vencidas, cancelamentos e presenças sem cobertura.'][index];
- }else throw new Error('invalid_template');
- if(template==='payer_code')body+='\n\n'+['Vuelve a la página donde has solicitado el código e introdúcelo allí.','Return to the page where you requested the code and enter it there.','Volte à página onde pediu o código e introduza-o aí.'][index];
- const button=['Abrir gymindex','Open gymindex','Abrir gymindex'][index],link=['trial_notice','saas_notice'].includes(template)&&typeof payload.slug==='string'&&/^[a-f0-9]{16}$/.test(payload.slug)?`${new URL(origin).origin}/${locale}/app/o/${payload.slug}/settings${template==='trial_notice'?'#data-export':''}`:template==='billing_digest'?`${new URL(origin).origin}/${locale}/app`:'';
- return{subject:title,text:`${title}\n\n${body}${link?`\n\n${button}: ${link}`:''}`,html:emailLayout({locale,title,body,button,link,footer:'',origin:new URL(origin).origin})};
-}
+    return renderMail({
+      ...subscription, title, caption, illustration: "calendar",
+      preview: t("Puedes revisar la factura y la tarjeta desde Configuración.", "Review your invoice and card in Settings.", "Consulte a fatura e o cartão nas Definições."),
+      body: t(
+        "No hemos podido confirmar la renovación. Revisa la factura o actualiza la tarjeta en Configuración.",
+        "We couldn’t confirm your renewal. Review the invoice or update your card in Settings.",
+        "Não foi possível confirmar a renovação. Consulte a fatura ou atualize o cartão nas Definições.",
+      ),
+      button: t("Revisar el pago", "Review payment", "Verificar o pagamento"),
+      footer: t("No vuelvas a contratar otra suscripción para resolver el pago.", "Do not create a second subscription to resolve the payment.", "Não crie uma nova subscrição para resolver o pagamento."),
+    });
+  }
 
-// Inline styles and presentation tables work in email clients without JavaScript or web fonts.
-export function emailLayout({locale,title,body,button,link,footer,origin}:{locale:string;title:string;body:string;button:string;link:string;footer:string;origin:string}) {
- return `<!doctype html><html lang="${escapeHtml(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${escapeHtml(title)}</title></head><body style="margin:0;padding:0;background:#f4f5f7;color:#17202b;font-family:Arial,Helvetica,sans-serif"><div style="display:none;max-height:0;overflow:hidden;mso-hide:all">${escapeHtml(title)}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed"><tr><td align="center" style="padding:32px 16px"><table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;table-layout:fixed;background:#fff;border:1px solid #e3e7ed;border-radius:16px"><tr><td style="padding:32px 32px 24px;overflow-wrap:anywhere;word-break:break-word"><img src="${escapeHtml(origin)}/images/email-logo.png" width="168" height="38" alt="gymindex" style="display:block;border:0;width:168px;height:38px"><h1 style="font-size:27px;line-height:1.2;letter-spacing:-0.6px;margin:32px 0 18px">${escapeHtml(title)}</h1><p style="font-size:16px;line-height:1.6;margin:0 0 26px">${escapeHtml(body).replace(/\r?\n/g,'<br>')}</p>${link?`<table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#2946cf" style="border-radius:8px"><a href="${escapeHtml(link)}" style="display:inline-block;padding:16px 24px;color:#fff;text-decoration:none;font-size:16px;font-weight:bold">${escapeHtml(button)}</a></td></tr></table>`:""}${footer?`<p style="color:#647082;font-size:13px;line-height:1.6;margin:26px 0 0">${escapeHtml(footer)}</p>`:''}</td></tr><tr><td style="padding:20px 32px;border-top:1px solid #edf0f4;color:#647082;font-size:12px">gymindex.app</td></tr></table></td></tr></table></body></html>`;
-}
-
-export function invitationTemplate(locale:string,link:string,academy='gymindex',role='instructor',expires?:string){
- const language=locale==='en'?'en':locale==='pt'?'pt':'es';
- const roles:Record<string,string[]>={owner:['propietario','owner','proprietário'],admin:['administrador','administrator','administrador'],manager:['encargado','manager','responsável'],instructor:['profesor','instructor','professor']};
- const index=language==='en'?1:language==='pt'?2:0,roleName=(roles[role]||roles.instructor)[index];
- const date=expires?new Intl.DateTimeFormat(language,{dateStyle:'long',timeZone:'UTC'}).format(new Date(expires)):'';
- const copy=language==='en'?['Invitation to gymindex',`Join ${academy}`,`${academy} has invited you to join as ${roleName}. Sign in with the email address that received this invitation. If you are new, create your own password. No subscription is needed to join the team.`,'Accept invitation',`${date?`Valid until ${date}. `:''}If you did not expect this invitation, ignore it. This link is personal.`]:language==='pt'?['Convite para o gymindex',`Junte-se a ${academy}`,`${academy} convidou-o para participar como ${roleName}. Entre com o email que recebeu este convite. Se ainda não tem conta, escolha a sua palavra-passe. Não precisa de subscrever um plano para entrar na equipa.`,'Aceitar convite',`${date?`Válido até ${date}. `:''}Se não esperava este convite, ignore-o. Este link é pessoal.`]:['Invitación a gymindex',`Únete a ${academy}`,`${academy} te invita como ${roleName}. Accede con el correo que ha recibido esta invitación. Si no tienes cuenta, elige tu propia contraseña. No necesitas contratar un plan para unirte al equipo.`,'Aceptar invitación',`${date?`Válida hasta el ${date}. `:''}Si no esperabas esta invitación, ignórala. Este enlace es personal.`];
- return{subject:copy[0],html:emailLayout({locale:language,title:copy[1],body:copy[2],button:copy[3],footer:copy[4],link,origin:new URL(link).origin}),text:`${copy[1]}\n\n${copy[2]}\n\n${copy[3]}: ${link}\n\n${copy[4]}`};
+  // A missing billing period must never be shown as an invented billing date.
+  const period = payload.period_end ? dateOf(payload.period_end) : null;
+  if (payload.cancel === true) {
+    if (period) details.push([t("Acceso hasta", "Access until", "Acesso até"), time(period)]);
+    return renderMail({
+      ...subscription, illustration: "calendar",
+      title: t("Tu baja de gymindex está programada", "Your gymindex cancellation is scheduled", "O cancelamento do gymindex está agendado"),
+      body: t(
+        "Conservas el acceso hasta el final del periodo actual. No habrá otra renovación. Puedes consultar o cambiar tu decisión en Configuración.",
+        "You keep access until the end of the current period. There will be no further renewal. Review or change your decision in Settings.",
+        "Mantém o acesso até ao fim do período atual. Não haverá outra renovação. Pode consultar ou alterar a decisão nas Definições.",
+      ),
+    });
+  }
+  if (payload.state === "trialing") {
+    if (period) details.push([t("Primer cobro previsto", "First scheduled charge", "Primeira cobrança prevista"), time(period)]);
+    return renderMail({
+      ...subscription, illustration: "calendar",
+      title: t("Tu suscripción está preparada", "Your subscription is ready", "A sua subscrição está preparada"),
+      body: t(
+        "Conservas los días gratuitos de la prueba. Puedes gestionar la tarjeta, consultar las condiciones o cancelar en Configuración.",
+        "You keep your remaining free days. Manage your card, review the terms or cancel in Settings.",
+        "Mantém os dias gratuitos restantes. Pode gerir o cartão, consultar as condições ou cancelar nas Definições.",
+      ),
+    });
+  }
+  if (payload.state === "active") {
+    return renderMail({
+      ...subscription, illustration: "letter",
+      title: t("Tu suscripción a gymindex está activa", "Your gymindex subscription is active", "A sua subscrição do gymindex está ativa"),
+      body: t(
+        "Ya puedes seguir trabajando con tu academia. En Configuración encontrarás la próxima renovación, tu tarjeta y las facturas.",
+        "You can keep working with your academy. Review your next renewal, card and invoices in Settings.",
+        "Já pode continuar a trabalhar com a sua academia. Consulte a próxima renovação, o cartão e as faturas nas Definições.",
+      ),
+    });
+  }
+  throw new Error("invalid_template");
 }

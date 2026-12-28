@@ -3,6 +3,15 @@ const eventName = 'gymindex:attendance-draft-changed';
 
 export type AttendanceDraft = {revision:number; changes:Record<string,boolean>};
 
+// Keep marks for pupils outside this roster until the coach can review them.
+// The name search only filters rendering, never the roster passed here.
+export function attendanceChanges(draft:AttendanceDraft|null, roster:ReadonlyMap<string,boolean|undefined>) {
+  const entries=Object.entries(draft?.changes??{}).filter(([id,present])=>
+    typeof present==='boolean'&&present!==roster.get(id));
+  const submittable=entries.filter(([id])=>roster.has(id)).map(([student_id,present])=>({student_id,present}));
+  return {changes:Object.fromEntries(entries),submittable,missing:entries.length-submittable.length};
+}
+
 export function attendanceDraftKey(user:string, organization:string, session:string) {
   return `${prefix}${user}:${organization}:${session}`;
 }

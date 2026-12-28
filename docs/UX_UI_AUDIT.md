@@ -1,5 +1,47 @@
 # Auditoría UX/UI de gymindex
 
+## 28/12/2026. Cuota saldada con una cuenta de prueba
+
+En staging y en la copia local, al abonar el último céntimo, la tabla decía «Pagado» y el enlace seleccionado conservaba un formulario activo con importe cero. Se reprodujo también tras recargar. No se confirmó ningún apunte adicional sobre un saldo cero.
+
+La versión local solo presenta el formulario si el saldo es positivo. Con la cuota pagada muestra el alumno, el concepto y el aviso «No queda saldo pendiente» con `role="status"`. El formulario se reinicia al cambiar de cuota. Sin cambios en la contabilidad ni en los permisos.
+
+Se verificó en el navegador la misma cuota antes y después de la corrección. Una devolución ficticia de 2,50 € volvió a habilitar el formulario. Tras anotar 1 €, el importe propuesto fue 1,50 €. Al anotar el resto, el botón desapareció sin recargar y siguió ausente tras recargar. Se revisó el aviso en capturas de 390 × 844 y 1280 × 720 y se comprobó el estado en español, inglés y portugués. La prueba privada de academia incluye ahora comprobaciones del formulario tras el pago y la devolución. Su ejecución automatizada requiere Supabase local.
+
+## 28/12/2026. Alineación de textos, acciones y datos
+
+Se revisaron 45 vistas y estados por idioma (ES, EN y PT) en Chrome mediante Playwright a 320, 360, 390, 540, 721, 768, 1024 y 1440 px. La comprobación de geometría midió desbordamientos, centros de controles en una misma fila y solapes. Se inspeccionaron capturas y se comprobaron también formularios, desplegables y las diez pestañas de la demo.
+
+- En Alumnos, «Importar CSV» y «Añadir alumno» miden 170 × 48 px a 390 px de ancho. A 320 px se apilan. En escritorio, el buscador, los selectores y la acción miden 46 px y comparten la misma línea superior.
+- En las vistas estrechas, las tablas de equipo, sesiones, academias y procesos muestran las etiquetas junto a los valores. Se revisaron las fechas de Informes y los filtros de Fotos y Cuotas. Las pestañas y los estados admiten varias líneas.
+- Se comprobó el foco al abrir y cerrar el alta de alumno, el menú y el selector de idioma. En el área personal, los iconos se mantienen en una línea con las etiquetas largas en portugués.
+- La cabecera de acceso, las invitaciones, la instalación y las páginas legales mantienen la marca y los idiomas en la misma fila. Las tablas de alumnos y pagos de la demo responden al ancho interior disponible.
+- En los 23 modelos de correo por idioma a 320, 390 y 720 px se comprobaron la alineación de los datos, los botones y los códigos. No se hicieron envíos.
+
+Evidencias locales en `.local/alineacion/`, incluidas `alumnos-final.png`, `alumnos-escritorio.png`, `alta-final.png`, `admin-final.png` y `alumno-final.png`. Las vistas privadas se montaron con componentes del proyecto y datos ficticios de solo lectura. Quedan fuera de esta comprobación las sesiones reales, la persistencia, los clientes nativos de correo y los dispositivos físicos.
+
+## 28/12/2026. Correos de academia y acceso
+
+El logo se acompaña de una ilustración decorativa según la tarea. Los plazos, roles, justificantes y códigos están en texto. Las acciones tienen foco de teclado y al menos 44 px de altura. En móvil, los datos pasan a una columna y el botón ocupa el ancho disponible. La reautenticación muestra solo el código y pide volver a la ventana original.
+
+Playwright en Chrome comprobó 23 variantes en ES, EN y PT en escritorio y emulación móvil. También se probó a 320 px sin imágenes ni estilos de cabecera y con un nombre de academia de 160 caracteres. Se corrigió el recorte del selector de la galería y se revisaron las capturas a 320, 390, 570 y 1600 px. Evidencias locales en `.local/correos/` y `.local/revision-qa/correo-galeria.png`. Queda pendiente revisar clientes reales de correo y la entrega por SMTP.
+
+## 28/12/2026. Información regional y acuerdos
+
+Se accede a las guías desde la portada y el alta. El selector de documentación incluye Rusia como información, sin importes ni enlaces de contratación. Los enlaces de idioma conservan el país. En la consulta de versiones anteriores se indica qué texto se está leyendo y se puede regresar a la versión vigente. En desarrollo sin datos del titular se muestra un aviso de borrador.
+
+En Chrome se revisaron las cuatro guías, el cambio de país e idioma, los enlaces entre documentos y el área personal de alumno. Se probó el archivo con teclado y la ausencia de desplazamiento lateral a 320 px. Se inspeccionaron los caracteres georgianos y cirílicos. Los textos locales requieren revisión lingüística profesional.
+
+Se probaron los selectores de academia y piloto en una vista local aislada. En ambos cambiaron el huso horario y el enlace de información al alternar Georgia, Brasil, España e Irlanda. Rusia quedó fuera de ambos selectores. Queda pendiente el recorrido completo con cuenta autenticada y Supabase aislado.
+
+## 28/12/2026. Asistencia, informes y acceso
+
+Se conservan el diseño y la navegación del panel. En Chrome con datos ficticios se comprobó el historial de Judo, el grado de la disciplina, la visibilidad de las bajas y el retorno a los filtros a 1440 y 320 px. El aviso de marcas ocultas permite descartar solo esas marcas. La búsqueda por nombre mantiene el resto del borrador. Una lista sintética con 500 alumnos activos y dos de baja mantuvo las 501 presencias al ocultar la baja sin registro.
+
+Se recorrieron «Ver informe» y «Ver pagos» en español, inglés y portugués. Se probaron un límite de filas, una respuesta HTML y un reintento con descarga de CSV mediante respuestas simuladas. El aviso de pagos recibidos se ajusta al ancho disponible a 320 px. También se verificó la ayuda de confirmación con teclado en los tres idiomas sin el servicio de acceso configurado.
+
+Las pruebas de navegador del panel usaron componentes reales con lecturas sintéticas. La escritura y el acceso con cuentas privadas quedan pendientes del entorno local de Supabase.
+
 ## 09/12/2026. Presentación y acceso desde la portada
 
 El botón se titula «Ver presentación» y abre el diálogo existente en el idioma seleccionado. El cartel, el vídeo y los subtítulos comparten versión. El título, la descripción accesible y la pista de portugués corresponden a la edición brasileña. Se mantienen los controles para pausar, cerrar, reintentar y continuar en la demo de asistencia.

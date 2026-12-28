@@ -79,10 +79,19 @@ test('real identity, resumable onboarding, student, class, payments, panels and 
  await expect(due.getByRole('status')).toHaveText('Guardado');await page.getByRole('link',{name:'Volver a cuotas',exact:true}).click();
  await page.getByRole('row').filter({hasText:'Cuota sintética'}).getByRole('link',{name:'Registrar pago',exact:true}).click();
  await page.locator('#payment').getByLabel('Importe (EUR)',{exact:true}).fill('50');await page.getByRole('button',{name:'Confirmar registro',exact:true}).click();
- await expect(page.getByRole('cell',{name:'Pagado',exact:true})).toBeVisible();await page.reload();await expect(page.getByRole('cell',{name:'Pagado',exact:true})).toBeVisible();
+ // The URL still targets this fee after the action, including on reload.
+ const paymentButton=page.getByRole('button',{name:'Confirmar registro',exact:true});
+ await expect(page.getByRole('cell',{name:'Pagado',exact:true})).toBeVisible();
+ await expect(paymentButton).toHaveCount(0);
+ await page.reload();
+ await expect(page.getByRole('cell',{name:'Pagado',exact:true})).toBeVisible();
+ await expect(paymentButton).toHaveCount(0);
  await page.getByRole('link',{name:'Pagos recibidos',exact:true}).click();const refund=page.locator('details').filter({has:page.locator('input[value="refund"]')});
  await refund.locator('summary').click();await refund.getByLabel('Importe (EUR)',{exact:true}).fill('10');await refund.getByLabel('Motivo',{exact:true}).fill('Devolución de prueba');await refund.getByRole('button',{name:'Confirmar devolución',exact:true}).click();await expect(refund.getByRole('status')).toHaveText('Guardado');
  await page.getByRole('link',{name:'Cuotas',exact:true}).click();await expect(page).toHaveURL(/view=fees/);await page.reload();await expect(page.getByRole('cell',{name:'Pendiente',exact:true})).toBeVisible();
+ await page.getByRole('row').filter({hasText:'Cuota sintética'}).getByRole('link',{name:'Registrar pago',exact:true}).click();
+ await expect(paymentButton).toBeEnabled();
+ await expect(page.locator('#payment').getByLabel('Importe (EUR)',{exact:true})).toHaveValue('10');
  const reportTo=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());
  const csv=await page.request.get(`/api/reports?org=${new URL(base).pathname.split('/').at(-1)}&kind=payments&from=${reportFrom}&to=${reportTo}`);
  expect(csv.status()).toBe(200);expect(csv.headers()['content-type']).toContain('text/csv');expect(await csv.text()).toContain('5000');

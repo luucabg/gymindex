@@ -5,6 +5,48 @@ import {readFileSync} from 'node:fs';
 import {database, identity, asUser} from './harness.ts';
 import {academyCountries, countryTimezones} from '../../src/lib/geography.ts';
 
+test('new terms distinguish students from account holders without rewriting earlier decisions',async()=>{
+ const db=await database();
+ try {
+  const signup=async(meta:Record<string,unknown>)=>{
+   const id=randomUUID();
+   await db.query('insert into auth.users(id,email,email_confirmed_at,raw_user_meta_data) values($1,$2,now(),$3)',[id,id+'@example.test',meta]);
+   return id;
+  };
+  const version='2026-12-28',locale='pt';
+  const terms={terms_version:version,locale,terms_accepted:true};
+  const personal={...terms,terms_accepted:false,student_access:true,student_terms_accepted:true};
+  const scope=async(id:string)=>(await db.query('select scope,version,locale from public.account_terms_acceptances where user_id=$1',[id])).rows;
+  const student=await signup(personal);
+  assert.deepEqual(await scope(student),[{scope:'student',version,locale}]);
+  await db.query("update auth.users set raw_user_meta_data='{}' where id=$1",[student]);
+  assert.deepEqual(await scope(student),[{scope:'student',version,locale}]);
+  assert.deepEqual(await scope(await signup(terms)),[{scope:'account',version,locale}]);
+  for(const meta of [{...personal,student_terms_accepted:false},{...personal,terms_version:'2026-10-31'},{...personal,terms_accepted:true},{...terms,terms_accepted:false}]){
+   assert.deepEqual(await scope(await signup(meta)),[]);
+  }
+  const actor=await identity(db,'legal-current@example.test');
+  await asUser(db,actor);
+  await db.exec("select public.accept_academy_terms('2026-10-31','en');select public.accept_academy_terms('2026-12-28','es');select public.accept_academy_terms('2026-12-28','pt')");
+  assert.deepEqual((await db.query('select scope,version,locale from public.account_terms_acceptances order by version')).rows,[
+   {scope:'academy',version:'2026-10-31',locale:'en'},{scope:'academy',version,locale:'es'},
+  ]);
+ }finally{await db.close();}
+});
+
+test('country information alone never enables academy or pilot registration in Russia',async()=>{
+ const db=await database();
+ try{
+  const actor=await identity(db,'legal-countries@example.test');
+  await db.query('insert into public.platform_roles(user_id) values($1)',[actor.id]);
+  await asUser(db,actor,'aal2');
+  await assert.rejects(db.exec("select public.create_organization('Example RU','RU','Europe/Moscow','en',array['BJJ'])"),/country_unavailable/);
+  await assert.rejects(db.exec("select public.create_pilot('Pilot RU','unavailable@example.test','RU','Europe/Moscow','en')"),/country_unavailable/);
+  await db.exec("select public.create_pilot('Pilot GE','georgia@example.test','GE','Asia/Tbilisi','en');reset role");
+  assert.deepEqual((await db.query('select country from public.organizations')).rows,[{country:'GE'}]);
+ }finally{await db.close();}
+});
+
 test('International terms preserve old evidence and record the new version with private immutable access', async () => {
  const db = await database('202610310101');
  try {

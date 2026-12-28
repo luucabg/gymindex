@@ -1,6 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {academyHref,studentListSearch} from '../src/lib/academy-view.ts';
+import {academyHref,studentListSearch,classListSearch} from '../src/lib/academy-view.ts';
+
+test('returning to a class restores only the approved list context, including a search with accents',()=>{
+ const saved=classListSearch({q:'Técnica & gi',location:'north',page:'2',view:'history',include_inactive:'1'});
+ assert.equal(classListSearch(saved),'q=T%C3%A9cnica+%26+gi&location=north&page=2&view=history');
+ assert.equal(classListSearch('list=other&view=new&include_inactive=1'),'');
+});
 test('academy view follows internal links, leaves explicit and foreign destinations unchanged',()=>{
  const path='/es/app/o/atlas/students';
  assert.equal(academyHref('/es/app/o/atlas/classes#new',path,'cork'),'/es/app/o/atlas/classes?location=cork#new');

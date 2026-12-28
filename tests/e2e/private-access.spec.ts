@@ -24,8 +24,18 @@ test('Confirmation help is secondary, keyboard accessible and translated',async(
   await expect(page.locator('main')).not.toContainText(/Entorno de desarrollo|Development environment|Ambiente de desenvolvimento/);
   await expect(help.locator('summary')).toHaveText(label);
   await help.locator('summary').focus();await page.keyboard.press('Enter');
-  await expect(email).toBeVisible();await page.keyboard.press('Tab');await expect(email).toBeFocused();
-  await expect(email).toHaveAttribute('autocomplete','email');
+  const unavailable=page.locator('.auth-panel > .form-message[role="status"]');
+  if(await unavailable.count()){
+   await expect(page.locator('.auth-panel > form input[type="email"]')).toBeDisabled();
+   await expect(email).toHaveCount(0);
+   const retry=help.getByRole('link');
+   await page.keyboard.press('Tab');await expect(retry).toBeFocused();
+   await expect(retry).toHaveAttribute('href',`/${locale}/login?next=${encodeURIComponent('/'+locale+'/app')}`);
+  }else{
+   await expect(email).toBeVisible();await expect(email).toBeEnabled();
+   await page.keyboard.press('Tab');await expect(email).toBeFocused();
+   await expect(email).toHaveAttribute('autocomplete','email');
+  }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await help.locator('summary').focus();await page.keyboard.press('Enter');await expect(email).toBeHidden();
  }

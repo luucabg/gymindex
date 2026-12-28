@@ -8,6 +8,7 @@ import type { FormState } from "@/components/private/action-form";
 import type { Json } from "@/lib/db/database.types";
 import {studentListSearch,classListSearch} from '@/lib/academy-view';
 import {LEGAL_VERSION} from '@/content/legal/version';
+import {isAcademyCountry} from '@/lib/geography';
 import {sendInvitation} from '@/lib/mail/runtime';
 
 export async function coreAction(_:FormState, form:FormData):Promise<FormState> {
@@ -19,6 +20,7 @@ export async function coreAction(_:FormState, form:FormData):Promise<FormState> 
   let invitationStatus='';
   switch(operation) {
     case "organization": {
+      if(!isAcademyCountry(value('country')))return {error:tr(locale,'El alta de academias no está disponible en este país.','Academy registration is unavailable in this country.','O registo de academias não está disponível neste país.')};
       if(value('terms_accepted')!=='on'||value('terms_version')!==LEGAL_VERSION)return {error:tr(locale,'Acepta las condiciones y el acuerdo de tratamiento de datos para crear el equipo.','Accept the terms and data processing agreement to create the team.','Aceite as condições e o acordo de tratamento de dados para criar a equipa.')};
       const acceptance=await db.rpc('accept_academy_terms',{p_version:LEGAL_VERSION,p_locale:locale});
       if(acceptance.error)return {error:t.error};

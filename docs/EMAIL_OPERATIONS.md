@@ -1,5 +1,15 @@
 # Correo de gymindex
 
+## 28/12/2026. Correos transaccionales y de acceso
+
+La aplicación y las seis plantillas de Auth comparten el diseño de `src/lib/mail/layout.ts`. Las invitaciones, cuotas, bajas y avisos de suscripción generan HTML y texto a partir del mismo contenido. Los códigos se copian de una vez y las vistas previas definidas en el HTML no incluyen códigos ni enlaces personales. Las invitaciones muestran la hora de caducidad en UTC. Los avisos de suscripción con hora usan la zona de la academia e indican el desfase. Los avisos técnicos internos de operación siguen en texto plano.
+
+Con Node 24, ejecutar `node scripts/build-email-templates.mjs` al cambiar el diseño común, los textos de acceso o las ilustraciones. Revisar los PNG de `public/images/email-*.png`, los HTML y la correspondencia de los asuntos con `supabase/config.toml`. El generador escribe archivos locales y deja la configuración alojada intacta.
+
+Para revisar los 23 casos en español, inglés y portugués, ejecutar `node scripts/preview-emails.mjs` y abrir `.local/correos/index.html`. La opción `--serve` sirve únicamente la galería en `http://127.0.0.1:3003/`. Usa datos ficticios, imágenes integradas y enlaces inactivos. El control de navegador se ejecuta con `npm run test:e2e -- tests/e2e/email-templates.spec.ts --workers=1`.
+
+Antes de activar el diseño, verificar la configuración y las copias del entorno, comprobar que el dominio de las imágenes devuelve los PNG y validar las [plantillas de Auth de Supabase](https://supabase.com/docs/guides/auth/auth-email-templates) en el entorno aislado. Comprobar la entrega en buzones de prueba autorizados, la pantalla intermedia de confirmación y recuperación, el cambio de correo y el código de reautenticación. Publicar la web por sí sola no actualiza la configuración de Auth.
+
 ## 27/10/2026. Cuota real y aviso al salir de inactividad
 
 Panel de uso consultado en la cuenta documentada de gymindex, lucabenidze2:

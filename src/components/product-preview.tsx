@@ -169,8 +169,19 @@ export function ProductPreview({ locale }: { locale: Locale }) {
               <label className="demo-search"><Search size={16} aria-hidden="true"/><input value={query} onChange={event => setQuery(event.target.value)} placeholder={t.search} aria-label={t.search}/>{query && <button type="button" aria-label={t.reset} onClick={() => setQuery("")}><X size={15} aria-hidden="true"/></button>}</label>
               <div className="demo-table-wrap" tabIndex={0} role="region" aria-label={app.students}><table className="demo-table"><thead><tr><th>{t.name}</th><th>{t.discipline}</th><th>{t.grade}</th><th>{t.status}</th></tr></thead>
                 <tbody>{filtered.map((member, index) => <tr key={member.id}>
-                  <td><span className={"avatar avatar-" + index % 4} aria-hidden="true">{member.initials}</span><span className="member-identity"><button type="button" className="preview-student-link" onClick={() => selectStudent(member.id)}>{member.name}</button><small>{member.discipline}{member.belt !== null && <span className={"belt-dot belt-" + member.belt}><span className="sr-only">{t.grade + ": " + grade(member)}</span></span>}</small></span></td>
-                  <td>{member.discipline}</td><td>{grade(member)}</td><td><span className={"status-label " + (member.active ? "status-good" : "status-neutral")}>{member.active ? app.active : app.inactive}</span></td>
+                  <td><div className="demo-member">
+                    <span className={"avatar avatar-" + index % 4} aria-hidden="true">{member.initials}</span>
+                    <span className="member-identity">
+                      <button type="button" className="preview-student-link" onClick={() => selectStudent(member.id)}>{member.name}</button>
+                      <small>{member.discipline}</small>
+                    </span>
+                  </div></td>
+                  <td>{member.discipline}</td>
+                  <td>
+                    <span className="sr-only">{t.grade + ": " + grade(member)}</span>
+                    <span aria-hidden="true">{member.belt !== null && <span className={"belt-dot belt-" + member.belt}/>} {grade(member)}</span>
+                  </td>
+                  <td><span className={"status-label " + (member.active ? "status-good" : "status-neutral")}>{member.active ? app.active : app.inactive}</span></td>
                 </tr>)}</tbody>
               </table></div>
               {!filtered.length && <div className="demo-empty"><p>{t.empty}</p><button type="button" onClick={() => setQuery("")}>{t.reset}</button></div>}

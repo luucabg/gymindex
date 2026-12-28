@@ -6,7 +6,7 @@ import {ActionForm} from '@/components/private/action-form';
 import {ContextFields} from '@/components/private/fields';
 import {isLocale} from '@/content/public-site';
 import {tr} from '@/content/private-app';
-import {createClient} from '@/lib/auth/server';
+import {authConfigured,createClient} from '@/lib/auth/server';
 import {studentAccountAction} from '@/modules/student-account/actions';
 import {signOut} from '@/modules/auth/actions';
 import '@/styles/private.css';
@@ -14,8 +14,10 @@ import '@/styles/student-account.css';
 export default async function Page({params,searchParams}:{params:Promise<{locale:string}>;searchParams:Promise<{token?:string}>}){
  const {locale}=await params;if(!isLocale(locale))notFound();const {token}=await searchParams;
  const t=(es:string,en:string,pt:string)=>tr(locale,es,en,pt),valid=typeof token==='string'&&/^[a-f0-9]{64}$/.test(token);
- const db=await createClient(),{data:{user}}=await db.auth.getUser(),next=`/${locale}/student-invite${valid?'?token='+token:''}`;
- const preview=valid&&user?.email_confirmed_at?await db.rpc('student_invitation_preview',{p_token:token}):null;
+ const db=valid&&authConfigured()?await createClient():null;
+ const user=db?(await db.auth.getUser()).data.user:null;
+ const next=`/${locale}/student-invite${valid?'?token='+token:''}`;
+ const preview=valid&&db&&user?.email_confirmed_at?await db.rpc('student_invitation_preview',{p_token:token}):null;
  if(preview?.error)throw new Error('student_invitation_unavailable');const invite=preview?.data?.[0];
  return <main className="student-invitation"><div className="student-invitation-top"><Brand/><AppLanguages locale={locale}/></div><h1>{t('Tu acceso como alumno','Your student access','O seu acesso como aluno')}</h1>
  {!valid?<p role="alert">{t('El enlace no es válido. Pide una nueva invitación a tu academia.','Invalid link. Ask your academy for a new invitation.','Ligação inválida. Peça um novo convite à academia.')}</p>:!user?.email_confirmed_at?<><p>{t('Entra con el correo que ha recibido esta invitación. Si ya utilizas gymindex para gestionar una academia, usa esa misma cuenta cuando el correo coincida.','Sign in with the email that received this invitation. If you already manage an academy with that email, use the same account.','Entre com o email que recebeu este convite. Se já gere uma academia com esse email, use a mesma conta.')}</p><div className="student-actions"><Link className="button button-blue" href={`/${locale}/login?next=${encodeURIComponent(next)}`}>{t('Ya tengo cuenta','I have an account','Já tenho conta')}</Link><Link className="button button-outline" href={`/${locale}/register?next=${encodeURIComponent(next)}`}>{t('Crear mi cuenta','Create my account','Criar a minha conta')}</Link></div><p className="field-hint">{t('Acceso personal sin suscripción para mayores de 18 años.','Personal access without a subscription for adults aged 18 or older.','Acesso pessoal sem subscrição para maiores de 18 anos.')}</p></>:<>

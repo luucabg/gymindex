@@ -1,4 +1,5 @@
 import {test, expect} from '@playwright/test';
+import {LEGAL_VERSION} from '../../src/content/legal/version';
 import {mkdir} from 'node:fs/promises';
 import {identity, login} from './fixtures';
 import {academyCountries, countryTimezones} from '../../src/lib/geography';
@@ -37,7 +38,7 @@ test('country selection updates the editable timezone, survives a save error and
  expect(saved.data).toEqual({country: 'US', timezone: 'America/Phoenix'});
  const acceptance = await actor.db.from('account_terms_acceptances').select('version').eq('scope', 'academy').single();
  expect(acceptance.error).toBeNull();
- expect(acceptance.data?.version).toBe('2026-10-31');
+ expect(acceptance.data?.version).toBe(LEGAL_VERSION);
  await page.getByLabel('Nombre de la sede', {exact: true}).fill('Sede internacional ficticia');
  await page.getByRole('button', {name: 'Guardar sede 1', exact: true}).click();
  await page.getByRole('button', {name: 'Configurar horario semanal', exact: true}).click();
@@ -74,7 +75,7 @@ test('country information works on mobile with native language sections and arch
  await expect(page).toHaveURL(/en\/legal\/countries\?country=GE/);
  await expect(page.locator('section[lang=ka]')).toBeVisible();
  for (const locale of ['es', 'en', 'pt']) {
-  for (const version of ['2026-10-19', '2026-10-31']) {
+  for (const version of ['2026-10-19', '2026-10-31',LEGAL_VERSION]) {
    for (const kind of ['terms', 'processing']) {
     const response = await page.goto(`/${locale}/legal/${kind}?version=${version}`);
     expect(response?.status()).toBe(200);

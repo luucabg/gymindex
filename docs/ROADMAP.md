@@ -1,5 +1,27 @@
 # Roadmap vigente
 
+## 28/12/2026. V5. Comprobación del entorno de pruebas
+
+Comprobados el acceso de academia, el alta reanudable, la asistencia, el recorrido de foto de perfil, los apuntes manuales, los informes y la reserva y liberación de material con Supabase de pruebas. Se probó la corrección del formulario de cuota saldada con una devolución y dos pagos parciales ficticios. Quedan los recorridos con permisos diferenciados y la verificación de la copia y configuración antes de desplegar la migración 114 y sus formularios. Las pruebas privadas completas siguen reservadas a Supabase local.
+
+Priorizar el contraste de las cuatro bajas pendientes con las facturas y el historial de Square Sandbox. Revisar por separado los eventos con sincronización posterior y las operaciones sin asociar de Stripe Sandbox. Comprobar la respuesta de facturación tras resolver cada causa. Verificar los recursos de correo publicados antes de activar las nuevas plantillas y probar la entrega a un destinatario autorizado.
+
+## 28/12/2026. V5. Alineación en móvil y escritorio
+
+Se han revisado la web, la demo y los paneles con contenido en ES, EN y PT. Se han añadido pruebas de regresión de cabeceras y tablas de la demo. Antes de publicar queda repetir los recorridos privados con Auth en el entorno aislado y comprobar la configuración y la copia de recuperación.
+
+## 28/12/2026. V5. Correos de academia y acceso
+
+Diseño común, ilustraciones y galería local para 23 casos en tres idiomas. Tras verificar la configuración y las copias, queda validar la entrega y los recorridos con Supabase en un entorno aislado antes de publicar. Véase [Correo de gymindex](EMAIL_OPERATIONS.md).
+
+## 28/12/2026. V5. Privacidad y contratación internacional
+
+Revisados el acceso por país, el alcance de las aceptaciones y el historial de los documentos. Próximas comprobaciones por mercado y responsable en la [revisión operativa](LEGAL_REVIEW_2026-12-28.md). Mantener separadas la apertura comercial, la facturación de software, las cuotas deportivas y la decisión sobre biometría de cada sede.
+
+## 28/12/2026. V5. Operación diaria de la academia
+
+Revisados en local los borradores y el historial de asistencia, los grados por disciplina, el periodo de los informes, las fechas de cobro por sede, los CSV y la vuelta al acceso. Antes de publicar quedan la prueba con cuentas sintéticas en Supabase aislado y la comprobación de la configuración y la copia de producción. [Estado de la revisión](PROJECT_STATUS.md).
+
 ## 09/12/2026. Presentación comercial localizada
 
 La portada ofrece grabaciones del producto con tres ediciones. El vídeo sigue la lista de asistencia, la revisión de cuotas y el progreso del alumno. La prueba gratis enlaza con el registro existente. Las piezas y el proyecto de producción se conservan por separado. [Estado y alcance](PROJECT_STATUS.md).

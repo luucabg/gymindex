@@ -6,7 +6,7 @@ import type {Locale} from "@/content/public-site";
 import {privateCopy,tr} from "@/content/private-app";
 import {coreAction} from "@/modules/core/actions";
 import {ActionForm,type FormState} from "./action-form";
-import {attendanceDraftKey,parseAttendanceDraft,readAttendanceDraft,subscribeToAttendanceDraft,writeAttendanceDraft,type AttendanceDraft} from "./attendance-draft";
+import {attendanceChanges,attendanceDraftKey,parseAttendanceDraft,readAttendanceDraft,subscribeToAttendanceDraft,writeAttendanceDraft,type AttendanceDraft} from "./attendance-draft";
 import {useUnsavedChanges} from "./use-unsaved-changes";
 import "@/styles/attendance-register.css";
 
@@ -32,9 +32,12 @@ export function AttendanceRegister({locale,session,organization,user,revision,cl
   const startedAt=useRef<number|null>(null);
   const saved=useMemo(()=>new Map(students.map(student=>[student.id,student.present])),[students]);
   // A lost response may already have saved these marks. Compare with the current register.
-  const entries=Object.entries(draft?.changes??{}).filter(([id,present])=>typeof present==='boolean'&&present!==saved.get(id));
-  const changes=Object.fromEntries(entries);
-  const changed=entries.length>0;
+  const {changes,submittable,missing}=attendanceChanges(draft,saved);
+  const changed=missing>0||submittable.length>0;
+  const reviewMissing=tr(locale,
+    "Hay marcas de alumnos que no aparecen en la lista. Muestra también los alumnos de baja para revisarlas o descarta las marcas ocultas.",
+    "Some marks are for students outside this register. Show inactive students to review them or discard the hidden marks.",
+    "Há marcações de alunos que não aparecem na lista. Mostre também os alunos inativos para as rever ou descarte as marcações ocultas.");
   const updated=changed&&draft?.revision!==revision;
   const current=(student:StudentRow)=>changes[student.id]??student.present;
   const visible=students.filter(student=>searchKey(student.name).includes(searchKey(query)));
@@ -62,6 +65,7 @@ export function AttendanceRegister({locale,session,organization,user,revision,cl
   }
 
   async function save(previous:FormState,form:FormData){
+    if(missing)return {error:reviewMissing};
     const submittedDraft=readAttendanceDraft(key);
     if(startedAt.current!==null)form.set("elapsed_seconds",String(Math.round((performance.now()-startedAt.current)/1000)));
     const result=await coreAction(previous,form);
@@ -85,13 +89,19 @@ export function AttendanceRegister({locale,session,organization,user,revision,cl
       <span><Search size={18} aria-hidden/><input type="search" maxLength={80} value={query} onChange={event=>{start();setQuery(event.target.value);}}/></span>
     </label>}
     <ActionForm action={save} locale={locale} label={updated?tr(locale,"Guardar mis marcas","Save my marks","Guardar as minhas marcações"):closed?tr(locale,"Guardar cambios","Save changes","Guardar alterações"):tr(locale,"Terminar lista","Finish register","Concluir lista")}
-      disabled={!writable} submitDisabled={closed&&!changed} dirty={changed} className="attendance-form">
+      disabled={!writable} submitDisabled={missing>0||(closed&&!changed)} dirty={changed} className="attendance-form">
       <input type="hidden" name="operation" value="attendance-register"/>
       <input type="hidden" name="locale" value={locale}/>
       <input type="hidden" name="organization_id" value={organization}/>
       <input type="hidden" name="session_id" value={session}/>
       <input type="hidden" name="revision" value={revision}/>
-      <input type="hidden" name="changes" value={JSON.stringify(entries.map(([student_id,present])=>({student_id,present})))}/>
+      <input type="hidden" name="changes" value={JSON.stringify(submittable)}/>
+      {missing>0&&<div className="attendance-draft">
+        <p role="alert">{reviewMissing}</p>
+        <button type="button" className="button button-outline" onClick={()=>remember(submittable.length?{
+          revision:draft?.revision??revision,changes:Object.fromEntries(submittable.map(mark=>[mark.student_id,mark.present]))
+        }:null)}>{tr(locale,"Descartar marcas ocultas","Discard hidden marks","Descartar marcações ocultas")}</button>
+      </div>}
       {visible.length>0&&<ul className="attendance-rows">{visible.map(student=>{
         const present=current(student);
         return <li key={student.id}>

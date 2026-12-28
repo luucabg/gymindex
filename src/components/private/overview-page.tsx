@@ -8,12 +8,13 @@ import {TaskDialog} from './task-dialog';
 import {checked} from '@/modules/core/data';
 import {privateCopy,tr} from '@/content/private-app';
 import {formatMoney} from '@/lib/payments/money';
+import {calendarDay} from '@/lib/report-dates';
 import '@/styles/overview.css';
 
 export async function Overview({locale,context,query}:PageProps){
  const {db,org,locations,member,user,writable}=context,t=privateCopy[locale],base=`/${locale}/app/o/${org.slug}`;
  const selected=locations.find(l=>l.id===query.location),finance=member.role!=='instructor',now=new Date();
- const today=new Intl.DateTimeFormat('sv-SE',{timeZone:org.timezone}).format(now),from=today.slice(0,8)+'01';
+ const today=calendarDay(org.timezone,now),from=today.slice(0,8)+'01';
  const recentSince=new Date(now.getTime()-7*86400000).toISOString();
  const scopedClasses=db.from('class_sessions').select('id,location_id,title,discipline,starts_at,duration_minutes')
   .eq('organization_id',org.id).in('location_id',selected?[selected.id]:locations.map(l=>l.id)).eq('status','scheduled');
@@ -70,7 +71,7 @@ export async function Overview({locale,context,query}:PageProps){
     {firstStudent&&studentAction}
     {firstClass?classAction:<>
      {registerAction}
-     <Link className="button button-outline" href={`${base}/photos`}><Camera size={18} aria-hidden/>{writable?tr(locale,'Foto de clase','Class photo','Fotografia de aula'):tr(locale,'Ver fotos','View photos','Ver fotografias')}</Link>
+     <Link className="button button-outline" href={`${base}/photos`}><Camera size={18} aria-hidden/>{writable?tr(locale,'Foto de clase','Class photo','Foto da aula'):tr(locale,'Ver fotos','View photos','Ver fotografias')}</Link>
     </>}
     {!firstStudent&&studentAction}
     {firstStudent&&<Link className="button button-text" href={`${base}/students/import`}>{importStudents}</Link>}
@@ -104,6 +105,6 @@ export async function Overview({locale,context,query}:PageProps){
    </div>)}
   </dl>
   {finance&&<p className="overview-money-note">{tr(locale,'Los ingresos incluyen cuotas y material registrados, menos las devoluciones del mes.','Income includes recorded fees and equipment payments, less refunds made this month.','Os recebimentos incluem quotas e material registados, menos os reembolsos do mês.')}</p>}
-  <OverviewInsights key={query.location||'all'} data={checked(insightsResult) as unknown as Insights} locale={locale} base={base} locations={locations.map(l=>({id:l.id,name:l.name}))} timezone={org.timezone}/>
+  <OverviewInsights key={query.location||'all'} data={checked(insightsResult) as unknown as Insights} locale={locale} base={base} locations={locations.map(l=>({id:l.id,name:l.name}))} timezone={org.timezone} today={today}/>
  </div>;
 }

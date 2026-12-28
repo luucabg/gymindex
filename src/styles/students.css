@@ -13,10 +13,12 @@ th[aria-sort] .student-sort-link{color:var(--blue)}
 .previous-discipline:last-child{border-bottom:0}
 .previous-discipline h3{margin:0 0 12px}
 .previous-discipline .app-form{margin-top:16px}
+.student-directory-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.students-filters>.button { min-height:46px; }
 .students-filters { display:flex; align-items:flex-end; flex-wrap:wrap; gap:12px; padding:20px; border:1px solid var(--line); border-radius:12px; background:white; }
 .students-filters>label { display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--muted); flex:1 1 140px; }
 .students-filters>.student-search { flex:2 1 240px; }
-.students-filters input,.students-filters select { width:100%; min-height:46px; background:white; border:1px solid #cfd5dd; border-radius:7px; padding:10px 12px; font:inherit; font-size:14px; color:var(--ink); }
+.students-filters input,.students-filters select { width:100%; min-width:0; min-height:46px; background:white; border:1px solid #cfd5dd; border-radius:7px; padding:10px 12px; font:inherit; line-height:1.4; font-size:14px; color:var(--ink); }
 .student-search>span:last-child { position:relative; }
 .student-search svg { position:absolute; left:12px; top:14px; color:var(--muted); }
 .student-search input { padding-left:39px; }
@@ -44,8 +46,8 @@ th[aria-sort] .student-sort-link{color:var(--blue)}
 .student-sports>span { display:flex; gap:8px; align-items:center; font-size:12px; }
 .student-sports i { display:block; width:6px; height:30px; border:1px solid #77849733; border-radius:3px; flex:none; }
 .student-sports small { font-size:11px; line-height:1.4; margin:2px 0 0; color:var(--muted); }
-.student-status>.status-pill { margin:3px; }
-.student-open a { gap:6px; font-size:12px; color:var(--blue); white-space:nowrap; }
+.student-status>.status-pill { margin-block:3px; }
+.student-open a { display:inline-flex; align-items:center; vertical-align:middle; gap:6px; font-size:12px; color:var(--blue); white-space:nowrap; }
 .student-empty { padding:36px 20px; display:flex; flex-direction:column; align-items:flex-start; gap:16px; border:1px dashed #cfd5dd; border-radius:12px; background:white; }
 .student-empty>svg { color:var(--blue); }
 .student-empty h2 { font-size:20px; }
@@ -118,6 +120,15 @@ th[aria-sort] .student-sort-link{color:var(--blue)}
  .students-filters input,.students-filters select { font-size:16px; }
  .students-filters>.student-search { flex-basis:100%; }
  .students-filters>.button { width:100%; }
+}
+@media (max-width:720px) {
+ .student-directory-actions { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .student-directory-actions>.button { min-height:48px; gap:7px; padding:8px; }
+}
+@media (max-width:359px) {
+ .student-directory-actions { grid-template-columns:1fr; }
+}
+@media (max-width:1100px) {
  .student-table-wrap { border:0; background:none; overflow:visible; }
  .student-table { display:block; min-width:0; border:0; }
  .student-table thead { display:none; }
@@ -141,7 +152,7 @@ th[aria-sort] .student-sort-link{color:var(--blue)}
 .student-status>a{display:inline-flex;align-items:center;min-height:44px;border-radius:6px}
 .student-status>a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .student-create-dialog[open]{display:flex;flex-direction:column}.student-create-dialog::backdrop{background:#18213099}body:has(.student-create-dialog[open]){overflow:hidden}
-.student-create-dialog>header{display:flex;gap:20px;justify-content:space-between;padding:24px;border-bottom:1px solid var(--line);flex:none}.student-create-dialog h2{font-size:24px;margin:0}.student-create-dialog header p{font-size:13px;line-height:1.6;color:var(--muted);margin:8px 0 0;max-width:48ch}.student-create-dialog header button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:white;flex:none;cursor:pointer}
+.student-create-dialog>header{display:flex;align-items:center;gap:20px;justify-content:space-between;padding:24px;border-bottom:1px solid var(--line);flex:none}.student-create-dialog h2{font-size:24px;margin:0}.student-create-dialog header p{font-size:13px;line-height:1.6;color:var(--muted);margin:8px 0 0;max-width:48ch}.student-create-dialog header button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:white;flex:none;cursor:pointer}
 .student-create-content{overflow-y:auto;overscroll-behavior:contain;padding:24px;min-height:0}.student-create-content .student-details-editor{border:0;padding:0;margin:0;max-width:none}.student-create-content .student-details-editor>h2{display:none}
 @media(max-width:720px){.student-create-dialog{width:100%;max-width:100%;max-height:100dvh;height:100dvh;margin:0;border:0;border-radius:0}.student-create-dialog>header{padding:20px 16px;padding-top:max(20px,env(safe-area-inset-top))}.student-create-content{padding:20px 16px max(24px,env(safe-area-inset-bottom))}.student-create-content .button{width:100%;min-height:48px}}
 @media(prefers-reduced-motion:no-preference){.student-create-dialog[open]{animation:student-create-in .16s ease-out}}@keyframes student-create-in{from{transform:translateY(8px);opacity:.8}to{transform:none;opacity:1}}

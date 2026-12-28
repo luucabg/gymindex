@@ -22,9 +22,16 @@ test('Reports and owner exports download real scoped data and recover from an in
  await expect(page.locator('main h1')).toHaveText('Cuotas y cobros');
  await page.goto(`${owner.base}/reports?from=${today}&to=${today}`);
  await expect(page.locator('.app-stats').first()).toContainText('10,00');
- const [report]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'Exportar pagos de cuotas (CSV)',exact:true}).click()]);
+ const exportReport=page.getByRole('link',{name:'Exportar pagos de cuotas (CSV)',exact:true});
+ await page.route('**/api/reports?*',route=>route.fulfill({status:422,json:{error:'report_limit_use_date_range'}}),{times:1});
+ await exportReport.click();
+ await expect(page.locator('main').getByRole('alert')).toContainText('periodo más corto');
+ await expect(page.locator('main h1')).toHaveText('Informes');
+ const [report]=await Promise.all([page.waitForEvent('download'),exportReport.click()]);
+ await expect(page.locator('main').getByRole('alert')).toHaveCount(0);
  expect(await readFile((await report.path())!,'utf8')).toContain('"1000","EUR","cash","Registro ficticio de exportación"');
- await page.getByLabel('Desde',{exact:true}).fill('2027-01-01');await page.getByRole('button',{name:'Actualizar',exact:true}).click();await expect(page.locator('main').getByRole('alert')).toContainText('Elige fechas válidas');
+ const tomorrow=new Date(Date.parse(today)+86400000).toISOString().slice(0,10);
+ await page.getByLabel('Desde',{exact:true}).fill(tomorrow);await page.getByRole('button',{name:'Actualizar',exact:true}).click();await expect(page.locator('main').getByRole('alert')).toContainText('Elige fechas válidas');
  await expect(page.getByRole('link',{name:'Exportar pagos de cuotas (CSV)',exact:true})).toHaveCount(0);
  await page.goto(`${owner.base}/settings#data-export`);const block=page.locator('#data-export');
  await page.route('**/api/organization-export?*',route=>route.request().url().includes('table=students')?route.abort():route.continue());

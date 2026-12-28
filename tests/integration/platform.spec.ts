@@ -77,7 +77,12 @@ test('platform MFA, pilot invitation, first location and administrator navigatio
   const name=`Piloto sintético ${recipient.id.slice(0,8)}`;
   await page.getByLabel('Nombre',{exact:true}).fill(name);
   await page.getByLabel('Correo electrónico',{exact:true}).fill(recipient.email);
-  await page.getByRole('combobox',{name:'País',exact:true}).selectOption('IE');
+  const market=page.getByRole('combobox',{name:'País',exact:true});
+  await expect(market.locator('option[value="RU"]')).toHaveCount(0);
+  await market.selectOption('GE');
+  await expect(page.getByRole('combobox',{name:'Zona horaria',exact:true})).toHaveValue('Asia/Tbilisi');
+  await expect(page.locator('#pilot a[href*="/legal/countries"]')).toHaveAttribute('href','/es/legal/countries?country=GE');
+  await market.selectOption('IE');
   await page.getByRole('combobox',{name:'Zona horaria',exact:true}).selectOption('Europe/Dublin');
   await page.getByRole('button',{name:'Guardar',exact:true}).click();
   await expect(page.getByRole('cell',{name,exact:true})).toBeVisible();

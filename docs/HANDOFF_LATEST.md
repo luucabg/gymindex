@@ -1,5 +1,71 @@
 # Entrega y reanudación
 
+## 28/12/2026. Comprobación de Supabase de staging
+
+El conector confirmó el proyecto y URL previstos en `src/lib/payments/staging-policy.mjs`, estado `ACTIVE_HEALTHY`, 75 tablas públicas con RLS y 113 versiones de migración. El contraste usa el número de versión, 15 entradas sin nombre impiden comparar todos los nombres. No se comprobó la igualdad de cada sentencia. La presencia de RLS no demuestra por sí sola el aislamiento entre academias.
+
+Auth respondió 200 en salud y configuración. Las altas públicas están desactivadas y la confirmación por correo está activa. Playwright, sin sesión, comprobó el regreso al acceso desde los tres paneles y la respuesta a invitaciones sin código. El registro publicado conserva `2026-10-31`. La base aún no reconoce `2026-12-28` en el registro ni en la aceptación de academia. Falta la migración 114, incluida la regla de mercado. Verificar copia y configuración antes de aplicarla y publicar después los formularios compatibles.
+
+### Recorrido con una academia ficticia
+
+Se creó un usuario sintético confirmado desde Auth de `gymindex-staging` sin habilitar el registro público ni enviar correo. La aplicación alojada aceptó el inicio de sesión. Se guardó la academia ficticia con la versión publicada de las condiciones. Tras «Guardar y salir», un segundo acceso retomó el alta en la sede pendiente. Se creó una sede de Madrid, un alumno y una clase de BJJ de 60 minutos. Tras recargar, el borrador conservaba la marca de asistencia. La lista guardada y la ficha mostraron una asistencia y una hora. El alumno no tenía plan, por lo que la aplicación registró avisos de falta de plan y asistencia sin cobertura.
+
+Se subió el icono del calendario como foto ficticia desde la web de pruebas. El archivo WebP de 256 × 256 y 5.334 bytes se leyó tras recargar. Al quitarlo, la ficha perdió la referencia y el registro caducó. A las 03:08 UTC el proceso de archivos informó de un objeto tratado sin fallos y Supabase lo marcó `deleted` con un intento. No se consultó el bucket directamente ni se activó el reconocimiento facial.
+
+La aplicación de staging registró una cuota puntual de 12,50 € con apuntes manuales de 5 € y 7,50 €. Se comprobó el código local en un servidor temporal con la URL y la clave pública de staging, sin correo, proveedores de pago, almacenamiento ni clave administrativa locales. Se reprodujo el formulario de pago activo con saldo cero. La [corrección local](UX_UI_AUDIT.md) se probó en esa misma cuenta con una devolución manual ficticia de 2,50 € y dos apuntes de 1 € y 1,50 €. Tanto la base como el informe suman 15 € brutos, 2,50 € devueltos y 12,50 € netos. El CSV de pagos exportó los cuatro ingresos brutos, en céntimos. La academia no generó operaciones con proveedores ni movió dinero.
+
+También se creó un artículo con tres unidades, se reservó una y se canceló la reserva. El saldo final comprobado en PostgreSQL fue de tres unidades, cero reservadas y cero movimientos de dinero de material. Se comprobó el acceso a Sedes, Configuración y Fotos de clase. El área de alumno pidió una invitación y el panel de plataforma mostró 404 al propietario de la academia.
+
+La cuenta y los datos sintéticos permanecen en staging. La comprobación no cubre la entrega real de correo, los permisos de un instructor, el acceso positivo de un operador ni el pago externo. `tests/local-environment.ts` limita `test:private` a `gymindex-local` en el puerto 54321. En este equipo no hay motor de contenedores disponible ni pila local en ese puerto. No conectar esa batería a la base alojada.
+
+Controles del cambio local con Node 24. Pasaron `npm test` (162 pruebas), `npm run typecheck`, `npm run lint`, `npm run build` y `git diff --check` en los archivos revisados. Se amplió `tests/integration/academy.spec.ts`. El caso se ejecutó manualmente con Auth y PostgreSQL de pruebas. Los dos CSV sintéticos comprobados se conservan en `.local/`, fuera del repositorio. El servidor temporal se detuvo y los puertos 3000 y 3001 volvieron a responder HTTP 200. No se publicó código ni se aplicaron migraciones en esta comprobación.
+
+### Integridad y procesos antes de crear la academia ficticia
+
+Se consultaron recuentos de 152 alumnos, 108 clases, nueve asistencias, 33 pagos, seis filas de existencias y nueve vínculos con cuentas. Sin incidencias en los cruces revisados de sede, alumno, clase, organización y moneda ni duplicados de asistencia por clase y alumno o de referencia de cobro por cuenta. Sin existencias negativas ni reservas por encima del inventario. Estos recuentos no verifican los recorridos de escritura desde la aplicación.
+
+Los diez trabajos programados activos registraron ejecuciones correctas de SQL en las últimas 24 horas. A las 02:48 UTC, las seis horas de respuestas de facturación en `net._http_response` mostraron 72 HTTP 503 con `events_require_attention`. Los ciclos procesaron 30 trabajos y declararon cero fallos nuevos en su contador. El controlador `src/lib/payments/worker.ts` conserva la alerta si encuentra eventos fallidos con cinco intentos agotados. Esos 72 eventos históricos son distintos de las 72 llamadas al proceso.
+
+- Square Sandbox acumula 44 eventos `square_reconciliation_failed` de cuatro contratos. Los cuatro tienen referencias de factura y pago, ninguna cuota en Gymindex y la baja de fin de periodo pendiente de sincronización desde el 08/11. La fecha efectiva coincide con el inicio. En una prueba puntual de PGlite hasta la migración 113, con los datos sintéticos de `square-cancellation-coverage.test.ts` y la baja antes de la primera factura, Madrid y Dublín rechazaron los dos intentos con `invoice_after_cancellation_requires_review` y conservaron cero cuotas. La función de staging tiene la misma protección. El error genérico remoto no permite confirmar la causa. Contrastar el historial en Square antes de intervenir.
+- Otros 18 eventos de Square registran `square_period_unverified` y tres `square_unmapped_resource`. Los contratos asociados se sincronizaron después. Mantener la evidencia hasta verificar cada operación. Los siete eventos de Stripe Sandbox tienen `unmapped_operation`. No se relanzó ni se modificó ningún evento.
+- Los 2.852 correos pendientes eran de dominios de prueba sin destinatarios elegibles. Los nueve objetos de archivo existentes figuraban eliminados. En staging, `/images/email-logo.png` responde 200 con la versión anterior y las ilustraciones de acceso, calendario, documento, carta y equipo responden 404. Publicarlas y comprobarlas antes de cambiar las plantillas. Son recursos públicos de la web, independientes de R2.
+
+## 28/12/2026. Alineación de la interfaz en local
+
+La [auditoría](UX_UI_AUDIT.md) recoge los tamaños, idiomas y capturas. Los botones de Alumnos ya no heredan la distribución del Resumen. En la tabla de la demo se mantienen el texto del grado y los importes junto a su encabezado. La prueba `tests/e2e/alignment.spec.ts` cubre el acceso, las invitaciones, la instalación y las dos tablas estrechas.
+
+Han pasado las 162 pruebas unitarias, ESLint, TypeScript, la compilación y `git diff --check`. La primera ejecución de Playwright en Chrome dio 96 de 100. Se corrigió el texto accesible del grado en la demo. Las dos pruebas de esa tabla y los dos accesos que habían agotado el tiempo de espera pasaron con un trabajador, sin aumentar los tiempos ni relajar las comprobaciones.
+
+La revisión de los paneles privados usó datos locales ficticios de solo lectura. Sin modificaciones de datos, migraciones ni envíos en esta revisión. Sigue pendiente verificar sesiones de Supabase en un entorno aislado, configuración y copia de recuperación antes de publicar.
+
+## 28/12/2026. Correos en local
+
+Abrir `.local/correos/index.html` o ejecutar `node scripts/preview-emails.mjs --serve` con Node 24. La [guía de correo](EMAIL_OPERATIONS.md) describe la regeneración de los gráficos y las seis plantillas de Auth. La galería tiene 23 ejemplos en tres idiomas sin envío ni acciones externas. El rediseño no cambia las dependencias, la cola, los proveedores ni la base de datos.
+
+Han pasado 162 pruebas unitarias, las seis comprobaciones de Playwright de `tests/e2e/email-templates.spec.ts`, ESLint, TypeScript, la compilación y `git diff --check`. El servidor local ha devuelto los seis PNG esperados. La comprobación de Auth usa los documentos generados con valores ficticios. Falta la pila local aislada para probar el envío y el consumo de enlaces. Antes de publicar, verificar la configuración de Vercel y Supabase y la copia de recuperación. No se han aplicado plantillas al servicio alojado.
+
+## 28/12/2026. Revisión legal internacional en local
+
+La [guía operativa](LEGAL_REVIEW_2026-12-28.md) separa las obligaciones del titular, de la academia y del proveedor. Contiene las fuentes, los criterios de incidente y las dudas que requieren revisión local. En el área pública, abrir `/es/legal/countries?country=GE` y cambiar a BR, ES o RU. Para comparar con octubre usar `/es/legal/terms?version=2026-10-31`. En el área del alumno se conserva `/es/student-terms?version=2026-10-19-r2`.
+
+La migración `202612280114_regional_legal_terms.sql` es previa a los formularios del 28/12. Se probó solo en PGlite. Conserva los registros históricos, distingue la aceptación del alumno y cierra las nuevas altas declaradas en Rusia. Se comprobó que la definición del cuerpo de los documentos de 31/10 coincide con la de `1fea4de`. La guía de un país no equivale a habilitación comercial. El correo de desistimiento requiere envío por el usuario y no es una función de tramitación con acuse.
+
+Con Node 24 pasaron las 159 pruebas unitarias y las 141 de base de datos con concurrencia 2. En `npm run test:e2e -- --workers=2` pasaron 88 de 90. Los dos tiempos de espera al abrir el acceso y cambiar su idioma se resolvieron al ejecutar `--last-failed --workers=1` con los mismos límites. `npm run db:types` no produjo cambios de esquema en TypeScript. `npm run lint` y `npm run typecheck` pasaron.
+
+`npm run build` terminó correctamente. En móvil se verificaron los enlaces por sección, la vuelta del archivo a la versión vigente conservando Georgia y la visibilidad del texto georgiano en el modo de impresión.
+
+No se han aplicado migraciones a servicios alojados. Verificar los datos identificativos, la revisión jurídica, los proveedores y el entorno de Supabase aislado antes de publicar. En este equipo siguen pendientes la comprobación de la configuración de Vercel y la copia actual de producción.
+
+## 28/12/2026. Revisión funcional sobre `1fea4de`
+
+Los cambios de asistencia, informes, fechas, importación de fichas y acceso están en el árbol de trabajo local. Se mantuvieron el diseño, las migraciones, los proveedores y el fichero de versiones de dependencias. El día del pago manual y su visualización corresponden a la sede de la cuota. Los informes mantienen el calendario de la organización que usan las funciones SQL.
+
+Con Node 24 pasaron `npm test` (158), `npm run test:db` (139 en PGlite), `npm run test:e2e -- --workers=2` (86 en Chrome de escritorio y emulación móvil), `npm run lint`, `npm run typecheck` y `npm run build`. En Windows la primera ejecución en paralelo dejó bloqueado un directorio temporal de una prueba. La prueba aislada y la suite completa con temporales locales pasaron. [Comprobaciones visuales y datos de prueba](UX_UI_AUDIT.md).
+
+`npm run test:private -- --list` se detuvo en la comprobación de entorno. Falta la instancia aislada de Supabase. Con esa instancia disponible, ejecutar los recorridos de `attendance-register`, `overview` y `report-export` con cuentas ficticias. Reservar el puerto 3001 para el servidor de integración al realizar la prueba.
+
+Sin publicación en staging ni en producción. En este equipo no se pudo comprobar la configuración de Vercel ni una copia actual de producción en la ubicación documentada. Validar ambos requisitos antes de publicar y comprobar el resultado del despliegue. No se realizaron cobros ni operaciones con alumnos reales.
+
 ## 30/11/2026. Diplomas de academia y copias
 
 La migración aditiva `202611300113` permite consultar el diploma al personal de la academia con acceso a la ficha y al alumno adulto vinculado. Retirar la confirmación impide nuevas descargas. El PDF se genera al solicitarlo. Los nombres que requieren otras fuentes disponen de una vista imprimible con las del navegador. [Pruebas y alcance](RELEASE_READINESS.md).

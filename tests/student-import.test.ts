@@ -9,6 +9,16 @@ test('student CSV handles UTF-8, translated columns, delimiters and quoted conte
  assert.ok(studentCsvTemplate('es','=1+1').includes('"\'=1+1"'));
  assert.equal(parseStudentCsv('external_id,name,discipline\n001,"Alex\nEjemplo",BJJ')[0].name,'Alex\nEjemplo');
 });
+test('student CSV reads the first non-empty header and preserves physical line numbers',()=>{
+ const [row]=parseStudentCsv('\uFEFF \r\n\tid_externo;nombre;disciplina\r\n001;"Alex, Jr";BJJ');
+ assert.equal(row.line,3);
+ assert.equal(row.name,'Alex, Jr');
+ for(const newline of ['\r','\n','\r\n']){
+  const rows=parseStudentCsv(['external_id,name,discipline','001,"A; B','C",BJJ','002,Jo,Judo'].join(newline));
+  assert.equal(rows[0].name,'A; B'+newline+'C');
+  assert.equal(rows[1].line,4);
+ }
+});
 test('student CSV refuses ambiguous, financial, malformed and excessive input',()=>{
  for(const csv of ['name,discipline\nAlex,BJJ','external_id,name,discipline,debt\n1,Alex,BJJ,10','external_id,name,name,discipline\n1,Alex,Alex,BJJ','external_id,name,discipline\n1,"Alex,BJJ','external_id,name,discipline\n1,"Alex"x,BJJ','external_id,name,discipline\n1,Alex,BJJ,extra'])assert.throws(()=>parseStudentCsv(csv));
  assert.throws(()=>parseStudentCsv(' '.repeat(IMPORT_MAX_BYTES+1)),/file_size/);

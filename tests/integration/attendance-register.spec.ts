@@ -3,6 +3,54 @@ import {randomUUID} from 'node:crypto';
 import {mkdirSync} from 'node:fs';
 import {academy,identity,invitation,login,maintenance} from './fixtures';
 
+test('History keeps the selected class, discipline and unsaved marks when inactive pupils are hidden',async({page})=>{
+ const owner=await academy(),active=randomUUID(),inactive=randomUUID();
+ const scope={p_org:owner.org.id,p_location:owner.location};
+ expect((await owner.db.rpc('save_student',{...scope,p_id:active,p_name:'Alex Prueba',p_discipline:'BJJ',p_grade:'White'})).error).toBeNull();
+ expect((await owner.db.rpc('save_student_discipline',{p_student:active,p_discipline:'Judo',p_grade:'Green',p_degrees:0,p_since:null,p_active:true,p_revision:0})).error).toBeNull();
+ expect((await owner.db.rpc('save_student',{...scope,p_id:inactive,p_name:'Bea Prueba',p_discipline:'Judo',p_grade:'White',p_active:false})).error).toBeNull();
+ const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'});
+ for(const offset of [-1,1]){
+  const date=day.format(new Date(Date.now()+offset*86400000));
+  expect((await owner.db.rpc('save_session',{...scope,p_id:randomUUID(),p_title:offset<0?'Judo anterior':'Judo futuro',p_discipline:'Judo',p_local_start:date+'T16:00',p_duration:60})).error).toBeNull();
+ }
+ const filters=new URLSearchParams({view:'history',q:'Judo',location:owner.location});
+ await login(page,owner,owner.base);
+ await page.goto(owner.base+'/classes?'+filters);
+ const results=page.locator('main .app-table tbody tr a');
+ await expect(results).toHaveText(['Judo anterior']);
+ await results.click();
+ const rows=page.locator('.attendance-rows li'),alex=rows.filter({hasText:'Alex Prueba'}),bea=rows.filter({hasText:'Bea Prueba'});
+ await expect(alex.locator('.attendance-identity small')).toHaveText('Verde');
+ const toggle=page.locator('main a[href*="include_inactive="]').first();
+ await toggle.click();
+ await bea.getByRole('button').click();
+ await alex.getByRole('button').click();
+ await toggle.click();
+ const form=page.locator('.attendance-form'),submit=form.locator('button[type="submit"]');
+ await expect(bea).toHaveCount(0);
+ await expect(submit).toBeDisabled();
+ await expect(form.getByRole('alert')).toContainText('marcas');
+ expect(JSON.parse(await form.locator('input[name="changes"]').inputValue())).toEqual([{student_id:active,present:true}]);
+ await toggle.click();
+ await expect(bea.getByRole('button',{name:'Quitar presencia'})).toBeVisible();
+ await toggle.click();
+ await form.getByRole('button',{name:'Descartar marcas ocultas'}).click();
+ await expect(submit).toBeEnabled();
+ await expect(alex.getByRole('button',{name:'Quitar presencia'})).toBeVisible();
+ await page.locator('main .back-link').last().click();
+ await expect(results).toHaveText(['Judo anterior']);
+ for(const [key,value] of filters)expect(new URL(page.url()).searchParams.get(key)).toBe(value);
+ await page.locator('.filter-form input[name="q"]').fill('Sin coincidencias');
+ await page.locator('.filter-form').getByRole('button').click();
+ await page.getByRole('link',{name:'Limpiar filtros'}).click();
+ await expect(results).toHaveText(['Judo anterior']);
+ const clean=new URL(page.url()).searchParams;
+ expect(clean.get('view')).toBe('history');
+ expect(clean.get('location')).toBe(owner.location);
+ expect(clean.has('q')).toBe(false);
+});
+
 test('Today opens the current class and a stale save preserves the marks for review after reload',async({page,browser},info)=>{
  const owner=await academy(),coach=await identity('register-coach');
  const students=[{id:randomUUID(),name:'Ángela de prueba'},{id:randomUUID(),name:'Víctor de prueba'}];

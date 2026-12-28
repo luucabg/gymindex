@@ -15,10 +15,11 @@ export async function saasCheckout(db:SupabaseClient<Database>,system:SupabaseCl
   if((request.environment||'sandbox')!==(live?'live':'sandbox')||(request.account_id&&request.account_id!==process.env.STRIPE_EXPECTED_ACCOUNT_ID)||live&&![2,3].includes(request.checkout_version||0))throw new Error('provider_identity_mismatch');
   const [account,organization,locations]=await Promise.all([
    db.from('saas_accounts').select('stripe_customer_id').eq('organization_id',org).single(),
-   db.from('organizations').select('slug,locale').eq('id',org).single(),
+   db.from('organizations').select('slug,locale,country').eq('id',org).single(),
    db.from('locations').select('id',{count:'exact',head:true}).eq('organization_id',org).eq('active',true),
   ]);
   if(account.error||organization.error||locations.error)throw new Error('account_unavailable');
+  if(organization.data.country==='RU')throw new Error('country_unavailable');
   const customer=account.data.stripe_customer_id||(await stripe.customers.create({email:request.email,metadata:{gymindex_organization:org}},{idempotencyKey:`gymindex-customer-${org}`})).id;
   const bound=request.account_id?await system.rpc('bind_saas_identity',{p_org:org,p_customer:customer,p_account:request.account_id,p_environment:request.environment!}):await system.rpc('bind_saas_customer',{p_org:org,p_customer:customer});
   if(bound.error)throw new Error('customer_assignment_conflict');

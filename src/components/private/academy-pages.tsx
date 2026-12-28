@@ -26,7 +26,9 @@ import {LocationPhotoEditor} from "./location-photo";
 import { LocationSetup } from "./location-setup";
 import { coreAction } from "@/modules/core/actions";
 import { AcademySignOut } from "./academy-sign-out";
-import { checked,optional,type OrganizationContext,type Student,type Session,type Attendance } from "@/modules/core/data";
+import { checked,optional,type OrganizationContext,type Session } from "@/modules/core/data";
+import {attendanceRoster} from "@/modules/core/attendance-roster";
+import {beltName} from "@/lib/belts";
 
 export type PageProps={locale:Locale;context:OrganizationContext;query:Record<string,string|undefined>;id?:string};
 const basePath=({locale,context}:PageProps)=>`/${locale}/app/o/${context.org.slug}`;
@@ -53,7 +55,7 @@ export {Overview} from './overview-page';
 
 export {Students} from './students-page';
 
-function SessionTable(props:PageProps&{sessions:Session[]}){const {locale,context,sessions}=props;const t=privateCopy[locale];const base=basePath(props);return <div className="app-table-wrap"><table className="app-table"><thead><tr><th>{t.classes}</th><th>{t.start}</th><th>{t.status}</th></tr></thead><tbody>{sessions.map(s=><tr key={s.id}><td><Link href={`${base}/classes/${s.id}?${new URLSearchParams({list:classListSearch(props.query)})}`}>{s.title}</Link><small>{context.locations.find(l=>l.id===s.location_id)?.name} / {s.discipline}</small></td><td>{formatDate(s.starts_at,locale,context.locations.find(l=>l.id===s.location_id)?.timezone||context.org.timezone)}</td><td><span className={`status-pill ${s.status==="completed"?"good":""}`}>{t[s.status]}</span></td></tr>)}</tbody></table></div>;}
+function SessionTable(props:PageProps&{sessions:Session[]}){const {locale,context,sessions}=props;const t=privateCopy[locale];const base=basePath(props);return <div className="app-table-wrap operation-table"><table className="app-table"><thead><tr><th>{t.classes}</th><th>{t.start}</th><th>{t.status}</th></tr></thead><tbody>{sessions.map(s=><tr key={s.id}><td><Link href={`${base}/classes/${s.id}?${new URLSearchParams({list:classListSearch(props.query)})}`}>{s.title}</Link><small>{context.locations.find(l=>l.id===s.location_id)?.name} / {s.discipline}</small></td><td data-label={t.start}>{formatDate(s.starts_at,locale,context.locations.find(l=>l.id===s.location_id)?.timezone||context.org.timezone)}</td><td data-label={t.status}><span className={`status-pill ${s.status==="completed"?"good":""}`}>{t[s.status]}</span></td></tr>)}</tbody></table></div>;}
 export async function Classes(props:PageProps){
  const {locale,context,query,id}=props;const {db,org,locations,writable}=context;const t=privateCopy[locale];const base=basePath(props);
  if(!locations.length&&!id)return <LocationRequired locale={locale} context={context} title={t.classes}/>;
@@ -70,31 +72,35 @@ export async function Classes(props:PageProps){
  const hasSchedule=!id&&view==='sessions';
  let request=db.from("class_sessions").select("*",{count:"exact"}).eq("organization_id",org.id).order("starts_at",{ascending:hasSchedule}).order("id");if(id)request=request.eq("id",id);else{if(query.q)request=request.ilike("title",`%${query.q.slice(0,80).replace(/[%_]/g,"")}%`);}
  if(query.location)request=request.eq("location_id",query.location);
- const agendaStart=new Date();agendaStart.setTime(agendaStart.getTime()-6*60*60000);
- if(hasSchedule)request=request.gte("starts_at",agendaStart.toISOString());
- if(!id&&query.view==="pending")request=request.eq("photo_status","pending").eq("status","scheduled").lte("starts_at",new Date().toISOString());
+ const now=new Date();
+ if(hasSchedule)request=request.gte("starts_at",new Date(now.getTime()-6*60*60000).toISOString());
+ if(!id&&view==='history')request=request.lte("starts_at",now.toISOString());
+ if(!id&&view==='pending')request=request.eq("photo_status","pending").eq("status","scheduled").lte("starts_at",now.toISOString());
+ const resetHref=base+'/classes?'+classListSearch({view});
  const response=await request.range(page*25,page*25+24).returns<Session[]>();const sessions=checked(response);if(id&&!sessions[0])notFound();const session=id?sessions[0]:undefined;
- const records=session?checked(await db.from("attendance_records").select("student_id,session_id,present,updated_at").eq("session_id",session.id).returns<Attendance[]>()):[];
- // Include inactive pupils when explicitly reviewing attendance; presence is independent of access.
- const people=session?checked(await db.from("students").select("*").eq("organization_id",org.id).eq("location_id",session.location_id)
-  .or(query.include_inactive==="1"?"active.eq.true,active.eq.false":records.length?`active.eq.true,id.in.(${records.map(record=>record.student_id).join(",")})`:"active.eq.true").order("name").order("id").returns<Student[]>()):[]; const zone=locations.find(l=>l.id===session?.location_id)?.timezone||org.timezone;
- const classAccess=session&&people.length?checked(await db.rpc("student_access_status",{p_org:org.id,p_students:people.map(p=>p.id),p_at:session.starts_at,p_discipline:session.discipline})):[];
- const recordByStudent=new Map(records.map(record=>[record.student_id,record.present]));
- const accessByStudent=new Map(classAccess.map(status=>[status.student_id,status]));
+ const includeInactive=query.include_inactive==="1";
+ const people=session?await attendanceRoster(context,session,includeInactive):[];
+ const zone=locations.find(l=>l.id===session?.location_id)?.timezone||org.timezone;
+ const toggleParams=new URLSearchParams({include_inactive:includeInactive?'0':'1',list});
  const localDate=session?new Intl.DateTimeFormat("sv-SE",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).format(new Date(session.starts_at)).replace(" ","T"):"";
  return <><Heading title={session?.title||t.classes} subtitle={session?`${formatDate(session.starts_at,locale,zone)} (${zone})`:tr(locale,"Abre una sesión para pasar lista o cambiar solo esa fecha.","Open a session to take attendance or change just that date.","Abra uma sessão para registar presenças ou alterar apenas essa data.")}>{session?<span className="status-pill">{t[session.status]}</span>:writable&&<Link href={newHref} className="button button-blue"><Plus size={16}/>{tr(locale,"Añadir sesión puntual","Add one-off session","Adicionar sessão pontual")}</Link>}</Heading>
- {!session&&<>{tabs}<Filters {...props}/>{sessions.length?<SessionTable {...props} sessions={sessions}/>:query.q||query.location||page>0?<p className="app-notice">{t.noResults} <Link href={`${base}/classes`}>{t.reset}</Link></p>:<Empty title={t.emptyClasses} body={t.emptyClassesBody} href={newHref} label={t.addClass} kind="classes" enabled={context.writable}/>}
+ {!session&&<>{tabs}<Filters {...props}/>
+ {sessions.length?<SessionTable {...props} sessions={sessions}/>:
+  query.q||page>0?<p className="app-notice">{t.noResults} <Link href={resetHref}>{t.reset}</Link></p>:
+  view==='history'?<p className="app-notice">{tr(locale,'Todavía no hay clases anteriores.','There are no past classes yet.','Ainda não há aulas anteriores.')} <Link href={base+'/classes?view=sessions'}>{tr(locale,'Ver sesiones','View sessions','Ver sessões')}</Link></p>:
+  query.location?<p className="app-notice">{t.noResults} <Link href={resetHref} preserveLocation={false}>{t.allLocations}</Link></p>:
+  <Empty title={t.emptyClasses} body={t.emptyClassesBody} href={newHref} label={t.addClass} kind="classes" enabled={context.writable}/>}
  <Pagination locale={locale} query={query} page={page} count={response.count??0}/></>}
- {session&&<p className="field-hint"><Link href={base+'/classes/'+session.id+'?include_inactive='+(query.include_inactive==='1'?'0':'1')+'#attendance'}>{query.include_inactive==='1'?tr(locale,'Ocultar alumnos de baja sin asistencia','Hide inactive pupils without attendance','Ocultar alunos inativos sem presença'):tr(locale,'Mostrar también alumnos de baja','Also show inactive pupils','Mostrar também alunos inativos')}</Link></p>}
+ {session&&<p className="field-hint"><Link href={base+'/classes/'+session.id+'?'+toggleParams+'#attendance'}>{includeInactive?tr(locale,'Ocultar alumnos de baja sin asistencia','Hide inactive pupils without attendance','Ocultar alunos inativos sem presença'):tr(locale,'Mostrar también alumnos de baja','Also show inactive pupils','Mostrar também alunos inativos')}</Link></p>}
  {session&&<>
   <SessionPhoto locale={locale} session={session} writable={writable} zone={zone}/>
   {!people.length&&<Empty title={t.emptyStudents} body={t.emptyStudentsBody} href={`${base}/students#new`} label={t.addStudent} enabled={context.member.role!=="instructor"&&writable}/>}
   <AttendanceRegister key={session.id} locale={locale} session={session.id} organization={org.id} user={context.user.id}
     revision={session.attendance_revision} closed={session.status==="completed"} confirmed={Boolean(session.attendance_confirmed_at)} writable={writable&&session.status!=="cancelled"}
     students={people.map(student=>({
-      id:student.id,name:student.name,active:student.active,grade:student.grade,present:recordByStudent.get(student.id),
+      id:student.id,name:student.name,active:student.active,grade:student.grade?beltName(student.grade,locale):null,present:student.present,
       identity:<Link className="student-name" href={`${base}/students/${student.id}`}><StudentPhoto id={student.photo_id} name={student.name}/>{student.name}</Link>,
-      access:<AccessBadge locale={locale} status={accessByStudent.get(student.id)}/>,
+      access:<AccessBadge locale={locale} status={student.access}/>,
     }))}/>
   <PrivateFiles locale={locale} context={context} sessionId={session.id} locationId={session.location_id} cancelled={session.status==="cancelled"}/>
  </>}

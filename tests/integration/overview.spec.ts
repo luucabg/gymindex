@@ -39,6 +39,20 @@ test('overview shows real scoped totals and each action opens the matching recor
  await page.goto(a.base);await stats.locator('.income a').click();await expect(page).toHaveURL(/reports\?from=/);await expect(page.locator('.app-stats').first()).toContainText('70,00');
  await page.goto(`${a.base}?location=${a.second}`);await expect(stats.locator('.students .overview-stat-value')).toHaveText('1');await expect(stats.locator('.income .overview-stat-value')).toContainText('40,00');await expect(stats.locator('.clear .overview-stat-value')).toHaveText('0');
  await stats.locator('.students a').click();await expect(page).toHaveURL(new RegExp(`status=active.*location=${a.second}`));await expect(page.locator('.app-table')).toContainText('Alumno Mislata');await expect(page.locator('.app-table')).not.toContainText('Alumno Cork');
+ const scoped=a.base+'?location='+a.second;
+ await page.goto(scoped);
+ await page.locator('.income-bars button').nth(4).click();
+ await page.locator('.income-panel').getByRole('link',{name:'Ver informe'}).click();
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());
+ const previousEnd=new Date(Date.parse(today.slice(0,8)+'01')-86400000).toISOString().slice(0,10);
+ await expect(page.locator('main input[name="from"]')).toHaveValue(previousEnd.slice(0,8)+'01');
+ await expect(page.locator('main input[name="to"]')).toHaveValue(previousEnd);
+ expect(new URL(page.url()).searchParams.get('location')).toBe(a.second);
+ await page.goto(scoped);
+ await page.locator('.recent-movements').getByRole('link',{name:'Ver pagos'}).click();
+ await expect(page.locator('#received-payments')).toContainText('Alumno Mislata');
+ await expect(page.locator('#received-payments')).not.toContainText('Alumno Cork');
+ expect(new URL(page.url()).searchParams.get('location')).toBe(a.second);
  for(const [locale,label] of [['es','Alumnos activos'],['en','Active students'],['pt','Alunos ativos']]){
   await page.goto(a.base.replace('/es/',`/${locale}/`));await expect(stats).toContainText(label);await expect(page.locator('.overview-sessions li')).toHaveCount(2);
   await page.setViewportSize({width:320,height:800});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

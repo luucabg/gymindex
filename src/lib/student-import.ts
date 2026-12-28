@@ -17,7 +17,7 @@ const openingHeaders:Record<string,keyof Omit<ImportRow,'line'>>={previous_plan:
 export function parseStudentCsv(input:string,opening=false):ImportRow[] {
  if(new TextEncoder().encode(input).length>IMPORT_MAX_BYTES)throw new Error('file_size');
  const text=input.replace(/^\uFEFF/,'');
- const first=text.split(/\r?\n/,1)[0];
+ const first=text.trimStart().split(/[\r\n]/,1)[0];
  const delimiter=first.includes(';')?';':',';
  const records:{cells:string[];line:number}[]=[];
  let cells:string[]=[],cell='',quoted=false,closed=false,line=1,start=1;
@@ -25,7 +25,16 @@ export function parseStudentCsv(input:string,opening=false):ImportRow[] {
  const pushRow=()=>{pushCell();if(cells.some(Boolean))records.push({cells,line:start});cells=[];if(records.length>IMPORT_MAX_ROWS+1)throw new Error('row_limit');};
  for(let i=0;i<text.length;i++){
   const c=text[i];
-  if(quoted){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else{quoted=false;closed=true;}}else{cell+=c;if(c==='\n')line++;}continue;}
+  if(quoted){
+   if(c==='"'){
+    if(text[i+1]==='"'){cell+='"';i++;}
+    else{quoted=false;closed=true;}
+   }else{
+    cell+=c;
+    if(c==='\n'||(c==='\r'&&text[i+1]!=='\n'))line++;
+   }
+   continue;
+  }
   if(c===delimiter){pushCell();continue;}
   if(c==='\r'||c==='\n'){if(c==='\r'&&text[i+1]==='\n')i++;pushRow();line++;start=line;continue;}
   if(closed){if(c===' '||c==='\t')continue;throw new Error('csv_syntax');}

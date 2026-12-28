@@ -7,13 +7,13 @@ import {tr} from '@/content/private-app';
 import {academyCountries, countryTimezones, isAcademyCountry, type AcademyCountry} from '@/lib/geography';
 import {timezoneLabel} from './fields';
 
-export function OrganizationRegionFields({locale}: {locale: Locale}) {
+export function OrganizationRegionFields({locale,pilot=false}: {locale: Locale;pilot?:boolean}) {
  const [country, setCountry] = useState<AcademyCountry>('ES');
  const [timezone, setTimezone] = useState<string>(countryTimezones.ES[0]);
  const names = new Intl.DisplayNames([locale], {type: 'region'});
  return <>
   <div className="form-row">
-   <label>{tr(locale, 'País de la academia que contrata', 'Country of the subscribing academy', 'País da academia que contrata')}
+   <label>{pilot?tr(locale,'País','Country','País'):tr(locale, 'País de la academia que contrata', 'Country of the subscribing academy', 'País da academia que contrata')}
     <select name="country" value={country} onChange={event => {
      const next = event.target.value;
      if (!isAcademyCountry(next)) return;
@@ -21,7 +21,7 @@ export function OrganizationRegionFields({locale}: {locale: Locale}) {
      setTimezone(countryTimezones[next][0]);
     }}>{academyCountries.map(code => <option key={code} value={code}>{names.of(code)}</option>)}</select>
    </label>
-   <label>{tr(locale, 'Tu hora local', 'Your local time', 'A sua hora local')}
+   <label>{pilot?tr(locale,'Zona horaria','Time zone','Fuso horário'):tr(locale, 'Tu hora local', 'Your local time', 'A sua hora local')}
     <select name="timezone" value={timezone} onChange={event => setTimezone(event.target.value)}>
      {countryTimezones[country].map(zone => <option key={zone} value={zone}>{timezoneLabel(locale, zone)}</option>)}
     </select>

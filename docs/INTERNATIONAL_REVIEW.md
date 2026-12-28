@@ -1,5 +1,7 @@
 # Contratación internacional de gymindex
 
+La [revisión de 28 de diciembre](LEGAL_REVIEW_2026-12-28.md) amplía los controles para España, Brasil, Georgia y Rusia. Esta página conserva las decisiones de octubre.
+
 Revisión del 31 de octubre de 2026. La preparación por entorno se registra en RELEASE_READINESS.md. Este documento conserva las fuentes y los límites de la ampliación.
 
 ## Decisiones de implementación
