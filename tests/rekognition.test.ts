@@ -15,6 +15,17 @@ const identity=(account=config.accountId)=>({send:async()=>({Account:account})})
 // Unit tests explicitly authorize the intercepted transport, never external AWS.
 const rekognition=(config:FacialConfig,client:RekognitionClient,sts:STSClient)=>guardedRekognition(config,client,sts,async()=>{});
 const refs=[{face,student,collection,region:config.region}];
+
+test('hosted workers verify the exact dedicated principal, even within the same account',async()=>{
+ for(const env of ['staging','production']){
+  const provider=(principal?:string)=>rekognition({...config,namespace:'gymindex-'+env},sdk(async()=>{throw Error('unexpected');}),
+   {send:async()=>({Account:config.accountId,Arn:principal})} as unknown as STSClient);
+  const arn='arn:aws:iam::'+config.accountId+':user/gymindex-rekognition-';
+  await assert.rejects(provider().verify(),/invalid_provider_context/);
+  await assert.rejects(provider(arn+(env==='staging'?'production':'staging')).verify(),/invalid_provider_context/);
+  await provider(arn+env).verify();
+ }
+});
 test('An unexpected face count stops searches and an empty cohort never sends an image',async()=>{
  const commands:string[]=[];
  const provider=rekognition(config,sdk(async c=>{

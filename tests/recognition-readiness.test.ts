@@ -4,12 +4,17 @@ import {readFileSync} from 'node:fs';
 import {checkRecognitionInstallation,recognitionReadiness} from '../scripts/check-recognition-readiness.mjs';
 import {recognitionStatus,facialConfig,facialProductionRelease,productionFacialCandidateReady} from '../src/modules/recognition/config.ts';
 
-const location='12345678-1234-1234-1234-123456789abc',org='12345678-1234-1234-1234-123456789def';
+const location='12345678-1234-1234-1234-123456789abc';
 const env={APP_ENV:'staging',APP_URL:'https://staging.gymindex.app',NEXT_PUBLIC_SUPABASE_URL:'https://qvwxeownfajlfqtkrdtr.supabase.co',SUPABASE_SECRET_KEY:'synthetic-secret',CRON_SECRET:'s'.repeat(40),FACIAL_RECOGNITION_ENABLED:'true',FACIAL_PROVIDER:'rekognition',REKOGNITION_ACCOUNT_ID:'123456789012',REKOGNITION_REGION:'eu-central-1',REKOGNITION_ACCESS_KEY_ID:'synthetic-key',REKOGNITION_SECRET_ACCESS_KEY:'synthetic-aws-secret',REKOGNITION_DATA_USE_OPT_OUT_CONFIRMED:'true',OBJECT_STORAGE_PROVIDER:'r2',R2_ENDPOINT:'https://'+'a'.repeat(32)+'.eu.r2.cloudflarestorage.com',R2_BUCKET_NAME:'synthetic-private',R2_ACCESS_KEY_ID:'synthetic-r2-key',R2_SECRET_ACCESS_KEY:'synthetic-r2-secret'};
-const rows=()=>({locations:{id:location,organization_id:org,active:true},recognition_settings:{enabled:true,provider:'rekognition',reviewed_at:new Date().toISOString()},recognition_locations:{enabled:true,reviewed_at:new Date().toISOString(),match_threshold:99,analysis_remaining:20,analysis_expires_at:new Date(Date.now()+3600000).toISOString()},biometric_policies:[{id:'policy',country_code:'ES',controller_name:'Academia ficticia',controller_address:'Dirección ficticia',contact_email:'privacy@example.test'}],students:[{id:'student',photo_id:'photo'}],biometric_consents:[{student_id:'student',policy_id:'policy',revoked_at:null,valid_until:null,expires_at:null}],stored_objects:[{id:'photo',student_id:'student',purpose:'student_photo',status:'ready',expires_at:new Date(Date.now()+3600000).toISOString()}]});
-function database(data:Record<string,unknown>){
+const rows=()=>({location_active:true,organization_review:true,location_review:true,bounded_analysis_allowance:true,
+ database_switch_enabled:true,location_approval:true,analysis_available:true,reviewed_local_document:true,
+ participants_with_current_permission:true,reference_photo_with_permission:true});
+function database(data:Record<string,unknown>|null){
  const reads:string[]=[];
- return{reads,from(table:string){reads.push(table);const result={data:data[table],error:null};const builder={select(){return builder;},eq(){return builder;},is(){return builder;},in(){return builder;},maybeSingle:async()=>result,then(resolve:(v:unknown)=>unknown){return Promise.resolve(result).then(resolve);}};return builder;}};
+ return{reads,async rpc(name:string,args:{p_location:string}){
+  assert.equal(name,'facial_location_readiness');assert.equal(args.p_location,location);reads.push(name);
+  return {data,error:null};
+ }};
 }
 const identity=async()=>({Account:env.REKOGNITION_ACCOUNT_ID,Arn:`arn:aws:iam::${env.REKOGNITION_ACCOUNT_ID}:user/gymindex-rekognition-staging`,$metadata:{}});
 
@@ -32,7 +37,7 @@ test('photo attendance status follows the selected locations and never implies p
 });
 test('read-only staging audit reports configuration without authorizing activation or disclosing secrets',async()=>{
  const db=database(rows()),report=await recognitionReadiness(db,env,'staging',location,identity);
- assert.equal(report.configurationPassed,true);assert.equal(report.activationAllowed,false);assert.equal(db.reads.length,7);
+ assert.equal(report.configurationPassed,true);assert.equal(report.activationAllowed,false);assert.deepEqual(db.reads,['facial_location_readiness']);
  for(const secret of [env.SUPABASE_SECRET_KEY,env.REKOGNITION_ACCESS_KEY_ID,env.REKOGNITION_SECRET_ACCESS_KEY,env.R2_SECRET_ACCESS_KEY])assert.ok(!JSON.stringify(report).includes(secret));
  assert.ok(report.notVerified.includes('permission_identity_and_group_coverage'));
  const disabled=await recognitionReadiness(database(rows()),{...env,FACIAL_RECOGNITION_ENABLED:'false'},'staging',location,identity);
@@ -44,8 +49,8 @@ test('read-only staging audit reports configuration without authorizing activati
  assert.deepEqual(disabled.pending.preparation,[]);
 });
 test('revoked, expired or different-policy permissions and an exhausted budget block preparation',async()=>{
- for(const patch of [{revoked_at:new Date().toISOString()},{valid_until:'2020-01-01'},{expires_at:'2020-01-01'},{policy_id:'other-policy'},{student_id:'other-student'}]){
-  const data=rows();data.biometric_consents[0]={...data.biometric_consents[0],...patch} as typeof data.biometric_consents[0];data.recognition_locations.analysis_remaining=0;
+ for(const value of [false,null,undefined,'true',1]){
+  const data={...rows(),participants_with_current_permission:value,reference_photo_with_permission:value,bounded_analysis_allowance:false};
   const report=await recognitionReadiness(database(data),env,'staging',location,identity);
   assert.equal(report.configurationPassed,false);
   for(const id of ['bounded_analysis_allowance','participants_with_current_permission','reference_photo_with_permission'])assert.equal(report.checks.find((c:{id:string})=>c.id===id)?.status,'blocked');
@@ -55,8 +60,8 @@ test('revoked, expired or different-policy permissions and an exhausted budget b
  }
 });
 test('missing location, provider failure and a different AWS principal stay blocked',async()=>{
- const missing=rows();Object.assign(missing,{locations:null});const db=database(missing),report=await recognitionReadiness(db,env,'staging',location,async()=>{throw Error('secret diagnostic');});
- assert.deepEqual(db.reads,['locations']);assert.equal(report.configurationPassed,false);assert.ok(!JSON.stringify(report).includes('secret diagnostic'));
+ const db=database(null),report=await recognitionReadiness(db,env,'staging',location,async()=>{throw Error('secret diagnostic');});
+ assert.deepEqual(db.reads,['facial_location_readiness']);assert.equal(report.configurationPassed,false);assert.ok(!JSON.stringify(report).includes('secret diagnostic'));
  const wrong=await recognitionReadiness(database(rows()),env,'staging',location,async()=>({Account:env.REKOGNITION_ACCOUNT_ID,Arn:'arn:aws:iam::123456789012:user/other',$metadata:{}}));
  assert.equal(wrong.checks.find((c:{id:string})=>c.id==='dedicated_aws_principal')?.status,'blocked');
 });
@@ -69,10 +74,12 @@ test('production preparation pins the deployment and keeps real processing locke
  assert.equal(report.preparationPassed,true);
  assert.ok(report.pending.authorization.includes('release_authorization'));
 });
-test('a photo from another student, deleted or expired cannot pass the reference prerequisite',async()=>{
- for(const patch of [{student_id:'other'},{status:'deleted'},{expires_at:'2020-01-01'},{purpose:'class_photo'}]){
-  const data=rows();Object.assign(data.stored_objects[0],patch);const report=await recognitionReadiness(database(data),env,'staging',location,identity);
-  assert.equal(report.checks.find((c:{id:string})=>c.id==='reference_photo_with_permission')?.status,'blocked');assert.equal(report.configurationPassed,false);
+test('the readiness check blocks each missing capture gate and never calls the student profile API',async()=>{
+ for(const check of ['reference_photo_with_permission','database_switch_enabled','location_approval','analysis_available']){
+  const db=database({...rows(),[check]:false});
+  const report=await recognitionReadiness(db,env,'staging',location,identity);
+  assert.equal(report.configurationPassed,false);assert.equal(report.checks.find((c:{id:string})=>c.id===check)?.status,'blocked');
+  assert.deepEqual(db.reads,['facial_location_readiness']);
  }
 });
 test('production IAM preparation grants collection access only to the selected location',()=>{

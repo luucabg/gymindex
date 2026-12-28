@@ -1,5 +1,6 @@
 import Link from './academy-link';
-import {facialConfig,analysisAvailable} from '@/modules/recognition/config';
+import {facialConfig} from '@/modules/recognition/config';
+import {SupervisedCapture} from './supervised-capture';
 import {RecognitionStart,RecognitionRefresh,RecognitionPaused} from './recognition-controls';
 import {PrivatePhoto} from './private-photo';
 import {FileUpload} from './file-upload';
@@ -12,12 +13,13 @@ import {Check,ClipboardCheck} from 'lucide-react';
 export async function PrivateFiles({locale,context,sessionId,locationId,cancelled=false,attendanceHref}:{locale:Locale;context:OrganizationContext;sessionId:string;locationId:string;cancelled?:boolean;attendanceHref?:string}){
  const ready=storageConfigured();
  const config=ready&&facialConfig();
- const [setting,approved]=config?await Promise.all([
-  context.db.from('recognition_locations').select('enabled,analysis_remaining,analysis_expires_at').eq('location_id',locationId).maybeSingle(),
+ const [setting,approved,assignment]=config?await Promise.all([
+  context.db.rpc('available_facial_locations',{p_locations:[locationId]}),
   context.db.rpc('approved_facial_captures',{p_location:locationId}),
- ]):[null,null];
- if(setting?.error||approved?.error)throw Error('recognition_unavailable');
- const available=analysisAvailable(setting?.data);
+  context.writable&&!cancelled?context.db.rpc('supervised_capture_permit',{p_location:locationId,p_student:null,p_session:sessionId}).maybeSingle():null,
+ ]):[null,null,null];
+ const available=setting?.data?.includes(locationId)===true;
+ const permit=available?assignment?.data:null;
  const approvedIds=new Set((approved?.data??[]).filter(capture=>capture.session_id===sessionId).map(capture=>capture.object_id));
  const facial=approvedIds.size>0;
  const fileQuery=context.db.from('stored_objects').select('id,purpose,expires_at').eq('organization_id',context.org.id).eq('session_id',sessionId).eq('status','ready').gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false}).limit(10);
@@ -25,6 +27,7 @@ export async function PrivateFiles({locale,context,sessionId,locationId,cancelle
  const jobs=facial&&files.length?checked(await context.db.from('recognition_jobs').select('id,object_id,status').in('object_id',files.map(f=>f.id))):[];
  const pending=jobs.some(j=>['queued','processing'].includes(j.status));
  return <section id="class-photos" className={`app-editor${attendanceHref?' class-photo-task':''}`}><h2>{attendanceHref?tr(locale,'Foto de clase','Class photo','Fotografia de aula'):tr(locale,'Fotos privadas de esta clase','Private photos for this class','Fotografias privadas desta aula')}</h2>
+ {permit&&<SupervisedCapture key={permit.permit_id} permit={permit} kind="class" locale={locale}/>}
  <p className="field-hint">{tr(locale,'Las fotos de clase se guardan hasta 72 horas. La asistencia se conserva.','Class photos are kept for up to 72 hours. Attendance is kept.','As fotografias da aula são guardadas até 72 horas. As presenças mantêm-se.')}</p>
  {ready&&context.writable&&!cancelled?<FileUpload locale={locale} organizationId={context.org.id} locationId={locationId} sessionId={sessionId} purpose="class_photo"/>:<p className="field-hint">{cancelled&&context.writable?tr(locale,'La clase está cancelada.','This class is cancelled.','A aula está cancelada.'):!context.writable?tr(locale,'La carga de nuevas fotos está desactivada porque tu acceso es de solo consulta.','New photo uploads are disabled because your access is read only.','O carregamento de novas fotografias está desativado porque o seu acesso é só de consulta.'):tr(locale,'No se pueden subir archivos en este momento. Puedes seguir pasando lista.','File uploads are currently unavailable. You can still take attendance.','Não é possível carregar ficheiros neste momento. Pode continuar a registar presenças.')}</p>}
  {attendanceHref&&<div className="class-photo-next">

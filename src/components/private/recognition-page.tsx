@@ -30,8 +30,11 @@ export async function RecognitionPage({locale,context,query}:PageProps){
  const ids=[...new Set(candidates.map(c=>c.student_id).filter((id):id is string=>!!id))];
  const students=ids.length?checked(await db.from('students').select('id,name').in('id',ids)):[];
  const queued=jobs.filter(j=>['queued','processing'].includes(j.status));
- const settings=configured&&locationIds.length?checked(await db.from('recognition_locations')
-  .select('location_id,enabled,analysis_remaining,analysis_expires_at').eq('organization_id',org.id).in('location_id',locationIds)):[];
+ const [locations,available]=configured&&locationIds.length?await Promise.all([
+  db.from('recognition_locations').select('location_id,enabled,analysis_remaining,analysis_expires_at').eq('organization_id',org.id).in('location_id',locationIds),
+  db.rpc('available_facial_locations',{p_locations:locationIds}),
+ ]):[null,null];
+ const settings=(locations?.data??[]).map(s=>available?.data?.includes(s.location_id)?s:{...s,analysis_remaining:0});
  const status=recognitionStatus(configured,locationIds,settings);
  const processing=queued.some(j=>j.provider==='fixture'||analysisAvailable(settings.find(s=>s.location_id===j.location_id)));
  const heading={

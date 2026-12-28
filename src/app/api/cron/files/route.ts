@@ -15,7 +15,9 @@ export async function GET(request:Request){
  try{
   const db=systemClient();const purged=await db.rpc('purge_expired_biometric_consents');if(purged.error)throw new Error('consent_cleanup_failed');
   if(process.env.OBJECT_STORAGE_PROVIDER!=='r2'||!storageConfigured())return Response.json({error:'storage_not_configured'},{status:503,headers});
+  const permits=await db.rpc('purge_expired_capture_permits');
   const result=await cleanupExpiredFiles(db,storage());
+  if(permits.error)throw Error('capture_permit_cleanup_failed');
   await recordOperation(db,'files',result);
   return Response.json({...result,consentsRemoved:purged.data},{status:result.failed?503:200,headers});
  }

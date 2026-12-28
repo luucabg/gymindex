@@ -38,33 +38,15 @@ export async function recognitionReadiness(db,env,mode,location,identity=callerI
    check('dedicated_aws_principal',typeof caller.Arn==='string'&&caller.Arn===`arn:aws:iam::${env.REKOGNITION_ACCOUNT_ID}:user/gymindex-rekognition-${mode}`);
   }catch{check('aws_identity',false);check('dedicated_aws_principal',false);}
  }else{check('aws_identity',false);check('dedicated_aws_principal',false);}
- // Read exactly one location and its owning organization. Do not enumerate other academies.
- const l=await db.from('locations').select('id,organization_id,active').eq('id',location).maybeSingle();
- const validLocation=!l.error&&l.data?.id===location&&Boolean(l.data.organization_id);
- check('location_active',validLocation&&l.data.active===true);
- if(validLocation){
-  const org=l.data.organization_id;
-  const results=await Promise.all([
-   db.from('recognition_settings').select('enabled,provider,reviewed_at').eq('organization_id',org).maybeSingle(),
-   db.from('recognition_locations').select('enabled,reviewed_at,match_threshold,analysis_remaining,analysis_expires_at').eq('organization_id',org).eq('location_id',location).maybeSingle(),
-   db.from('biometric_policies').select('id,country_code,controller_name,controller_address,contact_email').eq('organization_id',org).eq('location_id',location).eq('active',true),
-   db.from('students').select('id,photo_id').eq('organization_id',org).eq('location_id',location).eq('active',true),
-   db.from('biometric_consents').select('student_id,policy_id,revoked_at,valid_until,expires_at').eq('organization_id',org).eq('location_id',location).is('revoked_at',null),
-  ]);
-  const [settings,allowance,policies,students,consents]=results;
-  check('organization_review',!settings.error&&settings.data?.enabled===true&&settings.data.provider==='rekognition'&&Boolean(settings.data.reviewed_at));
-  const a=allowance.data;
-  check('location_review',!allowance.error&&a?.enabled===true&&Boolean(a.reviewed_at)&&Number.isFinite(a.match_threshold)&&a.match_threshold>=0&&a.match_threshold<=100);
-  check('bounded_analysis_allowance',!allowance.error&&Number.isInteger(a?.analysis_remaining)&&a.analysis_remaining>0&&Date.parse(a.analysis_expires_at)>Date.now()&&Number.isFinite(Date.parse(a.analysis_expires_at)));
-  const policy=!policies.error&&policies.data?.length===1?policies.data[0]:null;
-  check('reviewed_local_document',Boolean(policy?.country_code&&policy.controller_name&&policy.controller_address&&policy.contact_email));
-  const current=(consents.data||[]).filter(c=>c.policy_id===policy?.id&&!c.revoked_at&&(!c.valid_until||Date.parse(c.valid_until)>Date.now())&&(!c.expires_at||Date.parse(c.expires_at)>Date.now()));
-  check('participants_with_current_permission',!students.error&&!consents.error&&Boolean(students.data?.some(s=>current.some(c=>c.student_id===s.id))));
-  const candidates=!students.error&&!consents.error?(students.data||[]).filter(s=>s.photo_id&&current.some(c=>c.student_id===s.id)):[];
-  const photos=candidates.length?await db.from('stored_objects').select('id,student_id,status,purpose,expires_at').eq('organization_id',org).eq('location_id',location).in('id',candidates.map(s=>s.photo_id)):{data:[],error:null};
-  check('reference_photo_with_permission',!photos.error&&Boolean(candidates.some(s=>photos.data?.some(o=>o.id===s.photo_id&&o.student_id===s.id&&o.purpose==='student_photo'&&o.status==='ready'&&Date.parse(o.expires_at)>Date.now()))));
- }
- const authorization=['feature_switch_enabled','release_authorization','organization_review','location_review','bounded_analysis_allowance'];
+ // A single database snapshot applies the same checks as enrolment.
+ // No names, identifiers of participants, signatures or profile photos are returned.
+ const result=await db.rpc('facial_location_readiness',{p_location:location});
+ const state=result.error?null:result.data;
+ for(const id of ['location_active','organization_review','location_review','bounded_analysis_allowance',
+  'database_switch_enabled','location_approval','analysis_available','reviewed_local_document',
+  'participants_with_current_permission','reference_photo_with_permission'])check(id,state?.[id]===true);
+ const authorization=['feature_switch_enabled','release_authorization','organization_review','location_review',
+  'bounded_analysis_allowance','database_switch_enabled','location_approval','analysis_available'];
  const participants=['reviewed_local_document','participants_with_current_permission','reference_photo_with_permission'];
  const blocked=checks.filter(c=>c.status==='blocked').map(c=>c.id);
  const pending={preparation:blocked.filter(id=>!authorization.includes(id)&&!participants.includes(id)),authorization:blocked.filter(id=>authorization.includes(id)),participants:blocked.filter(id=>participants.includes(id))};

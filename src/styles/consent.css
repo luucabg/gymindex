@@ -67,3 +67,13 @@ body:has(.consent-reader[open]){overflow:hidden}
 .remote-consent>.app-notice p{margin-bottom:16px}
 .signature-status{display:block;margin-block:10px;color:#286444;font-size:14px}
 @media(max-width:720px){.consent-signing-step .app-form>.form-message{overflow-wrap:anywhere}.consent-signing-step .button,.remote-consent .app-form .button,.consent-withdrawal .button{align-self:stretch;width:100%;min-width:0}.identity-field>div:first-child{gap:8px}.remote-consent-page .button{max-width:100%;white-space:normal}}
+.supervised-capture{display:grid;min-width:0;gap:14px;padding:18px;margin-block:16px;border:1px solid var(--blue);border-radius:12px}
+.supervised-capture>h3,.supervised-capture>p,.supervised-capture>ul{margin:0;line-height:1.5;overflow-wrap:anywhere}
+.supervised-capture>h3{font-size:17px}
+.supervised-capture>ul{display:flex;flex-flow:row wrap;gap:6px 20px;list-style-position:inside;padding:0;font-size:14px;font-weight:650}
+.supervised-capture>img{display:block;width:100%;height:auto;max-height:52dvh;object-fit:contain;background:var(--ink);border-radius:8px}
+.supervised-capture .consent-check{display:flex;align-items:flex-start;gap:10px;font-size:14px;cursor:pointer;line-height:1.5}
+.supervised-capture .consent-check input{flex:0 0 22px;width:22px;height:22px;min-height:22px;margin:0;accent-color:var(--blue)}
+.supervised-capture .photo-picker-actions{display:flex;gap:10px;flex-wrap:wrap}
+.supervised-capture .button{min-height:44px;white-space:normal;height:auto}
+@media(max-width:480px){.supervised-capture{padding:12px}.supervised-capture .photo-picker-actions .button{width:100%}}

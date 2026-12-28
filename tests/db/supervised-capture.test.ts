@@ -1,0 +1,100 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {asUser,createOrg,database,identity,location} from './harness.ts';
+
+test('supervised capture binds one verified operator, an exact adult group, a private file and a second consent check',async()=>{
+ const db=await database();
+ try{
+  const owner=await identity(db,'verified@example.test'),other=await identity(db,'elsewhere@example.test');
+  const ownerSession=()=>asUser(db,owner,'aal2');
+  const service=()=>db.exec('reset role;set role service_role');
+  await ownerSession();
+  const org=await createOrg(db,'Synthetic capture'),loc=await location(db,org,'Mat A'),otherLoc=await location(db,org,'Mat B');
+  const policy=randomUUID(),session=randomUUID(),student=randomUUID(),minor=randomUUID(),consent=randomUUID(),underage=randomUUID();
+  await db.query("select public.save_session($1,$2,$3,'Test session','BJJ','2026-10-18T18:00',60,'scheduled')",[org,loc,session]);
+  await db.query("select public.publish_biometric_policy_v2($1,$2,'es','Synthetic Operator','Synthetic controller address','privacy@example.test',$3,12,true,'ES','','','until_withdrawn')",[policy,loc,'Synthetic policy for local automated tests. Attendance by photo, consent, expiry and withdrawal with free manual alternative.']);
+  for(const [id,birth,signer,c] of [[student,'1990-01-01','adult',consent],[minor,'2016-01-01','guardian',underage]]){
+   await db.query("select public.save_student_details($1,$2,$3,'Demo student','BJJ','White',true,$4,'')",[org,loc,id,birth]);
+   await db.query("select public.sign_biometric_consent($1,$2,$3,'Demo student',$4,'123A','Witness for test',$5,true,true)",[c,id,policy,signer,'data:image/png;base64,'+'A'.repeat(100)]);
+  }
+  await db.exec('reset role');
+  const approval=randomUUID();
+  await db.query("insert into public.recognition_settings values($1,true,'rekognition',now())",[org]);
+  await db.query("insert into public.recognition_locations values($1,$2,true,99,now(),48,now()+interval '1 hour')",[loc,org]);
+  await db.query("insert into private.facial_pilot_approvals(id,location_id,privacy_review_ref,technical_review_ref,capture_protocol_ref,expires_at) values($1,$2,'test-policy','test-tech','test-operator',now()+interval '1 hour')",[approval,loc]);
+  const grant=async(consents:string[],classId:string|null=null)=>{
+   const id=randomUUID();await db.exec('reset role');
+   await db.query("insert into private.facial_capture_permits(id,approval_id,operator_id,session_id,consent_ids,expires_at) values($1,$2,$3,$4,$5,now()+interval '15 minutes')",[id,approval,owner.id,classId,consents]);
+   await ownerSession();return id;
+  };
+  const lookup=(classId:string|null=null,locationId=loc)=>db.query<{permit_id:string;participants:string[]}>('select * from public.supervised_capture_permit($1,$2,$3)',[locationId,classId?null:student,classId]);
+  const reserve=(id:string,attested=true)=>db.query<{object_id:string;object_key:string}>('select * from public.reserve_supervised_capture($1,$2,1000)',[id,attested]);
+  const finish=(id:string,actor=owner.id)=>db.query('select public.finish_supervised_capture($1,$2,$3,640,480,1000)',[id,actor,'d'.repeat(64)]);
+  const readiness=async()=>{await service();return (await db.query<{r:Record<string,boolean>}>('select public.facial_location_readiness($1) r',[loc])).rows[0].r;};
+  const ref=await grant([consent]);
+  assert.equal((await lookup()).rows.length,0);
+  await assert.rejects(reserve(ref),/capture_unavailable/);
+  await assert.rejects(db.exec('select * from private.facial_capture_permits'),/permission denied/);
+  await assert.rejects(db.query('select public.facial_location_readiness($1)',[loc]),/permission denied/);
+  await service();
+  await assert.rejects(db.exec('select * from private.facial_capture_permits'),/permission denied/);
+  await assert.rejects(reserve(ref),/permission denied/);
+  await db.exec('reset role;update private.facial_pilot_control set enabled=true');
+  await asUser(db,owner);
+  assert.equal((await lookup()).rows.length,0);
+  await assert.rejects(reserve(ref),/capture_unavailable/);
+  await asUser(db,other,'aal2');await assert.rejects(reserve(ref),/capture_unavailable/);
+  await ownerSession();
+  assert.equal((await lookup(null,otherLoc)).rows.length,0);
+  assert.deepEqual((await lookup()).rows,[{permit_id:ref,participants:['Demo student']}]);
+  await assert.rejects(reserve(ref,false),/capture_unavailable/);
+  const ordinary=(await db.query<{id:string}>('select (public.reserve_student_photo($1,1000)).id',[student])).rows[0].id;
+  await db.query('select public.claim_file($1)',[ordinary]);await service();
+  await db.query("select public.complete_file($1,$2,$3,900,256,256,'image/webp')",[ordinary,owner.id,'private/'+org+'/'+ordinary]);
+  assert.equal((await readiness()).reference_photo_with_permission,false);
+  await ownerSession();
+  const photo=(await reserve(ref)).rows[0];assert.equal(photo.object_key,'private/'+org+'/'+photo.object_id);
+  await assert.rejects(reserve(ref),/capture_unavailable/);
+  await assert.rejects(finish(photo.object_id),/permission denied/);
+  await service();
+  await assert.rejects(finish(photo.object_id,other.id),/capture_unavailable/);
+  await assert.rejects(finish(ordinary),/capture_unavailable/);
+  await finish(photo.object_id);
+  await assert.rejects(finish(photo.object_id),/capture_unavailable/);
+  assert.equal((await readiness()).reference_photo_with_permission,true);
+  await ownerSession();assert.equal((await lookup()).rows.length,0);
+  const reference=(await db.query<{id:string}>('select public.request_face_enrollment($1) id',[student])).rows[0].id;
+  await service();
+  const lease=(await db.query<{lease:string}>("select lease from public.claim_face_reference('gymindex-local','eu-central-1')")).rows[0].lease;
+  await db.query("select public.finish_face_reference($1,$2,$3,'test',null,false)",[reference,lease,randomUUID()]);
+  assert.equal((await readiness()).reference_photo_with_permission,true);
+  const timedOut=await grant([consent],session);
+  await db.exec('reset role');
+  await db.query("update private.facial_capture_permits set issued_at=now()-interval '2 hours',expires_at=now()-interval '1 hour' where id=$1",[timedOut]);
+  await ownerSession();await assert.rejects(reserve(timedOut),/capture_unavailable/);
+  await service();await db.exec('select public.purge_expired_capture_permits()');await db.exec('reset role');
+  assert.equal((await db.query('select 1 from private.facial_capture_permits where id=$1',[timedOut])).rows.length,0);
+  for(const ids of [[underage],[consent,underage],[consent,consent],[randomUUID()]]){
+   await assert.rejects(reserve(await grant(ids,session)),/capture_unavailable/);
+  }
+  const group=await grant([consent],session);assert.equal((await lookup(session)).rows[0].permit_id,group);
+  await db.exec('reset role;update public.recognition_locations set analysis_remaining=1');await ownerSession();
+  await assert.rejects(reserve(group),/capture_unavailable/);
+  await db.exec('reset role;update public.recognition_locations set analysis_remaining=48');await ownerSession();
+  assert.deepEqual((await db.query<{loc:string}>('select public.available_facial_locations($1) loc',[[loc,otherLoc]])).rows,[{loc}]);
+  const object=(await reserve(group)).rows[0].object_id;
+  await service();await finish(object);await ownerSession();
+  const job=(await db.query<{id:string}>('select public.queue_class_recognition($1,true) id',[object])).rows[0].id;
+  await service();await db.query("select * from public.claim_recognition('rekognition')");
+  const input=(await db.query<{r:{sha256:string;expectedFaces:number}}>('select public.recognition_input($1,1) r',[job])).rows[0].r;
+  assert.equal(input.sha256,'d'.repeat(64));assert.equal(input.expectedFaces,1);
+  const second=(await reserve(await grant([consent],session))).rows[0].object_id;
+  await db.exec('reset role');await db.query('update public.biometric_consents set revoked_at=now(),revoked_by=$2 where id=$1',[consent,owner.id]);await service();
+  await assert.rejects(finish(second),/capture_unavailable/);
+  await assert.rejects(db.query('select public.recognition_input($1,1)',[job]));
+  assert.equal((await readiness()).reference_photo_with_permission,false);
+  await db.exec('reset role');
+  assert.equal((await db.query('select 1 from private.facial_capture_checks where object_id=$1',[second])).rows.length,0);
+ }finally{await db.close();}
+});

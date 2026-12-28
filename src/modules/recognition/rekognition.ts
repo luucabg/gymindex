@@ -19,7 +19,13 @@ export function rekognition(config:FacialConfig,client=new RekognitionClient({re
  const signal=AbortSignal.timeout(40000);
  const send=<T>(command:T)=>client.send(command as Parameters<RekognitionClient['send']>[0],{abortSignal:signal});
  function collection(id:string){if(!new RegExp('^'+config.namespace+'-[a-f0-9-]{36}$').test(id))throw Error('invalid_provider_context');}
- async function verify(){const account=await identity.send(new GetCallerIdentityCommand({}),{abortSignal:signal});if(account.Account!==config.accountId)throw Error('invalid_provider_context');}
+ async function verify(){
+  const account=await identity.send(new GetCallerIdentityCommand({}),{abortSignal:signal});
+  if(account.Account!==config.accountId)throw Error('invalid_provider_context');
+  if(config.namespace==='gymindex-local')return;
+  const stage=config.namespace==='gymindex-production'?'production':config.namespace==='gymindex-staging'?'staging':null;
+  if(!stage||account.Arn!==`arn:aws:iam::${config.accountId}:user/gymindex-rekognition-${stage}`)throw Error('invalid_provider_context');
+ }
  async function describe(id:string){collection(id);const d=await client.send(new DescribeCollectionCommand({CollectionId:id}),{abortSignal:signal});if(d.CollectionARN!==`arn:aws:rekognition:${config.region}:${config.accountId}:collection/${id}`)throw Error('invalid_provider_context');return d;}
  async function image(bytes:Uint8Array){return sharp(bytes,{limitInputPixels:24_000_000}).rotate().flatten({background:'#fff'}).jpeg({quality:92}).toBuffer();}
  async function afterCreation<T>(operation:()=>Promise<T>,retryable:string[]):Promise<T>{

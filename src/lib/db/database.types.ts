@@ -102,6 +102,7 @@ export type Database = { public: { Tables: {
 "archive_plan": { Args: {"p_id"?: string | null}; Returns: undefined };
 "assign_square_location": { Args: {"p_location"?: string | null;"p_square_location"?: string | null}; Returns: undefined };
 "attest_student_grade": { Args: {"p_history"?: number | null;"p_professor"?: string | null;"p_revoke"?: boolean | null}; Returns: undefined };
+"available_facial_locations": { Args: {"p_locations"?: string[] | null}; Returns: string[] };
 "belt_key": { Args: {"p_grade"?: string | null}; Returns: string };
 "billing_incident_page": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_kind"?: string | null;"p_status"?: string | null;"p_search"?: string | null;"p_age"?: string | null;"p_order"?: string | null;"p_page"?: number | null}; Returns: Json };
 "billing_worker_health": { Args: {"p_org"?: string | null}; Returns: Json };
@@ -172,6 +173,7 @@ export type Database = { public: { Tables: {
 "export_payments": { Args: {"p_org"?: string | null;"p_from"?: string | null;"p_to"?: string | null;"p_location"?: string | null}; Returns: {"paid_at":string;"amount":number;"currency":string;"method":string;"reference":string}[] };
 "face_reference_input": { Args: {"p_id"?: string | null;"p_lease"?: string | null}; Returns: Json };
 "facial_capture_roster": { Args: {"p_job"?: string | null;"p_search"?: string | null}; Returns: {"id":string;"name":string;"photo_id":string;"permitted":boolean}[] };
+"facial_location_readiness": { Args: {"p_location"?: string | null}; Returns: Json };
 "fail_recognition": { Args: {"p_job"?: string | null;"p_attempt"?: number | null;"p_code"?: string | null}; Returns: undefined };
 "fee_balances": { Args: {"p_org"?: string | null;"p_limit"?: number | null;"p_offset"?: number | null;"p_location"?: string | null;"p_overdue"?: boolean | null}; Returns: {"id":string;"student_id":string;"student_name":string;"location_id":string;"concept":string;"amount":number;"due_on":string;"received":number;"refunded":number;"outstanding":number}[] };
 "finish_billing_cycle": { Args: {"p_lease"?: string | null;"p_error"?: string | null}; Returns: undefined };
@@ -190,6 +192,7 @@ export type Database = { public: { Tables: {
 "finish_square_disconnect": { Args: {"p_entity"?: string | null}; Returns: undefined };
 "finish_square_refresh": { Args: {"p_entity"?: string | null;"p_lease"?: string | null;"p_tokens"?: string | null;"p_expires"?: string | null;"p_error"?: string | null}; Returns: undefined };
 "finish_square_refresh_v4": { Args: {"p_entity"?: string | null;"p_lease"?: string | null;"p_tokens"?: string | null;"p_expires"?: string | null;"p_error"?: string | null}; Returns: undefined };
+"finish_supervised_capture": { Args: {"p_object"?: string | null;"p_actor"?: string | null;"p_hash"?: string | null;"p_width"?: number | null;"p_height"?: number | null;"p_bytes"?: number | null}; Returns: undefined };
 "finish_unstarted_cancellation": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_account"?: string | null;"p_operation"?: string | null}; Returns: undefined };
 "forget_student_history": { Args: {"p_student"?: string | null}; Returns: undefined };
 "freeze_saas_terms": { Args: {"p_id"?: string | null;"p_terms"?: Json | null}; Returns: Json };
@@ -240,6 +243,7 @@ export type Database = { public: { Tables: {
 "publish_local_biometric_policy": { Args: {"p_id"?: string | null;"p_location"?: string | null;"p_locale"?: string | null;"p_controller"?: string | null;"p_address"?: string | null;"p_email"?: string | null;"p_terms"?: string | null;"p_months"?: number | null;"p_reviewed"?: boolean | null;"p_country"?: string | null;"p_country_name"?: string | null;"p_authority"?: string | null}; Returns: string };
 "purge_closed_trials": { Args: Record<string, never>; Returns: number };
 "purge_expired_biometric_consents": { Args: Record<string, never>; Returns: number };
+"purge_expired_capture_permits": { Args: Record<string, never>; Returns: undefined };
 "queue_class_recognition": { Args: {"p_object"?: string | null;"p_confirmed"?: boolean | null}; Returns: string };
 "queue_recognition": { Args: {"p_object"?: string | null}; Returns: string };
 "quote_saas_change": { Args: {"p_id"?: string | null;"p_amount"?: number | null}; Returns: undefined };
@@ -274,6 +278,7 @@ export type Database = { public: { Tables: {
 "reserve_file": { Args: {"p_org"?: string | null;"p_location"?: string | null;"p_session"?: string | null;"p_purpose"?: string | null;"p_size"?: number | null}; Returns: Database['public']['Tables']["stored_objects"]['Row'] };
 "reserve_stock": { Args: {"p_id"?: string | null;"p_org"?: string | null;"p_location"?: string | null;"p_variant"?: string | null;"p_student"?: string | null;"p_quantity"?: number | null}; Returns: string };
 "reserve_student_photo": { Args: {"p_student"?: string | null;"p_size"?: number | null}; Returns: Database['public']['Tables']["stored_objects"]['Row'] };
+"reserve_supervised_capture": { Args: {"p_permit"?: string | null;"p_attested"?: boolean | null;"p_size"?: number | null}; Returns: {"object_id":string;"object_key":string}[] };
 "resolve_attendance_incident": { Args: {"p_id"?: string | null;"p_note"?: string | null}; Returns: undefined };
 "resolve_session_photo": { Args: {"p_session"?: string | null;"p_resolution"?: string | null}; Returns: undefined };
 "retain_student_history": { Args: {"p_student"?: string | null;"p_version"?: string | null;"p_locale"?: string | null}; Returns: undefined };
@@ -332,6 +337,7 @@ export type Database = { public: { Tables: {
 "student_sports_history": { Args: {"p_target"?: string | null;"p_page"?: number | null}; Returns: Json };
 "submit_remote_biometric_consent": { Args: {"p_hash"?: string | null;"p_signer"?: string | null;"p_identity"?: string | null;"p_relationship"?: string | null;"p_signature"?: string | null;"p_explicit"?: boolean | null;"p_read"?: boolean | null}; Returns: undefined };
 "submit_saas_change": { Args: {"p_id"?: string | null}; Returns: Database['public']['Tables']["saas_changes"]['Row'] };
+"supervised_capture_permit": { Args: {"p_location"?: string | null;"p_student"?: string | null;"p_session"?: string | null}; Returns: {"permit_id":string;"participants":string[]}[] };
 "team_directory": { Args: {"p_org"?: string | null}; Returns: {"user_id":string;"email":string;"role":string;"status":string}[] };
 "transfer_stock": { Args: {"p_id"?: string | null;"p_org"?: string | null;"p_from"?: string | null;"p_to"?: string | null;"p_variant"?: string | null;"p_quantity"?: number | null}; Returns: undefined };
 "tuition_cancellation_at": { Args: {"p_event"?: string | null;"p_attempt"?: number | null;"p_contract"?: string | null;"p_account"?: string | null}; Returns: string };
