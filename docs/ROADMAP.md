@@ -1,5 +1,11 @@
 # Roadmap vigente
 
+## 28/12/2026. V5. Publicación de la revisión
+
+La [entrega](HANDOFF_LATEST.md) incluye la migración 114, los formularios y documentos regionales, los cambios de asistencia, informes y cuotas, la alineación móvil y los correos de aplicación y de acceso. Se comprobó primero staging y después producción. Las imágenes de correo están disponibles en ambos dominios. La invitación y la recuperación se recibieron en el buzón de prueba.
+
+Quedan por verificar los perfiles de operador, instructor y alumno vinculado, la entrega de las cuatro modalidades restantes de correo de Auth y la restauración de una copia completa en el entorno previsto. Investigar por separado las cuatro bajas pendientes de Square y el resto de eventos históricos de Sandbox. Consultar el [estado vigente](PROJECT_STATUS.md) antes de intervenir.
+
 ## 28/12/2026. V5. Comprobación del entorno de pruebas
 
 Comprobados el acceso de academia, el alta reanudable, la asistencia, el recorrido de foto de perfil, los apuntes manuales, los informes y la reserva y liberación de material con Supabase de pruebas. Se probó la corrección del formulario de cuota saldada con una devolución y dos pagos parciales ficticios. Quedan los recorridos con permisos diferenciados y la verificación de la copia y configuración antes de desplegar la migración 114 y sus formularios. Las pruebas privadas completas siguen reservadas a Supabase local.

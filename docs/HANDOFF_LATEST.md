@@ -1,5 +1,29 @@
 # Entrega y reanudación
 
+## 28/12/2026. Publicación de la revisión de academia y correos
+
+Se publicó primero la web desde una copia aislada de `da74a25` en el proyecto `gymindex-staging`. La revisión de los enlaces de Auth incorporó después una corrección en el generador de plantillas, cuatro HTML y una prueba. La aplicación, sus recursos públicos y las migraciones permanecieron iguales. La revisión de GitHub [6838039](https://github.com/luucabg/gymindex/commit/683803923ac3d51d1b110bf7b21cf31c630db5a8) reúne ambas partes en el mismo árbol Git que la copia local. Se conservaron los dos commits locales en la rama `release/local-20261228-auth`.
+
+### Orden y controles de publicación
+
+1. Verificar los dos identificadores de proyecto y sus dominios. Ambos proyectos de Vercel siguen la rama `main`. El dominio de pruebas requiere el destino principal de su propio proyecto y las variables de staging. Desde Windows, usar `git -c core.autocrlf=false -c core.eol=lf archive` para preparar la copia temporal y cotejar cada archivo con su objeto Git. Con la conversión automática a CRLF, el primer intento se detuvo por diferencias en los 343 saltos de línea de los tipos. Se verificaron 801 archivos en la copia corregida y se mantuvo el control estricto de tipos.
+2. Desplegar la copia sin asignar el dominio, aplicar la migración compatible y esperar a que el proyecto de pruebas termine todas las comprobaciones. Se verificaron la configuración, 162 pruebas unitarias, 141 de base de datos, la generación de tipos, TypeScript, ESLint y la compilación. Vercel registró un aviso por una variable sin usar en su adaptador generado. La prueba adicional de enlaces pasó en la batería local de 163 pruebas.
+3. Promover el despliegue de pruebas y verificar el dominio. Pasaron 28 comprobaciones de portada, registro, acceso, derechos por país, versiones archivadas, acceso privado e imágenes. El acceso sin sesión a `/es/app` puede responder 200 y redirigir mediante el HTML de Next.js. Se confirmó la llegada a `/es/login` en Chrome. Ver los recorridos con cuenta ficticia en la [auditoría](UX_UI_AUDIT.md) y la entrega real de invitación y recuperación en la [guía de correo](EMAIL_OPERATIONS.md).
+4. Copiar y verificar el esquema afectado de producción antes de la migración y del envío a `main`. En cada base se contrastaron las 114 versiones locales con el historial. El conector asignó a la nueva migración las marcas `20261228061355` en staging y `20261228065451` en producción. Solo se ajustó el identificador de esa entrada a `202612280114`, comprobando nombre, sentencia completa y ausencia previa de la versión. Los recuentos de organizaciones y aceptaciones permanecieron estables en cada intervención. Se validaron restricciones, disparadores activos, RLS y permisos. La función de aceptación conserva en producción su lista original de permisos, sin el permiso adicional de `service_role` presente en staging.
+
+Las copias de las definiciones antes y después y el archivo de las plantillas anteriores se verificaron en `.local/release-20261228-114/`, fuera del repositorio. La copia de esquema está limitada a los objetos afectados. No se exportaron registros de alumnos. Para volver a la versión de web previa se identificaron `dpl_EJUtaNmzWvGof9fysX6wpCVdikhE` en staging y `dpl_A56eQ4DARLBYUCD7WYf4gqgJd9Z5` en producción. Conservar la migración compatible si se revierte la interfaz. Volver a las antiguas restricciones tras una aceptación nueva podría invalidar la evidencia.
+
+El recuento de 72 eventos históricos de Sandbox agotados siguió igual tras publicar en staging. No había eventos en proceso ni pendientes en la cola revisada. La alerta de conciliación persiste. Mantener el seguimiento de las cuatro bajas de Square sin relanzar operaciones a ciegas. No se comprobaron cobros reales, la entrega de las otras cuatro modalidades de Auth ni el acceso positivo de un operador de plataforma.
+
+### Verificación final del commit de aplicación
+
+| Dominio | Despliegue de Vercel | Resultado |
+|---|---|---|
+| staging.gymindex.app | `dpl_DU7vG3MqMwdqMC254a4jK2AAETau` | READY, 28 de 28 controles públicos |
+| gymindex.app | `dpl_3ZsyZG42YC6M25ZG2BAXNgABfBhK` | READY, 28 de 28 controles públicos |
+
+Se comprobó el destino de cada dominio en Vercel y la revisión `6838039` de ambos despliegues. Cada compilación de GitHub en Vercel ejecutó 163 pruebas unitarias, 141 de base de datos, generación y comparación de tipos, TypeScript, ESLint y Next.js. Hubo un aviso en el adaptador de Vercel y cero errores. GitHub recoge los dos estados de Vercel correctos. No consta una ejecución independiente de Actions para este commit. Los dos proyectos de Auth conservan las seis plantillas verificadas. En producción se revisaron las guías de Georgia y Rusia y el flujo de navegación entre países sin probar con registros de alumnos.
+
 ## 28/12/2026. Comprobación de Supabase de staging
 
 El conector confirmó el proyecto y URL previstos en `src/lib/payments/staging-policy.mjs`, estado `ACTIVE_HEALTHY`, 75 tablas públicas con RLS y 113 versiones de migración. El contraste usa el número de versión, 15 entradas sin nombre impiden comparar todos los nombres. No se comprobó la igualdad de cada sentencia. La presencia de RLS no demuestra por sí sola el aislamiento entre academias.

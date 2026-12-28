@@ -1,5 +1,13 @@
 # Auditoría UX/UI de gymindex
 
+## 28/12/2026. Comprobación en staging tras publicar la web
+
+Se abrió la misma cuota ficticia de 12,50 € antes y después de cambiar la versión. En la anterior, una cuota marcada como pagada mostraba el botón «Confirmar registro». En la nueva, el saldo es 0,00 €, se presenta «No queda saldo pendiente» y el botón desaparece. Se revisaron las capturas del panel a 1280 y 390 píxeles, sin desbordamiento horizontal. La cabecera, los filtros y la tabla se adaptan al ancho disponible. El Resumen y el informe coinciden en 12,50 €. Se comprobó el estado «Preparando CSV…» y la descarga en el navegador.
+
+La lista de alumnos contiene la ficha de prueba y la clase de BJJ conserva la asistencia «Presente». La cuenta de academia recibe un 404 al abrir el área de plataforma. Sin sesión, la ruta de academia abre el acceso. La demo portuguesa permite activar Alunos y Quotas e pagamentos con Intro a 320 píxeles y en escritorio. Las dos tablas caben en la página.
+
+Se comprobó la entrega en el buzón de prueba autorizado de la invitación y la recuperación de contraseña. El HTML recibido usa los recursos de staging y enlaces al dominio correcto. Se revisaron las pantallas intermedias de invitación y recuperación con parámetros ficticios y el aviso de enlace caducado al faltar el formato esperado. Se dejaron sin consumir los enlaces del destinatario.
+
 ## 28/12/2026. Cuota saldada con una cuenta de prueba
 
 En staging y en la copia local, al abonar el último céntimo, la tabla decía «Pagado» y el enlace seleccionado conservaba un formulario activo con importe cero. Se reprodujo también tras recargar. No se confirmó ningún apunte adicional sobre un saldo cero.

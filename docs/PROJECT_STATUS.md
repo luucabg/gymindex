@@ -1,5 +1,15 @@
 # Estado vigente de gymindex
 
+## 28/12/2026. Web, base de datos y correos publicados
+
+Se desplegó la revisión en staging y se verificó con una academia ficticia antes de publicar en [gymindex.app](https://gymindex.app/es). Vercel sirve en producción la revisión [6838039](https://github.com/luucabg/gymindex/commit/683803923ac3d51d1b110bf7b21cf31c630db5a8). La compilación verificó configuración, 163 pruebas unitarias, 141 de base de datos, tipos y ESLint. Pasaron 28 comprobaciones públicas por dominio, incluidas las versiones legales anteriores y los recursos de correo. La página de países distingue entre información y disponibilidad. La contratación en Rusia sigue cerrada.
+
+Ambas bases tienen las 114 versiones del repositorio. La migración preservó organizaciones, aceptaciones anteriores y permisos propios de cada instalación. Se verificaron copias del esquema afectado y las plantillas. El procedimiento y los límites constan en la [entrega](HANDOFF_LATEST.md).
+
+La corrección de las cuotas saldadas se comprobó en staging con una sesión real de Auth y datos ficticios. El informe y el resumen coinciden en el importe cobrado. Se verificaron el CSV, la asistencia guardada, la ficha en la lista, la restricción del panel de plataforma y las vistas estrechas. Se guardaron y se volvieron a leer los seis cuerpos de correo de Auth en cada entorno. La invitación y la recuperación de staging llegaron al buzón autorizado. No se enviaron pruebas desde producción.
+
+Se mantiene la alerta de conciliación de Sandbox documentada abajo, con los mismos 72 eventos agotados tras desplegar. La comprobación de producción dio cero eventos agotados, en proceso o pendientes y cero respuestas de esa alerta en los 30 minutos revisados. No se realizaron cargos ni se modificaron contratos. Quedan la validación del resto de perfiles y de los cuatro correos sin envío real, y el análisis del histórico de Sandbox.
+
 ## 28/12/2026. Supabase de pruebas
 
 Se confirmó la conexión al proyecto autorizado `gymindex-staging` en Frankfurt. El servicio de autenticación responde y admite correo con confirmación. Las altas públicas están desactivadas. El acceso al panel de Supabase y la sesión de un usuario de Gymindex son independientes.

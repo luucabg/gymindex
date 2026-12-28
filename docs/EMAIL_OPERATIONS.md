@@ -1,5 +1,13 @@
 # Correo de gymindex
 
+## 28/12/2026. Verificación de las plantillas en Supabase
+
+La configuración alojada se gestiona por proyecto en Authentication → Emails. Se contrastaron los seis cuerpos anteriores en ambos proyectos con los archivos de `1fea4de`. Los asuntos se mantienen. En staging, sustituir únicamente el origen de las imágenes `https://gymindex.app/images/` por `https://staging.gymindex.app/images/`. Conservar los destinos que proporciona Auth. El generador ahora utiliza la ruta de confirmación de Gymindex si Supabase envía el origen como destino, con o sin barra final, o cuando no facilita uno. Los enlaces explícitos de la aplicación conservan su idioma y su destino.
+
+En staging se verificaron las seis plantillas volviendo a abrir el editor tras guardar cada una. Se confirmaron dos entregas reales en la bandeja de entrada indicada por el titular. La primera fue una invitación de Auth sin asignación de academia. La segunda se solicitó desde Recuperar contraseña. Ambas incluyen las imágenes del entorno y apuntan a su ruta de confirmación. No se usaron los enlaces ni se cambió una contraseña. No se ha comprobado el envío real de las otras cuatro modalidades.
+
+En producción, las seis imágenes se compararon con los archivos del repositorio antes de guardar las plantillas. Tras guardar se volvió a abrir cada editor y se contrastó el HTML con el archivo versionado, normalizando el salto final de línea. La comprobación no requirió envíos desde producción ni cambios en SMTP, altas públicas, redirecciones o asuntos.
+
 ## 28/12/2026. Correos transaccionales y de acceso
 
 La aplicación y las seis plantillas de Auth comparten el diseño de `src/lib/mail/layout.ts`. Las invitaciones, cuotas, bajas y avisos de suscripción generan HTML y texto a partir del mismo contenido. Los códigos se copian de una vez y las vistas previas definidas en el HTML no incluyen códigos ni enlaces personales. Las invitaciones muestran la hora de caducidad en UTC. Los avisos de suscripción con hora usan la zona de la academia e indican el desfase. Los avisos técnicos internos de operación siguen en texto plano.
