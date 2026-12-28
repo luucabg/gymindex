@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## V5 · 28/12/2026 · Acceso personal, historial y permisos
+
+Se incorporan el control de versión al vincular y conservar, la revocación sin restauración por reintento y el retorno a la pantalla de alumno. Los casos de regresión incluyen cambio de destinatario, vencimiento de 30 días, asistencias canceladas, exportación incompleta y reapertura de una copia con aceptación nueva. Próxima comprobación privada en un entorno con Auth de desarrollo aislado y buzón de pruebas. No habilitar para menores por este cambio.
+
 ## V5 · 28/12/2026 · Jurisdicciones de academia y sede
 
 Se probaron en local las 34 altas y las políticas de sede, la conservación de evidencias y la lectura del anexo regional en móvil y escritorio. Ver [revisión 2](MARKETS_2026_12_28.md). Antes de ampliar las funciones comerciales o de reconocimiento, validar cada caso local, las condiciones de contratación, avisos de renovación, fiscalidad, idioma, proveedores, menores y retirada. No se ha habilitado otra moneda ni un nuevo medio de cobro.

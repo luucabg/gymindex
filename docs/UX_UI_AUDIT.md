@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 28/12/2026 · Invitación y cuatro pantallas del alumno
+
+Chrome en escritorio y móvil. Prueba aislada con componentes de la aplicación, acciones del área y PostgreSQL integrado con identidades ficticias de tres academias. Se sustituyeron el enrutador, la sesión, la entrega de correo y el transporte de descarga. Se probó aceptar una ficha, abrir asistencias filtradas, distinguir una clase cancelada, seleccionar y cambiar la academia, volver a confirmar con teclado, retirar el permiso, desvincular, eliminar la copia y cerrar el área. Se comprobó la recuperación de descargas con respuestas 503, 401 y un JSON de prueba. Sin desbordamiento en los tamaños probados de 320, 360 y 1320 píxeles. Capturas locales de invitación, progreso, asistencias, permisos, escritorio y cierre en `.local/learner-release-116/`.
+
+Se revisó el acceso sin sesión mediante Next.js y Playwright, por separado del recorrido privado. Se conservó la configuración de servicios. El equipo no dispone de Docker para ejecutar la suite privada con una instalación real y aislada de Supabase Auth.
+
 ## 28/12/2026 · Condiciones y privacidad por país
 
 Chrome local, 1440 × 1000 y móvil de 320 × 844. Cuatro recorridos Playwright de `tests/e2e/legal-countries.spec.ts` aprobados. Se comprobaron los 34 valores del selector, ausencia de RU, cambios entre ES, BR, GE, AT, AR, CO y MX, enlaces de contacto y desistimiento, conservación del país al cambiar de idioma, salto con Intro al apartado de México y lectura de versiones anteriores de academia y alumno. Sin desbordamiento horizontal en las fichas probadas. Capturas `market.png` en la salida de escritorio y móvil de Playwright. Tipos comprobados con `tsc --noEmit` y ESLint aplicado al código modificado.

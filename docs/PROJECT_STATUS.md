@@ -1,5 +1,11 @@
 # Estado vigente de gymindex
 
+## 28/12/2026 · Revisión del área del alumno
+
+El alta desde una invitación y la conservación solicitada desde Mi progreso usan la revisión que se muestra, `2026-12-28-r2`. La migración 116 conserva las decisiones previas y admite los clientes anteriores. Repetir una invitación usada no vuelve a crear una copia eliminada. Un reintento de un permiso activo mantiene la fecha de caducidad. Las clases canceladas se ven en la lista sin sumar asistencia ni falta. Se conservan el filtro de academia y la página a través del acceso y del cambio de idioma.
+
+Ver [recorrido de alumno](STUDENT_ACCOUNTS.md) y [verificación de interfaz](UX_UI_AUDIT.md). Los datos usados en la prueba de vinculación y cierre son ficticios. La prueba aislada no demuestra una nueva entrega de correo real ni un inicio de sesión con Supabase Auth.
+
 ## 28/12/2026 · Gestión en 34 países
 
 La revisión de condiciones `2026-12-28-r2` separa establecimiento de la academia, sede que prepara el permiso y derechos de consumo. Se amplían el alta y los pilotos a toda la UE, México, Colombia y Argentina, además de Reino Unido, EE. UU., Brasil y Georgia. Rusia queda fuera de la oferta y se preservan las versiones aceptadas. Véanse [alcance y fuentes por país](MARKETS_2026_12_28.md). La migración 115 es compatible con los formularios anteriores. El registro de cuotas continúa en euros. El reconocimiento facial y los cobros reales a alumnos siguen bloqueados.

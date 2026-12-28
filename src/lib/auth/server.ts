@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { safeReturnPath } from './redirect';
 import { redirect } from "next/navigation";
 import type { Locale } from "@/content/public-site";
 import type { Database } from "@/lib/db/database.types";
@@ -24,11 +25,12 @@ export async function createClient() {
   });
 }
 
-export async function requireUser(locale: Locale) {
-  if (!authConfigured()) redirect(`/${locale}/login`);
+export async function requireUser(locale: Locale, returnTo?: string) {
+  const login = `/${locale}/login` + (returnTo ? '?next=' + encodeURIComponent(safeReturnPath(returnTo, locale)) : '');
+  if (!authConfigured()) redirect(login);
   const db = await createClient();
   const { data: { user }, error } = await db.auth.getUser();
-  if (error || !user?.email_confirmed_at) redirect(`/${locale}/login`);
+  if (error || !user?.email_confirmed_at) redirect(login);
   return { db, user };
 }
 

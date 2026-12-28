@@ -1,5 +1,15 @@
 # Cuenta de alumno
 
+## 28/12/2026 · Invitaciones, permisos y recuperación
+
+Las invitaciones y la opción Conservar mi historial enlazan a la versión exacta enviada al servidor. Para aceptaciones nuevas se registra la revisión vigente y el idioma. El registro inicial de cuenta se conserva. Al volver a vincular con una invitación nueva, la copia congelada toma la fecha, la revisión y el idioma de la decisión actual. La aceptación antigua por sí sola no concede un permiso nuevo.
+
+- Reintentar una invitación ya aceptada devuelve el vínculo existente, incluso si después se eliminó la copia. Para recuperarla se usa Conservar mi historial con una decisión explícita.
+- Cambiar de destinatario vuelve a pedir la confirmación. Una autorización activa mantiene su vencimiento al reintentar. Una vez retirada o caducada se puede volver a otorgar. La hora de caducidad indica UTC.
+- Mis asistencias mantiene las clases canceladas como referencia sin contarlas en los totales de asistencia o ausencia. Las horas usan la zona de la sede. Las páginas que dejan de existir vuelven a la última disponible.
+- El archivo JSON se solicita con la sesión verificada. Si las páginas dejan de coincidir en el total, faltan registros o se repiten identificadores, la descarga se interrumpe y pide reintentar. No es una instantánea transaccional entre páginas. Las respuestas de error no se descargan como historial.
+- La navegación del área es común. Cada página comprueba al usuario antes de consultar sus datos. Los cambios personales de correo y contraseña regresan a Mi cuenta. Cerrar el área de alumno no elimina el acceso a la plataforma.
+
 ## Actualización del 31/10/2026
 
 El alta permite indicar un correo opcional para preparar la invitación en la

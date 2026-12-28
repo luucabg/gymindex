@@ -59,7 +59,7 @@ test('personal attendance shows only verified links across two academies with co
     await db.query('select record_attendance($1,$2,$3)',[session,pupils[index],n!==1]);
    }
   }
-  type Attendance={total:number;present:number;absent:number;academies:{id:string}[];items:Record<string,unknown>[]};
+  type Attendance={total:number;present:number;absent:number;cancelled:number;academies:{id:string}[];items:Record<string,unknown>[]};
   const history=async(academy:string|null=null,page=0)=>(await db.query<{v:Attendance}>('select student_attendance($1,$2) v',[academy,page])).rows[0].v;
   await asUser(db,pupil);assert.equal((await history()).total,0);
   for(const token of invitations)await db.query("select accept_student_account($1,'2026-10-19.2','es')",[token]);
@@ -72,6 +72,13 @@ test('personal attendance shows only verified links across two academies with co
   assert.deepEqual(Object.keys(first.items[0]).sort(),['student_id','session_id','title','discipline','starts_at','duration_minutes','session_status','present','academy','location','timezone'].sort());
   assert.equal(JSON.stringify(first).includes('PRIVATE-ID'),false);
   assert.equal((await history(randomUUID())).total,0);
+  await db.exec("reset role");
+  await db.query("update public.class_sessions set status='cancelled' where organization_id=$1 and title in ('Clase ficticia 0','Clase ficticia 1')",[org2]);
+  await asUser(db,pupil);
+  const cancelled=await history(org2);
+  assert.deepEqual([cancelled.total,cancelled.present,cancelled.absent,cancelled.cancelled],[2,0,0,2]);
+  assert.ok(cancelled.items.every(r=>r.session_status==='cancelled'));
+  assert.equal((await history(org)).cancelled,0);
   await db.query('select share_student_history($1,$2)',pupils);
   for(const actor of [owner,other,stranger]){await asUser(db,actor);assert.equal((await history()).total,0);}
   await asUser(db,pupil);await db.query('select disconnect_student_account($1)',[pupils[0]]);assert.equal((await history()).total,2);

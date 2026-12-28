@@ -1,5 +1,9 @@
 # Entrega y reanudación
 
+## 28/12/2026 · Área de alumno y permisos
+
+Aplicar `202612280116_student_journey.sql` antes de servir los formularios. En caso de reversión del sitio conservar el esquema compatible y las nuevas aceptaciones. Versiones de web previas al cambio, staging `dpl_3YGBYAXRKbAS1LTqQ61pTEvhCWch` y producción `dpl_4KnmQWep8WmuhAormTMe7uT3sEgB`. Definiciones y recuentos agregados en `.local/learner-release-116/`, fuera del repositorio. Los detalles funcionales y los límites de validación figuran en [Cuenta de alumno](STUDENT_ACCOUNTS.md) y [auditoría](UX_UI_AUDIT.md).
+
 ## 28/12/2026 · Revisión 2 de países y documentos
 
 Aplicar `202612280115_academy_markets.sql` antes de servir los formularios nuevos. En staging se verificaron las 115 versiones y se conservaron permisos, disparadores, RLS y recuentos. Copias de los objetos afectados en `.local/markets-20261228-before/`, sin datos de alumnos. Para volver a la web previa, usar el despliegue de staging `dpl_5mzCTX3fJBrqNcS8vvVZtspd4eB3` o el de producción `dpl_AQJcgnRvWukVCEpwKbomJzJtCeYi` según el entorno. Conservar la ampliación compatible de la base y las evidencias nuevas. Para una reversión prolongada mantener accesible la revisión 2. Véanse [fuentes y límites](MARKETS_2026_12_28.md).

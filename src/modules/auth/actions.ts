@@ -64,12 +64,14 @@ export async function confirmEmail(_:FormState,form:FormData):Promise<FormState>
 }
 
 export async function changeEmail(_:FormState,form:FormData):Promise<FormState>{
- const raw=String(form.get('locale')),locale=isLocale(raw)?raw:'es';const {db,user}=await requireUser(locale);
+ const raw=String(form.get('locale')),locale=isLocale(raw)?raw:'es';
+ const returnTo='/'+locale+(form.get('area')==='student'?'/training/account':'/app');
+ const {db,user}=await requireUser(locale,returnTo);
  const email=String(form.get('email')||'').trim().toLowerCase();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||email===user.email?.toLowerCase())return{error:tr(locale,'Introduce un correo válido distinto del actual.','Enter a valid email different from your current one.','Introduza um email válido diferente do atual.')};
  const assurance=await db.auth.mfa.getAuthenticatorAssuranceLevel();
  if(assurance.error||assurance.data.nextLevel==='aal2'&&assurance.data.currentLevel!=='aal2')return{error:tr(locale,'Completa la verificación en dos pasos antes de cambiar el correo.','Complete two-step verification before changing your email.','Conclua a verificação em dois passos antes de alterar o email.')};
- const {error}=await db.auth.updateUser({email},{emailRedirectTo:`${appOrigin()}/${locale}/auth/confirm?next=${encodeURIComponent('/'+locale+'/app')}`});
+ const {error}=await db.auth.updateUser({email},{emailRedirectTo:`${appOrigin()}/${locale}/auth/confirm?next=${encodeURIComponent(returnTo)}`});
  if(error)return{error:tr(locale,'No se ha solicitado el cambio. Revisa el correo o inténtalo más tarde.','Could not request the change. Check the email or try again later.','Não foi possível pedir a alteração. Verifique o email ou tente mais tarde.')};
  return{success:tr(locale,'Revisa tu correo actual y el nuevo. Confirma ambos enlaces para cambiar tu acceso.','Check your current and new inboxes. Confirm both links to change your sign-in email.','Verifique o email atual e o novo. Confirme ambas as ligações para alterar o seu acesso.')};
 }

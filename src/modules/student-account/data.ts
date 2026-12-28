@@ -16,6 +16,7 @@ export type StudentAttendance={
  total:number;
  present:number;
  absent:number;
+ cancelled:number;
  items:{
   student_id:string;session_id:string;title:string;discipline:string;
   starts_at:string;duration_minutes:number;session_status:string;present:boolean;

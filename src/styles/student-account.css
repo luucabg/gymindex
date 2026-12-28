@@ -23,6 +23,20 @@
 .sports-timeline{list-style:none;padding:0;margin:24px 0}.sports-timeline>li{position:relative;margin:0 0 0 7px;padding:0 0 28px 24px;border-left:2px solid #dce1e5;overflow-wrap:anywhere}.sports-timeline>li:before{content:'';position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:#2946cf;box-shadow:0 0 0 4px #fafbf9}.sports-timeline>li:last-child{border-color:transparent}.sports-timeline p{margin:10px 0}.sports-timeline-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}.sports-timeline-heading time,.sports-timeline small{color:#526377;font-size:13px}.history-confirmed{display:flex;align-items:center;gap:8px;color:#176653;font-size:14px}.history-confirmed svg{flex-shrink:0}.student-access{margin:32px 0;border-top:1px solid #dce1e5;padding-top:24px;max-width:760px}.grade-attestation{margin-top:12px}.grade-history li .grade-attestation{grid-column:1/-1;width:100%}.grade-attestation .app-form{max-width:560px}
 .training-main .app-form,.student-invitation .app-form{max-width:640px}.training-main .choice,.student-invitation .choice,.student-access .choice,.grade-attestation .choice{display:flex;gap:12px;align-items:flex-start;line-height:1.5}.training-main .choice input,.student-invitation .choice input,.student-access .choice input,.grade-attestation .choice input{flex-shrink:0;width:20px;height:20px;min-height:20px;margin-top:2px}.training-main .back-link{display:block;margin:16px 0;min-height:44px}.training-loading{display:grid;gap:24px;padding:40px 0}.training-loading div{height:100px;background:#e9edf1;border-radius:12px;animation:training-pulse 1.2s ease-in-out infinite alternate}@keyframes training-pulse{to{opacity:.5}}
 @media(max-width:640px){.training-header{padding:18px 20px}.training-header .brand{font-size:20px}.training-nav{padding:8px 12px;justify-content:space-between;gap:4px;position:sticky;top:0;background:#fafbf9;z-index:10}.training-nav a{flex:1;justify-content:center;flex-direction:column;gap:5px;font-size:12px;padding:8px 4px;min-height:60px}.training-main{padding:28px 20px 48px}.training-heading{display:block}.training-heading .button{margin-top:16px;width:100%}.student-academies{grid-template-columns:1fr}.student-academy-card{padding:20px}.sports-timeline-heading{display:block}.sports-timeline-heading time{display:block;margin-top:5px}.sports-timeline>li{padding-left:18px}.training-main .section-toolbar{align-items:center;gap:4px 12px;flex-wrap:wrap}.student-invitation{margin:0 auto;padding:20px}.student-invitation-top{flex-wrap:wrap;margin-bottom:28px}.student-privacy-note,.student-portal-empty{padding:20px}.student-actions>.button,.student-actions>form{width:100%}.student-actions>form .button{width:100%}}
+.student-invitation .student-academy-card{margin-block:18px}
+.student-invitation .student-academy-card h2{margin:0 0 8px;font-size:22px;letter-spacing:-.02em}
+.student-invitation .app-form{margin-top:20px}
+.student-invitation .choice a,.student-invitation .student-actions>a:not(.button){text-decoration:underline;text-underline-offset:3px;color:var(--blue)}
+.student-invitation .student-actions>a:not(.button),.training-main .section-toolbar>a{display:inline-flex;align-items:center;min-height:44px}
+.training-main .personal-attendance-list .status-pill{font-size:13px;line-height:1.35;padding:5px 9px}
+.training-main .attendance-summary p{margin-block:6px}
+@media(max-width:640px){
+ .training-shell .training-nav{display:grid;grid-template-columns:1fr 1.28fr 1fr 1fr;padding-inline:6px;gap:2px}
+ .training-shell .training-nav a{padding-inline:1px}
+ .training-nav a>span:not(.navigation-pending){text-wrap:balance}
+ .training-main :is(input,select,button,a,summary){scroll-margin-block-start:96px}
+ .training-main .personal-attendance-list .status-pill{max-width:7em}
+}
 @media(prefers-reduced-motion:reduce){.training-loading div{animation:none}}
 
 .training-nav a{position:relative}.training-nav .navigation-pending{position:absolute;right:4px;top:8px}.training-nav a:has([data-pending=true]){background:#eef1fb;color:#2946cf}
@@ -35,3 +49,40 @@
 .grade-attestation > details { overflow-wrap: anywhere; }
 .grade-attestation > details > summary { cursor: pointer; width: fit-content; min-height: 44px; align-content: center; }
 .sports-timeline .graduation-diploma-link { margin: 0 12px 8px 0; }
+.training-main :is(section,details,[id]){scroll-margin-block-start:100px}
+.training-main .choice,.student-invitation .choice{flex-direction:row;align-items:flex-start}
+.training-main .choice span,.student-invitation .choice span{min-width:0}
+.training-main :is(select,.app-form fieldset,.app-form label,.app-details){min-width:0;max-width:100%}
+.training-main :is(summary,.button),.student-invitation .button{white-space:normal;overflow-wrap:anywhere;height:auto;min-height:44px}
+.training-main .app-details>summary{cursor:pointer;align-content:center}
+.training-main .back-link,.student-attendance-link{display:flex;align-items:center;width:fit-content;max-width:100%;min-height:44px;line-height:1.45;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.training-main .back-link{margin-block:6px}
+.training-main .student-download{max-width:100%;min-width:0}
+.training-main .student-download [aria-disabled=true]{cursor:progress;opacity:.72}
+.training-main .student-download [role=alert]{max-width:36ch;color:var(--ink);font-size:14px}
+.training-main .pagination{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+.training-main .pagination a{display:inline-flex;align-items:center;min-height:44px}
+.training-main .personal-attendance-list .status-pill{max-width:12em;text-align:center;white-space:normal;height:auto}
+.training-main :is(a,summary,button):focus-visible,.student-invitation :is(a,button):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(min-width:641px) and (max-width:850px){.training-nav{padding-inline:20px;gap:4px}.training-nav a{padding-inline:10px;font-size:14px}}
+@media(max-width:640px){
+ .training-shell .training-main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+ .training-shell .training-main .app-form .button{width:100%}
+ .training-main .personal-attendance-list .status-pill{max-width:9em}
+ .training-main .pagination{gap:4px 12px;font-size:14px}
+}
+.student-invitation .student-academy-card{margin-block:18px}
+.student-invitation .student-academy-card h2{margin:0 0 8px;font-size:22px;letter-spacing:-.02em}
+.student-invitation .app-form{margin-top:20px}
+.student-invitation .choice a,.student-invitation .student-actions>a:not(.button){text-decoration:underline;text-underline-offset:3px;color:var(--blue)}
+.student-invitation .student-actions>a:not(.button),.training-main .section-toolbar>a{display:inline-flex;align-items:center;min-height:44px}
+.training-main .personal-attendance-list .status-pill{font-size:13px;line-height:1.35;padding:5px 9px}
+.training-main .attendance-summary p{margin-block:6px}
+@media(max-width:640px){
+ .training-shell .training-nav{display:grid;grid-template-columns:1fr 1.28fr 1fr 1fr;padding-inline:6px;gap:2px}
+ .training-shell .training-nav a{padding-inline:1px}
+ .training-nav a>span:not(.navigation-pending){text-wrap:balance}
+ .training-main :is(input,select,button,a,summary){scroll-margin-block-start:96px}
+ .training-main .personal-attendance-list .status-pill{max-width:7em}
+}
+@media(prefers-reduced-motion:reduce){.training-loading div{animation:none}}
