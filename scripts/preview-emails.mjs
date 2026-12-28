@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { emailExamples } from "../tests/fixtures/emails.ts";
 
-const assets = {};
+const assets = { "email-logo.png": readFileSync("public/images/email-logo.png").toString("base64") };
 const examples = Object.fromEntries(["es", "en", "pt"].map(locale => [locale, emailExamples(locale).map(example => {
   const html = example.html.replace(/href="[^"]*"/g, 'href="#" aria-disabled="true"')
     .replace(/src="https:\/\/gymindex\.app\/images\/(email-[a-z]+\.png)"/g, (_, file) => {

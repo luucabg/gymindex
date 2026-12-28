@@ -14,7 +14,7 @@ Los iconos PNG de 192, 512 y 180 píxeles proceden de la marca existente. El ico
 - Cache Storage guarda únicamente `/offline.html` e `/icons/icon-192.png`. No guarda HTML privado, respuestas de Auth/API, peticiones RSC, fotografías, formularios ni operaciones pendientes. Los recursos estáticos de Next conservan su caché HTTP habitual.
 - Las navegaciones sin conexión reciben una pantalla pública localizada, estado HTTP 503 y una acción para reintentar. Los cambios requieren conexión. No hay guardado ni cola offline.
 - Un formulario detectado sin conexión conserva sus campos en la página. Una foto fallida permanece seleccionada en memoria mientras no se abandone esa pantalla. No se promete conservar borradores al cerrar la aplicación o si el sistema libera memoria.
-- Una versión nueva del worker espera. La aplicación ofrece actualizar con confirmación de recarga; nunca recarga automáticamente un formulario. Para cambios en el contenido precargado, incrementar `gymindex-public-v1` en `public/sw.js`. Solo se eliminan cachés con el prefijo propio.
+- Una versión nueva del worker espera. La aplicación ofrece actualizar con confirmación de recarga; nunca recarga automáticamente un formulario. Para cambios en el contenido precargado, incrementar `gymindex-public-v2` en `public/sw.js`. Solo se eliminan cachés con el prefijo propio. La lectura se limita a la versión activa. Se comprueba de nuevo que puede recargarse cuando cambia el controlador, solo en la pestaña que lo solicitó. Si el primer registro falla, al recuperar la red se reintenta sin reemplazar la página.
 - `sw.js` tiene `no-cache, no-store, must-revalidate`, ámbito raíz y política de contenido propia. Una falta de soporte o un fallo de registro no impide usar la web conectada.
 
 ## Navegación y fotografías
@@ -33,9 +33,9 @@ Guardar una foto no activa reconocimiento facial ni sustituye la revisión de as
 
 ## Verificación reproducible
 
-1. `npm run build`.
-2. Con `.env.local` apuntando expresamente a gymindex-dev, establecer `E2E_PRIVATE_ENABLED=1` y ejecutar `npm run test:pwa`. La configuración arranca la compilación en el puerto 3100 y comprueba Chrome, Pixel 7 emulado y WebKit con pantalla de iPhone 13. Requiere `npx playwright install webkit` si falta ese navegador.
-3. Para el destino autorizado, establecer además `PWA_BASE_URL=https://gymindex.app` y repetir. Las identidades y las imágenes son sintéticas. No se envían correos.
+1. Ejecutar `npm run build`. Con la versión fijada de Playwright, instalar WebKit si falta mediante `npx playwright install webkit`.
+2. Ejecutar `npm run test:pwa:public`. Arranca el servidor local de producción en el puerto 3181. No requiere cuentas ni crea registros. Los diálogos del sistema se simulan con eventos. El registro, el cambio del servicio, la caché y el corte de red se prueban en el navegador.
+3. Para la suite con escritura, configurar Supabase local en `http://127.0.0.1:54321` y el entorno de pruebas privado, establecer `E2E_PRIVATE_ENABLED=1` y ejecutar `npm run test:pwa` en local. Solo acepta los puertos 3100 y 3001 de 127.0.0.1. No apuntar esta suite a un dominio remoto. Las comprobaciones públicas alojadas se hacen sin crear identidades.
 4. `npm run test:private -- tests/integration/files.spec.ts tests/integration/schedules.spec.ts` comprueba aislamiento, archivos privados y horarios. `npm run test:e2e`, `npm test`, `npm run test:db`, lint y tipos cubren regresiones complementarias.
 
 Las pruebas PWA comprueban manifiestos, dimensiones de iconos, metadatos, caché pública acotada, recuperación offline, formularios, selección de cámara, redimensionado, persistencia real y pérdida deliberada de una respuesta de finalización después de guardarse en el servidor. La inyección de ese fallo pertenece exclusivamente al test. Los informes de cada suite tienen un directorio separado.
@@ -59,4 +59,6 @@ No hacen falta nuevas claves o servicios para esta función. La aplicación aloj
 - [Apple: convertir un sitio en una app](https://support.apple.com/en-lamr/guide/iphone/iphea86e5236/ios).
 - [WebKit: aplicaciones en la pantalla de inicio](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/).
 - [MDN: requisitos de instalación](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable).
+- [MDN, diálogo de instalación de un solo uso](https://developer.mozilla.org/en-US/docs/Web/API/BeforeInstallPromptEvent/prompt).
+- [Ciclo de vida del service worker](https://web.dev/articles/service-worker-lifecycle).
 - [MDN: captura desde un selector de archivos](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/capture).

@@ -1,5 +1,9 @@
 # Entrega y reanudación
 
+## 28/12/2026. Revisión de PWA y correo
+
+La referencia previa es `c940058` en Git. La caché pública cambia a v2 y el contenido de Auth se gestiona por separado en los dos proyectos. No hace falta migrar bases de datos. Para revisar el funcionamiento véanse [PWA](PWA.md), [correo](EMAIL_OPERATIONS.md) y [pruebas visuales](UX_UI_AUDIT.md). Mantener las comprobaciones privadas en el entorno aislado.
+
 ## 28/12/2026. Publicación de la revisión de academia y correos
 
 Se publicó primero la web desde una copia aislada de `da74a25` en el proyecto `gymindex-staging`. La revisión de los enlaces de Auth incorporó después una corrección en el generador de plantillas, cuatro HTML y una prueba. La aplicación, sus recursos públicos y las migraciones permanecieron iguales. La revisión de GitHub [6838039](https://github.com/luucabg/gymindex/commit/683803923ac3d51d1b110bf7b21cf31c630db5a8) reúne ambas partes en el mismo árbol Git que la copia local. Se conservaron los dos commits locales en la rama `release/local-20261228-auth`.

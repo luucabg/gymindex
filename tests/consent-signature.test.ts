@@ -33,7 +33,7 @@ test('browser-sized handwriting is losslessly compressed before storage with bou
 test('remote consent emails are branded, escaped, personal and independent from administrative accounts',()=>{
  for(const locale of ['es','en','pt']){
   const token='a'.repeat(64),email=biometricInvitationTemplate(locale,`https://staging.gymindex.app/${locale}/consent#${token}`,'<Synthetic academy>','2026-11-01T12:00:00Z');
-  assert.ok(email.html.includes('/images/email-logo.png'));assert.ok(email.html.includes('&lt;Synthetic academy&gt;'));assert.ok(!email.html.includes('<Synthetic academy>'));
+  assert.ok(email.html.includes('/images/email-signature.png'));assert.ok(email.html.includes('&lt;Synthetic academy&gt;'));assert.ok(!email.html.includes('<Synthetic academy>'));
   assert.ok(email.text.includes(`/consent#${token}`));assert.ok(!email.text.includes('/app/'));assert.ok(!email.text.includes('student_name'));assert.ok(!email.html.includes('<script'));
  }
 });

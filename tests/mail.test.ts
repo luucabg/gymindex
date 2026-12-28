@@ -65,6 +65,10 @@ test('Auth emails retain the three locale branches, configured subjects and acti
   for(const doc of html.match(/<!doctype html>[\s\S]*?<\/html>/g)??[]){
    const preview=doc.match(/<div aria-hidden="true"[^>]*>(.*?)<\/div>/)?.[1];
    assert.ok(preview&&!preview.includes('{{'));
+   const firstParagraph=doc.match(/<p [^>]+>(.*?)<\/p>/)?.[1];
+   assert.ok(firstParagraph&&!preview.includes(firstParagraph),'Keep inbox summaries distinct from the opening paragraph');
+   assert.equal((doc.match(/<img /g)??[]).length,2);
+   assert.ok(Buffer.byteLength(doc)<20_000);
    const links=[...doc.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
    if(kind==='reauthentication'){
     assert.deepEqual(links,[]);
@@ -116,7 +120,7 @@ test('Payer emails do not link to an empty payment page without the private capa
   for(const template of ['payer_code','cancellation_receipt']){
    const rendered=billingTemplate(template,{locale,code:'123456',academy:'Academia ficticia',received_at:'2026-10-18T00:00:00Z',effective_on:'2026-11-18',notice_id:'synthetic'},'https://staging.gymindex.app');
    assert.ok(!rendered.html.includes('href="https://staging.gymindex.app/'+locale+'/pay"'));
-   assert.ok(rendered.html.includes('/images/email-logo.png'));
+   assert.ok(rendered.html.includes('/images/email-signature.png'));
   }
   const digest=billingTemplate('billing_digest',{locale},'https://staging.gymindex.app');
   assert.ok(digest.html.includes(`href="https://staging.gymindex.app/${locale}/app"`));
@@ -133,7 +137,7 @@ test('Hosted mail fails closed without an allowlist and sends branded idempotent
  globalThis.fetch=async(_url,init)=>{calls.push(init!);return Response.json({id:'provider-fixture'});};
  try{
   const mail={id:crypto.randomUUID(),to:'allowed@example.com',...invitationTemplate('es','https://gymindex.app/es/invite?token=fixture','<script>Academia</script>')};
-  assert.ok(!mail.html.includes('<script>'));assert.ok(mail.html.includes('/images/email-logo.png'));assert.ok(mail.text.includes('No necesitas contratar'));
+  assert.ok(!mail.html.includes('<script>'));assert.ok(mail.html.includes('/images/email-signature.png'));assert.ok(mail.text.includes('No necesitas contratar'));
   await deliverMail(mail,config);await deliverMail(mail,config);
   assert.equal(JSON.stringify(calls[0]),JSON.stringify(calls[1]));
   assert.equal(JSON.parse(calls[0].body as string).from,'gymindex <no-reply@gymindex.app>');
@@ -157,6 +161,6 @@ test('Mail namespaces separate hosted projects even while both retain staging se
 test('Student invitations name the private scope, escape academy names and use all locales',()=>{
  for(const locale of ['es','en','pt']){
   const mail=studentInvitationTemplate(locale,'https://gymindex.app/'+locale+'/student-invite?token=synthetic','<script>Fake</script>','2026-12-01T12:00:00Z');
-  assert.ok(mail.html.includes('&lt;script&gt;Fake&lt;/script&gt;'));assert.ok(!mail.html.includes('<script>'));assert.ok(mail.html.includes('email-logo.png'));assert.ok(mail.text.includes('student-invite?token=synthetic'));assert.ok(mail.html.includes('lang="'+locale+'"'));
+  assert.ok(mail.html.includes('&lt;script&gt;Fake&lt;/script&gt;'));assert.ok(!mail.html.includes('<script>'));assert.ok(mail.html.includes('email-signature.png'));assert.ok(mail.text.includes('student-invite?token=synthetic'));assert.ok(mail.html.includes('lang="'+locale+'"'));
  }
 });

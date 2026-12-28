@@ -47,6 +47,6 @@ test('Reconciliation accepts a free initial period without an invoice, but never
 test('Retention notices have real dates, settings link, logo and safely escaped names in all languages',()=>{
  for(const locale of ['es','en','pt']){
   const mail=billingTemplate('trial_notice',{locale,academy:'<script>Academy</script>',slug:'0123456789abcdef',stage:'final',timezone:'Europe/Madrid',trial_ends_at:'2026-10-20T10:00:00Z',delete_after:'2026-11-03T10:00:00Z'},'https://staging.gymindex.app');
-  assert.match(mail.text,/14/);assert.match(mail.text,/2026/);assert.match(mail.html,/email-logo.png/);assert.ok(!mail.html.includes('<script>'));assert.ok(mail.text.includes('/'+locale+'/app/o/0123456789abcdef/settings#data-export'));
+  assert.match(mail.text,/14/);assert.match(mail.text,/2026/);assert.match(mail.html,/email-signature.png/);assert.ok(!mail.html.includes('<script>'));assert.ok(mail.text.includes('/'+locale+'/app/o/0123456789abcdef/settings#data-export'));
  }
 });

@@ -2,52 +2,54 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { emailLayout } from "../src/lib/mail/layout.ts";
 import { buildEmailArt } from "./email-art.mjs";
 
-// The first item is also the subject configured in supabase/config.toml.
+// The first item is the configured subject. A separate inbox preview keeps the
+// actionable sentence visible without exposing a link or verification code.
 const copy = {
   confirmation: {
-    es: ["Confirma tu correo", "Te damos la bienvenida a gymindex. Confirma tu dirección de correo para terminar el registro y continuar donde lo dejaste.", "Confirmar correo"],
-    en: ["Confirm your email", "Welcome to gymindex. Confirm your email address to finish signing up and pick up where you left off.", "Confirm email"],
-    pt: ["Confirme o seu email", "Boas-vindas ao gymindex. Confirme o endereço de email para concluir o registo e continuar de onde ficou.", "Confirmar email"],
+    es: ["Confirma tu correo", "Para terminar de crear tu cuenta de gymindex, confirma que esta dirección es tuya.", "Confirmar mi correo", "Solo queda un paso para completar tu registro."],
+    en: ["Confirm your email", "To finish setting up your gymindex account, confirm that this email address belongs to you.", "Confirm my email", "One last step to finish signing up."],
+    pt: ["Confirme o seu email", "Para concluir a criação da sua conta gymindex, confirme que este endereço de email é seu.", "Confirmar o meu email", "Falta apenas um passo para concluir o registo."],
   },
   recovery: {
-    es: ["Elige una nueva contraseña", "Has solicitado recuperar el acceso a tu cuenta de gymindex. Abre el enlace y elige una contraseña que solo tú conozcas.", "Cambiar contraseña"],
-    en: ["Choose a new password", "You asked to recover your gymindex account. Open the link and choose a password only you know.", "Reset password"],
-    pt: ["Escolha uma nova palavra-passe", "Pediu para recuperar o acesso à sua conta gymindex. Abra o link e escolha uma palavra-passe que só você conheça.", "Alterar palavra-passe"],
+    es: ["Elige una nueva contraseña", "Puedes recuperar el acceso a tu cuenta de gymindex con este enlace de un solo uso.", "Restablecer contraseña", "Si no has pedido este cambio, tu contraseña seguirá siendo la misma."],
+    en: ["Choose a new password", "Use this one-time link to regain access to your gymindex account.", "Reset password", "If you didn’t request a reset, your password will stay the same."],
+    pt: ["Escolha uma nova palavra-passe", "Use este link de utilização única para recuperar o acesso à sua conta gymindex.", "Redefinir palavra-passe", "Se não pediu esta alteração, a sua palavra-passe mantém-se."],
   },
   invite: {
-    es: ["Tu acceso a gymindex", "Has recibido una invitación a gymindex. Confirma tu correo y elige una contraseña para empezar.", "Activar mi acceso"],
-    en: ["Your gymindex account", "You’ve been invited to gymindex. Confirm your email and choose a password to get started.", "Activate my account"],
-    pt: ["O seu acesso ao gymindex", "Recebeu um convite para o gymindex. Confirme o email e escolha uma palavra-passe para começar.", "Ativar o meu acesso"],
+    es: ["Tu acceso a gymindex", "Te han invitado a gymindex. Para activar tu cuenta, confirma esta dirección de correo y crea una contraseña.", "Activar mi cuenta", "Tu invitación está lista. Activa tu cuenta para empezar."],
+    en: ["Your gymindex account", "You’ve been invited to gymindex. To activate your account, confirm this email address and create a password.", "Activate my account", "Your invitation is ready. Activate your account to get started."],
+    pt: ["O seu acesso ao gymindex", "Recebeu um convite para o gymindex. Para ativar a sua conta, confirme este email e escolha uma palavra-passe.", "Ativar a minha conta", "O seu convite está pronto. Ative a sua conta para começar."],
   },
   magic_link: {
-    es: ["Tu enlace para entrar", "Usa este enlace para entrar en tu cuenta de gymindex sin escribir la contraseña.", "Entrar en gymindex"],
-    en: ["Your sign-in link", "Use this link to sign in to your gymindex account without entering a password.", "Sign in to gymindex"],
-    pt: ["O seu link de acesso", "Use este link para entrar na sua conta gymindex sem introduzir a palavra-passe.", "Entrar no gymindex"],
+    es: ["Tu enlace para entrar", "Puedes acceder a tu cuenta de gymindex directamente desde este correo. No tendrás que escribir tu contraseña.", "Entrar en gymindex", "Accede con tu enlace personal de un solo uso."],
+    en: ["Your sign-in link", "Sign in to your gymindex account directly from this email. You won’t need your password.", "Sign in to gymindex", "Use your personal, single-use link to sign in."],
+    pt: ["O seu link de acesso", "Entre na sua conta gymindex diretamente a partir deste email. Não precisa de introduzir a palavra-passe.", "Entrar no gymindex", "Aceda com o seu link pessoal de utilização única."],
   },
   email_change: {
-    es: ["Confirma el cambio de correo", "Has solicitado cambiar la dirección de correo de tu cuenta de gymindex. Confirma el cambio para continuar.", "Confirmar cambio"],
-    en: ["Confirm your email change", "You asked to change the email address on your gymindex account. Confirm the change to continue.", "Confirm change"],
-    pt: ["Confirme a alteração de email", "Pediu para alterar o endereço de email da sua conta gymindex. Confirme a alteração para continuar.", "Confirmar alteração"],
+    es: ["Confirma el cambio de correo", "Se ha solicitado cambiar la dirección de correo de tu cuenta de gymindex. Confirma el cambio solo si lo has solicitado tú.", "Confirmar cambio", "Revisa la solicitud de cambio de correo de tu cuenta."],
+    en: ["Confirm your email change", "We received a request to change the email address on your gymindex account. Only confirm this change if you requested it.", "Confirm change", "Review the request to update your account email."],
+    pt: ["Confirme a alteração de email", "Recebemos um pedido para alterar o email da sua conta gymindex. Confirme a alteração apenas se a tiver solicitado.", "Confirmar alteração", "Reveja o pedido de alteração do email da sua conta."],
   },
   reauthentication: {
-    es: ["Confirma que eres tú", "Vuelve a la ventana de gymindex donde solicitaste el código e introdúcelo allí para continuar."],
-    en: ["Confirm it is you", "Go back to the gymindex window where you requested this code and enter it there to continue."],
-    pt: ["Confirme a sua identidade", "Volte à janela do gymindex onde pediu o código e introduza-o para continuar."],
+    es: ["Confirma que eres tú", "Vuelve a gymindex e introduce este código donde lo solicitaste.", "", "Tu código de verificación es personal y de un solo uso."],
+    en: ["Confirm it is you", "Enter this code on the gymindex screen where you requested it to continue.", "", "Your verification code is personal and can only be used once."],
+    pt: ["Confirme a sua identidade", "Para continuar, introduza este código no ecrã do gymindex onde o pediu.", "", "O seu código de verificação é pessoal e de utilização única."],
   },
 };
-const illustration = {
-  confirmation: "letter", recovery: "access", invite: "team", magic_link: "access",
-  email_change: "letter", reauthentication: "access",
-};
 const personalLink = {
-  es: "El enlace es personal y de un solo uso. No lo compartas. Si no reconoces la solicitud, ignora este correo.",
-  en: "This personal link works once. Don’t share it. If you weren’t expecting this email, you can ignore it.",
-  pt: "Este link é pessoal e só pode ser usado uma vez. Não o partilhe. Se não reconhece o pedido, ignore este email.",
+  es: "Este enlace es personal y de un solo uso. No lo compartas. Si no esperabas este correo, puedes ignorarlo.",
+  en: "This link is for you only and works once. Don’t share it. If you weren’t expecting this email, you can ignore it.",
+  pt: "Este link é pessoal e de utilização única. Não o partilhe. Se não esperava este email, pode ignorá-lo.",
+};
+const recoveryNote = {
+  es: "No compartas este enlace. Si no has solicitado el cambio, ignora este correo y tu contraseña seguirá siendo la misma.",
+  en: "Don’t share this link. If you didn’t request a reset, ignore this email. Your password won’t change.",
+  pt: "Não partilhe este link. Se não pediu a alteração, ignore este email. A sua palavra-passe mantém-se.",
 };
 const personalCode = {
-  es: "Este código es de un solo uso. No lo compartas. Si no lo has pedido, ignora este correo.",
-  en: "This code works once. Don’t share it. If you didn’t request it, ignore this email.",
-  pt: "Este código só pode ser utilizado uma vez. Não o partilhe. Se não o pediu, ignore este email.",
+  es: "No compartas este código con nadie. Si no lo has pedido, ignora este correo.",
+  en: "Never share this code with anyone. If you didn’t request it, ignore this email.",
+  pt: "Não partilhe este código com ninguém. Se não o pediu, ignore este email.",
 };
 
 await mkdir("supabase/templates", { recursive: true });
@@ -56,14 +58,13 @@ await buildEmailArt();
 let config = "";
 for (const [kind, translations] of Object.entries(copy)) {
   const html = ["en", "pt", "es"].map((locale, i) => {
-    const [title, body, button] = translations[locale];
+    const [title, body, button, preview] = translations[locale];
     const byCode = kind === "reauthentication";
     const rendered = emailLayout({
-      locale, title, body, button, preview: body,
-      illustration: illustration[kind], origin: "https://gymindex.app",
+      locale, title, body, button, preview, origin: "https://gymindex.app",
       code: byCode ? "TOKEN_PLACEHOLDER" : undefined,
       link: byCode ? undefined : "LINK_PLACEHOLDER",
-      footer: (byCode ? personalCode : personalLink)[locale],
+      footer: (byCode ? personalCode : kind === "recovery" ? recoveryNote : personalLink)[locale],
     });
     const condition = ['{{ if eq .Data.locale "en" }}', '{{ else if eq .Data.locale "pt" }}', "{{ else }}"][i];
     return condition + rendered;

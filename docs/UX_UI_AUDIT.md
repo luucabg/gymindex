@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 28/12/2026. Instalación y correos transaccionales
+
+- Se reprodujeron en el dominio anterior la oferta de Chrome Android al consultar iOS y la ausencia de respuesta al descartar el diálogo. El evento nativo se simuló en un Pixel 7 emulado. La aplicación publicada usaba la caché v1.
+- 21 casos públicos locales en Chrome, Pixel 7 emulado y WebKit con perfil de iPhone 13. Se comprobó el manifiesto, los iconos y el tamaño de pantalla, el cambio de idioma a 320 px, la ruta de vuelta, el foco, el registro tras un fallo y la vista independiente. Se revisaron las capturas de la guía y del reintento. El navegador instaló el servicio y un sustituto real. Se comprobó la espera ante cambios y envíos pendientes, el diálogo de confirmación y el reintento con teclado. La instalación del sistema operativo y los estados de aceptación y cancelación se representan con eventos de prueba. No se verificó un teléfono físico.
+- 23 mensajes en tres idiomas. Se probaron con Playwright en escritorio y móvil, en modo oscuro y a 320 px sin imágenes ni estilos incrustados. Se revisaron invitación, recuperación, código, justificante, aviso final y confirmación. Se mantienen los ceros iniciales, una acción enfocada por teclado cuando procede y nombres largos sin desbordamiento. Evidencias locales regenerables en `test-results/pwa-public`, `test-results/e2e` y `.local/correos`. La prueba de diseño no equivale a una entrega desde cada proveedor.
+
 ## 28/12/2026. Comprobación en staging tras publicar la web
 
 Se abrió la misma cuota ficticia de 12,50 € antes y después de cambiar la versión. En la anterior, una cuota marcada como pagada mostraba el botón «Confirmar registro». En la nueva, el saldo es 0,00 €, se presenta «No queda saldo pendiente» y el botón desaparece. Se revisaron las capturas del panel a 1280 y 390 píxeles, sin desbordamiento horizontal. La cabecera, los filtros y la tabla se adaptan al ancho disponible. El Resumen y el informe coinciden en 12,50 €. Se comprobó el estado «Preparando CSV…» y la descarga en el navegador.

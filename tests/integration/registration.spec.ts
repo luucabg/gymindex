@@ -40,7 +40,7 @@ test(`${locale}: public signup, delivered confirmation, scanner-safe link and se
  }).toBe(true);
  const mail = await (await request.get(`http://127.0.0.1:54324/api/v1/message/${messageId}`)).json();
  const html = mail.HTML as string;
- expect(html.includes('/images/email-logo.png')).toBe(true);
+ expect(html.includes('/images/email-signature.png')).toBe(true);
  const href = html.match(/href="([^"]*token_hash=[^"]*)"/)?.[1]?.replaceAll('&amp;', '&');
  expect(Boolean(href)).toBe(true);
  const confirmation = new URL(href!);

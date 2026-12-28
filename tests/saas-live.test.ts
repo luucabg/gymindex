@@ -38,14 +38,14 @@ test('Contact-only pages have no tax identifier or address and checkout requires
 test('SaaS lifecycle emails include branding and a private settings link in all languages, without passwords',()=>{
  for(const locale of ['es','en','pt'])for(const state of ['trialing','active','past_due','cancelled'])for(const cancel of [false,true]){
   const mail=billingTemplate('saas_notice',{locale,state,cancel,academy:'<Synthetic academy>',slug:'0123456789abcdef',period_end:'2026-11-01T10:00:00Z'},'https://gymindex.app');
-  assert.match(mail.html,/email-logo.png/);assert.ok(!mail.html.includes('<Synthetic academy>'));assert.ok(mail.text.includes(`/${locale}/app/o/0123456789abcdef/settings`));
+  assert.match(mail.html,/email-signature.png/);assert.ok(!mail.html.includes('<Synthetic academy>'));assert.ok(mail.text.includes(`/${locale}/app/o/0123456789abcdef/settings`));
  }
 });
 
 test('Grace emails state the deadline and recovery without extending retries or implying deletion',()=>{
  for(const locale of ['es','en','pt'])for(const stage of ['started','ending','expired']){
   const mail=billingTemplate('saas_notice',{locale,state:'past_due',grace_stage:stage,grace_ends_at:'2026-11-03T10:30:00Z',timezone:'Europe/Madrid',academy:'Academia ficticia',slug:'0123456789abcdef'},'https://gymindex.app');
-  assert.match(mail.text,/2026/);assert.match(mail.text,/11:30/);assert.match(mail.html,/email-logo.png/);
+  assert.match(mail.text,/2026/);assert.match(mail.text,/11:30/);assert.match(mail.html,/email-signature.png/);
   assert.match(mail.text,/\/settings/);assert.doesNotMatch(mail.text,/eliminaremos|delete|eliminaremos/);
  }
 });

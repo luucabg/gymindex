@@ -21,7 +21,11 @@ for (const locale of ["es", "en", "pt"]) {
       await expect(page.getByRole("heading", { level: 1 }), id).toBeVisible();
       expect(await page.locator("html").getAttribute("lang"), id).toBe(locale);
       expect(await page.locator("body").innerText(), id).not.toMatch(/{{|PLACEHOLDER|undefined|Invalid Date/);
-      expect(await page.locator("img").evaluateAll(images => images.map(img => (img as HTMLImageElement).naturalWidth)), id).toEqual([336, 578]);
+      expect(await page.locator("img").evaluateAll(images => images.map(img => (img as HTMLImageElement).naturalWidth)), id).toEqual([336, 760]);
+      await expect(page.getByRole("img", {name: "gymindex"})).toHaveCount(1);
+      expect(await page.locator("img").evaluateAll(images => images.map(img => (img as HTMLImageElement).src))).toEqual([
+        "https://gymindex.app/images/email-signature.png", "https://gymindex.app/images/email-weave.png",
+      ]);
       const hasCode = id === "code" || id === "reauthentication";
       const link = page.getByRole("link");
       if (hasCode || id === "receipt") {
@@ -42,7 +46,13 @@ for (const locale of ["es", "en", "pt"]) {
       await page.setViewportSize({ width: 320, height: 800 });
       const link = `https://gymindex.app/${locale}/invite?token=synthetic`;
       const long = invitationTemplate(locale, link, "A".repeat(160), "manager", "2027-01-19T17:00:00Z");
+      await page.emulateMedia({ colorScheme: "dark" });
       for (const { html } of [long, ...examples]) {
+        await page.setContent(html);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        expect(await page.locator("h1").evaluate(h => getComputedStyle(h).color)).toBe("rgb(244, 246, 252)");
+        const code = page.locator("code");
+        if (await code.count()) expect(await code.evaluate(el => el.getClientRects()[0].height)).toBeLessThan(54);
         // Simulate an inbox that removes embedded CSS and does not load images.
         await page.setContent(html.replace(/<style>[\s\S]*?<\/style>/, "").replace(/src="[^"]*"/g, ""));
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

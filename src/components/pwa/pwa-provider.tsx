@@ -5,8 +5,9 @@ import { WifiOff, RefreshCw } from "lucide-react";
 import { tr } from "@/content/private-app";
 import type { Locale } from "@/content/public-site";
 
-type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
-const PwaContext = createContext<{ installed: boolean; canInstall: boolean; install: () => Promise<void> }>({ installed: false, canInstall: false, install: async () => {} });
+type Choice = { outcome: "accepted" | "dismissed" };
+type InstallEvent = Event & { prompt: () => Promise<Choice | void>; userChoice: Promise<Choice> };
+const PwaContext = createContext<{ installed: boolean; canInstall: boolean; install: () => Promise<Choice["outcome"] | undefined> }>({ installed: false, canInstall: false, install: async () => undefined });
 export const usePwa = () => useContext(PwaContext);
 
 export function mobilePlatform(): "ios" | "android" | null {
@@ -20,7 +21,7 @@ export function PwaProvider({ children, locale }: { children: React.ReactNode; l
   const [offline, setOffline] = useState(false);
   const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
   const [updateBlocked, setUpdateBlocked] = useState(false);
-  const updating = useRef(false);
+  const updating = useRef<ServiceWorker | null>(null);
 
   useEffect(() => {
     // The on-screen keyboard shrinks the visual viewport, not always the layout.
@@ -62,7 +63,11 @@ export function PwaProvider({ children, locale }: { children: React.ReactNode; l
     const media = matchMedia("(display-mode: standalone)");
     const installedNow = () => setInstalled(media.matches || Boolean((navigator as Navigator & { standalone?: boolean }).standalone));
     const connection = () => setOffline(!navigator.onLine);
-    const offer = (event: Event) => { event.preventDefault(); if (mobilePlatform()) setPrompt(event as InstallEvent); };
+    const offer = (event: Event) => {
+      if (!mobilePlatform() || media.matches) return;
+      event.preventDefault();
+      setPrompt(event as InstallEvent);
+    };
     const complete = () => { setInstalled(true); setPrompt(null); };
     installedNow(); connection();
     media.addEventListener("change", installedNow);
@@ -83,25 +88,57 @@ export function PwaProvider({ children, locale }: { children: React.ReactNode; l
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
     let disposed = false;
     let registration: ServiceWorkerRegistration | undefined;
-    const check = () => { if (!disposed) setWaiting(navigator.serviceWorker.controller ? registration?.waiting ?? null : null); };
-    const found = () => registration?.installing?.addEventListener("statechange", check);
-    const changed = () => { check(); if (updating.current) window.location.reload(); };
+    let observing: ServiceWorker | null = null;
+    const check = () => {
+      if (disposed) return;
+      if (updating.current?.state === "redundant") updating.current = null;
+      setWaiting(navigator.serviceWorker.controller ? registration?.waiting ?? null : null);
+    };
+    const found = () => {
+      observing?.removeEventListener("statechange", check);
+      observing = registration?.installing ?? registration?.waiting ?? null;
+      observing?.addEventListener("statechange", check);
+      check();
+    };
+    const changed = () => {
+      const requested = updating.current;
+      updating.current = null;
+      check();
+      if (requested && requested === navigator.serviceWorker.controller && navigator.onLine &&
+          canReload()) window.location.reload();
+    };
     let checkedAt = Date.now();
+    let registering = false;
+    const register = async () => {
+      if (registering || registration) return;
+      registering = true;
+      try {
+        const value = await navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" });
+        if (disposed) return;
+        registration = value;
+        registration.addEventListener("updatefound", found);
+        found();
+      } catch {
+        // The network may have dropped on first load. Retry on reconnection.
+      } finally { registering = false; }
+    };
     const checkOnReturn = () => {
-      if (document.visibilityState === "visible" && navigator.onLine && Date.now() - checkedAt > 60000) {
+      if (document.visibilityState !== "visible" || !navigator.onLine) return;
+      if (!registration) { void register(); return; }
+      check();
+      if (Date.now() - checkedAt > 60000) {
         checkedAt = Date.now();
         registration?.update().catch(() => {});
       }
     };
     navigator.serviceWorker.addEventListener("controllerchange", changed);
     document.addEventListener("visibilitychange", checkOnReturn);
-    navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).then(value => {
-      if (disposed) return;
-      registration = value; check(); found();
-      registration.addEventListener("updatefound", found);
-    }).catch(() => { /* Installation is optional; the online app remains usable. */ });
+    window.addEventListener("online", checkOnReturn);
+    void register();
     return () => {
       disposed = true;
+      observing?.removeEventListener("statechange", check);
+      window.removeEventListener("online", checkOnReturn);
       registration?.removeEventListener("updatefound", found);
       document.removeEventListener("visibilitychange", checkOnReturn);
       navigator.serviceWorker.removeEventListener("controllerchange", changed);
@@ -110,22 +147,32 @@ export function PwaProvider({ children, locale }: { children: React.ReactNode; l
 
   async function install() {
     if (!prompt) return;
-    try { await prompt.prompt(); await prompt.userChoice; } finally { setPrompt(null); }
+    try {
+      const choice = await prompt.prompt() ?? await prompt.userChoice;
+      return choice.outcome;
+    } finally { setPrompt(current => current === prompt ? null : current); }
   }
 
   return <PwaContext.Provider value={{ installed, canInstall: Boolean(prompt), install }}>
     {offline && <div className="pwa-status" role="status"><WifiOff size={18} aria-hidden/><span>{tr(locale, "Sin conexión. Vuelve a guardar cuando se restablezca.", "Offline. Save again when your connection returns.", "Sem ligação. Volte a guardar quando a ligação regressar.")}</span></div>}
     {!offline && waiting && <div className="pwa-status" role="status"><RefreshCw size={18} aria-hidden/><span>{updateBlocked?tr(locale,"Guarda tus cambios y termina las subidas antes de actualizar.","Save your changes and finish uploads before updating.","Guarde as alterações e termine os envios antes de atualizar."):tr(locale,"Hay una actualización disponible.","An update is available.","Está disponível uma atualização.")}</span><button type="button" onClick={() => {
-      const allowed = window.dispatchEvent(new Event('gymindex:before-update', {cancelable:true}));
-      if (!allowed || document.querySelector('form[data-unsaved="true"], form[aria-busy="true"]')) {
+      if (updating.current || !navigator.onLine) return;
+      if (!canReload()) {
         setUpdateBlocked(true);
         return;
       }
       setUpdateBlocked(false);
       if (window.confirm(tr(locale, "Se recargará gymindex. Guarda tus cambios y termina las subidas de fotos antes de continuar.", "gymindex will reload. Save your changes and finish photo uploads before continuing.", "O gymindex será recarregado. Guarde as alterações e termine o envio de fotografias antes de continuar."))) {
-        updating.current = true; waiting.postMessage("ACTIVATE_UPDATE");
+        updating.current = waiting;
+        try { waiting.postMessage("ACTIVATE_UPDATE"); }
+        catch { updating.current = null; setWaiting(null); }
       }
     }}>{tr(locale,"Actualizar","Update","Atualizar")}</button></div>}
     {children}
   </PwaContext.Provider>;
+}
+
+function canReload() {
+  return window.dispatchEvent(new Event("gymindex:before-update", { cancelable: true })) &&
+    !document.querySelector('form[data-unsaved="true"], form[aria-busy="true"]');
 }

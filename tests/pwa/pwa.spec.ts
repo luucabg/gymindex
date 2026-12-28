@@ -14,63 +14,8 @@ test('forms wait for hydration before accepting edits on a slow connection',asyn
  await expect(page.getByRole('textbox',{name:'Correo electrónico',exact:true})).toBeEnabled();
 });
 
-test('localized installation, valid icons and a private offline fallback',async({page,context,browserName},testInfo)=>{
- for(const locale of ['es','en','pt']){
-  const response=await page.request.get(`/${locale}/manifest.webmanifest`);
-  expect(response.ok()).toBe(true);
-  const manifest=await response.json();
-  expect(manifest).toMatchObject({id:'/',name:'gymindex',lang:locale,start_url:`/${locale}/app`,display:'standalone',scope:'/'});
-  for(const icon of manifest.icons){
-   const image=await page.request.get(icon.src),metadata=await sharp(await image.body()).metadata();
-   expect(`${metadata.width}x${metadata.height}`).toBe(icon.sizes);
-   expect(metadata.hasAlpha).toBe(false);
-  }
- }
- await page.goto('/es/install');
- await expect(page.getByRole('heading',{name:'gymindex, en tu móvil'})).toBeVisible();
- await expect(page.getByRole('button',{name:'Ordenador',exact:true})).toHaveCount(0);
- if(testInfo.project.name==='pwa-chrome'){
-  await expect(page.getByText('Para instalarla, abre esta página desde tu iPhone o Android. En el ordenador puedes usar gymindex desde la web.',{exact:true})).toBeVisible();
-  await expect(page.getByRole('button',{name:'Instalar gymindex',exact:true})).toHaveCount(0);
- }
- if(testInfo.project.name!=='pwa-chrome'){
-  await expect(page.getByRole('button',{name:'iPhone / iPad',exact:true})).toBeHidden();
-  await expect(page.getByRole('heading',{name:testInfo.project.name==='pwa-webkit'?'En tu iPhone o iPad':'En tu Android',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Otro dispositivo',exact:true}).click();
- }
- await page.getByRole('button',{name:'iPhone / iPad',exact:true}).click();
- await expect(page.getByText('Abre gymindex en Safari.',{exact:true})).toBeVisible();
- if(testInfo.project.name!=='pwa-chrome')await page.getByRole('button',{name:'Otro dispositivo',exact:true}).click();
- await page.getByRole('button',{name:'Android',exact:true}).click();
- await expect(page.getByText('En el menú, elige Instalar aplicación o Añadir a pantalla de inicio.',{exact:true})).toBeVisible();
- expect(await page.locator('meta[name="viewport"]').getAttribute('content')).toContain('viewport-fit=cover');
- expect(await page.locator('link[rel="apple-touch-icon"]').getAttribute('href')).toBe('/icons/apple-touch-icon.png');
- expect(await page.locator('link[rel="manifest"]').getAttribute('href')).toBe('/es/manifest.webmanifest');
- const sw=await page.request.get('/sw.js');expect(sw.headers()['cache-control']).toContain('no-store');
- await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
- await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
- await expect(page.getByText('Hay una actualización disponible.',{exact:true})).not.toBeVisible();
- if(browserName==='chromium'){
-  const cdp=await context.newCDPSession(page);
-  const installability=await cdp.send('Page.getInstallabilityErrors');
-  // Playwright isolates these journeys in incognito. Reject every app-related error.
-  expect(installability.installabilityErrors.filter(error=>error.errorId!=='in-incognito')).toEqual([]);
-  await cdp.detach();
- }
- await page.goto('/en/login?next=%2Fen%2Fapp');
+test('private files require a session',async({page})=>{
  expect((await page.request.get('/api/files/00000000-0000-4000-8000-000000000000')).status()).toBe(401);
- await context.setOffline(true);
- await page.goto('/pt/app');
- await expect(page.getByRole('heading',{name:'Não foi possível ligar'})).toBeVisible();
- await expect(page.getByRole('button',{name:'Tentar novamente'})).toBeVisible();
- const cached=await page.evaluate(async()=>{
-  const result:string[]=[];for(const name of await caches.keys())for(const request of await (await caches.open(name)).keys())result.push(new URL(request.url).pathname);
-  return result.sort();
- });
- expect(cached).toEqual(['/icons/icon-192.png','/offline.html']);
- await context.setOffline(false);
- await page.getByRole('button',{name:'Tentar novamente'}).click();
- await expect(page).toHaveURL(/\/pt\/login$/);
 });
 
 test('mobile navigation and camera or gallery uploads survive failures without duplicating photos',async({page,context},testInfo)=>{
@@ -151,7 +96,7 @@ test('mobile navigation and camera or gallery uploads survive failures without d
  const privatePath=new URL(page.url()).pathname;
  await context.setOffline(true);await page.goto(privatePath);
  await expect(page.getByRole('heading',{name:'No podemos conectar',exact:true})).toBeVisible();
- expect(await page.evaluate(async()=>{const cache=await caches.open('gymindex-public-v1');return (await cache.keys()).map(request=>new URL(request.url).pathname).sort();})).toEqual(['/icons/icon-192.png','/offline.html']);
+ expect(await page.evaluate(async()=>{const keys=(await caches.keys()).filter(key=>key.startsWith('gymindex-public-'));if(keys.length!==1)return [];const cache=await caches.open(keys[0]);return (await cache.keys()).map(request=>new URL(request.url).pathname).sort();})).toEqual(['/icons/icon-192.png','/offline.html']);
  await context.setOffline(false);await page.getByRole('button',{name:'Volver a intentar',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Clase móvil sintética',exact:true})).toBeVisible();
  await owner.db.auth.signOut();

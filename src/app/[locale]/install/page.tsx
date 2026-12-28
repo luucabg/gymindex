@@ -12,5 +12,5 @@ export default async function Page({ params,searchParams }: { params: Promise<{ 
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const destination=safeReturnPath((await searchParams).next,locale);
-  return <main className="install-page"><header><Link href={`/${locale}`} aria-label="gymindex"><Brand/></Link><Suspense><AppLanguages locale={locale}/></Suspense></header><h1>{tr(locale,"gymindex, en tu móvil","gymindex on your phone","gymindex no seu telemóvel")}</h1><InstallGuide locale={locale}/><Link className="button button-outline" href={destination}>{tr(locale,"Volver a gymindex","Back to gymindex","Voltar ao gymindex")}</Link></main>;
+  return <main className="install-page"><header><Link href={`/${locale}`} aria-label="gymindex"><Brand/></Link><Suspense><AppLanguages locale={locale}/></Suspense></header><h1>{tr(locale,"gymindex, en tu móvil","gymindex on your phone","gymindex no seu telemóvel")}</h1><InstallGuide locale={locale}/><Link className="button button-outline" prefetch={false} href={destination}>{tr(locale,"Volver a gymindex","Back to gymindex","Voltar ao gymindex")}</Link></main>;
 }

@@ -1,5 +1,11 @@
 # Correo de gymindex
 
+## 28/12/2026. Segunda edición de las plantillas
+
+La cabecera usa `email-signature.png` y `email-weave.png`. Se conservan en su ruta las seis imágenes anteriores para mensajes ya enviados. El cuerpo, el botón de acción, la caducidad y los códigos son texto. Se mantienen los asuntos, el enlace de confirmación, las variables de Auth y las rutas de las invitaciones. El resumen de bandeja de entrada es independiente del primer párrafo y no incluye credenciales. La versión oscura depende de la compatibilidad del lector.
+
+El generador produce las seis plantillas sin tocar los proyectos remotos. Antes de guardar en el panel, comprobar los dos recursos del entorno y comparar el contenido existente con la versión anterior. Para deshacer el cambio, recuperar los HTML de la revisión anterior usando el origen de imágenes del entorno correspondiente. El dominio de destino de la acción procede siempre de Auth.
+
 ## 28/12/2026. Verificación de las plantillas en Supabase
 
 La configuración alojada se gestiona por proyecto en Authentication → Emails. Se contrastaron los seis cuerpos anteriores en ambos proyectos con los archivos de `1fea4de`. Los asuntos se mantienen. En staging, sustituir únicamente el origen de las imágenes `https://gymindex.app/images/` por `https://staging.gymindex.app/images/`. Conservar los destinos que proporciona Auth. El generador ahora utiliza la ruta de confirmación de Gymindex si Supabase envía el origen como destino, con o sin barra final, o cuando no facilita uno. Los enlaces explícitos de la aplicación conservan su idioma y su destino.

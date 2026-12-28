@@ -20,7 +20,7 @@ test('one student account, two academies, permissioned confirmed history and wit
  const first=await invitation(pupil);
  const queued=await source.admin.from('email_outbox').select('id,dedupe_key').eq('recipient',pupil.email).eq('template','student_invitation').single();expect(queued.error).toBeNull();
  const delivery=await drainMail(source.admin,{provider:'local',directory:evidence+'/mail'},'http://127.0.0.1:3001',source.org.id,1,queued.data!.dedupe_key);expect(delivery.accepted).toBe(1);
- const mail=JSON.parse(await readFile(`${evidence}/mail/${queued.data!.id}.json`,'utf8'));expect(mail.html).toContain('/es/student-invite?token=');expect(mail.html).toContain('email-logo.png');
+ const mail=JSON.parse(await readFile(`${evidence}/mail/${queued.data!.id}.json`,'utf8'));expect(mail.html).toContain('/es/student-invite?token=');expect(mail.html).toContain('email-signature.png');
  await page.waitForLoadState('networkidle');await page.context().clearCookies();
  await page.goto(`/es/student-invite?token=${first}`);await expect(page.getByRole('link',{name:'Ya tengo cuenta',exact:true})).toBeVisible();
  await page.getByRole('link',{name:'Crear mi cuenta',exact:true}).click();await expect(page.getByText('Crea tu acceso personal con el correo de la invitación.',{exact:false})).toBeVisible();await expect(page.getByRole('link',{name:'condiciones del área de alumno',exact:true})).toBeVisible();

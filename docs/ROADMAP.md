@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 28/12/2026. V5. Instalación, actualización y comunicación
+
+Se añade una suite pública de producción local independiente de Supabase para instalación, pérdida de conexión y sustitución del servicio. Se conserva la suite privada aislada para el flujo de alumnos y fotos. Los avisos y los correos de acceso comparten identidad y admiten lectores sin imágenes. Continúa pendiente una pasada en dispositivos físicos con instalación desde el navegador, teclado y cámara.
+
 ## 28/12/2026. V5. Publicación de la revisión
 
 La [entrega](HANDOFF_LATEST.md) incluye la migración 114, los formularios y documentos regionales, los cambios de asistencia, informes y cuotas, la alineación móvil y los correos de aplicación y de acceso. Se comprobó primero staging y después producción. Las imágenes de correo están disponibles en ambos dominios. La invitación y la recuperación se recibieron en el buzón de prueba.

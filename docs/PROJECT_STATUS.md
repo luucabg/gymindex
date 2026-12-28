@@ -1,5 +1,11 @@
 # Estado vigente de gymindex
 
+## 28/12/2026. Revisión de instalación y correos
+
+Se ha reproducido y corregido la oferta de instalación de Android al consultar la guía de otro dispositivo, junto con la falta de respuesta al cancelar. El arranque del servicio se recupera tras una interrupción de red. Solo se consulta la caché pública de la versión activa. La pantalla de reintento conserva el idioma y avisa cuando vuelve la red. Gymindex sigue necesitando conexión para consultar y guardar datos.
+
+Validación local de [PWA](PWA.md) y [correo](EMAIL_OPERATIONS.md) en la [auditoría](UX_UI_AUDIT.md). La entrega de los mensajes alojados y la aplicación en los dominios se comprueban por separado. Sin migraciones ni cambios en la contratación.
+
 ## 28/12/2026. Web, base de datos y correos publicados
 
 Se desplegó la revisión en staging y se verificó con una academia ficticia antes de publicar en [gymindex.app](https://gymindex.app/es). Vercel sirve en producción la revisión [6838039](https://github.com/luucabg/gymindex/commit/683803923ac3d51d1b110bf7b21cf31c630db5a8). La compilación verificó configuración, 163 pruebas unitarias, 141 de base de datos, tipos y ESLint. Pasaron 28 comprobaciones públicas por dominio, incluidas las versiones legales anteriores y los recursos de correo. La página de países distingue entre información y disponibilidad. La contratación en Rusia sigue cerrada.

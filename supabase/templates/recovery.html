@@ -2,162 +2,210 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light"><meta name="x-apple-disable-message-reformatting">
+  <meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
+  <meta name="x-apple-disable-message-reformatting">
   <title>Choose a new password</title>
   <style>
-    a:focus-visible{outline:3px solid #172130;outline-offset:3px}
-    a:hover{background-color:#2038a7!important}
-    @media only screen and (max-width:520px) {
-      .outside{padding:14px 10px!important}
-      .inside{padding:12px 22px 26px!important}
-      .brand{padding-left:22px!important}
-      h1{font-size:27px!important;line-height:33px!important;letter-spacing:-.7px!important}
+    :root{color-scheme:light dark;supported-color-schemes:light dark}
+    table,td{mso-table-lspace:0pt;mso-table-rspace:0pt}
+    a:focus-visible{outline:3px solid #14203a;outline-offset:4px}
+    a:hover{background-color:#1832b2!important}
+    @media only screen and (max-width:560px) {
+      .outside{padding:16px 10px!important}
+      .inside{padding:28px 22px 30px!important}
+      .brand{padding-left:22px!important;width:48%!important}
+      .brand img{max-width:125px!important}
+      .art{width:48%!important}
+      .art img{height:76px!important}
+      h1{font-size:25px!important;line-height:31px!important;letter-spacing:-.7px!important}
       .action{width:100%!important}
-      .action a{padding:15px 10px!important}
+      .action a{padding:14px 10px!important}
+      code{font-size:28px!important;letter-spacing:4px!important;padding-left:4px!important}
       .label,.value{display:block!important;width:auto!important;text-align:left!important}
       .label{padding:11px 0 2px!important}
       .value{padding:0 0 11px!important;border-top:0!important}
+      .foot{padding:20px 22px!important}
+    }
+    @media (prefers-color-scheme:dark) {
+      body,.sheet{background-color:#101520!important}
+      .message{background-color:#1b2230!important}
+      .foot,.digits{background-color:#222c40!important}
+      h1,.value{color:#f4f6fc!important}
+      .copy{color:#d7deee!important}
+      .note,.label,.foot{color:#bcc8df!important}
+      .label,.value,.details,.foot{border-color:#3e485d!important}
+      code{color:#b6c8ff!important}
+      a:focus-visible{outline-color:#bbcdff!important}
     }
   </style>
 </head>
-<body style="margin:0;padding:0;background-color:#f4f5f7;color:#172130;font-family:Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%">
-  <div aria-hidden="true" style="display:none;max-height:0;overflow:hidden;mso-hide:all">You asked to recover your gymindex account. Open the link and choose a password only you know.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
-  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#f4f5f7" style="table-layout:fixed"><tr><td align="center" class="outside" style="padding:36px 12px">
-    <!--[if mso]><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="592"><tr><td><![endif]-->
-    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#ffffff" style="width:100%;max-width:592px;table-layout:fixed;border-radius:20px;border:1px solid #e4e7ed;border-collapse:separate">
-      <tr><td>
+<body style="margin:0;padding:0;background-color:#f1f3f8;color:#14203a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%">
+  <div aria-hidden="true" style="display:none;max-height:0;overflow:hidden;mso-hide:all">If you didn’t request a reset, your password will stay the same.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+  <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="sheet" width="100%" bgcolor="#f1f3f8" style="table-layout:fixed"><tr><td align="center" class="outside" style="padding:40px 12px">
+    <!--[if mso]><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600"><tr><td><![endif]-->
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="message" width="100%" bgcolor="#ffffff" style="width:100%;max-width:600px;table-layout:fixed;border-collapse:separate;border-radius:14px">
+      <tr><td bgcolor="#1e35b4" style="border-radius:14px 14px 0 0">
         <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="table-layout:fixed"><tr>
-          <td class="brand" valign="middle" style="padding:24px 4px 24px 40px">
-            <img src="https://gymindex.app/images/email-logo.png" width="144" alt="gymindex" style="display:block;width:100%;max-width:144px;height:auto;color:#172130;font:700 20px/32px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;border:0">
+          <td class="brand" valign="middle" style="padding:18px 4px 18px 40px">
+            <img src="https://gymindex.app/images/email-signature.png" width="150" alt="gymindex" style="display:block;width:100%;max-width:150px;height:auto;color:#ffffff;font:700 20px/30px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;border:0">
           </td>
-          <td width="49%" align="right" valign="top"><img src="https://gymindex.app/images/email-access.png" width="289" alt="" style="display:block;width:100%;height:auto;border-radius:0 19px 0 0;border:0"></td>
+          <td class="art" width="63%" align="right" valign="bottom" style="line-height:0;font-size:0"><img src="https://gymindex.app/images/email-weave.png" width="378" alt="" style="display:block;width:100%;height:auto;border-radius:0 14px 0 0;border:0"></td>
         </tr></table>
       </td></tr>
-      <tr><td class="inside" align="left" style="padding:8px 40px 36px;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">
-        <h1 style="margin:0;font:700 33px/39px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:-1.1px;color:#15202e;text-wrap:balance;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Choose a new password</h1>
-        <p style="margin:14px 0 0;font:16px/25px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#384555;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">You asked to recover your gymindex account. Open the link and choose a password only you know.</p>
+      <tr><td class="inside" align="left" style="padding:36px 40px 40px;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">
+        <h1 style="margin:0;font:700 29px/36px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:-.85px;color:#101b32;text-wrap:balance;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Choose a new password</h1>
+        <p class="copy" style="margin:14px 0 0;font:16px/25px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#394862;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Use this one-time link to regain access to your gymindex account.</p>
 
 
 
-        <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="action"><tr><td style="padding-top:26px">
-    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="center" bgcolor="#2946cf" style="border-radius:10px;mso-padding-alt:15px 24px">
-      <a href="{{ $redirect }}&token_hash={{ .TokenHash }}&type=recovery" style="display:block;padding:15px 24px;font:700 16px/22px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background-color:#2946cf;border-radius:10px;color:#ffffff;text-decoration:none;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Reset password<span aria-hidden="true">&nbsp;&nbsp;&#8594;</span></a>
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="action"><tr><td style="padding-top:28px">
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="center" bgcolor="#2845d2" style="border-radius:8px;mso-padding-alt:14px 26px">
+      <a href="{{ $redirect }}&token_hash={{ .TokenHash }}&type=recovery" style="display:block;padding:14px 26px;font:600 16px/22px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background-color:#2845d2;border-radius:8px;color:#ffffff;text-decoration:none;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Reset password</a>
     </td></tr></table>
   </td></tr></table>
-        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="table-layout:fixed"><tr><td style="padding-top:28px">
-          <p style="margin:0;padding-top:18px;border-top:1px solid #e5e9ef;color:#566374;font:14px/21px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">This personal link works once. Don’t share it. If you weren’t expecting this email, you can ignore it.</p>
-        </td></tr></table>
       </td></tr>
+      <tr><td class="foot" bgcolor="#f9fafd" style="padding:22px 40px;border-top:1px solid #e6eaf2;border-radius:0 0 14px 14px;color:#53617a;font:14px/21px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Don’t share this link. If you didn’t request a reset, ignore this email. Your password won’t change.</td></tr>
     </table>
     <!--[if mso]></td></tr></table><![endif]-->
-    <div style="padding-top:20px;font:600 13px/20px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#626e7e">gymindex.app</div>
   </td></tr></table>
 </body></html>{{ else if eq .Data.locale "pt" }}<!doctype html>
 <html lang="pt">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light"><meta name="x-apple-disable-message-reformatting">
+  <meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
+  <meta name="x-apple-disable-message-reformatting">
   <title>Escolha uma nova palavra-passe</title>
   <style>
-    a:focus-visible{outline:3px solid #172130;outline-offset:3px}
-    a:hover{background-color:#2038a7!important}
-    @media only screen and (max-width:520px) {
-      .outside{padding:14px 10px!important}
-      .inside{padding:12px 22px 26px!important}
-      .brand{padding-left:22px!important}
-      h1{font-size:27px!important;line-height:33px!important;letter-spacing:-.7px!important}
+    :root{color-scheme:light dark;supported-color-schemes:light dark}
+    table,td{mso-table-lspace:0pt;mso-table-rspace:0pt}
+    a:focus-visible{outline:3px solid #14203a;outline-offset:4px}
+    a:hover{background-color:#1832b2!important}
+    @media only screen and (max-width:560px) {
+      .outside{padding:16px 10px!important}
+      .inside{padding:28px 22px 30px!important}
+      .brand{padding-left:22px!important;width:48%!important}
+      .brand img{max-width:125px!important}
+      .art{width:48%!important}
+      .art img{height:76px!important}
+      h1{font-size:25px!important;line-height:31px!important;letter-spacing:-.7px!important}
       .action{width:100%!important}
-      .action a{padding:15px 10px!important}
+      .action a{padding:14px 10px!important}
+      code{font-size:28px!important;letter-spacing:4px!important;padding-left:4px!important}
       .label,.value{display:block!important;width:auto!important;text-align:left!important}
       .label{padding:11px 0 2px!important}
       .value{padding:0 0 11px!important;border-top:0!important}
+      .foot{padding:20px 22px!important}
+    }
+    @media (prefers-color-scheme:dark) {
+      body,.sheet{background-color:#101520!important}
+      .message{background-color:#1b2230!important}
+      .foot,.digits{background-color:#222c40!important}
+      h1,.value{color:#f4f6fc!important}
+      .copy{color:#d7deee!important}
+      .note,.label,.foot{color:#bcc8df!important}
+      .label,.value,.details,.foot{border-color:#3e485d!important}
+      code{color:#b6c8ff!important}
+      a:focus-visible{outline-color:#bbcdff!important}
     }
   </style>
 </head>
-<body style="margin:0;padding:0;background-color:#f4f5f7;color:#172130;font-family:Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%">
-  <div aria-hidden="true" style="display:none;max-height:0;overflow:hidden;mso-hide:all">Pediu para recuperar o acesso à sua conta gymindex. Abra o link e escolha uma palavra-passe que só você conheça.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
-  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#f4f5f7" style="table-layout:fixed"><tr><td align="center" class="outside" style="padding:36px 12px">
-    <!--[if mso]><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="592"><tr><td><![endif]-->
-    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#ffffff" style="width:100%;max-width:592px;table-layout:fixed;border-radius:20px;border:1px solid #e4e7ed;border-collapse:separate">
-      <tr><td>
+<body style="margin:0;padding:0;background-color:#f1f3f8;color:#14203a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%">
+  <div aria-hidden="true" style="display:none;max-height:0;overflow:hidden;mso-hide:all">Se não pediu esta alteração, a sua palavra-passe mantém-se.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+  <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="sheet" width="100%" bgcolor="#f1f3f8" style="table-layout:fixed"><tr><td align="center" class="outside" style="padding:40px 12px">
+    <!--[if mso]><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600"><tr><td><![endif]-->
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="message" width="100%" bgcolor="#ffffff" style="width:100%;max-width:600px;table-layout:fixed;border-collapse:separate;border-radius:14px">
+      <tr><td bgcolor="#1e35b4" style="border-radius:14px 14px 0 0">
         <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="table-layout:fixed"><tr>
-          <td class="brand" valign="middle" style="padding:24px 4px 24px 40px">
-            <img src="https://gymindex.app/images/email-logo.png" width="144" alt="gymindex" style="display:block;width:100%;max-width:144px;height:auto;color:#172130;font:700 20px/32px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;border:0">
+          <td class="brand" valign="middle" style="padding:18px 4px 18px 40px">
+            <img src="https://gymindex.app/images/email-signature.png" width="150" alt="gymindex" style="display:block;width:100%;max-width:150px;height:auto;color:#ffffff;font:700 20px/30px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;border:0">
           </td>
-          <td width="49%" align="right" valign="top"><img src="https://gymindex.app/images/email-access.png" width="289" alt="" style="display:block;width:100%;height:auto;border-radius:0 19px 0 0;border:0"></td>
+          <td class="art" width="63%" align="right" valign="bottom" style="line-height:0;font-size:0"><img src="https://gymindex.app/images/email-weave.png" width="378" alt="" style="display:block;width:100%;height:auto;border-radius:0 14px 0 0;border:0"></td>
         </tr></table>
       </td></tr>
-      <tr><td class="inside" align="left" style="padding:8px 40px 36px;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">
-        <h1 style="margin:0;font:700 33px/39px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:-1.1px;color:#15202e;text-wrap:balance;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Escolha uma nova palavra-passe</h1>
-        <p style="margin:14px 0 0;font:16px/25px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#384555;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Pediu para recuperar o acesso à sua conta gymindex. Abra o link e escolha uma palavra-passe que só você conheça.</p>
+      <tr><td class="inside" align="left" style="padding:36px 40px 40px;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">
+        <h1 style="margin:0;font:700 29px/36px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:-.85px;color:#101b32;text-wrap:balance;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Escolha uma nova palavra-passe</h1>
+        <p class="copy" style="margin:14px 0 0;font:16px/25px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#394862;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Use este link de utilização única para recuperar o acesso à sua conta gymindex.</p>
 
 
 
-        <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="action"><tr><td style="padding-top:26px">
-    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="center" bgcolor="#2946cf" style="border-radius:10px;mso-padding-alt:15px 24px">
-      <a href="{{ $redirect }}&token_hash={{ .TokenHash }}&type=recovery" style="display:block;padding:15px 24px;font:700 16px/22px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background-color:#2946cf;border-radius:10px;color:#ffffff;text-decoration:none;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Alterar palavra-passe<span aria-hidden="true">&nbsp;&nbsp;&#8594;</span></a>
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="action"><tr><td style="padding-top:28px">
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="center" bgcolor="#2845d2" style="border-radius:8px;mso-padding-alt:14px 26px">
+      <a href="{{ $redirect }}&token_hash={{ .TokenHash }}&type=recovery" style="display:block;padding:14px 26px;font:600 16px/22px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background-color:#2845d2;border-radius:8px;color:#ffffff;text-decoration:none;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Redefinir palavra-passe</a>
     </td></tr></table>
   </td></tr></table>
-        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="table-layout:fixed"><tr><td style="padding-top:28px">
-          <p style="margin:0;padding-top:18px;border-top:1px solid #e5e9ef;color:#566374;font:14px/21px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Este link é pessoal e só pode ser usado uma vez. Não o partilhe. Se não reconhece o pedido, ignore este email.</p>
-        </td></tr></table>
       </td></tr>
+      <tr><td class="foot" bgcolor="#f9fafd" style="padding:22px 40px;border-top:1px solid #e6eaf2;border-radius:0 0 14px 14px;color:#53617a;font:14px/21px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Não partilhe este link. Se não pediu a alteração, ignore este email. A sua palavra-passe mantém-se.</td></tr>
     </table>
     <!--[if mso]></td></tr></table><![endif]-->
-    <div style="padding-top:20px;font:600 13px/20px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#626e7e">gymindex.app</div>
   </td></tr></table>
 </body></html>{{ else }}<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light"><meta name="x-apple-disable-message-reformatting">
+  <meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
+  <meta name="x-apple-disable-message-reformatting">
   <title>Elige una nueva contraseña</title>
   <style>
-    a:focus-visible{outline:3px solid #172130;outline-offset:3px}
-    a:hover{background-color:#2038a7!important}
-    @media only screen and (max-width:520px) {
-      .outside{padding:14px 10px!important}
-      .inside{padding:12px 22px 26px!important}
-      .brand{padding-left:22px!important}
-      h1{font-size:27px!important;line-height:33px!important;letter-spacing:-.7px!important}
+    :root{color-scheme:light dark;supported-color-schemes:light dark}
+    table,td{mso-table-lspace:0pt;mso-table-rspace:0pt}
+    a:focus-visible{outline:3px solid #14203a;outline-offset:4px}
+    a:hover{background-color:#1832b2!important}
+    @media only screen and (max-width:560px) {
+      .outside{padding:16px 10px!important}
+      .inside{padding:28px 22px 30px!important}
+      .brand{padding-left:22px!important;width:48%!important}
+      .brand img{max-width:125px!important}
+      .art{width:48%!important}
+      .art img{height:76px!important}
+      h1{font-size:25px!important;line-height:31px!important;letter-spacing:-.7px!important}
       .action{width:100%!important}
-      .action a{padding:15px 10px!important}
+      .action a{padding:14px 10px!important}
+      code{font-size:28px!important;letter-spacing:4px!important;padding-left:4px!important}
       .label,.value{display:block!important;width:auto!important;text-align:left!important}
       .label{padding:11px 0 2px!important}
       .value{padding:0 0 11px!important;border-top:0!important}
+      .foot{padding:20px 22px!important}
+    }
+    @media (prefers-color-scheme:dark) {
+      body,.sheet{background-color:#101520!important}
+      .message{background-color:#1b2230!important}
+      .foot,.digits{background-color:#222c40!important}
+      h1,.value{color:#f4f6fc!important}
+      .copy{color:#d7deee!important}
+      .note,.label,.foot{color:#bcc8df!important}
+      .label,.value,.details,.foot{border-color:#3e485d!important}
+      code{color:#b6c8ff!important}
+      a:focus-visible{outline-color:#bbcdff!important}
     }
   </style>
 </head>
-<body style="margin:0;padding:0;background-color:#f4f5f7;color:#172130;font-family:Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%">
-  <div aria-hidden="true" style="display:none;max-height:0;overflow:hidden;mso-hide:all">Has solicitado recuperar el acceso a tu cuenta de gymindex. Abre el enlace y elige una contraseña que solo tú conozcas.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
-  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#f4f5f7" style="table-layout:fixed"><tr><td align="center" class="outside" style="padding:36px 12px">
-    <!--[if mso]><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="592"><tr><td><![endif]-->
-    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#ffffff" style="width:100%;max-width:592px;table-layout:fixed;border-radius:20px;border:1px solid #e4e7ed;border-collapse:separate">
-      <tr><td>
+<body style="margin:0;padding:0;background-color:#f1f3f8;color:#14203a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%">
+  <div aria-hidden="true" style="display:none;max-height:0;overflow:hidden;mso-hide:all">Si no has pedido este cambio, tu contraseña seguirá siendo la misma.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+  <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="sheet" width="100%" bgcolor="#f1f3f8" style="table-layout:fixed"><tr><td align="center" class="outside" style="padding:40px 12px">
+    <!--[if mso]><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600"><tr><td><![endif]-->
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="message" width="100%" bgcolor="#ffffff" style="width:100%;max-width:600px;table-layout:fixed;border-collapse:separate;border-radius:14px">
+      <tr><td bgcolor="#1e35b4" style="border-radius:14px 14px 0 0">
         <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="table-layout:fixed"><tr>
-          <td class="brand" valign="middle" style="padding:24px 4px 24px 40px">
-            <img src="https://gymindex.app/images/email-logo.png" width="144" alt="gymindex" style="display:block;width:100%;max-width:144px;height:auto;color:#172130;font:700 20px/32px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;border:0">
+          <td class="brand" valign="middle" style="padding:18px 4px 18px 40px">
+            <img src="https://gymindex.app/images/email-signature.png" width="150" alt="gymindex" style="display:block;width:100%;max-width:150px;height:auto;color:#ffffff;font:700 20px/30px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;border:0">
           </td>
-          <td width="49%" align="right" valign="top"><img src="https://gymindex.app/images/email-access.png" width="289" alt="" style="display:block;width:100%;height:auto;border-radius:0 19px 0 0;border:0"></td>
+          <td class="art" width="63%" align="right" valign="bottom" style="line-height:0;font-size:0"><img src="https://gymindex.app/images/email-weave.png" width="378" alt="" style="display:block;width:100%;height:auto;border-radius:0 14px 0 0;border:0"></td>
         </tr></table>
       </td></tr>
-      <tr><td class="inside" align="left" style="padding:8px 40px 36px;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">
-        <h1 style="margin:0;font:700 33px/39px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:-1.1px;color:#15202e;text-wrap:balance;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Elige una nueva contraseña</h1>
-        <p style="margin:14px 0 0;font:16px/25px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#384555;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Has solicitado recuperar el acceso a tu cuenta de gymindex. Abre el enlace y elige una contraseña que solo tú conozcas.</p>
+      <tr><td class="inside" align="left" style="padding:36px 40px 40px;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">
+        <h1 style="margin:0;font:700 29px/36px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:-.85px;color:#101b32;text-wrap:balance;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Elige una nueva contraseña</h1>
+        <p class="copy" style="margin:14px 0 0;font:16px/25px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#394862;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Puedes recuperar el acceso a tu cuenta de gymindex con este enlace de un solo uso.</p>
 
 
 
-        <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="action"><tr><td style="padding-top:26px">
-    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="center" bgcolor="#2946cf" style="border-radius:10px;mso-padding-alt:15px 24px">
-      <a href="{{ $redirect }}&token_hash={{ .TokenHash }}&type=recovery" style="display:block;padding:15px 24px;font:700 16px/22px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background-color:#2946cf;border-radius:10px;color:#ffffff;text-decoration:none;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Cambiar contraseña<span aria-hidden="true">&nbsp;&nbsp;&#8594;</span></a>
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="action"><tr><td style="padding-top:28px">
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td align="center" bgcolor="#2845d2" style="border-radius:8px;mso-padding-alt:14px 26px">
+      <a href="{{ $redirect }}&token_hash={{ .TokenHash }}&type=recovery" style="display:block;padding:14px 26px;font:600 16px/22px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background-color:#2845d2;border-radius:8px;color:#ffffff;text-decoration:none;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">Restablecer contraseña</a>
     </td></tr></table>
   </td></tr></table>
-        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="table-layout:fixed"><tr><td style="padding-top:28px">
-          <p style="margin:0;padding-top:18px;border-top:1px solid #e5e9ef;color:#566374;font:14px/21px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">El enlace es personal y de un solo uso. No lo compartas. Si no reconoces la solicitud, ignora este correo.</p>
-        </td></tr></table>
       </td></tr>
+      <tr><td class="foot" bgcolor="#f9fafd" style="padding:22px 40px;border-top:1px solid #e6eaf2;border-radius:0 0 14px 14px;color:#53617a;font:14px/21px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere">No compartas este enlace. Si no has solicitado el cambio, ignora este correo y tu contraseña seguirá siendo la misma.</td></tr>
     </table>
     <!--[if mso]></td></tr></table><![endif]-->
-    <div style="padding-top:20px;font:600 13px/20px Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#626e7e">gymindex.app</div>
   </td></tr></table>
 </body></html>{{ end }}
