@@ -1,5 +1,13 @@
 # Preparación del piloto de gymindex
 
+## 28/12/2026 · Verificación de la publicación de academias
+
+El árbol Git 048d833a820d6144d881c0c50ce74c9733194ba7 se validó en staging con dpl_5wBpf6o183JWP2vsV1oKDeV7hu95 y se publicó con el commit 98923eaaf8ad9f4268baaf6294b543f8814942e2 en dpl_AQJcgnRvWukVCEpwKbomJzJtCeYi. Se contrastaron los 805 archivos del paquete con Git y se conservó una copia de la versión anterior sin credenciales. Ambas entregas pasaron la configuración, 165 pruebas unitarias, 141 pruebas de base de datos, generación de tipos, TypeScript, lint y compilación. El aviso de lint observado en staging corresponde al script de la barra de herramientas generado por Vercel. No consta una ejecución independiente de GitHub Actions en el momento de la comprobación.
+
+En los dos dominios pasaron 42 controles HTTP de portada, idiomas, manifiestos, archivos de la PWA, acceso, registro, textos legales, redirecciones privadas e imágenes de correo. Chrome recorrió el panel interactivo y la simulación con foto, comprobó la navegación por teclado y que se habilitan los formularios después de cargar la aplicación. En producción se validó a 390×844 y en staging a 1440×940 y 320×640, con los formularios también a 390 px. No hubo envíos de formularios con datos reales, cargos ni análisis facial. La verificación autenticada anterior de staging figura en HANDOFF_LATEST.md y no se repitió en esta revisión.
+
+Tras la publicación en producción seguían desactivados el control facial y todas las sedes, sin análisis pendientes. Persistían tres bloqueos de conservación, sin eventos live por completar ni correos pendientes durante más de 30 minutos fuera del dominio de pruebas. No se alteraron las retenciones.
+
 ## 28/12/2026 · Comprobaciones previas a la apertura
 
 Base de retorno 4fadddce0 en Git. Antes del cambio se comprobaron los alias de staging (dpl_BPNrQVQ21PUbfyi6u37Au6JywRgr) y producción (dpl_EEFbKAvYML3vWoaDeHYDH8eicraL). Los entornos están separados. No se requieren cambios de esquema ni de configuración de proveedores. Los dos ficheros de pruebas específicas pasan con Node 24, diez pruebas en total.

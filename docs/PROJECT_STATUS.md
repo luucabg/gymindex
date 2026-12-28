@@ -1,5 +1,11 @@
 # Estado vigente de gymindex
 
+## 28/12/2026 · Versión publicada para la apertura
+
+[98923ea](https://github.com/luucabg/gymindex/commit/98923eaaf8ad9f4268baaf6294b543f8814942e2) está en [gymindex.app](https://gymindex.app/es). La misma revisión de archivos pasó primero por staging. Pasaron 165 pruebas unitarias, 141 de base de datos y 42 comprobaciones HTTP por dominio. Se comprobó en Chrome la entrada al panel interactivo y que los campos de registro y acceso se habilitan. Supabase acepta registros públicos con confirmación en producción. En staging se mantienen cerrados. No se creó una cuenta de producción ni se realizaron cobros.
+
+La apertura cubre la asistencia manual y el registro de pagos recibidos. Siguen pendientes los requisitos de reconocimiento facial, los cobros automáticos de alumnos y la revisión de tres retenciones. Los correos de Auth conservan el diseño ya publicado. Evidencia y límites en [preparación de la entrega](RELEASE_READINESS.md).
+
 ## 28/12/2026 · Preparación de la apertura de academias
 
 La portada lleva al panel interactivo y explica el alcance de la simulación con foto. En el panel se puede pasar lista a mano, guardar fotos privadas y registrar cuotas en efectivo o por transferencia. La suscripción de la academia a gymindex es independiente. Se presentan las conexiones de cobro de alumnos solo si están configuradas para el entorno y país. Ningún cargo real ni cambio de proveedor.

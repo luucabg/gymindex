@@ -1,5 +1,11 @@
 # Entrega y reanudación
 
+## 28/12/2026 · Publicación de academias verificada
+
+Publicado el [código 98923ea](https://github.com/luucabg/gymindex/commit/98923eaaf8ad9f4268baaf6294b543f8814942e2) tras probar el mismo árbol en staging. Ver [comprobaciones y retorno](RELEASE_READINESS.md). El registro público con confirmación está habilitado únicamente en producción. Las dos bases siguen en 114 migraciones.
+
+Antes de ofrecer identificación facial hay que confirmar la primera sede y el responsable, completar permisos y revisión, autorizar límite y gasto y validar el servicio y el borrado supervisado. No se activaron cobros automáticos de alumnos. Se mantienen los tres bloqueos de conservación y la versión de correo de Auth que figura en [operación del correo](EMAIL_OPERATIONS.md).
+
 ## 28/12/2026 · Apertura y disponibilidad
 
 Sin migraciones, credenciales nuevas, cambios de proveedor ni cobros de alumnos. La ruta de inicio ofrece explorar el panel, crear una academia o entrar. En Configuración, Fotos y reconocimiento muestra el estado de la sede antes de la política. La carga de una foto ordinaria no solicita identificación. Un pago en efectivo o por transferencia se registra desde Cuotas y cobros cuando el dinero se ha recibido.
