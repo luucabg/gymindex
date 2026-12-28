@@ -34,7 +34,7 @@ test('continuing consent separates withdrawal from evidence retention in all doc
 });
 
 test('platform consent defaults are complete, localised and make missing deployment facts explicit',async()=>{
- assert.equal(consentCountry('es'),'ES');assert.equal(consentCountry('IE'),'IE');assert.equal(consentCountry('FR'),'OTHER');assert.equal(consentCountry(''),'OTHER');
+ assert.equal(consentCountry('es'),'ES');assert.equal(consentCountry('IE'),'IE');assert.equal(consentCountry('FR'),'FR');assert.equal(consentCountry(''),'OTHER');
  for(const language of ['es','en','pt','pt-BR','de','ka'] as const){
   const details=defaultConsentDetails(language,'Synthetic academy','eu-central-1');
   assert.ok(Object.values(details).every(value=>value.trim()));assert.match(details.provider,/Rekognition/);

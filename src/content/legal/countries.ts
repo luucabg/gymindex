@@ -1,7 +1,7 @@
 import {academyCountries} from '../../lib/geography.ts';
+import {markets,gdprUrl,euConsumerUrl} from './markets.ts';
 
-// Legal information may be available even when a market is closed.
-export const legalCountries=[...academyCountries,'RU'] as const;
+export const legalCountries=academyCountries;
 export type LegalCountry=typeof legalCountries[number];
 export function isLegalCountry(value:unknown):value is LegalCountry {
  return legalCountries.some(code=>code===value);
@@ -102,20 +102,271 @@ export const countryLegalNotes: Record<LegalCountry, {
    {label:'მომხმარებლის უფლებების დაცვის შესახებ',url:'https://matsne.gov.ge/ka/document/view/5420598'},
   ],
  },
- RU: {
-  language:'ru',title:'Информация для академий в России',
+ AT: {
+  language: 'de', title: 'Akademien in Österreich',
   paragraphs: [
-   'Регистрация академий, запуск пилотных проектов и оформление новых подписок для организаций, учреждённых в России, недоступны. Эта страница носит информационный характер. Не загружайте списки учеников, фотографии, документы или платёжные данные.',
-   'Статья 5n и приложение XXXIX к Регламенту ЕС № 833/2014 ограничивают прямую и косвенную поставку определённых программ для управления предприятиями, включая системы управления отношениями с клиентами. До открытия доступа необходимо проверить применимость ограничений к продукту, получателю и конечному использованию.',
-   'Для обработки персональных данных необходимо отдельно оценить требования Федерального закона № 152-ФЗ. При сборе данных граждан России действуют требования к размещению баз данных с предусмотренными законом исключениями. До трансграничной передачи нужно проверить правовое основание, получателей и необходимость предварительного уведомления Роскомнадзора.',
-   'Для распознавания лиц применяются специальные правила обработки биометрических данных. Согласие на публикацию фотографии само по себе не разрешает идентификацию. Для несовершеннолетних нужно отдельно проверить полномочия законного представителя.',
-   'По вопросам существующих персональных данных или реализации своих прав напишите на soporte@gymindex.app. Для первого обращения достаточно кратко описать вопрос. Не прикладывайте паспорта, данные банковских карт и фотографии.',
+   'Für Auskunft, Berichtigung oder Löschung von Trainingsdaten wenden Sie sich an Ihre Akademie. Für Ihr gymindex-Konto ist gymindex zuständig.',
+   'Sie können ohne Gesichtserkennung teilnehmen. Prüfen Sie vor der Nutzung die Vorgaben der DSGVO und des österreichischen Datenschutzgesetzes.',
   ],
   sources: [
-   {label:'Регламент ЕС № 833/2014',url:'https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02014R0833-20260724'},
-   {label:'Закон № 152-ФЗ, статья 18',url:'https://www.consultant.ru/document/cons_doc_LAW_61801/cbf4e15b7c330f9372e876cdf2bc928bad7950ef/'},
-   {label:'Статья 12, трансграничная передача',url:'https://www.consultant.ru/document/cons_doc_LAW_61801/e4ebbe1780de623c7cf32a59ca82a7bb523a25dd/'},
-   {label:'Статья 11, биометрические данные',url:'https://www.consultant.ru/document/cons_doc_LAW_61801/7336c78762a98b5f4f698b8c3800dca1111acc16/'},
+   {label:markets.AT.authority,url:markets.AT.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ BE: {
+  language: 'fr', title: 'Académies en Belgique',
+  paragraphs: [
+   'Demandez à votre académie de rectifier une présence ou de vous communiquer votre dossier. Pour votre compte gymindex, contactez directement le service.',
+   'La présence peut être enregistrée sans reconnaissance faciale. Vérifiez la compétence de l’autorité selon le responsable du traitement.',
+  ],
+  sources: [
+   {label:markets.BE.authority,url:markets.BE.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ BG: {
+  language: 'bg', title: 'Академии в България',
+  paragraphs: [
+   'За достъп до досието или корекция на присъствие се обърнете към академията. За личния профил в gymindex се свържете с услугата.',
+   'Присъствието може да се отбелязва ръчно. Записването в академията не разрешава лицево разпознаване.',
+  ],
+  sources: [
+   {label:markets.BG.authority,url:markets.BG.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ HR: {
+  language: 'hr', title: 'Akademije u Hrvatskoj',
+  paragraphs: [
+   'Za pristup evidenciji ili ispravak dolazaka obratite se akademiji. Za osobni račun obratite se službi gymindex.',
+   'Dolazak se može zabilježiti ručno. Upis nije odobrenje za prepoznavanje lica.',
+  ],
+  sources: [
+   {label:markets.HR.authority,url:markets.HR.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ CY: {
+  language: 'el', title: 'Ακαδημίες στην Κύπρο',
+  paragraphs: [
+   'Για πρόσβαση στον φάκελό σας ή διόρθωση παρουσιών επικοινωνήστε με την ακαδημία. Για τον προσωπικό λογαριασμό σας απευθυνθείτε στο gymindex.',
+   'Η παρουσία μπορεί να καταγραφεί χειροκίνητα. Η εγγραφή δεν επιτρέπει την αναγνώριση προσώπου.',
+  ],
+  sources: [
+   {label:markets.CY.authority,url:markets.CY.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ CZ: {
+  language: 'cs', title: 'Akademie v Česku',
+  paragraphs: [
+   'O přístup k záznamům nebo opravu docházky požádejte svou akademii. Se záležitostmi osobního účtu se obraťte na gymindex.',
+   'Docházku lze evidovat ručně. Přihlášení do akademie není souhlasem s rozpoznáváním obličeje.',
+  ],
+  sources: [
+   {label:markets.CZ.authority,url:markets.CZ.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ DK: {
+  language: 'da', title: 'Akademier i Danmark',
+  paragraphs: [
+   'Kontakt akademiet for at få indsigt i dine oplysninger eller få rettet fremmøde. Kontakt gymindex om din personlige konto.',
+   'Fremmøde kan registreres manuelt. Tilmelding giver ikke samtykke til ansigtsgenkendelse.',
+  ],
+  sources: [
+   {label:markets.DK.authority,url:markets.DK.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ EE: {
+  language: 'et', title: 'Spordikoolid Eestis',
+  paragraphs: [
+   'Oma andmetega tutvumiseks või kohaloleku parandamiseks pöördu spordikooli poole. Isikliku konto küsimustes pöördu gymindexi poole.',
+   'Kohalolekut saab märkida käsitsi. Registreerumine ei anna luba näotuvastuseks.',
+  ],
+  sources: [
+   {label:markets.EE.authority,url:markets.EE.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ FI: {
+  language: 'fi', title: 'Akatemiat Suomessa',
+  paragraphs: [
+   'Voit tarkastaa tietosi tai pyytää läsnäolotiedon oikaisua ottamalla yhteyttä akatemiaasi. Henkilökohtaista tiliä koskevissa asioissa ota yhteyttä gymindexiin.',
+   'Läsnäolon voi kirjata käsin. Ilmoittautuminen ei anna lupaa kasvojentunnistukseen.',
+  ],
+  sources: [
+   {label:markets.FI.authority,url:markets.FI.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ GR: {
+  language: 'el', title: 'Ακαδημίες στην Ελλάδα',
+  paragraphs: [
+   'Ζητήστε από την ακαδημία πρόσβαση στο αρχείο σας ή διόρθωση μιας παρουσίας. Για τον λογαριασμό σας επικοινωνήστε με το gymindex.',
+   'Η καταγραφή παρουσίας μπορεί να γίνει χωρίς βιομετρικά στοιχεία. Η εγγραφή δεν αποτελεί συγκατάθεση για αναγνώριση προσώπου.',
+  ],
+  sources: [
+   {label:markets.GR.authority,url:markets.GR.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ HU: {
+  language: 'hu', title: 'Akadémiák Magyarországon',
+  paragraphs: [
+   'Az adatok megismerését és a jelenléti adatok javítását az akadémiától kérheti. Személyes fiókjával kapcsolatban forduljon a gymindexhez.',
+   'A jelenlét kézzel is rögzíthető. A beiratkozás nem jelent hozzájárulást az arcfelismeréshez.',
+  ],
+  sources: [
+   {label:markets.HU.authority,url:markets.HU.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ LV: {
+  language: 'lv', title: 'Akadēmijas Latvijā',
+  paragraphs: [
+   'Lai piekļūtu saviem datiem vai labotu apmeklējumu, sazinieties ar akadēmiju. Par personīgo kontu sazinieties ar gymindex.',
+   'Apmeklējumu var reģistrēt manuāli. Reģistrācija nav piekrišana sejas atpazīšanai.',
+  ],
+  sources: [
+   {label:markets.LV.authority,url:markets.LV.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ LT: {
+  language: 'lt', title: 'Akademijos Lietuvoje',
+  paragraphs: [
+   'Dėl prieigos prie duomenų ar lankomumo įrašų taisymo kreipkitės į akademiją. Dėl asmeninės paskyros kreipkitės į gymindex.',
+   'Lankomumą galima žymėti rankiniu būdu. Registracija nėra sutikimas naudoti veido atpažinimą.',
+  ],
+  sources: [
+   {label:markets.LT.authority,url:markets.LT.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ LU: {
+  language: 'fr', title: 'Académies au Luxembourg',
+  paragraphs: [
+   'Pour accéder à votre dossier ou faire rectifier une présence, adressez-vous à votre académie. Contactez gymindex pour votre compte personnel.',
+   'La présence peut être notée manuellement. L’inscription ne vaut pas accord pour la reconnaissance faciale.',
+  ],
+  sources: [
+   {label:markets.LU.authority,url:markets.LU.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ MT: {
+  language: 'en', title: 'Academies in Malta',
+  paragraphs: [
+   'Ask the academy for access to training records or a correction to attendance. Contact gymindex for requests about your personal account.',
+   'You can check in manually. Joining the academy does not authorise facial identification.',
+  ],
+  sources: [
+   {label:markets.MT.authority,url:markets.MT.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ RO: {
+  language: 'ro', title: 'Academii în România',
+  paragraphs: [
+   'Pentru acces la dosar sau corectarea prezenței, contactează academia. Pentru contul personal, contactează gymindex.',
+   'Prezența poate fi înregistrată manual. Înscrierea nu reprezintă un acord pentru recunoașterea facială.',
+  ],
+  sources: [
+   {label:markets.RO.authority,url:markets.RO.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ SK: {
+  language: 'sk', title: 'Akadémie na Slovensku',
+  paragraphs: [
+   'O prístup k záznamom alebo opravu dochádzky požiadajte akadémiu. V súvislosti s osobným účtom sa obráťte na gymindex.',
+   'Dochádzku možno evidovať ručne. Prihlásenie nie je súhlasom s rozpoznávaním tváre.',
+  ],
+  sources: [
+   {label:markets.SK.authority,url:markets.SK.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ SI: {
+  language: 'sl', title: 'Akademije v Sloveniji',
+  paragraphs: [
+   'Za dostop do podatkov ali popravek prisotnosti se obrnite na akademijo. Za osebni račun se obrnite na gymindex.',
+   'Prisotnost je mogoče beležiti ročno. Vpis ne pomeni soglasja za prepoznavanje obraza.',
+  ],
+  sources: [
+   {label:markets.SI.authority,url:markets.SI.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ SE: {
+  language: 'sv', title: 'Akademier i Sverige',
+  paragraphs: [
+   'Kontakta akademin för att få tillgång till dina uppgifter eller rätta närvaron. Kontakta gymindex om ditt personliga konto.',
+   'Närvaro kan registreras manuellt. Anmälan innebär inte samtycke till ansiktsigenkänning.',
+  ],
+  sources: [
+   {label:markets.SE.authority,url:markets.SE.url},
+   {label:'2016/679 (EU)',url:gdprUrl},
+   {label:'Your Europe',url:euConsumerUrl},
+  ],
+ },
+ MX: {
+  language: 'es', title: 'Academias en México',
+  paragraphs: [
+   'Consulta el aviso de privacidad de tu academia para ejercer los derechos de acceso, rectificación, cancelación y oposición (ARCO) sobre tu ficha. Pide también el procedimiento para revocar tu autorización.',
+   'La asistencia puede registrarse a mano. Si se propone identificarte por el rostro, pide que se expliquen la finalidad, los destinatarios y el plazo de conservación. Si los datos son sensibles y el tratamiento se basa en tu consentimiento, debe ser expreso y por escrito.',
+   'Si contratas en línea como consumidor, comprueba los avisos y la forma de cancelar los cargos recurrentes antes de aceptar.',
+  ],
+  sources: [
+   {label:markets.MX.authority,url:markets.MX.url},
+   {label:'LFPDPPP',url:'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf'},
+   {label:'Ley Federal de Protección al Consumidor, artículo 76 Bis',url:'https://gaceta.diputados.gob.mx/PDF/66/2025/sep/DOF12DIC2025-Art76BisLeyFedProtConsumidor.pdf'},
+  ],
+ },
+ CO: {
+  language: 'es', title: 'Academias en Colombia',
+  paragraphs: [
+   'Puedes consultar, actualizar y rectificar tu información y solicitar prueba de la autorización cuando corresponda. Presenta primero la consulta o reclamo ante el responsable o encargado antes de acudir a la SIC.',
+   'Los datos biométricos son sensibles. Deben explicarte que es facultativo responder sobre ellos. Rechazar el reconocimiento facial no impide entrenar ni pasar lista manualmente.',
+   'Para datos de niños y adolescentes se deben respetar sus derechos prevalentes y su interés superior. El documento de un adulto no sustituye esa evaluación.',
+  ],
+  sources: [
+   {label:markets.CO.authority,url:markets.CO.url},
+   {label:'Ley 1581 de 2012',url:'https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981'},
+   {label:'Estatuto del Consumidor',url:'https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=44306'},
+  ],
+ },
+ AR: {
+  language: 'es', title: 'Academias en Argentina',
+  paragraphs: [
+   'Podés pedir a la academia acceso, rectificación, actualización o supresión de tu ficha. Para los datos de tu cuenta personal, escribí al contacto de gymindex. La AAIP atiende denuncias de protección de datos.',
+   'Antes de autorizar un uso de tu imagen, pedí información sobre la finalidad, quién la recibe y cómo retirar el permiso. Podés registrar la asistencia de forma manual. Publicar fotos requiere una decisión distinta.',
+   'Si contratás a distancia como consumidor, revisá el derecho de revocación y las excepciones aplicables. Cancelar una renovación y revocar la contratación son trámites distintos.',
+  ],
+  sources: [
+   {label:markets.AR.authority,url:markets.AR.url},
+   {label:'Ley 25.326',url:'https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion'},
+   {label:'Código Civil y Comercial',url:'https://www.argentina.gob.ar/normativa/nacional/ley-26994-235975/actualizacion'},
   ],
  },
  US: {

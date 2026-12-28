@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {database,identity,asUser,createOrg,location} from './harness.ts';
+import {academyCountries} from '../../src/lib/geography.ts';
+import {defaultDocumentLanguage} from '../../src/modules/recognition/consent-jurisdiction.ts';
 import {consentDeclaration} from '../../src/modules/recognition/consent-text.ts';
 const terms='Synthetic conditions for database tests only. Optional attendance recognition, manual alternative, separate consent, deletion, rights and contact. Not an approved legal policy.';
 const signature='data:image/png;base64,'+'A'.repeat(100);
@@ -22,6 +24,31 @@ async function sign(db:Awaited<ReturnType<typeof database>>,student:string,polic
 async function continuing(db:Awaited<ReturnType<typeof database>>,loc:string,id=randomUUID(),mode='until_withdrawn'){
  await db.query("select public.publish_biometric_policy_v2($1,$2,'es','Synthetic Controller','Synthetic Address 10','privacy@example.test',$3,2,true,'ES','','',$4)",[id,loc,terms,mode]);return id;
 }
+
+test('venue policies keep regional evidence across upgrades without activating biometric processing',async()=>{
+ const db=await database('202612280114');
+ try {
+  const f=await setup(db);
+  const local=(country:string,language:string,authority='')=>db.query("select public.publish_biometric_policy_v3($1,$2,$3,'Synthetic Controller','Synthetic Address 10','privacy@example.test',$4,12,true,$5,'',$6,'until_withdrawn',false)",[randomUUID(),f.loc,language,terms,country,authority]);
+  const id=await sign(db,f.student,await publish(db,f.loc));
+  const evidence=async()=>(await db.query("select snapshot from public.biometric_consents where id=$1",[id])).rows;
+  const before=await evidence();
+  assert.equal(before.length,1);
+  await db.exec('reset role');
+  await db.exec(await readFile('supabase/migrations/202612280115_academy_markets.sql','utf8'));
+  await asUser(db,f.user);
+  assert.deepEqual(await evidence(),before);
+  await assert.rejects(local('RU','en'),/country_required/);
+  for(const country of ['DE','US'])await assert.rejects(local(country,'en'),/local_authority_required/);
+  for(const country of academyCountries){
+   await local(country,defaultDocumentLanguage[country],'Synthetic local office');
+   const {rows}=await db.query("select country_code,supervisory_authority from public.biometric_policies where location_id=$1 and active",[f.loc]);
+   assert.deepEqual(rows,[{country_code:country,supervisory_authority:['DE','US'].includes(country)?'Synthetic local office':null}]);
+  }
+  assert.deepEqual(await evidence(),before);
+  assert.equal((await db.query<{n:number}>("select count(*)::int n from public.biometric_consents")).rows[0].n,1);
+ }finally{await db.close();}
+});
 
 test('continuing-consent migration preserves old signed snapshots, hashes and fixed deadlines',async()=>{
  const db=await database('202610200084');try{

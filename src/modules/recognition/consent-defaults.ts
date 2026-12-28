@@ -1,9 +1,10 @@
+import {isAcademyCountry} from '../../lib/geography.ts';
 import {documentText,type DocumentLanguage,type ConsentJurisdiction} from './consent-jurisdiction.ts';
 import type {ConsentDetails} from './consent-template.ts';
 
 export function consentCountry(country:string):ConsentJurisdiction['country']{
  const code=country.toUpperCase();
- return ['ES','IE','DE','PT','BR','GE'].includes(code)?code as ConsentJurisdiction['country']:'OTHER';
+ return isAcademyCountry(code)?code:'OTHER';
 }
 
 // These describe the platform, not an academy's identity or a legal approval.

@@ -1,8 +1,9 @@
-import {jurisdictionText,type ConsentJurisdiction,type DocumentLanguage} from './consent-jurisdiction.ts';
+import {jurisdictionText,requiresLocalText,type ConsentJurisdiction,type DocumentLanguage} from './consent-jurisdiction.ts';
 import {localConsentSections} from './consent-local-terms.ts';
 export type ConsentDetails={location:string;provider:string;countries:string;templateRetention:string;recipients:string;transfers:string;attendanceRetention:string;backups:string;privacyOfficer:string};
 // Facts must describe the controller's actual treatment. Generation does not certify legal compliance.
 export function consentTemplate(locale:DocumentLanguage,d:ConsentDetails,jurisdiction:ConsentJurisdiction){
+ if(requiresLocalText(jurisdiction.country,locale))throw new Error('local_legal_text_required');
  const localTerms=jurisdictionText(locale,jurisdiction);
  for(const value of Object.values(d))if(!value.trim())throw new Error('incomplete_consent_details');
  const {location,provider,countries,templateRetention,recipients,transfers,attendanceRetention,backups,privacyOfficer}=Object.fromEntries(Object.entries(d).map(([key,value])=>[key,value.trim().replace(/\.+$/,'')])) as ConsentDetails;

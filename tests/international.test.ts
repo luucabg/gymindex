@@ -23,25 +23,25 @@ test('Every selectable country has local notes and valid timezones without confl
  assert.equal(isAcademyCountry('US-CA'), false);
 });
 
-test('local notices are readable separately from commercial availability',()=>{
+test('local notices follow the current list of supported markets',()=>{
  assert.equal(isAcademyCountry('RU'),false);
- assert.ok(isLegalCountry('RU'));
+ assert.equal(isLegalCountry('RU'),false);
  assert.equal(isLegalCountry('XX'),false);
  assert.equal(isLegalCountry(['ES','RU']),false);
  assert.equal(isLegalCountry('constructor'),false);
- assert.deepEqual(new Set(legalCountries),new Set([...academyCountries,'RU']));
- for(const [code,lang] of [['GE','ka'],['BR','pt-BR'],['ES','es'],['RU','ru']] as const){
+ assert.deepEqual(new Set(legalCountries),new Set(academyCountries));
+ for(const [code,lang] of [['GE','ka'],['BR','pt-BR'],['ES','es']] as const){
   const note=countryLegalNotes[code];
   assert.equal(note.language,lang);
   assert.ok(note.paragraphs.length>=4);
   assert.ok(note.sources.length>=3);
   for(const item of note.sources)assert.equal(new URL(item.url).protocol,'https:');
  }
- assert.match(countryLegalNotes.RU.paragraphs.join(' '),/152-ФЗ/);
+ assert.equal(Object.hasOwn(countryLegalNotes,'RU'),false);
 });
 
 test('International contract updates retain the published 19 and 31 October versions', () => {
- assert.equal(LEGAL_VERSION,'2026-12-28');
+ assert.equal(LEGAL_VERSION,'2026-12-28-r2');
  for (const locale of ['es', 'en', 'pt'] as const) {
   const current = JSON.stringify(legalSections(locale, 'terms'));
   const previous = JSON.stringify(legalSections20261019(locale, 'terms'));
@@ -58,7 +58,7 @@ test('International contract updates retain the published 19 and 31 October vers
    assert.ok(latest.length>snapshot.length);
   }
   assert.match(current,/Georgia|Geórgia/);
-  assert.match(current,/Rusia|Russia|Rússia/);
+  assert.doesNotMatch(current,/Rusia|Russia|Rússia/);
   assert.match(JSON.stringify(legalSections(locale,'privacy')),/LGPD/);
  }
 });

@@ -11,6 +11,7 @@ test('country selection updates the editable timezone, survives a save error and
  const timezone = page.getByRole('combobox', {name: 'Tu hora local', exact: true});
  for (const code of academyCountries) {
   await country.selectOption(code);
+  await expect(page.locator('.legal-acceptance a[href*="/processing"]')).toHaveAttribute('href',`/es/legal/processing?version=${LEGAL_VERSION}&country=${code}`);
   await expect(timezone).toHaveValue(countryTimezones[code][0]);
   await expect(page.getByRole('link', {name: 'Contratación y datos en tu país'})).toHaveAttribute('href', `/es/legal/countries?country=${code}`);
  }
@@ -75,7 +76,7 @@ test('country information works on mobile with native language sections and arch
  await expect(page).toHaveURL(/en\/legal\/countries\?country=GE/);
  await expect(page.locator('section[lang=ka]')).toBeVisible();
  for (const locale of ['es', 'en', 'pt']) {
-  for (const version of ['2026-10-19', '2026-10-31',LEGAL_VERSION]) {
+  for (const version of ['2026-10-19', '2026-10-31','2026-12-28',LEGAL_VERSION]) {
    for (const kind of ['terms', 'processing']) {
     const response = await page.goto(`/${locale}/legal/${kind}?version=${version}`);
     expect(response?.status()).toBe(200);

@@ -1,5 +1,9 @@
 # Estado vigente de gymindex
 
+## 28/12/2026 · Gestión en 34 países
+
+La revisión de condiciones `2026-12-28-r2` separa establecimiento de la academia, sede que prepara el permiso y derechos de consumo. Se amplían el alta y los pilotos a toda la UE, México, Colombia y Argentina, además de Reino Unido, EE. UU., Brasil y Georgia. Rusia queda fuera de la oferta y se preservan las versiones aceptadas. Véanse [alcance y fuentes por país](MARKETS_2026_12_28.md). La migración 115 es compatible con los formularios anteriores. El registro de cuotas continúa en euros. El reconocimiento facial y los cobros reales a alumnos siguen bloqueados.
+
 ## 28/12/2026 · Versión publicada para la apertura
 
 [98923ea](https://github.com/luucabg/gymindex/commit/98923eaaf8ad9f4268baaf6294b543f8814942e2) está en [gymindex.app](https://gymindex.app/es). La misma revisión de archivos pasó primero por staging. Pasaron 165 pruebas unitarias, 141 de base de datos y 42 comprobaciones HTTP por dominio. Se comprobó en Chrome la entrada al panel interactivo y que los campos de registro y acceso se habilitan. Supabase acepta registros públicos con confirmación en producción. En staging se mantienen cerrados. No se creó una cuenta de producción ni se realizaron cobros.

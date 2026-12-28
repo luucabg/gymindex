@@ -10,6 +10,14 @@
 @media print{.legal-page .legal-jumps{display:none}}
 .legal-status{padding:14px 16px;border-inline-start:3px solid var(--blue);background:var(--paper);line-height:1.55}
 .legal-status strong{color:var(--ink)}
+.market-guide{margin:24px 0 36px}
+.market-guide>div{display:grid;grid-template-columns:clamp(145px,24%,180px) minmax(0,1fr);gap:8px 20px;border-top:1px solid var(--line);padding-block:18px;scroll-margin-top:16px}
+.market-guide dt{font-weight:650;line-height:1.55}
+.market-guide dd{margin:0;color:var(--muted)}
+.market-guide>div:last-child{border-bottom:1px solid var(--line)}
+.legal-page [data-selected-region]{border-inline-start:3px solid var(--blue);padding-inline-start:18px;scroll-margin-top:24px}
+@media(max-width:600px){.market-guide>div{grid-template-columns:minmax(0,1fr)}}
+@media print{.market-guide>div{break-inside:avoid}.market-guide dd{color:#111}}
 .legal-archive{margin-block:24px}
 .legal-archive summary{cursor:pointer}
 .legal-archive summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}

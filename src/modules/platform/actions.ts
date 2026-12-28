@@ -5,7 +5,7 @@ import { privateCopy } from "@/content/private-app";
 import { revalidatePath } from "next/cache";
 import type { FormState } from "@/components/private/action-form";
 import {sendInvitation} from "@/lib/mail/runtime";
-import {isAcademyCountry} from '@/lib/geography';
+import {isAcademyTimezone} from '@/lib/geography';
 export type MfaState=FormState&{qr?:string;factorId?:string};
 export async function mfaAction(previous:MfaState,form:FormData):Promise<MfaState>{
  const value=String(form.get("locale"));const locale=isLocale(value)?value:"es";const t=privateCopy[locale];const {db,user}=await requireUser(locale);
@@ -30,7 +30,7 @@ export async function mfaAction(previous:MfaState,form:FormData):Promise<MfaStat
 }
 export async function pilotAction(_:FormState,form:FormData):Promise<FormState>{
  const value=String(form.get("locale"));const locale=isLocale(value)?value:"es";const {db}=await requireUser(locale);const t=privateCopy[locale];
- if(!isAcademyCountry(String(form.get('country'))))return{error:t.error};
+ if(!isAcademyTimezone(String(form.get('country')),String(form.get('timezone'))))return{error:t.error};
  const {data,error}=await db.rpc("create_pilot",{p_name:String(form.get("name")),p_email:String(form.get("email")),p_country:String(form.get("country")),p_timezone:String(form.get("timezone")),p_locale:locale});
  if(error||!data)return{error:t.error};await sendInvitation(data,String(form.get("email")).trim());revalidatePath(`/${locale}/platform`);return{success:t.saved};
 }

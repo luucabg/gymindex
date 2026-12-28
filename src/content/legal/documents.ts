@@ -1,4 +1,5 @@
 import type {Locale} from '../public-site';
+import {marketSections} from './market-sections.ts';
 import {regionalSections} from './regional-sections.ts';
 
 export const legalTitles={
@@ -12,10 +13,16 @@ export const legalTitles={
 } as const;
 export type LegalDocument=keyof typeof legalTitles;
 export function isLegalDocument(value:string):value is LegalDocument{return Object.hasOwn(legalTitles,value);}
-type Section={title:string;paragraphs:string[]};
+type Section={title:string;paragraphs:string[];region?:string};
 type Translated=[string,string,string];
 
 export function legalSections(locale:Locale,document:LegalDocument):Section[]{
+ const regional=regionalSections(locale,document);
+ // The new annex supersedes the country availability clause only.
+ return [...legalSections20261031(locale,document),...(document==='terms'?regional.slice(1):regional),...marketSections(locale,document)];
+}
+
+export function legalSections20261228(locale:Locale,document:LegalDocument):Section[]{
  return [...legalSections20261031(locale,document),...regionalSections(locale,document)];
 }
 

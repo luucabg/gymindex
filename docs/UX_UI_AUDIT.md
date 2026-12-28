@@ -1,5 +1,11 @@
 # Auditoría UX/UI de gymindex
 
+## 28/12/2026 · Condiciones y privacidad por país
+
+Chrome local, 1440 × 1000 y móvil de 320 × 844. Cuatro recorridos Playwright de `tests/e2e/legal-countries.spec.ts` aprobados. Se comprobaron los 34 valores del selector, ausencia de RU, cambios entre ES, BR, GE, AT, AR, CO y MX, enlaces de contacto y desistimiento, conservación del país al cambiar de idioma, salto con Intro al apartado de México y lectura de versiones anteriores de academia y alumno. Sin desbordamiento horizontal en las fichas probadas. Capturas `market.png` en la salida de escritorio y móvil de Playwright. Tipos comprobados con `tsc --noEmit` y ESLint aplicado al código modificado.
+
+La academia que contrata dispone de enlaces contextualizados al acuerdo y las condiciones. Cambiar el país vuelve a solicitar la aceptación. La política de biometría distingue la sede y el idioma y pide texto propio en combinaciones sin plantilla. Verificación de la lógica con datos sintéticos, sin presentar una sesión privada real ni una firma de un alumno como evidencia de esta entrega.
+
 ## 28/12/2026 · Acciones disponibles por entorno
 
 - Portada ES, EN y PT. El segundo enlace lleva al panel, situado antes de la simulación. La presentación conserva acceso a la interacción con foto ficticia. La simulación se identifica en sus distintas fases.

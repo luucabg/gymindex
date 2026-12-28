@@ -14,7 +14,6 @@ import { privateCopy, tr } from "@/content/private-app";
 import { requireUser } from "@/lib/auth/server";
 import { coreAction } from "@/modules/core/actions";
 import { signOut } from "@/modules/auth/actions";
-import {LegalAcceptance} from '@/components/private/legal-acceptance';
 import { checked, optional, type Onboarding, type Organization, type Location } from "@/modules/core/data";
 import "@/styles/private.css";
 import "@/styles/location-setup.css";
@@ -65,12 +64,13 @@ export default async function Page({params,searchParams}:{params:Promise<{locale
    {org?<OrganizationName locale={locale} id={org.id} name={org.name} onboarding/>:<ActionForm action={coreAction} label={tr(locale,"Continuar a mis sedes","Continue to my locations","Continuar para os meus locais")} locale={locale} saveAndExit>
     <ContextFields locale={locale} operation="organization"/>
     <label>{tr(locale,"Nombre del equipo","Team name","Nome da equipa")}<input name="name" required minLength={2} maxLength={100} autoComplete="organization" placeholder="Equipo Horizonte"/></label>
-    <OrganizationRegionFields locale={locale}/>
+    <OrganizationRegionFields locale={locale}>
     <fieldset className="choice-group"><legend>{tr(locale,"¿Qué enseñáis?","What do you teach?","Que modalidades ensinam?")}</legend>{disciplines.map(discipline=>
      <label key={discipline} className="choice"><input type="checkbox" name="disciplines" value={discipline} defaultChecked={discipline==="BJJ"}/>{discipline}</label>
     )}</fieldset>
     <p className="field-hint">{tr(locale,"7 días de prueba gratis. Sin tarjeta.","7-day free trial. No card required.","7 dias de teste grátis. Sem cartão.")}</p>
-    <p className="field-hint">{tr(locale,'Si no contratas, tendrás otros 30 días para consultar y descargar tus datos. Te avisaremos antes de borrarlos. Consulta las ','If you do not subscribe, you will have another 30 days to view and download your data. We will notify you before deleting it. Read the ','Se não subscrever, terá mais 30 dias para consultar e descarregar os dados. Avisaremos antes de os eliminar. Consulte as ')}<Link href={`/${locale}/legal/terms`} target="_blank" rel="noreferrer">{tr(locale,'condiciones de la prueba','trial terms','condições do teste')}</Link>.</p><LegalAcceptance locale={locale} academy/>
+    <p className="field-hint">{tr(locale,'Si no contratas, tendrás otros 30 días para consultar y descargar tus datos. Te avisaremos antes de borrarlos. Consulta las ','If you do not subscribe, you will have another 30 days to view and download your data. We will notify you before deleting it. Read the ','Se não subscrever, terá mais 30 dias para consultar e descarregar os dados. Avisaremos antes de os eliminar. Consulte as ')}<Link href={`/${locale}/legal/terms`} target="_blank" rel="noreferrer">{tr(locale,'condiciones de la prueba','trial terms','condições do teste')}</Link>.</p>
+    </OrganizationRegionFields>
    </ActionForm>}
   </>}
   {step===2&&org&&<>

@@ -1,5 +1,9 @@
 # Preparación del piloto de gymindex
 
+## 28/12/2026 · Revisión 2 de las condiciones
+
+En local pasaron 15 pruebas de documentos y regiones, 18 de base de datos y 4 recorridos de Chrome. El esquema de staging ya admite la revisión 2. El despliegue a producción requiere comprobar primero staging, el árbol publicado y los permisos de la base. El catálogo de 34 países se limita a gestión, información legal y preparación documental. Véanse [requisitos locales pendientes](MARKETS_2026_12_28.md). No habilitar biometría, cobros reales ni contratación de consumidores que requiera controles adicionales por el mero hecho de seleccionar el país.
+
 ## 28/12/2026 · Verificación de la publicación de academias
 
 El árbol Git 048d833a820d6144d881c0c50ce74c9733194ba7 se validó en staging con dpl_5wBpf6o183JWP2vsV1oKDeV7hu95 y se publicó con el commit 98923eaaf8ad9f4268baaf6294b543f8814942e2 en dpl_AQJcgnRvWukVCEpwKbomJzJtCeYi. Se contrastaron los 805 archivos del paquete con Git y se conservó una copia de la versión anterior sin credenciales. Ambas entregas pasaron la configuración, 165 pruebas unitarias, 141 pruebas de base de datos, generación de tipos, TypeScript, lint y compilación. El aviso de lint observado en staging corresponde al script de la barra de herramientas generado por Vercel. No consta una ejecución independiente de GitHub Actions en el momento de la comprobación.

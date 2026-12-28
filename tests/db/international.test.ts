@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {database, identity, asUser} from './harness.ts';
+import {LEGAL_VERSION} from '../../src/content/legal/version.ts';
 import {academyCountries, countryTimezones} from '../../src/lib/geography.ts';
 
 test('new terms distinguish students from account holders without rewriting earlier decisions',async()=>{
@@ -13,10 +14,11 @@ test('new terms distinguish students from account holders without rewriting earl
    await db.query('insert into auth.users(id,email,email_confirmed_at,raw_user_meta_data) values($1,$2,now(),$3)',[id,id+'@example.test',meta]);
    return id;
   };
-  const version='2026-12-28',locale='pt';
+  const version=LEGAL_VERSION,locale='pt';
   const terms={terms_version:version,locale,terms_accepted:true};
   const personal={...terms,terms_accepted:false,student_access:true,student_terms_accepted:true};
   const scope=async(id:string)=>(await db.query('select scope,version,locale from public.account_terms_acceptances where user_id=$1',[id])).rows;
+  assert.deepEqual(await scope(await signup({...personal,terms_version:'2026-12-28'})),[{scope:'student',version:'2026-12-28',locale}]);
   const student=await signup(personal);
   assert.deepEqual(await scope(student),[{scope:'student',version,locale}]);
   await db.query("update auth.users set raw_user_meta_data='{}' where id=$1",[student]);
@@ -28,8 +30,9 @@ test('new terms distinguish students from account holders without rewriting earl
   const actor=await identity(db,'legal-current@example.test');
   await asUser(db,actor);
   await db.exec("select public.accept_academy_terms('2026-10-31','en');select public.accept_academy_terms('2026-12-28','es');select public.accept_academy_terms('2026-12-28','pt')");
+  for(const lang of ['es','pt'])await db.query("select public.accept_academy_terms($1,$2)",[version,lang]);
   assert.deepEqual((await db.query('select scope,version,locale from public.account_terms_acceptances order by version')).rows,[
-   {scope:'academy',version:'2026-10-31',locale:'en'},{scope:'academy',version,locale:'es'},
+   {scope:'academy',version:'2026-10-31',locale:'en'},{scope:'academy',version:'2026-12-28',locale:'es'},{scope:'academy',version,locale:'es'},
   ]);
  }finally{await db.close();}
 });

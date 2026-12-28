@@ -1,5 +1,9 @@
 # Entrega y reanudación
 
+## 28/12/2026 · Revisión 2 de países y documentos
+
+Aplicar `202612280115_academy_markets.sql` antes de servir los formularios nuevos. En staging se verificaron las 115 versiones y se conservaron permisos, disparadores, RLS y recuentos. Copias de los objetos afectados en `.local/markets-20261228-before/`, sin datos de alumnos. Para volver a la web previa, usar el despliegue de staging `dpl_5mzCTX3fJBrqNcS8vvVZtspd4eB3` o el de producción `dpl_AQJcgnRvWukVCEpwKbomJzJtCeYi` según el entorno. Conservar la ampliación compatible de la base y las evidencias nuevas. Para una reversión prolongada mantener accesible la revisión 2. Véanse [fuentes y límites](MARKETS_2026_12_28.md).
+
 ## 28/12/2026 · Publicación de academias verificada
 
 Publicado el [código 98923ea](https://github.com/luucabg/gymindex/commit/98923eaaf8ad9f4268baaf6294b543f8814942e2) tras probar el mismo árbol en staging. Ver [comprobaciones y retorno](RELEASE_READINESS.md). El registro público con confirmación está habilitado únicamente en producción. Las dos bases siguen en 114 migraciones.

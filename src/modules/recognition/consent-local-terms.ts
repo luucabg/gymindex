@@ -2,6 +2,28 @@ import {documentText as t,type DocumentLanguage,type ConsentJurisdiction} from '
 
 // Replace the legal basis and rights, rather than appending a foreign law to GDPR wording.
 export function localConsentSections(language:DocumentLanguage,country:ConsentJurisdiction['country']){
+ if(country==='GB')return {
+  basis:'We use the student’s name, reference images, biometric templates and proposed match for the class and date. For this optional identification we request consent under Article 6(1)(a) and explicit consent under Article 9(2)(a) UK GDPR. Training and manual attendance remain available if you decline.',
+  rights:'You may withdraw at any time using the contact above. Withdrawal does not affect earlier lawful processing. You may request access, rectification, erasure, restriction or portability and object where applicable. You may complain to the ICO.',
+  minors:'For a child, assess capacity, parental responsibility and the child’s best interests separately. Do not enrol a child for identification while these checks are unresolved.'
+ };
+ const data='Se utilizan el nombre, las imágenes de referencia y de clase, la plantilla facial y la coincidencia propuesta para la fecha y la clase. La identificación es opcional. Puedes entrenar y registrar tu asistencia a mano. ';
+ const withdraw='Puedes retirar el permiso a través del contacto indicado sin afectar a la licitud de las operaciones anteriores. ';
+ if(country==='MX')return {
+  basis:data+'Conforme al aviso de privacidad de la academia y a la LFPDPPP se solicita consentimiento expreso y por escrito para esta finalidad concreta. La autorización no abarca la publicación de fotos.',
+  rights:withdraw+'Solicita al responsable el acceso, rectificación, cancelación u oposición (derechos ARCO), la limitación del uso o la revocación del consentimiento por las vías indicadas en el aviso de privacidad.',
+  minors:'En caso de menores, se comprobarán la representación legal y el interés superior de la persona menor antes de cualquier captura.'
+ };
+ if(country==='CO')return {
+  basis:data+'Según la Ley 1581 de 2012, estos datos biométricos son sensibles. Es facultativo responder sobre ellos. Se pide autorización previa, expresa e informada, independiente de la matrícula.',
+  rights:withdraw+'Puedes conocer, actualizar y rectificar tus datos, pedir prueba de la autorización y consultar su uso. Puedes pedir la supresión o revocar la autorización cuando proceda y acudir a la SIC tras agotar la consulta o el reclamo ante el responsable o encargado.',
+  minors:'El tratamiento de datos de menores exige verificar su procedencia legal, el interés superior y los derechos fundamentales, escuchar al menor según su madurez y comprobar la representación. La firma por sí sola no basta.'
+ };
+ if(country==='AR')return {
+  basis:data+'Conforme a la Ley 25.326, se solicita consentimiento libre, expreso e informado para este uso. Si la información revela datos sensibles, se aplican además las restricciones del artículo 7 y esta firma por sí sola no autoriza el tratamiento.',
+  rights:withdraw+'Podés solicitar al responsable acceso, rectificación, actualización o supresión y reclamar ante la Agencia de Acceso a la Información Pública.',
+  minors:'Para menores se evaluarán la autonomía progresiva, la representación y el interés superior antes de tratar la imagen.'
+ };
  if(country!=='BR'&&country!=='GE')return null;
  const brazil=country==='BR';
  const basis=brazil?t(language,
