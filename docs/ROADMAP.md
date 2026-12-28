@@ -1,5 +1,9 @@
 # Roadmap vigente
 
+## 28/12/2026. V5. Resultado de publicación
+
+La actualización móvil y la nueva presentación de correos de la aplicación están en los dos dominios. Quedan la activación de los seis cuerpos externos de Supabase Auth tras una entrega comprobada en staging y una prueba de instalación en dispositivos físicos. El historial de entregas de la edición anterior no certifica el diseño nuevo.
+
 ## 28/12/2026. V5. Instalación, actualización y comunicación
 
 Se añade una suite pública de producción local independiente de Supabase para instalación, pérdida de conexión y sustitución del servicio. Se conserva la suite privada aislada para el flujo de alumnos y fotos. Los avisos y los correos de acceso comparten identidad y admiten lectores sin imágenes. Continúa pendiente una pasada en dispositivos físicos con instalación desde el navegador, teclado y cámara.

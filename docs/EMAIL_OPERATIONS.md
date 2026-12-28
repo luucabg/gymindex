@@ -1,5 +1,11 @@
 # Correo de gymindex
 
+## 28/12/2026. Estado de activación por remitente
+
+Se verificó en los dos dominios el contenido de los PNG nuevos y anteriores. El código publicado del trabajador de correo usa la segunda edición. La revisión de diseño se realizó con datos ficticios. La recepción de invitación y recuperación documentada más abajo corresponde al diseño anterior.
+
+El panel de Supabase no llegó a guardar ningún cambio en esta revisión. La configuración de Auth de ambos proyectos continúa usando la edición de `c940058`. La actualización debe conservar los asuntos, el destino de las acciones y la selección del idioma. La única diferencia de HTML entre los entornos es el origen de las imágenes. Verificar los seis cuerpos previos, guardar y reabrir en staging, comprobar una entrega en el buzón autorizado sin consumir el enlace y solo entonces repetir la activación y la lectura de los seis cuerpos en producción.
+
 ## 28/12/2026. Segunda edición de las plantillas
 
 La cabecera usa `email-signature.png` y `email-weave.png`. Se conservan en su ruta las seis imágenes anteriores para mensajes ya enviados. El cuerpo, el botón de acción, la caducidad y los códigos son texto. Se mantienen los asuntos, el enlace de confirmación, las variables de Auth y las rutas de las invitaciones. El resumen de bandeja de entrada es independiente del primer párrafo y no incluye credenciales. La versión oscura depende de la compatibilidad del lector.

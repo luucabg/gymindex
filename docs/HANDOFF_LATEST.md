@@ -1,5 +1,13 @@
 # Entrega y reanudación
 
+## 28/12/2026. PWA publicada y activación de Auth pendiente
+
+El contenido de los 805 archivos de la copia de despliegue coincidió con Git. El proyecto de staging recibió la compilación aislada `dpl_C8s8s3cmK9B4N1nBCXYM66F9UPdz`. Tras probarla, se publicó el mismo árbol en GitHub como `7be4c2b`. Producción quedó en `dpl_EEFbKAvYML3vWoaDeHYDH8eicraL`. Para revertir la web, la referencia anterior en producción era `dpl_3ZsyZG42YC6M25ZG2BAXNgABfBhK`. Sin cambios en base de datos, secretos, permisos, SMTP ni cobros.
+
+Pasaron `npm run build`, `npm run lint`, `npm run typecheck`, 163 pruebas unitarias, 141 de base de datos, 21 casos PWA públicos y los 100 casos web. Una primera ejecución en paralelo falló al cargar la gestión de cuota en español por una respuesta de desarrollo con JSON incompleto. El mismo caso pasó aislado en desarrollo y con el servidor de producción local. No se reprodujo el origen del error. Sin pagos ni pruebas con datos de alumnos. La suite privada de cámara y registros requiere la pila de Supabase local.
+
+Se conservan las plantillas anteriores en `c940058` y la edición nueva en `7be4c2b`. Se verificó el cuerpo anterior de recuperación de staging antes del fallo de memoria de Chrome. El conector disponible no permite modificar los cuerpos de Auth, la CLI carece de sesión y no se guardaron cambios en el panel. Continuar con la [guía de correo](EMAIL_OPERATIONS.md) en staging antes de activar la edición en producción. No registrar enlaces de recuperación ni códigos.
+
 ## 28/12/2026. Revisión de PWA y correo
 
 La referencia previa es `c940058` en Git. La caché pública cambia a v2 y el contenido de Auth se gestiona por separado en los dos proyectos. No hace falta migrar bases de datos. Para revisar el funcionamiento véanse [PWA](PWA.md), [correo](EMAIL_OPERATIONS.md) y [pruebas visuales](UX_UI_AUDIT.md). Mantener las comprobaciones privadas en el entorno aislado.

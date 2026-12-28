@@ -1,5 +1,9 @@
 # Auditoría UX/UI de gymindex
 
+## 28/12/2026. Prueba de actualización en los dominios
+
+En staging y en producción se abrió la guía antes del despliegue. Un perfil temporal de Chrome con dimensiones de Android reconoció la aplicación sin errores de instalación. Se observó el paso de la caché v1 a la espera conjunta de v1 y v2. Tras pulsar Actualizar y aceptar el diálogo quedó únicamente v2 con dos rutas, `/offline.html` e `/icons/icon-192.png`. El otro dispositivo mostró la guía de iPhone sin botón de instalación de Android. Se interrumpió la red del navegador, se obtuvo la pantalla pública con estado 503 y se reintentó con éxito hasta `/es/login`. Sin excepciones de página. Se revisaron las capturas del aviso y del selector. No se instaló software en un teléfono físico.
+
 ## 28/12/2026. Instalación y correos transaccionales
 
 - Se reprodujeron en el dominio anterior la oferta de Chrome Android al consultar iOS y la ausencia de respuesta al descartar el diálogo. El evento nativo se simuló en un Pixel 7 emulado. La aplicación publicada usaba la caché v1.

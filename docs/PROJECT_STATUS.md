@@ -1,5 +1,11 @@
 # Estado vigente de gymindex
 
+## 28/12/2026. Publicación de la PWA y del correo de la aplicación
+
+La versión [7be4c2b](https://github.com/luucabg/gymindex/commit/7be4c2b864894bb6e2068f85dff2849455ff7d39) está publicada en [gymindex.app](https://gymindex.app/es/install) tras comprobarla en staging. Pasaron 42 controles públicos por dominio, además de la actualización desde v1 a v2 en un navegador con la página abierta, la caída de red y la vuelta a la pantalla de acceso. La aplicación sirve las imágenes nuevas y conserva las antiguas.
+
+La aplicación genera las invitaciones y los avisos con el nuevo diseño. **Los seis correos que envía Supabase Auth conservan la edición anterior.** El editor dejó de responder por falta de memoria durante la revisión de staging. No se guardó ni se dio por verificada la nueva edición de Auth. La activación en los dos proyectos y la entrega de prueba siguen pendientes. Véase [correo](EMAIL_OPERATIONS.md).
+
 ## 28/12/2026. Revisión de instalación y correos
 
 Se ha reproducido y corregido la oferta de instalación de Android al consultar la guía de otro dispositivo, junto con la falta de respuesta al cancelar. El arranque del servicio se recupera tras una interrupción de red. Solo se consulta la caché pública de la versión activa. La pantalla de reintento conserva el idioma y avisa cuando vuelve la red. Gymindex sigue necesitando conexión para consultar y guardar datos.
