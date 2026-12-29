@@ -21,13 +21,28 @@ El Sandbox `gymindex-dev` usa el modelo de plataforma con cobro directo. El dest
 | Entregas a staging | Antes de activar la firma, el destino respondía 503. Con la firma ya desplegada respondió 400 a una petición sin firmar y 200 a eventos auténticos. Reenviar el mismo aviso de la cuenta vinculada dejó un solo registro. La cuenta ajena se ignoró y los pagos fuera de contrato no se atribuyeron a alumnos. |
 | Conciliación automática | La tarea de staging terminó los seis eventos distintos de la cuenta vinculada en un intento cada uno. Se procesaron una actualización de cuenta, dos avisos de devolución y tres de disputa. No se marcó como pagada ninguna cuota por estas operaciones ajenas a contratos. |
 
-Las operaciones financieras de esta tabla se iniciaron en el Sandbox de Stripe. Ninguna procedía de un contrato de alumno abierto en Gymindex. El Sandbox puede procesar pagos antes de que estén activas todas las capacidades. [Pruebas de Connect](https://docs.stripe.com/connect/testing?accounts-namespace=v1) y [alta de cuentas Standard](https://docs.stripe.com/connect/standard-accounts).
+Las operaciones de la tabla anterior se iniciaron en Stripe sin un contrato de alumno. El Sandbox puede procesar pagos antes de que estén activas todas las capacidades. [Pruebas de Connect](https://docs.stripe.com/connect/testing?accounts-namespace=v1) y [alta de cuentas Standard](https://docs.stripe.com/connect/standard-accounts).
+
+## Abono a la academia y conciliación aislada del 29/12/2026
+
+Se contrastaron dos cargos distintos en `gymindex-dev` con los movimientos de saldo de sus respectivas academias. En cada uno, Stripe descontó 0,44 € de los 12,50 € simulados. El saldo de la plataforma permaneció en 2,60 € y Gymindex recibió 0 €. La comisión corresponde a estas simulaciones. No se movió dinero real ni se comprobó el ingreso en un banco.
+
+| Prueba | Movimiento de la academia | Referencia en Stripe Sandbox |
+| --- | --- | --- |
+| Cobro directo por API en «Academia ficticia Connect ES», vinculada a staging, sin contrato de alumno | El saldo disponible pasó de 0 € a 12,06 € con el [medio de prueba de disponibilidad inmediata](https://docs.stripe.com/testing#available-balance). Repetir la solicitud con la misma clave devolvió el mismo pago. | 12:53 UTC · `txn_3UrztpLGbzhZKYj70XwDfdYd` |
+| Mensualidad de un alumno ficticio en Checkout con tarjeta española de prueba, en otra academia del Sandbox con nombre comercial y sin vínculo en staging | La factura se pagó una sola vez. El saldo pendiente pasó de 19,29 € a 31,35 € (+12,06 €), con disponibilidad prevista el 05/01/2027. Se desactivó la renovación al final del periodo. | 13:00 UTC · `in_1Us00aQ8hDQ2sip1kwFUlVtQ` · `txn_3Us00aQ8hDQ2sip12IkvoPZR` |
+
+Para la mensualidad se usó un contrato en PGlite con las migraciones hasta la 118. El ensayo comprobó los bloqueos por alta incompleta y por falta de consentimiento de renovación. Se simuló la habilitación del titular solo en la base desechable y se registró la aceptación del pagador ficticio. El código de Gymindex generó la sesión y se pagó en la página alojada de Stripe.
+
+Se reprodujeron localmente los datos de Stripe para `invoice.paid`, `customer.subscription.created`, `checkout.session.completed` y `customer.subscription.updated` mediante el conciliador y las funciones SQL de Gymindex. Se probaron ambos órdenes en copias independientes y se repitió cada aviso antes y después de procesarlo. Cada ejecución dejó cuatro eventos completados, una sola cuota pagada por 12,50 €, deuda cero y acceso del 29/12/2026 al 28/01/2027 incluido. La renovación quedó desactivada.
+
+Las dos cuentas vinculadas a staging seguían sin alta y con cero contratos. La conciliación local utilizó los datos recuperados de la API. Sigue pendiente ver la cuota y el acceso actualizados por los avisos firmados en el mismo entorno alojado.
 
 ## Prueba pendiente de principio a fin
 
 El 29/12 se reanudó el alta alojada de la academia ficticia. El formulario del titular rechazó el teléfono de diez ceros y, al usar un número reservado para ficción, el código de simulación. [Stripe distingue las pruebas de teléfono y SMS del salto de formulario en OAuth](https://docs.stripe.com/connect/testing?accounts-namespace=v1). Esta aplicación genera un Account Link. Ninguna de las tres cuentas con Dashboard completo del Sandbox estaba habilitada. La vinculada seguía con `details_submitted=false`, `charges_enabled=false`, `payouts_enabled=false` y `card_payments=inactive`. No se creó ningún contrato de alumno con esa cuenta.
 
-1. En la academia de pruebas, abrir Cuotas y cobros, Opciones de cobro y «Completar alta en Stripe». La cuenta vinculada sigue restringida. No aceptar condiciones en nombre de otra persona, introducir datos reales ni forzar la habilitación en base de datos. El titular gestiona los datos identificativos en Stripe tras la apertura del formulario.
+1. En «Sede de prueba Connect ES», abrir Cuotas y cobros, Opciones de cobro y seleccionar «Academia ficticia Connect ES». Pulsar «Completar alta en Stripe». El titular debe autenticarse en Stripe. Mantener el aviso de cuenta de prueba, usar solo datos ficticios para la academia y no aceptar condiciones en nombre de otra persona ni forzar la habilitación en base de datos.
 2. Cuando Stripe confirme el alta, los cobros, las transferencias y la capacidad de tarjeta, seleccionar Stripe para las nuevas cuotas. Usar pagadores con dominio `example.test` y medios de prueba. Comprobar la aceptación del pagador y que el primer pago, la renovación y la baja se reflejan en el contrato correcto.
 3. Contrastar los registros de ambas partes en mes suelto, matrícula, reintento, 3D Secure completado, portal de tarjeta, caducidad, devolución, disputa y desconexión. Comprobar permisos, reenvíos, orden invertido y recuperación periódica antes de aprobar la apertura.
 

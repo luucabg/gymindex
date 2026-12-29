@@ -1,5 +1,11 @@
 # Entrega y reanudación
 
+## 29/12/2026 · Abonos de Stripe Connect en Sandbox
+
+Reanudar en «Sede de prueba Connect ES» con «Academia ficticia Connect ES». El titular necesita autenticarse en el alta alojada de Stripe. Esperar a que Stripe confirme la habilitación antes de elegirlo como proveedor en staging. Comprobar un contrato ficticio nuevo desde la ficha hasta la factura, el saldo de la academia, los avisos firmados y la posición del alumno. Conservar el aislamiento de Square y el bloqueo de cobros reales.
+
+Las [dos comprobaciones de saldo](STRIPE_CONNECT.md) dieron 12,06 € netos por cargo de 12,50 €. La mensualidad de Checkout usó un contrato local y una academia distinta sin vínculo en staging. Quedó sin renovación. No importar ese pago en staging. El dominio sigue en `dpl_694i6XKbhNZRB4uftxFLJCapRVNZ`.
+
 ## 29/12/2026 · Comprobación de cuotas
 
 Se recuperó con autorización el acceso del propietario ficticio de «Equipo Square de prueba» mediante Supabase Auth. La tarea de staging no recibió el dominio, se retiró su variable temporal y se mantuvo el despliegue existente. No cambiaron permisos. La credencial de ensayo se conserva protegida para el usuario local de Windows, fuera de Git. Las altas en la academia usaron una sesión normal.

@@ -1,5 +1,11 @@
 # Estado vigente de gymindex
 
+## 29/12/2026 · Saldo de la academia en Stripe Sandbox
+
+El cobro directo en la cuenta vinculada dejó 12,06 € disponibles. Una mensualidad independiente de 12,50 € por Checkout dejó 12,06 € pendientes en otra academia ficticia. En cada prueba Stripe descontó 0,44 € y Gymindex recibió 0 €. La conciliación local de la mensualidad registró un pago único incluso con avisos repetidos y en orden inverso.
+
+El alta del titular se simuló solo en la base local. Las dos cuentas vinculadas en staging permanecen restringidas. Falta autenticar al titular en Stripe, completar el alta y verificar el recorrido del alumno en staging. [Pruebas y movimientos](STRIPE_CONNECT.md).
+
 ## 29/12/2026 · Cuotas comprobadas en staging
 
 Dos alumnos ficticios pagaron mediante Square Sandbox una mensualidad y un mes suelto de 12,50 € cada uno. Se completó 3D Secure en ambos casos. Los avisos y la conciliación automática dejaron un solo pago por contrato, deuda cero y acceso autorizado hasta el 28 de enero incluido. [Evidencia en staging](PAYMENT_STAGING.md).
