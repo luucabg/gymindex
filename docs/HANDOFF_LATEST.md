@@ -4,7 +4,11 @@
 
 Partida en `648b133`, migración 118. Antes del cambio ambos entornos tenían las mismas doce funciones afectadas, 117 migraciones y cero cuentas conectadas o contratos Stripe de alumnos. Había siete eventos fallidos de la plataforma SaaS en staging y ninguno en producción. No se han descartado ni tratado como avisos de Connect.
 
-Siguiente requisito externo en [STRIPE_CONNECT](STRIPE_CONNECT.md). El intento con la plataforma Sandbox correcta se detuvo al crear la primera cuenta conectada. Falta la configuración de Connect y el destino conectado. No solicitar claves por chat. Mantener el cierre de producción y no convertir las cuentas de prueba en cuentas reales. Las pruebas locales se hicieron con datos ficticios. El alta de Stripe de la academia y el cobro externo por Connect aún no están verificados.
+La versión `353ec19` y la migración 118 quedaron publicadas. El 29/12 se dedicó una firma a Connect en el Sandbox `gymindex-dev` y se volvió a desplegar exclusivamente `gymindex-staging`. La versión previa de staging era `dpl_35MgoAXcfQEv7Qhe6NtzqNPN7ijE`. La nueva, `dpl_694i6XKbhNZRB4uftxFLJCapRVNZ`, pasó los controles y sirve `staging.gymindex.app`. La anterior no incluye la firma de Connect.
+
+En staging la cuenta ficticia de Madrid sigue en «Completar alta en Stripe». Reanudar conserva la cuenta. Las pruebas en Stripe se hicieron sin contratos de alumnos. Se registraron seis eventos distintos de la cuenta vinculada, todos completados en un intento por la tarea automática. Se ignoró la segunda academia sin vínculo. Los siete fallos anteriores de la plataforma SaaS siguen en revisión por `unmapped_operation`. No eliminar su historial ni confundirlos con las entregas iniciales de Connect que recibieron 503 hasta cargar la firma.
+
+Continuar según [STRIPE_CONNECT](STRIPE_CONNECT.md) con un titular de pruebas habilitado y una cuota iniciada desde el contrato. No solicitar claves por chat ni activar cobros reales.
 
 ## 28/12/2026 · Captura supervisada y lista manual
 

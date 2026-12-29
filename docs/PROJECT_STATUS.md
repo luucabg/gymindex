@@ -4,7 +4,9 @@
 
 La petición del propietario amplía Stripe a las cuotas con Connect, separado de la suscripción SaaS. La migración 118 prepara el cobro directo por titular, con selección de proveedor, matrícula, mensualidades, meses sueltos, conciliación y ruta de avisos independiente. Se conserva Square. El permiso de producción de cada titular está vacío y la apertura real está desactivada en el servidor.
 
-Se han superado en local 183 pruebas unitarias, 148 de base de datos, generación de tipos, TypeScript, ESLint y compilación. Stripe Sandbox identificó la plataforma y bloqueó la primera alta de Connect por configuración pendiente. Siguen sin acreditarse alta externa, cobros, abonos y devoluciones de Connect. [Instrucciones y límites](STRIPE_CONNECT.md).
+La versión [353ec19](https://github.com/luucabg/gymindex/commit/353ec19664a884d2cb93d011fd1dc62c9975cd6a) y la migración 118 están en staging y producción. Pasaron 183 pruebas unitarias, 148 de base de datos, generación de tipos, TypeScript, ESLint y compilación. Se volvió a desplegar solo staging para cargar la firma de Connect.
+
+En staging se verificaron la creación y reanudación del alta, la firma de eventos, la deduplicación y el aislamiento de una cuenta sin vincular. En Stripe Sandbox se probaron Checkout, renovaciones, baja, rechazo, devoluciones y disputa con datos ficticios. Falta completar el alta del titular de pruebas y conciliar una cuota iniciada desde un contrato de Gymindex. [Pruebas, límites y siguientes pasos](STRIPE_CONNECT.md).
 
 El domicilio y el NIF continúan accesibles en un apartado del aviso legal vigente. Se reducen las repeticiones del nombre y se distingue la responsabilidad de la cuenta personal de la de la ficha deportiva. Se conserva la versión y el contenido de los acuerdos.
 

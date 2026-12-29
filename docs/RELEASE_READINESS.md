@@ -2,7 +2,7 @@
 
 ## 29/12/2026 · Preparación de Connect
 
-**Bloqueado para cobros reales a alumnos.** El flujo de Stripe Connect tiene pruebas locales y dos barreras adicionales de apertura, en la versión publicada y por titular en la base de datos. Stripe exige completar Connect en Sandbox. El destino de eventos de cuentas conectadas debe tener firma propia. Véase [lista de comprobación](STRIPE_CONNECT.md). Esta preparación no cambia la contratación SaaS ni habilita biometría.
+**Los cobros reales a alumnos siguen bloqueados.** Stripe Connect está configurado en Sandbox con firma exclusiva de staging. Los pagos de prueba en Stripe, la recepción de avisos y la reanudación del alta no acreditan el recorrido completo de una cuota contratada en Gymindex. El titular de pruebas sigue sin finalizar el alta. Se mantienen los controles de apertura en el servidor y por titular en la base de datos. Véase la [lista de comprobación](STRIPE_CONNECT.md). Esta preparación no cambia la contratación SaaS ni habilita biometría.
 
 El aviso legal mantiene los datos obligatorios del titular accesibles sin cuenta. Un desplegable y las indicaciones a buscadores reducen la exposición visual, sin garantizar confidencialidad. Se mantiene la identificación en privacidad según el rol. Antes de cobrar, revisar el encaje fiscal y contractual del prestador y las academias.
 

@@ -2,7 +2,7 @@
 
 ## 29/12/2026 · Cobros directos de la academia
 
-Se añade el recorrido de Stripe Connect en paralelo con Square y los registros manuales. Validada la lógica local de cobro mensual, matrícula, pagos únicos y conciliación. Pendientes el alta del Sandbox, el destino de eventos de cuentas conectadas, las pruebas externas de [Connect](STRIPE_CONNECT.md) y la autorización independiente para cobros reales. No se han migrado contratos entre proveedores.
+Connect convive con Square y los registros manuales. Se ha configurado la plataforma de pruebas con un destino independiente y se han probado el alta parcial, las entregas y el cobro directo en Stripe Sandbox. Queda completar el alta de la academia ficticia y seguir una cuota desde su contrato hasta el pago y su conciliación en Gymindex. Los cobros reales requieren autorización independiente. No se han migrado contratos entre proveedores. [Detalle de Connect](STRIPE_CONNECT.md).
 
 ## V5 · 28/12/2026 · Asistencia por foto
 
