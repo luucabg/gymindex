@@ -1,6 +1,23 @@
 # Entorno aislado de pagos
 
-Actualizado el 18 de octubre de 2026. Autorización expresa para staging.gymindex.app, recursos separados y credenciales Sandbox. El dominio funciona con el DNS y navegador normales, certificado válido y HTTPS 200. No hay cobros reales, datos reales de alumnos ni cambios en Aimos.
+## 29/12/2026 · Cuotas de alumnos con Square Sandbox
+
+Se usó la sede española de «Equipo Square de prueba» en `staging.gymindex.app`, versión `353ec19` con la migración 118. Con autorización expresa se restableció por Supabase Auth la contraseña del propietario sintético de esa organización. No se cambiaron roles ni permisos. Las altas de alumno, plan, contrato y enlace se hicieron con las funciones de la aplicación y una sesión normal de ese propietario. El formulario del pagador se probó en Chromium con el SDK de Square Sandbox y el desafío 3D Secure de la tarjeta europea de prueba.
+
+| Prueba | Contrato ficticio | Resultado de la conciliación automática |
+| --- | --- | --- |
+| Mensualidad en móvil emulado | `d481ba91-c0fc-45df-8a0c-509873c03e0f` | Una suscripción, una cuota y un pago de 12,50 €. Registro en Gymindex 71 s después del pago. |
+| Mes suelto en escritorio | `16de54b2-8f62-4301-9320-dd6c5b21cdb8` | Un pedido, una cuota y un pago de 12,50 €, sin suscripción. Registro 23 s después del pago. |
+
+El mes suelto rechazó la preparación sin consentimiento y reutilizó la operación ante una segunda preparación válida. Cada formulario envió una sola solicitud de cobro. El número de tarjeta de prueba no viajó en las peticiones a la API de Gymindex. Se recibieron eventos de pago, factura y suscripción de Square. Los dos contratos quedaron confirmados, con cero deuda vencida y acceso del 29/12/2026 al 28/01/2027 incluido. Al volver a abrir cada enlace ya no se ofrecía pagar. Al repetir la preparación tras el pago, ambos contratos rechazaron crear otra operación.
+
+Se comunicó la baja de la mensualidad al final del período. El ciclo de las 02:42 UTC obtuvo la confirmación de Square. El panel del propietario mostró la baja programada con deuda cero y sin renovación pendiente de sincronización. La página del pagador indicó que el 29/01/2027 ya no se renueva. Se consultó la regla de acceso a ambos lados de la medianoche de Madrid. La mensualidad pasa de cubierta a finalizada y el mes suelto pasa a revisión en recepción. Son consultas con fechas futuras. No se ha observado el transcurso de un mes. Se revocaron los dos enlaces privados creados para la prueba y ambos devolvieron `invalid_payer_link`.
+
+Las mediciones corresponden a estos dos pagos y dependen del ciclo de conciliación. No se probó en teléfonos físicos, no se enviaron justificantes a buzones reales y no se movió dinero. [Valores oficiales de prueba de Square](https://developer.squareup.com/docs/devtools/sandbox/payments). Para Stripe Connect, consultar [la comprobación independiente](STRIPE_CONNECT.md).
+
+## Evidencia del 18 de octubre de 2026
+
+Autorización expresa para staging.gymindex.app, recursos separados y credenciales Sandbox. El dominio funciona con el DNS y navegador normales, certificado válido y HTTPS 200. No hay cobros reales, datos reales de alumnos ni cambios en Aimos.
 
 ## Recursos y límites
 

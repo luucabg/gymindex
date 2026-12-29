@@ -25,6 +25,8 @@ Las operaciones financieras de esta tabla se iniciaron en el Sandbox de Stripe. 
 
 ## Prueba pendiente de principio a fin
 
+El 29/12 se reanudó el alta alojada de la academia ficticia. El formulario del titular rechazó el teléfono de diez ceros y, al usar un número reservado para ficción, el código de simulación. [Stripe distingue las pruebas de teléfono y SMS del salto de formulario en OAuth](https://docs.stripe.com/connect/testing?accounts-namespace=v1). Esta aplicación genera un Account Link. Ninguna de las tres cuentas con Dashboard completo del Sandbox estaba habilitada. La vinculada seguía con `details_submitted=false`, `charges_enabled=false`, `payouts_enabled=false` y `card_payments=inactive`. No se creó ningún contrato de alumno con esa cuenta.
+
 1. En la academia de pruebas, abrir Cuotas y cobros, Opciones de cobro y «Completar alta en Stripe». La cuenta vinculada sigue restringida. No aceptar condiciones en nombre de otra persona, introducir datos reales ni forzar la habilitación en base de datos. El titular gestiona los datos identificativos en Stripe tras la apertura del formulario.
 2. Cuando Stripe confirme el alta, los cobros, las transferencias y la capacidad de tarjeta, seleccionar Stripe para las nuevas cuotas. Usar pagadores con dominio `example.test` y medios de prueba. Comprobar la aceptación del pagador y que el primer pago, la renovación y la baja se reflejan en el contrato correcto.
 3. Contrastar los registros de ambas partes en mes suelto, matrícula, reintento, 3D Secure completado, portal de tarjeta, caducidad, devolución, disputa y desconexión. Comprobar permisos, reenvíos, orden invertido y recuperación periódica antes de aprobar la apertura.

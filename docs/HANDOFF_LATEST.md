@@ -1,5 +1,11 @@
 # Entrega y reanudación
 
+## 29/12/2026 · Comprobación de cuotas
+
+Se recuperó con autorización el acceso del propietario ficticio de «Equipo Square de prueba» mediante Supabase Auth. La tarea de staging no recibió el dominio, se retiró su variable temporal y se mantuvo el despliegue existente. No cambiaron permisos. La credencial de ensayo se conserva protegida para el usuario local de Windows, fuera de Git. Las altas en la academia usaron una sesión normal.
+
+En [Square Sandbox](PAYMENT_STAGING.md) quedaron conciliados dos pagos de 12,50 € con desafío 3D Secure. En [Stripe Connect](STRIPE_CONNECT.md) el titular de la academia ficticia requiere autenticación propia en el alta alojada. No volver a usar los códigos de pruebas de Connect como credenciales del Dashboard. Retomar desde las opciones de cobro de la sede de Madrid solo cuando se disponga de un titular de ensayo. No migrar contratos de Square ni usar datos reales.
+
 ## 29/12/2026 · Connect y aviso legal
 
 Partida en `648b133`, migración 118. Antes del cambio ambos entornos tenían las mismas doce funciones afectadas, 117 migraciones y cero cuentas conectadas o contratos Stripe de alumnos. Había siete eventos fallidos de la plataforma SaaS en staging y ninguno en producción. No se han descartado ni tratado como avisos de Connect.

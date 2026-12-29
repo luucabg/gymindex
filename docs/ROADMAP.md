@@ -2,6 +2,8 @@
 
 ## 29/12/2026 · Cobros directos de la academia
 
+En [Square Sandbox](PAYMENT_STAGING.md) se verificaron de nuevo el cobro mensual, el mes suelto, 3D Secure, la conciliación y el acceso de dos alumnos ficticios.
+
 Connect convive con Square y los registros manuales. Se ha configurado la plataforma de pruebas con un destino independiente y se han probado el alta parcial, las entregas y el cobro directo en Stripe Sandbox. Queda completar el alta de la academia ficticia y seguir una cuota desde su contrato hasta el pago y su conciliación en Gymindex. Los cobros reales requieren autorización independiente. No se han migrado contratos entre proveedores. [Detalle de Connect](STRIPE_CONNECT.md).
 
 ## V5 · 28/12/2026 · Asistencia por foto

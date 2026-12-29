@@ -1,5 +1,11 @@
 # Estado vigente de gymindex
 
+## 29/12/2026 · Cuotas comprobadas en staging
+
+Dos alumnos ficticios pagaron mediante Square Sandbox una mensualidad y un mes suelto de 12,50 € cada uno. Se completó 3D Secure en ambos casos. Los avisos y la conciliación automática dejaron un solo pago por contrato, deuda cero y acceso autorizado hasta el 28 de enero incluido. [Evidencia en staging](PAYMENT_STAGING.md).
+
+La cuenta española vinculada en Stripe Connect sigue pendiente de alta. Stripe no habilitó el cobro con tarjeta ni las transferencias. [Comprobación de Connect](STRIPE_CONNECT.md). Se mantienen cerrados los cobros reales de alumnos con ambos proveedores.
+
 ## 29/12/2026 · Connect para cuotas de academias y datos del prestador
 
 La petición del propietario amplía Stripe a las cuotas con Connect, separado de la suscripción SaaS. La migración 118 prepara el cobro directo por titular, con selección de proveedor, matrícula, mensualidades, meses sueltos, conciliación y ruta de avisos independiente. Se conserva Square. El permiso de producción de cada titular está vacío y la apertura real está desactivada en el servidor.
